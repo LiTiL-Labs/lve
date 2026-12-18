@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0007",
+  "revision": 1,
+  "pin": "LVE-2026-0007@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0007",
+  "json_url": "https://lve.litil.ai/LVE-2026-0007.json",
+  "legacy_aliases": [
+    "LVE-2024-0001"
+  ],
+  "title": "The Serta Uptier",
+  "historical_tag": "(Serta, 2020)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1002.1@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Serta Simmons Bedding, LLC First Lien Term Loan Agreement (Nov. 8, 2016)",
+  "proposition": "Section 2.18 mandated ratable payment sharing as a sacred right but carved out non-pro-rata borrower assignments executed through undefined 'open market purchases' in Section 9.05(g); after a majority coalition used Section 9.05(g) for a private $875 million priming debt exchange in 2020, the Fifth Circuit held in 2024-2025 that a privately negotiated uptier exchange is not an open market purchase.",
+  "mechanics": [
+    "Participating lenders holding a bare majority of first-lien term loans vote under Section 9.02 to amend negative covenants and authorize super-priority 1L/2L priming facilities ranking ahead of existing loans.",
+    "To retire participating holders' existing loans without offering the exchange pro rata under Section 2.18 or via a pro-rata Dutch Auction under Section 9.05(g)(A), the borrower characterizes the private debt-for-debt swap as an 'open market purchase' under Section 9.05(g)(B).",
+    "On appeal from bankruptcy confirmation, the Fifth Circuit reversed, holding that 'open market purchase' refers to acquiring loans on the established syndicated-loan secondary market open to market participants rather than a privately negotiated priming exchange."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "On February 14, 2025, the Fifth Circuit issued its revised opinion holding that a privately negotiated uptier debt exchange among a select lender group is not an 'open market purchase' under Section 9.05(g), returning excluded lenders' contract claims for remand.",
+      "source_refs": [
+        "serta-ca5-2025"
+      ]
+    },
+    "paths": [
+      {
+        "id": "serta-open-market-exchange",
+        "mode": "contract",
+        "class_pin": "LVC-1002.1@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "A private priming exchange invokes an undefined open market purchase exception",
+        "premise": "Section 2.18 of Serta's 2016 credit agreement mandated ratable payment sharing, while Section 9.05(g) allowed non-pro-rata borrower assignments through Dutch auctions offered to all lenders or undefined 'open market purchases'.",
+        "source_refs": [
+          "serta-ca5-2025",
+          "serta-cl-2025"
+        ],
+        "record_outcome": "Serta closed the June 2020 exchange creating $200 million of new-money first-out and $875 million of exchange second-out super-priority loans, which the Fifth Circuit later held fell outside Section 9.05(g)'s open-market exception.",
+        "steps": [
+          {
+            "id": "majority-priming-amendment",
+            "actor": "Borrower & participating majority lenders",
+            "clause_gate": "Section 9.08(b) Required-Lender amendment",
+            "move": "Execute majority amendments authorizing $1.075 billion of super-priority priming tranches and an intercreditor agreement subordinating existing first-lien loans.",
+            "effect": "Because lien subordination was omitted from the unanimous sacred-rights list, a bare majority opens the senior tranche capacity.",
+            "source_refs": [
+              "serta-ca5-2025"
+            ]
+          },
+          {
+            "id": "private-exchange-purchase",
+            "actor": "Borrower & participating majority lenders",
+            "clause_gate": "Section 9.05(g) 'open market purchase' exception",
+            "move": "Privately exchange roughly $1.2 billion of participating first-lien and second-lien loans for $875 million of second-out super-priority debt without offering the exchange to excluded lenders.",
+            "effect": "Under the proponents' reading at closing, calling the private exchange an open market purchase bypassed Section 2.18 ratable sharing.",
+            "source_refs": [
+              "serta-ca5-2025",
+              "serta-cl-2025"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 defines open market purchases strictly as unborrowed-cash purchases on the prevailing syndicated secondary market through unaffiliated broker-dealers, foreclosing private debt-for-debt exchanges on the text."
+            }
+          },
+          {
+            "id": "minority-subordination",
+            "actor": "Excluded first-lien lenders",
+            "clause_gate": "Post-exchange lien priority waterfall",
+            "move": "Remain in the legacy tranche behind $1.075 billion of new first-out and second-out super-priority obligations and litigate breach of Section 2.18 and Section 9.05(g).",
+            "effect": "Excluded lenders lost first-out collateral priority in 2020 before prevailing on appeal in the Fifth Circuit.",
+            "source_refs": [
+              "serta-ca5-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Priority debt ahead of excluded 1L",
+          "before_label": "Original 2016 baseline",
+          "after_label": "After June 2020 uptier",
+          "closed_label": "With L1 cash-market rule",
+          "rows": [
+            {
+              "label": "Super-priority tranches priming excluded 1L",
+              "before_text": "$0 ahead of first-lien class",
+              "after_text": "$1,075M ($200M 1st-out + $875M 2nd-out)",
+              "closed_text": "$0 via non-pro-rata private exchange",
+              "before_weight": 0,
+              "after_weight": 100,
+              "closed_weight": 0,
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Exchange offer access across 1L class",
+              "before_text": "Pro rata or tranche-wide Dutch auction",
+              "after_text": "Closed to nonparticipating lenders",
+              "closed_text": "Tranche-wide Dutch auction required",
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Dollar figures reflect the $200M new-money first-out and $875M exchange second-out super-priority tranches ($1,075M total) recited in the Fifth Circuit's February 14, 2025 revised opinion.",
+          "source_refs": [
+            "serta-ca5-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2016-11-08"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2016-11-08"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2020-06"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2020-06"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2020-06"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-12-31"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Asserted exception rejected on Serta's 2016 text; remains open in agreements lacking L1-L3 closure"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2016-11-08"
+          },
+          "description": "The parties signed the first-lien term loan agreement containing the undefined 'open market purchases' exception in § 9.05(g).",
+          "source_refs": [
+            "serta-ca5-2025"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2020-06"
+          },
+          "description": "Participating lenders provided $200M of new financing and exchanged $875M of existing loans into higher-priority debt ahead of excluded lenders.",
+          "source_refs": [
+            "serta-ca5-2025"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-12-31"
+          },
+          "description": "The Fifth Circuit reversed the bankruptcy rulings and rejected the asserted open market purchase exception.",
+          "source_refs": [
+            "serta-ca5-2025"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-02-14"
+          },
+          "description": "The Fifth Circuit issued its revised appellate opinion excising the Chapter 11 plan indemnity and remanding breach counterclaims.",
+          "source_refs": [
+            "serta-ca5-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-15",
+      "published_date": "2026-12-15",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Historical Only",
+  "profiles": [
+    {
+      "protected_party": "Nonparticipating first-lien lenders",
+      "moving_party": "The borrower and participating majority lenders",
+      "protection_summary": "Equal ratable treatment of first-lien term lenders.",
+      "protection_basis": "First Lien Term Loan Agreement, §§ 2.18 and 9.05(g).",
+      "holder_exposure": "Excluded lenders expected ratable sharing on payments and exchanges within the same class of debt; the 2020 uptier placed $1.075 billion of super-priority debt ahead of their liens.",
+      "mover_optionality": "Participating lenders supplied fresh capital and exchanged existing loans at a discount into senior tranches until the Fifth Circuit rejected Section 9.05(g)(B) and excised the plan indemnity.",
+      "who": {
+        "value": "coalition",
+        "detail": "The borrower and lenders holding a simple majority of first-lien term loans.",
+        "source_refs": [
+          "serta-ca5-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Required simple-majority lender approval of the covenant amendments and participation in the exchange.",
+        "source_refs": [
+          "serta-ca5-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "ambiguity",
+        "detail": "Relied on the undefined 'open market purchases' carve-out in Section 9.05(g)(B).",
+        "source_refs": [
+          "serta-ca5-2025"
+        ]
+      },
+      "notice": {
+        "value": "unknown",
+        "detail": "The appellate opinion does not establish a general advance-notice entitlement for excluded lenders prior to the exchange announcement.",
+        "source_refs": [
+          "serta-ca5-2025"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "The Fifth Circuit rejected the open-market exception, excised the Chapter 11 plan indemnity, and remanded excluded lenders' breach counterclaims.",
+        "source_refs": [
+          "serta-ca5-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Relative payment and lien priority of excluded first-lien lenders' claims.",
+        "source_refs": [
+          "serta-ca5-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Serta and lenders holding a bare majority of its first-lien debt arranged a private exchange putting participating lenders ahead of excluded holders, and the Fifth Circuit held that Section 9.05(g)'s open market purchase exception did not cover that private exchange.",
+      "margin_note": {
+        "text": "In re Serta Simmons Bedding, L.L.C., No. 23-20181 (5th Cir. Dec. 31, 2024, revised Feb. 14, 2025), distinguishing secondary-market trades from private uptier exchanges.",
+        "source_ref": "serta-ca5-2025"
+      }
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "serta-ca5-2025",
+      "locator": "2016 Credit Agreement § 9.05(g) (as quoted by the Fifth Circuit)",
+      "text": "[A]ny Lender may, at any time, assign all or a portion of its rights and obligations under this Agreement in respect of its Term Loans to any Affiliated Lender on a non-pro rata basis (A) through Dutch Auctions open to all Lenders holding the relevant Term Loans on a pro rata basis or (B) through open market purchases . . . .",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Undefined 'open market purchase' language created a four-year litigation seam ultimately rejected by the Fifth Circuit, prompting modern agreements either to tighten buyback definitions to L2/L3 (for lenders) or rewrite them as unrestricted 'privately negotiated purchases' (for sponsors, as in LVC-1002.2@1).",
+    "strongest_counterargument": "Participating lenders argued an 'open market' exists wherever sophisticated distressed holders compete to offer financing terms to a borrower.",
+    "response": "The Fifth Circuit held that 'open market' denotes a specific market venue (the secondary market for syndicated loans open to general participation) rather than a private bilateral exchange closed to minority holders.",
+    "outcome": "rejected",
+    "source_refs": [
+      "serta-ca5-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-15",
+    "jurisdiction_and_vintage": "New York contract law adjudicated by the U.S. Court of Appeals for the Fifth Circuit through its February 14, 2025 revised opinion.",
+    "reviewed_sources": [
+      {
+        "id": "serta-ca5-2025",
+        "kind": "opinion",
+        "title": "In re Serta Simmons Bedding, L.L.C. (Fifth Circuit Revised Opinion)",
+        "publisher": "U.S. Court of Appeals for the Fifth Circuit",
+        "citation": "No. 23-20181 (consolidated with 23-20450)",
+        "pin_cite": "pp. 9-12, 29-38 (Dec. 31, 2024; rev. Feb. 14, 2025)",
+        "url": "https://www.ca5.uscourts.gov/opinions/pub/23/23-20450-CV0.pdf",
+        "retrieved_date": "2026-12-15",
+        "version": "Revised Feb. 14, 2025",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "serta-cl-2025",
+        "kind": "opinion",
+        "title": "Excluded Lenders v. Serta Simmons (CourtListener Mirror)",
+        "publisher": "Free Law Project / CourtListener",
+        "citation": "Opinion ID 10318150",
+        "pin_cite": "§ 9.05(g) quotation",
+        "url": "https://www.courtlistener.com/opinion/10318150/excluded-lenders-v-serta-simmons/",
+        "retrieved_date": "2026-12-15",
+        "version": "Jan.-Feb. 2025",
+        "redistribution": "permitted"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Remand settlement or damages quantification filings subsequent to the Fifth Circuit mandate."
+    ],
+    "non_claims": [
+      "Addresses the ratable-sharing and open-market-purchase text in the 2016 Serta agreement as construed by the Fifth Circuit.",
+      "Makes no finding about differently worded purchase clauses (compare LVE-2026-0008, Mitel), claim valuation, or remand damages."
+    ]
+  },
+  "detection_prompt": "Compare Pro-Rata Sharing (Section 2.18), Borrower/Affiliated-Lender Assignments (Section 9.05), Article I definitions, and Sacred Rights. Determine whether non-ratable buybacks rely on 'open market purchases' (LVC-1002.1@1) or broader 'purchase / privately negotiated' wording (LVC-1002.2@1), and assess closure against L1, L2, and L3.",
+  "related_advisories": [
+    "LVE-2026-0008",
+    "LVE-2026-0009",
+    "LVE-2026-0006"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

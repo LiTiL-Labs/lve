@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0020",
+  "revision": 1,
+  "pin": "LVE-2026-0020@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0020",
+  "json_url": "https://lve.litil.ai/LVE-2026-0020.json",
+  "legacy_aliases": [],
+  "title": "The Rent-A-Center End-Date Notice",
+  "historical_tag": "(Rent-A-Center, 2019)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1013@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Rent-A-Center, Inc. / Vintage Rodeo Parent, LLC Agreement and Plan of Merger (dated June 17, 2018)",
+  "proposition": "Section 8.01(b)(i) conditioned extension of the December 17, 2018 initial End Date on delivering a formal written election at or before 11:59 p.m. Eastern Time; when neither party sent that written notice despite ongoing joint FTC Second Request advocacy, Rent-A-Center validly terminated the $1.37 billion buyout hours later and asserted a $126.5 million reverse termination fee.",
+  "mechanics": [
+    "Section 8.01(b)(i) set an initial End Date of 11:59 p.m. Eastern Time on December 17, 2018 and gave either Parent or the Company a unilateral option to extend the End Date to March 17, 2019 'by delivering written notice to the other party at or prior to 11:59 p.m., Eastern time, on December 17, 2018' if regulatory conditions (§ 7.01(b) or (c)) remained unsatisfied.",
+    "Section 8.03(c)(i) required Parent to pay a $126,500,000 Parent Termination Fee (9.25% of equity value) if the Agreement was terminated pursuant to Section 8.01(b)(i) while the antitrust condition in Section 7.01(b) remained unsatisfied.",
+    "While Vintage and Rent-A-Center jointly pursued FTC clearance under timing schedules visibly extending into 2019, Rent-A-Center's board secretly resolved not to extend and to terminate immediately if Vintage missed the December 17 notice deadline.",
+    "After 11:59 p.m. ET passed without written extension notice, Rent-A-Center delivered a Section 9.02 termination notice on the morning of December 18, 2018 and demanded $126.5 million; on March 14, 2019, Chancery upheld the termination while reserving the fee question for implied-covenant briefing, leading to a $92.5 million cash settlement on April 22, 2019."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "rac-missed-extension-notice",
+        "mode": "contract",
+        "class_pin": "LVC-1013@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "An omitted written extension notice forfeits a $1.37 billion buyout and triggers a $126.5 million fee claim",
+        "premise": "Section 8.01(b)(i) of the June 17, 2018 Rent-A-Center merger agreement set an initial End Date of 11:59 p.m. ET on December 17, 2018, permitting either party to extend to March 17, 2019 'by delivering written notice to the other party at or prior to 11:59 p.m., Eastern time, on December 17, 2018' while antitrust approval remained pending.",
+        "source_refs": [
+          "rac-ma-2018",
+          "rac-delch-2019",
+          "rac-settle-2019"
+        ],
+        "record_outcome": "On March 14, 2019, the Court of Chancery upheld Rent-A-Center's morning-after termination while reserving the $126.5 million reverse termination fee for implied-covenant briefing; Vintage subsequently settled for $92.5 million in cash.",
+        "steps": [
+          {
+            "id": "joint-ftc-advocacy",
+            "actor": "Buyer (Vintage) & Target (Rent-A-Center)",
+            "clause_gate": "Section 6.03 antitrust efforts & FTC timing agreement",
+            "move": "Actively litigate and negotiate FTC Second Request compliance on schedules visibly extending into early 2019.",
+            "effect": "Both parties expect FTC review to continue past December 17, 2018, lulling buyer deal counsel on the formal extension deadline.",
+            "source_refs": [
+              "rac-delch-2019"
+            ]
+          },
+          {
+            "id": "affirmative-notice-cutoff",
+            "actor": "Buyer (Vintage Rodeo Parent, LLC)",
+            "clause_gate": "Section 8.01(b)(i) & Section 9.02 written notice election",
+            "move": "Allows 11:59 p.m. Eastern Time on December 17, 2018 to pass without delivering a formal written election extending the End Date to March 17, 2019.",
+            "effect": "The unilateral right to extend expires, and the unextended End Date termination window opens immediately.",
+            "source_refs": [
+              "rac-ma-2018",
+              "rac-delch-2019"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 extends the End Date automatically for 90 days without written notice or further action whenever the Regulatory Approval Condition remains the sole open pre-closing condition."
+            }
+          },
+          {
+            "id": "morning-after-termination",
+            "actor": "Target board (Rent-A-Center)",
+            "clause_gate": "Section 8.01(b)(i) termination & Section 8.03(c)(i) fee demand",
+            "move": "Having improved standalone operating performance since signing, delivers written termination notice hours after midnight on December 18, 2018 and demands the $126.5 million Parent Termination Fee.",
+            "effect": "Ends the $1.37 billion acquisition immediately without advance warning.",
+            "source_refs": [
+              "rac-ma-2018",
+              "rac-delch-2019"
+            ]
+          },
+          {
+            "id": "chancery-ruling-and-settlement",
+            "actor": "Delaware Court of Chancery",
+            "clause_gate": "Strict construction of express notice mechanics",
+            "move": "Rejects Vintage's claim that joint FTC filings impliedly satisfied or waived written extension notice, upholds termination, and reserves the $126.5 million fee dispute.",
+            "effect": "Parties settle the reserved $126.5 million reverse-break-fee claim on April 22, 2019 for $92.5 million in cash.",
+            "source_refs": [
+              "rac-delch-2019",
+              "rac-settle-2019"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Extension & break-fee exposure",
+          "before_label": "Expected FTC extension",
+          "after_label": "Missed Dec. 17, 2018 notice",
+          "closed_label": "With L1 automatic extension",
+          "rows": [
+            {
+              "label": "End-Date extension to March 17, 2019",
+              "before_text": "Available by unilateral written notice",
+              "after_text": "Forfeited at 11:59 p.m. ET Dec. 17",
+              "closed_text": "Self-executing without notice",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Parent Termination Fee ($126.5M cap)",
+              "before_text": "$0 while regulatory runway open",
+              "after_text": "$126.5M claimed ($92.5M cash settlement)",
+              "closed_text": "$0 (missed-notice termination avoided)",
+              "before_weight": 0,
+              "after_weight": 73.12,
+              "closed_weight": 0,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Bar weight (73.12%) shows the $92.5M cash settlement relative to the $126.5M contractual Parent Termination Fee under Section 8.03(c)(i) ($92.5M / $126.5M = 73.12%). Chancery reserved the fee question before settlement.",
+          "source_refs": [
+            "rac-ma-2018",
+            "rac-delch-2019",
+            "rac-settle-2019"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2018-06-17"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2018-06-17"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2018-12-18"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-06-19"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2018-12-21"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2019-03-14"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2019-04-22"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-06-17"
+          },
+          "description": "Rent-A-Center, Inc. and Vintage Rodeo Parent, LLC execute the $1.37 billion ($15.00/share) Agreement and Plan of Merger (filed June 19, 2018).",
+          "source_refs": [
+            "rac-ma-2018"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-12-18"
+          },
+          "description": "Hours after the 11:59 p.m. ET December 17, 2018 End Date passes without a written extension election, Rent-A-Center delivers written termination notice and demands the $126.5 million Parent Termination Fee.",
+          "source_refs": [
+            "rac-ma-2018",
+            "rac-delch-2019"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-03-14"
+          },
+          "description": "Vice Chancellor Glasscock upholds Rent-A-Center's termination under Section 8.01(b)(i) while reserving whether the $126.5 million reverse termination fee is enforceable under the implied covenant.",
+          "source_refs": [
+            "rac-delch-2019"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-04-22"
+          },
+          "description": "Vintage and Rent-A-Center announce a global settlement under which Vintage pays $92.5 million in cash to resolve the $126.5 million fee claim.",
+          "source_refs": [
+            "rac-settle-2019"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-16",
+      "published_date": "2026-12-16",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Acquirer relying on regulatory extension periods and capped fee risk",
+      "moving_party": "Target company exercising an immediate post-deadline walk-right and reverse break fee demand",
+      "protection_summary": "Preservation of regulatory closing runway through March/June 2019 without administrative forfeiture.",
+      "protection_basis": "Section 8.01(b)(i) End-Date extension provisos and Section 6.03 regulatory cooperation covenants.",
+      "holder_exposure": "Failing to deliver a standalone Section 9.02 written extension notice at or before 11:59 p.m. ET forfeited the $1.37 billion acquisition immediately and triggered a $126.5 million reverse-break-fee demand ($92.5 million cash settlement).",
+      "mover_optionality": "Target continued required FTC cooperation through 11:59 p.m. ET without duty to remind the buyer of the notice deadline, then terminated at daybreak and asserted the $126.5 million fee.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Target board terminating immediately once 11:59 p.m. ET passed without written extension notice.",
+        "source_refs": [
+          "rac-ma-2018",
+          "rac-delch-2019"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Opens immediately at 12:00 a.m. ET after an unextended End Date expires.",
+        "source_refs": [
+          "rac-ma-2018",
+          "rac-delch-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Unambiguous requirement in § 8.01(b)(i) to elect extension 'by delivering written notice ... at or prior to 11:59 p.m., Eastern time'.",
+        "source_refs": [
+          "rac-ma-2018",
+          "rac-delch-2019"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Chancery held target had zero contractual or good-faith duty to warn buyer of its intent to terminate if buyer forgot to extend.",
+        "source_refs": [
+          "rac-delch-2019"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Termination upheld March 14, 2019; fee dispute settled for $92.5 million April 22, 2019.",
+        "source_refs": [
+          "rac-delch-2019",
+          "rac-settle-2019"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Forfeiture of the $1.37 billion deal plus $92.5 million cash settlement on the $126.5 million fee claim.",
+        "source_refs": [
+          "rac-delch-2019",
+          "rac-settle-2019"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Either party could extend the merger deadline by delivering a written election by 11:59 p.m. ET while antitrust review remained pending; when neither party sent formal notice, Rent-A-Center terminated the merger the next morning and asserted a $126.5 million reverse break fee.",
+      "margin_note": {
+        "text": "Vice Chancellor Glasscock upheld the termination while questioning whether the $126.5M fee was intended to apply when the buyer wanted to extend; the parties settled for $92.5M.",
+        "source_ref": "rac-delch-2019"
+      }
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "rac-ma-2018",
+      "locator": "Section 8.01(b)(i), Termination (p. 57)",
+      "text": "(i) upon written notice to the other party, whether before or after receipt of the Company Stockholder Approval, if the Merger shall not have been consummated by 11:59 p.m., Eastern Time, on December 17, 2018 (such date, as it may be extended, the “End Date”); provided, however, that if the Effective Time has not occurred by the End Date, but on the End Date any of the conditions set forth in Section 7.01(b) or Section 7.01(c) shall not have been satisfied, either Parent or the Company may elect (by delivering written notice to the other party at or prior to 11:59 p.m., Eastern time, on December 17, 2018) to extend the End Date to March 17, 2019...",
+      "treatment": "verbatim"
+    },
+    {
+      "source_ref": "rac-ma-2018",
+      "locator": "Section 8.03(c)(i), Parent Termination Fee (p. 60)",
+      "text": "(c) Parent Termination Fee. Parent shall pay, or cause to be paid, to the Company a fee equal to $126,500,000 (such fee, the “Parent Termination Fee”) if (i) the Agreement is terminated pursuant to Section 8.01(b)(i) and the conditions set forth Section 7.01(b) shall not have been satisfied...",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Delaware courts strictly enforce express written notice deadlines for End-Date extensions even amidst active joint regulatory filings, while separately scrutinizing whether a reverse break fee triggered by End-Date termination applies to an unintended notice lapse (resulting here in a mixed ruling: termination upheld, fee reserved and settled for $92.5 million).",
+    "strongest_counterargument": "Vintage argued that joint FTC timing agreements and financial submissions projecting a Q1 2019 closing constituted functional written notice or equitably estopped Rent-A-Center from terminating without warning.",
+    "response": "Vice Chancellor Glasscock held that sophisticated parties bargained for an explicit written election under Sections 8.01(b)(i) and 9.02 rather than constructive notice from ordinary regulatory compliance, and that Rent-A-Center had no duty to warn its counterparty to exercise an option.",
+    "outcome": "mixed",
+    "source_refs": [
+      "rac-ma-2018",
+      "rac-delch-2019",
+      "rac-settle-2019"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-16",
+    "jurisdiction_and_vintage": "Delaware M&A contract law (2018 Merger Agreement; March 2019 Court of Chancery decision).",
+    "reviewed_sources": [
+      {
+        "id": "rac-ma-2018",
+        "kind": "agreement",
+        "title": "Agreement and Plan of Merger by and among Vintage Rodeo Parent, LLC, Vintage Rodeo Acquisition, Inc., and Rent-A-Center, Inc.",
+        "publisher": "SEC EDGAR (Rent-A-Center, Inc. Form 8-K Ex. 2.1)",
+        "citation": "2018 Merger Agreement (dated June 17, 2018)",
+        "pin_cite": "§ 7.01(b)-(c), § 8.01(b)(i), § 8.03(c)(i) & § 9.02",
+        "url": "https://www.sec.gov/Archives/edgar/data/933036/000119312518196337/d407444dex21.htm",
+        "retrieved_date": "2026-12-14",
+        "version": "Executed June 17, 2018 (filed June 19, 2018)",
+        "sha256": "9a1c9f3ded4450daac2ffadeef76f23dd18fd43836d9136c16777daaf87b6253",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "rac-delch-2019",
+        "kind": "opinion",
+        "title": "Vintage Rodeo Parent, LLC v. Rent-A-Center, Inc.",
+        "publisher": "Delaware Judicial Branch (Court of Chancery)",
+        "citation": "C.A. No. 2018-0927-SG, 2019 WL 1223026 (Del. Ch. Mar. 14, 2019)",
+        "pin_cite": "pp. 35-58 (validating termination) & pp. 65-68 (reserving $126.5M fee issue)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=287110",
+        "retrieved_date": "2026-12-16",
+        "version": "Decided Mar. 14, 2019",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "rac-settle-2019",
+        "kind": "filing",
+        "title": "Rent-A-Center, Inc. Form 8-K Exhibit 99.1 ($92.5 Million Litigation Settlement Announcement)",
+        "publisher": "SEC EDGAR (Rent-A-Center, Inc.)",
+        "citation": "Form 8-K Ex. 99.1 (filed Apr. 22, 2019)",
+        "pin_cite": "$92.5M cash settlement of C.A. No. 2018-0927-SG",
+        "url": "https://www.sec.gov/Archives/edgar/data/933036/000119312519116716/d734946dex991.htm",
+        "retrieved_date": "2026-12-16",
+        "version": "Filed Apr. 22, 2019",
+        "redistribution": "permitted"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential FTC Second Request timing agreements and April 2019 private settlement agreement text."
+    ],
+    "non_claims": [
+      "The Court of Chancery did not enter a judicial judgment awarding the $126.5 million Parent Termination Fee; it upheld termination under Section 8.01(b)(i), ordered supplemental implied-covenant briefing on Section 8.03(c)(i), and the parties subsequently settled for $92.5 million."
+    ]
+  },
+  "detection_prompt": "Inspect the End-Date / Outside-Date termination clause, extension provisos, Section 9.02 Notices rules, and the Reverse Termination Fee trigger. Check whether regulatory extensions require an affirmative written election by a timestamp rather than extending automatically while antitrust approval is the sole open condition, and whether an omitted extension notice can trigger a reverse termination fee.",
+  "related_advisories": [
+    "LVE-2026-0010",
+    "LVE-2026-0018"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

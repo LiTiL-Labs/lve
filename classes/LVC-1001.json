@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1001",
+  "revision": 1,
+  "pin": "LVC-1001@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1001@1",
+  "title": "Material assets transferred outside the guarantee group",
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [
+    "LVC-101"
+  ],
+  "related": [
+    "LVC-1002@1",
+    "LVC-1003@1"
+  ],
+  "mechanism": "Chained investment, disposition, or restricted-payment permissions move revenue-producing intellectual property or operating assets from loan parties into a non-guarantor restricted subsidiary or an unrestricted subsidiary outside the collateral package.",
+  "detection_focus": "Trace every investment basket into non-guarantor restricted subsidiaries alongside pass-through reinvestment clauses, unrestricted-subsidiary designation rules, and automatic lien-release triggers.",
+  "defeating_conditions": [
+    "An overriding restriction barring direct or indirect transfers or exclusive licenses of material assets outside the loan-party guarantee perimeter.",
+    "Unanimous or affected-lender consent protection preventing a simple majority from waiving the asset-transfer restriction."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Direct unrestricted-subsidiary transfers",
+      "requirement": "Block direct transfers of material IP to unrestricted subsidiaries.",
+      "criteria": [
+        "Defines Material Intellectual Property objectively across revenue or operations.",
+        "Prohibits direct contributions, sales, or distributions of Material Intellectual Property from Loan Parties to Unrestricted Subsidiaries."
+      ],
+      "rider": "No Loan Party shall transfer, assign, or contribute Material Intellectual Property to any Unrestricted Subsidiary.",
+      "residual_risk": "Leaves open two-step conduit transfers routed through a Restricted Subsidiary that is not a Guarantor, as well as exclusive intercompany licenses."
+    },
+    "L2": {
+      "title": "Indirect conduit transfers and exclusive licenses",
+      "requirement": "Extend L1 to cover indirect transfers, non-guarantor restricted subsidiaries, exclusive licenses, and designation reclassification.",
+      "criteria": [
+        "Satisfies L1 and extends the prohibition to any Subsidiary that is not a Guarantor.",
+        "Covers exclusive licenses and any series of related Investments, Dispositions, Restricted Payments, or designations.",
+        "Expressly overrides all other negative-covenant baskets."
+      ],
+      "rider": "No Loan Party shall, directly or indirectly, transfer Material Intellectual Property to any Subsidiary that is not a Guarantor, grant such Subsidiary an exclusive license of Material Intellectual Property, or designate any Subsidiary holding Material Intellectual Property as an Unrestricted Subsidiary. This restriction applies to any series of related transactions and prevails over every investment, disposition, restricted payment, and reclassification permission in the Loan Documents.",
+      "residual_risk": "Non-IP operating assets remain transferable up to basket caps, and a Required-Lender majority can waive the blocker unless L3 entrenchment applies."
+    },
+    "L3": {
+      "title": "All-material-asset perimeter and sacred-right entrenchment",
+      "requirement": "Extend L2 to all material assets and require each affected lender's consent to amend or waive the blocker.",
+      "criteria": [
+        "Satisfies L1 and L2 across all Material Assets rather than IP alone.",
+        "Prohibits any amendment, waiver, or consent modifying the restriction or its voting threshold without each affected Lender's written consent."
+      ],
+      "rider": "No Loan Party shall, directly or indirectly, transfer any Material Asset to a Subsidiary that is not a Guarantor, grant such Subsidiary an exclusive license of any Material Asset, or designate a Subsidiary holding any Material Asset as an Unrestricted Subsidiary. The foregoing applies to any series of related transactions and prevails over all contrary permissions in the Loan Documents. No amendment, waiver, or consent that limits this restriction or alters its consent requirement shall become effective without the written consent of each affected Lender.",
+      "residual_risk": "Restricts future borrower joint-venture and foreign-subsidiary structuring unless specific commercial carve-outs are scheduled at signing."
+    }
+  }
+}

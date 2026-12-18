@@ -1,0 +1,459 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0015",
+  "revision": 1,
+  "pin": "LVE-2026-0015@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0015",
+  "json_url": "https://lve.litil.ai/LVE-2026-0015.json",
+  "legacy_aliases": [],
+  "title": "The Revlon \"Sham Revolver\" Drop-Down",
+  "historical_tag": "(Revlon BrandCo, 2020)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1015@1",
+    "LVC-1001@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Revlon Consumer Products Corp. Term Loan Credit Agreement (Sept. 7, 2016) & May 2020 BrandCo Amendment Facilities",
+  "proposition": "Defining 'Required Lenders' to combine outstanding Term Loans with active Revolving Commitments alongside Section 2.25 incremental revolving capacity allowed the borrower and participating lenders to expand the voting denominator ahead of a covenant amendment authorizing brand-IP transfers to non-guarantor BrandCo subsidiaries.",
+  "mechanics": [
+    "Article I of the 2016 Term Loan Credit Agreement defines 'Required Lenders' as holders of more than 50% of the sum of unpaid Term Loans plus Revolving Commitments then in effect, while Section 2.25 permits establishing or increasing Incremental Revolving Commitments without existing term-lender consent.",
+    "As recited from the adversary complaint in Judge David S. Jones's February 24, 2023 amended opinion, adding $65 million of revolving commitments ($63.5 million drawn) reduced opposing 2016 Term Loan lenders from an estimated 51.5% majority to 49.9% of the combined voting pool.",
+    "With Required-Lender control above 50%, the May 2020 amendments expanded Section 7.5 and Section 7.7 permissions (structured by the transaction parties to stay below Section 10.1(a)(C)'s all-lender threshold for releasing 'all or substantially all of the Collateral'), assigned major cosmetic trademarks to non-guarantor BrandCo entities, licensed the IP back for royalties, and rolled participating 2016 loans into senior BrandCo tranches.",
+    "After Revlon entered Chapter 11 in June 2022, the U.S. Bankruptcy Court for the Southern District of New York dismissed dissenting lenders' debtor and equitable unwind claims on standing grounds as derivative estate property without adjudicating whether the 2020 vote or IP transfers breached the 2016 Credit Agreement."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "revlon-revolving-vote-dilution",
+        "mode": "contract",
+        "class_pin": "LVC-1015@1",
+        "profile_index": 0,
+        "basis": "alleged",
+        "scenario_title": "New revolving commitments shift the Required Lender vote below a blocking majority",
+        "premise": "Under Revlon's 2016 Term Loan Credit Agreement, 'Required Lenders' combined unpaid Term Loans with 'Revolving Commitments then in effect', while Section 2.25 permitted Incremental Revolving Commitments without existing term-lender consent.",
+        "source_refs": [
+          "revlon-ca-2016",
+          "revlon-aimco-2023"
+        ],
+        "record_outcome": "As recited from the complaint in Judge David S. Jones's February 24, 2023 amended dismissal opinion, adding $65 million of revolving commitments ($63.5 million drawn) reduced opposing term lenders from an estimated 51.5% majority to 49.9%, enabling the May 2020 BrandCo amendment; post-petition equitable unwind claims were dismissed on bankruptcy standing grounds without adjudicating contract compliance.",
+        "steps": [
+          {
+            "id": "term-lender-opposition",
+            "actor": "Opposing 2016 Term Loan lenders",
+            "clause_gate": "Section 10.1 Required-Lender (>50%) threshold",
+            "move": "Organize an estimated 51.5% of the ~$1.8 billion 2016 Term Loan facility to block an IP-stripping amendment.",
+            "effect": "Holds an apparent majority sufficient to defeat a standalone term-loan vote.",
+            "source_refs": [
+              "revlon-ca-2016",
+              "revlon-aimco-2023"
+            ]
+          },
+          {
+            "id": "revolving-commitment-injection",
+            "actor": "Borrower & participating BrandCo lenders",
+            "clause_gate": "Section 2.25 Incremental Revolving Commitments + 'Required Lenders'",
+            "move": "Establish $65 million of new revolving commitments ($63.5 million drawn) held by consenting lenders and count them inside the single Required-Lender denominator.",
+            "effect": "Dilutes the opposing coalition from an alleged 51.5% to 49.9%, flipping Required-Lender control above 50%.",
+            "source_refs": [
+              "revlon-ca-2016",
+              "revlon-aimco-2023"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Excluding obligations issued 'in contemplation of' an amendment at L1 invites factual disputes over liquidity purpose and unfunded commitments unless a bright-line 90-day lookback covers funded and unfunded revolving commitments."
+              },
+              "how_stopped": "L2 excludes any incremental loans or funded or unfunded revolving commitments created within 90 days before a solicitation (or in a related series) from both numerator and denominator."
+            }
+          },
+          {
+            "id": "brandco-amendment-and-dismissal",
+            "actor": "New Required-Lender majority & Bankruptcy Court",
+            "clause_gate": "Section 10.1 amendment & post-petition standing review",
+            "move": "Approve the May 2020 BrandCo amendments and roll-up; after Revlon's 2022 Chapter 11 filing, dissenting lenders sue for equitable unwind in Adv. Pro. No. 22-01167.",
+            "effect": "Bankruptcy Court dismisses debtor and equitable claims on February 14/24, 2023 as derivative estate claims without reaching the underlying contract merits.",
+            "source_refs": [
+              "revlon-aimco-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Alleged Required-Lender share",
+          "before_label": "Before $65M revolver",
+          "after_label": "After $65M revolver",
+          "closed_label": "With L2 90-day exclusion",
+          "rows": [
+            {
+              "label": "Alleged opposing lender voting share",
+              "before_text": "51.5% (blocking majority)",
+              "after_text": "49.9% (diluted below 50%)",
+              "closed_text": "51.5% (revolver excluded)",
+              "before_weight": 51.5,
+              "after_weight": 49.9,
+              "closed_weight": 51.5,
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Consenting BrandCo coalition share",
+              "before_text": "48.5% (short of Required Lenders)",
+              "after_text": "50.1% (amendment passes)",
+              "closed_text": "48.5% (amendment fails)",
+              "before_weight": 48.5,
+              "after_weight": 50.1,
+              "closed_weight": 48.5,
+              "polarity": "mover-gain"
+            }
+          ],
+          "footnote": "Percentages (51.5% to 49.9% opposing share upon adding $65M of revolving commitments) reflect complaint estimates recited in AIMCO CLO 10 Ltd. v. Revlon, Inc., Adv. Pro. No. 22-01167 (Bankr. S.D.N.Y. Feb. 24, 2023), pp. 11-16, not trial findings.",
+          "source_refs": [
+            "revlon-aimco-2023"
+          ]
+        }
+      },
+      {
+        "id": "revlon-brandco-ip-transfer",
+        "mode": "contract",
+        "class_pin": "LVC-1001@1",
+        "profile_index": 0,
+        "basis": "alleged",
+        "scenario_title": "Amended investment and disposition gates move brand IP into non-guarantor BrandCos",
+        "premise": "Once Required-Lender control shifted, the May 2020 amendments expanded Section 7.5 and Section 7.7 capacity to move core cosmetic trademarks (including Elizabeth Arden and American Crew) into non-guarantor BrandCo subsidiaries and license them back for royalties.",
+        "source_refs": [
+          "revlon-ca-2016",
+          "revlon-gca-2016",
+          "revlon-aimco-2023"
+        ],
+        "record_outcome": "BrandCo lenders received first/second/third-lien claims against the transferred IP entities and royalty licenses ahead of nonparticipating 2016 Term Loan holders; equitable unwind claims were dismissed in Chapter 11 on standing grounds.",
+        "steps": [
+          {
+            "id": "amend-ip-baskets",
+            "actor": "Borrower & consenting Required Lenders",
+            "clause_gate": "Sections 7.5, 7.7 & 10.1(a)(C) partial-collateral release",
+            "move": "Amend negative covenants to authorize contribution of specified brand intellectual property to non-guarantor BrandCo subsidiaries (falling short of 'all or substantially all' Collateral under Section 10.1(a)(C)).",
+            "effect": "Releases 2016 Term Loan liens on the transferred brand IP upon transfer outside the Guarantor group.",
+            "source_refs": [
+              "revlon-ca-2016",
+              "revlon-gca-2016",
+              "revlon-aimco-2023"
+            ]
+          },
+          {
+            "id": "ip-transfer-and-license",
+            "actor": "Operating loan parties & BrandCo SPVs",
+            "clause_gate": "IP assignment & royalty license-back",
+            "move": "Assign the trademarks to BrandCo entities and execute royalty-bearing licenses back to Revlon's operating group to secure new money and rolled-up BrandCo facilities.",
+            "effect": "Diverts structurally senior IP collateral and royalty claims away from nonparticipating 2016 Term Lenders.",
+            "source_refs": [
+              "revlon-aimco-2023"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "An L1 blocker restricted to Unrestricted Subsidiaries fails if BrandCo entities are structured as non-guarantor Restricted Subsidiaries or amended by simple majority.",
+                "L2": "An L2 blocker covering non-guarantor conduits and exclusive licenses stops unilateral basket transfers, yet a >50% majority can still delete that covenant unless entrenched as an affected-lender sacred right."
+              },
+              "how_stopped": "L3 bars direct or indirect transfers of Material Assets outside Loan Parties and entrenches that restriction under an each-affected-lender consent threshold."
+            }
+          },
+          {
+            "id": "rollup-priority-stack",
+            "actor": "Participating BrandCo lenders",
+            "clause_gate": "New BrandCo senior secured facilities",
+            "move": "Fund new money and roll up existing 2016 Term Loans into tranches secured directly by the BrandCo IP and intercompany royalty obligations.",
+            "effect": "Nonparticipating 2016 Term Lenders lose direct collateral recourse to the transferred brand IP.",
+            "source_refs": [
+              "revlon-aimco-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Transferred BrandCo IP recourse",
+          "before_label": "2016 baseline",
+          "after_label": "After May 2020 BrandCo",
+          "closed_label": "With L3 sacred-right IP lock",
+          "rows": [
+            {
+              "label": "Threshold to release transferred brand IP",
+              "before_text": "Assumed protected collateral",
+              "after_text": ">50% Required Lenders (partial release)",
+              "closed_text": "Each affected lender written consent",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Direct lien on BrandCo trademarks",
+              "before_text": "Shared across 2016 Term Loans",
+              "after_text": "Pledged to BrandCo tranches",
+              "closed_text": "Retained inside Loan Party group",
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Section 10.1(a)(C) of the 2016 Credit Agreement required all-lender consent only to release 'all or substantially all of the Collateral' (except as permitted under Section 7.4 or 7.5).",
+          "source_refs": [
+            "revlon-ca-2016",
+            "revlon-aimco-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2016-09-07"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2016-09-07"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2020-05"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2020-05"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2022-10-31"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2023-02-24"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Contractually open in unpatched forms"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2016-09-07"
+          },
+          "description": "Revlon Consumer Products Corp. executes the $1.8 billion 2016 Term Loan Credit Agreement and Guarantee and Collateral Agreement (filed Sept. 9, 2016).",
+          "source_refs": [
+            "revlon-ca-2016",
+            "revlon-gca-2016"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2020-05"
+          },
+          "description": "Revlon establishes incremental revolving commitments, executes the May 2020 BrandCo amendments, assigns brand IP to BrandCo subsidiaries with royalty license-backs, and rolls participating term loans into BrandCo facilities.",
+          "source_refs": [
+            "revlon-aimco-2023"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-10-31"
+          },
+          "description": "Excluded 2016 Term Loan lenders file Adversary Proceeding No. 22-01167 in Revlon's S.D.N.Y. Chapter 11 case seeking equitable unwind and breach remedies.",
+          "source_refs": [
+            "revlon-aimco-2023"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-02-24"
+          },
+          "description": "Bankruptcy Judge David S. Jones issues the Decision and Order (initial Feb. 14, 2023; amended Feb. 24, 2023) dismissing all claims against debtor defendants and all equitable unwind claims for lack of individual creditor standing.",
+          "source_refs": [
+            "revlon-aimco-2023"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-16",
+      "published_date": "2026-12-16",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Nonparticipating 2016 Term Loan lenders",
+      "moving_party": "Borrower and participating BrandCo lender coalition",
+      "protection_summary": "Majority blocking vote on covenant amendments and first-lien recourse to core cosmetic brand intellectual property.",
+      "protection_basis": "Section 10.1 Required-Lender voting rules, Section 7.5 / 7.7 negative covenants, and the 2016 Guarantee and Collateral Agreement.",
+      "holder_exposure": "Adding revolving commitments into a combined Required-Lender denominator diluted an alleged >50% blocking position, enabling majority amendments that moved valuable brand IP into non-guarantor BrandCo subsidiaries.",
+      "mover_optionality": "Used open incremental revolving capacity to reach Required-Lender approval, financed fresh liquidity against ring-fenced BrandCo IP royalties, and defeated post-petition equitable unwind suits on estate-standing grounds.",
+      "who": {
+        "value": "coalition",
+        "detail": "Borrower plus participating lenders supplying revolving commitments and BrandCo financing.",
+        "source_refs": [
+          "revlon-ca-2016",
+          "revlon-aimco-2023"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires Section 2.25 incremental capacity and >50% combined Required-Lender consent under Section 10.1.",
+        "source_refs": [
+          "revlon-ca-2016"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Combined Term + Revolving Commitment formula in 'Required Lenders' paired with partial-collateral release scope in Section 10.1(a)(C).",
+        "source_refs": [
+          "revlon-ca-2016"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Incremental revolving commitments and majority consent assembled without prior minority approval.",
+        "source_refs": [
+          "revlon-ca-2016",
+          "revlon-aimco-2023"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Post-petition equitable unwind claims dismissed on derivative standing grounds in Adv. Pro. No. 22-01167 (Feb. 2023).",
+        "source_refs": [
+          "revlon-aimco-2023"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Amendment blocking majority and underlying first-lien brand IP collateral recourse.",
+        "source_refs": [
+          "revlon-ca-2016",
+          "revlon-aimco-2023"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "A borrower and participating lenders can flip an amendment vote by adding incremental revolving commitments into a combined Required-Lender denominator ahead of a consent solicitation, overcoming a standalone term-loan majority to move brand IP outside the guarantor group.",
+      "margin_note": {
+        "text": "Judge David S. Jones dismissed dissenting lenders' debtor and equitable claims on standing grounds without reaching contract compliance.",
+        "source_ref": "revlon-aimco-2023"
+      }
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "revlon-ca-2016",
+      "locator": "Section 1.1, Definition of 'Required Lenders' (p. 51)",
+      "text": "“Required Lenders”: at any time, the holders of more than 50% of (a) until the Closing Date, the Commitments then in effect and (b) thereafter, the sum of (i) the aggregate unpaid principal amount of the Term Loans then outstanding, (ii) the Revolving Commitments then in effect, if any, or, if the Revolving Commitments have been terminated, the Revolving Extensions of Credit then outstanding, and (iii) the Extended Revolving Commitments then in effect...",
+      "treatment": "verbatim"
+    },
+    {
+      "source_ref": "revlon-ca-2016",
+      "locator": "Section 10.1(a)(C), Amendments and Waivers (p. 157)",
+      "text": "(C) reduce any percentage specified in the definition of Required Lenders, consent to the assignment or transfer by the Borrower of any of its rights and obligations under this Agreement and the other Loan Documents (except as provided in Section 7.4(j)), release all or substantially all of the Collateral or release all or substantially all of the Guarantors from their obligations under the Guarantee and Collateral Agreement, in each case without the written consent of all Lenders (except as expressly permitted hereby (including pursuant to Section 7.4 or 7.5) or by any Security Document)...",
+      "treatment": "verbatim"
+    },
+    {
+      "source_ref": "revlon-aimco-2023",
+      "locator": "Amended Decision and Order, pp. 11-16 & 37-39",
+      "text": "Reciting complaint allegations that adding $65 million of revolving commitments ($63.5 million drawn) reduced opposing lenders from roughly 51.5% to 49.9% ahead of the May 2020 BrandCo IP transfer, Judge Jones dismissed all claims against debtor defendants and all equitable unwind claims because generalized collateral-stripping injuries belonged to the bankruptcy estate rather than individual lenders, while requesting supplemental submissions on remaining non-debtor claims.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Including newly established Incremental Revolving Commitments inside a facility-wide Required-Lender vote lets a borrower and participating coalition dilute an opposing term-loan majority and approve partial-collateral IP drop-downs, while subsequent Chapter 11 filings cut off individual equitable unwind remedies.",
+    "strongest_counterargument": "Dissenting lenders argued the $65 million revolving commitments lacked bona fide commercial purpose, functioned solely as vote-buying in breach of the implied covenant and credit agreement, and warranted equitable rescission of the BrandCo liens.",
+    "response": "Because the dispute reached judgment after Revlon's Chapter 11 petition, Judge Jones dismissed all debtor claims and equitable unwind demands on bankruptcy standing grounds without validating the contract merits, leaving excluded lenders exposed to pre-confirmation settlement dynamics.",
+    "outcome": "procedural",
+    "source_refs": [
+      "revlon-ca-2016",
+      "revlon-aimco-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-16",
+    "jurisdiction_and_vintage": "New York contract law (2016 Term Loan Credit Agreement) and federal Chapter 11 bankruptcy standing law (Bankr. S.D.N.Y. February 2023).",
+    "reviewed_sources": [
+      {
+        "id": "revlon-ca-2016",
+        "kind": "agreement",
+        "title": "Revlon Consumer Products Corp. Term Loan Credit Agreement",
+        "publisher": "SEC EDGAR (Revlon, Inc. Form 8-K Ex. 10.1)",
+        "citation": "2016 Term Loan Credit Agreement (dated Sept. 7, 2016)",
+        "pin_cite": "§ 1.1 ('Required Lenders'), § 2.25, § 7.5, § 7.7, § 7.10 & § 10.1",
+        "url": "https://www.sec.gov/Archives/edgar/data/887921/000156761916002919/s001409x1_ex10-1.htm",
+        "retrieved_date": "2026-12-14",
+        "version": "Executed Sept. 7, 2016 (filed Sept. 9, 2016)",
+        "sha256": "04b65c129b99a3ff3dfff6ab5b3582d3ff71c6e2976e0ae712431467bbeb201b",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "revlon-gca-2016",
+        "kind": "agreement",
+        "title": "Revlon Term Loan Guarantee and Collateral Agreement",
+        "publisher": "SEC EDGAR (Revlon, Inc. Form 8-K Ex. 10.3)",
+        "citation": "2016 Guarantee and Collateral Agreement (dated Sept. 7, 2016)",
+        "pin_cite": "§ 6.6 & § 8.15 release mechanics",
+        "url": "https://www.sec.gov/Archives/edgar/data/887921/000156761916002919/s001409x1_ex10-3.htm",
+        "retrieved_date": "2026-12-14",
+        "version": "Executed Sept. 7, 2016 (filed Sept. 9, 2016)",
+        "sha256": "9bb09293f9f99dcc182e1e1c39a22237e07dfe46523e2bdf1372f94ca4d06cb4",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "revlon-ica-2019",
+        "kind": "agreement",
+        "title": "First Lien Pari Passu Intercreditor Agreement",
+        "publisher": "SEC EDGAR (Revlon, Inc. Q2 2019 Form 10-Q Ex. 10.4)",
+        "citation": "2019 First Lien Pari Passu Intercreditor Agreement",
+        "pin_cite": "pari passu collateral priority & enforcement provisions",
+        "url": "https://www.sec.gov/Archives/edgar/data/887921/000088792119000014/rev-q2201910xqxex104xfirst.htm",
+        "retrieved_date": "2026-12-14",
+        "version": "Filed Aug. 8, 2019",
+        "sha256": "f109cfac844a25ee45e95597570c954783a51b1a772a105e8767716bb4d2884b",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "revlon-aimco-2023",
+        "kind": "opinion",
+        "title": "AIMCO CLO 10 Ltd. v. Revlon, Inc. (Amended Decision and Order)",
+        "publisher": "U.S. Government Publishing Office (GovInfo / Bankr. S.D.N.Y.)",
+        "citation": "Adv. Pro. No. 22-01167 (DSJ), Case No. 22-10760 (Bankr. S.D.N.Y. Feb. 24, 2023)",
+        "pin_cite": "pp. 11-16, 37-39",
+        "url": "https://www.govinfo.gov/content/pkg/USCOURTS-nysb-1_22-ap-01167/pdf/USCOURTS-nysb-1_22-ap-01167-1.pdf",
+        "retrieved_date": "2026-12-16",
+        "version": "Amended Decision Feb. 24, 2023 (initial Feb. 14, 2023)",
+        "redistribution": "permitted"
+      }
+    ],
+    "assumptions": [
+      "Voting-percentage shifts (51.5% to 49.9%) reflect complaint estimates recited as background in the Bankruptcy Court's Rule 12 dismissal ruling."
+    ],
+    "documents_not_reviewed": [
+      "Unfiled confidential schedules and individual lender assignment ledgers from the May 2020 BrandCo closing."
+    ],
+    "non_claims": [
+      "The February 2023 dismissal ruling did not determine that the May 2020 revolving commitments, amendment vote, collateral releases, or BrandCo exchanges complied with the 2016 Term Loan Credit Agreement.",
+      "This advisory addresses intellectual-property assignments and royalty license-back structures rather than real-property sale-leasebacks."
+    ]
+  },
+  "detection_prompt": "Inspect the definition of 'Required Lenders', the Incremental Facility section, negative covenants on Investments and Dispositions, and the sacred-rights collateral-release clause. Check whether newly created funded or unfunded Revolving Commitments vote in the same Required-Lender denominator as existing Term Loans without a contemplation or 90-day lookback exclusion, and whether partial IP transfers fall below 'all or substantially all' collateral-release protection.",
+  "related_advisories": [
+    "LVE-2026-0006",
+    "LVE-2026-0009",
+    "LVE-2026-0017"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

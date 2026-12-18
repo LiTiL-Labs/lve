@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0006",
+  "revision": 1,
+  "pin": "LVE-2026-0006@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0006",
+  "json_url": "https://lve.litil.ai/LVE-2026-0006.json",
+  "legacy_aliases": [
+    "LVE-2017-0001",
+    "LVE-2016-0001"
+  ],
+  "title": "The J.Crew Trapdoor",
+  "historical_tag": "(J.Crew, 2016)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1001@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "J.Crew Group, Inc. Amended and Restated Credit Agreement (Term Loan B, Mar. 5, 2014)",
+  "proposition": "Chained investment baskets in Section 7.02 permitted loan parties to move 72.04% of domestic J.Crew brand intellectual property into a non-guarantor restricted subsidiary and immediately pass that interest onward into a newly designated unrestricted subsidiary free of senior term-loan liens.",
+  "mechanics": [
+    "Loan parties combine capped non-guarantor and general investment baskets in Sections 7.02(c)(iv) and 7.02(n) to transfer an undivided 72.04% interest in domestic trademarks ($250 million appraised value) into J.Crew Cayman, a Restricted Subsidiary that is not a Loan Party.",
+    "Section 7.02(t) permits any Restricted Subsidiary that is not a Loan Party to make unlimited onward investments financed with proceeds received from an investment under Sections 7.02(c)(iv), (i)(B), or (n).",
+    "J.Crew Cayman transfers the contributed intellectual property into newly formed Unrestricted Subsidiaries (J.Crew Brand, LLC and J.Crew Domestic Brand, LLC), releasing term-loan collateral liens automatically and allowing new priming exchange notes secured by the transferred brand."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "jcrew-two-step-conduit",
+        "mode": "contract",
+        "class_pin": "LVC-1001@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "The trademarks leave through a non-guarantor subsidiary conduit",
+        "premise": "The 2014 term loan agreement lets loan parties invest in non-guarantor restricted subsidiaries under fixed and ratio baskets, then lets a non-guarantor restricted subsidiary invest proceeds it receives into unrestricted subsidiaries without re-testing the parent cap.",
+        "source_refs": [
+          "jcrew-ca-2014",
+          "jcrew-10k-2019"
+        ],
+        "record_outcome": "J.Crew transferred an undivided 72.04% interest in its U.S. brand rights in December 2016. The 2017 exchange financing followed. The dispute over the investment covenant settled without a final merits ruling.",
+        "steps": [
+          {
+            "id": "step-1-non-guarantor",
+            "actor": "Loan-party borrower group",
+            "clause_gate": "Sections 7.02(c)(iv) & 7.02(n) investment baskets",
+            "move": "Contributes an undivided 72.04% interest in valued domestic trademarks ($250 million appraisal of $347 million total) to J.Crew Cayman, a non-guarantor restricted subsidiary.",
+            "effect": "The contribution fits inside combined general and non-guarantor restricted-subsidiary investment baskets.",
+            "source_refs": [
+              "jcrew-ca-2014",
+              "jcrew-10k-2019"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "An L1 blocker restricts direct transfers by a Loan Party to an Unrestricted Subsidiary. Here, Step 1 transfers the trademarks to J.Crew Cayman, a Restricted Subsidiary that is not a Guarantor."
+              },
+              "how_stopped": "L2 under LVC-1001@1 prohibits Loan Parties from directly or indirectly transferring Material Intellectual Property to any Subsidiary that is not a Guarantor, stopping the conduit at the first transfer."
+            }
+          },
+          {
+            "id": "step-2-unrestricted-pass-through",
+            "actor": "Non-guarantor restricted subsidiary",
+            "clause_gate": "Section 7.02(t) pass-through investment clause",
+            "move": "Passes that 72.04% trademark interest through to newly formed unrestricted BrandCo subsidiaries (J.Crew Brand, LLC and J.Crew Domestic Brand, LLC).",
+            "effect": "Automatic collateral release strips the term lenders' first lien from the transferred 72.04% trademark interest.",
+            "source_refs": [
+              "jcrew-ca-2014",
+              "jcrew-10k-2019"
+            ]
+          },
+          {
+            "id": "step-3-license-and-notes",
+            "actor": "Unrestricted BrandCo & operating borrower",
+            "clause_gate": "IP license agreement & structurally senior debt issuance",
+            "move": "Licenses the trademarks back to operating loan parties for $59 million in annual royalties and pledges those royalty streams to new exchange notes.",
+            "effect": "New noteholders capture structurally senior recourse to the brand royalties ahead of the 2014 term loan syndicate.",
+            "source_refs": [
+              "jcrew-10k-2019"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Specified domestic brand IP share",
+          "before_label": "Before Dec. 2016 transfer",
+          "after_label": "After two-step conduit",
+          "closed_label": "With L2 conduit blocker",
+          "rows": [
+            {
+              "label": "Domestic brand rights inside term-loan lien",
+              "before_text": "100.00% ($347M appraised)",
+              "after_text": "27.96% retained inside group",
+              "closed_text": "100.00% retained in loan parties",
+              "before_weight": 100,
+              "after_weight": 27.96,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Domestic brand rights in unrestricted SPVs",
+              "before_text": "0.00%",
+              "after_text": "72.04% ($250M transfer)",
+              "closed_text": "0.00% (conduit transfer barred)",
+              "before_weight": 0,
+              "after_weight": 72.04,
+              "closed_weight": 0,
+              "polarity": "mover-gain"
+            }
+          ],
+          "footnote": "Percentages reflect the undivided 72.04% interest in specified domestic J.Crew brand IP reported in J.Crew's FY 2018 Form 10-K ($250M / $347M), not a share of total enterprise value.",
+          "source_refs": [
+            "jcrew-10k-2019"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2014-03-05"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2014-03-05"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2016-12"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2016-12"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2017-02"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Settled via 2017 exchange tender and dismissal prior to merits judgment"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Resolved commercially in 2017 exchange; open in unblocked market forms"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2014-03-05"
+          },
+          "description": "Amended and Restated Credit Agreement executed with Section 7.02(t) non-loan-party pass-through basket.",
+          "source_refs": [
+            "jcrew-ca-2014"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2016-12"
+          },
+          "description": "J.Crew transferred 72.04% of domestic brand IP through J.Crew Cayman into Unrestricted Subsidiaries.",
+          "source_refs": [
+            "jcrew-10k-2019"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "month",
+            "value": "2017-02"
+          },
+          "description": "Declaratory lawsuit and lender counterclaims filed in New York Supreme Court (Index No. 650574/2017) prior to June-July 2017 exchange settlement.",
+          "source_refs": [
+            "jcrew-10k-2019"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-15",
+      "published_date": "2026-12-15",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "First-lien term loan lenders",
+      "moving_party": "The borrower and exchange noteholders",
+      "protection_summary": "First-priority security interest in core domestic brand trademarks.",
+      "protection_basis": "Amended and Restated Credit Agreement, Art. VII negative covenants and collateral-security grant.",
+      "holder_exposure": "Lenders expected core operating trademarks to remain inside the guarantor collateral pool unless unanimous collateral-release consent was obtained.",
+      "mover_optionality": "The borrower chained two capped baskets into Section 7.02(t)'s non-guarantor pass-through to move $250 million of IP into Unrestricted Subsidiaries and issue new IP-backed notes.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executed by borrower corporate transfer and valuation certificate without prior term-lender consent.",
+        "source_refs": [
+          "jcrew-ca-2014",
+          "jcrew-10k-2019"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Required available investment basket capacity ($150M + $100M) and absence of a specified Event of Default at designation.",
+        "source_refs": [
+          "jcrew-ca-2014",
+          "jcrew-10k-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 7.02(t) expressly authorized non-Loan-Party Restricted Subsidiaries to reinvest proceeds received under Sections 7.02(c)(iv) and 7.02(n).",
+        "source_refs": [
+          "jcrew-ca-2014"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "No advance lender notice or consent was required prior to completing the initial December 2016 IP drop-down.",
+        "source_refs": [
+          "jcrew-10k-2019"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Subsequent June-July 2017 exchange notes and lender consent solicitation retired the litigation and locked in the IP refinancing.",
+        "source_refs": [
+          "jcrew-10k-2019"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Collateral coverage over domestic brand rights and structural priority against newly issued IP-secured notes.",
+        "source_refs": [
+          "jcrew-10k-2019"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "J.Crew's term lenders held a first lien on its trademarks, yet J.Crew moved 72% of its U.S. brand ($250 million) out of their collateral pool without lender approval and borrowed new money against it.",
+      "margin_note": {
+        "text": "J.Crew Group, Inc. Form 10-K (FY ended Feb. 2, 2019) details the Dec. 2016 72.04% IP transfer and 2017 remaining transfer.",
+        "source_ref": "jcrew-10k-2019"
+      }
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "jcrew-ca-2014",
+      "locator": "Former § 7.02(t) · Extract from the 2017 amendment redline",
+      "text": "Investments made by any Restricted Subsidiary that is not a Loan Party to the extent such Investments are financed with the proceeds received by such Restricted Subsidiary from an Investment in such Restricted Subsidiary made pursuant to Sections 7.02(c)(iv), (i)(B) or (n)...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "any Restricted Subsidiary that is not a Loan Party",
+        "financed with the proceeds received",
+        "from an Investment in such Restricted Subsidiary",
+        "Sections 7.02(c)(iv), (i)(B) or (n)"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Capped investment baskets move the trademarks into J.Crew Cayman, a non-guarantor; § 7.02(t) then lets Cayman pass them to an Unrestricted SPV if the contributed IP itself counts as \"proceeds received.\""
+    }
+  ],
+  "interpretation": {
+    "position": "Absence of an overriding material-IP transfer restriction across non-guarantor restricted subsidiaries and unrestricted subsidiaries left the collateral pool open to a two-step drop-down.",
+    "strongest_counterargument": "Dissenting lenders contended that 'proceeds received' in Section 7.02(t) referred to cash proceeds rather than passing through contributed trademarks in kind, and that the transfer disposed of substantially all collateral requiring unanimous consent.",
+    "response": "Because the credit agreement lacked an explicit material-IP blocker, litigation leverage favored the company's July 2017 exchange settlement, prompting the market to adopt explicit L1-L3 J.Crew blockers.",
+    "outcome": "unresolved",
+    "source_refs": [
+      "jcrew-ca-2014",
+      "jcrew-10k-2019"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-15",
+    "jurisdiction_and_vintage": "New York governing law; evaluates the March 5, 2014 J.Crew Amended and Restated Credit Agreement prior to the July 2017 amendment and settlement.",
+    "reviewed_sources": [
+      {
+        "id": "jcrew-ca-2014",
+        "kind": "agreement",
+        "title": "J.Crew Group, Inc. Amended and Restated Credit Agreement",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 8-K Ex. 10.1 (Accession 0001564590-17-013589)",
+        "pin_cite": "§ 7.02(c)(iv), § 7.02(n), § 7.02(t)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1051251/000156459017013589/jcg-ex101_11.htm",
+        "retrieved_date": "2026-12-15",
+        "version": "Executed Mar. 5, 2014 (former § 7.02(t) reproduced as struck-through text in the 2017 amendment redline)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "jcrew-10k-2019",
+        "kind": "filing",
+        "title": "J.Crew Group, Inc. Annual Report on Form 10-K (FY 2018)",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 10-K (FY ended Feb. 2, 2019)",
+        "pin_cite": "IP transactions & Term Loan litigation summary",
+        "url": "https://www.sec.gov/Archives/edgar/data/1051251/000156459019008631/jcg-10k_20190202.htm",
+        "retrieved_date": "2026-12-15",
+        "version": "Filed Mar. 2019",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential third-party trademark valuation workpapers underlying the $250 million step-one transfer figure."
+    ],
+    "non_claims": [
+      "No final judicial merits ruling adjudicated whether Section 7.02(t)'s 'proceeds' phrasing covered an in-kind IP pass-through because the dispute settled through the 2017 tender and amendment.",
+      "Makes no finding regarding post-2017 J.Crew restructuring instruments."
+    ]
+  },
+  "detection_prompt": "Inspect the Credit Agreement's Investments covenant, Dispositions covenant, Unrestricted Subsidiary designation rules, and Amendment sacred rights. Trace whether a Loan Party can move Material IP or core operating assets into a non-Guarantor Restricted Subsidiary and pass those assets or proceeds into an Unrestricted Subsidiary, and determine whether closure meets LVC-1001@1 at L1, L2, or L3.",
+  "related_advisories": [
+    "LVE-2026-0007",
+    "LVE-2026-0008",
+    "LVE-2026-0009"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

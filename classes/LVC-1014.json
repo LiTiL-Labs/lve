@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1014",
+  "revision": 1,
+  "pin": "LVC-1014@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1014@1",
+  "title": "Majority amendment rights that conflict with individual payment protections",
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1003@1",
+    "LVC-1015@1"
+  ],
+  "mechanism": "An indenture contains an individual right-to-receive-payment and right-to-sue covenant alongside an amendment clause authorizing a majority of holders to make notes payable in securities or consideration other than stated or to impair enforcement suits.",
+  "detection_focus": "Compare the individual payment and suit section (often modeled on TIA Section 316(b)) line by line against the supplemental-indenture amendment list, majority holder definitions, and TIA qualification status.",
+  "defeating_conditions": [
+    "Changes to payment currency or form of consideration and any impairment of payment or enforcement suits require the written consent of each affected Holder.",
+    "Individual payment and suit protections expressly control over every inconsistent amendment clause and cannot be modified by majority vote."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Require affected-holder consent for payment-consideration changes",
+      "requirement": "Bar majority amendments from making any Note payable in money, securities, or other consideration different from that stated in the Note.",
+      "criteria": [
+        "Requires the written consent of each affected Holder to make a Note payable in money, securities, or other consideration different from that stated in the Note."
+      ],
+      "rider": "No amendment, supplement or waiver shall make a Note payable in money, securities or other consideration different from that specified in the Note without the written consent of each affected Holder.",
+      "residual_risk": "A separate majority-amendment subclause could still purport to restrict or condition a dissenting Holder's right to bring suit for overdue payment."
+    },
+    "L2": {
+      "title": "Protect individual payment receipt and enforcement suits",
+      "requirement": "Satisfy L1 and bar majority consents, exchange offers, or supplemental indentures from impairing an individual Holder's right to receive payment when due or sue for enforcement.",
+      "criteria": [
+        "Requires the written consent of each affected Holder to make a Note payable in money, securities, or other consideration different from that stated in the Note.",
+        "Protects each Holder's individual right to receive payment on stated due dates and institute enforcement suits against impairment by majority consent, exchange offer, or supplemental indenture."
+      ],
+      "rider": "No amendment, supplement or waiver shall make a Note payable in money, securities or other consideration different from that specified in the Note without the written consent of each affected Holder. Each Holder retains the individual right to receive payment when due and to institute suit for enforcement of that payment. No majority consent, exchange offer or supplemental indenture may impair either right without that Holder's written consent.",
+      "residual_risk": "Without explicit priority and threshold entrenchment, a majority could attempt to amend the consent threshold or rely on a competing amendment clause."
+    },
+    "L3": {
+      "title": "Establish express priority and entrench the affected-holder threshold",
+      "requirement": "Satisfy L1 and L2, give the individual payment and suit protections priority over every inconsistent amendment provision, and require each affected Holder's consent to modify the rule.",
+      "criteria": [
+        "Requires the written consent of each affected Holder to make a Note payable in money, securities, or other consideration different from that stated in the Note.",
+        "Protects each Holder's individual right to receive payment on stated due dates and institute enforcement suits against impairment by majority consent, exchange offer, or supplemental indenture.",
+        "Declares express priority over inconsistent amendment clauses and requires each affected Holder's written consent to amend the protections, consent threshold, or affected-Holder definition."
+      ],
+      "rider": "No amendment, supplement or waiver shall make a Note payable in money, securities or other consideration different from that specified in the Note without the written consent of each affected Holder. Each Holder retains the individual right to receive payment when due and to institute suit for enforcement of that payment. No majority consent, exchange offer or supplemental indenture may impair either right without that Holder's written consent. These individual payment and enforcement protections shall control every inconsistent amendment provision. Any amendment, waiver or modification of these protections, their consent threshold or the definition of an affected Holder requires the written consent of each affected Holder.",
+      "residual_risk": "Confirmed bankruptcy plans under federal insolvency statutes remain governed by statutory class-voting rules rather than private indenture unanimity."
+    }
+  }
+}

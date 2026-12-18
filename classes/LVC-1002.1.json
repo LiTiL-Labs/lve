@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1002.1",
+  "revision": 1,
+  "pin": "LVC-1002.1@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1002.1@1",
+  "title": "Undefined open market purchase exception",
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [
+    "LVC-102"
+  ],
+  "parent": "LVC-1002@1",
+  "related": [
+    "LVC-1002.2@1",
+    "LVC-1003@1"
+  ],
+  "mechanism": "Pro-rata sharing carves out borrower or affiliate assignments executed through 'open market purchases' while leaving 'open market purchase' undefined in Article I, inviting dispute over whether a privately negotiated priming exchange qualifies.",
+  "detection_focus": "Locate every occurrence of 'open market purchase' in assignment exceptions and check whether Article I restricts the venue, pricing, and cash consideration.",
+  "defeating_conditions": [
+    "An explicit Article I definition restricting open-market purchases to cash secondary trades through an independent broker-dealer.",
+    "Binding appellate precedent under governing law rejecting private debt exchanges as open-market purchases (such as the Fifth Circuit's 2025 Serta decision on comparable text)."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Define open market purchase",
+      "requirement": "Define open market purchases as cash secondary-market trades.",
+      "criteria": [
+        "Adds an explicit Article I definition requiring cash settlement on the established secondary market via an unaffiliated broker-dealer."
+      ],
+      "rider": "\"Open Market Purchase\" means a cash purchase of Loans in the established secondary syndicated loan market executed through an unaffiliated broker-dealer at prevailing market quotations open to any willing seller, excluding any privately negotiated purchase or non-cash exchange.",
+      "residual_risk": "Simple-majority lenders may delete or expand the definition unless protected by L2 and L3."
+    },
+    "L2": {
+      "title": "Bar linked amendments and debt exchanges",
+      "requirement": "Satisfy L1 and exclude any transaction linked to an amendment, waiver, or new financing.",
+      "criteria": [
+        "Satisfies L1 and aggregates any contemporaneous or linked covenant amendment or priming issuance."
+      ],
+      "rider": "\"Open Market Purchase\" means an unborrowed-cash purchase of Loans in the established secondary syndicated loan market executed through an unaffiliated broker-dealer at prevailing market quotations open to any willing seller, and excludes any privately negotiated transaction, non-cash exchange, roll-up, or purchase conditioned upon or linked to any amendment, waiver, or incurrence of Indebtedness.",
+      "residual_risk": "Amendment section must still guard the definition against simple-majority modification."
+    },
+    "L3": {
+      "title": "Entrench definition and sharing cross-reference",
+      "requirement": "Satisfy L1 and L2 and lock the definition and assignment exception under affected-lender sacred rights.",
+      "criteria": [
+        "Satisfies L1 and L2 and adds the Open Market Purchase definition and Section 9.05 buyback conditions to the each-affected-Lender amendment list."
+      ],
+      "rider": "\"Open Market Purchase\" means an unborrowed-cash purchase of Loans in the established secondary syndicated loan market executed through an unaffiliated broker-dealer at prevailing market quotations open to any willing seller, excluding any privately negotiated transaction, non-cash exchange, roll-up, or purchase linked to any amendment, waiver, or incurrence of Indebtedness. Neither this definition nor the pro-rata sharing or borrower-assignment provisions cross-referencing it may be amended or waived without the written consent of each affected Lender.",
+      "residual_risk": "Precludes non-ratable discounted debt exchanges without unanimous or affected-lender participation."
+    }
+  }
+}

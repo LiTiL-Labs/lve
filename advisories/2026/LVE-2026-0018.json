@@ -1,0 +1,480 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0018",
+  "revision": 1,
+  "pin": "LVE-2026-0018@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0018",
+  "json_url": "https://lve.litil.ai/LVE-2026-0018.json",
+  "legacy_aliases": [],
+  "title": "Akorn Material Adverse Effect Termination",
+  "historical_tag": "(Akorn, 2018)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1011@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Akorn, Inc. / Fresenius Kabi AG Agreement and Plan of Merger (dated Apr. 24, 2017)",
+  "proposition": "Section 6.02(a)(ii) stripped all internal materiality and Material Adverse Effect qualifiers from Akorn's Section 3.18 FDA regulatory-compliance representations and retested aggregate inaccuracies at closing against an MAE threshold without implied buyer-knowledge carve-outs, while Section 6.02(c) and Section 8.12 independently excused closing upon a durational, disproportionately severe business collapse.",
+  "mechanics": [
+    "The introductory preamble to Article III qualified Akorn's representations by the Company Disclosure Letter and Filed SEC Documents, and Section 3.18 represented FDA compliance and accurate regulatory submissions since July 1, 2013 subject to internal MAE qualifiers.",
+    "At closing, Section 6.02(a)(ii) disregarded all 'materiality' and 'Material Adverse Effect' qualifiers inside Section 3.18 and excused Fresenius from closing if the aggregate failure of representations to be true and correct would reasonably be expected to have a Material Adverse Effect.",
+    "Separately, Section 6.02(c) conditioned closing on the absence of any post-signing Material Adverse Effect, and Section 8.12's disproportionate-impact proviso brought generic-pharma headwinds back into the MAE test to the extent they had a disproportionate adverse effect on Akorn.",
+    "Following whistleblower letters and an investigation uncovering pervasive data-integrity violations (~$900 million estimated value impact, ~21% of standalone equity value) alongside an 86% operating-income drop, Chancery and the Delaware Supreme Court (198 A.3d 724, Dec. 7, 2018) upheld Fresenius's refusal to close under § 6.02(c) and termination under § 7.01(c)(i) via § 6.02(a)(ii)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "akorn-regulatory-bringdown",
+        "mode": "contract",
+        "class_pin": "LVC-1011@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "A materiality-scraped FDA representation bring-down excuses closing on a $4.75 billion merger",
+        "premise": "Article III of Akorn's April 2017 merger agreement included preamble qualifications for the Company Disclosure Letter and Filed SEC Documents and internal MAE qualifiers in Section 3.18, while Section 6.02(a)(ii) stripped all materiality/MAE qualifiers at closing and retested the aggregate inaccuracy against an MAE standard.",
+        "source_refs": [
+          "akorn-ma-2017",
+          "akorn-delch-2018",
+          "akorn-delsupr-2018"
+        ],
+        "record_outcome": "On October 1, 2018, the Court of Chancery upheld Fresenius's termination; on December 7, 2018 (198 A.3d 724), the Delaware Supreme Court affirmed refusal to close under § 6.02(c) and termination under § 7.01(c)(i) based on the § 6.02(a)(ii) regulatory bring-down breach, expressly declining to reach the ordinary-course ground.",
+        "steps": [
+          {
+            "id": "signing-regulatory-reps",
+            "actor": "Target company (Akorn)",
+            "clause_gate": "Article III preamble & Section 3.18 Regulatory Compliance",
+            "move": "Represents compliance since July 1, 2013 with FDA laws and complete, accurate regulatory submissions, subject to Company Disclosure Letter items and internal MAE qualifiers.",
+            "effect": "Allocates undisclosed or escalating systemic regulatory noncompliance risk to the closing bring-down test.",
+            "source_refs": [
+              "akorn-ma-2017",
+              "akorn-delch-2018"
+            ]
+          },
+          {
+            "id": "whistleblower-investigation",
+            "actor": "Acquirer investigation & FDA record",
+            "clause_gate": "Section 5.05 access rights & whistleblower investigation",
+            "move": "Uncovers pervasive, company-wide data-integrity failures, fabricated test data, and misleading FDA submissions across Akorn's quality function.",
+            "effect": "Reveals ~$900 million in estimated remediation and value loss (~21% of Akorn's standalone equity value), far exceeding prior signing disclosures.",
+            "source_refs": [
+              "akorn-delch-2018",
+              "akorn-delsupr-2018"
+            ]
+          },
+          {
+            "id": "scraped-bringdown-gate",
+            "actor": "Acquirer (Fresenius Kabi AG)",
+            "clause_gate": "Section 6.02(a)(ii) materiality scrape & Section 7.01(c)(i)",
+            "move": "Strips Section 3.18's internal MAE qualifiers at bring-down, measures the aggregate regulatory noncompliance against an MAE threshold (refusing to read implied buyer-knowledge carve-outs into § 6.02(a)(ii)), and terminates.",
+            "effect": "Section 6.02(a)(ii) fails and cannot be cured before the Outside Date, validating termination under Section 7.01(c)(i).",
+            "source_refs": [
+              "akorn-ma-2017",
+              "akorn-delch-2018",
+              "akorn-delsupr-2018"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Excluding fairly disclosed Closing Risk Schedule items from the representation bring-down at L1 shelters scheduled matters within their disclosed scope, yet an unaligned standalone MAE condition or undefined peer-group disproportionate-impact proviso can still retest overlapping industry/regulatory headwinds."
+              },
+              "how_stopped": "L2 applies the Closing Risk Schedule equally across the scraped representation bring-down and standalone MAE condition (solely within fairly disclosed scope; genuinely undisclosed fraud or systemic fabrication outside the schedule still fails closing)."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Closing gates ($4.75B enterprise deal)",
+          "before_label": "Target signing expectation",
+          "after_label": "Adjudicated Del. outcome",
+          "closed_label": "With L2 scheduled risk alignment",
+          "rows": [
+            {
+              "label": "Specifically scheduled regulatory risk",
+              "before_text": "Assumed cushioned by diligence familiarity",
+              "after_text": "Retested unless expressly scheduled",
+              "closed_text": "Excluded across § 6.02(a)(ii) & § 6.02(c)",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Undisclosed data fabrication (Akorn facts)",
+              "before_text": "Outside signing disclosures",
+              "after_text": "Failed bring-down (~21% value impact)",
+              "closed_text": "Remains unshielded outside schedule",
+              "polarity": "neutral"
+            }
+          ],
+          "footnote": "Chancery estimated Akorn's undisclosed data-integrity remediation and value hit at roughly $900M (~21% of standalone implied value); L2 shelters only fairly disclosed Closing Risk Schedule items, never undisclosed systemic fabrication.",
+          "source_refs": [
+            "akorn-delch-2018",
+            "akorn-delsupr-2018"
+          ]
+        }
+      },
+      {
+        "id": "akorn-standalone-mae-gate",
+        "mode": "contract",
+        "class_pin": "LVC-1011@1",
+        "profile_index": 1,
+        "basis": "documented",
+        "scenario_title": "Standalone general MAE tests durational collapse and disproportionate peer-group decline",
+        "premise": "Independently of Section 3.18, Section 6.02(c) conditioned closing on the absence of a post-signing Material Adverse Effect, while Section 8.12 carved out general generic-pharma industry headwinds except to the extent of an incremental disproportionate adverse effect on Akorn relative to unspecified industry participants.",
+        "source_refs": [
+          "akorn-ma-2017",
+          "akorn-delch-2018",
+          "akorn-delsupr-2018"
+        ],
+        "record_outcome": "Both Chancery and the Delaware Supreme Court held that Akorn's sudden, multi-quarter EBITDA collapse (~55% to 86% year-over-year) was durationally significant and disproportionately severe relative to generic-pharma peers, satisfying Section 6.02(c).",
+        "steps": [
+          {
+            "id": "post-signing-earnings-drop",
+            "actor": "Target operating business",
+            "clause_gate": "Section 6.02(c) standalone No-MAE condition",
+            "move": "Experiences five consecutive quarters of severe year-over-year revenue, operating income, and EBITDA contraction immediately after signing.",
+            "effect": "Triggers threshold inquiry into whether the downturn is temporary or durationally significant to a long-term acquirer.",
+            "source_refs": [
+              "akorn-delch-2018",
+              "akorn-delsupr-2018"
+            ]
+          },
+          {
+            "id": "industry-disproportionate-proviso",
+            "actor": "Target & acquirer economic experts",
+            "clause_gate": "Section 8.12 MAE clause (A)(1) & disproportionate-effect proviso",
+            "move": "Target attributes the collapse to generic-drug industry competition and price erosion; buyer demonstrates Akorn underperformed generic peers by wide margins.",
+            "effect": "Without an agreed peer comparator schedule or cross-condition risk schedule, experts litigate peer selection post-hoc and the incremental collapse satisfies Section 6.02(c).",
+            "source_refs": [
+              "akorn-ma-2017",
+              "akorn-delch-2018"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Scheduling known regulatory matters solely on the representation bring-down at L1 leaves the standalone MAE condition unaligned and leaves the industry peer comparator group undefined under Section 6.02(c)."
+              },
+              "how_stopped": "L2 applies the Closing Risk Schedule across the standalone MAE condition and fixes an agreed industry peer comparator group at signing."
+            }
+          },
+          {
+            "id": "refusal-to-close-affirmed",
+            "actor": "Delaware Supreme Court",
+            "clause_gate": "198 A.3d 724 affirmance of § 6.02(c)",
+            "move": "Sustains Chancery's factual finding that the standalone general MAE excused Fresenius's obligation to close under Section 6.02(c).",
+            "effect": "First Delaware appellate decision upholding a buyer's refusal to close on a standalone MAE.",
+            "source_refs": [
+              "akorn-delsupr-2018"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Standalone MAE inquiry",
+          "before_label": "Historical Delaware baseline",
+          "after_label": "Akorn post-trial record",
+          "closed_label": "With L2 peer & incremental rule",
+          "rows": [
+            {
+              "label": "Industry-headwind carve-out protection",
+              "before_text": "Broadly shields cyclical dips",
+              "after_text": "Reopened by severe peer underperformance",
+              "closed_text": "Measured strictly by incremental peer delta",
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Based on Section 8.12 ('Material Adverse Effect') and Akorn, Inc. v. Fresenius Kabi AG, 198 A.3d 724 (Del. Dec. 7, 2018).",
+          "source_refs": [
+            "akorn-ma-2017",
+            "akorn-delsupr-2018"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2017-04-24"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2017-04-24"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2018-04-22"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2017-04-24"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2018-04-23"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2018-12-07"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Recurring sign-to-close risk allocation"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-04-24"
+          },
+          "description": "Akorn, Inc. and Fresenius Kabi AG execute the $4.75 billion Agreement and Plan of Merger.",
+          "source_refs": [
+            "akorn-ma-2017"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-04-22"
+          },
+          "description": "Fresenius delivers notice terminating the Merger Agreement after investigating whistleblower allegations of pervasive FDA data-integrity failures and steep earnings contraction.",
+          "source_refs": [
+            "akorn-delch-2018"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-04-23"
+          },
+          "description": "Akorn sues in Delaware Court of Chancery (C.A. No. 2018-0300-JTL) seeking specific performance; Vice Chancellor Laster issues a 246-page post-trial opinion upholding termination on October 1, 2018.",
+          "source_refs": [
+            "akorn-delch-2018"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-12-07"
+          },
+          "description": "Delaware Supreme Court affirms per curiam (198 A.3d 724) based on standalone general MAE (§ 6.02(c)) and the regulatory representation bring-down (§ 6.02(a)(ii) / § 7.01(c)(i)), declining to reach the ordinary-course covenant ground.",
+          "source_refs": [
+            "akorn-delsupr-2018"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-16",
+      "published_date": "2026-12-16",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Target corporation seeking sign-to-close deal certainty",
+      "moving_party": "Acquirer invoking representation bring-down and MAE conditions",
+      "protection_summary": "Closing certainty against buyer walk-rights over regulatory or industry risks.",
+      "protection_basis": "Article III Disclosure Letter preamble and Section 8.12 Material Adverse Effect industry carve-outs.",
+      "holder_exposure": "Section 6.02(a)(ii)'s materiality scrape strips internal qualifiers and tests regulatory representations strictly as written without implied carve-outs for buyer diligence familiarity, while severe peer underperformance reopens industry MAE exclusions.",
+      "mover_optionality": "Can investigate regulatory compliance under Section 5.05 access rights and refuse to close if unscheduled inaccuracies or disproportionate downturns reach MAE magnitude.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Buyer refusing to close under § 6.02 and terminating under § 7.01(c)(i).",
+        "source_refs": [
+          "akorn-ma-2017",
+          "akorn-delsupr-2018"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires proving durationally significant MAE impact and satisfying § 7.01(c)(i)'s clean-hands requirement.",
+        "source_refs": [
+          "akorn-delch-2018",
+          "akorn-delsupr-2018"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express materiality scrape in § 6.02(a)(ii) and disproportionate-effect proviso in § 8.12.",
+        "source_refs": [
+          "akorn-ma-2017"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Written termination notice under § 7.01(c)(i) where breach is incurable by the Outside Date.",
+        "source_refs": [
+          "akorn-ma-2017",
+          "akorn-delch-2018"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Affirmed by the Delaware Supreme Court on December 7, 2018 (198 A.3d 724).",
+        "source_refs": [
+          "akorn-delsupr-2018"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Loss of the $4.75 billion merger transaction.",
+        "source_refs": [
+          "akorn-delch-2018",
+          "akorn-delsupr-2018"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "The buyer can refuse to close when inaccuracies in regulatory compliance representations meet the agreement's Material Adverse Effect threshold under a materiality-scraped bring-down, regardless of general buyer familiarity with industry compliance risks.",
+      "margin_note": {
+        "text": "First Delaware appellate decision upholding buyer termination for a Material Adverse Effect (198 A.3d 724).",
+        "source_ref": "akorn-delsupr-2018"
+      }
+    },
+    {
+      "protected_party": "Acquirer relying on closing conditions to avoid acquiring a broken asset",
+      "moving_party": "Target demanding specific performance despite post-signing deterioration",
+      "protection_summary": "Enforceable walk-right when severe post-signing collapse or systemic regulatory breach occurs.",
+      "protection_basis": "Sections 3.18, 6.02(a)(ii), 6.02(c), and 7.01(c)(i) of the Merger Agreement.",
+      "holder_exposure": "Buyer bears a heavy evidentiary burden to prove multi-year durational earnings significance (not a short-term hiccup) and cannot terminate under § 7.01(c)(i) if buyer itself is in material breach of regulatory-efforts covenants.",
+      "mover_optionality": "Target can seek expedited specific performance and challenge buyer's own efforts compliance to block termination.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Target suing for specific performance in Delaware Chancery.",
+        "source_refs": [
+          "akorn-delch-2018"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Buyer must establish quantitative and qualitative MAE threshold and its own material covenant compliance.",
+        "source_refs": [
+          "akorn-delch-2018",
+          "akorn-delsupr-2018"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Clean-hands proviso on buyer termination in Section 7.01(c)(i).",
+        "source_refs": [
+          "akorn-ma-2017",
+          "akorn-delch-2018"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Tested in expedited post-termination Chancery trial.",
+        "source_refs": [
+          "akorn-delch-2018"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Fresenius prevailed at trial and on appeal after preserving clean hands on antitrust divestitures.",
+        "source_refs": [
+          "akorn-delch-2018",
+          "akorn-delsupr-2018"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Exposure to forced specific performance of a $4.75 billion acquisition.",
+        "source_refs": [
+          "akorn-delch-2018"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "An acquirer invoking a regulatory bring-down or standalone MAE must establish a durationally significant adverse development under the negotiated conditions and maintain its own material covenant compliance to preserve termination rights."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "akorn-ma-2017",
+      "locator": "Section 6.02(a)(ii), Conditions to the Obligations of Parent and Merger Sub (p. 47)",
+      "text": "(ii) set forth in this Agreement, other than in those Sections specifically identified in clause (i) of this paragraph, shall be true and correct (disregarding all qualifications or limitations as to “materiality”, “Material Adverse Effect” and words of similar import set forth therein) as of the date hereof and as of the Closing Date with the same effect as though made as of such date ... except, in the case of this clause (ii), where the failure to be true and correct would not, individually or in the aggregate, reasonably be expected to have a Material Adverse Effect.",
+      "treatment": "verbatim"
+    },
+    {
+      "source_ref": "akorn-ma-2017",
+      "locator": "Section 8.12, Definition of 'Material Adverse Effect' Proviso",
+      "text": "provided further, however, that any effect, change, event or occurrence referred to in clause (A) or clauses (B)(3) or (4) may be taken into account in determining whether there has been, or would reasonably be expected to be, a Material Adverse Effect to the extent such effect, change, event or occurrence has a disproportionate adverse affect on the Company and its Subsidiaries, taken as a whole, as compared to other participants in the industry in which the Company and its Subsidiaries operate (in which case the incremental disproportionate impact or impacts may be taken into account in determining whether there has been, or would reasonably be expected to be, a Material Adverse Effect).",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Delaware courts enforce materiality-scraped representation bring-downs as risk-allocation tools according to their plain text without importing unscheduled buyer diligence knowledge, and enforce disproportionate-impact provisos when a target collapses far beyond industry peers.",
+    "strongest_counterargument": "Akorn argued that Fresenius knew generic-pharma data-integrity risks existed from due diligence, that industry-wide generic price erosion drove its earnings drop, and that Fresenius sought buyer's remorse exit.",
+    "response": "Vice Chancellor Laster and the Delaware Supreme Court held that contractual representations allocate risk of unknown or escalating problems unless specifically scheduled, and that Akorn's ~21% regulatory value impairment and multi-quarter peer underperformance independently satisfied § 6.02(a)(ii) and § 6.02(c).",
+    "outcome": "upheld",
+    "source_refs": [
+      "akorn-delch-2018",
+      "akorn-delsupr-2018"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-16",
+    "jurisdiction_and_vintage": "Delaware M&A law (2017 Merger Agreement; 2018 Chancery and Supreme Court rulings).",
+    "reviewed_sources": [
+      {
+        "id": "akorn-ma-2017",
+        "kind": "agreement",
+        "title": "Agreement and Plan of Merger among Akorn, Inc., Fresenius Kabi AG, et al.",
+        "publisher": "SEC EDGAR (Akorn, Inc. Form 8-K Ex. 2.1)",
+        "citation": "2017 Merger Agreement (dated Apr. 24, 2017)",
+        "pin_cite": "Art. III preamble, § 3.18, § 5.01(a), § 6.02(a)(ii), (b), (c), § 7.01(c)(i) & § 8.12",
+        "url": "https://www.sec.gov/Archives/edgar/data/3116/000095015717000499/ex2-1.htm",
+        "retrieved_date": "2026-12-14",
+        "version": "Executed Apr. 24, 2017",
+        "sha256": "328b7ca8444000fc96a780bf424af8c12e495a5084888b758c416ac8ade91c73",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "akorn-delch-2018",
+        "kind": "opinion",
+        "title": "Akorn, Inc. v. Fresenius Kabi AG (Court of Chancery Post-Trial Memorandum Opinion)",
+        "publisher": "Delaware Judicial Branch",
+        "citation": "C.A. No. 2018-0300-JTL, 2018 WL 4719347 (Del. Ch. Oct. 1, 2018)",
+        "pin_cite": "post-trial findings on § 6.02(a)(ii) & § 6.02(c)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=279250",
+        "retrieved_date": "2026-12-16",
+        "version": "Decided Oct. 1, 2018",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "akorn-delsupr-2018",
+        "kind": "opinion",
+        "title": "Akorn, Inc. v. Fresenius Kabi AG (Delaware Supreme Court Affirmance Order)",
+        "publisher": "Delaware Judicial Branch",
+        "citation": "198 A.3d 724, No. 535, 2018 (Del. Dec. 7, 2018)",
+        "pin_cite": "Order pp. 2-3 & n.5 (affirming § 6.02(c) and § 6.02(a)(ii); declining to reach § 5.01(a))",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=282110",
+        "retrieved_date": "2026-12-16",
+        "version": "Decided Dec. 7, 2018",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential Company Disclosure Letter schedules delivered concurrently with the April 24, 2017 Merger Agreement."
+    ],
+    "non_claims": [
+      "Akorn establishes no fixed percentage decline (such as 20%) that automatically constitutes a Material Adverse Effect; MAE analysis remains agreement-, cause-, and duration-specific.",
+      "The Delaware Supreme Court expressly declined to decide Chancery's alternative ordinary-course covenant ruling under Section 5.01(a) (which, unlike AB Stable, included a commercially reasonable efforts qualifier)."
+    ]
+  },
+  "detection_prompt": "Compare the Article III representation preamble, Company Disclosure Letter cross-references, Section 6.02(a) materiality-scraped bring-down, and Section 8.12 Material Adverse Effect definition. Verify whether specifically disclosed risks carry consistently across both the scraped bring-down and standalone MAE conditions, and whether the disproportionate-impact proviso names a peer comparator group and limits measurement to incremental harm.",
+  "related_advisories": [
+    "LVE-2026-0011",
+    "LVE-2026-0020"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

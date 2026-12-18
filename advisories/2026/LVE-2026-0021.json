@@ -1,0 +1,733 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0021",
+  "revision": 1,
+  "pin": "LVE-2026-0021@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0021",
+  "json_url": "https://lve.litil.ai/LVE-2026-0021.json",
+  "legacy_aliases": [],
+  "title": "The Double Irish with a Dutch Sandwich",
+  "historical_tag": "(Double Irish, 1997 to 2020)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1016@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Ireland, the Netherlands, the United States and European Union law",
+  "affected_instrument": "International taxation of intellectual property under Irish residence and royalty provisions, U.S. entity classification and CFC rules, EU royalty relief and Dutch withholding law",
+  "proposition": "The group separated the place of incorporation from the place of management, elected disregarded treatment for eligible subsidiaries and routed royalties through a Dutch licensing company. Each jurisdiction applied its own rules to a different part of the same structure.",
+  "mechanics": [
+    "An Irish-incorporated company that satisfied the historical statutory exception could remain subject to the central management and control test. Management outside Ireland could place it outside Irish tax residence.",
+    "A group could hold intellectual property in that company while an Irish-resident operating company used the rights in its business.",
+    "Eligible single-owner subsidiaries could elect disregarded treatment in the United States. Payments within the resulting single U.S. tax entity would generally disappear as separate intercompany transactions for that purpose.",
+    "A royalty paid to a Dutch company required an independent Irish withholding analysis. European and domestic relief depended on the payment, the recipient and the applicable commercial and ownership conditions.",
+    "The Netherlands historically imposed no general outbound royalty withholding. Its conditional withholding regime took effect in 2021 for covered related-party payments and abusive arrangements.",
+    "Ireland changed its residence rule for new companies in 2015 and ended the remaining transition after December 31, 2020. Separate U.S. and EU enactments added GILTI inclusions and hybrid mismatch rules."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Historical illustration. The structure required satisfying each country's threshold rules (former Irish § 23A trading exceptions, valid U.S. Form 8832 elections, and EU Directive 2003/49/EC beneficial-ownership tests). Alphabet's SEC filings confirm its December 31, 2019 licensing unwind from Bermuda rather than disclosing every intercompany return.",
+      "source_refs": [
+        "ie-1999",
+        "ie-2013",
+        "ie-2014",
+        "us-ctb",
+        "eu-ird",
+        "nl-wbt",
+        "nl-list",
+        "alpha-2020"
+      ]
+    },
+    "paths": [
+      {
+        "id": "double-irish-dutch-loop",
+        "mode": "authority",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "scenario_title": "Four companies, zero tax on the royalty loop",
+        "premise": "Click each tax authority below to see why the same royalty flow escaped tax in all three countries, then switch to 2021+ to see how Ireland and the Netherlands closed the loop.",
+        "source_refs": [
+          "ie-1999",
+          "ie-2014",
+          "ie-238",
+          "ie-ird",
+          "ie-242a",
+          "us-ctb",
+          "us-tcja",
+          "eu-ird",
+          "nl-wbt",
+          "nl-list",
+          "eu-atad2"
+        ],
+        "authority_label": "Irish & Dutch 2021 reforms",
+        "original_law_label": "Pre-2021 exploit",
+        "revised_law_label": "2021+ patched",
+        "authority_source_refs": [
+          "ie-2014",
+          "nl-wbt",
+          "nl-list"
+        ],
+        "steps": [
+          {
+            "id": "check-the-box-merge",
+            "actor": "U.S. parent & foreign subs",
+            "clause_gate": "IRS Check-the-Box · 26 C.F.R. § 301.7701-3",
+            "move": "Check the box on U.S. tax forms so the Irish sales subsidiary and Dutch conduit become 'disregarded' branches of the Bermuda-managed Irish IP company.",
+            "effect": "To the IRS, all three foreign companies merge into one corporation. Royalties paid among them vanish on U.S. returns because a company cannot pay a royalty to itself.",
+            "source_refs": [
+              "us-ctb",
+              "us-954"
+            ]
+          },
+          {
+            "id": "irish-sales-to-dutch",
+            "actor": "Irish Co. #2 (Sales)",
+            "clause_gate": "EU Directive 2003/49/EC & TCA 1997 §§ 242A, 267G-267K",
+            "move": "Collect overseas customer revenue in Ireland, deduct IP royalties against Irish profit, and pay the royalty to the Dutch sister company instead of directly to Bermuda.",
+            "effect": "Direct patent royalties to Bermuda face Irish withholding under § 238, whereas qualifying intra-EU royalties enter the Netherlands at 0% Irish withholding.",
+            "source_refs": [
+              "ie-238",
+              "ie-242a",
+              "ie-ird",
+              "eu-ird"
+            ]
+          },
+          {
+            "id": "dutch-exit-to-bermuda",
+            "actor": "Dutch B.V. -> Irish Co. #1 (Bermuda)",
+            "clause_gate": "Pre-2021 Dutch outbound law & former Irish TCA 1997 § 23A",
+            "move": "Pass the royalty out of the Netherlands to Irish Co. #1, an Irish-incorporated IP owner whose board meets in Bermuda.",
+            "effect": "Pre-2021 Dutch law charged no general outbound royalty withholding, and Ireland treated Irish Co. #1 as non-resident because management sat in Bermuda.",
+            "source_refs": [
+              "ie-1999",
+              "ie-2013",
+              "nl-history",
+              "nl-wbt"
+            ],
+            "interception": {
+              "stops_at": "statutory-only",
+              "how_stopped": "Closed from both sides on January 1, 2021: Ireland's grace period ended so Irish-incorporated companies are taxed as Irish residents (§ 23A(1)), and the Netherlands imposed a 25% (now 25.8%) withholding tax on royalties sent to listed low-tax jurisdictions including Bermuda.",
+              "source_refs": [
+                "ie-2014",
+                "nl-wbt",
+                "nl-list"
+              ]
+            }
+          },
+          {
+            "id": "park-in-bermuda",
+            "actor": "Irish Co. #1 (Bermuda bank account)",
+            "clause_gate": "0% Bermuda corporate tax",
+            "move": "Retain the gross overseas IP profit in Bermuda outside Irish residence tax, Dutch exit withholding, and current U.S. Subpart F royalty taxation.",
+            "effect": "The overseas royalty pool compounds offshore until repatriated or reached by later U.S. minimum-tax rules.",
+            "source_refs": [
+              "ie-1999",
+              "us-ctb",
+              "nl-history"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Tax checkpoint",
+          "before_label": "What happens in the loop",
+          "after_label": "Pre-2021 exploit",
+          "closed_label": "2021+ patched",
+          "rows": [
+            {
+              "label": "Ireland (where sales & charter sit)",
+              "before_text": "Irish Co. #2 deducts royalty; Co. #1 run in Bermuda",
+              "after_text": "0% Irish WHT to NL; Co. #1 non-resident in IE",
+              "closed_text": "Irish charter = Irish tax resident (§ 23A(1))",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Netherlands (the 'Dutch Sandwich')",
+              "before_text": "Dutch B.V. passes royalty onward to Bermuda",
+              "after_text": "0% Dutch outbound royalty withholding",
+              "closed_text": "25% / 25.8% Dutch withholding to Bermuda",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "United States (IRS Check-the-Box)",
+              "before_text": "Irish & Dutch subs disregarded under Co. #1",
+              "after_text": "Royalties vanish as internal self-payments",
+              "closed_text": "Check-the-box stays; GILTI & § 267A apply separately",
+              "polarity": "mover-gain"
+            }
+          ],
+          "footnote": "Ireland phased out the § 23A residence split in 2015 with grandfathering through December 31, 2020; Dutch conditional withholding (Wet bronbelasting 2021) took effect January 1, 2021 alongside EU ATAD 2 hybrid-mismatch rules (from 2020) and U.S. GILTI (from 2018).",
+          "source_refs": [
+            "ie-2014",
+            "nl-wbt",
+            "nl-list",
+            "eu-atad2",
+            "us-tcja"
+          ]
+        },
+        "record_outcome": "Ireland ended the remaining Double Irish grandfathering window after December 31, 2020, and Dutch conditional royalty withholding began January 1, 2021. Alphabet reported moving its IP licensing out of Bermuda back to the United States as of December 31, 2019."
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1996-12-18"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "1997-01-01"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "The reviewed materials do not establish the first commercial use of the complete structure."
+      },
+      "first_public_date": {
+        "precision": "unknown",
+        "reason": "The first public description of the combined structure has not been established."
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "This record does not identify a first proceeding testing the complete structure."
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "The combined illustration has no adjudicated outcome in the reviewed record."
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2021-01-01"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "1996-12-18"
+          },
+          "description": "The U.S. Treasury published the final entity classification regulations.",
+          "source_refs": [
+            "us-ctb"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "1997-01-01"
+          },
+          "description": "The U.S. entity classification regulations took effect, allowing eligible single-owner entities to elect disregarded status.",
+          "source_refs": [
+            "us-ctb"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "1999-02-11"
+          },
+          "description": "Ireland's statutory residence rule applied to companies incorporated from this date, subject to its exceptions. Earlier companies entered the regime on October 1, 1999.",
+          "source_refs": [
+            "ie-1999"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2003-06-03"
+          },
+          "description": "The EU adopted the Interest and Royalties Directive for qualifying payments between associated companies.",
+          "source_refs": [
+            "eu-ird"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "year",
+            "value": "2004"
+          },
+          "description": "Ireland implemented the European interest and royalty provisions.",
+          "source_refs": [
+            "ie-ird"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2006-01-01"
+          },
+          "description": "The related-CFC look-through provision applied to qualifying foreign corporation tax years beginning after December 31, 2005.",
+          "source_refs": [
+            "us-954"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "year",
+            "value": "2010"
+          },
+          "description": "Ireland enacted a separate domestic exemption for qualifying royalty payments under section 242A.",
+          "source_refs": [
+            "ie-242a"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2013-10-24"
+          },
+          "description": "Ireland introduced a targeted rule for specified stateless-company arrangements, with separate commencement for existing companies.",
+          "source_refs": [
+            "ie-2013"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-01-01"
+          },
+          "description": "The substituted Irish incorporation rule applied to newly incorporated companies. Existing companies entered a limited transition.",
+          "source_refs": [
+            "ie-2014"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-12-22"
+          },
+          "description": "The United States enacted the original GILTI inclusion and related-party hybrid payment provisions.",
+          "source_refs": [
+            "us-tcja"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-12-18"
+          },
+          "description": "The Netherlands enacted its conditional withholding tax on interest and royalties.",
+          "source_refs": [
+            "nl-wbt"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-12-31"
+          },
+          "description": "Alphabet later reported that it had simplified its legal entity structure and moved IP licensing from Bermuda to the United States by this date.",
+          "source_refs": [
+            "alpha-2020"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-01-01"
+          },
+          "description": "The EU hybrid mismatch amendments under ATAD 2 generally applied from this date, with a later application date for reverse hybrids.",
+          "source_refs": [
+            "eu-atad2"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-01-01"
+          },
+          "description": "The remaining Irish residence transition expired. Dutch conditional withholding also began for covered interest and royalty payments.",
+          "source_refs": [
+            "ie-2014",
+            "nl-wbt",
+            "nl-list"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-16",
+      "published_date": "2026-12-16",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Irish, Dutch, and U.S. tax authorities",
+      "moving_party": "Multinational IP group",
+      "protection_summary": "Corporate or withholding tax on overseas IP profits in at least one jurisdiction.",
+      "protection_basis": "Corporate residence rules, outbound royalty withholding, and U.S. controlled-foreign-corporation rules.",
+      "holder_exposure": "Ireland allowed a royalty deduction, the Netherlands charged no outbound royalty withholding, and U.S. entity elections treated all three foreign subsidiaries as a single company.",
+      "mover_optionality": "Park foreign IP in a Bermuda-managed Irish company, route royalties through a Dutch conduit, and check the box on U.S. forms so intercompany royalties vanish.",
+      "who": {
+        "value": "coalition",
+        "detail": "Affiliated entities under common parent control coordinate IP ownership, licensing, and U.S. entity elections.",
+        "source_refs": [
+          "ie-1999",
+          "us-ctb"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires Bermuda board control, qualifying EU/treaty royalty relief into the Netherlands, and valid U.S. Form 8832 elections.",
+        "source_refs": [
+          "ie-1999",
+          "us-ctb",
+          "eu-ird"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Each country applies a different residency or entity-boundary test to the same companies.",
+        "source_refs": [
+          "ie-1999",
+          "us-ctb",
+          "eu-ird"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Reflected in local tax filings and U.S. entity elections; this record evaluates the statutory rules rather than individual returns.",
+        "source_refs": [
+          "us-ctb",
+          "eu-ird"
+        ]
+      },
+      "undo": {
+        "value": "unknown",
+        "detail": "Closed prospectively by statutory amendments between 2015 and January 1, 2021.",
+        "source_refs": []
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Taxation of overseas royalty income across operating, conduit, and holding jurisdictions.",
+        "source_refs": [
+          "ie-238",
+          "us-954",
+          "nl-wbt"
+        ]
+      },
+      "extent": "unknown",
+      "lawyer_sentence": "For twenty years, U.S. tech and pharma companies booked billions in overseas sales in Ireland and routed the profits as royalties through the Netherlands to zero-tax Bermuda, avoiding Irish and Dutch withholding and current U.S. tax.",
+      "margin_note": {
+        "text": "Alphabet reported unwinding its Bermuda IP licensing structure as of December 31, 2019 ahead of Ireland's year-end 2020 statutory sunset.",
+        "source_ref": "alpha-2020"
+      }
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "us-ctb",
+      "locator": "26 C.F.R. § 301.7701-3(a) · Check-the-Box election",
+      "text": "An eligible entity with at least two members can elect to be classified as either an association (and thus a corporation under § 301.7701-2(b)(2)) or a partnership, and an eligible entity with a single owner can elect to be classified as an association or to be disregarded as an entity separate from its owner.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "an eligible entity with a single owner",
+        "to be disregarded as an entity separate from its owner"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Checking this box merged the Irish sales company, the Dutch conduit, and the Bermuda-run IP owner into one company on U.S. tax forms so royalties between them vanished."
+    },
+    {
+      "source_ref": "ie-2014",
+      "locator": "Finance Act 2014 § 43(1)(a) · Substituted TCA 1997 § 23A(1)",
+      "text": "Subject to subsection (2), a company which is incorporated in the State shall be regarded for the purposes of the Tax Acts and the Capital Gains Tax Acts as resident in the State.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "incorporated in the State",
+        "as resident in the State"
+      ],
+      "highlight_role": "patch",
+      "caption": "Ireland closed the Bermuda management loophole by tying tax residence to Irish incorporation (effective 2015 for new companies and after December 31, 2020 for legacy structures), while the Netherlands added a 25%+ outbound royalty withholding tax on January 1, 2021."
+    },
+    {
+      "source_ref": "alpha-2020",
+      "locator": "Note 14, Income Taxes · FY2020 Form 10-K",
+      "text": "As of December 31, 2019, we have simplified our corporate legal entity structure and now license intellectual property from the U.S. that was previously licensed from Bermuda resulting in an increase in the portion of our income earned in the U.S.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "As of December 31, 2019",
+        "now license intellectual property from the U.S.",
+        "previously licensed from Bermuda"
+      ],
+      "highlight_role": "documentary",
+      "caption": "Alphabet unwound its Bermuda IP licensing at year-end 2019, twelve months before Ireland's grace period expired and the Dutch withholding tax took effect."
+    }
+  ],
+  "interpretation": {
+    "position": "Corporate residence, entity classification and royalty withholding answer different legal questions. Their interaction could produce a tax result that no single provision describes in full.",
+    "strongest_counterargument": "Each jurisdiction retained its own residence, beneficial ownership, commercial purpose and anti-avoidance tests. A company that failed a test could lose the expected treatment under existing law.",
+    "response": "Those threshold tests limited which structures qualified under prior law. Even where a group satisfied every condition, the later Irish, U.S., EU and Dutch reforms altered the statutory result on the same facts.",
+    "outcome": "untested",
+    "source_refs": [
+      "ie-1999",
+      "ie-2013",
+      "ie-2014",
+      "us-ctb",
+      "us-954",
+      "eu-ird",
+      "ie-ird",
+      "nl-wbt",
+      "eu-atad2",
+      "alpha-2020"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-16",
+    "jurisdiction_and_vintage": "Irish, Dutch, U.S. federal and European Union provisions relevant to the historical arrangement from 1997 through 2020, together with the principal reforms taking effect through 2021.",
+    "reviewed_sources": [
+      {
+        "id": "ie-1999",
+        "kind": "statute",
+        "title": "Finance Act 1999",
+        "publisher": "Irish Statute Book",
+        "citation": "No. 2 of 1999",
+        "pin_cite": "§ 82(1) and (2), inserting TCA 1997 § 23A",
+        "url": "https://www.irishstatutebook.ie/eli/1999/act/2/enacted/en/print.html",
+        "retrieved_date": "2026-12-16",
+        "version": "As enacted",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ie-2013",
+        "kind": "statute",
+        "title": "Finance (No. 2) Act 2013",
+        "publisher": "Irish Statute Book",
+        "citation": "No. 41 of 2013",
+        "pin_cite": "§ 39, inserting TCA 1997 § 23A(5)",
+        "url": "https://www.irishstatutebook.ie/eli/2013/act/41/enacted/en/print",
+        "retrieved_date": "2026-12-16",
+        "version": "As enacted",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ie-2014",
+        "kind": "statute",
+        "title": "Finance Act 2014",
+        "publisher": "Irish Statute Book",
+        "citation": "No. 37 of 2014",
+        "pin_cite": "§ 43(1)(a) and § 43(2), including the transitional provisions",
+        "url": "https://www.irishstatutebook.ie/eli/2014/act/37/section/43/enacted/en/html",
+        "retrieved_date": "2026-12-16",
+        "version": "As enacted",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ie-238",
+        "kind": "statute",
+        "title": "Taxes Consolidation Act 1997",
+        "publisher": "Irish Statute Book",
+        "citation": "No. 39 of 1997",
+        "pin_cite": "§ 238, particularly subsection (2)",
+        "url": "https://www.irishstatutebook.ie/eli/1997/act/39/enacted/en/print.html",
+        "retrieved_date": "2026-12-16",
+        "version": "Original statutory text",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ie-ird",
+        "kind": "statute",
+        "title": "Finance Act 2004",
+        "publisher": "Irish Statute Book",
+        "citation": "No. 8 of 2004",
+        "pin_cite": "Schedule 1, TCA 1997 §§ 267G to 267K",
+        "url": "https://www.irishstatutebook.ie/eli/2004/act/8/schedule/1/enacted/en/html",
+        "retrieved_date": "2026-12-16",
+        "version": "Original implementation",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ie-242a",
+        "kind": "statute",
+        "title": "Finance Act 2010",
+        "publisher": "Irish Statute Book",
+        "citation": "No. 5 of 2010",
+        "pin_cite": "§ 55(1)(a), inserting TCA 1997 § 242A",
+        "url": "https://www.irishstatutebook.ie/eli/2010/act/5/enacted/en/print",
+        "retrieved_date": "2026-12-16",
+        "version": "As enacted",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ie-291a",
+        "kind": "statute",
+        "title": "Finance Act 2009",
+        "publisher": "Irish Statute Book",
+        "citation": "No. 12 of 2009",
+        "pin_cite": "§ 13, inserting TCA 1997 § 291A",
+        "url": "https://www.irishstatutebook.ie/eli/2009/act/12/section/13/enacted/en/html",
+        "retrieved_date": "2026-12-16",
+        "version": "Original provision, cited for scope",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "us-ctb",
+        "kind": "regulation",
+        "title": "Classification of Certain Business Entities",
+        "publisher": "United States Department of the Treasury",
+        "citation": "T.D. 8697, 61 Fed. Reg. 66584, Dec. 18, 1996",
+        "pin_cite": "26 C.F.R. §§ 301.7701-2 and 301.7701-3",
+        "url": "https://www.govinfo.gov/content/pkg/FR-1996-12-18/html/96-31997.htm",
+        "retrieved_date": "2026-12-16",
+        "version": "Final regulations effective January 1, 1997",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "us-954",
+        "kind": "statute",
+        "title": "Foreign base company income",
+        "publisher": "United States Code",
+        "citation": "26 U.S.C. § 954",
+        "pin_cite": "§ 954(c)(1)(A) and (c)(6)(A) to (C)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2020-title26/pdf/USCODE-2020-title26-subtitleA-chap1-subchapN.pdf#page=164",
+        "retrieved_date": "2026-12-16",
+        "version": "2020 edition",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "us-tcja",
+        "kind": "statute",
+        "title": "GILTI and related-party hybrid payments",
+        "publisher": "United States Congress",
+        "citation": "Pub. L. 115-97, Dec. 22, 2017",
+        "pin_cite": "§§ 14201 and 14222, enacting 26 U.S.C. §§ 951A and 267A",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-115publ97/html/PLAW-115publ97.htm",
+        "retrieved_date": "2026-12-16",
+        "version": "As enacted",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "eu-ird",
+        "kind": "statute",
+        "title": "Interest and Royalties Directive",
+        "publisher": "Council of the European Union",
+        "citation": "Council Directive 2003/49/EC",
+        "pin_cite": "Articles 1(1), 1(4), 1(7), 3 and 5",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32003L0049",
+        "retrieved_date": "2026-12-16",
+        "version": "Original directive",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "eu-atad2",
+        "kind": "statute",
+        "title": "Hybrid mismatches with third countries",
+        "publisher": "Council of the European Union",
+        "citation": "Council Directive (EU) 2017/952",
+        "pin_cite": "Article 1(4), substituted Article 9, and Article 2",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A32017L0952",
+        "retrieved_date": "2026-12-16",
+        "version": "As adopted",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "nl-history",
+        "kind": "filing",
+        "title": "Explanatory memorandum to the Dutch withholding tax bill",
+        "publisher": "Tweede Kamer der Staten-Generaal",
+        "citation": "Kamerstukken II 2019/20, 35 305, nr. 3",
+        "pin_cite": "General explanation and discussion of outbound payments",
+        "url": "https://zoek.officielebekendmakingen.nl/kst-35305-3.html",
+        "retrieved_date": "2026-12-16",
+        "version": "Parliamentary memorandum",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "nl-wbt",
+        "kind": "statute",
+        "title": "Wet bronbelasting 2021",
+        "publisher": "Staatsblad van het Koninkrijk der Nederlanden",
+        "citation": "Stb. 2019, 513",
+        "pin_cite": "Arts. 1.2, 2.1, 3.4, 4.1, 5.1 and 8.1",
+        "url": "https://zoek.officielebekendmakingen.nl/stb-2019-513.html",
+        "retrieved_date": "2026-12-16",
+        "version": "Act of December 18, 2019",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "nl-list",
+        "kind": "regulation",
+        "title": "Designated low-tax jurisdictions for 2021",
+        "publisher": "Staatscourant",
+        "citation": "Stcrt. 2020, 64029",
+        "pin_cite": "Article X, inserting Article 2a(a), including Bermuda",
+        "url": "https://zoek.officielebekendmakingen.nl/stcrt-2020-64029.html",
+        "retrieved_date": "2026-12-16",
+        "version": "2021 designation",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "alpha-2019",
+        "kind": "filing",
+        "title": "Alphabet Inc. significant subsidiaries, including Google Ireland Holdings",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 10-K, accession 0001652044-20-000008",
+        "pin_cite": "Exhibit 21.01, Google Ireland Holdings row",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204420000008/googexhibit2101q42019.htm",
+        "retrieved_date": "2026-12-16",
+        "version": "Fiscal year ended December 31, 2019",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "alpha-2020",
+        "kind": "filing",
+        "title": "Alphabet Inc. Annual Report on Form 10-K (FY2020)",
+        "publisher": "SEC EDGAR",
+        "citation": "Alphabet FY2020 Form 10-K",
+        "pin_cite": "Note 14 (Income Taxes)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204421000010/goog-20201231.htm",
+        "retrieved_date": "2026-12-16",
+        "version": "Fiscal year ended December 31, 2020 (Accession 0001652044-21-000010)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "The residence illustration assumes an Irish-incorporated company satisfying the former ownership and trading requirements, with actual management outside Ireland.",
+      "The classification illustration assumes eligible single-owner entities and valid U.S. elections under the rules applicable to the relevant year.",
+      "The withholding illustration assumes a covered royalty and a Dutch recipient independently entitled to the relief claimed on the Irish payment.",
+      "The revised Dutch illustration assumes related-party status, a designated destination and no applicable treaty restriction or transitional exclusion preventing the charge."
+    ],
+    "documents_not_reviewed": [
+      "Individual taxpayer returns and U.S. entity classification elections",
+      "Intercompany intellectual property licences, assignments and cost-sharing agreements",
+      "Dutch Chamber of Commerce financial statements for the relevant Google entities",
+      "Tax authority rulings and taxpayer-specific withholding exemption certificates",
+      "A complete bilateral treaty entitlement analysis for an identified payment chain"
+    ],
+    "non_claims": [
+      "No finding of unlawful conduct, tax evasion or abusive tax planning by Alphabet, Google or another identified taxpayer.",
+      "The historical availability of a planning technique does not establish that every implementation qualified for relief.",
+      "The 1997 date identifies the beginning of the U.S. regulatory framework. The Irish and European provisions were introduced later.",
+      "No finding that a Dutch intermediary automatically qualified as beneficial owner or that a specific treaty assigned residence to Bermuda.",
+      "No finding that every royalty was subject to Irish withholding or that a single withholding rate applied throughout the period.",
+      "The SEC exhibits establish limited corporate disclosures. They do not establish a complete royalty route, payment amount, entity election or tax saving.",
+      "The historical reforms did not eliminate every form of international IP planning or every treaty residence exception.",
+      "This record excludes the tax merits of subsequent onshore IP arrangements, including Irish capital allowances under TCA 1997 section 291A.",
+      "The cumulative model language describes proposed safeguards and does not restate any jurisdiction's complete enacted law."
+    ]
+  },
+  "detection_prompt": "For the relevant tax year, identify the legal owner of the IP, each company's incorporation and residence, every entity classification election, the payer and beneficial owner of each royalty, the applicable withholding provisions and the corresponding income inclusion.",
+  "related_advisories": [],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

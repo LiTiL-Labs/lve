@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1013",
+  "revision": 1,
+  "pin": "LVC-1013@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1013@1",
+  "title": "Merger extensions lost through a missed notice deadline",
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "legacy_aliases": [],
+  "related": [],
+  "mechanism": "Extension of a merger agreement's outside End Date depends on an affirmative written election delivered by a strict timestamp even while both parties actively pursue regulatory clearance. Missing the formal notice creates an immediate walk-right and potential reverse-termination-fee exposure.",
+  "detection_focus": "Trace the End Date, extension notice conditions, time-of-day cutoff, formal Section 9.02 notice delivery mechanics, termination exclusions, and reverse-termination-fee triggers.",
+  "defeating_conditions": [
+    "The End Date extends automatically without formal notice when regulatory clearance remains the sole open closing condition.",
+    "Omission of an administrative extension notice cannot trigger termination or reverse-break-fee liability without written defect notice and cure."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Make regulatory End-Date extensions self-executing",
+      "requirement": "Extend the End Date automatically without written notice when regulatory approvals remain pending and other closing conditions are satisfied.",
+      "criteria": [
+        "Provides an automatic 90-day End Date extension without notice or further party action whenever the Regulatory Approval Condition remains unsatisfied and all other conditions capable of pre-closing satisfaction are satisfied or waived."
+      ],
+      "rider": "If the Regulatory Approval Condition remains unsatisfied on the Initial End Date and all other conditions capable of satisfaction before Closing have been satisfied or waived, the End Date shall automatically extend for ninety days without notice or further action by either party.",
+      "residual_risk": "A counterparty wishing to exit may still contest whether an ancillary closing condition was satisfied on the Initial End Date."
+    },
+    "L2": {
+      "title": "Bar termination rights arising from administrative notice defects",
+      "requirement": "Satisfy L1, eliminate walk-rights grounded on omitted extension notices, and require written identification of any disputed condition with a five-Business-Day procedural cure.",
+      "criteria": [
+        "Provides an automatic 90-day End Date extension without notice or further party action whenever the Regulatory Approval Condition remains unsatisfied and all other conditions capable of pre-closing satisfaction are satisfied or waived.",
+        "States that failure to deliver an extension notice creates no termination right and requires written notice identifying any disputed condition plus five Business Days to cure procedural defects before End-Date termination."
+      ],
+      "rider": "If the Regulatory Approval Condition remains unsatisfied on the Initial End Date and all other conditions capable of satisfaction before Closing have been satisfied or waived, the End Date shall automatically extend for ninety days without notice or further action by either party. A failure to deliver an extension notice shall not create a termination right. A party disputing the automatic extension shall identify the unsatisfied condition by written notice and allow five Business Days to cure any curable procedural defect before exercising an End Date termination right.",
+      "residual_risk": "A separately drafted reverse-termination-fee clause could still be read to attach upon ultimate End-Date expiration."
+    },
+    "L3": {
+      "title": "Synchronize reverse-termination-fee triggers with extension protections",
+      "requirement": "Satisfy L1 and L2, exclude reverse-termination-fee liability caused solely by an omitted or defective extension notice, and lock amendments to bilateral written consent.",
+      "criteria": [
+        "Provides an automatic 90-day End Date extension without notice or further party action whenever the Regulatory Approval Condition remains unsatisfied and all other conditions capable of pre-closing satisfaction are satisfied or waived.",
+        "States that failure to deliver an extension notice creates no termination right and requires written notice identifying any disputed condition plus five Business Days to cure procedural defects before End-Date termination.",
+        "Excludes Parent Termination Fee liability arising solely from omitted, delayed, or defective extension notices while preserving substantive antitrust failure triggers."
+      ],
+      "rider": "If the Regulatory Approval Condition remains unsatisfied on the Initial End Date and all other conditions capable of satisfaction before Closing have been satisfied or waived, the End Date shall automatically extend for ninety days without notice or further action by either party. A failure to deliver an extension notice shall not create a termination right. A party disputing the automatic extension shall identify the unsatisfied condition by written notice and allow five Business Days to cure any curable procedural defect before exercising an End Date termination right. No Parent Termination Fee shall become payable solely because an extension notice was omitted, delayed or defective. The automatic extension and notice protections shall govern every End Date termination provision. Any amendment or waiver of this paragraph or the related fee trigger requires the written agreement of both parties.",
+      "residual_risk": "Substantive failure to obtain regulatory clearance by the final extended End Date can still trigger the negotiated reverse termination fee."
+    }
+  }
+}

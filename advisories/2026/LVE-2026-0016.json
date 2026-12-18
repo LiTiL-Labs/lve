@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0016",
+  "revision": 1,
+  "pin": "LVE-2026-0016@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0016",
+  "json_url": "https://lve.litil.ai/LVE-2026-0016.json",
+  "legacy_aliases": [],
+  "title": "The Container Store Serta-Blocker Bypass",
+  "historical_tag": "(Container Store, 2024)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1003@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "The Container Store Group, Inc. Conformed Term Loan Credit Agreement (Aug. 2, 2023), Seventh ABL Amendment (May 26, 2023) & Dec. 21, 2024 TSA / DIP Stack",
+  "proposition": "Section 11.01(h) of The Container Store's 2023 Term Loan Credit Agreement added a market post-Serta anti-subordination clause, yet restricted lien-subordination protection to 'all or substantially all of the Collateral', allowed Required-Lender cramdown via a five-Business-Day funding offer excluding 'bona fide backstop fees' ('Ancillary Fees'), and exempted ABL cap increases alongside an October 31, 2025 ABL springing maturity.",
+  "mechanics": [
+    "Section 11.01(h) contains two distinct limbs: subclause (x) guards subordination of Existing Liens 'on all or substantially all of the Collateral', whereas subclause (y) guards subordination of Obligations in contractual right of payment.",
+    "Under both limbs, Required Lenders (>50%) may still subordinate non-participating lenders if each adversely affected lender receives a five-Business-Day written offer to fund its pro rata share of the priming Senior Indebtedness, while 'Ancillary Fees' (bona fide backstop fees and counsel expenses) are expressly reserved to the organizing backstop providers.",
+    "Proviso (1) of Section 11.01(h) exempts amendments increasing the maximum permitted amount of ABL Obligations from subclause (x) lien protection, and Proviso (2) exempts subordination permitted under the Intercreditor Agreement or Section 9.10, while the Seventh ABL Amendment springs ABL maturity to October 31, 2025 unless Term Obligations are refinanced 90+ days past ABL maturity or into Subordinated Indebtedness.",
+    "Facing liquidity pressure and the approaching October 31, 2025 ABL springing maturity date, holders of over 90% of prepetition term loans signed the December 21, 2024 TSA (Ex. 10.1) and filed a prepackaged Chapter 11 case proposing up to $115 million in priming DIP term financing ($40 million new money + conversion of up to $75 million of prepetition term claims, with pro rata DIP participation offered to existing term claim holders, Ex. 10.3), emerging January 28, 2025."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "tcs-partial-collateral-limb",
+        "mode": "contract",
+        "class_pin": "LVC-1003@1",
+        "profile_index": 0,
+        "basis": "illustrative",
+        "scenario_title": "Section 11.01(h)'s lien-subordination guard triggers only on 'all or substantially all' Collateral",
+        "premise": "The Container Store's August 2023 Conformed Term Loan Credit Agreement includes a post-Serta anti-subordination clause in Section 11.01(h), yet subclause (x) limits lien-subordination protection to Existing Liens 'on all or substantially all of the Collateral'.",
+        "source_refs": [
+          "tcs-tl-2023"
+        ],
+        "record_outcome": "In December 2024, rather than testing an out-of-court partial-collateral priming amendment, the company and >90% of term lenders executed a prepackaged Chapter 11 TSA and $115 million DIP facility.",
+        "steps": [
+          {
+            "id": "carve-selected-collateral",
+            "actor": "Borrower & Required-Lender coalition",
+            "clause_gate": "Section 11.01 introductory Required-Lender clause",
+            "move": "Structure a proposed priming lien amendment over a discrete operating or IP collateral subset constituting less than 'all or substantially all' of the Collateral without subordinating contractual payment priority.",
+            "effect": "Stays outside Section 11.01(h)(y)'s payment-subordination limb while testing Section 11.01(h)(x)'s collateral threshold.",
+            "source_refs": [
+              "tcs-tl-2023"
+            ]
+          },
+          {
+            "id": "substantially-all-test",
+            "actor": "Required Lenders (>50%)",
+            "clause_gate": "Section 11.01(h)(x) 'all or substantially all' qualifier",
+            "move": "Approve priming liens on the selected collateral slice by simple Required-Lender vote without triggering Section 11.01(h)'s five-Business-Day pro rata funding offer.",
+            "effect": "Minority term lenders' liens on the carved-out collateral slice are subordinated without individual consent.",
+            "source_refs": [
+              "tcs-tl-2023"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 under LVC-1003@1 requires each adversely affected lender's written consent for any amendment subordinating liens on any material portion of the Collateral, removing the 'all or substantially all' threshold."
+            }
+          },
+          {
+            "id": "selective-lien-displacement",
+            "actor": "Non-consenting term lenders",
+            "clause_gate": "Post-amendment collateral priority",
+            "move": "Hold junior lien priority on the selected asset pool unless they successfully litigate whether the slice constituted 'substantially all' Collateral.",
+            "effect": "Replaces bright-line anti-subordination protection with a valuation dispute over 'substantially all'.",
+            "source_refs": [
+              "tcs-tl-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Lien-subordination trigger scope",
+          "before_label": "Full anti-subordination",
+          "after_label": "Section 11.01(h)(x) text",
+          "closed_label": "With L1 any-collateral bar",
+          "rows": [
+            {
+              "label": "Collateral slice below 'substantially all'",
+              "before_text": "Each affected lender consent",
+              "after_text": "Required Lenders (>50%) can subordinate",
+              "closed_text": "Each affected lender consent",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Contractual payment subordination (11.01(h)(y))",
+              "before_text": "Protected across Obligations",
+              "after_text": "Requires 5-Business-Day pro rata offer",
+              "closed_text": "Each affected lender consent (no cramdown)",
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Evaluates the verbatim text of Section 11.01(h)(x) and (y) of The Container Store's August 2, 2023 Conformed Term Loan Credit Agreement.",
+          "source_refs": [
+            "tcs-tl-2023"
+          ]
+        }
+      },
+      {
+        "id": "tcs-ancillary-backstop-fees",
+        "mode": "contract",
+        "class_pin": "LVC-1003@1",
+        "profile_index": 0,
+        "basis": "illustrative",
+        "scenario_title": "A five-Business-Day participation window carves out exclusive 'Ancillary Fees'",
+        "premise": "Even when Section 11.01(h) applies, Required Lenders can subordinate non-participating lenders' liens and payment priority so long as each adversely affected lender receives a five-Business-Day offer to fund new Senior Indebtedness pro rata, expressly excluding 'bona fide backstop fees' ('Ancillary Fees').",
+        "source_refs": [
+          "tcs-tl-2023"
+        ],
+        "record_outcome": "Section 11.01(h) replaces an unconditional anti-subordination right with a five-Business-Day pay-to-play funding option while reserving bona fide backstop fees to the organizing lenders.",
+        "steps": [
+          {
+            "id": "steering-backstop-negotiation",
+            "actor": "Borrower & ad hoc backstop lenders",
+            "clause_gate": "Section 11.01(h) 'Ancillary Fees' carve-out",
+            "move": "Negotiate a priming Senior Indebtedness tranche paying substantial backstop fees and expense reimbursements exclusively to the organizing lender coalition.",
+            "effect": "Concentrates upfront yield enhancement inside 'Ancillary Fees' excluded from pro rata sharing.",
+            "source_refs": [
+              "tcs-tl-2023"
+            ]
+          },
+          {
+            "id": "five-day-pay-to-play-gate",
+            "actor": "Required Lenders (>50%)",
+            "clause_gate": "Section 11.01(h) 5-Business-Day offer exception",
+            "move": "Subordinate existing liens and payment priority while giving minority lenders five Business Days to wire fresh capital for Senior Indebtedness without sharing Ancillary Fees.",
+            "effect": "CLOs or funds unable to commit new money within five Business Days are subordinated, while participating minority lenders receive lower effective yield than backstop providers.",
+            "source_refs": [
+              "tcs-tl-2023"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 under LVC-1003@1 requires each Lender's affirmative written consent to subordinate Obligations in right of payment or Liens on any Collateral, eliminating nonconsensual pay-to-play subordination."
+            }
+          },
+          {
+            "id": "economic-wedge",
+            "actor": "Minority term lenders",
+            "clause_gate": "Post-offer priority & yield outcome",
+            "move": "Must either fund new money on worse net economics than the backstop group within five Business Days or drop behind the priming Senior Indebtedness.",
+            "effect": "Preserves coercive participation dynamics despite prohibiting totally excluded exchanges.",
+            "source_refs": [
+              "tcs-tl-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Participation & fee parity",
+          "before_label": "Unconditional sacred right",
+          "after_label": "Section 11.01(h) proviso",
+          "closed_label": "With L1 each-lender consent",
+          "rows": [
+            {
+              "label": "Lender declining to invest new cash",
+              "before_text": "Retains pari passu 1L priority",
+              "after_text": "Subordinated after 5 Business Days",
+              "closed_text": "Cannot be subordinated without consent",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Bona fide backstop ('Ancillary') fees",
+              "before_text": "Subject to negotiated consent",
+              "after_text": "Carved out from pro rata offer",
+              "closed_text": "Subordination blocked absent consent",
+              "polarity": "mover-gain"
+            }
+          ],
+          "footnote": "LVC-1003@1 L1 eliminates nonconsensual pay-to-play subordination rather than regulating consensual backstop fees.",
+          "source_refs": [
+            "tcs-tl-2023"
+          ]
+        }
+      },
+      {
+        "id": "tcs-abl-cap-carveout",
+        "mode": "contract",
+        "class_pin": "LVC-1003@1",
+        "profile_index": 0,
+        "basis": "illustrative",
+        "scenario_title": "Proviso (1) exempts ABL cap increases alongside the October 31, 2025 springing maturity",
+        "premise": "Proviso (1) of Section 11.01(h) exempts amendments increasing the maximum permitted amount of ABL Obligations from subclause (x) lien-subordination protection, while the ABL facility's Initial Maturity Date springs to October 31, 2025 unless Term Loans are refinanced 90+ days past ABL maturity or into Subordinated Indebtedness.",
+        "source_refs": [
+          "tcs-tl-2023",
+          "tcs-abl-2023"
+        ],
+        "record_outcome": "Facing tightening liquidity and the approaching October 31, 2025 ABL springing maturity date, the company and >90% of term lenders entered the December 21, 2024 prepackaged Chapter 11 TSA.",
+        "steps": [
+          {
+            "id": "springing-maturity-pressure",
+            "actor": "ABL & Term Loan maturity schedule",
+            "clause_gate": "Seventh ABL Amendment 'Initial Maturity Date'",
+            "move": "Triggers an October 31, 2025 ABL springing maturity if any Term B-3 Loans (maturing January 31, 2026) remain unrefinanced with Permitted Refinancing Indebtedness (+90 days) or Subordinated Indebtedness.",
+            "effect": "Gives existing lenders decisive refinancing leverage over outside equity investments conditioned on credit extensions.",
+            "source_refs": [
+              "tcs-tl-2023",
+              "tcs-abl-2023"
+            ]
+          },
+          {
+            "id": "abl-cap-expansion-gate",
+            "actor": "Borrower & Required Term Lenders",
+            "clause_gate": "Section 11.01(h) Proviso (1) & (2)",
+            "move": "Amend the Term Loan Agreement by Required-Lender vote to expand the maximum permitted ABL Obligations senior on ABL Priority Collateral without offering pro rata participation under subclause (x).",
+            "effect": "Expands senior ABL lien claims ahead of Term Lenders' second lien on working-capital collateral without each-lender consent.",
+            "source_refs": [
+              "tcs-tl-2023"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "A direct-lien subordination rule that leaves intercreditor ABL-cap expansion carve-outs untouched still permits senior working-capital debt expansion ahead of term collateral."
+              },
+              "how_stopped": "L2 extends affected-lender consent to any intercreditor or cap amendment that slots additional senior-lien obligations ahead of existing collateral claims beyond agreed closing caps."
+            }
+          },
+          {
+            "id": "intercreditor-headroom-shift",
+            "actor": "Minority term lenders",
+            "clause_gate": "ABL / Term Intercreditor waterfall",
+            "move": "Absorb expanded senior ABL priority ahead of their junior lien on inventory and receivables.",
+            "effect": "Reduces residual working-capital collateral coverage available to term obligations.",
+            "source_refs": [
+              "tcs-tl-2023",
+              "tcs-abl-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "ABL priority & maturity gates",
+          "before_label": "Baseline facility terms",
+          "after_label": "Under Proviso (1) & ABL spring",
+          "closed_label": "With L2 intercreditor cap lock",
+          "rows": [
+            {
+              "label": "Vote to expand senior ABL cap (11.01(h)(1))",
+              "before_text": "Fixed intercreditor cap expected",
+              "after_text": "Exempt from 11.01(h)(x) lien blocker",
+              "closed_text": "Capped absent affected-lender consent",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "ABL springing maturity trigger",
+              "before_text": "November 2025 stated maturity",
+              "after_text": "Springs to Oct. 31, 2025 if TL unrefinanced",
+              "closed_text": "Maturity schedule unchanged by L2 rider",
+              "polarity": "neutral"
+            }
+          ],
+          "footnote": "Based on Section 11.01(h) Proviso (1)-(2) of the Conformed Term Loan Agreement and 'Initial Maturity Date' in the May 26, 2023 ABL Amendment.",
+          "source_refs": [
+            "tcs-tl-2023",
+            "tcs-abl-2023"
+          ]
+        }
+      },
+      {
+        "id": "tcs-chapter11-dip-record",
+        "mode": "record",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Documentary record: December 2024 prepackaged Chapter 11 DIP and roll-up",
+        "premise": "Rather than executing an out-of-court priming exchange under Section 11.01(h), The Container Store and holders of over 90% of prepetition term loans signed the December 21, 2024 TSA and implemented a court-approved priming DIP and debt-for-equity prepack.",
+        "source_refs": [
+          "tcs-tsa-2024",
+          "tcs-dip-2024",
+          "tcs-emerge-2025"
+        ],
+        "record_outcome": "The Container Store filed Chapter 11 in S.D. Texas on December 22, 2024 proposing up to $115 million in DIP term financing ($40 million new money + up to $75 million claim conversion, with pro rata DIP participation offered to existing term claim holders) and emerged private on January 28, 2025.",
+        "steps": [
+          {
+            "id": "tsa-execution",
+            "actor": "Company & >90% ad hoc term lenders",
+            "clause_gate": "Transaction Support Agreement (Dec. 21, 2024, Ex. 10.1)",
+            "move": "Execute the TSA committing to a prepackaged Chapter 11 plan, ABL facility refinancing, and debt-for-equity recapitalization.",
+            "effect": "Locks in >90% term-lender class support before the petition date.",
+            "source_refs": [
+              "tcs-tsa-2024"
+            ]
+          },
+          {
+            "id": "priming-dip-facility",
+            "actor": "S.D. Texas Bankruptcy Court & DIP lenders",
+            "clause_gate": "11 U.S.C. § 364(d) & Proposed DIP Credit Agreement (Ex. 10.3)",
+            "move": "File proposed DIP financing for up to $115 million in super-priority priming DIP term loans ($40 million new money plus conversion of up to $75 million of prepetition term claims), offering pro rata participation to existing term claim holders.",
+            "effect": "Implements priming priority through the bankruptcy court process rather than an out-of-court Section 11.01(h) amendment.",
+            "source_refs": [
+              "tcs-tsa-2024",
+              "tcs-dip-2024"
+            ]
+          },
+          {
+            "id": "plan-emergence",
+            "actor": "Reorganized company & term lenders",
+            "clause_gate": "Jan. 24, 2025 Confirmation Order & Jan. 28, 2025 Emergence",
+            "move": "Eliminate roughly $88 million of funded debt, convert prepetition term claims into private equity and exit term loans, and pay trade creditors in full.",
+            "effect": "Company emerges from Chapter 11 in 37 days under lender ownership.",
+            "source_refs": [
+              "tcs-emerge-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "In-court restructuring figures",
+          "before_label": "Pre-petition (Dec. 2024)",
+          "after_label": "Confirmed prepack (Jan. 2025)",
+          "rows": [
+            {
+              "label": "TSA prepetition term-lender support",
+              "before_text": "Fragmented maturity negotiations",
+              "after_text": ">90% signed onto Dec. 21, 2024 TSA",
+              "polarity": "neutral"
+            },
+            {
+              "label": "Proposed super-priority DIP term facility",
+              "before_text": "Prepetition Term B-3 Loans",
+              "after_text": "Up to $115M proposed ($40M new + $75M roll-up)",
+              "polarity": "mover-gain"
+            },
+            {
+              "label": "Emergence timeline & public equity",
+              "before_text": "NYSE-listed distressed borrower",
+              "after_text": "Emerged private Jan. 28, 2025 (~$88M deleveraging)",
+              "polarity": "neutral"
+            }
+          ],
+          "footnote": "Private credit-agreement sacred rights do not override federal bankruptcy DIP financing under 11 U.S.C. § 364(d) or confirmed Chapter 11 class cramdown.",
+          "source_refs": [
+            "tcs-tsa-2024",
+            "tcs-dip-2024",
+            "tcs-emerge-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-12-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2023-08-02"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-12-22"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-08-02"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Executed via consensual prepack DIP"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2025-01-24"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2025-01-28"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-05-26"
+          },
+          "description": "Seventh ABL Revolving Credit Amendment sets the October 31, 2025 springing Initial Maturity Date tied to unrefinanced Term Obligations.",
+          "source_refs": [
+            "tcs-abl-2023"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-08-02"
+          },
+          "description": "Conformed Term Loan Credit Agreement filed with Section 11.01(h)'s partial anti-subordination proviso, Ancillary Fees carve-out, and ABL cap exemption.",
+          "source_refs": [
+            "tcs-tl-2023"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-12-21"
+          },
+          "description": "Company and holders of >90% of prepetition term loans execute the Transaction Support Agreement (Form 8-K Ex. 10.1) for a prepackaged Chapter 11 recapitalization.",
+          "source_refs": [
+            "tcs-tsa-2024"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-12-22"
+          },
+          "description": "Debtors file Chapter 11 in S.D. Texas with a proposed $115 million super-priority DIP term facility ($40 million new money + $75 million conversion, Ex. 10.3).",
+          "source_refs": [
+            "tcs-tsa-2024",
+            "tcs-dip-2024"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-01-28"
+          },
+          "description": "Following Confirmation Order entry on January 24, 2025, reorganized company emerges private with ~$88 million of debt eliminated and a new Exit Term Loan.",
+          "source_refs": [
+            "tcs-emerge-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-16",
+      "published_date": "2026-12-16",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Minority term loan lenders relying on a market 'Serta blocker'",
+      "moving_party": "Borrower and ad hoc steering / backstop term lender coalition",
+      "protection_summary": "Equal lien priority, equal backstop economics, and protection against non-consensual priming.",
+      "protection_basis": "Section 11.01(h) anti-subordination proviso in the August 2, 2023 Conformed Term Loan Credit Agreement.",
+      "holder_exposure": "The term lenders have a conditional right to participate in priming Senior Indebtedness, yet Section 11.01(h) leaves partial-collateral lien subordination, exclusive 'Ancillary Fees' backstop economics on a five-Business-Day fuse, ABL cap expansions, and in-court DIP roll-ups outside full unanimity.",
+      "mover_optionality": "Retains multiple out-of-court priming and backstop-fee levers while holding maturity-wall leverage to steer restructuring into a backstopped Chapter 11 DIP roll-up.",
+      "who": {
+        "value": "coalition",
+        "detail": "Borrower plus Required Lenders (>50%), or >90% ad hoc TSA coalition in Chapter 11.",
+        "source_refs": [
+          "tcs-tl-2023",
+          "tcs-tsa-2024"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Five-Business-Day pro rata funding offer under Section 11.01(h) (or 11 U.S.C. § 364(d) DIP order in bankruptcy).",
+        "source_refs": [
+          "tcs-tl-2023",
+          "tcs-dip-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Explicit 'all or substantially all', 'Ancillary Fees', and ABL-increase provisos in Section 11.01(h).",
+        "source_refs": [
+          "tcs-tl-2023"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Written offer open for at least five Business Days when Section 11.01(h) participation is triggered.",
+        "source_refs": [
+          "tcs-tl-2023"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Prepackaged Chapter 11 confirmation order entered Jan. 24, 2025 and consummated Jan. 28, 2025.",
+        "source_refs": [
+          "tcs-emerge-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Unconditional lien seniority and parity on backstop compensation.",
+        "source_refs": [
+          "tcs-tl-2023",
+          "tcs-dip-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "A post-Serta priority clause that requires only a five-Business-Day new-money offer still leaves exclusive backstop fees, partial-collateral lien subordination, ABL cap expansions, and Chapter 11 DIP roll-ups open against minority term lenders.",
+      "margin_note": {
+        "text": "Section 11.01(h) replaces an unconditional anti-subordination sacred right with a five-Business-Day pay-to-play funding option while reserving bona fide backstop fees.",
+        "source_ref": "tcs-tl-2023"
+      }
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "tcs-tl-2023",
+      "locator": "Section 11.01(h), Amendments, Etc. (p. 117)",
+      "text": "(h) subordinate (x) the Liens securing any of the Obligations on all or substantially all of the Collateral (“Existing Liens”) to the Liens securing any other Indebtedness or other obligations or (y) any Obligations in contractual right of payment to any other Indebtedness or other obligations ... unless each adversely affected Lender has been offered a bona fide opportunity to fund or otherwise provide its pro rata share ... on the same terms (other than bona fide backstop fees and reimbursement of counsel fees and other expenses in connection with the negotiation of the terms of such transaction; such fees and expenses, “Ancillary Fees”) ... for a period of not less than five Business Days; provided however that (1) an amendment to permit an increase in the maximum permitted amount of ABL Obligations shall not be restricted by subclause (x) above and (2) any subordination expressly permitted by the Intercreditor Agreement or Section 9.10 shall not be restricted by subclauses (x) and (y) above.",
+      "treatment": "verbatim"
+    },
+    {
+      "source_ref": "tcs-abl-2023",
+      "locator": "Section 1.01, Definition of 'Initial Maturity Date' (p. 36)",
+      "text": "“Initial Maturity Date” means the earlier of (a) November [ ]25, 2025 and (b) October 31, 2025 if any portion of the Term Obligations remains outstanding on such date which has not been refinanced with (i) Permitted Refinancing Indebtedness with a final maturity date that is no earlier than ninety (90) days after the date in clause (a) of this definition of “Initial Maturity Date” or (ii) Subordinated Indebtedness.",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Market post-Serta 'pro rata offer' blockers like Section 11.01(h) stop completely silent uptier exchanges while leaving open three material drafting seams: partial-collateral lien subordination below 'all or substantially all', exclusive backstop 'Ancillary Fees' paired with a five-Business-Day funding clock, and unrestricted ABL priority expansion.",
+    "strongest_counterargument": "Sponsor and borrower counsel argue that giving every lender a five-Business-Day pro rata new-money funding right prevents involuntary exclusion while allowing necessary liquidity backstops without single-lender holdout vetoes.",
+    "response": "For CLOs outside reinvestment periods or funds unable to clear credit committees in five Business Days, a pay-to-play funding window results in subordination, and carving out 'Ancillary Fees' lets the steering group capture disproportionate economics even when minority lenders fund.",
+    "outcome": "untested",
+    "source_refs": [
+      "tcs-tl-2023",
+      "tcs-tsa-2024",
+      "tcs-dip-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-16",
+    "jurisdiction_and_vintage": "New York credit-agreement law (2023 Conformed Term Loan and ABL Agreements) and Chapter 11 restructuring record (Bankr. S.D. Tex. Dec. 2024 to Jan. 2025).",
+    "reviewed_sources": [
+      {
+        "id": "tcs-tl-2023",
+        "kind": "agreement",
+        "title": "Conformed Term Loan Credit Agreement (as amended through Aug. 2, 2023)",
+        "publisher": "SEC EDGAR (The Container Store Group, Inc. Form 10-Q Ex. 10.4)",
+        "citation": "Conformed Term Loan Credit Agreement (Aug. 2, 2023)",
+        "pin_cite": "§ 1.01 ('Maturity Date') & § 11.01(g)-(h) (pp. 31, 116-117)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1411688/000155837023012820/tcs-20230701xex10d4.htm",
+        "retrieved_date": "2026-12-14",
+        "version": "Filed Aug. 2, 2023",
+        "sha256": "66a3e8b6a41a4bca1f86b1efe24f566402f5a90ec602e6592d673b0e084dba2d",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "tcs-abl-2023",
+        "kind": "agreement",
+        "title": "Amendment No. 7 to ABL Credit Agreement",
+        "publisher": "SEC EDGAR (The Container Store Group, Inc. Form 10-K Ex. 10.20)",
+        "citation": "Seventh ABL Revolving Credit Amendment (May 26, 2023)",
+        "pin_cite": "§ 1.01 ('Initial Maturity Date', p. 36)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1411688/000155837023010554/tcs-20230401xex10d20.htm",
+        "retrieved_date": "2026-12-14",
+        "version": "Filed May 26, 2023",
+        "sha256": "f0bad307ab8cb9b980c3bc99c464833549b03b6ddb6cbb263ff7cf1ec5fc7ae9",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "tcs-tsa-2024",
+        "kind": "agreement",
+        "title": "Transaction Support Agreement (Dec. 21, 2024)",
+        "publisher": "SEC EDGAR (The Container Store Group, Inc. Form 8-K Ex. 10.1)",
+        "citation": "Form 8-K Exhibit 10.1 (Dec. 23, 2024)",
+        "pin_cite": "TSA recitals & restructuring term sheet (>90% term lender support)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1411688/000110465924131067/tm2431779d1_ex10-1.htm",
+        "retrieved_date": "2026-12-16",
+        "version": "Dated Dec. 21, 2024",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "tcs-dip-2024",
+        "kind": "agreement",
+        "title": "Proposed Super-Priority Senior Secured Priming DIP Term Loan Credit Agreement",
+        "publisher": "SEC EDGAR (The Container Store Group, Inc. Form 8-K Ex. 10.3)",
+        "citation": "Form 8-K Exhibit 10.3 (Dec. 23, 2024)",
+        "pin_cite": "Up to $115M proposed priming DIP facility ($40M new money + up to $75M conversion)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1411688/000110465924131067/tm2431779d1_ex10-3.htm",
+        "retrieved_date": "2026-12-16",
+        "version": "Filed Dec. 23, 2024",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "tcs-emerge-2025",
+        "kind": "filing",
+        "title": "Form 8-K Notice of Plan Confirmation and Emergence",
+        "publisher": "SEC EDGAR (The Container Store Group, Inc.)",
+        "citation": "Form 8-K (filed Jan. 28, 2025)",
+        "pin_cite": "Item 1.01 & Item 1.03 (Jan. 24, 2025 Confirmation; Jan. 28, 2025 Effective Date)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1411688/000110465925007267/tm254690d1_8k.htm",
+        "retrieved_date": "2026-12-16",
+        "version": "Filed Jan. 28, 2025",
+        "redistribution": "permitted"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "ABL / Term Loan Intercreditor Agreement schedules not separately filed with the 2023 Form 10-Q."
+    ],
+    "non_claims": [
+      "The reviewed filings do not establish that the borrower or lenders used Section 11.01(h)'s out-of-court exceptions to execute an unauthorized out-of-court priming exchange; the December 2024 proposed up-to-$115 million priming DIP facility proceeded through the Chapter 11 bankruptcy process with pro rata DIP participation offered to existing term claim holders."
+    ]
+  },
+  "detection_prompt": "Inspect the anti-subordination sacred right in the Amendments section line by line. Check (1) whether lien subordination is restricted only on 'all or substantially all of the Collateral', (2) whether Required Lenders can subordinate non-funding lenders after a short 3-to-5-Business-Day pro rata new-money offer that carves out backstop 'Ancillary Fees', and (3) whether ABL cap increases or intercreditor amendments are exempted.",
+  "related_advisories": [
+    "LVE-2026-0007",
+    "LVE-2026-0008"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

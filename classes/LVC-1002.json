@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1002",
+  "revision": 1,
+  "pin": "LVC-1002@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1002@1",
+  "title": "Non-ratable debt purchase exception bypassing pro-rata sharing",
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [],
+  "included_variants": [
+    "LVC-1002.1@1",
+    "LVC-1002.2@1"
+  ],
+  "related": [
+    "LVC-1003@1",
+    "LVC-1004@1"
+  ],
+  "mechanism": "An assignment or borrower-buyback exception carves out non-pro-rata loan acquisitions from ratable payment sharing, enabling selective debt-for-debt priming exchanges with a favored creditor coalition.",
+  "detection_focus": "Cross-check pro-rata sharing exceptions in Article II and Article IX against the definition of permitted buyback channels and the affected-lender amendment list.",
+  "defeating_conditions": [
+    "Limiting non-ratable borrower purchases to cash secondary trades open to all holders or Dutch auctions offered pro rata to the entire class.",
+    "Entrenching pro-rata sharing and buyback limits against simple-majority amendment."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Cash secondary-market definition",
+      "requirement": "Define permitted non-ratable purchases and require cash consideration.",
+      "criteria": [
+        "Requires borrower or affiliate buybacks outside pro-rata Dutch auctions to settle solely in cash through an unaffiliated broker-dealer at prevailing secondary market prices."
+      ],
+      "rider": "Any non-pro-rata purchase of Loans by the Borrower or any Affiliated Lender outside a pro-rata Dutch Auction shall be settled solely in cash (and not funded with proceeds of Indebtedness) through an unaffiliated broker-dealer in ordinary secondary market trading open to any willing seller.",
+      "residual_risk": "Majority lenders may still amend the buyback clause or layer senior tranches if buyback restrictions and lien priority are omitted from sacred rights."
+    },
+    "L2": {
+      "title": "Exclusion of negotiated exchanges and linked priming",
+      "requirement": "Satisfy L1 and prohibit pairing loan buybacks with debt exchanges, roll-ups, or new senior tranches.",
+      "criteria": [
+        "Satisfies L1 and bars privately negotiated bilateral purchases, non-cash exchanges, or purchases linked to any amendment or new debt issuance."
+      ],
+      "rider": "Any non-pro-rata purchase of Loans by the Borrower or any Affiliated Lender outside a pro-rata Dutch Auction shall be settled solely in unborrowed cash through an unaffiliated broker-dealer in ordinary secondary market trading open to any willing seller, and no Loan purchase, assignment, or cancellation shall occur in connection with any debt exchange, roll-up, covenant amendment, or issuance of senior or pari passu Indebtedness unless offered ratably on identical economic terms to all Lenders.",
+      "residual_risk": "Remains amendable by simple majority unless the buyback restriction itself is added to the affected-lender consent list."
+    },
+    "L3": {
+      "title": "Sacred-right entrenchment of sharing and buyback rules",
+      "requirement": "Satisfy L1 and L2 and protect both ratable sharing and all buyback limits against amendment without each affected lender's consent.",
+      "criteria": [
+        "Satisfies L1 and L2.",
+        "Requires each affected Lender's written consent to amend pro-rata sharing, borrower/affiliate assignment rules, or the definition of open market purchase."
+      ],
+      "rider": "Any non-pro-rata purchase of Loans by the Borrower or any Affiliated Lender outside a pro-rata Dutch Auction shall be settled solely in unborrowed cash through an unaffiliated broker-dealer in ordinary secondary market trading open to any willing seller, and never in connection with any debt exchange, roll-up, amendment, or issuance of priming or pari passu Indebtedness unless offered ratably on identical terms to all Lenders. No amendment, waiver, or modification of Section 2.18, this buyback restriction, or any related definition shall take effect without the written consent of each affected Lender.",
+      "residual_risk": "Requires broad lender consensus for distressed liability-management exchanges outside Chapter 11."
+    }
+  }
+}

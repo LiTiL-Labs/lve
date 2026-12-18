@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0012",
+  "revision": 1,
+  "pin": "LVE-2026-0012@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0012",
+  "json_url": "https://lve.litil.ai/LVE-2026-0012.json",
+  "legacy_aliases": [
+    "LVE-2024-0004"
+  ],
+  "title": "Activision Draft-Merger Board Approval",
+  "historical_tag": "(Activision, 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1007@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Microsoft / Activision Blizzard Merger Board Approval Packet (Jan. 18, 2022)",
+  "proposition": "Approving a near-final draft merger agreement missing the surviving charter, disclosure schedules, consideration figure, and interim dividend cap stated a conceivable DGCL § 251(b) statutory invalidity claim in Activision Blizzard until Delaware enacted DGCL §§ 147 and 268(b) in 2024, though integration clauses incorporating schedules 'for all purposes' still risk opting out of § 268(b).",
+  "mechanics": [
+    "At signing, the board approves a near-final merger draft omitting unfinished disclosure schedules, the surviving company's charter exhibit, and delegated interim dividend terms.",
+    "In Sjunde AP-Fonden v. Activision Blizzard (Feb. 29, 2024), the Court of Chancery denied dismissal of Section 251(b) and unlawful-conversion claims because the board had not approved an essentially complete statutory agreement.",
+    "Effective August 1, 2024 (SB 313), DGCL § 147 permits approving agreements in 'substantially final' form and DGCL § 268(b) excludes disclosure schedules from the statutory merger agreement 'unless expressly provided otherwise in the agreement' (excluding civil actions completed or pending on or before August 1, 2024, and leaving opt-in integration boilerplate and non-Delaware mergers exposed)."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Delaware Senate Bill 313 enacted 8 Del. C. §§ 147 and 268(b) effective August 1, 2024, validating board approval of merger agreements in 'substantially final' form and excluding disclosure schedules from the statutory agreement 'unless expressly provided otherwise in the agreement'. The SB 313 amendments exclude civil actions and proceedings completed or pending on or before August 1, 2024, leaving the Activision litigation governed by prior law, and integration boilerplate incorporating schedules 'for all purposes' can still opt out of § 268(b).",
+      "source_refs": [
+        "dgcl-268",
+        "del-sb313-activision"
+      ]
+    },
+    "paths": [
+      {
+        "id": "activision-268b-opt-out",
+        "mode": "contract",
+        "class_pin": "LVC-1007@1",
+        "profile_index": 0,
+        "basis": "illustrative",
+        "scenario_title": "Integration boilerplate opts out of DGCL Section 268(b) when schedules finish after the board vote",
+        "premise": "Boards routinely approve near-final merger drafts while delegating final disclosure-letter schedules to officers and counsel. Under DGCL Section 268(b), schedules stay outside the statutory Section 251(b) agreement unless the contract expressly provides otherwise.",
+        "source_refs": [
+          "activision-delch-2024",
+          "dgcl-268"
+        ],
+        "record_outcome": "In Activision (Feb. 29, 2024), the Court of Chancery denied a motion to dismiss Section 251(b) statutory invalidity claims where the board-approved draft omitted the Company Disclosure Letter, survivor charter, consideration amount placeholder, and dividend cap.",
+        "steps": [
+          {
+            "id": "signing-night-vote",
+            "actor": "Target board of directors",
+            "clause_gate": "DGCL § 251(b) & § 147 board approval",
+            "move": "Approves a signing-night merger draft while counsel continues finalizing the Company Disclosure Letter and ancillary schedules.",
+            "effect": "Leaves post-vote edits occurring between the board resolution and execution.",
+            "source_refs": [
+              "activision-delch-2024",
+              "dgcl-268"
+            ]
+          },
+          {
+            "id": "entire-agreement-opt-out",
+            "actor": "Merger agreement integration clause",
+            "clause_gate": "Entire Agreement clause vs. 8 Del. C. § 268(b)",
+            "move": "States that the Company Disclosure Letter and Exhibits are 'incorporated herein and made a part of this Agreement for all purposes'.",
+            "effect": "Triggers Section 268(b)'s statutory opt-out ('unless expressly provided otherwise'), pulling the unfinished schedules back inside the statutory merger agreement.",
+            "source_refs": [
+              "activision-delch-2024",
+              "dgcl-268"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 states expressly that the Company Disclosure Letter modifies representations and covenants without becoming part of the agreement for purposes of 8 Del. C. §§ 251(b) and 268(b)."
+            }
+          },
+          {
+            "id": "stockholder-validity-challenge",
+            "actor": "Stockholder plaintiff",
+            "clause_gate": "Chancery statutory validity suit",
+            "move": "Challenges the merger authorization under Section 251(b) based on post-vote schedule completion, forcing DGCL § 204 ratification or defensive litigation.",
+            "effect": "Exposes the transaction to statutory-defect litigation and fee awards unless ratified prior to proxy mailing.",
+            "source_refs": [
+              "activision-delch-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Statutory board-approval posture",
+          "before_label": "Intended § 268(b) harbor",
+          "after_label": "With 'for all purposes' clause",
+          "closed_label": "With L1 § 268(b) carve-out",
+          "rows": [
+            {
+              "label": "Disclosure schedules under § 251(b)",
+              "before_text": "Excluded by § 268(b) default",
+              "after_text": "Opted back into statutory agreement",
+              "closed_text": "Expressly excluded under § 268(b)",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Exposure to post-vote schedule edits",
+              "before_text": "Safe harbor applies",
+              "after_text": "Requires § 204 / board ratification",
+              "closed_text": "Protected within § 268(b) harbor",
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects the interplay between Sjunde AP-Fonden v. Activision Blizzard, Inc. (Del. Ch. Feb. 29, 2024) and 8 Del. C. § 268(b) (effective Aug. 1, 2024).",
+          "source_refs": [
+            "activision-delch-2024",
+            "dgcl-268"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2022-01-18"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-01-18"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2022-01-18"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-02-29"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2022-11"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-02-29"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2024-08-01"
+      },
+      "history": [
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-02-29"
+          },
+          "description": "Court of Chancery denied motion to dismiss DGCL § 251(b) claims over near-final draft board approval.",
+          "source_refs": [
+            "activision-delch-2024"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-08-01"
+          },
+          "description": "Delaware SB 313 enacted 8 Del. C. §§ 147 and 268(a)-(b) effective August 1, 2024 (applicable to agreements made before or after August 1, 2024, excluding civil actions completed or pending on or before August 1, 2024 under § 6).",
+          "source_refs": [
+            "dgcl-268",
+            "del-sb313-activision"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-15",
+      "published_date": "2026-12-15",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Target board and merging corporations",
+      "moving_party": "Stockholder plaintiffs challenging statutory merger validity",
+      "protection_summary": "Statutory validity of board merger approval without last-minute full-board re-votes on schedules.",
+      "protection_basis": "8 Del. C. §§ 147, 251(b), and 268(b).",
+      "holder_exposure": "Boilerplate declaring disclosure letters 'part of this Agreement for all purposes' can trigger § 268(b)'s express opt-out, and delegating economic terms (like dividend caps) outside the full board exceeds § 147.",
+      "mover_optionality": "Stockholder plaintiffs inspect signing board packets via § 220 demands to challenge post-vote edits or non-Delaware statutory compliance.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Stockholder plaintiff brings statutory invalidity challenge following § 220 books-and-records inspection.",
+        "source_refs": [
+          "activision-delch-2024"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Arises when signing resolutions approve an incomplete draft or integration boilerplate opts out of § 268(b).",
+        "source_refs": [
+          "activision-delch-2024",
+          "dgcl-268"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Integration boilerplate ('incorporated and made part of this Agreement for all purposes') collides with § 268(b)'s 'unless expressly provided otherwise' proviso.",
+        "source_refs": [
+          "dgcl-268"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Proxy background sections and § 220 board packages reveal the exact draft approved by the board.",
+        "source_refs": [
+          "activision-delch-2024"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Curable pre-closing via full-board ratification or DGCL § 204 validation.",
+        "source_refs": [
+          "activision-delch-2024",
+          "dgcl-268"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Statutory regularity of merger approval and post-closing conversion immunity.",
+        "source_refs": [
+          "activision-delch-2024"
+        ]
+      },
+      "extent": "limited",
+      "lawyer_sentence": "Activision Blizzard held that approving a near-final merger draft missing schedules, the surviving charter, and dividend caps stated a DGCL § 251(b) claim; while DGCL §§ 147 and 268(b) now provide a safe harbor, boilerplate incorporating disclosure schedules 'for all purposes' can accidentally opt back out.",
+      "margin_note": {
+        "text": "Sjunde AP-Fonden v. Activision Blizzard, Inc., C.A. No. 2022-1001-KSJM (Del. Ch. Feb. 29, 2024); 8 Del. C. §§ 147, 268.",
+        "source_ref": "activision-delch-2024"
+      }
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "dgcl-268",
+      "locator": "8 Del. C. § 268(b)",
+      "text": "Disclosure letters, disclosure schedules, or similar documents are excluded from statutory merger-agreement status under the DGCL unless expressly provided otherwise in the agreement.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Drafters should conform Entire Agreement boilerplate to LVC-1007@1 L1/L2 so disclosure schedules are never expressly declared part of the statutory merger agreement, and never delegate open economic terms past the full board vote.",
+    "strongest_counterargument": "Defendants argued universal M&A signing custom treated near-final drafts without schedules as satisfying § 251(b).",
+    "response": "The Court of Chancery rejected custom where it conflicted with statutory text, prompting the General Assembly to codify explicit safe harbors in §§ 147 and 268.",
+    "outcome": "mixed",
+    "source_refs": [
+      "activision-delch-2024",
+      "dgcl-268"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-16",
+    "jurisdiction_and_vintage": "Delaware corporate law through DGCL §§ 147 and 268(b) (effective August 1, 2024).",
+    "reviewed_sources": [
+      {
+        "id": "activision-delch-2024",
+        "kind": "opinion",
+        "title": "Sjunde AP-Fonden v. Activision Blizzard, Inc. (Delaware Court of Chancery)",
+        "publisher": "Delaware Courts",
+        "citation": "C.A. No. 2022-1001-KSJM",
+        "pin_cite": "Feb. 29, 2024 (§ 251(b) pleading-stage ruling)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=361510",
+        "retrieved_date": "2026-12-15",
+        "version": "Feb. 29, 2024",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "dgcl-268",
+        "kind": "statute",
+        "title": "Delaware General Corporation Law § 268(b)",
+        "publisher": "State of Delaware",
+        "citation": "8 Del. C. § 268(b)",
+        "pin_cite": "Subchapter IX",
+        "url": "https://delcode.delaware.gov/title8/c001/sc09/index.html",
+        "retrieved_date": "2026-12-15",
+        "version": "Current 2026",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "del-sb313-activision",
+        "kind": "statute",
+        "title": "Delaware Senate Bill 313, Section 6",
+        "publisher": "Delaware General Assembly",
+        "citation": "152nd Gen. Assem., SB 313 § 6",
+        "pin_cite": "Applicability and pending-litigation carveout",
+        "url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocument?docTypeId=2&legislationId=141480&legislationName=SB313&legislationTypeId=1",
+        "retrieved_date": "2026-12-16",
+        "version": "Enacted 2024",
+        "redistribution": "permitted"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Activision Blizzard was a motion-to-dismiss ruling rather than a post-trial invalidation of the completed Microsoft merger.",
+      "Under SB 313 Section 6, civil actions and proceedings completed or pending on or before August 1, 2024 remained governed by prior Delaware law."
+    ]
+  },
+  "detection_prompt": "Check Entire Agreement / Integration clauses and Signing Board Resolutions against LVC-1007@1: (1) does boilerplate incorporate the Disclosure Letter 'for all purposes' without a DGCL § 268(b) proviso, (2) were economic terms delegated after board approval, and (3) is the target incorporated outside Delaware?",
+  "related_advisories": [
+    "LVE-2026-0010",
+    "LVE-2026-0014"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

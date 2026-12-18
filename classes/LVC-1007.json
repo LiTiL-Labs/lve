@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1007",
+  "revision": 1,
+  "pin": "LVC-1007@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1007@1",
+  "title": "Board approval of an incomplete draft agreement or schedule opt-in defect",
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance"
+  ],
+  "legacy_aliases": [
+    "LVC-203"
+  ],
+  "related": [
+    "LVC-1005@1",
+    "LVC-1009@1"
+  ],
+  "mechanism": "A board approves a near-final merger agreement missing statutory essentials or signs an integration clause making disclosure schedules 'part of this Agreement for all purposes', accidentally opting out of DGCL § 268(b)'s statutory safe harbor.",
+  "detection_focus": "Audit Entire Agreement / Integration boilerplate for schedule incorporation language alongside board resolution packets under DGCL §§ 147, 251(b), and 268(b).",
+  "defeating_conditions": [
+    "Board approval of the merger agreement in final or substantially final form under DGCL § 147 paired with an integration proviso preserving DGCL § 268(b)'s exclusion of disclosure letters."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Preserve DGCL § 268(b) disclosure-schedule exclusion",
+      "requirement": "Prevent integration boilerplate from treating disclosure schedules as part of the statutory merger agreement.",
+      "criteria": [
+        "Clarifies that the Disclosure Letter modifies representations and covenants without becoming part of the agreement for DGCL statutory approval purposes."
+      ],
+      "rider": "For purposes of 8 Del. C. § 268(b), the Company Disclosure Letter modifies the representations and covenants herein but shall not be deemed part of this Agreement for statutory approval or filing purposes under the DGCL.",
+      "residual_risk": "Does not cure missing economic terms (consideration, dividend limits) or missing surviving-charter provisions outside Section 268(b)'s scope."
+    },
+    "L2": {
+      "title": "Substantially-final packet verification and surviving-charter check",
+      "requirement": "Satisfy L1 and confirm all material economic terms and required charter provisions are present in the board-approved draft under DGCL §§ 147 and 268(a).",
+      "criteria": [
+        "Satisfies L1, locks merger consideration and interim dividend caps prior to the full board vote, and satisfies DGCL § 268(a) charter omission rules in all-cash mergers."
+      ],
+      "rider": "For purposes of 8 Del. C. §§ 147 and 268, the Company Disclosure Letter shall not be deemed part of this Agreement under the DGCL, all consideration and interim dividend limits are fixed in the Board-approved execution draft, and no officer or committee delegation authorizes post-approval modification of any material economic or statutory term without full Board action.",
+      "residual_risk": "Post-approval pre-signing edits still require ratification if they alter material terms."
+    },
+    "L3": {
+      "title": "Pre-filing ratification protocol and non-Delaware statutory check",
+      "requirement": "Satisfy L1 and L2, require formal DGCL § 204 / pre-stockholder-notice board ratification of the executed copy if any post-vote edits occur, and verify non-Delaware corporate statutes directly.",
+      "criteria": [
+        "Satisfies L1 and L2 and mandates full-board ratification of the final executed agreement prior to mailing the proxy or information statement."
+      ],
+      "rider": "For purposes of 8 Del. C. §§ 147 and 268, the Disclosure Letter is excluded from the statutory merger agreement, no material term may be altered after Board approval without full Board re-approval, and if any ministerial edits occur between Board approval and execution, the Board shall ratify the final executed Agreement prior to distributing stockholder notice or proxy materials.",
+      "residual_risk": "Non-Delaware targets governed by corporate codes lacking Sections 147 and 268 must place the literally complete final agreement and surviving charter before the full board prior to execution."
+    }
+  }
+}

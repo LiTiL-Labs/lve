@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0001",
+  "revision": 1,
+  "pin": "LVE-2026-0001@1",
+  "state": "published",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0001",
+  "json_url": "https://lve.litil.ai/LVE-2026-0001.json",
+  "legacy_aliases": [],
+  "title": "California SB 684 Starter-Home Hearing Holdovers",
+  "historical_tag": "(California SB 684, 2024)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1010@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "California",
+  "affected_instrument": "California Government Code § 66499.41 (SB 684 / SB 1123 / AB 130) vs. Municipal Subdivision Titles & Intake Guides",
+  "proposition": "California Government Code § 66499.41 commands cities (including charter cities) to approve or deny qualifying up-to-10-lot starter-home subdivision maps ministerially without discretionary review or a hearing within 60 days or have them deemed approved by law, yet partial patching of zoning chapters alone leaves mandatory public-hearing rules, Tier III neighborhood meetings, and discretionary fee schedules live across municipal subdivision codes and counter packets.",
+  "mechanics": [
+    "State legislature enacts Gov. Code § 66499.41 (SB 684 eff. July 1, 2024; expanded to vacant single-family infill by SB 1123 eff. July 1, 2025; reinforced by AB 130 in 2025), requiring hearing-free ministerial map review and imposing automatic deemed approval if a city fails to act within 60 days of a completed application.",
+    "Municipalities routinely amend their Zoning Titles for ADUs, density bonuses, and SB 9 while leaving their separate Subdivision Titles, public application guides, and fee schedules untouched.",
+    "Across audited California municipalities, individual Exposure Receipts (LVX-2026-0001 and LVX-2026-0003 through LVX-2026-0006) distinguish enacted hearing conflicts and borrowed discretionary procedures from Sacramento's verified BLOCKED ministerial filing and fee route (Ord. 2025-0038, Form CDD-0684, and $4,471 fee line on CDD-0089)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "sb684-intake-routing",
+        "mode": "municipal",
+        "class_pin": "LVC-1010@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "A qualifying 10-lot starter-home map reaches a discretionary permit desk",
+        "premise": "California Government Code Section 66499.41 mandates hearing-free ministerial review within 60 days of a completed application, including in charter cities per SB 1123 Section 4. When a city amends its zoning code without updating its subdivision chapter, intake forms, and incorporated guides, counter routing diverges from the state clock.",
+        "source_refs": [
+          "sb684-statute",
+          "sb1123-bill",
+          "hcd-factsheet-2026"
+        ],
+        "record_outcome": "Reviewed municipal packets split across unamended hearing ordinances, unaligned counter checklists, and Sacramento's verified ministerial code and fee route (LVX-2026-0006).",
+        "steps": [
+          {
+            "id": "complete-application",
+            "actor": "Infill housing applicant",
+            "clause_gate": "Cal. Gov. Code § 66499.41(a) & (c)",
+            "move": "Submits a complete 10-lot infill tentative and parcel map satisfying state objective parcel, unit-size, and exclusion standards.",
+            "effect": "State law starts a 60-day ministerial approval or denial clock running from receipt of the completed application.",
+            "source_refs": [
+              "sb684-statute",
+              "sb1123-bill"
+            ]
+          },
+          {
+            "id": "counter-intake-gate",
+            "actor": "Municipal planning counter",
+            "clause_gate": "Subdivision title, intake packet & fee schedule",
+            "move": "Routes the submittal into the city's standard tentative-map packet requiring discretionary suitability findings, 500-foot radius labels, and a Planning Commission hearing deposit.",
+            "effect": "The applicant faces preempted hearing conditions while the city's hearing calendar runs past the 60-day statutory decision window.",
+            "source_refs": [
+              "sb684-statute",
+              "hcd-factsheet-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "An enacted ministerial subdivision ordinance removes the code's public-hearing mandate, yet counter intake portals and fee worksheets still demand discretionary map deposits and radius mailings.",
+                "L2": "A dedicated ministerial application and fee line clears intake, yet cross-referenced general map guides can still display Commission hearing flowcharts or measure the 60-day clock from a later acknowledgment letter."
+              },
+              "how_stopped": "Enacted code, dedicated ministerial application and fee tier, superseded guide flowcharts, and receipt-date clock tracking align end to end."
+            }
+          },
+          {
+            "id": "clock-expiration",
+            "actor": "Statutory shot clock",
+            "clause_gate": "Cal. Gov. Code § 66499.41(c) deemed-approval rule",
+            "move": "Day 60 passes while the project awaits a discretionary Commission hearing slot on an 80-to-120-day municipal calendar.",
+            "effect": "If the agency neither approves nor denies the completed qualifying map within 60 days, the statute deems the application approved.",
+            "source_refs": [
+              "sb684-statute",
+              "hcd-factsheet-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Timeline & intake metric",
+          "before_label": "Statutory mandate",
+          "after_label": "Unaligned local desk",
+          "closed_label": "Aligned L3 procedure",
+          "rows": [
+            {
+              "label": "Decision clock from complete receipt",
+              "before_text": "60 days maximum",
+              "after_text": "80 to 120+ day hearing track",
+              "closed_text": "60 days tracked from receipt",
+              "before_weight": 50,
+              "after_weight": 100,
+              "closed_weight": 50,
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Public hearing & CEQA review",
+              "before_text": "Barred by § 66499.41(a)",
+              "after_text": "Demanded at intake counter",
+              "closed_text": "Waived in code, form & fee tier",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Municipal deemed-approval exposure",
+              "before_text": "Avoidable within 60 days",
+              "after_text": "Triggered if Day 60 lapses",
+              "closed_text": "Resolved by timely director action",
+              "polarity": "mover-gain"
+            }
+          ],
+          "footnote": "Bar lengths compare the 60-day statutory decision ceiling under Cal. Gov. Code § 66499.41(c) against an illustrative 120-day Commission hearing cycle (60 / 120 = 50%).",
+          "source_refs": [
+            "sb684-statute",
+            "hcd-factsheet-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2023-10-11"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-07-01"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2025"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-08-13"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "No published appellate opinion on § 66499.41(c) deemed approval as of Dec. 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated statewide"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Varies by municipality; see child LVX receipts"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-07-01"
+          },
+          "description": "SB 684 (Gov. Code § 66499.41) took effect for qualifying multifamily infill subdivisions.",
+          "source_refs": [
+            "sb684-statute"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-07-01"
+          },
+          "description": "SB 1123 expanded § 66499.41 to qualifying vacant single-family infill lots up to 1.5 acres.",
+          "source_refs": [
+            "sb1123-bill",
+            "hcd-factsheet-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-14"
+          },
+          "description": "California municipal audit documented partial patching across zoning vs. subdivision titles, alongside Sacramento's verified ministerial filing and fee route (LVX-2026-0006).",
+          "source_refs": [
+            "sb684-statute",
+            "hcd-factsheet-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-15",
+      "published_date": "2026-12-15",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "The qualifying infill housing applicant",
+      "moving_party": "The local permitting agency",
+      "protection_summary": "Objective, hearing-free ministerial map decision within 60 days.",
+      "protection_basis": "California Government Code § 66499.41(a), (c); Stats. 2024, ch. 294 (SB 1123), § 4.",
+      "holder_exposure": "Applicants encountering unpatched subdivision titles or legacy intake packets face ordinary discretionary subdivision checklists, noticing steps, and multi-month Commission calendars.",
+      "mover_optionality": "Staff control counter intake and completeness checklists, yet routing a complete qualifying application onto an ordinary hearing calendar risks exhausting the 60-day statutory decision period.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Applicant submits a complete qualifying map application; counter staff control initial intake routing.",
+        "source_refs": [
+          "sb684-statute"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered upon receipt of a complete application meeting objective § 66499.41 site, unit, and non-displacement criteria.",
+        "source_refs": [
+          "sb684-statute",
+          "hcd-factsheet-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Unamended municipal subdivision chapters mandate public hearings and subjective site-suitability findings barred by § 66499.41(a).",
+        "source_refs": [
+          "sb684-statute"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Reflected in published municipal codes, application packets, and council/commission staff reports.",
+        "source_refs": [
+          "sb684-statute"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "State law preempts local hearing gates directly and deems unacted-upon complete applications approved at Day 60.",
+        "source_refs": [
+          "sb684-statute"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Front-end permitting cost/delay for applicants and local decision authority past Day 60 for cities.",
+        "source_refs": [
+          "sb684-statute"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "A qualifying subdivision map is entitled to ministerial review. A city that routes a complete application through an ordinary hearing calendar risks losing its opportunity to decide the map within the statutory 60 days.",
+      "margin_note": {
+        "text": "Cal. Gov. Code § 66499.41(a), (c) (2026 text); Stats. 2024, ch. 294 (SB 1123), § 4; HCD Starter Home Revitalization Act Fact Sheet (Apr. 2026).",
+        "source_ref": "sb684-statute"
+      }
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sb684-statute",
+      "locator": "Cal. Gov. Code § 66499.41(a) & (c) (2026 operative text)",
+      "text": "A local agency shall ministerially consider, without discretionary review or a hearing, a parcel map or a tentative and final map for a housing development project... If the local agency does not approve or deny a completed application within 60 days, the application shall be deemed approved.",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Consolidates municipal SB 684 partial-patch evaluations under one statewide enactment advisory with individual city receipts (LVX-2026-0001 and LVX-2026-0003 through LVX-2026-0006), including Sacramento's verified BLOCKED receipt on the dedicated ministerial filing and fee route.",
+    "strongest_counterargument": "Charter cities might assert municipal-affairs immunity under Cal. Const. art. XI, § 5, or rely on general Subdivision Map Act references in introductory code sections.",
+    "response": "The Legislature expressly declared in SB 1123, Section 4 (Stats. 2024, ch. 294) that the starter-home subdivision mandate addresses a matter of statewide concern and applies to charter cities (while § 66499.41(i) governs optional implementing ordinances and CEQA treatment), and introductory references treating local rules as supplemental do not displace mandatory local hearing sections or discretionary intake packets.",
+    "outcome": "untested",
+    "source_refs": [
+      "sb684-statute",
+      "sb1123-bill",
+      "hcd-factsheet-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-15",
+    "jurisdiction_and_vintage": "State of California statewide mandate (applicable to charter cities per Stats. 2024, ch. 294 (SB 1123), § 4), pinned to the 2026 operative text of Gov. Code § 66499.41 with jurisdiction-specific LVX receipts through December 2026. Chaptered SB 1116 amends § 66499.41 for applications received beginning January 1, 2027 and is reserved for separate subsequent-vintage evaluation.",
+    "reviewed_sources": [
+      {
+        "id": "sb684-statute",
+        "kind": "statute",
+        "title": "California Government Code § 66499.41 (2026 Operative Text)",
+        "publisher": "California Legislature",
+        "citation": "Cal. Gov. Code § 66499.41",
+        "pin_cite": "subds. (a), (c), (i) (2026 operative text prior to Jan. 1, 2027 SB 1116 amendments)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66499.41.",
+        "retrieved_date": "2026-12-14",
+        "version": "2026 operative text (through AB 130, 2025)",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "sb1123-bill",
+        "kind": "statute",
+        "title": "California Senate Bill 1123 (2023-2024 Reg. Sess.)",
+        "publisher": "California Legislature",
+        "citation": "Stats. 2024, ch. 294 (SB 1123)",
+        "pin_cite": "§ 4 (charter-city declaration), eff. July 1, 2025",
+        "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB1123",
+        "retrieved_date": "2026-12-14",
+        "version": "Chaptered 2024",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "hcd-factsheet-2026",
+        "kind": "staff-report",
+        "title": "HCD Starter Home Revitalization Act Fact Sheet",
+        "publisher": "California Dept. of Housing and Community Development",
+        "citation": "HCD SB 684 / SB 1123 Fact Sheet",
+        "pin_cite": "April 2026 guidance",
+        "url": "https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/starter-home-revitalization-act.pdf",
+        "retrieved_date": "2026-12-14",
+        "version": "Apr. 2026",
+        "redistribution": "permitted"
+      }
+    ],
+    "assumptions": [
+      "Applies only to housing development projects meeting all objective site, zoning, acreage, unit-size, hazard/coastal exclusion, and non-displacement criteria in the 2026 operative text of § 66499.41."
+    ],
+    "documents_not_reviewed": [
+      "Individual applicant project files or unrecorded counter discussions."
+    ],
+    "non_claims": [
+      "Ordinary subdivisions outside § 66499.41's eligibility perimeter remain subject to local discretionary map procedures.",
+      "Each city's specific posture is governed by its individual LVX receipt rather than a blanket statewide assumption.",
+      "Does not evaluate statutory amendments taking effect January 1, 2027 under SB 1116."
+    ]
+  },
+  "detection_prompt": "Audit the municipality's enacted Subdivision Title, Zoning Title housing updates, public Tentative/Parcel Map application forms, online permit portal categories, internal staff memos, and Master Fee Schedule against Cal. Gov. Code § 66499.41 (LVC-1010@1 L1-L3).",
+  "related_advisories": [
+    "LVE-2026-0002"
+  ],
+  "receipt_ids": [
+    "LVX-2026-0001",
+    "LVX-2026-0003",
+    "LVX-2026-0004",
+    "LVX-2026-0005",
+    "LVX-2026-0006"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

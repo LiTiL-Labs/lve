@@ -1,0 +1,1865 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lve.litil.ai/api/lve/schema",
+  "title": "LVE Spec v1.1.0 Catalog Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "schema_uri",
+    "canonical_origin",
+    "publisher",
+    "license",
+    "counts",
+    "classes",
+    "advisories",
+    "receipts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1.0"
+    },
+    "schema_uri": {
+      "const": "https://lve.litil.ai/api/lve/schema"
+    },
+    "canonical_origin": {
+      "type": "string",
+      "format": "uri"
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license": {
+      "const": "CC-BY-4.0"
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issued_advisories",
+        "active_advisories",
+        "superseded_advisories",
+        "withdrawn_advisories",
+        "classes",
+        "public_receipts"
+      ],
+      "properties": {
+        "issued_advisories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "active_advisories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "superseded_advisories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "withdrawn_advisories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "classes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "public_receipts": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LvcRecord"
+      }
+    },
+    "advisories": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LveRecord"
+      }
+    },
+    "receipts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/LvxRecord"
+      }
+    }
+  },
+  "$defs": {
+    "IsoDay": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "LvcId": {
+      "type": "string",
+      "pattern": "^LVC-[1-9]\\d{3,}(?:\\.\\d+)*$"
+    },
+    "LveId": {
+      "type": "string",
+      "pattern": "^LVE-\\d{4}-(?:000[1-9]|00[1-9]\\d|0[1-9]\\d{2}|[1-9]\\d{3,})(?:\\.\\d+)*$"
+    },
+    "LvxId": {
+      "type": "string",
+      "pattern": "^LVX-\\d{4}-(?:000[1-9]|00[1-9]\\d|0[1-9]\\d{2}|[1-9]\\d{3,})$"
+    },
+    "LvcPin": {
+      "type": "string",
+      "pattern": "^LVC-[1-9]\\d{3,}(?:\\.\\d+)*@[1-9]\\d*$"
+    },
+    "LvePin": {
+      "type": "string",
+      "pattern": "^LVE-\\d{4}-(?:000[1-9]|00[1-9]\\d|0[1-9]\\d{2}|[1-9]\\d{3,})(?:\\.\\d+)*@[1-9]\\d*$"
+    },
+    "HistoricalDate": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "precision",
+            "value"
+          ],
+          "properties": {
+            "precision": {
+              "enum": [
+                "year",
+                "month",
+                "day"
+              ]
+            },
+            "value": {
+              "type": "string",
+              "minLength": 4
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "precision",
+            "reason"
+          ],
+          "properties": {
+            "precision": {
+              "const": "unknown"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "Timeline": {
+      "type": "object",
+      "required": [
+        "effective",
+        "registry"
+      ],
+      "properties": {
+        "effective": {
+          "type": "object",
+          "required": [
+            "instrument_date",
+            "effective_date",
+            "first_exercised_date",
+            "first_public_date",
+            "first_litigated_date",
+            "adjudicated_date",
+            "closed_date",
+            "history"
+          ],
+          "properties": {
+            "instrument_date": {
+              "$ref": "#/$defs/HistoricalDate"
+            },
+            "effective_date": {
+              "$ref": "#/$defs/HistoricalDate"
+            },
+            "first_exercised_date": {
+              "$ref": "#/$defs/HistoricalDate"
+            },
+            "first_public_date": {
+              "$ref": "#/$defs/HistoricalDate"
+            },
+            "first_litigated_date": {
+              "$ref": "#/$defs/HistoricalDate"
+            },
+            "adjudicated_date": {
+              "$ref": "#/$defs/HistoricalDate"
+            },
+            "closed_date": {
+              "$ref": "#/$defs/HistoricalDate"
+            },
+            "history": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "kind",
+                  "date",
+                  "description",
+                  "source_refs"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string"
+                  },
+                  "date": {
+                    "$ref": "#/$defs/HistoricalDate"
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "source_refs": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "registry": {
+          "type": "object",
+          "required": [
+            "assigned_date",
+            "published_date",
+            "last_modified_date"
+          ],
+          "properties": {
+            "assigned_date": {
+              "$ref": "#/$defs/IsoDay"
+            },
+            "published_date": {
+              "$ref": "#/$defs/IsoDay"
+            },
+            "last_modified_date": {
+              "$ref": "#/$defs/IsoDay"
+            }
+          }
+        }
+      }
+    },
+    "ReviewedSource": {
+      "type": "object",
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "publisher",
+        "citation",
+        "pin_cite",
+        "url",
+        "retrieved_date",
+        "version",
+        "redistribution"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "filing",
+            "agreement",
+            "opinion",
+            "docket",
+            "statute",
+            "regulation",
+            "ordinance",
+            "staff-report",
+            "form",
+            "fee-schedule",
+            "model-form"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 1
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pin_cite": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "retrieved_date": {
+          "$ref": "#/$defs/IsoDay"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "redistribution": {
+          "enum": [
+            "reference-only",
+            "permitted"
+          ]
+        }
+      }
+    },
+    "ScopeOfClaim": {
+      "type": "object",
+      "required": [
+        "as_of_date",
+        "jurisdiction_and_vintage",
+        "reviewed_sources",
+        "assumptions",
+        "documents_not_reviewed",
+        "non_claims"
+      ],
+      "properties": {
+        "as_of_date": {
+          "$ref": "#/$defs/IsoDay"
+        },
+        "jurisdiction_and_vintage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reviewed_sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ReviewedSource"
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "documents_not_reviewed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "non_claims": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "Axis": {
+      "type": "object",
+      "required": [
+        "value",
+        "detail",
+        "source_refs"
+      ],
+      "properties": {
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "ExposureProfile": {
+      "type": "object",
+      "required": [
+        "protected_party",
+        "moving_party",
+        "protection_summary",
+        "protection_basis",
+        "holder_exposure",
+        "mover_optionality",
+        "who",
+        "gate",
+        "text_basis",
+        "notice",
+        "undo",
+        "what_impaired",
+        "extent",
+        "lawyer_sentence"
+      ],
+      "properties": {
+        "protected_party": {
+          "type": "string",
+          "minLength": 1
+        },
+        "moving_party": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protection_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protection_basis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "holder_exposure": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mover_optionality": {
+          "type": "string",
+          "minLength": 1
+        },
+        "who": {
+          "$ref": "#/$defs/Axis"
+        },
+        "gate": {
+          "$ref": "#/$defs/Axis"
+        },
+        "text_basis": {
+          "$ref": "#/$defs/Axis"
+        },
+        "notice": {
+          "$ref": "#/$defs/Axis"
+        },
+        "undo": {
+          "$ref": "#/$defs/Axis"
+        },
+        "what_impaired": {
+          "$ref": "#/$defs/Axis"
+        },
+        "extent": {
+          "enum": [
+            "uncapped",
+            "capped",
+            "limited",
+            "unknown"
+          ]
+        },
+        "lawyer_sentence": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ClosureDefinition": {
+      "type": "object",
+      "required": [
+        "title",
+        "requirement",
+        "criteria",
+        "rider",
+        "residual_risk"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requirement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "rider": {
+          "type": "string",
+          "minLength": 1
+        },
+        "residual_risk": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "SourceExcerpt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_ref",
+        "locator",
+        "text",
+        "treatment"
+      ],
+      "properties": {
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "treatment": {
+          "enum": [
+            "verbatim",
+            "summary"
+          ]
+        },
+        "highlight_spans": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "highlight_role": {
+          "enum": [
+            "vulnerability",
+            "patch",
+            "documentary"
+          ]
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "PocInterception": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stops_at": {
+              "const": "L1"
+            },
+            "how_stopped": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            }
+          },
+          "required": [
+            "stops_at",
+            "how_stopped"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stops_at": {
+              "const": "L2"
+            },
+            "why_lower_levels_fail": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "L1": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "not": {
+                    "pattern": "\\u2014|\\s-\\s"
+                  }
+                }
+              },
+              "required": [
+                "L1"
+              ]
+            },
+            "how_stopped": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            }
+          },
+          "required": [
+            "stops_at",
+            "why_lower_levels_fail",
+            "how_stopped"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "stops_at": {
+              "const": "L3"
+            },
+            "why_lower_levels_fail": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "L1": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "not": {
+                    "pattern": "\\u2014|\\s-\\s"
+                  }
+                },
+                "L2": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S",
+                  "not": {
+                    "pattern": "\\u2014|\\s-\\s"
+                  }
+                }
+              },
+              "required": [
+                "L1",
+                "L2"
+              ]
+            },
+            "how_stopped": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            }
+          },
+          "required": [
+            "stops_at",
+            "why_lower_levels_fail",
+            "how_stopped"
+          ]
+        }
+      ]
+    },
+    "PocAuthorityInterception": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stops_at": {
+          "const": "statutory-only"
+        },
+        "how_stopped": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "not": {
+              "pattern": "\\u2014|\\s-\\s"
+            }
+          }
+        }
+      },
+      "required": [
+        "stops_at",
+        "how_stopped",
+        "source_refs"
+      ]
+    },
+    "PocTierStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "clause_gate": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "move": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "effect": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "not": {
+              "pattern": "\\u2014|\\s-\\s"
+            }
+          }
+        },
+        "interception": {
+          "$ref": "#/$defs/PocInterception"
+        }
+      },
+      "required": [
+        "id",
+        "actor",
+        "clause_gate",
+        "move",
+        "effect",
+        "source_refs"
+      ]
+    },
+    "PocAuthorityStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "clause_gate": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "move": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "effect": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "not": {
+              "pattern": "\\u2014|\\s-\\s"
+            }
+          }
+        },
+        "interception": {
+          "$ref": "#/$defs/PocAuthorityInterception"
+        }
+      },
+      "required": [
+        "id",
+        "actor",
+        "clause_gate",
+        "move",
+        "effect",
+        "source_refs"
+      ]
+    },
+    "PocRecordStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "actor": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "clause_gate": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "move": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "effect": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "not": {
+              "pattern": "\\u2014|\\s-\\s"
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "actor",
+        "clause_gate",
+        "move",
+        "effect",
+        "source_refs"
+      ]
+    },
+    "PocComparisonRow": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "before_text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "after_text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "polarity": {
+              "enum": [
+                "protected-loss",
+                "mover-gain",
+                "neutral"
+              ]
+            },
+            "closed_text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            }
+          },
+          "required": [
+            "label",
+            "before_text",
+            "after_text",
+            "polarity",
+            "closed_text"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "label": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "before_text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "after_text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "polarity": {
+              "enum": [
+                "protected-loss",
+                "mover-gain",
+                "neutral"
+              ]
+            },
+            "closed_text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "before_weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "after_weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "closed_weight": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "label",
+            "before_text",
+            "after_text",
+            "polarity",
+            "closed_text",
+            "before_weight",
+            "after_weight",
+            "closed_weight"
+          ]
+        }
+      ]
+    },
+    "PocRecordRow": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "before_text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "after_text": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "polarity": {
+          "enum": [
+            "protected-loss",
+            "mover-gain",
+            "neutral"
+          ]
+        }
+      },
+      "required": [
+        "label",
+        "before_text",
+        "after_text",
+        "polarity"
+      ]
+    },
+    "PocComparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unit_label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "before_label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "after_label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "footnote": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "not": {
+              "pattern": "\\u2014|\\s-\\s"
+            }
+          }
+        },
+        "closed_label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/PocComparisonRow"
+          }
+        }
+      },
+      "required": [
+        "unit_label",
+        "before_label",
+        "after_label",
+        "footnote",
+        "source_refs",
+        "closed_label",
+        "rows"
+      ]
+    },
+    "PocRecordComparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "unit_label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "before_label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "after_label": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "footnote": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": {
+            "pattern": "\\u2014|\\s-\\s"
+          }
+        },
+        "source_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "not": {
+              "pattern": "\\u2014|\\s-\\s"
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/PocRecordRow"
+          }
+        }
+      },
+      "required": [
+        "unit_label",
+        "before_label",
+        "after_label",
+        "footnote",
+        "source_refs",
+        "rows"
+      ]
+    },
+    "PocPath": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "scenario_title": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "premise": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "basis": {
+              "enum": [
+                "documented",
+                "alleged",
+                "illustrative"
+              ]
+            },
+            "profile_index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "source_refs": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "not": {
+                  "pattern": "\\u2014|\\s-\\s"
+                }
+              }
+            },
+            "record_outcome": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "mode": {
+              "enum": [
+                "contract",
+                "municipal"
+              ]
+            },
+            "class_pin": {
+              "$ref": "#/$defs/LvcPin"
+            },
+            "steps": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "$ref": "#/$defs/PocTierStep"
+              },
+              "maxItems": 5,
+              "contains": {
+                "required": [
+                  "interception"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "comparison": {
+              "$ref": "#/$defs/PocComparison"
+            }
+          },
+          "required": [
+            "id",
+            "scenario_title",
+            "premise",
+            "basis",
+            "profile_index",
+            "source_refs",
+            "record_outcome",
+            "mode",
+            "class_pin",
+            "steps",
+            "comparison"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "scenario_title": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "premise": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "basis": {
+              "enum": [
+                "documented",
+                "alleged",
+                "illustrative"
+              ]
+            },
+            "profile_index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "source_refs": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "not": {
+                  "pattern": "\\u2014|\\s-\\s"
+                }
+              }
+            },
+            "record_outcome": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "mode": {
+              "const": "authority"
+            },
+            "authority_label": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "original_law_label": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "revised_law_label": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "authority_source_refs": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "not": {
+                  "pattern": "\\u2014|\\s-\\s"
+                }
+              }
+            },
+            "steps": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "$ref": "#/$defs/PocAuthorityStep"
+              },
+              "maxItems": 5,
+              "contains": {
+                "required": [
+                  "interception"
+                ]
+              },
+              "minContains": 1,
+              "maxContains": 1
+            },
+            "comparison": {
+              "$ref": "#/$defs/PocComparison"
+            }
+          },
+          "required": [
+            "id",
+            "scenario_title",
+            "premise",
+            "basis",
+            "profile_index",
+            "source_refs",
+            "record_outcome",
+            "mode",
+            "authority_label",
+            "original_law_label",
+            "revised_law_label",
+            "authority_source_refs",
+            "steps",
+            "comparison"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "scenario_title": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "premise": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "basis": {
+              "enum": [
+                "documented",
+                "alleged",
+                "illustrative"
+              ]
+            },
+            "profile_index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "source_refs": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "not": {
+                  "pattern": "\\u2014|\\s-\\s"
+                }
+              }
+            },
+            "record_outcome": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "mode": {
+              "const": "record"
+            },
+            "steps": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "$ref": "#/$defs/PocRecordStep"
+              },
+              "maxItems": 5
+            },
+            "comparison": {
+              "$ref": "#/$defs/PocRecordComparison"
+            }
+          },
+          "required": [
+            "id",
+            "scenario_title",
+            "premise",
+            "basis",
+            "profile_index",
+            "source_refs",
+            "record_outcome",
+            "mode",
+            "steps",
+            "comparison"
+          ]
+        }
+      ]
+    },
+    "VisualPoc": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/PocPath"
+          }
+        },
+        "legal_qualification": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S",
+              "not": {
+                "pattern": "\\u2014|\\s-\\s"
+              }
+            },
+            "source_refs": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S",
+                "not": {
+                  "pattern": "\\u2014|\\s-\\s"
+                }
+              }
+            }
+          },
+          "required": [
+            "text",
+            "source_refs"
+          ]
+        }
+      },
+      "required": [
+        "version",
+        "paths"
+      ]
+    },
+    "LvcRecord": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "object",
+        "id",
+        "revision",
+        "pin",
+        "canonical_url",
+        "title",
+        "domains",
+        "mechanism",
+        "detection_focus",
+        "defeating_conditions",
+        "closure"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.1.0"
+        },
+        "object": {
+          "const": "LVC"
+        },
+        "id": {
+          "$ref": "#/$defs/LvcId"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pin": {
+          "$ref": "#/$defs/LvcPin"
+        },
+        "canonical_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "domains": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "mechanism": {
+          "type": "string",
+          "minLength": 1
+        },
+        "detection_focus": {
+          "type": "string",
+          "minLength": 1
+        },
+        "defeating_conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "closure": {
+          "type": "object",
+          "required": [
+            "L1",
+            "L2",
+            "L3"
+          ],
+          "properties": {
+            "L1": {
+              "$ref": "#/$defs/ClosureDefinition"
+            },
+            "L2": {
+              "$ref": "#/$defs/ClosureDefinition"
+            },
+            "L3": {
+              "$ref": "#/$defs/ClosureDefinition"
+            }
+          }
+        }
+      }
+    },
+    "LveRecord": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "object",
+        "id",
+        "revision",
+        "pin",
+        "state",
+        "kind",
+        "canonical_url",
+        "title",
+        "historical_tag",
+        "class_pins",
+        "domains",
+        "governing_law",
+        "affected_instrument",
+        "proposition",
+        "mechanics",
+        "timeline",
+        "evidence_status",
+        "closure_status",
+        "profiles",
+        "scope_of_claim"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.1.0"
+        },
+        "object": {
+          "const": "LVE"
+        },
+        "id": {
+          "$ref": "#/$defs/LveId"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "pin": {
+          "$ref": "#/$defs/LvePin"
+        },
+        "state": {
+          "enum": [
+            "published",
+            "disputed",
+            "superseded",
+            "withdrawn"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "form",
+            "instrument",
+            "stack",
+            "enactment"
+          ]
+        },
+        "class_pins": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/LvcPin"
+          }
+        },
+        "poc": {
+          "$ref": "#/$defs/VisualPoc"
+        },
+        "timeline": {
+          "$ref": "#/$defs/Timeline"
+        },
+        "profiles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ExposureProfile"
+          }
+        },
+        "excerpts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceExcerpt"
+          }
+        },
+        "scope_of_claim": {
+          "$ref": "#/$defs/ScopeOfClaim"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "state": {
+                "const": "published"
+              }
+            },
+            "required": [
+              "state"
+            ]
+          },
+          "then": {
+            "required": [
+              "poc"
+            ]
+          }
+        }
+      ]
+    },
+    "LvxRecord": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "object",
+        "id",
+        "revision",
+        "pin",
+        "state",
+        "advisory",
+        "canonical_url",
+        "subject",
+        "result",
+        "conclusion",
+        "evaluated_route",
+        "coverage",
+        "conditions",
+        "timeline",
+        "profiles",
+        "scope_of_claim",
+        "method"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "1.1.0"
+        },
+        "object": {
+          "const": "LVX"
+        },
+        "id": {
+          "$ref": "#/$defs/LvxId"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "advisory": {
+          "$ref": "#/$defs/LvePin"
+        },
+        "result": {
+          "enum": [
+            "OPEN",
+            "BLOCKED",
+            "CONDITIONAL",
+            "CONTESTED",
+            "UNKNOWN",
+            "OUTSIDE_SCOPE"
+          ]
+        },
+        "timeline": {
+          "$ref": "#/$defs/Timeline"
+        },
+        "profiles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/ExposureProfile"
+          }
+        },
+        "excerpts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/SourceExcerpt"
+          }
+        },
+        "scope_of_claim": {
+          "$ref": "#/$defs/ScopeOfClaim"
+        },
+        "method": {
+          "const": "human-reviewed"
+        }
+      }
+    }
+  }
+}

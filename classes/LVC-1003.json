@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1003",
+  "revision": 1,
+  "pin": "LVC-1003@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1003@1",
+  "title": "Sacred-right consent limited to direct amendments of a lender's own terms",
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [
+    "LVC-103"
+  ],
+  "related": [
+    "LVC-1002.2@1",
+    "LVC-1004@1"
+  ],
+  "mechanism": "The amendment covenant protects only lenders 'directly adversely affected' by changes to coupon, principal, or maturity while omitting lien or payment subordination, so layering super-priority debt above unchanged minority loans is treated as a valid indirect effect.",
+  "detection_focus": "Audit the sacred-right list for 'directly adversely affected' phrasing and check whether lien subordination and payment subordination explicitly require affected-lender consent.",
+  "defeating_conditions": [
+    "Listing payment subordination and lien-priority subordination as explicit affected-lender sacred rights.",
+    "Defining indirect or structural subordination via priming tranches or intercreditor agreements as directly affecting non-participating lenders."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Express lien and payment priority sacred right",
+      "requirement": "Require affected-lender consent for express lien or payment subordination.",
+      "criteria": [
+        "Adds subordination of Obligations in right of payment or subordination of Liens on any Collateral to the affected-lender consent list."
+      ],
+      "rider": "No amendment, waiver, or consent shall subordinate the Obligations in right of payment, or subordinate the Liens securing the Obligations on any Collateral, to any other Indebtedness without the written consent of each Lender.",
+      "residual_risk": "Counterparties may argue that issuing a new facility through an unrestricted purchase-and-cancellation step or new intercreditor agreement affects unchanged loans only indirectly."
+    },
+    "L2": {
+      "title": "Cover indirect subordination, intercreditor agreements, and replacement debt",
+      "requirement": "Satisfy L1 and sweep in indirect priority shifts, intercreditor agreements, and exchange tranches.",
+      "criteria": [
+        "Satisfies L1, strikes 'directly' as a limiting qualifier, and covers any intercreditor arrangement, roll-up, or series of transactions placing other debt ahead in payment or lien priority."
+      ],
+      "rider": "No amendment, waiver, intercreditor agreement, or linked transaction (whether in one step or a series of steps) shall subordinate, in right of payment or Lien priority, any Obligations or Liens securing the Loans to any other Indebtedness, or authorize Indebtedness ranking senior in payment or Lien priority, without the written consent of each affected Lender (regardless of whether such Lender's stated loan terms are directly modified).",
+      "residual_risk": "Majority holders could still attempt to amend the voting threshold of the sacred-right paragraph unless entrenched at L3."
+    },
+    "L3": {
+      "title": "Entrench anti-subordination and its voting rule",
+      "requirement": "Satisfy L1 and L2 and bar any amendment to the anti-subordination clause, pro-rata sharing, or voting denominator without each affected lender's consent.",
+      "criteria": [
+        "Satisfies L1 and L2 and entrenches the sacred-right paragraph, defined terms, and pro-rata waterfall against majority modification."
+      ],
+      "rider": "No amendment, waiver, intercreditor agreement, or linked transaction (in one or multiple steps) shall subordinate, in right of payment or Lien priority, any Obligations or Liens securing the Loans to any other Indebtedness, alter the application of proceeds waterfall, or modify this consent requirement or any defined term used herein without the written consent of each affected Lender.",
+      "residual_risk": "Requires unanimous or affected-class support (or DIP financing in Chapter 11) for emergency super-priority rescue capital."
+    }
+  }
+}

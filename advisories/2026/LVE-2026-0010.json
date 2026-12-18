@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0010",
+  "revision": 1,
+  "pin": "LVE-2026-0010@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0010",
+  "json_url": "https://lve.litil.ai/LVE-2026-0010.json",
+  "legacy_aliases": [
+    "LVE-2023-0001"
+  ],
+  "title": "The \"Con Ed\" Lost-Premium Provision",
+  "historical_tag": "(Crispo, 2023)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1005@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Twitter, Inc. / X Holdings I, Inc. Agreement and Plan of Merger (Apr. 25, 2022, §§ 8.2 & 9.7)",
+  "proposition": "Twitter's merger agreement measured damages in Section 8.2 by reference to lost stockholder premium while disclaiming third-party beneficiary standing in Section 9.7; in Crispo v. Musk, the Court of Chancery concluded the stockholder plaintiff had no vested right to enforce that provision when he sued and questioned corporate recovery under common-law penalty doctrine, prompting Delaware to enact DGCL § 261(a)(1) and § 261(a)(2) in August 2024.",
+  "mechanics": [
+    "Section 9.7 disclaims third-party beneficiary standing so public stockholders cannot sue a defaulting buyer while the target pursues specific performance.",
+    "Section 8.2 ('anti-Con Ed' language) defines damages for knowing and intentional breach to include 'lost stockholder premium' without expressly making that amount payable to and retainable by the target corporation.",
+    "In Crispo v. Musk (Oct. 31, 2023), the Court of Chancery reasoned that a corporation cannot recover stockholder-level merger premium as corporate expectation damages under common law and concluded that Crispo lacked any vested stockholder enforcement right when he filed suit; effective August 1, 2024, Delaware enacted 8 Del. C. § 261(a)(1) (authorizing lost-premium amounts payable to and retainable by the corporation) and § 261(a)(2) (separately authorizing stockholder representatives), applicable to agreements made before or after August 1, 2024 except civil actions pending or completed on or before August 1, 2024."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Delaware Senate Bill 313 amended 8 Del. C. § 261(a)(1) and (2) effective August 1, 2024 (excluding civil actions completed or pending on or before August 1, 2024) to authorize merger agreements to make lost stockholder premium damages payable to and retainable by the target corporation or enforceable by an appointed stockholders' representative. Express contract wording, governing law, and reverse-break-fee cap alignment still control.",
+      "source_refs": [
+        "dgcl-261",
+        "del-sb313-sec6"
+      ]
+    },
+    "paths": [
+      {
+        "id": "crispo-lost-premium-gap",
+        "mode": "contract",
+        "class_pin": "LVC-1005@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "A merger fails and neither stockholders nor the target can collect lost-premium damages",
+        "premise": "Pre-2024 ConEd-style merger agreements disclaimed third-party stockholder beneficiaries while defining willful-breach termination damages to include the lost merger premium that stockholders would have received.",
+        "source_refs": [
+          "crispo-delch-2023",
+          "dgcl-261"
+        ],
+        "record_outcome": "In Crispo v. Musk (Oct. 31, 2023), after the merger closed, the Court of Chancery denied the stockholder plaintiff's mootness fee petition because he lacked a vested right to enforce the lost-premium provision when he filed suit and reasoned that a target corporation cannot recover expectations belonging solely to non-party stockholders without statutory or representative authority.",
+        "steps": [
+          {
+            "id": "signing-disclaimer-pairing",
+            "actor": "Target & acquirer drafters",
+            "clause_gate": "No Third-Party Beneficiaries + Lost-Premium Damages clause",
+            "move": "Bar individual stockholders from enforcing the merger agreement while defining post-termination Willful Breach damages to include lost stockholder premium.",
+            "effect": "Splits the party holding enforcement standing (the target corporation) from the group suffering the share-premium loss (the stockholders).",
+            "source_refs": [
+              "crispo-delch-2023"
+            ]
+          },
+          {
+            "id": "termination-claimant-test",
+            "actor": "Target corporation or suing stockholder",
+            "clause_gate": "Post-termination damages action",
+            "move": "Seek lost-premium damages after buyer repudiation when specific performance is no longer pursued or available.",
+            "effect": "Stockholders lack standing under the third-party disclaimer, while the buyer challenges corporate recovery as an unenforceable common-law penalty measuring non-party loss.",
+            "source_refs": [
+              "crispo-delch-2023",
+              "dgcl-261"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Making lost-premium damages payable to the Company at L1 establishes a claimant, yet without explicit DGCL § 261(a)(1) corporate-retention authority and third-party-disclaimer reconciliation, buyers can still raise windfall or distribution challenges."
+              },
+              "how_stopped": "L2 expressly entitles the Company to enforce, collect, and retain lost-premium damages in its corporate treasury under 8 Del. C. § 261(a)(1) without conferring individual stockholder suit rights."
+            }
+          },
+          {
+            "id": "unenforceable-expectation",
+            "actor": "Defaulting acquirer",
+            "clause_gate": "Liability cap / common-law penalty defense",
+            "move": "Limits post-termination exposure to nominal corporate out-of-pocket expenses or a capped reverse break fee.",
+            "effect": "Target's multi-billion-dollar lost-premium leverage collapses at the damages stage unless closed contractually under § 261(a)(1).",
+            "source_refs": [
+              "crispo-delch-2023",
+              "dgcl-261"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Post-termination damages posture",
+          "before_label": "Intended deal leverage",
+          "after_label": "Unpatched ConEd clause",
+          "closed_label": "With L2 § 261(a)(1) rider",
+          "rows": [
+            {
+              "label": "Stockholder standing to sue for premium",
+              "before_text": "Disclaimed prior to closing",
+              "after_text": "None (barred by no-TPB clause)",
+              "closed_text": "Centralized exclusively in Company",
+              "polarity": "neutral"
+            },
+            {
+              "label": "Target corporate recovery of lost premium",
+              "before_text": "Assumed recoverable on breach",
+              "after_text": "Vulnerable to penalty / standing bar",
+              "closed_text": "Enforceable & retainable by Company",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Weights reflect enforceability of corporate lost-premium damages under Crispo v. Musk, 304 A.3d 567 (Del. Ch. 2023) versus an express 8 Del. C. § 261(a)(1) retention clause.",
+          "source_refs": [
+            "crispo-delch-2023",
+            "dgcl-261"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2022-04-25"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-04-25"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2022-07"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-10-31"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2022"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2023-10-31"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2024-08-01"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-04-25"
+          },
+          "description": "Twitter / X Holdings Merger Agreement signed with § 8.2 lost-premium damages and § 9.7 no-third-party-beneficiaries disclaimer.",
+          "source_refs": [
+            "crispo-delch-2023"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-10-31"
+          },
+          "description": "Court of Chancery denied stockholder fee petition in Crispo v. Musk, concluding plaintiff had no vested enforcement right when he sued and reasoning that corporate-only lost-premium recovery failed under common-law penalty doctrine.",
+          "source_refs": [
+            "crispo-delch-2023"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-08-01"
+          },
+          "description": "Delaware SB 313 enacted 8 Del. C. § 261(a)(1) (corporate lost-premium enforcement and retention) and § 261(a)(2) (stockholder representatives), applying to agreements made before or after August 1, 2024 except civil actions completed or pending on or before August 1, 2024.",
+          "source_refs": [
+            "dgcl-261",
+            "del-sb313-sec6"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-15",
+      "published_date": "2026-12-15",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Target company and public stockholders",
+      "moving_party": "Defaulting buyer after termination",
+      "protection_summary": "Enforceable monetary damages equal to lost merger premium if specific performance fails.",
+      "protection_basis": "Merger Agreement § 8.2 (now backstopped for Delaware targets by 8 Del. C. § 261(a)(1)).",
+      "holder_exposure": "Without express corporate payment and retention mechanics under DGCL § 261(a)(1) (or in non-Delaware mergers governed by New York common law), lost-premium recovery faces standing and common-law penalty challenges.",
+      "mover_optionality": "If specific performance becomes unavailable, a buyer under an unpatched or non-Delaware agreement can contest lost-premium liability and argue corporate damages are limited to out-of-pocket expenses.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Buyer refuses to close and raises the anti-penalty defense upon target termination.",
+        "source_refs": [
+          "crispo-delch-2023"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered only when the merger terminates instead of closing via specific performance.",
+        "source_refs": [
+          "crispo-delch-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Section 8.2 purported to measure corporate damages by stockholder loss while Section 9.7 stripped stockholder standing.",
+        "source_refs": [
+          "crispo-delch-2023"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Visible on the face of filed public merger agreements.",
+        "source_refs": [
+          "crispo-delch-2023"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Closed for Delaware mergers making lost-premium amounts payable to and retainable by the Company under 8 Del. C. § 261(a)(1); remains open under New York / non-Delaware common law unless structured to L2/L3.",
+        "source_refs": [
+          "dgcl-261",
+          "del-sb313-sec6"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Recoverability of lost-premium termination damages.",
+        "source_refs": [
+          "crispo-delch-2023"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Twitter's merger agreement measured damages by reference to lost stockholder premium, but the Court of Chancery held in Crispo v. Musk that the stockholder plaintiff had no vested right to enforce the clause when he sued and questioned whether a target could recover that premium at common law, prompting Delaware to enact 8 Del. C. § 261(a)(1).",
+      "margin_note": {
+        "text": "Crispo v. Musk, C.A. No. 2022-0666-KSJM, pp. 31-32 (Del. Ch. Oct. 31, 2023); 8 Del. C. § 261(a)(1)-(2) (SB 313, eff. Aug. 1, 2024).",
+        "source_ref": "crispo-delch-2023"
+      }
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "crispo-delch-2023",
+      "locator": "Twitter Merger Agreement § 8.2 (quoted in Crispo v. Musk)",
+      "text": "would include the benefits of the transactions contemplated by this Agreement lost by the Company's stockholders . . . taking into consideration all relevant matters, including lost stockholder premium, other combination opportunities and the time value of money . . .",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Delaware mergers should make lost-premium amounts payable directly to and enforceable and retainable by the target corporation under DGCL § 261(a)(1) (or separately structure a § 261(a)(2) representative where desired); non-Delaware mergers require calibrated corporate liquidated damages.",
+    "strongest_counterargument": "Market drafters assumed defining damages to 'include lost stockholder premium' automatically enabled recovery without vesting stockholder rights or establishing statutory corporate payment authority.",
+    "response": "Chancellor McCormick concluded that Crispo lacked a vested stockholder enforcement right when he sued and reasoned that common-law penalty limits barred corporate recovery of non-party losses, prompting statutory authorization in 8 Del. C. § 261(a)(1).",
+    "outcome": "rejected",
+    "source_refs": [
+      "crispo-delch-2023",
+      "dgcl-261"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-16",
+    "jurisdiction_and_vintage": "Delaware corporate and contract law through 8 Del. C. § 261(a)(1)-(2) and SB 313 § 6 (effective August 1, 2024).",
+    "reviewed_sources": [
+      {
+        "id": "crispo-delch-2023",
+        "kind": "opinion",
+        "title": "Crispo v. Musk (Delaware Court of Chancery Opinion)",
+        "publisher": "Delaware Courts",
+        "citation": "C.A. No. 2022-0666-KSJM, 304 A.3d 567",
+        "pin_cite": "pp. 31-32 (Oct. 31, 2023)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=354960",
+        "retrieved_date": "2026-12-15",
+        "version": "Oct. 31, 2023",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "dgcl-261",
+        "kind": "statute",
+        "title": "Delaware General Corporation Law § 261(a)(1)-(2)",
+        "publisher": "State of Delaware",
+        "citation": "8 Del. C. § 261(a)(1)-(2)",
+        "pin_cite": "Subchapter IX",
+        "url": "https://delcode.delaware.gov/title8/c001/sc09/index.html",
+        "retrieved_date": "2026-12-15",
+        "version": "Current 2026",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "del-sb313-sec6",
+        "kind": "statute",
+        "title": "Delaware Senate Bill 313, Section 6 (Applicability & Pending-Action Carveout)",
+        "publisher": "Delaware General Assembly",
+        "citation": "152nd Gen. Assem., SB 313 § 6",
+        "pin_cite": "eff. Aug. 1, 2024 (applies to agreements made before or after Aug. 1, 2024; civil actions pending/completed on or before Aug. 1, 2024 excluded)",
+        "url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocument?docTypeId=2&legislationId=141480&legislationName=SB313&legislationTypeId=1",
+        "retrieved_date": "2026-12-16",
+        "version": "Enacted 2024",
+        "redistribution": "permitted"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "DGCL § 261(a)(1) applies only to mergers governed by the DGCL; agreements governed by New York or other state corporate/contract laws without an equivalent statute still face Con Ed and common-law penalty rules.",
+      "The SB 313 amendments apply to qualifying agreements made before or after August 1, 2024; civil actions and proceedings completed or pending on or before August 1, 2024 remain subject to prior law."
+    ]
+  },
+  "detection_prompt": "Check Governing Law, Effect of Termination, Liability Caps / Guarantees, and No Third-Party Beneficiaries against LVC-1005@1. Verify whether DGCL § 261(a)(1) governs, whether lost-premium amounts are expressly payable to and enforceable and retainable by the target corporation (or whether a separate § 261(a)(2) representative is appointed), and whether Parent/Sponsor Guarantees back the obligation (L1-L3).",
+  "related_advisories": [
+    "LVE-2026-0011",
+    "LVE-2026-0012"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

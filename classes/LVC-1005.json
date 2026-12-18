@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1005",
+  "revision": 1,
+  "pin": "LVC-1005@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1005@1",
+  "title": "Merger lost-premium damages defined without an enforceable claimant",
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "legacy_aliases": [
+    "LVC-201"
+  ],
+  "related": [
+    "LVC-1006@1",
+    "LVC-1007@1"
+  ],
+  "mechanism": "A termination-damages clause measures damages by reference to lost stockholder merger premium while the third-party-beneficiaries section disclaims stockholder standing, leaving recovery exposed to common-law penalty challenges unless grounded in direct corporate payment and retention rights under 8 Del. C. § 261(a)(1), a stockholder-representative appointment under § 261(a)(2), or non-Delaware liquidated damages.",
+  "detection_focus": "Cross-check Governing Law, Effect of Termination damages definitions, Specific Performance, and No Third-Party Beneficiaries exclusions against DGCL § 261(a)(1) and § 261(a)(2).",
+  "defeating_conditions": [
+    "Under Delaware law, making lost-premium amounts payable directly to and enforceable and retainable by the target corporation pursuant to 8 Del. C. § 261(a)(1) (or appointing a stockholder representative pursuant to § 261(a)(2) subject to statutory adoption rules).",
+    "Under non-Delaware law, establishing a calibrated liquidated-damages or reverse-termination-fee structure payable to the corporation or an expressly vested post-termination enforcement structure."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Establish direct corporate entitlement to enforce lost-premium amounts",
+      "requirement": "Specify that lost-premium damages are payable directly to and enforceable by the target corporation.",
+      "criteria": [
+        "Expressly obligates the breaching buyer to pay the target corporation an amount determined by reference to lost stockholder premium and authorizes the corporation to enforce that payment."
+      ],
+      "rider": "Upon a Willful Breach by Parent or Merger Sub that results in the failure to consummate the Merger, Parent shall pay the Company an amount determined by reference to the premium the Company's stockholders would have received upon consummation, and the Company is expressly entitled to enforce and collect that obligation.",
+      "residual_risk": "A blanket No Third-Party Beneficiaries disclaimer, ambiguity over corporate retention, or non-Delaware common-law anti-penalty doctrine can still limit enforcement unless harmonized at L2."
+    },
+    "L2": {
+      "title": "Anchor corporate retention under DGCL § 261(a)(1) and reconcile beneficiary disclaimers",
+      "requirement": "Satisfy L1, invoke 8 Del. C. § 261(a)(1) corporate enforcement and retention rights (or § 261(a)(2) representative mechanics where elected), and harmonize third-party disclaimers.",
+      "criteria": [
+        "Satisfies L1, invokes 8 Del. C. § 261(a)(1) for Delaware targets so the Company may enforce and retain the proceeds (without requiring individual stockholder standing under the third-party-beneficiaries clause), or separately satisfies § 261(a)(2) if a stockholder representative is elected."
+      ],
+      "rider": "Upon a Willful Breach by Parent that results in the failure to consummate the Merger, Parent shall pay the Company an amount determined by reference to the premium the Company's stockholders would have received upon consummation. The Company may enforce this payment obligation and retain the proceeds pursuant to 8 Del. C. § 261(a)(1), without conferring any direct right of action on individual stockholders under the third-party-beneficiaries section.",
+      "residual_risk": "Parent liability caps, reverse-break-fee exclusivity clauses, or unfunded shell Merger Subs can still cap recovery unless reconciled at L3."
+    },
+    "L3": {
+      "title": "Reconcile liability caps, sponsor guarantees, and post-termination survival",
+      "requirement": "Satisfy L1 and L2 and align equity-commitment or guarantee caps and survival clauses so the corporate lost-premium claim remains collectable after termination.",
+      "criteria": [
+        "Satisfies L1 and L2, ensures lost-premium payment liability to the Company survives termination outside non-willful reverse-fee caps, and backs the obligation with a solvent Parent or Sponsor guarantee."
+      ],
+      "rider": "Upon a Willful Breach by Parent that results in the failure to consummate the Merger, Parent shall pay the Company an amount determined by reference to the premium the Company's stockholders would have received upon consummation. The Company may enforce this payment obligation, which survives termination outside any non-willful Reverse Termination Fee cap and constitutes a Guaranteed Obligation under the Parent or Sponsor Guarantee, and retain the proceeds pursuant to 8 Del. C. § 261(a)(1).",
+      "residual_risk": "For non-Delaware mergers lacking a statutory equivalent to DGCL § 261(a)(1), common-law anti-penalty scrutiny still requires careful damages-cap calibration."
+    }
+  }
+}

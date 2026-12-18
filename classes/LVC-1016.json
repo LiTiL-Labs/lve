@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1016",
+  "revision": 1,
+  "pin": "LVC-1016@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1016@1",
+  "title": "Corporate residence and royalty payments across conflicting tax regimes",
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "legacy_aliases": [],
+  "related": [],
+  "mechanism": "A multinational group holds intellectual property in one company and licenses it through related companies in other jurisdictions. Conflicting rules for corporate residence, entity classification and source withholding can leave royalty income outside current residence and withholding taxation while allowing payer deductions.",
+  "detection_focus": "Identify each company's place of incorporation, actual management, tax residence and classification in every relevant jurisdiction. Trace each royalty from payer to beneficial owner. Check the legal basis for each deduction, withholding exemption and corresponding income inclusion.",
+  "defeating_conditions": [
+    "Incorporation establishes residence unless a controlling treaty assigns residence elsewhere under the applicable conditions.",
+    "The source jurisdiction applies withholding to covered outbound royalties and tests intermediary claims against the applicable beneficial ownership and anti-abuse provisions.",
+    "The tax system neutralizes a qualifying deduction without inclusion caused by a hybrid entity or disregarded branch, with corresponding adjustments coordinated across jurisdictions."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Residence follows incorporation",
+      "requirement": "Prevent an incorporated company from escaping residence taxation solely by placing management abroad.",
+      "criteria": [
+        "Incorporation establishes tax residence despite foreign management or control.",
+        "A treaty exception requires exclusive residence in a partner jurisdiction that taxes the company as a resident."
+      ],
+      "rider": "A company incorporated in this State is tax resident here despite foreign management or control. Only a bilateral treaty assigning exclusive residence to a partner that taxes the company as a resident may displace this rule.",
+      "residual_risk": "Royalty payments can still qualify for withholding relief, and jurisdictions may classify the same subsidiary differently."
+    },
+    "L2": {
+      "title": "Withholding follows the royalty",
+      "requirement": "Apply conditional withholding to covered direct and indirect payments and test each intermediary's entitlement to relief.",
+      "criteria": [
+        "Incorporation establishes tax residence despite foreign management or control.",
+        "A treaty exception requires exclusive residence in a partner jurisdiction that taxes the company as a resident.",
+        "Covers related-party royalty payments to designated zero-tax, low-tax and non-cooperative jurisdictions.",
+        "Traces indirect payments through intermediaries.",
+        "Respects governing treaty and EU obligations while applying their beneficial ownership and anti-abuse provisions."
+      ],
+      "rider": "A company incorporated in this State is tax resident here despite foreign management or control. Only a bilateral treaty assigning exclusive residence to a partner that taxes the company as a resident may displace this rule. Subject to binding EU law and treaties, the payer shall withhold at the highest corporate rate on related-party royalties paid directly or indirectly to a recipient in a jurisdiction with no corporate income tax, a statutory rate below 9% or an EU non-cooperative listing. Trace payments through intermediaries and deny relief where the governing instrument requires beneficial ownership and the claimant lacks it, or where its anti-abuse rule applies.",
+      "residual_risk": "A payment may remain deductible in one jurisdiction while an entity-classification mismatch prevents corresponding income recognition elsewhere."
+    },
+    "L3": {
+      "title": "Deduction requires corresponding inclusion",
+      "requirement": "Neutralize a qualifying deduction without inclusion to the extent caused by a hybrid entity or disregarded branch.",
+      "criteria": [
+        "Incorporation establishes tax residence despite foreign management or control.",
+        "A treaty exception requires exclusive residence in a partner jurisdiction that taxes the company as a resident.",
+        "Covers related-party royalty payments to designated zero-tax, low-tax and non-cooperative jurisdictions.",
+        "Traces indirect payments through intermediaries.",
+        "Respects governing treaty and EU obligations while applying their beneficial ownership and anti-abuse provisions.",
+        "Identifies the entity or branch classification that causes the mismatch.",
+        "Tests the corresponding ordinary income inclusion in the recipient or parent jurisdiction.",
+        "Coordinates timing, primary and defensive adjustments, treaty obligations and relief against duplicate denial."
+      ],
+      "rider": "A company incorporated in this State is tax resident here despite foreign management or control. Only a bilateral treaty assigning exclusive residence to a partner that taxes the company as a resident may displace this rule. Subject to binding EU law and treaties, the payer shall withhold at the highest corporate rate on related-party royalties paid directly or indirectly to a recipient in a jurisdiction with no corporate income tax, a statutory rate below 9% or an EU non-cooperative listing. Trace payments through intermediaries and deny relief where the governing instrument requires beneficial ownership and the claimant lacks it, or where its anti-abuse rule applies. Disallow the payer's royalty deduction to the extent a hybrid entity or disregarded branch causes a deduction without inclusion in ordinary income in the recipient or parent jurisdiction. Count corresponding current inclusions only once, apply the agreed rule for timing differences and coordinate treaty relief and anti-avoidance adjustments to prevent duplicate denial.",
+      "residual_risk": "Transfer pricing, the valuation of intangible assets, territorial allocation, timing differences and treaty interpretation require separate review."
+    }
+  }
+}

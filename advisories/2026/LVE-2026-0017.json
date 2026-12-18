@@ -1,0 +1,507 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0017",
+  "revision": 1,
+  "pin": "LVE-2026-0017@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0017",
+  "json_url": "https://lve.litil.ai/LVE-2026-0017.json",
+  "legacy_aliases": [],
+  "title": "Spirit Airlines Add-On Notes Dilution",
+  "historical_tag": "(Spirit Airlines, 2022)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1015@1",
+    "LVC-1014@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Spirit IP Cayman Ltd. & Spirit Loyalty Cayman Ltd. 8.00% Senior Secured Notes Indenture (Sept. 17, 2020) & First Supplemental Indenture (Nov. 17, 2022)",
+  "proposition": "Sections 2.01(d), 4.09(c)(y), and 9.01(a)(i) of Spirit's 2020 Loyalty Notes Indenture permitted the co-issuers, upon meeting specified incurrence conditions, to issue $600 million of Additional Notes without existing Holder consent that consolidated into a single voting class (54.05% of the $1,110 million combined series), while Section 9.02(e)(v)-(vi) facially assigned non-cash payment changes and enforcement-suit impairment to a >50% majority in direct tension with Section 6.07.",
+  "mechanics": [
+    "Under the September 17, 2020 Indenture, Spirit IP Cayman Ltd. and Spirit Loyalty Cayman Ltd. issued $850 million of 8.00% Senior Secured Notes due 2025 backed by Free Spirit loyalty and brand IP assets, of which $340 million was redeemed on May 10, 2021 ($510 million remaining).",
+    "Sections 2.01(d) and 9.01(a)(i) authorized supplemental indentures without Holder consent to issue Additional Notes permitted under Section 4.09(c)(y) (subject to two-year seasoning, maturity, weighted-average-life, DSCR, and rating conditions) consolidated as a single class for all waivers and amendments.",
+    "On November 17, 2022, the First Supplemental Indenture issued $600 million of Additional 8.00% Notes without existing Holder consent, reducing legacy $510 million holders from 100% to 45.95% ($510M / $1,110M) of the single voting class where 'Permitted Noteholders' (>50%) govern ordinary amendments and 66.67% governs partial collateral and IP-license modifications under Section 9.02(e)(iv).",
+    "Inside the same Indenture, Section 6.07 states that '[n]otwithstanding any other provision', no Holder's right to receive payment on due dates or sue for enforcement shall be impaired without that Holder's consent, whereas Section 9.02(e)(v) and (vi) prohibit making Notes payable in money or securities other than stated or impairing suit for enforcement without consent of 'the Permitted Noteholders' (>50%)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "spirit-additional-notes-dilution",
+        "mode": "contract",
+        "class_pin": "LVC-1015@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "A $600 million consent-free Additional Notes issuance shifts single-class voting share",
+        "premise": "Sections 2.01(d), 4.09(c)(y), and 9.01(a)(i) of Spirit's 2020 8.00% Loyalty Notes Indenture allowed the Cayman co-issuers (after the two-year anniversary and subject to DSCR, WAL, maturity, and rating conditions) to issue pari passu Additional Notes without existing Holder consent that immediately consolidate into a single voting class.",
+        "source_refs": [
+          "spirit-ind-2020",
+          "spirit-supp-2022"
+        ],
+        "record_outcome": "On November 17, 2022, following an earlier $340 million redemption of the $850 million Initial Notes, the co-issuers issued $600 million of Additional Notes via the First Supplemental Indenture, reducing legacy holders from 100% to 45.95% of the $1,110 million combined voting class.",
+        "steps": [
+          {
+            "id": "post-redemption-baseline",
+            "actor": "Initial 2020 Loyalty Noteholders",
+            "clause_gate": "Original Indenture ($850M less $340M May 2021 redemption)",
+            "move": "Hold $510 million of remaining Initial 8.00% Senior Secured Notes due 2025 representing 100% of the voting class.",
+            "effect": "Legacy holders control both 'Permitted Noteholders' (>50%) and the 66.67% collateral/IP-license threshold.",
+            "source_refs": [
+              "spirit-ind-2020",
+              "spirit-supp-2022"
+            ]
+          },
+          {
+            "id": "consent-free-supplemental-issuance",
+            "actor": "Spirit IP Cayman & Spirit Loyalty Cayman",
+            "clause_gate": "Sections 2.01(d), 4.09(c)(y) & 9.01(a)(i)",
+            "move": "Execute the November 17, 2022 First Supplemental Indenture without existing Holder consent, issuing $600 million of Additional 8.00% Notes consolidated as a single voting class with the $510 million Existing Notes.",
+            "effect": "The newly issued tranche constitutes 54.05% of the $1,110 million combined principal, reducing the legacy $510 million tranche to 45.95%.",
+            "source_refs": [
+              "spirit-ind-2020",
+              "spirit-supp-2022"
+            ]
+          },
+          {
+            "id": "single-class-amendment-math",
+            "actor": "Combined $1,110M single voting class",
+            "clause_gate": "Section 9.02 (>50% Permitted Noteholders / 66.67% IP & collateral)",
+            "move": "Counts the newly issued $600 million Additional Notes alongside the $510 million legacy Notes in a single voting pool on any related indenture waiver or consent solicitation.",
+            "effect": "Legacy $510 million holders alone drop below a >50% majority on related votes, though $600 million alone (54.05%) still falls below 66.67%.",
+            "source_refs": [
+              "spirit-ind-2020",
+              "spirit-supp-2022",
+              "spirit-rsa-2024"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Excluding Additional Notes issued 'in contemplation of' a specific amendment at L1 leaves room for disputes when an issuance precedes the formal consent solicitation within a multi-step sequence."
+              },
+              "how_stopped": "L2 leaves the permitted financing issuance intact while excluding Additional Notes issued within 90 days before a solicitation (or in a related series) from both numerator and denominator of the consent vote."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Principal & amendment voting share",
+          "before_label": "Before Nov. 17, 2022",
+          "after_label": "After $600M issuance",
+          "closed_label": "With L2 related-vote rule",
+          "rows": [
+            {
+              "label": "Legacy Initial Notes share of principal",
+              "before_text": "100.00% ($510M / $510M)",
+              "after_text": "45.95% ($510M / $1,110M)",
+              "closed_text": "45.95% of principal ($510M / $1,110M)",
+              "before_weight": 100,
+              "after_weight": 45.95,
+              "closed_weight": 45.95,
+              "polarity": "neutral"
+            },
+            {
+              "label": "Legacy Initial Notes eligible voting weight",
+              "before_text": "100.00% of consent pool",
+              "after_text": "45.95% (below >50% majority)",
+              "closed_text": "100.00% on linked 90-day consents",
+              "before_weight": 100,
+              "after_weight": 45.95,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Exact shares from the Nov. 17, 2022 First Supplemental Indenture: $510M / $1,110M = 45.9459% (45.95%) legacy principal and $600M / $1,110M = 54.0541% (54.05%) Additional Notes. Principal share and eligible voting weight use distinct denominators under L2.",
+          "source_refs": [
+            "spirit-supp-2022"
+          ]
+        }
+      },
+      {
+        "id": "spirit-902e-607-conflict",
+        "mode": "contract",
+        "class_pin": "LVC-1014@1",
+        "profile_index": 1,
+        "basis": "illustrative",
+        "scenario_title": "Section 9.02(e)(v)-(vi) assigns payment-currency and suit impairment to a >50% majority despite Section 6.07",
+        "premise": "Section 6.07 declares that '[n]otwithstanding any other provision of this Indenture', no Holder's right to receive payment on due dates or sue for enforcement shall be impaired without that Holder's consent, while Section 9.02(e)(v) and (vi) forbid changing payment currency/securities or impairing enforcement suits without consent of 'the Permitted Noteholders' (defined as >50%).",
+        "source_refs": [
+          "spirit-ind-2020"
+        ],
+        "record_outcome": "Neither Spirit's November 18, 2024 RSA (~78.6% noteholder support) nor Spirit Aviation Holdings' August 29, 2025 Chapter 11 case (No. 25-11897) exercised or adjudicated Section 9.02(e)(v)-(vi) out of court; the textual clash remains unresolved in the reviewed record.",
+        "steps": [
+          {
+            "id": "competing-indenture-clauses",
+            "actor": "2020 Indenture text",
+            "clause_gate": "Section 6.07 vs. Section 9.02(e)(v)-(vi)",
+            "move": "Pairs TIA-style 'Notwithstanding any other provision' individual payment protection in Section 6.07 with Section 9.02(e)(v)-(vi) clauses naming 'Permitted Noteholders' (>50%) as the required consent threshold for non-cash consideration and suit impairment.",
+            "effect": "Creates an internal drafting collision inside a Rule 144A / Reg S private indenture.",
+            "source_refs": [
+              "spirit-ind-2020"
+            ]
+          },
+          {
+            "id": "majority-consideration-amendment",
+            "actor": "Co-Issuers & Permitted Noteholders (>50%)",
+            "clause_gate": "Section 9.02(a) & Section 9.02(e)(v)-(vi)",
+            "move": "Test an out-of-court supplemental indenture or exchange-linked consent purporting to make Notes payable in non-cash securities or restrict individual collection suits via >50% holder consent.",
+            "effect": "Forces a minority holder into litigation over whether Section 6.07's 'Notwithstanding' lead-in overrides Section 9.02(e)(v)-(vi)'s specific enumerated permission.",
+            "source_refs": [
+              "spirit-ind-2020"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Requiring each affected Holder's consent for payment-currency or securities changes at L1 closes subclause (v), yet leaves subclause (vi)'s majority suit-impairment wording intact.",
+                "L2": "Requiring affected-Holder consent for both payment consideration and enforcement suits at L2 aligns both rights, yet without an explicit priority and self-entrenchment clause, competing amendment provisions can leave residual ambiguity."
+              },
+              "how_stopped": "L3 requires each affected Holder's written consent for payment-consideration and suit changes, declares express priority over inconsistent Article 9 clauses, and entrenches the affected-Holder threshold."
+            }
+          },
+          {
+            "id": "unadjudicated-conflict",
+            "actor": "Dissenting minority noteholder",
+            "clause_gate": "New York contract construction & Section 9.02(e)(viii)",
+            "move": "Invokes Section 6.07 and Section 9.02(e)(i)/(viii) against the majority reading of Section 9.02(e)(v)-(vi).",
+            "effect": "Outcome turns on unlitigated New York contract-construction rules (general override vs. specific enumerated subclause).",
+            "source_refs": [
+              "spirit-ind-2020",
+              "spirit-rsa-2024",
+              "spirit-ch11-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Consent threshold under competing text",
+          "before_label": "Section 6.07 reading",
+          "after_label": "Section 9.02(e)(v)-(vi) text",
+          "closed_label": "With L3 reconciled rider",
+          "rows": [
+            {
+              "label": "Make Notes payable in other securities",
+              "before_text": "Each Holder consent (§ 6.07)",
+              "after_text": ">50% Permitted Noteholders (§ 9.02(e)(v))",
+              "closed_text": "Each affected Holder written consent",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Impair suit for overdue payment",
+              "before_text": "Each Holder consent (§ 6.07)",
+              "after_text": ">50% Permitted Noteholders (§ 9.02(e)(vi))",
+              "closed_text": "Each affected Holder written consent",
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Compares Section 6.07 ('without the consent of such Holder', 100% individual consent) against Section 9.02(e)(v)-(vi) ('Permitted Noteholders', defined as >50% of outstanding principal).",
+          "source_refs": [
+            "spirit-ind-2020"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2020-09-17"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2020-09-17"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2022-11-17"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2020-09-17"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated out of court"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Restructured via Ch. 11 plans"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open in private Rule 144A templates"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-09-17"
+          },
+          "description": "Spirit IP Cayman Ltd. and Spirit Loyalty Cayman Ltd. issue $850 million of 8.00% Senior Secured Notes due 2025 ($340 million subsequently redeemed May 10, 2021).",
+          "source_refs": [
+            "spirit-ind-2020",
+            "spirit-supp-2022"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-11-17"
+          },
+          "description": "Co-Issuers execute the First Supplemental Indenture without Holder consent, issuing $600 million of Additional 8.00% Notes consolidated into a single $1,110 million voting class (45.95% legacy / 54.05% new).",
+          "source_refs": [
+            "spirit-supp-2022"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-11-18"
+          },
+          "description": "Spirit Airlines enters a Restructuring Support Agreement with ~78.6% of Loyalty Noteholders and files prearranged Chapter 11, emerging in March 2025 with Exit PIK Toggle Secured Notes.",
+          "source_refs": [
+            "spirit-rsa-2024"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-08-29"
+          },
+          "description": "Spirit Aviation Holdings, Inc. files voluntary Chapter 11 petitions in Bankr. S.D.N.Y. (Case No. 25-11897) addressing the March 2025 PIK Toggle Senior Secured Notes.",
+          "source_refs": [
+            "spirit-ch11-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-16",
+      "published_date": "2026-12-16",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Initial 8.00% Loyalty Noteholders ($510M post-2021 tranche)",
+      "moving_party": "Cayman Co-Issuers, Parent Guarantor, and new-money Additional Noteholders",
+      "protection_summary": "Majority voting control over indenture waivers and partial collateral or IP-license amendments.",
+      "protection_basis": "Section 9.02 voting thresholds (>50% Permitted Noteholders and 66.67% supermajority items).",
+      "holder_exposure": "Consent-free issuance of $600 million in single-class Additional Notes under Sections 2.01(d), 4.09(c)(y), and 9.01(a)(i) reduced legacy holders from 100% to 45.95% of the voting class while leaving their principal and coupon unchanged.",
+      "mover_optionality": "Raised $600 million of pari passu loyalty-collateral debt without a prior holder vote and shifted >50% class voting weight into the expanded pool.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Co-Issuers and Trustee executing a without-consent supplemental indenture upon satisfying Section 4.09(c)(y) tests.",
+        "source_refs": [
+          "spirit-ind-2020",
+          "spirit-supp-2022"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Subject to Section 4.09(c)(y) two-year seasoning, DSCR, WAL, maturity, and rating conditions.",
+        "source_refs": [
+          "spirit-ind-2020"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express single-class consolidation in Section 2.01(d) and First Supplemental Indenture recitals.",
+        "source_refs": [
+          "spirit-ind-2020",
+          "spirit-supp-2022"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Executed without prior notice to or consent of existing Holders.",
+        "source_refs": [
+          "spirit-supp-2022"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Additional Notes validly issued and consolidated into the $1,110M class in November 2022.",
+        "source_refs": [
+          "spirit-supp-2022"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Legacy tranche's share of single-class voting power (100% reduced to 45.95%).",
+        "source_refs": [
+          "spirit-supp-2022"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "When a loyalty-SPV indenture permits Additional Notes without existing holder consent and consolidates them into one voting class, a new issuance can drop the original holders below 50% voting share without touching their stated principal or coupon.",
+      "margin_note": {
+        "text": "The November 2022 First Supplemental Indenture added $600M of Additional Notes to $510M of remaining Initial Notes ($1,110M combined class).",
+        "source_ref": "spirit-supp-2022"
+      }
+    },
+    {
+      "protected_party": "Individual minority noteholders relying on cash payment and suit rights",
+      "moving_party": "Co-Issuers and a >50% Permitted Noteholders majority",
+      "protection_summary": "Unimpaired individual right to receive stated money payment when due and bring suit for enforcement.",
+      "protection_basis": "Section 6.07 ('Notwithstanding any other provision of this Indenture...') and Section 9.02(e)(i)/(viii).",
+      "holder_exposure": "Section 9.02(e)(v) and (vi) state that consent of 'the Permitted Noteholders' (>50%) is required to make a Holder's Notes payable in money or securities other than stated or to impair suit for enforcement, creating an unlitigated clash with Section 6.07.",
+      "mover_optionality": "Can point to specific enumerated majority thresholds in Section 9.02(e)(v)-(vi) during out-of-court exchange negotiations unless Trust Indenture Act § 316(b) or Section 6.07 is held to override them.",
+      "who": {
+        "value": "coalition",
+        "detail": "Co-Issuers plus Permitted Noteholders holding more than 50% of aggregate principal.",
+        "source_refs": [
+          "spirit-ind-2020"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires >50% holder consent and surviving judicial construction against Section 6.07.",
+        "source_refs": [
+          "spirit-ind-2020"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Direct collision between Section 6.07's 'Notwithstanding' individual right and Section 9.02(e)(v)-(vi)'s 'Permitted Noteholders' threshold.",
+        "source_refs": [
+          "spirit-ind-2020"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Post-effectiveness brief description notice under Section 9.02(d).",
+        "source_refs": [
+          "spirit-ind-2020"
+        ]
+      },
+      "undo": {
+        "value": "unknown",
+        "detail": "Neither the 2024 RSA nor the 2025 Chapter 11 case adjudicated Section 9.02(e)(v)-(vi) against Section 6.07.",
+        "source_refs": [
+          "spirit-ind-2020",
+          "spirit-rsa-2024",
+          "spirit-ch11-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Certainty of individual cash payment consideration and collection-suit immunity from majority vote.",
+        "source_refs": [
+          "spirit-ind-2020"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "An individual holder has an express Section 6.07 right to receive payment and sue when due, while Section 9.02(e)(v) and (vi) facially assign changes in payment currency and impairment of suit to a simple majority."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "spirit-supp-2022",
+      "locator": "Recitals, First Supplemental Indenture (p. 1)",
+      "text": "WHEREAS, pursuant to Section 2.01(d) of the Original Indenture, the Co-Issuers may create and issue “Additional Notes” (as defined therein) ranking pari passu with the Existing Notes from time to time without notice to or consent of the Holders, which Additional Notes shall be consolidated with and form a single class with the Existing Notes ... for the purpose of issuing $600,000,000 in aggregate principal amount of 8.00% Senior Secured Notes due 2025 as Additional Notes under the Original Indenture...",
+      "treatment": "verbatim"
+    },
+    {
+      "source_ref": "spirit-ind-2020",
+      "locator": "Section 6.07, Rights of Holders of Notes to Receive Payment (p. 109)",
+      "text": "Notwithstanding any other provision of this Indenture, the right of any Holder of a Note to receive payment of principal, interest and premium, if any, on the Notes, on or after the respective due dates expressed in the Note (including in connection with a Mandatory Repurchase Offer, ECF Repurchase Offer, or a Parent Change of Control Offer), or to bring suit for the enforcement of any such payment on or after such respective dates, shall not be impaired or affected without the consent of such Holder.",
+      "treatment": "verbatim"
+    },
+    {
+      "source_ref": "spirit-ind-2020",
+      "locator": "Section 9.02(e)(iv)-(viii), With Consent of Holders of Notes (p. 125)",
+      "text": "provided that no such modification, amendment or supplement shall without the prior written consent of: ... (iv) the Holders holding no less than 66.67% of the outstanding principal amount of the Notes, (A) release any of the Collateral (other than as otherwise permitted under this Indenture and the Collateral Documents), (B) release any Note Guarantees of the Notes, (C) amend, modify or waive any provision of Section 4.20 or (D) effect any shortening or subordination of term or reduction in liquidated damages under any IP License; (v) the Permitted Noteholders, to make the Notes of such holder payable in money or securities other than that as stated in the Notes; (vi) the Permitted Noteholders, to impair the right of such holder to institute suit for the enforcement of any payment with respect to the Notes; (vii) all Holders, to reduce the percentage specified in the definition of “Permitted Noteholders;” and (viii) all Holders, to modify any of the foregoing Section 9.02(e)(i) through (vii).",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Combining consent-free single-class Additional Notes capacity with majority amendment subclauses covering payment consideration and suit enforcement creates both proven voting-share dilution (demonstrated in November 2022) and latent textual conflict inside structured brand/loyalty indentures.",
+    "strongest_counterargument": "Section 6.07 opens with '[n]otwithstanding any other provision of this Indenture', Section 9.02(e)(i) requires each directly and adversely affected Holder's consent to reduce principal, premium, or interest or extend Stated Maturity, and Section 9.02(e)(viii) requires all Holders' consent to modify Section 9.02(e)(i) through (vii).",
+    "response": "New York courts disfavor readings that render enumerated subclauses like Section 9.02(e)(v) and (vi) surplusage; leaving 'the Permitted Noteholders' (>50%) on those subclauses forces minority holders to bear litigation uncertainty unless reconciled expressly.",
+    "outcome": "unresolved",
+    "source_refs": [
+      "spirit-ind-2020",
+      "spirit-supp-2022"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-16",
+    "jurisdiction_and_vintage": "New York indenture law (2020 Rule 144A / Reg S Loyalty Notes Indenture and 2022 First Supplemental Indenture).",
+    "reviewed_sources": [
+      {
+        "id": "spirit-ind-2020",
+        "kind": "agreement",
+        "title": "Spirit IP Cayman Ltd. & Spirit Loyalty Cayman Ltd. 8.00% Senior Secured Notes Indenture",
+        "publisher": "SEC EDGAR (Spirit Airlines, Inc. Form 8-K Ex. 4.1)",
+        "citation": "2020 Loyalty Notes Indenture (dated Sept. 17, 2020)",
+        "pin_cite": "§ 1.01 ('Permitted Noteholders'), § 2.01(d), § 4.09(c)(y), § 6.07, § 9.01(a)(i) & § 9.02(e)(i)-(viii)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1498710/000095010320018158/dp136836_ex0401.htm",
+        "retrieved_date": "2026-12-14",
+        "version": "Executed Sept. 17, 2020",
+        "sha256": "d2d9caf0328bd5bb8f9144d331837d2f84dad65c706aa32a4a519f72d4e5b3a3",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "spirit-supp-2022",
+        "kind": "agreement",
+        "title": "First Supplemental Indenture ($600,000,000 Additional 8.00% Senior Secured Notes)",
+        "publisher": "SEC EDGAR (Spirit Airlines, Inc. Form 8-K Ex. 4.2)",
+        "citation": "First Supplemental Indenture (dated Nov. 17, 2022)",
+        "pin_cite": "Recitals & §§ 1-2 (pp. 1-2)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1498710/000149871022000364/exhibit42.htm",
+        "retrieved_date": "2026-12-14",
+        "version": "Executed Nov. 17, 2022",
+        "sha256": "3f0f01962277abde029d08c20aa8579b3ed8469ed00c9ad15b224801527cdc4d",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "spirit-rsa-2024",
+        "kind": "filing",
+        "title": "Spirit Airlines, Inc. Form 8-K (Restructuring Support Agreement & Chapter 11 Filing)",
+        "publisher": "SEC EDGAR (Spirit Airlines, Inc.)",
+        "citation": "Form 8-K (filed Nov. 18, 2024)",
+        "pin_cite": "Item 1.01 & Item 1.03 (~78.6% Senior Secured Noteholder RSA)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1498710/000095010324016405/dp220813_8k.htm",
+        "retrieved_date": "2026-12-16",
+        "version": "Filed Nov. 18, 2024",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "spirit-ch11-2025",
+        "kind": "filing",
+        "title": "Spirit Aviation Holdings, Inc. Form 8-K (2025 Chapter 11 Petition, Case No. 25-11897)",
+        "publisher": "SEC EDGAR (Spirit Aviation Holdings, Inc.)",
+        "citation": "Form 8-K (filed Aug. 29, 2025)",
+        "pin_cite": "Item 1.03 (Bankr. S.D.N.Y. Case No. 25-11897)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1498710/000095010325014262/dp236935_8k.htm",
+        "retrieved_date": "2026-12-16",
+        "version": "Filed Aug. 29, 2025",
+        "redistribution": "permitted"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "March 12, 2025 Exit PIK Toggle Senior Secured Notes Indenture schedules and private offering circular."
+    ],
+    "non_claims": [
+      "The $600 million November 2022 Additional Notes issuance (54.05% of the combined $1,110 million series) did not by itself cross Section 9.02(e)(iv)'s 66.67% partial-collateral or IP-license threshold and does not establish that all purchasers acted as a single voting bloc.",
+      "Neither the November 2024 RSA nor the August 2025 Chapter 11 proceeding exercised or adjudicated Section 9.02(e)(v)-(vi) out of court against Section 6.07, and this advisory expresses no opinion on Trust Indenture Act qualification status beyond the reviewed filings."
+    ]
+  },
+  "detection_prompt": "Check (1) whether Sections 2.01 and 9.01 permit Additional Notes to be issued without existing Holder consent and consolidated into a single voting class without a lookback exclusion on related consents, and (2) whether every subclause of Section 9.02(e) governing payment currency/securities and suit for enforcement requires 'each affected Holder' rather than a defined majority term like 'Permitted Noteholders'.",
+  "related_advisories": [
+    "LVE-2026-0009",
+    "LVE-2026-0015"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

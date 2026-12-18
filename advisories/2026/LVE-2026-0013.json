@@ -1,0 +1,425 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0013",
+  "revision": 1,
+  "pin": "LVE-2026-0013@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0013",
+  "json_url": "https://lve.litil.ai/LVE-2026-0013.json",
+  "legacy_aliases": [
+    "LVE-2024-0005"
+  ],
+  "title": "The Auris 510(k) Earnout Milestone",
+  "historical_tag": "(Auris, 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1008@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Auris Health, Inc. / Ethicon (Johnson & Johnson) Merger Agreement (Feb. 12, 2019, $2.35B Contingent Earnout)",
+  "proposition": "Tying buyer 'commercially reasonable efforts' to J&J's own priority medical devices yielded major trial liability when J&J pitted Auris's robot against an internal rival, yet conditioning Milestone 1 strictly on FDA '510(k)' clearance cost sellers $300 million on appeal when the Delaware Supreme Court ruled on January 12, 2026 that the implied covenant could not substitute 'De Novo' review.",
+  "mechanics": [
+    "The merger agreement measures J&J's efforts on $2.35 billion of surgical-robotics milestones against J&J's usual practice for its own priority medical devices, barring J&J from considering earnout payout cost.",
+    "Post-closing, J&J pits Auris's iPlatform against its internal Verb platform ('Project Manhattan') while the FDA shifts first-generation surgical robots from 510(k) premarket notification to the De Novo pathway; the Court of Chancery awards over $1 billion post-trial in September 2024.",
+    "On January 12, 2026, the Delaware Supreme Court affirmed liability on the inward-looking efforts breaches and pre-closing fraud, while reversing and vacating the $300 million Milestone 1 implied-covenant award because the contract explicitly specified '510(k)' clearance with no alternative-pathway substitution clause."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "auris-seller-510k-pathway",
+        "mode": "contract",
+        "class_pin": "LVC-1008@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "An FDA shift from 510(k) to De Novo wipes out a $300 million single-pathway milestone",
+        "premise": "Auris's 2019 merger agreement keyed Regulatory Milestone 1 ($300 million) specifically to FDA '510(k) premarket notification' clearance without an equivalency clause for De Novo or PMA review.",
+        "source_refs": [
+          "auris-delch-2024",
+          "auris-delsupr-2026"
+        ],
+        "record_outcome": "On January 12, 2026, the Delaware Supreme Court reversed Chancery's implied-covenant ruling on Milestone 1, vacating $300 million plus prejudgment interest because sophisticated parties could have foreseen the De Novo pathway.",
+        "steps": [
+          {
+            "id": "fixed-510k-trigger",
+            "actor": "Merger agreement drafters",
+            "clause_gate": "Milestone 1 payment definition ($300M)",
+            "move": "Condition the $300 million first robotic-surgery milestone exclusively on achieving FDA 510(k) clearance by the stated deadline.",
+            "effect": "Leaves alternative FDA clearance tracks unaddressed in the text.",
+            "source_refs": [
+              "auris-delch-2024",
+              "auris-delsupr-2026"
+            ]
+          },
+          {
+            "id": "fda-pathway-shift",
+            "actor": "U.S. Food and Drug Administration",
+            "clause_gate": "Regulatory pathway classification",
+            "move": "Directs the iPlatform surgical system out of the 510(k) track and into the De Novo classification pathway.",
+            "effect": "Literal 510(k) clearance becomes unattainable regardless of product merit.",
+            "source_refs": [
+              "auris-delsupr-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Clarifying the buyer's Commercially Reasonable Efforts benchmark at L1 governs buyer diligence, yet still leaves a literal 510(k)-only payout condition unsatisfied when the FDA mandates De Novo review."
+              },
+              "how_stopped": "L2 treats De Novo, PMA, or successor FDA clearances as satisfying 510(k)-keyed milestones and automatically extends the milestone deadline by an agreed period."
+            }
+          },
+          {
+            "id": "supreme-court-reversal",
+            "actor": "Delaware Supreme Court",
+            "clause_gate": "Implied covenant of good faith review",
+            "move": "Holds that no contractual gap exists where the FDA's De Novo pathway was foreseeable at signing, vacating the $300 million Milestone 1 award.",
+            "effect": "Selling stockholders permanently forfeit the $300 million Milestone 1 principal plus interest.",
+            "source_refs": [
+              "auris-delsupr-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Milestone 1 ($300M principal)",
+          "before_label": "Chancery trial award",
+          "after_label": "Del. Supreme Court (2026)",
+          "closed_label": "With L2 pathway equivalency",
+          "rows": [
+            {
+              "label": "Milestone 1 recovery ($300M base)",
+              "before_text": "$300M awarded via implied covenant",
+              "after_text": "$0 (vacated Jan. 12, 2026)",
+              "closed_text": "$300M eligible via De Novo track",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects the $300M Milestone 1 principal vacated in Johnson & Johnson v. Fortis Advisors LLC (Del. Jan. 12, 2026) out of the over-$1B Chancery judgment.",
+          "source_refs": [
+            "auris-delch-2024",
+            "auris-delsupr-2026"
+          ]
+        }
+      },
+      {
+        "id": "auris-buyer-priority-device-cre",
+        "mode": "contract",
+        "class_pin": "LVC-1008@1",
+        "profile_index": 1,
+        "basis": "documented",
+        "scenario_title": "An inward 'priority medical device' benchmark exposes the buyer over internal competition",
+        "premise": "The same agreement measured Johnson & Johnson's earnout efforts against the resources J&J devoted to its own 'priority medical device' programs while J&J ran a competing internal surgical robot (Verb) and staged head-to-head 'Project Manhattan' trials.",
+        "source_refs": [
+          "auris-delch-2024",
+          "auris-delsupr-2026"
+        ],
+        "record_outcome": "On January 12, 2026, the Delaware Supreme Court affirmed J&J's express efforts-covenant liability on the remaining regulatory milestones and fraud liability, remanding purely to recalculate damages without Milestone 1.",
+        "steps": [
+          {
+            "id": "inward-cre-yardstick",
+            "actor": "Buyer & seller negotiators",
+            "clause_gate": "Commercially Reasonable Efforts definition",
+            "move": "Benchmark post-closing diligence to the buyer's treatment of its own 'priority medical device' products while retaining boilerplate operational discretion.",
+            "effect": "Binds the buyer to its highest internal flagship support standard despite general discretion language.",
+            "source_refs": [
+              "auris-delch-2024"
+            ]
+          },
+          {
+            "id": "competing-program-collision",
+            "actor": "Acquirer (Johnson & Johnson)",
+            "clause_gate": "Internal rival program & resource allocation",
+            "move": "Pits the acquired iPlatform robot against J&J's internal Verb program and later folds Verb personnel and architecture into iPlatform, delaying regulatory milestones.",
+            "effect": "Measured against flagship priority devices, the internal competition and integration delays breach the express efforts covenant.",
+            "source_refs": [
+              "auris-delch-2024",
+              "auris-delsupr-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Setting an objective peer-company efforts standard at L1 reduces inward flagship ambiguity, yet leaves the buyer's right to fund, test, or merge a competing internal product line unaddressed."
+              },
+              "how_stopped": "L2 states expressly whether competing internal programs are prohibited or permitted under explicit resource-firewall rules negotiated upfront."
+            }
+          },
+          {
+            "id": "affirmed-cre-damages",
+            "actor": "Delaware Supreme Court",
+            "clause_gate": "Appellate review of Milestones 2 through 5",
+            "move": "Affirms breach of the express Commercially Reasonable Efforts covenant across the remaining regulatory milestones and remands for recalculated judgment.",
+            "effect": "Buyer remains liable for hundreds of millions of dollars in earnout and fraud damages.",
+            "source_refs": [
+              "auris-delsupr-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Buyer post-closing exposure",
+          "before_label": "Assumed buyer discretion",
+          "after_label": "Under inward priority CRE",
+          "closed_label": "With L2 competing-line rules",
+          "rows": [
+            {
+              "label": "Remaining regulatory milestones & fraud",
+              "before_text": "Assumed shielded by discretion clause",
+              "after_text": "Express CRE & fraud liability affirmed",
+              "closed_text": "Competing-program rules fixed at sign",
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Based on Johnson & Johnson v. Fortis Advisors LLC (Del. Jan. 12, 2026), affirming express CRE liability on the non-Milestone-1 regulatory earnouts.",
+          "source_refs": [
+            "auris-delch-2024",
+            "auris-delsupr-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2019-02-12"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2019-02-12"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2019"
+      },
+      "first_public_date": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2020-10"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2026-01-12"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Controlling Delaware Supreme Court precedent; open in earnouts lacking LVC-1008@1 L2/L3"
+      },
+      "history": [
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-09-04"
+          },
+          "description": "Court of Chancery post-trial opinion (C.A. No. 2020-0881-LWW) found J&J breached inward priority-device CRE covenants, breached the implied covenant on Milestone 1, and committed fraud, awarding >$1B.",
+          "source_refs": [
+            "auris-delch-2024"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-01-12"
+          },
+          "description": "Delaware Supreme Court reversed the $300M Milestone 1 implied-covenant award (holding 510(k) specificity left no gap to imply De Novo pursuit) while affirming the remaining CRE and fraud holdings.",
+          "source_refs": [
+            "auris-delsupr-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-15",
+      "published_date": "2026-12-15",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Selling stockholders entitled to contingent regulatory milestone payments",
+      "moving_party": "Acquirer standing on literal single-pathway 510(k) milestone wording",
+      "protection_summary": "Preservation of contingent purchase price when FDA shifts clearance pathways.",
+      "protection_basis": "2019 Merger Agreement Milestone 1 Trigger, construed by Del. Supr. (Jan. 12, 2026).",
+      "holder_exposure": "Sellers lost the $300 million Milestone 1 payout on appeal because Milestone 1 expressly specified 510(k) premarket notification without a De Novo or successor-pathway substitution clause.",
+      "mover_optionality": "When FDA closed the 510(k) track for first-generation surgical robots and routed the device to De Novo review, J&J defeated implied-covenant liability on Milestone 1 under the literal 510(k) condition.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "FDA shifted the eligible regulatory track from 510(k) to De Novo; buyer enforced the literal 510(k) condition.",
+        "source_refs": [
+          "auris-delsupr-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered when regulatory review moved outside the specified 510(k) clearance track during the earnout period.",
+        "source_refs": [
+          "auris-delsupr-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Milestone 1 expressly specified 510(k) clearance without an alternative-pathway equivalency clause, leaving no contractual gap for the implied covenant.",
+        "source_refs": [
+          "auris-delsupr-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "FDA regulatory-pathway communications occurred post-closing during buyer-controlled agency interactions.",
+        "source_refs": [
+          "auris-delch-2024",
+          "auris-delsupr-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Delaware Supreme Court (Jan. 12, 2026) vacated Chancery's $300 million implied-covenant Milestone 1 award.",
+        "source_refs": [
+          "auris-delsupr-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "$300 million Milestone 1 contingent earnout payment.",
+        "source_refs": [
+          "auris-delsupr-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "The agreement measured J&J's efforts against its own priority products, supporting the sellers' express efforts claim on remaining milestones, while Milestone 1 expressly required 510(k) clearance and left sellers without implied-covenant relief when FDA shifted the device to De Novo review.",
+      "margin_note": {
+        "text": "Fortis Advisors LLC v. Johnson & Johnson, C.A. No. 2020-0881-LWW (Del. Ch. Sept. 4, 2024), aff'd in part, rev'd in part, Del. Supr. (Jan. 12, 2026).",
+        "source_ref": "auris-delsupr-2026"
+      }
+    },
+    {
+      "protected_party": "Acquirer operating internal competing R&D programs post-closing",
+      "moving_party": "Stockholders' representative enforcing inward priority-product efforts covenant",
+      "protection_summary": "Post-closing operational flexibility across competing product lines.",
+      "protection_basis": "2019 Merger Agreement Commercially Reasonable Efforts Covenant ('priority medical device' comparator).",
+      "holder_exposure": "Measuring buyer efforts against J&J's usual practice for its own priority medical devices supported substantial post-trial damages when J&J pitted the acquired platform against an internal competing robotics program.",
+      "mover_optionality": "Sellers used J&J's internal priority-device budgets, staffing, and commercial plans to prove express efforts breaches and fraud on the remaining milestones, affirmed on appeal.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Stockholders' representative enforced the inward priority-device benchmark against post-closing resource allocation.",
+        "source_refs": [
+          "auris-delch-2024",
+          "auris-delsupr-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered by post-closing resource diversion or internal program competition inconsistent with priority-device treatment.",
+        "source_refs": [
+          "auris-delch-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Inward 'priority medical device' comparator without an express carve-out permitting competing internal robotics programs.",
+        "source_refs": [
+          "auris-delch-2024",
+          "auris-delsupr-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Internal program comparisons and resource shifts occurred inside the buyer prior to litigation discovery.",
+        "source_refs": [
+          "auris-delch-2024"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Delaware Supreme Court (Jan. 12, 2026) affirmed Chancery's express CRE breach and fraud liability holdings on the non-Milestone-1 claims.",
+        "source_refs": [
+          "auris-delsupr-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Hundred-million-dollar post-trial earnout and fraud damages exposure.",
+        "source_refs": [
+          "auris-delsupr-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Binding an acquirer to the efforts standard it applies to its own priority medical devices without addressing competing internal product lines exposes the acquirer to post-closing damages if internal programs compete for resources or market placement."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "auris-delsupr-2026",
+      "locator": "Auris Merger Agreement Earnout Covenant (analyzed in Del. Ch. 2024 & Del. Supr. 2026)",
+      "text": "Measured buyer commercially reasonable efforts against J&J's usual practice for priority medical devices without regard to earnout payout cost, while conditioning Milestone 1 specifically on 510(k) premarket notification.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Both lessons belong in LVC-1008@1 L2: regulate internal competing programs explicitly AND specify regulatory-pathway substitution (De Novo / PMA) rather than counting on the implied covenant.",
+    "strongest_counterargument": "Sellers argued an unforeseen FDA shift from 510(k) to De Novo created an implied-covenant gap requiring the buyer to pursue De Novo clearance.",
+    "response": "The Delaware Supreme Court held on January 12, 2026 that regulatory pathway risk was foreseeable and expressly allocated to 510(k), foreclosing implied-covenant rewriting.",
+    "outcome": "mixed",
+    "source_refs": [
+      "auris-delch-2024",
+      "auris-delsupr-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-16",
+    "jurisdiction_and_vintage": "Delaware corporate and M&A law through the Delaware Supreme Court's January 12, 2026 appellate decision.",
+    "reviewed_sources": [
+      {
+        "id": "auris-delch-2024",
+        "kind": "opinion",
+        "title": "Fortis Advisors LLC v. Johnson & Johnson (Court of Chancery Post-Trial Opinion)",
+        "publisher": "Delaware Courts",
+        "citation": "C.A. No. 2020-0881-LWW",
+        "pin_cite": "Sept. 4, 2024 post-trial memorandum opinion",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=369060",
+        "retrieved_date": "2026-12-16",
+        "version": "Sept. 4, 2024",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "auris-delsupr-2026",
+        "kind": "opinion",
+        "title": "Johnson & Johnson v. Fortis Advisors LLC (Delaware Supreme Court Opinion)",
+        "publisher": "Delaware Courts",
+        "citation": "Del. Supr. (Jan. 12, 2026)",
+        "pin_cite": "Reversing Milestone 1 implied-covenant 510(k)/De Novo holding; affirming CRE & fraud",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=389980",
+        "retrieved_date": "2026-12-16",
+        "version": "Jan. 12, 2026",
+        "redistribution": "permitted"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Post-remand judgment interest recalculation filings in 2026."
+    ],
+    "non_claims": [
+      "Separates the vacated $300 million Milestone 1 implied-covenant theory from the affirmed express CRE and fraud rulings."
+    ]
+  },
+  "detection_prompt": "Audit the Earnout Schedule under LVC-1008@1: (1) is the efforts standard inward-looking ('priority product') or outward-looking, (2) are competing buyer programs restricted, and (3) if a milestone names a specific regulatory approval (such as 510(k)), does an express substitution clause cover De Novo, PMA, or successor pathways with deadline extensions?",
+  "related_advisories": [
+    "LVE-2026-0011",
+    "LVE-2026-0010"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

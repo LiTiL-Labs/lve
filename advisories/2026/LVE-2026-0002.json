@@ -1,0 +1,272 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0002",
+  "revision": 1,
+  "pin": "LVE-2026-0002@1",
+  "state": "published",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0002",
+  "json_url": "https://lve.litil.ai/LVE-2026-0002.json",
+  "legacy_aliases": [],
+  "title": "California SB 9 Urban Lot-Split Hearing Holdovers",
+  "historical_tag": "(California SB 9, 2022)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1010@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "California",
+  "affected_instrument": "California Government Code § 66411.7 (SB 9) vs. Unamended Municipal Parcel-Map Chapters",
+  "proposition": "California Government Code § 66411.7 requires local agencies to approve or deny qualifying two-lot single-family urban lot splits ministerially without discretionary review or a hearing, preempting legacy municipal parcel-map chapters that sweep all divisions of four or fewer lots into Planning Commission and City Council public hearings.",
+  "mechanics": [
+    "Gov. Code § 66411.7(a) and (b)(1) mandate hearing-free ministerial approval of qualifying two-lot urban splits in single-family residential zones notwithstanding any local ordinance.",
+    "Cities frequently enact an SB 9 development-standards section inside their Zoning Title (or add an online portal category) without amending their separate Subdivision Title parcel-map chapter.",
+    "Where the enacted parcel-map chapter commands noticed Commission or Council public hearings on 'any division of land into four or less lots' without an SB 9 carve-out (evaluated in LVX-2026-0002), the codified hearing gate conflicts with § 66411.7."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "sb9-parcel-map-hearing",
+        "mode": "municipal",
+        "class_pin": "LVC-1010@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "A two-lot SB 9 urban lot split enters a legacy parcel-map hearing track",
+        "premise": "California Government Code Section 66411.7 requires cities to ministerially approve qualifying single-family urban lot splits without discretionary review or a hearing. Legacy parcel-map chapters that retain blanket hearing rules create a direct local-code collision.",
+        "source_refs": [
+          "sb9-statute"
+        ],
+        "record_outcome": "Section 66411.7(a) preempts local parcel-map hearing requirements for qualifying two-lot splits; Section 66411.7(d)'s written objective health-and-safety finding governs denial rather than authorizing a discretionary public hearing.",
+        "steps": [
+          {
+            "id": "homeowner-filing",
+            "actor": "Single-family parcel owner",
+            "clause_gate": "Cal. Gov. Code § 66411.7(a)(1)-(3)",
+            "move": "Files a two-lot parcel map meeting the 40/60 proportional-split minimum, 1,200-square-foot parcel floor, and owner-occupancy affidavit.",
+            "effect": "The parcel map qualifies for mandatory ministerial consideration without discretionary findings or a hearing.",
+            "source_refs": [
+              "sb9-statute"
+            ]
+          },
+          {
+            "id": "subdivision-hearing-gate",
+            "actor": "Municipal subdivision officer",
+            "clause_gate": "Enacted municipal parcel-map chapter & submittal packet",
+            "move": "Applies the city's general parcel-map section requiring noticed public hearings and subjective neighborhood-character findings.",
+            "effect": "The homeowner is billed for discretionary hearing processing that state law prohibits.",
+            "source_refs": [
+              "sb9-statute"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Adding a ministerial SB 9 exemption in the zoning or subdivision code still leaves applicants blocked at the counter if the published parcel-map application and fee table require hearing noticing packets."
+              },
+              "how_stopped": "Enacted ministerial parcel-map code text paired with a dedicated SB 9 ministerial checklist and fee line routes the application directly to staff sign-off."
+            }
+          },
+          {
+            "id": "preempted-conditioning",
+            "actor": "Hearing body or planning counter",
+            "clause_gate": "Cal. Gov. Code § 66411.7(b) & (d)",
+            "move": "Imposes subjective design modifications or off-site dedication demands that physically preclude two 800-square-foot units.",
+            "effect": "Any condition exceeding objective standards or precluding two 800-square-foot units violates Section 66411.7.",
+            "source_refs": [
+              "sb9-statute"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Review requirement",
+          "before_label": "State SB 9 baseline",
+          "after_label": "Unamended parcel chapter",
+          "closed_label": "Aligned L2 intake",
+          "rows": [
+            {
+              "label": "Approval forum",
+              "before_text": "Ministerial staff review",
+              "after_text": "Noticed public hearing",
+              "closed_text": "Director ministerial sign-off",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Protected unit floor per lot",
+              "before_text": "At least 800 sq. ft. per unit",
+              "after_text": "Compressed by subjective setbacks",
+              "closed_text": "800 sq. ft. statutory floor preserved",
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Section 66411.7(b)(2) prohibits local objective standards that physically preclude constructing up to two units of at least 800 square feet each.",
+          "source_refs": [
+            "sb9-statute"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2021-09-16"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-01-01"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2022"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-12-15"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2024"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Evaluated at municipal-code preemption layer"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Varies by municipality; see LVX-2026-0002"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-01-01"
+          },
+          "description": "SB 9 (Cal. Gov. Code § 66411.7) took effect statewide.",
+          "source_refs": [
+            "sb9-statute"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-15",
+      "published_date": "2026-12-15",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Qualifying homeowner filing an SB 9 two-lot parcel map",
+      "moving_party": "Municipal subdivision hearing bodies",
+      "protection_summary": "Ministerial parcel-map approval without public hearings or discretionary conditions.",
+      "protection_basis": "California Government Code § 66411.7(a), (b)(1).",
+      "holder_exposure": "Unamended parcel-map ordinances and collateral-permit prerequisites purport to subject two-lot splits to noticed Commission/Council hearings and neighbor call-ups.",
+      "mover_optionality": "Local hearing commands are preempted by § 66411.7(a)'s express 'Notwithstanding any local ordinance' override.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Homeowner submits qualifying two-lot parcel map and three-year occupancy affidavit.",
+        "source_refs": [
+          "sb9-statute"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires single-family residential lot meeting objective split proportions and non-displacement criteria.",
+        "source_refs": [
+          "sb9-statute"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Legacy four-or-fewer-lot hearing mandates conflict with § 66411.7(a).",
+        "source_refs": [
+          "sb9-statute"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Visible by comparing Zoning Title SB 9 ordinances against Subdivision Title parcel-map chapters.",
+        "source_refs": [
+          "sb9-statute"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Preempted by state statute; curable in local code via LVC-1010@1 L1-L3.",
+        "source_refs": [
+          "sb9-statute"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Ministerial parcel-map processing certainty.",
+        "source_refs": [
+          "sb9-statute"
+        ]
+      },
+      "extent": "limited",
+      "lawyer_sentence": "Cities that added SB 9 rules to their zoning chapters without carving SB 9 urban lot splits out of their subdivision parcel-map hearing chapters leave an active code conflict with Gov. Code § 66411.7.",
+      "margin_note": {
+        "text": "Cal. Gov. Code § 66411.7(a) ('Notwithstanding any other provision of this division and any local ordinance...').",
+        "source_ref": "sb9-statute"
+      }
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sb9-statute",
+      "locator": "Cal. Gov. Code § 66411.7(a)",
+      "text": "Notwithstanding any other provision of this division and any local ordinance, a local agency shall ministerially approve, as set forth in this section, a parcel map for an urban lot split...",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Parcel-map chapters in Subdivision Titles require an explicit § 66411.7 ministerial exemption alongside Zoning Title SB 9 sections.",
+    "strongest_counterargument": "Zoning Title SB 9 sections or online intake categories implicitly supersede older Subdivision Title hearing sections.",
+    "response": "Leaving mandatory hearing language unqualified in the Subdivision Title creates conflicting code commands across co-equal municipal titles.",
+    "outcome": "untested",
+    "source_refs": [
+      "sb9-statute"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-15",
+    "jurisdiction_and_vintage": "State of California urban lot-split mandate under Gov. Code § 66411.7 through December 2026.",
+    "reviewed_sources": [
+      {
+        "id": "sb9-statute",
+        "kind": "statute",
+        "title": "California Government Code § 66411.7",
+        "publisher": "California Legislature",
+        "citation": "Cal. Gov. Code § 66411.7",
+        "pin_cite": "subds. (a), (b)(1)",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66411.7.",
+        "retrieved_date": "2026-12-14",
+        "version": "Current 2026",
+        "redistribution": "permitted"
+      }
+    ],
+    "assumptions": [
+      "Project satisfies all objective SB 9 eligibility and owner-occupancy requirements."
+    ],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Non-SB-9 parcel maps (such as commercial or non-qualifying splits) remain governed by local parcel-map chapters."
+    ]
+  },
+  "detection_prompt": "Compare the city's Zoning Title SB 9 ordinance against its Subdivision Title Parcel-Map chapter (4 or fewer lots) and counter checklists under LVC-1010@1.",
+  "related_advisories": [
+    "LVE-2026-0001"
+  ],
+  "receipt_ids": [
+    "LVX-2026-0002"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

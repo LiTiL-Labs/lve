@@ -1,0 +1,347 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0014",
+  "revision": 1,
+  "pin": "LVE-2026-0014@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0014",
+  "json_url": "https://lve.litil.ai/LVE-2026-0014.json",
+  "legacy_aliases": [
+    "LVE-2024-0006"
+  ],
+  "title": "The Moelis Stockholder Veto",
+  "historical_tag": "(Moelis, 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1009@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Moelis & Company Stockholder Agreement (Apr. 15, 2014, Pre-Approval Requirements)",
+  "proposition": "Placing 18 founder pre-approval vetoes in a stockholder agreement outside the certificate of incorporation triggered facial invalidation under DGCL § 141(a) in February 2024, prompted Delaware's enactment of DGCL § 122(18) in August 2024, and culminated in the Delaware Supreme Court's January 20, 2026 reversal holding unchartered governance vetoes voidable (and thus subject to laches) rather than void ab initio.",
+  "mechanics": [
+    "A pre-IPO stockholder agreement requires the founder's prior written consent across 18 categories of board action (budgets, CEO selection, debt, stock issuances, M&A, dividends) without codifying those restrictions in the Certificate of Incorporation.",
+    "In February 2024, the Court of Chancery held the pre-approval matrix facially void under DGCL § 141(a); Delaware then enacted DGCL § 122(18) effective August 1, 2024 authorizing qualifying stockholder governance contracts made before or after August 1, 2024 while leaving civil actions completed or pending on or before August 1, 2024 subject to prior law under SB 313 § 6.",
+    "On January 20, 2026, the Delaware Supreme Court reversed Chancery in Moelis itself, ruling that because the vetoes could have been adopted lawfully in the charter, any § 141(a) defect made them voidable rather than void, barring the 9-year-old suit under laches without resolving § 141(a)'s outer boundary on timely challenges."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Delaware enacted 8 Del. C. § 122(18) effective August 1, 2024 (excluding civil actions completed or pending on or before August 1, 2024), authorizing stockholder governance contracts supported by board-determined consideration so long as not contrary to the charter or Delaware law (other than § 115) if placed in the charter. On January 20, 2026, the Delaware Supreme Court reversed Chancery in Moelis, holding the challenged 2014 agreement voidable rather than void and time-barred by laches.",
+      "source_refs": [
+        "moelis-delsupr-2026",
+        "dgcl-122-18",
+        "del-sb313-moelis"
+      ]
+    },
+    "paths": [
+      {
+        "id": "moelis-unchartered-vetoes",
+        "mode": "contract",
+        "class_pin": "LVC-1009@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Extensive board pre-approval vetoes sit in a stockholder contract outside the charter",
+        "premise": "Under DGCL Section 141(a), a Delaware board manages corporate affairs except as provided in the certificate of incorporation. Placing sweeping founder or sponsor pre-approval vetoes in a private agreement without charter mirroring or Section 122(18) guardrails creates statutory and equitable exposure.",
+        "source_refs": [
+          "moelis-delch-2024",
+          "moelis-delsupr-2026",
+          "dgcl-122-18"
+        ],
+        "record_outcome": "Chancery invalidated 18 pre-approval vetoes and board-composition mandates under § 141(a) in February 2024; the Delaware Supreme Court reversed on January 20, 2026 because the 2014 contract was voidable (not void) and the nine-year-delayed challenge was barred by laches.",
+        "steps": [
+          {
+            "id": "private-veto-execution",
+            "actor": "Company & founder / lead investor",
+            "clause_gate": "Stockholder Agreement pre-approval matrix",
+            "move": "Execute a private governance agreement requiring prior written stockholder consent across 18 operational, hiring, budget, dividend, and M&A decisions without mirroring those vetoes in the charter.",
+            "effect": "Constrains board action by private contract rather than certificate of incorporation text.",
+            "source_refs": [
+              "moelis-delch-2024",
+              "dgcl-122-18"
+            ]
+          },
+          {
+            "id": "timely-validity-challenge",
+            "actor": "Stockholder or board challenger",
+            "clause_gate": "8 Del. C. §§ 141(a) & 122(18) compliance test",
+            "move": "Brings a timely equitable challenge testing whether the contract satisfies Section 122(18) consideration, charter consistency, and fiduciary limits (or challenges a non-Delaware corporation lacking § 122(18)).",
+            "effect": "Clauses conflicting with the charter, lacking consideration, governing non-Delaware entities, or compelling individual director votes fail statutory safe-harbor scrutiny.",
+            "source_refs": [
+              "moelis-delsupr-2026",
+              "dgcl-122-18"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Reciting board-determined minimum consideration under 8 Del. C. § 122(18) at L1 satisfies the consideration predicate, yet does not cure charter conflicts or clauses compelling individual directors how to vote.",
+                "L2": "Binding only the corporation and reconciling current charter consistency at L2 protects a Delaware contract today, yet leaves core vetoes exposed if the corporation later amends its charter or reincorporates outside Delaware."
+              },
+              "how_stopped": "L3 mirrors core protective provisions and board-representation rights directly in the Certificate of Incorporation alongside a § 122(18)-compliant corporate covenant."
+            }
+          },
+          {
+            "id": "voidable-vs-charter-outcome",
+            "actor": "Delaware Court of Chancery",
+            "clause_gate": "Equitable laches & statutory remedy review",
+            "move": "Evaluates timeliness (three-year analogous limitations window for voidable acts under Moelis 2026) and invalidates timely challenged provisions exceeding § 122(18).",
+            "effect": "Timely challenges within three years of signing remain actionable whenever § 122(18) boundaries are exceeded.",
+            "source_refs": [
+              "moelis-delsupr-2026",
+              "dgcl-122-18"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Governance veto durability",
+          "before_label": "Unchartered pre-2024 contract",
+          "after_label": "Timely post-2026 challenge",
+          "closed_label": "With L3 charter + § 122(18)",
+          "rows": [
+            {
+              "label": "Challenge brought within 3-year window",
+              "before_text": "Assumed binding as written",
+              "after_text": "Tested strictly against § 122(18) & charter",
+              "closed_text": "Anchored in Certificate of Incorporation",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Mandatory individual director-vote clauses",
+              "before_text": "Included in legacy forms",
+              "after_text": "Outside § 122(18) corporate-covenant scope",
+              "closed_text": "Replaced with corporate-level covenants",
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects Moelis & Co. v. West Palm Beach Firefighters' Pension Fund (Del. Jan. 20, 2026) and 8 Del. C. § 122(18).",
+          "source_refs": [
+            "moelis-delsupr-2026",
+            "dgcl-122-18"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2014-04-15"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2014-04-15"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2014"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-02-23"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2023-03"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2026-01-20"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2024-08-01"
+      },
+      "history": [
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-02-23"
+          },
+          "description": "Court of Chancery (310 A.3d 985) held 18 stockholder-agreement pre-approval requirements facially invalid and void under DGCL § 141(a).",
+          "source_refs": [
+            "moelis-delch-2024"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-08-01"
+          },
+          "description": "Delaware SB 313 enacted 8 Del. C. § 122(18) validating qualifying stockholder governance contracts made before or after August 1, 2024 (civil actions completed or pending on or before August 1, 2024 remained subject to prior law under SB 313 § 6).",
+          "source_refs": [
+            "dgcl-122-18",
+            "del-sb313-moelis"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-01-20"
+          },
+          "description": "Delaware Supreme Court reversed Chancery, holding the challenged provisions voidable rather than void and dismissing the facial challenge as time-barred by laches.",
+          "source_refs": [
+            "moelis-delsupr-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-15",
+      "published_date": "2026-12-15",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Founder, sponsor, or lead investor relying on contractual governance vetoes",
+      "moving_party": "Board majority or stockholder bringing a timely challenge",
+      "protection_summary": "Enforceability of negotiated investor consent rights and board-composition covenants.",
+      "protection_basis": "8 Del. C. § 122(18) vs. 8 Del. C. § 141(a) and Certificate of Incorporation.",
+      "holder_exposure": "Outside Delaware (where no § 122(18) exists), or inside Delaware if a contract contradicts the charter, omits board-approved consideration, or compels individual directors to breach fiduciary duties, timely challenges (within the 3-year laches window) remain live.",
+      "mover_optionality": "Under the Jan. 20, 2026 Supreme Court ruling, stale challenges beyond the three-year analogous limitations period are barred by laches where the restriction could have been placed in the charter, while timely challenges test § 122(18) compliance directly.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Stockholder or hostile board majority challenges contractual vetoes within the limitations period.",
+        "source_refs": [
+          "moelis-delsupr-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Subject to equitable laches (analogous to 3-year limitations period from contract execution under Del. Supr. Jan. 20, 2026 ruling).",
+        "source_refs": [
+          "moelis-delsupr-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Contractual governance vetoes must comply with § 122(18) predicates and remain unenforceable to the extent contrary to the Certificate of Incorporation or contrary to Delaware law (other than § 115) if included in the Certificate of Incorporation.",
+        "source_refs": [
+          "dgcl-122-18",
+          "moelis-delsupr-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Publicly filed in IPO exhibits or private financing closing sets.",
+        "source_refs": [
+          "moelis-delsupr-2026"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Closed to L2/L3 by satisfying DGCL § 122(18) consideration and charter-consistency rules and mirroring core vetoes in the charter.",
+        "source_refs": [
+          "dgcl-122-18"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Enforceability of investor pre-approval vetoes and governance rights.",
+        "source_refs": [
+          "moelis-delch-2024",
+          "moelis-delsupr-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Delaware now protects stockholder-agreement vetoes through DGCL § 122(18) and the Supreme Court's January 2026 ruling that unchartered vetoes are voidable rather than void, yet timely challenges still reach any contract that conflicts with the charter, lacks § 122(18) consideration, compels unlawful director votes, or governs a non-Delaware corporation.",
+      "margin_note": {
+        "text": "West Palm Beach Firefighters' Pension Fund v. Moelis & Co., 310 A.3d 985 (Del. Ch. 2024), rev'd on voidability/laches grounds, Del. Supr. (Jan. 20, 2026).",
+        "source_ref": "moelis-delsupr-2026"
+      }
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "dgcl-122-18",
+      "locator": "8 Del. C. § 122(18)",
+      "text": "(18) Notwithstanding § 141(a) of this title, make contracts with 1 or more current or prospective stockholders (or 1 or more beneficial owners of stock), in its or their capacity as such, in exchange for such minimum consideration as determined by the board of directors (which may include inducing stockholders or beneficial owners of stock to take, or refrain from taking, 1 or more actions); provided that no provision of such contract shall be enforceable against the corporation to the extent such contract provision is contrary to the certificate of incorporation or would be contrary to the laws of this State (other than § 115 of this title) if included in the certificate of incorporation.",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Draft governance agreements to LVC-1009@1 L2/L3: anchor in § 122(18) board-determined consideration, confirm zero charter conflict, bind the company rather than individual director votes, and mirror core vetoes in the charter.",
+    "strongest_counterargument": "Practitioners may assume § 122(18) and the January 2026 Supreme Court reversal validate every stockholder-agreement clause automatically.",
+    "response": "Section 122(18) expressly denies enforcement to any contract provision contrary to the Certificate of Incorporation or that would violate Delaware law (other than § 115) if included in the Certificate of Incorporation, and laches provides no shield against a timely suit filed shortly after signing.",
+    "outcome": "mixed",
+    "source_refs": [
+      "moelis-delsupr-2026",
+      "dgcl-122-18"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-16",
+    "jurisdiction_and_vintage": "Delaware corporate law through DGCL § 122(18) (Aug. 1, 2024) and the Delaware Supreme Court's January 20, 2026 reversal.",
+    "reviewed_sources": [
+      {
+        "id": "moelis-delch-2024",
+        "kind": "opinion",
+        "title": "West Palm Beach Firefighters' Pension Fund v. Moelis & Company (Court of Chancery)",
+        "publisher": "Delaware Courts",
+        "citation": "C.A. No. 2023-0309-JTL, 310 A.3d 985",
+        "pin_cite": "Feb. 23, 2024 (§ 141(a) facial invalidity ruling)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=360460",
+        "retrieved_date": "2026-12-16",
+        "version": "Feb. 23, 2024",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "moelis-delsupr-2026",
+        "kind": "opinion",
+        "title": "Moelis & Company v. West Palm Beach Firefighters' Pension Fund (Delaware Supreme Court)",
+        "publisher": "Delaware Courts",
+        "citation": "Del. Supr. (Jan. 20, 2026)",
+        "pin_cite": "Reversing Chancery: voidable vs. void and laches time-bar",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=390230",
+        "retrieved_date": "2026-12-16",
+        "version": "Jan. 20, 2026",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "dgcl-122-18",
+        "kind": "statute",
+        "title": "Delaware General Corporation Law § 122(18)",
+        "publisher": "State of Delaware",
+        "citation": "8 Del. C. § 122(18)",
+        "pin_cite": "Subchapter II",
+        "url": "https://delcode.delaware.gov/title8/c001/sc02/index.html",
+        "retrieved_date": "2026-12-15",
+        "version": "Current 2026",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "del-sb313-moelis",
+        "kind": "statute",
+        "title": "Delaware Senate Bill 313, Section 6",
+        "publisher": "Delaware General Assembly",
+        "citation": "152nd Gen. Assem., SB 313 § 6",
+        "pin_cite": "Applies to agreements made before or after Aug. 1, 2024; civil actions completed or pending on or before Aug. 1, 2024 remain subject to prior law",
+        "url": "https://legis.delaware.gov/json/BillDetail/GenerateHtmlDocument?docTypeId=2&legislationId=141480&legislationName=SB313&legislationTypeId=1",
+        "retrieved_date": "2026-12-16",
+        "version": "Enacted 2024",
+        "redistribution": "permitted"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Because the Delaware Supreme Court resolved Moelis on voidability and laches (and SB 313 § 6 left civil actions pending on or before August 1, 2024 subject to prior law), non-Delaware corporate statutes modeled on § 141(a) without § 122(18) remain unaddressed by § 122(18)."
+    ]
+  },
+  "detection_prompt": "Compare the Stockholder / Investor Rights Agreement against the Certificate of Incorporation and state of incorporation under LVC-1009@1. Flag non-Delaware corporations lacking a § 122(18) statute, missing board-determined consideration recitals, charter conflicts, or clauses compelling individual directors to vote as instructed.",
+  "related_advisories": [
+    "LVE-2026-0012"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

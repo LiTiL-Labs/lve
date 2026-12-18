@@ -1,0 +1,57 @@
+name: Submit a Legal Loophole
+description: Propose a documented contract, charter, tax, or statutory loophole backed by public filings or court rulings.
+title: "[Candidate LVE]: "
+labels: ["candidate-lve"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public records only.** Cite publicly filed agreements (SEC EDGAR, court dockets), judicial opinions, or enacted laws. Do not paste confidential or privileged client documents.
+  - type: input
+    id: common_name
+    attributes:
+      label: Common practitioner name
+      description: How lawyers refer to the case, deal, or loophole in practice.
+      placeholder: "e.g., The J.Crew Trapdoor, The Serta Uptier, The Moelis Stockholder Veto"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Practice area
+      options:
+        - Loans & Bonds
+        - Mergers & Buyouts
+        - Board & Founder Control
+        - Taxes & Housing Laws
+        - Other (specify below)
+    validations:
+      required: true
+  - type: input
+    id: instrument_and_law
+    attributes:
+      label: Instrument or statute & governing law
+      placeholder: "e.g., 2016 First-Lien Credit Agreement (New York) or DGCL Section 141(a) (Delaware)"
+    validations:
+      required: true
+  - type: textarea
+    id: loophole_mechanics
+    attributes:
+      label: How the loophole worked
+      description: Explain in plain English what protection was expected, which provisions were combined, and what outcome followed.
+    validations:
+      required: true
+  - type: textarea
+    id: primary_sources
+    attributes:
+      label: Primary public sources
+      description: Links or docket citations to the public filing, judicial opinion, or enacted code.
+    validations:
+      required: true
+  - type: textarea
+    id: status_and_mitigation
+    attributes:
+      label: Current status & market or legislative response
+      description: Was it upheld, struck down, or amended by statute, and how have later drafters addressed it?
+    validations:
+      required: false

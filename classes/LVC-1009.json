@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1009",
+  "revision": 1,
+  "pin": "LVC-1009@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1009@1",
+  "title": "Contractual stockholder governance vetoes exceeding statutory or charter authority",
+  "domains": [
+    "Corporate Governance"
+  ],
+  "legacy_aliases": [
+    "LVC-301"
+  ],
+  "related": [
+    "LVC-1007@1"
+  ],
+  "mechanism": "A private stockholder agreement grants an investor or founder extensive pre-approval vetoes over board decisions outside the certificate of incorporation without satisfying statutory safe-harbor predicates, charter consistency, or fiduciary bounds.",
+  "detection_focus": "Compare stockholder-agreement consent matrices against the state of incorporation, certificate of incorporation, DGCL §§ 141(a) and 122(18), and time-bar / voidability posture.",
+  "defeating_conditions": [
+    "Under Delaware law, complying with 8 Del. C. § 122(18) (board-determined minimum consideration, consistency with the certificate of incorporation, validity under Delaware law other than § 115 if included in the certificate of incorporation, and binding the corporation rather than compelling unlawful director votes) and mirroring core vetoes in the charter."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Anchor Delaware governance contracts in DGCL § 122(18) consideration recitals",
+      "requirement": "Recite board-approved minimum consideration under DGCL § 122(18) and confirm Delaware incorporation.",
+      "criteria": [
+        "Confirms Delaware incorporation and documents board determination of minimum consideration received by the corporation under 8 Del. C. § 122(18)."
+      ],
+      "rider": "This Agreement is entered into by the Company pursuant to 8 Del. C. § 122(18) in exchange for the consideration set forth in Section 1.02, which the Board of Directors has expressly determined constitutes adequate minimum consideration.",
+      "residual_risk": "Section 122(18) denies enforcement to any contract provision contrary to the Certificate of Incorporation or that would violate Delaware law (other than § 115) if included in the Certificate of Incorporation, and provides no safe harbor for non-Delaware corporations."
+    },
+    "L2": {
+      "title": "Reconcile charter consistency and remove mandatory director-vote covenants",
+      "requirement": "Satisfy L1, verify zero conflict with the charter, and bind the corporation rather than compelling individual directors to vote in breach of fiduciary duties.",
+      "criteria": [
+        "Satisfies L1, audits the Certificate of Incorporation for conflicting board-authority clauses, and removes clauses purporting to force directors to vote as directed."
+      ],
+      "rider": "Pursuant to 8 Del. C. § 122(18) and for the Board-determined consideration in Section 1.02, the Company covenants not to consummate the actions on Schedule A without the Stockholder's prior written consent; provided that nothing herein requires any Director to cast a vote or omit a disclosure in violation of non-waivable Delaware law, or operates contrary to the Certificate of Incorporation.",
+      "residual_risk": "Charter amendments or reincorporation outside Delaware could alter enforceability unless core protective provisions are mirrored in the charter."
+    },
+    "L3": {
+      "title": "Dual charter + § 122(18) architecture with amendment synchronization",
+      "requirement": "Satisfy L1 and L2, mirror fundamental vetoes and board-representation rights directly in the Certificate of Incorporation, and synchronize charter and contract amendments.",
+      "criteria": [
+        "Satisfies L1 and L2, codifies core protective provisions in the Certificate of Incorporation (eliminating reliance on contract voidability/laches defenses), and requires synchronized amendment approvals."
+      ],
+      "rider": "Core protective provisions and director-designation rights on Schedule A are concurrently set forth in Article V of the Amended and Restated Certificate of Incorporation, and the Company's supplemental covenants herein are authorized under 8 Del. C. § 122(18) for Board-approved consideration without compelling any Director to breach non-waivable fiduciary duties.",
+      "residual_risk": "Filing core vetoes in the Certificate of Incorporation places those governance terms on the public Secretary of State record."
+    }
+  }
+}

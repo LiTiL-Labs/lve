@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1006",
+  "revision": 1,
+  "pin": "LVC-1006@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1006@1",
+  "title": "Strict past-practice interim operating covenant unaligned with MAE exclusions",
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "legacy_aliases": [
+    "LVC-202"
+  ],
+  "related": [
+    "LVC-1005@1"
+  ],
+  "mechanism": "The Material Adverse Effect clause allocates systemic shocks or industry downturns to the buyer, while the standalone Conduct of Business covenant flatly binds the target to operate 'consistent with past practice' without an emergency or MAE proviso, creating an independent buyer walk-right.",
+  "detection_focus": "Compare MAE exclusions against Conduct of Business phrasing ('shall' vs. 'commercially reasonable efforts', 'consistent with past practice', emergency/law provisos, and buyer consent timing).",
+  "defeating_conditions": [
+    "Replacing strict 'consistent with past practice' liability with 'commercially reasonable efforts' and an explicit proviso excusing reasonable responses to Applicable Law or MAE-excluded events."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Carve out legal mandates and emergency responses",
+      "requirement": "Excuse good-faith compliance with law and emergency protective measures.",
+      "criteria": [
+        "Permits actions required by Applicable Law or governmental directive without prior buyer veto."
+      ],
+      "rider": "Nothing in this Section 5.01 shall prohibit actions required by Applicable Law or governmental directive, or taken reasonably in response to an acute health or safety emergency after notice to Parent.",
+      "residual_risk": "Retaining strict 'shall conduct... consistent with past practice' still exposes commercial mitigation steps (such as working-capital conservation or temporary closures) to historical-baseline breach claims."
+    },
+    "L2": {
+      "title": "Align interim conduct with MAE exclusions and reasonableness standards",
+      "requirement": "Satisfy L1, shift to commercially reasonable efforts, drop 'consistent with past practice', and cross-reference MAE exclusions.",
+      "criteria": [
+        "Satisfies L1, uses 'commercially reasonable efforts to conduct in the ordinary course', omits 'consistent with past practice', and requires buyer consent not to be unreasonably withheld, conditioned, or delayed."
+      ],
+      "rider": "The Company shall use commercially reasonable efforts to conduct its business in the ordinary course in all material respects; provided that no action or omission taken reasonably and in good faith in response to Applicable Law or any event excluded from the definition of Material Adverse Effect (following prior consultation with Parent where practicable) shall breach this Section, and Parent's consent under this Section shall not be unreasonably withheld, conditioned, or delayed (and shall be deemed granted if Parent fails to respond within 48 hours).",
+      "residual_risk": "Specific negative sub-bullets (debt draws, capex pauses, furloughs) may still override the general lead-in unless the proviso governs the entire section."
+    },
+    "L3": {
+      "title": "Section-wide override and bring-down materiality alignment",
+      "requirement": "Satisfy L1 and L2, apply the emergency/MAE proviso across all negative sub-covenants, and measure closing bring-down failure on an MAE standard where negotiated.",
+      "criteria": [
+        "Satisfies L1 and L2, applies the proviso across both the affirmative lead-in and enumerated negative sub-clauses, and aligns the closing covenant bring-down threshold."
+      ],
+      "rider": "Notwithstanding anything in the lead-in or enumerated clauses of this Section 5.01, the Company's obligation is to use commercially reasonable efforts to operate in the ordinary course, and no good-faith measure responsive to Applicable Law or an MAE-excluded event (after practicable consultation with Parent, with consent deemed given after 48 hours' silence) shall breach any clause of Section 5.01 or fail the closing covenant bring-down unless resulting in a Material Adverse Effect.",
+      "residual_risk": "Shifts greater interim operational latitude to the seller between signing and closing."
+    }
+  }
+}

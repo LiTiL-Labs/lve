@@ -1,0 +1,458 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0019",
+  "revision": 1,
+  "pin": "LVE-2026-0019@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0019",
+  "json_url": "https://lve.litil.ai/LVE-2026-0019.json",
+  "legacy_aliases": [],
+  "title": "The CB&I Working-Capital True-Up",
+  "historical_tag": "(CB&I v. Westinghouse, 2017)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1012@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Chicago Bridge & Iron Co. N.V. / Westinghouse Electric Co. LLC Purchase Agreement (dated Oct. 27, 2015)",
+  "proposition": "Pairing a Section 1.4 Net Working Capital adjustment referencing GAAP before an Independent Auditor with a Section 10.1 Liability Bar extinguishing financial-statement GAAP representations at Closing invited a $2,150.5 million post-closing claim on a $0 base-price deal before the Delaware Supreme Court enjoined historical GAAP challenges.",
+  "mechanics": [
+    "Section 1.2(a)(i) set the Closing Date Purchase Price for CB&I's nuclear construction subsidiary (Stone & Webster) at $0 plus or minus the difference between Closing Net Working Capital and the $1,174,000,000 Target Net Working Capital Amount.",
+    "Section 10.1 (the 'Liability Bar') extinguished financial-statement GAAP representations at Closing with zero post-closing monetary damages, reflecting the nuclear-liability ring-fence CB&I negotiated in exchange for a $0 base price.",
+    "After CB&I estimated $1,602 million of closing NWC (+$428 million), Westinghouse delivered a Closing Statement under Section 1.4(b) asserting $(976.5) million of NWC ($2,150.5 million below target), grounded overwhelmingly on claims that CB&I's historical project balance sheets violated GAAP, and sought to compel resolution by the Independent Auditor ('functioning solely as an expert and not as an arbitrator').",
+    "Reversing the Court of Chancery on June 27, 2017 (166 A.3d 912), the Delaware Supreme Court held that Section 1.4 measured only changes between signing and closing consistently with historical practices and could not be used to bypass Section 10.1's Liability Bar."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cbi-seller-trueup-arbitrage",
+        "mode": "contract",
+        "class_pin": "LVC-1012@1",
+        "profile_index": 1,
+        "basis": "documented",
+        "scenario_title": "A $0 purchase price turns into a $2.15 billion post-closing GAAP claim before the auditor",
+        "premise": "CB&I sold its nuclear construction subsidiary (Stone & Webster) to Westinghouse for a $0 base price subject to a $1,174.0 million Target Net Working Capital adjustment (Sections 1.2 and 1.4) and a strict Section 10.1 Liability Bar extinguishing financial-statement GAAP representations at closing.",
+        "source_refs": [
+          "cbi-pa-2015",
+          "cbi-delsupr-2017"
+        ],
+        "record_outcome": "Chancery initially allowed Westinghouse to submit its $2,150.5 million claim to the Independent Auditor; on June 27, 2017 (166 A.3d 912), the Delaware Supreme Court reversed, barring historical GAAP claims while letting narrow post-signing change items proceed.",
+        "steps": [
+          {
+            "id": "zero-price-liability-bar-close",
+            "actor": "Seller (CB&I) & Buyer (Westinghouse)",
+            "clause_gate": "Section 1.2 ($0 base / $1,174M Target NWC) & Section 10.1",
+            "move": "Close the nuclear-project transfer with CB&I estimating $1,602 million of NWC (+$428 million owed to seller) while Section 10.1 extinguishes monetary liability for pre-closing GAAP representations.",
+            "effect": "Seller expects clean exit from historical nuclear cost-to-complete accounting liabilities.",
+            "source_refs": [
+              "cbi-pa-2015",
+              "cbi-delsupr-2017"
+            ]
+          },
+          {
+            "id": "closing-statement-gaap-demand",
+            "actor": "Purchaser (Westinghouse)",
+            "clause_gate": "Section 1.4(b)-(c) Closing Statement & Independent Auditor",
+            "move": "Delivers a Closing Statement asserting $(976.5) million of Net Working Capital (a $2,150.5 million shortfall below the $1,174.0 million target), largely contending CB&I's historical project balance sheets violated GAAP.",
+            "effect": "Attempts to route $2 billion of extinguished GAAP representation claims into mandatory expert accounting determination.",
+            "source_refs": [
+              "cbi-pa-2015",
+              "cbi-delsupr-2017"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Giving the Reference Statement priority over general GAAP at L1 sets the substantive rule, yet the buyer can still argue the Independent Auditor has authority to interpret that GAAP hierarchy.",
+                "L2": "Confining the Independent Auditor to post-Reference-Date changes at L2 narrows the mandate, yet without an express pre-submission court gatekeeper, trial courts may still send threshold scope disputes to the accountant first."
+              },
+              "how_stopped": "L3 commits scope-of-authority disputes to the designated court prior to expert submission and expressly bars the adjustment from reviving non-surviving warranty claims."
+            }
+          },
+          {
+            "id": "supreme-court-injunction",
+            "actor": "Delaware Supreme Court",
+            "clause_gate": "166 A.3d 912 whole-agreement risk allocation",
+            "move": "Reverses Chancery and enjoins Westinghouse from submitting historical GAAP compliance challenges to the Independent Auditor, confining Section 1.4 to post-signing changes.",
+            "effect": "Protects Section 10.1's Liability Bar following trial and appellate litigation from July 2016 through June 2017.",
+            "source_refs": [
+              "cbi-delsupr-2017"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Net Working Capital position",
+          "before_label": "Target NWC (§ 1.2)",
+          "after_label": "Buyer Closing Statement",
+          "closed_label": "With L3 court-gated scope",
+          "rows": [
+            {
+              "label": "Asserted Net Working Capital",
+              "before_text": "$1,174.0M target baseline",
+              "after_text": "$(976.5)M ($2,150.5M spread)",
+              "closed_text": "Confined to sign-to-close changes",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Historical GAAP claims before Auditor",
+              "before_text": "Extinguished at Closing (§ 10.1)",
+              "after_text": "Sent to Auditor in Chancery (reversed)",
+              "closed_text": "Enjoined pre-submission by court",
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Figures from 166 A.3d 912: $1,174.0M Target NWC vs. Westinghouse's asserted $(976.5)M Closing NWC ($2,150.5M difference from target). The Supreme Court rejected the backdoor GAAP submission without adjudicating proven damages.",
+          "source_refs": [
+            "cbi-pa-2015",
+            "cbi-delsupr-2017"
+          ]
+        }
+      },
+      {
+        "id": "cbi-buyer-non-survival-squeeze",
+        "mode": "record",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Documentary buyer record: representation non-survival forecloses historical GAAP true-up claims",
+        "premise": "Westinghouse accepted Section 10.1's zero-survival Liability Bar without representations-and-warranties insurance or an explicit GAAP override in the working-capital schedule, assuming Section 1.4's GAAP reference preserved post-closing balance-sheet protection.",
+        "source_refs": [
+          "cbi-pa-2015",
+          "cbi-delsupr-2017"
+        ],
+        "record_outcome": "Once closing occurred, Section 10.1 permanently extinguished Westinghouse's monetary remedies for pre-closing financial-statement GAAP breaches, and the Supreme Court closed the Section 1.4 working-capital backdoor.",
+        "steps": [
+          {
+            "id": "buyer-accepts-liability-bar",
+            "actor": "Purchaser (Westinghouse)",
+            "clause_gate": "Section 2.6 Financial Statements & Section 10.1 Survival Period",
+            "move": "Agrees that financial-statement GAAP representations expire at Closing with zero post-closing monetary damages.",
+            "effect": "Makes refusal to close the buyer's sole contractual remedy for historical GAAP inaccuracies.",
+            "source_refs": [
+              "cbi-pa-2015",
+              "cbi-delsupr-2017"
+            ]
+          },
+          {
+            "id": "post-closing-cost-discovery",
+            "actor": "Purchaser post-closing accounting team",
+            "clause_gate": "Section 1.4 NWC GAAP reference",
+            "move": "Asserts multi-billion-dollar historical project-accounting and loss-reserve adjustments through the 90-day Net Working Capital true-up.",
+            "effect": "Collides directly with Section 10.1's non-survival bargain because consistency with seller's historical Reference Statement governs the true-up.",
+            "source_refs": [
+              "cbi-pa-2015",
+              "cbi-delsupr-2017"
+            ]
+          },
+          {
+            "id": "remedy-foreclosure",
+            "actor": "Delaware Supreme Court",
+            "clause_gate": "Enforcement of Section 10.1 Liability Bar",
+            "move": "Holds that a true-up measures operational changes between signing and closing rather than repricing historical balance-sheet representations.",
+            "effect": "Buyer absorbs pre-closing historical accounting risk outside actual fraud or sign-to-close changes.",
+            "source_refs": [
+              "cbi-delsupr-2017"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Buyer post-closing GAAP recourse",
+          "before_label": "Buyer true-up theory",
+          "after_label": "Enforced § 10.1 bargain",
+          "rows": [
+            {
+              "label": "Post-closing historical GAAP recovery",
+              "before_text": "$2,150.5M sought via § 1.4 true-up",
+              "after_text": "$0 via NWC true-up (barred by § 10.1)",
+              "polarity": "protected-loss"
+            },
+            {
+              "label": "Contractual alternative for buyers",
+              "before_text": "Relied on § 1.4 GAAP reference",
+              "after_text": "Requires surviving reps or R&W insurance",
+              "polarity": "neutral"
+            }
+          ],
+          "footnote": "Seller-side LVC-1012@1 riders reinforce historical accounting consistency; buyers seeking post-closing GAAP recourse must negotiate explicit representation survival (e.g., 18 months) or R&W insurance.",
+          "source_refs": [
+            "cbi-pa-2015",
+            "cbi-delsupr-2017"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2015-10-27"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2015-12-31"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2016-04"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2015-10-28"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2016-07-21"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2017-06-27"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Recurring NWC vs. survival drafting tension"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-10-27"
+          },
+          "description": "CB&I and Westinghouse execute the Purchase Agreement ($0 base price, $1,174M Target NWC, and Section 10.1 Liability Bar); transaction closes December 31, 2015.",
+          "source_refs": [
+            "cbi-pa-2015",
+            "cbi-delsupr-2017"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2016-04"
+          },
+          "description": "Westinghouse delivers its post-closing statement asserting $(976.5) million of NWC ($2,150.5 million below the $1,174.0 million target) based primarily on historical GAAP challenges.",
+          "source_refs": [
+            "cbi-delsupr-2017"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2016-07-21"
+          },
+          "description": "CB&I files suit in Delaware Chancery to enjoin Westinghouse from submitting historical GAAP claims to the Independent Auditor; Chancery grants judgment on the pleadings for Westinghouse in Dec. 2016.",
+          "source_refs": [
+            "cbi-delsupr-2017"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-06-27"
+          },
+          "description": "Delaware Supreme Court reverses (166 A.3d 912), enjoining historical GAAP claims before the Independent Auditor while permitting narrow sign-to-close change items.",
+          "source_refs": [
+            "cbi-delsupr-2017"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-16",
+      "published_date": "2026-12-16",
+      "last_modified_date": "2026-12-16"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Acquirer assuming GAAP references in a true-up protect balance-sheet quality",
+      "moving_party": "Seller enforcing a Section 10.1 post-closing representation Liability Bar",
+      "protection_summary": "Post-closing monetary recourse for historical GAAP misstatements on acquired project accounts.",
+      "protection_basis": "GAAP references in the Purchase Agreement's working-capital calculation schedule.",
+      "holder_exposure": "Accepting expiration of financial-statement representations at Closing without R&W insurance leaves the buyer with zero working-capital true-up recovery for historical GAAP defects.",
+      "mover_optionality": "Seller obtains judicial injunction barring the buyer from routing historical accounting representation claims to the Independent Auditor.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Seller suing in court to enjoin expert submission of barred historical claims.",
+        "source_refs": [
+          "cbi-delsupr-2017"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Governed by whole-agreement reading of Section 1.4 alongside Section 10.1.",
+        "source_refs": [
+          "cbi-pa-2015",
+          "cbi-delsupr-2017"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Interaction between GAAP true-up specifications and Section 10.1 non-survival of Section 2.6 financial representations.",
+        "source_refs": [
+          "cbi-pa-2015",
+          "cbi-delsupr-2017"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Post-closing Closing Statement and 60-day Objections Statement window.",
+        "source_refs": [
+          "cbi-pa-2015"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Delaware Supreme Court foreclosed historical GAAP recovery through Section 1.4 on June 27, 2017.",
+        "source_refs": [
+          "cbi-delsupr-2017"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Inability to pursue historical GAAP adjustments through the working-capital formula.",
+        "source_refs": [
+          "cbi-delsupr-2017"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "A buyer that accepts the expiration of financial representations at closing has no backdoor contractual recovery for historical GAAP defects through a routine working-capital adjustment.",
+      "margin_note": {
+        "text": "Chief Justice Strine held that working-capital true-ups measure sign-to-close operational changes rather than repricing extinguished GAAP warranties.",
+        "source_ref": "cbi-delsupr-2017"
+      }
+    },
+    {
+      "protected_party": "Seller bargaining for a clean walk-away under a non-survival Liability Bar",
+      "moving_party": "Acquirer submitting multi-billion-dollar GAAP challenges to an Independent Auditor",
+      "protection_summary": "Finality of post-closing liability cutoff and protection against uncapped expert accounting awards.",
+      "protection_basis": "Section 10.1 Non-Survival Period and Section 1.4(c) ('expert and not as an arbitrator').",
+      "holder_exposure": "Referring to GAAP in the NWC schedule without explicitly subordinating general GAAP to historical Reference Statement consistency and reserving scope disputes to a court exposed the seller to a $2,150.5 million auditor demand and an adverse Chancery ruling before appellate reversal.",
+      "mover_optionality": "Buyer controls preparation of the 90-day post-closing statement and can frame historical reserve changes as GAAP calculation items unless expressly walled off.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Purchaser preparing the Closing Statement and invoking Independent Auditor review.",
+        "source_refs": [
+          "cbi-pa-2015",
+          "cbi-delsupr-2017"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "90-day Closing Statement delivery and 30-day post-objection auditor submission.",
+        "source_refs": [
+          "cbi-pa-2015"
+        ]
+      },
+      "text_basis": {
+        "value": "ambiguity",
+        "detail": "Dual GAAP and consistency wording paired with broad 'any and all matters that remain in dispute' auditor referral text.",
+        "source_refs": [
+          "cbi-pa-2015",
+          "cbi-delsupr-2017"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Delivered via post-closing Closing Statement.",
+        "source_refs": [
+          "cbi-pa-2015"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Required appeal to the Delaware Supreme Court (166 A.3d 912) to enjoin historical GAAP arbitration.",
+        "source_refs": [
+          "cbi-delsupr-2017"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Exposure to summary expert adjudication of multibillion-dollar legal risk allocations.",
+        "source_refs": [
+          "cbi-delsupr-2017"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "An adjustment clause that refers to GAAP without explicitly prioritizing the historical Reference Statement and assigning threshold jurisdiction disputes to a court can invite massive post-closing accounting claims despite a non-survival bar."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cbi-pa-2015",
+      "locator": "Section 1.4(c), Determination of the Purchase Price (p. 4)",
+      "text": "If the Objections Statement is delivered by Seller Parent, then the Closing Statement and the calculations set forth therein, each as revised in accordance with this Section 1.4(c), shall become final and binding upon the parties on the earlier of (i) the date any and all matters specified in the Objections Statement are finally resolved in writing by Seller Parent and Purchaser and (ii) the date any and all matters specified in the Objections Statement not resolved by Seller Parent and Purchaser are finally resolved in writing by the Independent Auditor (it being understood that the Independent Auditor shall be functioning solely as an expert and not as an arbitrator).",
+      "treatment": "verbatim"
+    },
+    {
+      "source_ref": "cbi-pa-2015",
+      "locator": "Section 10.1, Survival Period (p. 56)",
+      "text": "Other than with respect to the Fundamental Representations and the Specified Covenants, none of the representations, warranties, covenants ... or agreements set forth in this Agreement or any in any certificate, statement or instrument delivered pursuant to this Agreement, including any rights arising out of any breach of such representations, warranties, covenants or agreements, shall survive the Closing (and there shall be no liability for monetary damages after the Closing in respect thereof)...",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "The Delaware Supreme Court rejected Westinghouse's attempt to use a post-closing working-capital true-up to litigate historical GAAP representation claims extinguished at Closing under Section 10.1.",
+    "strongest_counterargument": "Westinghouse argued (and the Court of Chancery initially agreed) that Section 1.4 required NWC to be calculated in accordance with GAAP and authorized the Independent Auditor to resolve 'any and all matters that remain in dispute' on the Closing Statement.",
+    "response": "Reading the contract as a whole, the Supreme Court held that turning a narrow sign-to-close working-capital expert into a multi-billion-dollar historical GAAP tribunal would nullify the core $0-price / zero-survival economic bargain in Section 10.1.",
+    "outcome": "rejected",
+    "source_refs": [
+      "cbi-pa-2015",
+      "cbi-delsupr-2017"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-16",
+    "jurisdiction_and_vintage": "Delaware M&A contract law (2015 Purchase Agreement; 2017 Delaware Supreme Court opinion).",
+    "reviewed_sources": [
+      {
+        "id": "cbi-pa-2015",
+        "kind": "agreement",
+        "title": "Purchase Agreement among Chicago Bridge & Iron Co. N.V., Westinghouse Electric Co. LLC, et al.",
+        "publisher": "SEC EDGAR (Chicago Bridge & Iron Co. N.V. Form 8-K Ex. 2.1)",
+        "citation": "2015 Purchase Agreement (dated Oct. 27, 2015)",
+        "pin_cite": "§ 1.2(a)(i), § 1.4(a)-(c), § 10.1 & Art. XI ('Net Working Capital Amount', 'Target Net Working Capital Amount')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1027884/000119312515355075/d31186dex21.htm",
+        "retrieved_date": "2026-12-14",
+        "version": "Executed Oct. 27, 2015 (filed Oct. 28, 2015)",
+        "sha256": "a597a38eebf3aae105d3995d17d6fea742c77d05efbfe0aa335ccb3bd38991a1",
+        "redistribution": "permitted"
+      },
+      {
+        "id": "cbi-delsupr-2017",
+        "kind": "opinion",
+        "title": "Chicago Bridge & Iron Co. N.V. v. Westinghouse Electric Co. LLC",
+        "publisher": "Delaware Judicial Branch (Supreme Court of Delaware)",
+        "citation": "166 A.3d 912, No. 573, 2016 (Del. June 27, 2017)",
+        "pin_cite": "pp. 20-23, 34-43",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=258840",
+        "retrieved_date": "2026-12-16",
+        "version": "Decided June 27, 2017",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Unfiled Schedule 1.4(b) line-item working-capital ledger examples."
+    ],
+    "non_claims": [
+      "The Delaware Supreme Court did not determine that Westinghouse's proposed $2,150.5 million spread represented proven damages or actual buyer loss; it ruled on contractual risk allocation and the scope of the Independent Auditor's authority, allowing narrow post-signing change disputes to proceed."
+    ]
+  },
+  "detection_prompt": "Compare the Purchase Price Adjustment section and Accounting Principles Schedule against Financial Statement representations and the Survival / Exclusive Remedy article. Verify (1) whether historical Reference Statement policies expressly prevail over general GAAP, (2) whether the Independent Accountant is barred from deciding historical GAAP or representation-breach claims, (3) whether a court decides scope disputes before expert submission, and (4) on the buyer side, whether separate representation survival or R&W insurance covers historical GAAP defects.",
+  "related_advisories": [
+    "LVE-2026-0013",
+    "LVE-2026-0018"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1012",
+  "revision": 1,
+  "pin": "LVC-1012@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1012@1",
+  "title": "Purchase price adjustments that reopen historical accounting claims",
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "legacy_aliases": [],
+  "related": [],
+  "mechanism": "A post-closing working-capital adjustment incorporates accounting standards that can support competing calculations, allowing a buyer to submit historical GAAP compliance challenges to an independent accountant after financial-statement representations have expired at closing.",
+  "detection_focus": "Compare the accounting hierarchy, reference balance sheet, sample working-capital calculation, independent accountant mandate, representation non-survival clause, and exclusive-remedy provisions.",
+  "defeating_conditions": [
+    "The working-capital adjustment locks methodology to the Reference Statement hierarchy and confines the independent accountant to post-Reference-Date changes and arithmetic.",
+    "Scope-of-authority disputes are reserved to the designated court before expert submission, and historical accounting claims follow an explicit survival or non-survival bargain."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Fix the historical accounting baseline",
+      "requirement": "Lock Closing Net Working Capital to the Reference Statement accounting policies and give the specific Accounting Schedule priority over general GAAP.",
+      "criteria": [
+        "Requires Closing Net Working Capital to use the policies, classifications, estimation methods, and reserve practices applied in the Reference Statement, with the Accounting Schedule controlling over general GAAP."
+      ],
+      "rider": "Closing Net Working Capital shall be calculated using the accounting policies, classifications, estimation methods and reserve practices applied in the Reference Statement. The Accounting Schedule shall control any inconsistency with general accounting principles for purposes of the purchase price adjustment.",
+      "residual_risk": "A counterparty may still frame a historical GAAP disagreement as a calculation error within the independent accountant's submission."
+    },
+    "L2": {
+      "title": "Confine the independent accountant's mandate",
+      "requirement": "Satisfy L1, confine the independent accountant acting as an expert to measurement-period changes and calculation disputes, and exclude historical GAAP compliance or representation-breach claims.",
+      "criteria": [
+        "Requires Closing Net Working Capital to use the policies, classifications, estimation methods, and reserve practices applied in the Reference Statement, with the Accounting Schedule controlling over general GAAP.",
+        "Limits the Independent Accountant (acting solely as an expert and not as an arbitrator) to disputed calculations and changes in facts or circumstances between the Reference Date and Closing, barring historical GAAP or representation-breach determinations."
+      ],
+      "rider": "Closing Net Working Capital shall be calculated using the accounting policies, classifications, estimation methods and reserve practices applied in the Reference Statement. The Accounting Schedule shall control any inconsistency with general accounting principles for purposes of the purchase price adjustment. The Independent Accountant shall act as an expert and not as an arbitrator. Its authority is limited to disputed calculations and changes in facts or circumstances between the Reference Date and Closing. It shall have no authority to determine historical GAAP compliance or any breach of representation or warranty.",
+      "residual_risk": "Threshold disputes can still arise over whether a submitted line item falls inside the expert's mandate."
+    },
+    "L3": {
+      "title": "Commit scope disputes to a court and preserve the remedy bargain",
+      "requirement": "Satisfy L1 and L2, assign expert-jurisdiction disputes to the designated court prior to submission, and prevent the adjustment from reviving claims extinguished by non-survival.",
+      "criteria": [
+        "Requires Closing Net Working Capital to use the policies, classifications, estimation methods, and reserve practices applied in the Reference Statement, with the Accounting Schedule controlling over general GAAP.",
+        "Limits the Independent Accountant (acting solely as an expert and not as an arbitrator) to disputed calculations and changes in facts or circumstances between the Reference Date and Closing, barring historical GAAP or representation-breach determinations.",
+        "Commits scope-of-authority disputes to the contract's designated court prior to expert submission, bars revival of non-surviving claims, and locks waivers to bilateral written agreement."
+      ],
+      "rider": "Closing Net Working Capital shall be calculated using the accounting policies, classifications, estimation methods and reserve practices applied in the Reference Statement. The Accounting Schedule shall control any inconsistency with general accounting principles for purposes of the purchase price adjustment. The Independent Accountant shall act as an expert and not as an arbitrator. Its authority is limited to disputed calculations and changes in facts or circumstances between the Reference Date and Closing. It shall have no authority to determine historical GAAP compliance or any breach of representation or warranty. The court designated in the jurisdiction provision shall decide any dispute concerning the scope of the Independent Accountant's authority before the disputed item is submitted. The purchase price adjustment shall not revive a claim extinguished by the non-survival or exclusive remedy provisions. Any amendment or waiver of these limitations requires the written agreement of both parties.",
+      "residual_risk": "A buyer accepting representation non-survival bears the economic risk of pre-closing GAAP defects unless separate representation survival or R&W insurance is negotiated."
+    }
+  }
+}
