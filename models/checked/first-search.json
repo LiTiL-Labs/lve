@@ -1,0 +1,99 @@
+{
+  "objective": "priming",
+  "maximumSteps": 3,
+  "fixture_sha256": "1a96d4a69fec1c3a76704d66a32e78004f5038da8896e59159e4ad544d9631cf",
+  "searches": [
+    {
+      "smt_sha256": "b629743ee7dff04aacc95076776a28d238fd50ba685e593d92400e23faf76f05",
+      "status": "unsat",
+      "depth": 1
+    },
+    {
+      "smt_sha256": "286a8931c62a4cb6621e81b50c862d0fd85e00157eef4dabe49d560c1e4ada8d",
+      "status": "sat",
+      "depth": 2,
+      "moves": [
+        {
+          "kind": 0,
+          "src": 0,
+          "dst": 1,
+          "n": 1,
+          "g": 0,
+          "q": 0,
+          "p": 0
+        },
+        {
+          "kind": 3,
+          "src": 0,
+          "dst": 1,
+          "n": 0,
+          "g": 0,
+          "q": 1,
+          "p": 1
+        }
+      ],
+      "after": [
+        {
+          "home": 0,
+          "guarantor": 0,
+          "specific": 1,
+          "general": 0,
+          "outside": 0,
+          "useGuarantor": 0,
+          "useInside": 0,
+          "useOutside": 0,
+          "ordinary": 0,
+          "pledgedInside": 0,
+          "pledgedOutside": 0,
+          "debtInside": 0,
+          "debtOutside": 0,
+          "leftS": 0,
+          "leftG": 0,
+          "credit": 50,
+          "designated": false
+        },
+        {
+          "home": 0,
+          "guarantor": 0,
+          "specific": 1,
+          "general": 0,
+          "outside": 0,
+          "useGuarantor": 0,
+          "useInside": 0,
+          "useOutside": 0,
+          "ordinary": 0,
+          "pledgedInside": 1,
+          "pledgedOutside": 0,
+          "debtInside": 1,
+          "debtOutside": 0,
+          "leftS": 0,
+          "leftG": 0,
+          "credit": 49,
+          "designated": false
+        }
+      ]
+    }
+  ],
+  "head": "224546e5dd975fb35ba8467f198360e10b9244dc",
+  "frozen": {
+    "LVE/Backing.lean": "22e0f09dbbf27304170e67defc620c8b9a43900223c0da15e8a7a7823e9c7538",
+    "LVE/Core.lean": "9d663a3b3d7c7fea045bd6fc3e272a72618afdbff076ef304e67a803e4d717cb",
+    "LVE/Invariants.lean": "cd36e1e941c1e561f0c8d643035655a4eac157eb79bf58207041cabaaae26f64",
+    "LVE/JCrew.lean": "1b0cb1cf93f279e5754d74d75c70365e115e22746dd6816f167baf3402b77376",
+    "LVE/JCrewSearch.lean": "2a453ef889222df09f0ef5203b3340d8e7b646ecd4f5b446f0e37e3d91c208c5",
+    "LVE/Locks.lean": "808c12c9b89cc60b5779506c176ca447cb4d62e90edac512958203bbd74c420c",
+    "LVE/Perimeter.lean": "e9dbbab72cfefcea80c54a9dc2d5e5f5fa41b067a930d31be48af2dcce8954c8",
+    "LVE/Trace.lean": "46625ed64a372dce5293dee236c1629551b61297acae3c8ea451c85aff4c1e20",
+    "fixtures/LVE-2026-0006.json": "21be1bdd84fa78872e3ce1eaf434f27c2b3789dd71141f7e131609077f7da542",
+    "lakefile.lean": "7d2b025d2b818a14b269d5341fabf2f5de15eac039fda58b5e0f2960e871d427",
+    "lean-toolchain": "6faf6530819a0bc6d6092a2d9b974ea8e8adfec955d0e51e02e1f82734264d14",
+    "search/audit.py": "69b97a6dad4030c7bdf8ce1428ebc9052cd05ffaebd3e4145967e75ef2917ee3",
+    "search/certificate.py": "9cb8cf541999030e4489fbfcc0ea4fd7a1d1d680657ae39932bec30b3d26c37b",
+    "search/export.py": "7895d8493d0a73db149933a23a2ede4ca575c28b13b82c78894b0870588d4b59",
+    "search/jcrew.py": "8c3f1d8dcc9f376b3276e7ccb280e7a099c86d143817b25dbc1a835c80664453",
+    "search/retro.py": "cf0098d7bec228eb2004add256807fa4e351c9048e899ae30fe65566a4a52899",
+    "search/solver.py": "c7f4cf086531b2637e6a3de5b27b6d9f5c28495638ca1e669325f09fcdff9398",
+    "search/step.smt2": "d9aafc8f202b572022f88b1f8d45a2fdb36e5d58881e577dc333eb5edf910c85"
+  },
+  "z3": "Z3 version 5.5.0 - 64 bit - build hashcode a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c"
+}
