@@ -1,0 +1,51 @@
+$ lean --version
+Lean (version 4.14.0, arm64-apple-darwin23.6.0, commit 410fab728470, Release)
+$ z3 -version
+Z3 version 5.5.0 - 64 bit - build hashcode a73b5d76aeb833b3e5a7cc4be0d5d4a300994b6c
+$ pytest --version
+pytest 8.4.2
+$ npm --prefix .. run validate
+
+> @litil-labs/lve@1.1.0 validate
+> node scripts/validate.mjs
+
+LVE catalog validation passed: 30 advisories (30/30 with Mermaid visual PoCs), 25 classes, 57 Markdown documents.
+$ lake build
+Build completed successfully.
+Fresh Lean compilation passed. Both JSON replays match Lake byte for byte.
+$ python3 search/audit.py | diff - checked/theorems.txt
+Lean: 103 public theorems, 0 placeholders, 0 nonstandard dependencies
+Inspected 16 Lean files. No proof escapes.
+$ python3 search/jcrew.py
+LVE-2026-0006.json: 40 Lean replays, 43 Z3 queries
+direct250 unsat
+noOutside unsat
+retained sat
+l2OperatingLicense sat
+fullScope1 unsat
+fullScope2 unsat
+fullScope3 unsat
+Z3 J.Crew: 43 queries, 21 sat, 22 unsat
+$ python3 search/compare.py
+LVE-2026-0024.json: 13 Lean replays, 26 Z3 queries
+depth1 unsat
+depth2 sat
+reportedDraw sat
+noUnrestrictedDraw sat
+l2Stops unsat
+Z3 retrospective: 26 queries, 9 sat, 17 unsat
+$ python3 search/solver.py fixtures/LVE-2026-0006.json --goal outside --amount 250 --depth 1 --titles --emit-smt | z3 -in -smt2
+unsat
+$ python3 search/solver.py fixtures/LVE-2026-0006.json --goal outside --amount 250 --depth 2 --titles --emit-smt | z3 -in -smt2
+sat
+$ python3 search/solver.py fixtures/LVE-2026-0024.json --goal priming --depth 1 --emit-smt | z3 -in -smt2
+unsat
+$ python3 search/solver.py fixtures/LVE-2026-0024.json --goal fullDraw --depth 2 --emit-smt | z3 -in -smt2
+sat
+$ pytest -q -s
+Build completed successfully.
+....................IP protection: 64 cases, 54 sat, 10 unsat
+.Outside title: 128 cases, 4 sat, 124 unsat
+.Restricted financing: 32 cases, 6 sat, 26 unsat
+..
+24 passed in 14.11s

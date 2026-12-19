@@ -1,0 +1,104 @@
+LVE/Backing.lean:37 LVE.secured_borrowing_backed Classical.choice, Quot.sound, propext
+LVE/Backing.lean:51 LVE.old_and_new_disjoint Classical.choice, Quot.sound, propext
+LVE/Backing.lean:68 LVE.debt_implies_priming Classical.choice, Quot.sound, propext
+LVE/Backing.lean:77 LVE.l2_prevents_priming Classical.choice, Quot.sound, propext
+LVE/Capacity.lean:60 LVE.outside_general_bound Quot.sound, propext
+LVE/Capacity.lean:88 LVE.cayman_250_iff Classical.choice, Quot.sound, propext
+LVE/Capacity.lean:114 LVE.direct_amount_iff Quot.sound, propext
+LVE/Capacity.lean:128 LVE.l2_keeps_license propext
+LVE/Invariants.lean:31 LVE.accounting Classical.choice, Quot.sound, propext
+LVE/Invariants.lean:49 LVE.title_conserved Classical.choice, Quot.sound, propext
+LVE/Invariants.lean:53 LVE.basket_bound Classical.choice, Quot.sound, propext
+LVE/Invariants.lean:91 LVE.perimeter_intact Classical.choice, Quot.sound, propext
+LVE/Invariants.lean:133 LVE.l2_protects_ip Classical.choice, Quot.sound, propext
+LVE/Invariants.lean:138 LVE.l3_protects_assets Classical.choice, Quot.sound, propext
+LVE/JCrew.lean:28 LVE.JCrew.direct_250_fails no axioms
+LVE/JCrew.lean:31 LVE.JCrew.direct_boundary no axioms
+LVE/JCrew.lean:35 LVE.JCrew.both_baskets_fund_cayman no axioms
+LVE/JCrew.lean:39 LVE.JCrew.funded_onward no axioms
+LVE/JCrew.lean:43 LVE.JCrew.original_baskets_limit_outflow Classical.choice, Quot.sound, propext
+LVE/JCrew.lean:46 LVE.JCrew.l1_stops_direct_only no axioms
+LVE/JCrew.lean:51 LVE.JCrew.shared_capacity_cannot_be_reused no axioms
+LVE/JCrew.lean:57 LVE.JCrew.no_unfunded_pass_through no axioms
+LVE/JCrew.lean:62 LVE.JCrew.cash_only_stops_onward no axioms
+LVE/JCrew.lean:66 LVE.JCrew.no_unrestricted_stops_second_hop no axioms
+LVE/JCrew.lean:70 LVE.JCrew.l2_stops_first_hop no axioms
+LVE/JCrew.lean:81 LVE.JCrew.l2_allows_ordinary_course no axioms
+LVE/JCrew.lean:88 LVE.JCrew.exclusive_license_gap no axioms
+LVE/JCrew.lean:92 LVE.JCrew.designation_gap no axioms
+LVE/JCrew.lean:102 LVE.JCrew.majority_waiver_and_l3 no axioms
+LVE/JCrew.lean:115 LVE.JCrew.financing_needs_unencumbered_title no axioms
+LVE/JCrew.lean:125 LVE.JCrew.unchanged_license_permission_matters no axioms
+LVE/JCrew.lean:130 LVE.JCrew.alternative_lien_timing no axioms
+LVE/JCrew.lean:136 LVE.JCrew.no_vote_overrides_base_limits no axioms
+LVE/JCrew.lean:142 LVE.JCrew.reclassification_checks_whole_inventory no axioms
+LVE/JCrewSearch.lean:33 LVE.JCrewSearch.row000_direct_checked no axioms
+LVE/JCrewSearch.lean:35 LVE.JCrewSearch.row000_via_checked no axioms
+LVE/JCrewSearch.lean:37 LVE.JCrewSearch.row000_inside_checked no axioms
+LVE/JCrewSearch.lean:39 LVE.JCrewSearch.row000_ordinary_checked no axioms
+LVE/JCrewSearch.lean:41 LVE.JCrewSearch.row001_direct_checked no axioms
+LVE/JCrewSearch.lean:43 LVE.JCrewSearch.row001_via_checked no axioms
+LVE/JCrewSearch.lean:45 LVE.JCrewSearch.row001_inside_checked no axioms
+LVE/JCrewSearch.lean:47 LVE.JCrewSearch.row001_ordinary_checked no axioms
+LVE/JCrewSearch.lean:49 LVE.JCrewSearch.row010_direct_checked no axioms
+LVE/JCrewSearch.lean:51 LVE.JCrewSearch.row010_via_checked no axioms
+LVE/JCrewSearch.lean:53 LVE.JCrewSearch.row010_inside_checked no axioms
+LVE/JCrewSearch.lean:55 LVE.JCrewSearch.row010_ordinary_checked no axioms
+LVE/JCrewSearch.lean:57 LVE.JCrewSearch.row011_direct_checked no axioms
+LVE/JCrewSearch.lean:59 LVE.JCrewSearch.row011_via_checked no axioms
+LVE/JCrewSearch.lean:61 LVE.JCrewSearch.row011_inside_checked no axioms
+LVE/JCrewSearch.lean:63 LVE.JCrewSearch.row011_ordinary_checked no axioms
+LVE/JCrewSearch.lean:65 LVE.JCrewSearch.row100_direct_checked no axioms
+LVE/JCrewSearch.lean:67 LVE.JCrewSearch.row100_via_checked no axioms
+LVE/JCrewSearch.lean:69 LVE.JCrewSearch.row100_inside_checked no axioms
+LVE/JCrewSearch.lean:71 LVE.JCrewSearch.row100_ordinary_checked no axioms
+LVE/JCrewSearch.lean:73 LVE.JCrewSearch.row101_direct_checked no axioms
+LVE/JCrewSearch.lean:75 LVE.JCrewSearch.row101_via_checked no axioms
+LVE/JCrewSearch.lean:77 LVE.JCrewSearch.row101_inside_checked no axioms
+LVE/JCrewSearch.lean:79 LVE.JCrewSearch.row101_ordinary_checked no axioms
+LVE/JCrewSearch.lean:81 LVE.JCrewSearch.row110_direct_checked no axioms
+LVE/JCrewSearch.lean:83 LVE.JCrewSearch.row110_via_checked no axioms
+LVE/JCrewSearch.lean:85 LVE.JCrewSearch.row110_inside_checked no axioms
+LVE/JCrewSearch.lean:87 LVE.JCrewSearch.row110_ordinary_checked no axioms
+LVE/JCrewSearch.lean:89 LVE.JCrewSearch.row111_direct_checked no axioms
+LVE/JCrewSearch.lean:91 LVE.JCrewSearch.row111_via_checked no axioms
+LVE/JCrewSearch.lean:93 LVE.JCrewSearch.row111_inside_checked no axioms
+LVE/JCrewSearch.lean:95 LVE.JCrewSearch.row111_ordinary_checked no axioms
+LVE/JCrewSearch.lean:97 LVE.JCrewSearch.direct101_checked no axioms
+LVE/JCrewSearch.lean:99 LVE.JCrewSearch.direct250_checked no axioms
+LVE/JCrewSearch.lean:101 LVE.JCrewSearch.cashOnly_checked no axioms
+LVE/JCrewSearch.lean:103 LVE.JCrewSearch.noOutside_checked no axioms
+LVE/JCrewSearch.lean:105 LVE.JCrewSearch.retained_checked no axioms
+LVE/JCrewSearch.lean:107 LVE.JCrewSearch.l2OperatingLicense_checked no axioms
+LVE/JCrewSearch.lean:109 LVE.JCrewSearch.licenseGap_checked no axioms
+LVE/JCrewSearch.lean:111 LVE.JCrewSearch.licenseClosed_checked no axioms
+LVE/Locks.lean:19 LVE.no_unrestricted_destination propext
+LVE/Locks.lean:38 LVE.l3_veto propext
+LVE/Locks.lean:62 LVE.l3_without_unanimity Classical.choice, Quot.sound, propext
+LVE/Perimeter.lean:22 LVE.first_none propext
+LVE/Perimeter.lean:25 LVE.need_none propext
+LVE/Perimeter.lean:121 LVE.replay_sound no axioms
+LVE/Perimeter.lean:131 LVE.run_sound no axioms
+LVE/Pluralsight.lean:31 LVE.Pluralsight.no_unrestricted_priming_iff Classical.choice, Quot.sound, propext
+LVE/Pluralsight.lean:58 LVE.Pluralsight.first_witness_primes no axioms
+LVE/Pluralsight.lean:63 LVE.Pluralsight.no_unrestricted_still_primes no axioms
+LVE/Pluralsight.lean:73 LVE.Pluralsight.l2_intercepts_same_witness no axioms
+LVE/Pluralsight.lean:80 LVE.Pluralsight.l2_cannot_prime Classical.choice, Quot.sound, propext
+LVE/RetroSearch.lean:29 LVE.RetroSearch.firstResult_checked no axioms
+LVE/RetroSearch.lean:31 LVE.RetroSearch.reportedDraw_checked no axioms
+LVE/RetroSearch.lean:33 LVE.RetroSearch.noUnrestrictedDraw_checked no axioms
+LVE/RetroSearch.lean:35 LVE.RetroSearch.allSendersDraw_checked no axioms
+LVE/RetroSearch.lean:37 LVE.RetroSearch.ordinaryControl_checked no axioms
+LVE/RetroSearch.lean:39 LVE.RetroSearch.generalOnly_checked no axioms
+LVE/RetroSearch.lean:41 LVE.RetroSearch.banWithGeneral_checked no axioms
+LVE/RetroSearch.lean:43 LVE.RetroSearch.l2Stops_checked no axioms
+LVE/RetroSearch.lean:45 LVE.RetroSearch.noCapacity_checked no axioms
+LVE/RetroSearch.lean:47 LVE.RetroSearch.lienFollowsPrefix_checked no axioms
+LVE/RetroSearch.lean:49 LVE.RetroSearch.lienFollows_checked no axioms
+LVE/RetroSearch.lean:51 LVE.RetroSearch.noCreditPrefix_checked no axioms
+LVE/RetroSearch.lean:53 LVE.RetroSearch.noCredit_checked no axioms
+LVE/Scope.lean:39 LVE.covered_history Classical.choice, Quot.sound, propext
+LVE/Scope.lean:71 LVE.jcrew_coverage_iff Classical.choice, Quot.sound, propext
+LVE/Trace.lean:18 LVE.trace_sound propext
+LVE/Trace.lean:68 LVE.check_sound propext
+Lean: 103 public theorems, 0 placeholders, 0 nonstandard dependencies
