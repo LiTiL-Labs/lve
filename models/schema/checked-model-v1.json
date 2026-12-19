@@ -1,0 +1,407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "version",
+    "advisory",
+    "class",
+    "assetUnit",
+    "principalUnit",
+    "assumptions",
+    "sourceSHA256",
+    "queries",
+    "scenarios",
+    "trials"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "advisory": {
+      "pattern": "^LVE-2026-[0-9]{4}@1$",
+      "type": "string"
+    },
+    "class": {
+      "const": "LVC-1001@1"
+    },
+    "assetUnit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "principalUnit": {
+      "const": "USD millions"
+    },
+    "assumptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "sourceSHA256": {
+      "type": "object",
+      "minProperties": 5,
+      "additionalProperties": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      }
+    },
+    "queries": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "enum": [
+          "sat",
+          "unsat"
+        ]
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "deal",
+          "opening",
+          "rules"
+        ],
+        "properties": {
+          "deal": { "$ref": "#/$defs/deal" },
+          "opening": { "$ref": "#/$defs/state" },
+          "rules": { "$ref": "#/$defs/rules" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "trials": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "theorem",
+          "scenario",
+          "proposed",
+          "accepted",
+          "reason",
+          "firstFailure",
+          "steps"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "theorem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scenario": { "type": "integer", "minimum": 0 },
+          "proposed": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/action" }
+          },
+          "accepted": { "type": "integer", "minimum": 0 },
+          "reason": { "$ref": "#/$defs/reason" },
+          "firstFailure": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "action",
+                "after",
+                "ipSecured",
+                "ipPrimed",
+                "refusal"
+              ],
+              "properties": {
+                "action": { "$ref": "#/$defs/action" },
+                "after": { "$ref": "#/$defs/state" },
+                "ipSecured": { "type": "integer", "minimum": 0 },
+                "ipPrimed": { "type": "integer", "minimum": 0 },
+                "refusal": { "$ref": "#/$defs/reason" }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "deal": {
+      "type": "object",
+      "required": [
+        "ip",
+        "operating",
+        "specific",
+        "general",
+        "credit",
+        "inKind",
+        "defaulted",
+        "retainInside",
+        "retainOutside",
+        "licenseAllowed"
+      ],
+      "properties": {
+        "ip": { "type": "integer", "minimum": 0 },
+        "operating": { "type": "integer", "minimum": 0 },
+        "specific": { "type": "integer", "minimum": 0 },
+        "general": { "type": "integer", "minimum": 0 },
+        "credit": { "type": "integer", "minimum": 0 },
+        "inKind": { "type": "boolean" },
+        "defaulted": { "type": "boolean" },
+        "retainInside": { "type": "boolean" },
+        "retainOutside": { "type": "boolean" },
+        "licenseAllowed": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "rules": {
+      "type": "object",
+      "required": [
+        "direct",
+        "onward",
+        "inside",
+        "exclusive",
+        "designation",
+        "allMaterial",
+        "entrenched",
+        "noUnrestricted"
+      ],
+      "properties": {
+        "direct": { "type": "boolean" },
+        "onward": { "type": "boolean" },
+        "inside": { "type": "boolean" },
+        "exclusive": { "type": "boolean" },
+        "designation": { "type": "boolean" },
+        "allMaterial": { "type": "boolean" },
+        "entrenched": { "type": "boolean" },
+        "noUnrestricted": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "ip",
+        "operating",
+        "specific",
+        "general",
+        "credit",
+        "designated",
+        "waived",
+        "relaxed"
+      ],
+      "properties": {
+        "ip": { "$ref": "#/$defs/book" },
+        "operating": { "$ref": "#/$defs/book" },
+        "specific": { "type": "integer", "minimum": 0 },
+        "general": { "type": "integer", "minimum": 0 },
+        "credit": { "type": "integer", "minimum": 0 },
+        "designated": { "type": "boolean" },
+        "waived": { "type": "boolean" },
+        "relaxed": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "book": {
+      "type": "object",
+      "required": [
+        "home",
+        "guarantor",
+        "specific",
+        "general",
+        "outside",
+        "useGuarantor",
+        "useInside",
+        "useOutside",
+        "ordinary",
+        "pledgedInside",
+        "pledgedOutside",
+        "debtInside",
+        "debtOutside"
+      ],
+      "properties": {
+        "home": { "type": "integer", "minimum": 0 },
+        "guarantor": { "type": "integer", "minimum": 0 },
+        "specific": { "type": "integer", "minimum": 0 },
+        "general": { "type": "integer", "minimum": 0 },
+        "outside": { "type": "integer", "minimum": 0 },
+        "useGuarantor": { "type": "integer", "minimum": 0 },
+        "useInside": { "type": "integer", "minimum": 0 },
+        "useOutside": { "type": "integer", "minimum": 0 },
+        "ordinary": { "type": "integer", "minimum": 0 },
+        "pledgedInside": { "type": "integer", "minimum": 0 },
+        "pledgedOutside": { "type": "integer", "minimum": 0 },
+        "debtInside": { "type": "integer", "minimum": 0 },
+        "debtOutside": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "reason": {
+      "enum": [
+        null,
+        "zero",
+        "ownership",
+        "origin",
+        "encumbered",
+        "priorLien",
+        "facility",
+        "closedEntity",
+        "specificCap",
+        "generalCap",
+        "cashOnly",
+        "eventOfDefault",
+        "noLicense",
+        "direct",
+        "onward",
+        "inside",
+        "exclusive",
+        "designation",
+        "noUnrestricted",
+        "majority",
+        "affected"
+      ]
+    },
+    "recipient": {
+      "enum": [
+        "guarantor",
+        "inside",
+        "outside"
+      ]
+    },
+    "move": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "transfer"
+          ],
+          "properties": {
+            "transfer": {
+              "type": "object",
+              "required": [
+                "form",
+                "src",
+                "dst",
+                "specific",
+                "general"
+              ],
+              "properties": {
+                "form": {
+                  "enum": [
+                    "contribution",
+                    "distribution",
+                    "sale"
+                  ]
+                },
+                "src": {
+                  "enum": [
+                    "borrower",
+                    "inside"
+                  ]
+                },
+                "dst": { "$ref": "#/$defs/recipient" },
+                "specific": { "type": "integer", "minimum": 0 },
+                "general": { "type": "integer", "minimum": 0 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "license"
+          ],
+          "properties": {
+            "license": {
+              "type": "object",
+              "required": [
+                "exclusive",
+                "dst",
+                "units"
+              ],
+              "properties": {
+                "exclusive": { "type": "boolean" },
+                "dst": { "$ref": "#/$defs/recipient" },
+                "units": { "type": "integer", "minimum": 0 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "borrow"
+          ],
+          "properties": {
+            "borrow": {
+              "type": "object",
+              "required": [
+                "debtor",
+                "pledge",
+                "principal"
+              ],
+              "properties": {
+                "debtor": { "$ref": "#/$defs/recipient" },
+                "pledge": { "type": "integer", "minimum": 0 },
+                "principal": { "type": "integer", "minimum": 0 }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "action": {
+      "oneOf": [
+        {
+          "const": "designate"
+        },
+        {
+          "type": "object",
+          "required": [
+            "act"
+          ],
+          "properties": {
+            "act": {
+              "type": "object",
+              "required": [
+                "asset",
+                "move"
+              ],
+              "properties": {
+                "asset": {
+                  "const": "ip"
+                },
+                "move": { "$ref": "#/$defs/move" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

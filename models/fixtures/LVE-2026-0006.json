@@ -1,0 +1,24 @@
+{
+  "deal": {
+    "ip": 347,
+    "operating": 0,
+    "specific": 150,
+    "general": 100,
+    "credit": 0,
+    "inKind": true,
+    "defaulted": false,
+    "retainInside": false,
+    "retainOutside": false,
+    "licenseAllowed": true
+  },
+  "rules": {
+    "direct": false,
+    "onward": false,
+    "inside": false,
+    "exclusive": false,
+    "designation": false,
+    "allMaterial": false,
+    "entrenched": false,
+    "noUnrestricted": false
+  }
+}
