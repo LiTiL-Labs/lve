@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0031",
+  "revision": 1,
+  "pin": "LVE-2026-0031@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0031",
+  "json_url": "https://lve.litil.ai/LVE-2026-0031.json",
+  "legacy_aliases": [],
+  "title": "CBS v. National Amusements Controller-Dilution Race",
+  "historical_tag": "(CBS v. National Amusements, 2018)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1009@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "CBS Corporation Amended and Restated Certificate of Incorporation & Bylaws (DGCL § 228 Controller Written Consent vs. Special Committee Dilution Dividend)",
+  "proposition": "Where a dual-class charter permits stockholder action by immediate written consent under DGCL Section 228 and allows bylaws to be amended unilaterally by the voting controller, the controller can preempt a noticed board meeting and impose a 90% supermajority board-vote bylaw before independent directors can vote to dilute the controller.",
+  "mechanics": [
+    "National Amusements (NAI) holds 79.7% of CBS's voting Class A stock (~10.3% total economic equity), while CBS's charter leaves DGCL Section 228 immediate stockholder written consents and unilateral stockholder bylaw amendments open.",
+    "On May 14, 2018, a Special Committee of independent CBS directors gives notice of a May 17 board meeting to declare a pro-rata Class A voting stock dividend to all Class A and non-voting Class B holders, diluting NAI's voting power from 79.7% to ~17%.",
+    "One hour before the May 17 TRO hearing (and before the board meeting convenes), NAI executes a Section 228 written consent amending CBS's bylaws to require a 90% supermajority board vote across two meetings for any dividend; Chancellor Bouchard denies CBS's TRO, preserving NAI's preemptive strike until settlement."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cbs-nai-written-consent-race",
+        "mode": "contract",
+        "class_pin": "LVC-1009@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Immediate § 228 controller bylaw consent outruns noticed board dilution meeting",
+        "premise": "Bylaws require multi-day advance notice for a special board meeting, whereas the charter leaves DGCL § 228 immediate written consents open to the 79.7% voting controller.",
+        "source_refs": [
+          "cbs-nai-delch-2018"
+        ],
+        "record_outcome": "Chancery denied CBS's TRO on May 17, 2018 (2018 WL 2263385), leaving NAI's 90% supermajority bylaw in effect ahead of a Sept. 2018 global settlement.",
+        "steps": [
+          {
+            "id": "board-meeting-notice",
+            "actor": "CBS Special Committee",
+            "clause_gate": "Bylaw Special-Meeting Notice Window",
+            "move": "Notices a May 17 board meeting to issue a Class A voting stock dividend diluting NAI from 79.7% to ~17% voting power.",
+            "effect": "Starts a mandatory multi-day waiting period before directors can legally vote.",
+            "source_refs": [
+              "cbs-nai-delch-2018"
+            ]
+          },
+          {
+            "id": "controller-228-bylaw-strike",
+            "actor": "National Amusements (79.7% Vote)",
+            "clause_gate": "DGCL §§ 109 & 228 Immediate Consent",
+            "move": "Delivers an immediate written consent before the board meets, amending the bylaws to require a 90% board vote across two meetings.",
+            "effect": "Neutralizes the Special Committee's majority because NAI designees hold >10% of board seats.",
+            "source_refs": [
+              "cbs-nai-delch-2018"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Private § 122(18) governance contracts bind the company prospectively when authorized by the board, yet cannot override statutory § 228 charter mechanics where no contract exists.",
+                "L2": "Stripping director-vote mandates avoids § 141(a) invalidity, yet modifiable bylaws remain exposed to unilateral § 228 stockholder amendment unless placed inside the charter."
+              },
+              "how_stopped": "L3 places governance vetoes, written-consent limits, and supermajority thresholds directly inside the Certificate of Incorporation so neither side can ambush the other via unilateral bylaw edits."
+            }
+          },
+          {
+            "id": "chancery-tro-denial",
+            "actor": "Delaware Court of Chancery",
+            "clause_gate": "Frantz Mfg. Equity Balance",
+            "move": "Denies the Special Committee's TRO request to restrain NAI's § 228 consent.",
+            "effect": "NAI retains 79.7% voting control through the Sept. 2018 settlement and ViacomCBS merger.",
+            "source_refs": [
+              "cbs-nai-delch-2018"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Controller Class A voting share",
+          "before_label": "Planned board dividend",
+          "after_label": "After § 228 bylaw strike",
+          "closed_label": "Charter-locked governance",
+          "rows": [
+            {
+              "label": "National Amusements Class A vote",
+              "before_text": "17.0% (if dividend closed)",
+              "after_text": "79.7% (protected by 90% bylaw)",
+              "closed_text": "Fixed explicitly in charter",
+              "before_weight": 17,
+              "after_weight": 80,
+              "closed_weight": 80,
+              "polarity": "mover-gain"
+            }
+          ],
+          "footnote": "Compares the 17% diluted Class A voting stake targeted by the Special Committee's dividend against NAI's 79.7% voting control preserved by its preemptive § 228 bylaw consent.",
+          "source_refs": [
+            "cbs-nai-delch-2018"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2005"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2005"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2018-05-16"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-05-14"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2018-05-14"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2018-05-17"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Controlling Delaware precedent under Frantz Mfg. and Adlerstein balancing whenever charters allow § 228 controller written consents"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-05-16"
+          },
+          "description": "National Amusements delivered an immediate DGCL § 228 written consent adopting a 90% supermajority board-vote bylaw ahead of the noticed May 17 CBS board meeting.",
+          "source_refs": [
+            "cbs-nai-delch-2018"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-05-17"
+          },
+          "description": "Chancellor Bouchard denied the CBS Special Committee's TRO (2018 WL 2263385), declining to restrain the controller's preemptive § 228 bylaw consent.",
+          "source_refs": [
+            "cbs-nai-delch-2018"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-18",
+      "published_date": "2026-12-18",
+      "last_modified_date": "2026-12-18"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Independent board majority (or inversely, dual-class voting controller relying on charter control)",
+      "moving_party": "79.7% Class A voting controller acting via immediate DGCL § 228 written consent",
+      "protection_summary": "Board notice requirements give directors a multi-day window before meeting, while § 228 lets a voting majority amend bylaws immediately without notice.",
+      "protection_basis": "DGCL §§ 109, 141(a), and 228; Frantz Manufacturing Co. v. EAC Industries.",
+      "holder_exposure": "A noticed special board meeting creates a gap window during which the voting controller can rewrite the bylaws by immediate written consent to neutralize the board.",
+      "mover_optionality": "Deliver an immediate § 228 written consent imposing a 90% director supermajority threshold before the noticed board call begins.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executed unilaterally by >50% voting stockholder via § 228 written consent.",
+        "source_refs": [
+          "cbs-nai-delch-2018"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Open whenever the charter does not prohibit stockholder action by written consent.",
+        "source_refs": [
+          "cbs-nai-delch-2018"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Tension between § 141(a) board management and § 109/§ 228 controller bylaw-amendment speed.",
+        "source_refs": [
+          "cbs-nai-delch-2018"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "DGCL § 228 requires only prompt post-action notice to non-consenting holders.",
+        "source_refs": [
+          "cbs-nai-delch-2018"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "TRO denied May 17, 2018; parties settled in Sept. 2018 ahead of 2019 ViacomCBS merger.",
+        "source_refs": [
+          "cbs-nai-delch-2018"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Blocked independent board's dilution dividend and preserved controller voting bloc.",
+        "source_refs": [
+          "cbs-nai-delch-2018"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because CBS's bylaws required multi-day notice for a special board meeting while its charter allowed immediate Section 228 stockholder written consents, the 79.7% voting controller amended the bylaws to require a 90% board vote before the directors could meet."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cbs-nai-delch-2018",
+      "locator": "CBS Corp. v. National Amusements, Inc., 2018 WL 2263385 · Preemptive § 228 Consent Analysis",
+      "text": "Chancellor Bouchard recognized the unprecedented clash between a board's fiduciary power under Adlerstein to receive advance notice and a controlling stockholder's established right under Frantz Manufacturing to act immediately by Section 228 written consent to protect its voting control against board-engineered dilution, declining to restrain NAI's preemptive 90% supermajority bylaw.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Dual-class governance architecture lives or dies in the Certificate of Incorporation: unless Section 228 written consents, board-size caps, and special-committee powers are expressly fixed in the charter (rather than left to modifiable bylaws or private contracts), the clock disparity between noticed board meetings and immediate § 228 consents decides control.",
+    "strongest_counterargument": "CBS's Special Committee argued a 90% director-vote bylaw improperly stripped the board's statutory authority under DGCL § 141(a) to protect minority stockholders against an alleged controller threat.",
+    "response": "Chancery noted Delaware precedent had never approved an independent board stripping a voting controller down to 17% via a stock dividend and that the court could review the bylaw post-hoc if necessary rather than enjoining the controller first.",
+    "outcome": "upheld",
+    "source_refs": [
+      "cbs-nai-delch-2018"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "Delaware corporate governance law (May 17, 2018 Court of Chancery TRO ruling).",
+    "reviewed_sources": [
+      {
+        "id": "cbs-nai-delch-2018",
+        "kind": "opinion",
+        "title": "CBS Corporation v. National Amusements, Inc.",
+        "publisher": "Delaware Court of Chancery",
+        "citation": "C.A. No. 2018-0342-AGB, 2018 WL 2263385 (Del. Ch. May 17, 2018)",
+        "pin_cite": "Letter Opinion Denying Temporary Restraining Order Against Controller § 228 Bylaw Amendments",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=273230",
+        "retrieved_date": "2026-12-18",
+        "version": "Decided May 17, 2018",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential September 2018 CBS / National Amusements settlement stipulations."
+    ],
+    "non_claims": [
+      "Chancellor Bouchard denied a temporary restraining order based on the balance of equities under Frantz Mfg. and Adlerstein without reaching a final post-trial judgment on whether a 90% supermajority bylaw violated DGCL § 141(a) or whether the dilution dividend itself was valid; the dispute settled in September 2018."
+    ]
+  },
+  "detection_prompt": "Compare the Certificate of Incorporation's DGCL § 228 written-consent rules and charter-level board voting rules against the Bylaws' special-meeting notice period and stockholder bylaw-amendment powers.",
+  "related_advisories": [
+    "LVE-2026-0014",
+    "LVE-2026-0030"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

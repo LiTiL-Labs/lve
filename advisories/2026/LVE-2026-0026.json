@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0026",
+  "revision": 1,
+  "pin": "LVE-2026-0026@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0026",
+  "json_url": "https://lve.litil.ai/LVE-2026-0026.json",
+  "legacy_aliases": [],
+  "title": "The Caesars Parent-Guarantee Strip",
+  "historical_tag": "(Caesars, 2015)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1017@1",
+    "LVC-1014@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York / Federal Trust Indenture Act",
+  "affected_instrument": "Caesars Entertainment Operating Co. (CEOC) Senior Unsecured Notes Indentures & CEC Parent Guarantee",
+  "proposition": "Combining a 5% subsidiary stock sale with valuable asset transfers and selective majority exit consents to strip a parent guarantee off an insolvent operating subsidiary's bonds exposes the parent to Trust Indenture Act Section 316(b) and contract liability.",
+  "mechanics": [
+    "Parent CEC transfers flagship casino properties out of heavily indebted operating subsidiary CEOC into parent-controlled affiliates.",
+    "In May 2014, CEC sells 5% of CEOC common stock to institutional investors (plus 6% to management) to break 100% wholly owned status under an indenture guarantee-release clause.",
+    "In August 2014, CEC repurchases 50.1% of one bond series at par conditioned on exit consents deleting the parent guarantee; S.D.N.Y. refuses dismissal under TIA Section 316(b) in January 2015."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "caesars-parent-guarantee-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1017@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "5% subsidiary stock sale plus 50.1% exit consents attempt to strip $7B+ parent guarantee",
+        "premise": "OpCo noteholders rely on the solvent parent's guarantee, while indenture fine print links guarantee survival to 100% wholly owned status and leaves exit-consent buybacks unblocked.",
+        "source_refs": [
+          "caesars-sdny-2015"
+        ],
+        "record_outcome": "SDNY refused to dismiss TIA § 316(b) lawsuits in Jan. 2015, ultimately compelling over $5B in parent restructuring contributions.",
+        "steps": [
+          {
+            "id": "asset-and-5pct-sale",
+            "actor": "Parent CEC & OpCo CEOC",
+            "clause_gate": "Wholly Owned Guarantee-Release Clause",
+            "move": "Shift crown casino properties out of OpCo and sell 5% of OpCo stock so OpCo ceases to be 100% wholly owned.",
+            "effect": "Parent asserts automatic release of its guarantee across $7B+ of OpCo bonds.",
+            "source_refs": [
+              "caesars-sdny-2015"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Limiting non-wholly-owned release to third-party sales blocks affiliate shifts, yet Caesars sold the 5% slice to unaffiliated institutional buyers.",
+                "L2": "Adding a business-purpose test challenges the 5% sale, yet a 50.1% exit-consent buyback can still formally delete the guarantee unless L3 unanimous/affected-holder entrenchment applies."
+              },
+              "how_stopped": "L3 bars de-minimis equity-sale releases and requires each affected holder's written consent to release or amend any parent or subsidiary guarantee."
+            }
+          },
+          {
+            "id": "majority-exit-consent",
+            "actor": "Parent & 50.1% Favored Holders",
+            "clause_gate": "50.1% Supplemental Indenture",
+            "move": "Repurchase 50.1% of notes at par conditioned on exit consents deleting the parent guarantee and restrictive covenants.",
+            "effect": "Excluded 49.9% minority is left holding unguaranteed notes of an insolvent OpCo.",
+            "source_refs": [
+              "caesars-sdny-2015"
+            ]
+          },
+          {
+            "id": "sdny-316b-challenge",
+            "actor": "Excluded Noteholders & S.D.N.Y.",
+            "clause_gate": "TIA § 316(b) & Guarantee Covenants",
+            "move": "Sue parent CEC in S.D.N.Y.; court denies dismissal (80 F. Supp. 3d 507).",
+            "effect": "Multi-billion-dollar guarantee exposure forces parent into global restructuring settlement.",
+            "source_refs": [
+              "caesars-sdny-2015"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Minority bondholder recourse",
+          "before_label": "Parent-backed notes",
+          "after_label": "After 5% sale & exit vote",
+          "closed_label": "With L3 sacred-right lock",
+          "rows": [
+            {
+              "label": "Enforceable parent guarantee",
+              "before_text": "100% CEC guarantee",
+              "after_text": "Stripped (litigated under § 316(b))",
+              "closed_text": "100% locked (100% vote required)",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Compares full CEC parent-guarantee backing against unguaranteed recovery prospects at insolvent operating subsidiary CEOC prior to the § 316(b) ruling.",
+          "source_refs": [
+            "caesars-sdny-2015"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2008"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2008"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2014-05"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2014-05"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2014-09"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2015-01-15"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Narrowed by Second Circuit Marblegate (2017) for non-amendment transactions, leaving private/144A non-TIA indentures reliant on express blockers"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2014-05"
+          },
+          "description": "Caesars sold 5% of CEOC stock and executed August 2014 majority exit consents asserting release of CEC's parent guarantee.",
+          "source_refs": [
+            "caesars-sdny-2015"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-01-15"
+          },
+          "description": "Judge Scheindlin (S.D.N.Y.) denied Caesars' motion to dismiss under TIA Section 316(b) in MeehanCombs (80 F. Supp. 3d 507).",
+          "source_refs": [
+            "caesars-sdny-2015"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-18",
+      "published_date": "2026-12-18",
+      "last_modified_date": "2026-12-18"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Minority operating-company bondholders relying on parent credit support",
+      "moving_party": "Parent holding company, sponsors, and favored par-buyback bondholders",
+      "protection_summary": "Parent guarantee cannot be stripped without each holder's consent when stripping leaves holdouts trapped at an emptied subsidiary.",
+      "protection_basis": "Parent Guarantee article and Trust Indenture Act Section 316(b) (15 U.S.C. § 77ppp(b)).",
+      "holder_exposure": "Left holding unguaranteed claims against an insolvent operating shell stripped of flagship casinos.",
+      "mover_optionality": "Sell 5% of subsidiary equity to break wholly owned status and pay 50.1% of holders for exit consents.",
+      "who": {
+        "value": "coalition",
+        "detail": "Parent company and favored majority noteholders.",
+        "source_refs": [
+          "caesars-sdny-2015"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Triggered via 5% stock sale and 50.1% supplemental indenture.",
+        "source_refs": [
+          "caesars-sdny-2015"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Wholly owned release clause and 50.1% amendment clashed with TIA § 316(b) payment-impairment bar.",
+        "source_refs": [
+          "caesars-sdny-2015"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed via Form 8-K after execution.",
+        "source_refs": [
+          "caesars-sdny-2015"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "SDNY rulings forced CEC into Chapter 11 contributing $5B+ to creditor recoveries.",
+        "source_refs": [
+          "caesars-sdny-2015"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Attempted removal of parent guarantee and core casino assets.",
+        "source_refs": [
+          "caesars-sdny-2015"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Selling 5% of an operating subsidiary's stock and paying 50.1% of holders for exit consents to strip a $7B+ parent guarantee triggered Trust Indenture Act Section 316(b) liability in S.D.N.Y."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "caesars-sdny-2015",
+      "locator": "MeehanCombs v. Caesars, 80 F. Supp. 3d at 516 · TIA § 316(b) Holding",
+      "text": "August 2014 Transaction's removal of the Guarantees stripped Plaintiffs of their valuable right to collect payment from CEC, leaving them with an empty right to assert a payment default from an insolvent insurer.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "removal of the Guarantees",
+        "empty right to assert a payment default"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "SDNY held that stripping the parent guarantee while leaving minority holders at an emptied operating company stated a claim under TIA Section 316(b)."
+    }
+  ],
+  "interpretation": {
+    "position": "Because 144A high-yield bond indentures are exempt from the federal Trust Indenture Act and the Second Circuit narrowed TIA § 316(b) in 2017, modern bondholders cannot rely on statutory § 316(b) rescue and must lock parent/subsidiary guarantees behind 100% sacred-right clauses and third-party sale rules.",
+    "strongest_counterargument": "Caesars argued the indentures expressly released CEC's guarantee once CEOC ceased to be wholly owned and permitted majority amendments to non-core covenants.",
+    "response": "SDNY rejected reading boilerplate release triggers to permit a sham 5% equity sale + formal majority guarantee strip, and bankruptcy examiner findings later quantified multi-billion-dollar estate claims.",
+    "outcome": "rejected",
+    "source_refs": [
+      "caesars-sdny-2015"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "Federal Trust Indenture Act § 316(b) and New York indenture law (2014 restructurings; January 2015 S.D.N.Y. opinion; note subsequent 2017 Second Circuit narrowing in Marblegate).",
+    "reviewed_sources": [
+      {
+        "id": "caesars-sdny-2015",
+        "kind": "opinion",
+        "title": "MeehanCombs Global Credit Opportunities Funds, LP v. Caesars Entertainment Corp.",
+        "publisher": "U.S. District Court for the Southern District of New York",
+        "citation": "80 F. Supp. 3d 507 (S.D.N.Y. Jan. 15, 2015)",
+        "pin_cite": "Denial of Motion to Dismiss TIA § 316(b) & Guarantee-Release Claims (pp. 513 to 519)",
+        "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2014cv07091/432288/41/",
+        "retrieved_date": "2026-12-18",
+        "version": "Decided January 15, 2015",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "CEOC Bankruptcy Examiner final report appendices."
+    ],
+    "non_claims": [
+      "Two years after MeehanCombs, the Second Circuit in Marblegate Asset Management, LLC v. Education Management Fin. Corp., 846 F.3d 1 (2d Cir. 2017) narrowed TIA § 316(b) to formal amendments of core payment terms (though formal parent-guarantee amendment strips and 144A non-TIA indentures remain critical drafting issues)."
+    ]
+  },
+  "detection_prompt": "Check whether the indenture is 144A (non-TIA-qualified), whether parent or subsidiary guarantees release upon a 5% equity transfer, and whether guarantee releases require 100% (rather than 50.1% or 66.7%) holder consent.",
+  "related_advisories": [
+    "LVE-2026-0009",
+    "LVE-2026-0017",
+    "LVE-2026-0022"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

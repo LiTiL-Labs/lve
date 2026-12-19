@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1019",
+  "revision": 1,
+  "pin": "LVC-1019@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1019@1",
+  "title": "Time-unbounded default notices and net-short derivative creditor enforcement",
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1014@1",
+    "LVC-1015@1"
+  ],
+  "mechanism": "When an indenture or credit agreement places no time limit on noticing historical covenant defaults and does not screen for derivative positions, a hedge fund holding a large credit-default-swap short position can buy a 25% note stake years after a disclosed transaction and serve a default notice to trigger bankruptcy and collect a CDS windfall.",
+  "detection_focus": "Check Events of Default notice provisions for two-year sunset bars on publicly disclosed transactions and net-short holder representation and disenfranchisement clauses.",
+  "defeating_conditions": [
+    "A contractual repose period (typically two years after public disclosure) bars notices of default for historical transactions.",
+    "Holders delivering a notice of default must verify net-long economic ownership excluding credit-default-swap short positions."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Two-year repose sunset on publicly disclosed defaults",
+      "requirement": "Bar notices of default delivered more than two years after public disclosure of the underlying transaction.",
+      "criteria": [
+        "Establishes a clear repose window (no more than two years from public SEC or lender report disclosure) after which a historical covenant breach cannot be noticed as a Default."
+      ],
+      "rider": "No notice of Default or Event of Default may be given with respect to any action publicly disclosed in an SEC filing or lender report more than two years prior to delivery of such notice.",
+      "residual_risk": "Within the two-year window, a net-short CDS holder can still acquire a 25% blocking position purely to manufacture acceleration unless net-short representations apply."
+    },
+    "L2": {
+      "title": "Net-short creditor verification and disenfranchisement",
+      "requirement": "Extend L1 by requiring any holder noticing a default to certify net-long economic exposure and disenfranchising net-short derivative holders.",
+      "criteria": [
+        "Satisfies L1 and requires Default notices to include a representation that the noticing holders are not Net Short Holders.",
+        "Disregards Notes or Loans held by Net Short Holders (accounting for CDS and short derivative positions) when tallying default, acceleration, or waiver thresholds."
+      ],
+      "rider": "No notice of Default or Event of Default may be given with respect to any action publicly disclosed in an SEC filing or lender report more than two years prior to delivery of such notice, and any Holder delivering a Default notice shall represent that it is not a Net Short Holder after accounting for credit default swaps and short derivative positions.",
+      "residual_risk": "Majority amendments could strip the repose window or net-short certification unless protected against opportunistic modification."
+    },
+    "L3": {
+      "title": "Verification of derivative positions and anti-evasion lock",
+      "requirement": "Extend L2 to cover affiliate derivative books, require position verification upon challenge, and protect the clause against majority circumvention.",
+      "criteria": [
+        "Satisfies L1 and L2 across each Holder and its Affiliates.",
+        "Invalidates any Default notice where net-long certification is false or omitted and bars waiving net-short verification without affected-class consent."
+      ],
+      "rider": "No notice of Default or Event of Default may be given with respect to any action publicly disclosed in an SEC filing or lender report more than two years prior to delivery of such notice, and any Holder delivering a Default notice shall represent across itself and its Affiliates that it is not a Net Short Holder after accounting for credit default swaps and short derivative positions. Any purported Default notice breaching this verification shall be void, and this verification rule may not be waived without the written consent of each affected Lender.",
+      "residual_risk": "Payment defaults at stated maturity and voluntary bankruptcy filings remain exempt from net-short notice restrictions."
+    }
+  }
+}

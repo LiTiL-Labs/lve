@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1023",
+  "revision": 1,
+  "pin": "LVC-1023@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1023@1",
+  "title": "Zeroed-out retained-annuity valuation passing excess asset growth gift-tax-free",
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1016@1"
+  ],
+  "mechanism": "Under IRC Section 2702 and the IRS Section 7520 actuarial rate, a grantor funds a short-term Grantor Retained Annuity Trust (GRAT) with volatile stock and sets fixed annuity payments back to the grantor (or estate) equal to 100% of principal plus the statutory hurdle rate, pricing the remainder gift at zero while transferring 100% of upside growth to heirs free of gift tax.",
+  "detection_focus": "Examine trust term length, Section 7520 actuarial valuation of the retained qualified annuity interest, estate-payable contingency language under Treasury Regulation § 25.2702-3, and in-kind share substitution powers.",
+  "defeating_conditions": [
+    "Enacted statutory minimum trust terms (e.g., 10-year minimum term) forcing multi-cycle mortality and market-drawdown correlation.",
+    "Minimum taxable remainder thresholds (e.g., 10% or 25% of contributed fair market value) and prohibition of tax-free asset-for-annuity swaps."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Minimum ten-year statutory GRAT term",
+      "requirement": "Eliminate two-year rolling single-stock volatility isolation by requiring a minimum ten-year annuity term.",
+      "criteria": [
+        "Requires any qualified annuity interest under IRC Section 2702 to carry a fixed term of at least ten years.",
+        "Prohibits front-loaded decreasing annuity schedules designed to mimic a short-term trust."
+      ],
+      "rider": "To constitute a qualified annuity interest under Section 2702, the trust instrument must establish a fixed annuity term of not less than ten years and prohibit year-over-year decreases in the required annuity payout.",
+      "residual_risk": "Even over a ten-year term, the actuarial remainder at creation can still be priced at zero so long-horizon compounding above the Section 7520 rate escapes gift tax if the grantor survives."
+    },
+    "L2": {
+      "title": "Minimum taxable remainder floor banning zeroed-out valuation",
+      "requirement": "Extend L1 by requiring a positive minimum taxable gift remainder at creation.",
+      "criteria": [
+        "Satisfies L1 and requires the actuarial remainder interest at funding to equal at least twenty-five percent of contributed asset value (or $500,000), ending zeroed-out GRATs."
+      ],
+      "rider": "To constitute a qualified annuity interest under Section 2702, the trust instrument must establish a fixed annuity term of not less than ten years and prohibit year-over-year decreases in the required annuity payout, and the actuarial value of the remainder interest at transfer shall be not less than twenty-five percent of the fair market value of the transferred property.",
+      "residual_risk": "Grantors can still lock in mid-term appreciation spikes tax-free by swapping cash or bonds into the grantor trust under IRC Section 675(4)(C) unless asset-substitution gain recognition applies."
+    },
+    "L3": {
+      "title": "Gain recognition on grantor-trust swaps and satisfaction in kind",
+      "requirement": "Extend L2 by treating asset substitutions and in-kind annuity payments with appreciated assets as taxable recognition events.",
+      "criteria": [
+        "Satisfies L1 and L2.",
+        "Treats any exchange of property between a grantor and a grantor trust, or in-kind satisfaction of an annuity with appreciated assets, as a recognition event for income and transfer tax purposes."
+      ],
+      "rider": "To constitute a qualified annuity interest under Section 2702, the trust instrument must establish a fixed annuity term of not less than ten years and prohibit year-over-year decreases in the required annuity payout, and the actuarial value of the remainder interest at transfer shall be not less than twenty-five percent of the fair market value of the transferred property. Any exchange of assets with the grantor or in-kind satisfaction of an annuity payment shall trigger gain recognition at fair market value.",
+      "residual_risk": "Outright taxable gifts using the unified lifetime exemption and arm's-length charitable remainder trusts remain governed by their separate Code sections."
+    }
+  }
+}

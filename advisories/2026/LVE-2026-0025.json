@@ -1,0 +1,274 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0025",
+  "revision": 1,
+  "pin": "LVE-2026-0025@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0025",
+  "json_url": "https://lve.litil.ai/LVE-2026-0025.json",
+  "legacy_aliases": [],
+  "title": "The Windstream Net-Short Default",
+  "historical_tag": "(Windstream / Aurelius, 2019)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1019@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Windstream Services, LLC 6.375% Senior Notes due 2023 Indenture (Section 4.19 Sale and Leaseback Transactions & Section 6.01 Events of Default)",
+  "proposition": "Where an indenture sets no time limit on noticing historical covenant defaults and disregards derivative short positions, a holder acquiring 25% of a bond series alongside credit-default swaps can notice a years-old technical breach to force acceleration and Chapter 11.",
+  "mechanics": [
+    "In April 2015, Windstream spins off telecom fiber assets into REIT Uniti Group and places its parent holding company on the master lease so Restricted Subsidiaries do not literally sign a prohibited Section 4.19 Sale and Leaseback Transaction.",
+    "Two years later in September 2017, Aurelius accumulates over 25% of the 6.375% Notes alongside credit-default-swap protection and delivers a Section 6.01(a)(v) notice of default.",
+    "On February 15, 2019, S.D.N.Y. holds the 2015 leaseback breached Section 4.19 in substance, invalidates Windstream's defensive exchange notes, and awards a $310.5 million acceleration judgment."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "windstream-net-short-default",
+        "mode": "contract",
+        "class_pin": "LVC-1019@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Net-short holder notices a two-year-old sale-leaseback covenant breach across 25% gate",
+        "premise": "Section 6.01 allows holders of 25% of a note series to notice a covenant default at any time after closing without certifying net-long economic alignment.",
+        "source_refs": [
+          "windstream-sdny-2019"
+        ],
+        "record_outcome": "SDNY entered a $310.5M acceleration judgment on Feb. 15, 2019, pushing Windstream into Chapter 11 ten days later and prompting market-wide 'Windstream blockers.'",
+        "steps": [
+          {
+            "id": "disclosed-2015-spinoff",
+            "actor": "Windstream & Uniti REIT",
+            "clause_gate": "Section 4.19 Sale-Leaseback Covenant",
+            "move": "Close a publicly disclosed April 2015 fiber network spin-off and leaseback routed through Windstream's parent holding company.",
+            "effect": "Transaction sits unchallenged in public SEC filings for over two years.",
+            "source_refs": [
+              "windstream-sdny-2019"
+            ]
+          },
+          {
+            "id": "net-short-default-notice",
+            "actor": "25%+ Noteholder w/ CDS",
+            "clause_gate": "Section 6.01(a)(v) 25% Default Notice",
+            "move": "Accumulates over 25% of the 6.375% Senior Notes alongside CDS protection and serves a 60-day notice of default in Sept. 2017.",
+            "effect": "Starts acceleration countdown two years after the spin-off closed.",
+            "source_refs": [
+              "windstream-sdny-2019"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "A two-year repose sunset blocks notices after 24 months, yet a net-short CDS fund can still trigger technical acceleration inside month 23 unless net-short holder representations apply."
+              },
+              "how_stopped": "L2 pairs the two-year repose cutoff with mandatory Net Short Holder certification excluding CDS-short holders from the 25% threshold."
+            }
+          },
+          {
+            "id": "acceleration-judgment",
+            "actor": "S.D.N.Y. Trial Court",
+            "clause_gate": "Section 6.02 Acceleration",
+            "move": "Finds Section 4.19 breached, invalidates Windstream's defensive exchange notes, and awards $310.5M.",
+            "effect": "Cross-defaults force Windstream into Chapter 11 bankruptcy.",
+            "source_refs": [
+              "windstream-sdny-2019"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Exposure to historical default notice",
+          "before_label": "Assumed finality",
+          "after_label": "Unbounded default clause",
+          "closed_label": "With L2 Windstream blocker",
+          "rows": [
+            {
+              "label": "Default window on disclosed deal",
+              "before_text": "Assumed settled",
+              "after_text": "Open years post-closing",
+              "closed_text": "Barred after 2 yrs + net-long check",
+              "before_weight": 20,
+              "after_weight": 100,
+              "closed_weight": 20,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Compares bounded two-year repose exposure against indefinite post-closing default vulnerability under Windstream's 2013 Indenture.",
+          "source_refs": [
+            "windstream-sdny-2019"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2013-01-23"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2013-01-23"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2017-09-21"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2017-09-22"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2017-10"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2019-02-15"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open in indentures and loans lacking 2-year default repose and net-short disenfranchisement clauses"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-09-21"
+          },
+          "description": "Aurelius delivered a >25% notice of default challenging Windstream's April 2015 Uniti sale-leaseback spin-off.",
+          "source_refs": [
+            "windstream-sdny-2019"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-02-15"
+          },
+          "description": "Judge Jesse Furman (S.D.N.Y.) ruled the 2015 transaction breached Section 4.19 and awarded a $310.5M acceleration judgment, triggering Windstream's Feb. 25, 2019 Chapter 11 filing.",
+          "source_refs": [
+            "windstream-sdny-2019"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-18",
+      "published_date": "2026-12-18",
+      "last_modified_date": "2026-12-18"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Corporate issuer and net-long stakeholders",
+      "moving_party": "25% single-series noteholder holding credit-default-swap protection",
+      "protection_summary": "Publicly closed transactions approved by regulators years earlier are assumed safe from sudden acceleration.",
+      "protection_basis": "60-day notice-and-cure mechanics and absence of contemporaneous creditor objection.",
+      "holder_exposure": "Immediate $310.5M bond acceleration and cross-default forcing a solvent-liquidity operating company into Chapter 11.",
+      "mover_optionality": "Buy 25% of one bond tranche plus CDS protection and notice a latent covenant breach years after closing.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Single >25% series holder acting unilaterally.",
+        "source_refs": [
+          "windstream-sdny-2019"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Indenture placed zero time limit on noticing past covenant breaches.",
+        "source_refs": [
+          "windstream-sdny-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "Silent on repose limits and holder CDS positions; strict reading of Section 4.19 sale-leaseback covenant.",
+        "source_refs": [
+          "windstream-sdny-2019"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "60-day written cure notice under Section 6.01(a)(v).",
+        "source_refs": [
+          "windstream-sdny-2019"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Consent solicitation failed under judicial scrutiny; resulted in $310.5M judgment and Chapter 11.",
+        "source_refs": [
+          "windstream-sdny-2019"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Accelerated entire debt structure into bankruptcy.",
+        "source_refs": [
+          "windstream-sdny-2019"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Without a two-year repose clause or net-short creditor screen, a fund holding credit-default swaps bought 25% of Windstream's notes two years after a disclosed spin-off and won a $310.5M default judgment."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "windstream-sdny-2019",
+      "locator": "U.S. Bank v. Windstream, 2019 WL 948120 · Plain-Text Enforcement Analysis",
+      "text": "The Court held that Windstream's Restricted Subsidiaries transferred assets and paid and operated the leased telecom network in substance and fact, breaching Section 4.19's Sale and Leaseback covenant, and that a court must enforce unambiguous indenture default rights regardless of a noteholder's financial motives in the credit-default-swap market.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "New York courts enforce unambiguous indenture default triggers regardless of a holder's derivative short position or two-year delay, requiring issuers to draft explicit repose cutoffs and net-short verification rules.",
+    "strongest_counterargument": "Windstream argued parent holding company Holdings (not the Restricted Subsidiaries) signed the Master Lease and that noticing a default two years later for CDS gain violated good faith.",
+    "response": "Judge Furman pierced the parent-signature formality because the Restricted Subsidiaries used and paid for the network exclusively, and held exercising an express contract right cannot breach the implied covenant.",
+    "outcome": "upheld",
+    "source_refs": [
+      "windstream-sdny-2019"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "New York indenture contract law (2013 Indenture; 2015 Uniti spin-off; February 15, 2019 S.D.N.Y. trial opinion).",
+    "reviewed_sources": [
+      {
+        "id": "windstream-sdny-2019",
+        "kind": "opinion",
+        "title": "U.S. Bank National Ass'n v. Windstream Services, LLC",
+        "publisher": "U.S. District Court for the Southern District of New York",
+        "citation": "No. 17-CV-7857 (JMF), 2019 WL 948120 (S.D.N.Y. Feb. 15, 2019)",
+        "pin_cite": "Findings of Fact & Conclusions of Law on Section 4.19 Sale-Leaseback Default & $310,459,959.58 Judgment",
+        "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2017cv07857/481122/249/",
+        "retrieved_date": "2026-12-18",
+        "version": "Decided February 15, 2019",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Aurelius private ISDA credit-default-swap trade confirmations."
+    ],
+    "non_claims": [
+      "Judge Furman noted Aurelius's alleged CDS motivation was legally irrelevant where the plain text of the indenture contained no net-short restriction and Section 4.19 was in fact breached."
+    ]
+  },
+  "detection_prompt": "Inspect Article VI Events of Default for (1) a two-year sunset barring default notices on publicly disclosed transactions and (2) a Net Short Holder certification and derivative-position screen.",
+  "related_advisories": [
+    "LVE-2026-0017",
+    "LVE-2026-0026"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

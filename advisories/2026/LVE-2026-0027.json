@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0027",
+  "revision": 1,
+  "pin": "LVE-2026-0027@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0027",
+  "json_url": "https://lve.litil.ai/LVE-2026-0027.json",
+  "legacy_aliases": [],
+  "title": "The United Rentals / Cerberus Specific-Performance Trap",
+  "historical_tag": "(United Rentals, 2007)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1020@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "United Rentals, Inc. / RAM Holdings, Inc. (Cerberus) Merger Agreement dated July 22, 2007 (Sections 8.2(e) and 9.10)",
+  "proposition": "Where a merger agreement's specific-performance clause is made 'subject to' a reverse-termination-fee clause barring equitable relief, the fee cap overrides specific performance and converts the signed buyout into a priced walk-away option.",
+  "mechanics": [
+    "Section 9.10 grants United Rentals specific performance to compel buyer RAM Holdings to close the $4 billion merger, while ending with 'subject to the terms and conditions of Section 8.2(e).'",
+    "Section 8.2(e) makes the $100 million reverse termination fee the 'sole and exclusive remedy' and states that in 'no event shall the Company seek equitable relief.'",
+    "When Cerberus repudiates closing in November 2007, Chancellor Chandler resolves the textual clash under the forthright-negotiator principle and permits Cerberus to walk away for $100 million."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cerberus-subject-to-trap",
+        "mode": "contract",
+        "class_pin": "LVC-1020@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Subordinated specific-performance clause overridden by $100M exclusive-remedy cap",
+        "premise": "Section 9.10 promises specific performance to close the $4B merger, while ending with 'subject to Section 8.2(e),' which bars equitable relief above $100M.",
+        "source_refs": [
+          "uri-delch-2007"
+        ],
+        "record_outcome": "Chancery denied specific performance on Dec. 21, 2007 (937 A.2d 810), establishing modern conditional equity-draw specific-performance drafting.",
+        "steps": [
+          {
+            "id": "buyer-repudiates-closing",
+            "actor": "Cerberus / RAM Holdings",
+            "clause_gate": "Section 8.2(e) Reverse Termination Fee",
+            "move": "Declines to close the $4B acquisition despite zero Material Adverse Effect and offers the $100M fee.",
+            "effect": "Target sues in Delaware Chancery under Section 9.10 to force closing.",
+            "source_refs": [
+              "uri-delch-2007"
+            ]
+          },
+          {
+            "id": "clause-hierarchy-collision",
+            "actor": "Colliding Remedy Clauses",
+            "clause_gate": "§ 9.10 'subject to § 8.2(e)'",
+            "move": "Section 8.2(e)'s 'in no event shall the Company seek equitable relief' collides with and subordinates Section 9.10.",
+            "effect": "Contract fails to establish an unambiguous right to force closing.",
+            "source_refs": [
+              "uri-delch-2007"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Removing 'subject to' clarifies pre-termination priority against shell Merger Sub, yet without direct third-party beneficiary enforcement on the PE Sponsor's Equity Commitment Letter, the shell vehicle holds no cash to close."
+              },
+              "how_stopped": "L2 confines the fee cap strictly to post-termination claims and makes Target an express third-party beneficiary of the Equity Commitment Letter when debt is ready to fund."
+            }
+          },
+          {
+            "id": "forthright-negotiator-ruling",
+            "actor": "Delaware Court of Chancery",
+            "clause_gate": "Forthright Negotiator Doctrine",
+            "move": "Resolves textual ambiguity against United Rentals based on bargaining history.",
+            "effect": "Cerberus exits the $4B buyout for $100M.",
+            "source_refs": [
+              "uri-delch-2007"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Buyer closing obligation",
+          "before_label": "Target expectation (§ 9.10)",
+          "after_label": "Subordinated text (§ 8.2(e))",
+          "closed_label": "With L2 conditional closing clause",
+          "rows": [
+            {
+              "label": "Enforceable obligation on buyer",
+              "before_text": "Close $4.0B buyout",
+              "after_text": "Walk away for $100M (2.5%)",
+              "closed_text": "Forced equity draw & close",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Compares $4.0B transaction value against the $100M reverse termination fee (2.5% of equity value) enforced under Section 8.2(e).",
+          "source_refs": [
+            "uri-delch-2007"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2007-07-22"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2007-07-22"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2007-11-14"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2007-11-14"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2007-11-19"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2007-12-21"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains a recurring drafting hazard whenever remedy and cap cross-references conflict"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2007-11-14"
+          },
+          "description": "Cerberus affiliate RAM Holdings informed United Rentals it would not close the $4B acquisition and offered the $100M reverse breakup fee.",
+          "source_refs": [
+            "uri-delch-2007"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2007-12-21"
+          },
+          "description": "Chancellor Chandler denied specific performance after trial (937 A.2d 810), permitting Cerberus to exit for $100M.",
+          "source_refs": [
+            "uri-delch-2007"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-18",
+      "published_date": "2026-12-18",
+      "last_modified_date": "2026-12-18"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Target company and public stockholders in a signed cash buyout",
+      "moving_party": "Private-equity buyer vehicle (RAM Holdings / Cerberus)",
+      "protection_summary": "Section 9.10 appeared to grant specific performance forcing the buyer to close when there was no MAE.",
+      "protection_basis": "Express Specific Performance covenant in Section 9.10.",
+      "holder_exposure": "Loss of $4B cash buyout certainty in exchange for a 2.5% ($100M) walk-away fee.",
+      "mover_optionality": "Invoke Section 8.2(e)'s ban on equitable relief and 'subject to' hierarchy to walk away with zero breach finding needed.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Buyer elected not to close and offered $100M fee.",
+        "source_refs": [
+          "uri-delch-2007"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Unconditional walk-away priced at $100M under Section 8.2(e).",
+        "source_refs": [
+          "uri-delch-2007"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Direct text conflict resolved via 'subject to' subordination and forthright-negotiator rule.",
+        "source_refs": [
+          "uri-delch-2007"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Written repudiation letter delivered Nov. 14, 2007.",
+        "source_refs": [
+          "uri-delch-2007"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "United Rentals terminated post-judgment and collected $100M fee.",
+        "source_refs": [
+          "uri-delch-2007"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Eliminated closing certainty on a $4B public buyout.",
+        "source_refs": [
+          "uri-delch-2007"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Making Section 9.10's specific-performance clause 'subject to Section 8.2(e)' allowed Cerberus's $100M exclusive-remedy cap to defeat closing on a $4B buyout."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "uri-delch-2007",
+      "locator": "Merger Agreement §§ 9.10 & 8.2(e) (quoted at 937 A.2d at 815 to 817)",
+      "text": "The provisions of this Section 9.10 shall be subject to the terms and conditions of Section 8.2(e)... In no event shall the Company seek equitable relief or seek to recover any money damages in excess of such amount from Parent, Merger Sub or Guarantor.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "subject to the terms and conditions of Section 8.2(e)",
+        "In no event shall the Company seek equitable relief"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Subordinating Section 9.10 to Section 8.2(e)'s equitable-relief ban turned the buyout into a $100M walk-away option."
+    }
+  ],
+  "interpretation": {
+    "position": "Never subordinate a specific-performance clause ('subject to') to a termination-fee limitation paragraph; modern PE merger agreements explicitly divide pre-termination specific performance (conditioned on debt availability) from post-termination fee exclusivity.",
+    "strongest_counterargument": "United Rentals argued Section 8.2(e) applied only if United Rentals itself chose to terminate the agreement rather than sue for specific performance.",
+    "response": "Chancellor Chandler found both readings plausible on the text, and because Cerberus had bluntly told United Rentals during negotiations that $100M was its maximum walk-away price while United Rentals failed to clarify Section 8.2(e), United Rentals lost under the forthright-negotiator doctrine.",
+    "outcome": "upheld",
+    "source_refs": [
+      "uri-delch-2007"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "Delaware M&A contract law (July 2007 Merger Agreement; December 21, 2007 Court of Chancery post-trial opinion).",
+    "reviewed_sources": [
+      {
+        "id": "uri-delch-2007",
+        "kind": "opinion",
+        "title": "United Rentals, Inc. v. RAM Holdings, Inc.",
+        "publisher": "Delaware Court of Chancery",
+        "citation": "937 A.2d 810 (Del. Ch. Dec. 21, 2007)",
+        "pin_cite": "Post-Trial Opinion Analyzing Sections 8.2(e) & 9.10 and Forthright Negotiator Principle (pp. 830 to 845)",
+        "url": "https://law.justia.com/cases/delaware/court-of-chancery/2007/99990-1.html",
+        "retrieved_date": "2026-12-18",
+        "version": "Decided December 21, 2007",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Redlined July 2007 markup drafts beyond those quoted in Chancellor Chandler's opinion."
+    ],
+    "non_claims": [
+      "Chancellor Chandler found the clash between Sections 9.10 and 8.2(e) textually ambiguous before resolving it via extrinsic bargaining history and the forthright-negotiator principle."
+    ]
+  },
+  "detection_prompt": "Compare the Specific Performance section and the Reverse Termination Fee / Effect of Termination section word for word. Flag any 'subject to' cross-reference or 'no equitable relief' sentence that applies prior to valid termination.",
+  "related_advisories": [
+    "LVE-2026-0010",
+    "LVE-2026-0028",
+    "LVE-2026-0029"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

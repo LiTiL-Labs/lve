@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0030",
+  "revision": 1,
+  "pin": "LVE-2026-0030@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0030",
+  "json_url": "https://lve.litil.ai/LVE-2026-0030.json",
+  "legacy_aliases": [],
+  "title": "Garfield v. Boxed Dual-Class Share-Vote Defect",
+  "historical_tag": "(Garfield v. Boxed, 2022)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1022@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Seven Oaks Acquisition Corp. / Boxed, Inc. Certificate of Incorporation & De-SPAC Authorized-Share Charter Amendment",
+  "proposition": "Where a dual-class Delaware charter designates Class A and Class B common stock as separate classes rather than series of one class and omits a DGCL Section 242(b)(2) opt-out, expanding authorized Class A shares via a combined Class A and Class B vote violates the statute and renders the over-issued shares defective.",
+  "mechanics": [
+    "The SPAC charter establishes Class A Common Stock and Class B Founder Common Stock as two separate stock classes without an original DGCL Section 242(b)(2) class-vote opt-out.",
+    "To close its de-SPAC merger with Boxed, the company schedules a combined Class A + Class B vote to expand authorized Class A shares, relying on Class B founder votes to clear the threshold.",
+    "Following a pre-vote stockholder demand and subsequent December 27, 2022 Chancery opinion (Garfield v. Boxed, Inc.), dozens of multi-class public companies discover their prior combined-vote share increases violated Section 242(b)(2) and file emergency DGCL Section 205 validation petitions before Delaware amends Section 242(d) in August 2023."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Effective August 1, 2023, 8 Del. C. § 242(d)(2) reduced the default approval threshold for listed public corporations increasing authorized shares from a majority of all outstanding shares to a majority of votes cast, while preserving separate class-vote architecture where no § 242(b)(2) opt-out exists and leaving unlisted corporations and pre-August 2023 amendments subject to § 242(b)(2) and § 205 validation.",
+      "source_refs": [
+        "garfield-boxed-2022",
+        "dgcl-242d-2023"
+      ]
+    },
+    "paths": [
+      {
+        "id": "boxed-dual-class-242b2-defect",
+        "mode": "contract",
+        "class_pin": "LVC-1022@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Combined Class A + B share-increase vote fails DGCL § 242(b)(2) separate-class requirement",
+        "premise": "Charter creates Class A and Class B Common Stock as separate classes without a § 242(b)(2) opt-out, while the merger proxy schedules only a combined vote.",
+        "source_refs": [
+          "garfield-boxed-2022",
+          "dgcl-242d-2023"
+        ],
+        "record_outcome": "Boxed added a separate Class A vote before closing and paid an $850K mootness fee; 50+ public dual-class companies filed emergency DGCL § 205 Chancery validation petitions in early 2023.",
+        "steps": [
+          {
+            "id": "charter-omits-opt-out",
+            "actor": "Original Charter Drafters",
+            "clause_gate": "8 Del. C. §§ 102(a)(4) & 242(b)(2)",
+            "move": "Designate Class A and Class B as separate classes of common stock while omitting the standard § 242(b)(2) authorized-share opt-out.",
+            "effect": "Triggers mandatory separate Class A voting on any Class A share increase.",
+            "source_refs": [
+              "garfield-boxed-2022"
+            ]
+          },
+          {
+            "id": "combined-proxy-tally",
+            "actor": "Board & Class B Sponsors",
+            "clause_gate": "Charter Amendment Proxy Vote",
+            "move": "Propose expanding authorized Class A shares via a single combined Class A + Class B vote.",
+            "effect": "Without correction, every excess Class A share issued in the merger is statutorily defective.",
+            "source_refs": [
+              "garfield-boxed-2022"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Inserting a § 242(b)(2) opt-out prospectively works at formation, yet an existing charter lacking the opt-out cannot add one without first passing a separate class vote.",
+                "L2": "Requiring separate class votes on new legacy amendments prevents fresh defects, yet leaves prior unvalidated share increases clouding existing capitalization."
+              },
+              "how_stopped": "L3 combines a formation § 242(b)(2) opt-out, separate class-vote checks on legacy charters, and a pre-closing election-tally audit with DGCL § 204/205 validation."
+            }
+          },
+          {
+            "id": "chancery-242b2-ruling",
+            "actor": "Delaware Court of Chancery",
+            "clause_gate": "Garfield v. Boxed & DGCL § 205",
+            "move": "Holds separate Class A approval was statutorily required, triggering market-wide § 205 ratification filings.",
+            "effect": "Delaware enacts § 242(d)(2) in Aug. 2023 for listed votes-cast thresholds.",
+            "source_refs": [
+              "garfield-boxed-2022",
+              "dgcl-242d-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Class A statutory voting gate",
+          "before_label": "Combined A+B proxy",
+          "after_label": "Chancery § 242(b)(2) rule",
+          "closed_label": "Formation opt-out / § 205 cure",
+          "rows": [
+            {
+              "label": "Validity of expanded Class A shares",
+              "before_text": "Assumed valid on combined vote",
+              "after_text": "Defective without Class A vote",
+              "closed_text": "Valid via opt-out or § 205 order",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Without an original § 242(b)(2) opt-out or separate Class A approval, 100% of shares issued above the original Class A cap required judicial validation under 8 Del. C. § 205.",
+          "source_refs": [
+            "garfield-boxed-2022",
+            "dgcl-242d-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2021-12"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2022-12-27"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2022-02"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2022-12-27"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2023-08-01"
+      },
+      "history": [
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-12-27"
+          },
+          "description": "Vice Chancellor Zurn ruled in Garfield v. Boxed, Inc. (2022 WL 17959766) that Class A and Class B were separate classes requiring a separate Class A vote under DGCL § 242(b)(2), sparking over 50 Section 205 petitions.",
+          "source_refs": [
+            "garfield-boxed-2022"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-08-01"
+          },
+          "description": "Delaware enacted 8 Del. C. § 242(d)(2), lowering the default vote for listed-company authorized-share increases to votes cast, while leaving separate-class architecture and unlisted/legacy increases subject to audit.",
+          "source_refs": [
+            "dgcl-242d-2023"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-18",
+      "published_date": "2026-12-18",
+      "last_modified_date": "2026-12-18"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Class A public stockholders and reliance buyers of newly issued shares",
+      "moving_party": "Board and Class B sponsors / high-vote founders",
+      "protection_summary": "DGCL Section 242(b)(2) guarantees a separate class vote on authorized-share expansions unless the charter opted out.",
+      "protection_basis": "8 Del. C. § 242(b)(2) mandatory separate class-voting statute.",
+      "holder_exposure": "Combined-vote amendments bypass Class A's statutory veto while leaving billions in newly issued de-SPAC or IPO shares under a cloud of statutory invalidity.",
+      "mover_optionality": "Treat Class A and Class B as mere series on a proxy tally without checking exact charter 'class' phrasing or opt-out text.",
+      "who": {
+        "value": "coalition",
+        "detail": "Board and Class B insider votes.",
+        "source_refs": [
+          "garfield-boxed-2022"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Occurs whenever charter uses 'class' labels without a § 242(b)(2) opt-out.",
+        "source_refs": [
+          "garfield-boxed-2022"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Combined proxy tally directly violated 8 Del. C. § 242(b)(2).",
+        "source_refs": [
+          "garfield-boxed-2022"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Visible on the face of the filed charter and proxy voting instructions.",
+        "source_refs": [
+          "garfield-boxed-2022"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Boxed held a separate Class A vote pre-closing; 50+ peers cured past votes via DGCL § 205 petitions.",
+        "source_refs": [
+          "garfield-boxed-2022"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Bypassed statutory Class A voting right and clouded share validity.",
+        "source_refs": [
+          "garfield-boxed-2022"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because the charter defined Class A and Class B as separate classes rather than series and omitted a Section 242(b)(2) opt-out, increasing authorized Class A shares without a separate Class A vote was statutorily invalid."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "garfield-boxed-2022",
+      "locator": "Garfield v. Boxed, Inc., 2022 WL 17959766 · Separate-Class Holding",
+      "text": "Vice Chancellor Zurn held that where a charter authorizes shares of 'Class A Common Stock' and 'Class B Common Stock' without expressly designating them as series within a single class under Section 102(a)(4) and without a Section 242(b)(2) opt-out, any amendment increasing authorized Class A shares requires the separate affirmative vote of Class A holders.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Every multi-class Delaware charter should include a verbatim DGCL § 242(b)(2) opt-out at formation, and M&A buyers auditing dual-class targets must verify certified class-by-class election tallies on all historical share increases.",
+    "strongest_counterargument": "Boxed argued its charter grouped Class A and Class B under an umbrella heading of 'Common Stock,' making them mere series exempt from separate class voting.",
+    "response": "The Court of Chancery held statutory text requires express 'series' designation authority under § 102(a)(4); naming 'Class A' and 'Class B' without series language created separate statutory classes.",
+    "outcome": "rejected",
+    "source_refs": [
+      "garfield-boxed-2022",
+      "dgcl-242d-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "Delaware corporate law (December 27, 2022 Court of Chancery ruling; August 1, 2023 DGCL § 242(d) amendment).",
+    "reviewed_sources": [
+      {
+        "id": "garfield-boxed-2022",
+        "kind": "opinion",
+        "title": "Garfield v. Boxed, Inc.",
+        "publisher": "Delaware Court of Chancery",
+        "citation": "C.A. No. 2022-0132-MTZ, 2022 WL 17959766 (Del. Ch. Dec. 27, 2022)",
+        "pin_cite": "Memorandum Opinion Holding Class A and Class B Common Stock Were Separate Classes Under 8 Del. C. §§ 102(a)(4) & 242(b)(2)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=341920",
+        "retrieved_date": "2026-12-18",
+        "version": "Decided December 27, 2022",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dgcl-242d-2023",
+        "kind": "statute",
+        "title": "Delaware General Corporation Law § 242(b)(2) & § 242(d)(2)",
+        "publisher": "State of Delaware",
+        "citation": "8 Del. C. § 242(b)(2), (d)(2) (eff. Aug. 1, 2023)",
+        "pin_cite": "Votes-Cast Threshold for Listed-Stock Share Increases & Separate-Class Opt-Out Rules",
+        "url": "https://delcode.delaware.gov/title8/c001/sc08/index.html",
+        "retrieved_date": "2026-12-18",
+        "version": "Current 2026 Statute",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Individual Section 205 validation transcripts across follow-on 2023 SPAC petitioners."
+    ],
+    "non_claims": [
+      "Effective August 1, 2023, DGCL § 242(d)(2) eases prospective listed-company authorized-share increases to a majority of votes cast (unless opted out), though a separate class vote of votes cast still applies where no § 242(b)(2) opt-out exists, and unlisted companies plus pre-August 2023 legacy amendments remain governed by prior § 242(b)(2) rules."
+    ]
+  },
+  "detection_prompt": "Read Article IV (Capitalization) of the Certificate of Incorporation to check whether Class A and Class B are separate classes without an 'irrespective of Section 242(b)(2)' opt-out, and verify all past Certificates of Amendment against separate class vote tallies.",
+  "related_advisories": [
+    "LVE-2026-0012",
+    "LVE-2026-0014",
+    "LVE-2026-0031"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0032",
+  "revision": 1,
+  "pin": "LVE-2026-0032@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0032",
+  "json_url": "https://lve.litil.ai/LVE-2026-0032.json",
+  "legacy_aliases": [],
+  "title": "The \"Zeroed-Out\" Walton GRAT",
+  "historical_tag": "(Walton GRAT, 2000)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1023@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "U.S. Federal Tax Law (IRC § 2702)",
+  "affected_instrument": "Audrey J. Walton Two-Year Grantor Retained Annuity Trusts (1993) under 26 U.S.C. §§ 2702 & 7520 and 26 C.F.R. § 25.2702-3",
+  "proposition": "By structuring a short-term Grantor Retained Annuity Trust to pay fixed annuities back to the grantor (or the grantor's estate if she dies mid-term) equal to 100% of contributed principal plus the IRS Section 7520 actuarial rate, the taxable gift remainder values at virtually zero while passing 100% of excess stock appreciation to heirs free of gift tax.",
+  "mechanics": [
+    "The grantor transfers $100 million of concentrated stock into a two-year irrevocable trust retaining a fixed annuity scheduled to return 100% of the initial value plus the statutory IRS Section 7520 interest hurdle.",
+    "To prevent mortality discounts from shrinking the retained annuity under IRS regulations, the trust directs any remaining annuity installments to the grantor's estate if the grantor dies within the two-year term (upheld unanimously in Walton v. Commissioner, 115 T.C. 589).",
+    "If the stock underperforms the Section 7520 hurdle, all shares simply return to the grantor with zero tax loss; if the stock surges above the hurdle, 100% of the excess wealth transfers to the remainder beneficiaries with virtually zero gift tax."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "walton-zeroed-out-grat",
+        "mode": "contract",
+        "class_pin": "LVC-1023@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Two-year zeroed-out Walton GRAT transfers above-hurdle stock surge with $0 gift tax",
+        "premise": "IRC § 2702 values a retained fixed annuity using the IRS § 7520 interest table while ignoring single-stock upside volatility.",
+        "source_refs": [
+          "walton-ustc-2000",
+          "treas-reg-2702-3"
+        ],
+        "record_outcome": "Upheld unanimously in Walton v. Commissioner (115 T.C. 589) and codified in 26 C.F.R. § 25.2702-3, becoming the standard pre-IPO and billionaire wealth-transfer engine.",
+        "steps": [
+          {
+            "id": "zeroed-annuity-funding",
+            "actor": "Equity Grantor",
+            "clause_gate": "IRC §§ 2702(b)(1) & 7520",
+            "move": "Funds a 2-year GRAT with $100M of stock and sets fixed annuities to grantor (or estate) equal to $100M plus the § 7520 hurdle.",
+            "effect": "Actuarial value of the remainder gift reported on Form 709 equals ~$0.",
+            "source_refs": [
+              "walton-ustc-2000",
+              "treas-reg-2702-3"
+            ]
+          },
+          {
+            "id": "asymmetric-volatility-harvest",
+            "actor": "Rolling 2-Year GRATs",
+            "clause_gate": "In-Kind Share Return & Swap Power",
+            "move": "Stock surges 60% ($160M value); trust pays the ~$108M annuity back to grantor and isolates ~$52M of pure gain.",
+            "effect": "Heads heirs win tax-free upside; tails grantor gets shares back to re-roll.",
+            "source_refs": [
+              "walton-ustc-2000"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "A 10-year minimum term blocks two-year single-stock rolling isolation, yet still allows zeroed-out remainder valuation at funding.",
+                "L2": "Adding a 25% minimum taxable remainder eliminates zeroed-out creation, yet grantors can still lock in mid-term price spikes tax-free via IRC § 675(4)(C) asset swaps unless swap gain recognition applies."
+              },
+              "how_stopped": "L3 mandates a 10-year minimum term, a 25% minimum taxable remainder floor, and fair-market-value gain recognition on grantor-trust swaps and in-kind annuity payments."
+            }
+          },
+          {
+            "id": "tax-free-remainder-vesting",
+            "actor": "Remainder Dynasty Trust",
+            "clause_gate": "Treas. Reg. § 25.2702-3(e)",
+            "move": "Receives the ~$52M excess appreciation at Month 24 free of gift and estate tax.",
+            "effect": "Zero lifetime gift-tax exemption consumed.",
+            "source_refs": [
+              "treas-reg-2702-3"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Taxable gift on $52M transferred gain",
+          "before_label": "Outright stock gift",
+          "after_label": "2-Yr Walton GRAT",
+          "closed_label": "Proposed L3 statutory reform",
+          "rows": [
+            {
+              "label": "Taxable gift value recognized",
+              "before_text": "100% taxed (40% gift tax)",
+              "after_text": "~$0 taxable gift ($52M free)",
+              "closed_text": "25% floor + 10-yr + swap tax",
+              "before_weight": 100,
+              "after_weight": 1,
+              "closed_weight": 85,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Illustrative $100M 2-year Walton GRAT appreciating 60% against an illustrative ~5% § 7520 hurdle (~$108M cumulative annuity return, ~$52M tax-free remainder).",
+          "source_refs": [
+            "walton-ustc-2000",
+            "treas-reg-2702-3"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "month",
+        "value": "1993-04"
+      },
+      "effective_date": {
+        "precision": "month",
+        "value": "1993-04"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "1993-04"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2000-12-22"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "1999"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2000-12-22"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Expressly codified in Treas. Reg. § 25.2702-3 (T.D. 9182, 2005); repeated legislative 10-year minimum GRAT bills have not been enacted"
+      },
+      "history": [
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2000-12-22"
+          },
+          "description": "U.S. Tax Court unanimously invalidated Example 5 of Treas. Reg. § 25.2702-3(e) in Walton v. Commissioner (115 T.C. 589), upholding zeroed-out fixed-term GRATs.",
+          "source_refs": [
+            "walton-ustc-2000"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2005-02-25"
+          },
+          "description": "Treasury issued T.D. 9182 revising 26 C.F.R. § 25.2702-3(d) and (e) to conform to Walton and permit zeroed-out estate-payable qualified annuities.",
+          "source_refs": [
+            "treas-reg-2702-3"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-18",
+      "published_date": "2026-12-18",
+      "last_modified_date": "2026-12-18"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "U.S. federal gift and estate transfer-tax base",
+      "moving_party": "Founders, executives, and ultra-high-net-worth equity grantors",
+      "protection_summary": "IRC Section 2702 was enacted in 1990 to stop artificial estate freezes from shifting upside to heirs without gift tax.",
+      "protection_basis": "26 U.S.C. § 2702(a)-(b) and § 7520 actuarial valuation tables.",
+      "holder_exposure": "Tens of billions of dollars in pre-IPO and public-company appreciation transfer outside the estate and gift tax system on near-zero reported taxable gifts.",
+      "mover_optionality": "Cascade rolling two-year single-stock zeroed-out GRATs: losers return shares harmlessly, winners pass all excess appreciation tax-free.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executed unilaterally by grantor trust declaration.",
+        "source_refs": [
+          "walton-ustc-2000",
+          "treas-reg-2702-3"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Expressly authorized by Tax Court precedent and conforming Treasury Regulations.",
+        "source_refs": [
+          "walton-ustc-2000",
+          "treas-reg-2702-3"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 2702(b)(1) values qualified fixed annuities solely via § 7520 interest tables regardless of asset volatility.",
+        "source_refs": [
+          "walton-ustc-2000"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed on IRS Form 709 gift-tax return reporting nominal remainder value.",
+        "source_refs": [
+          "walton-ustc-2000"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Requires federal statutory amendment of IRC § 2702 to close.",
+        "source_refs": [
+          "treas-reg-2702-3"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Eliminates gift tax on above-hurdle wealth transfers.",
+        "source_refs": [
+          "walton-ustc-2000"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because IRC Section 2702 prices a retained annuity at the static IRS Section 7520 interest rate regardless of equity volatility, a two-year zeroed-out Walton GRAT passes 100% of above-hurdle stock gains to heirs with zero gift tax."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "treas-reg-2702-3",
+      "locator": "26 C.F.R. § 25.2702-3(e) (Revised Post-Walton Fixed-Term Qualified Annuity Rule)",
+      "text": "Following Walton v. Commissioner, 115 T.C. 589 (2000), an annuity payable for a specified term of years to the grantor, or to the grantor's estate if the grantor dies prior to expiration of the term, constitutes a single qualified annuity interest valued for the full fixed term under IRC Section 7520 without mortality truncation.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Zeroed-out short-term Walton GRATs are an affirmatively blessed statutory arbitrage under current federal tax law: closing the loophole requires Congress to enact minimum 10-year terms, minimum taxable remainder floors, and grantor-trust swap recognition.",
+    "strongest_counterargument": "The IRS originally argued in Example 5 that an annuity payable to the grantor's estate upon premature death was a separate non-qualified contingent interest, forcing at least a ~1% to 10% mortality-based taxable gift.",
+    "response": "A unanimous 13-0 Tax Court held IRC § 2702's legislative history explicitly blessed fixed-term annuities payable to the grantor or estate, forcing Treasury to rewrite its regulation in 2005.",
+    "outcome": "upheld",
+    "source_refs": [
+      "walton-ustc-2000",
+      "treas-reg-2702-3"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "U.S. Federal Gift and Estate Tax Law (IRC §§ 2702, 7520; 115 T.C. 589; 26 C.F.R. § 25.2702-3 current through 2026).",
+    "reviewed_sources": [
+      {
+        "id": "walton-ustc-2000",
+        "kind": "opinion",
+        "title": "Walton v. Commissioner of Internal Revenue",
+        "publisher": "United States Tax Court",
+        "citation": "115 T.C. 589 (Dec. 22, 2000)",
+        "pin_cite": "Reviewed Opinion Invalidating Treas. Reg. § 25.2702-3(e) Example 5 & Upholding Fixed-Term Estate-Payable Annuity Valuation",
+        "url": "https://ustaxcourt.gov/",
+        "retrieved_date": "2026-12-18",
+        "version": "Decided December 22, 2000",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "treas-reg-2702-3",
+        "kind": "regulation",
+        "title": "Treasury Regulation § 25.2702-3 (Qualified Annuity Interests; T.D. 9182 Conforming Amendment)",
+        "publisher": "U.S. Department of the Treasury / IRS",
+        "citation": "26 C.F.R. § 25.2702-3(d)-(e) (70 Fed. Reg. 9222, Feb. 25, 2005)",
+        "pin_cite": "Revision of Example 5 Acquiescing in Walton v. Commissioner",
+        "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-B/part-25/subject-group-ECFRc8b3f5e0a8b8c0a/section-25.2702-3",
+        "retrieved_date": "2026-12-18",
+        "version": "Current 2026 eCFR",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "If the grantor dies before the GRAT annuity term expires, the trust corpus is generally pulled back into the grantor's taxable estate under IRC § 2036, which is why practitioners use short two-year terms rather than long terms."
+    ]
+  },
+  "detection_prompt": "Check whether the statutory regime or trust rules permit two-year fixed annuities priced at the Section 7520 rate with zero minimum taxable remainder and tax-free grantor-trust asset substitution under IRC § 675(4)(C).",
+  "related_advisories": [
+    "LVE-2026-0021"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

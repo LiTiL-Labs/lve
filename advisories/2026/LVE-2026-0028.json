@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0028",
+  "revision": 1,
+  "pin": "LVE-2026-0028@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0028",
+  "json_url": "https://lve.litil.ai/LVE-2026-0028.json",
+  "legacy_aliases": [],
+  "title": "Hexion v. Huntsman Insolvency-Opinion Walk",
+  "historical_tag": "(Hexion v. Huntsman, 2008)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1021@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Hexion Specialty Chemicals, Inc. / Huntsman Corp. Merger Agreement dated July 12, 2007 ($10.6B Leveraged Acquisition)",
+  "proposition": "Where a merger agreement lacks a financing out but relies on lender solvency-certificate conditions, a buyer that secretly procures and delivers an unsolicited insolvency opinion to scare off its own committed lenders commits a knowing and intentional breach that pierces its reverse-breakup-fee cap.",
+  "mechanics": [
+    "Apollo-backed Hexion signs a $10.6 billion cash merger agreement with Huntsman containing no financing out and a $325 million reverse breakup fee capped except upon 'knowing and intentional breach.'",
+    "After Huntsman's quarterly earnings soften in 2008, Hexion privately retains valuation firm Duff & Phelps using lowered internal projections without consulting Huntsman to produce an opinion that the combined company would be insolvent.",
+    "Hexion publishes the insolvency opinion and delivers it to committed banks Credit Suisse and Deutsche Bank to choke off debt funding; on September 29, 2008, Delaware Chancery rejects Hexion's MAE claim, finds knowing and intentional financing sabotage, and strips the $325 million liability cap."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "hexion-insolvency-opinion-walk",
+        "mode": "contract",
+        "class_pin": "LVC-1021@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Buyer commissions unsolicited insolvency opinion to trigger bank solvency walk-out",
+        "premise": "Merger lacks a financing out, yet bank commitment letters require a closing solvency certificate and the merger bars specific performance of the final closing.",
+        "source_refs": [
+          "hexion-delch-2008"
+        ],
+        "record_outcome": "Chancery stripped Hexion's $325M fee cap for knowing and intentional breach (965 A.2d 715), forcing a $1.0B cash settlement.",
+        "steps": [
+          {
+            "id": "secret-insolvency-study",
+            "actor": "Hexion & Duff & Phelps",
+            "clause_gate": "Debt Commitment Solvency Condition",
+            "move": "Secretly build lowered financial projections without target input to generate an opinion that the combined company will be insolvent.",
+            "effect": "Creates documentary ammunition for committed banks to refuse funding.",
+            "source_refs": [
+              "hexion-delch-2008"
+            ]
+          },
+          {
+            "id": "lender-delivery-sabotage",
+            "actor": "Hexion",
+            "clause_gate": "Section 5.12 Financing Best Efforts",
+            "move": "Delivers the insolvency opinion to Credit Suisse and Deutsche Bank and publicly files suit declaring financing dead.",
+            "effect": "Poisons debt syndication and bank willingness to fund the $10.6B acquisition.",
+            "source_refs": [
+              "hexion-delch-2008"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Keeping debt commitments active through the Outside Date without formal amendments does not stop a buyer from feeding adverse solvency letters to banks.",
+                "L2": "Banning unilateral insolvency deliveries establishes a clear breach, yet if damages remain capped at a 3% breakup fee, a remorseful buyer can still price the breach as an exit option."
+              },
+              "how_stopped": "L3 bans unilateral adverse solvency deliveries to lenders, pierces any Reverse Termination Fee cap upon knowing and intentional breach, and bars invoking self-induced financing failure."
+            }
+          },
+          {
+            "id": "chancery-cap-pierce",
+            "actor": "Delaware Court of Chancery",
+            "clause_gate": "Knowing & Intentional Breach Carve-Out",
+            "move": "Rejects MAE defense, orders financing compliance, and removes the $325M damage cap.",
+            "effect": "Uncapped exposure forces $1.0B settlement when banks refuse to fund.",
+            "source_refs": [
+              "hexion-delch-2008"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Buyer walk-away exposure",
+          "before_label": "Planned $325M cap",
+          "after_label": "Post-trial uncapped ruling",
+          "closed_label": "With L3 anti-sabotage lock",
+          "rows": [
+            {
+              "label": "Buyer financial liability on exit",
+              "before_text": "$325M capped fee (3.1%)",
+              "after_text": "$1.0B settlement (cap stripped)",
+              "closed_text": "Sabotage barred + uncapped",
+              "before_weight": 32,
+              "after_weight": 100,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Compares Hexion's $325M reverse breakup fee cap against the $1.0B settlement paid after Chancery pierced the cap for knowing and intentional financing sabotage.",
+          "source_refs": [
+            "hexion-delch-2008"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2007-07-12"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2007-07-12"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2008-06-18"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2008-06-18"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2008-06-18"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2008-09-29"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Contractually addressed by anti-Hexion lender communication covenants and uncapped willful-breach provisions"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2008-06-18"
+          },
+          "description": "Hexion obtained an unsolicited Duff & Phelps insolvency opinion, delivered it to its financing banks, and sued to escape the $10.6B merger.",
+          "source_refs": [
+            "hexion-delch-2008"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2008-09-29"
+          },
+          "description": "Vice Chancellor Lamb ruled Hexion knowingly and intentionally breached its financing covenants (965 A.2d 715), stripping the $325M fee cap and leading to a $1B settlement.",
+          "source_refs": [
+            "hexion-delch-2008"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-18",
+      "published_date": "2026-12-18",
+      "last_modified_date": "2026-12-18"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Target corporation in a no-financing-out leveraged acquisition",
+      "moving_party": "Leveraged buyer seeking to manufacture a bank-funding refusal",
+      "protection_summary": "Committed bank debt and best-efforts financing covenants prevent the buyer from walking away when credit or earnings soften.",
+      "protection_basis": "Section 5.12 Financing Covenants and Section 7.2(e) knowing-and-intentional breach fee-cap carve-out.",
+      "holder_exposure": "Committed banks refuse to fund at closing after receiving the buyer's own insolvency analysis, derailing the $10.6B merger.",
+      "mover_optionality": "Commission a pessimistic third-party insolvency letter unilaterally and hand it to financing banks to trigger their solvency condition.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Buyer acted in secret without consulting target management.",
+        "source_refs": [
+          "hexion-delch-2008"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Executed ahead of closing while debt commitment letters were active.",
+        "source_refs": [
+          "hexion-delch-2008"
+        ]
+      },
+      "text_basis": {
+        "value": "ambiguity",
+        "detail": "Merger excluded specific performance of closing while uncapping knowing-and-intentional covenant breaches.",
+        "source_refs": [
+          "hexion-delch-2008"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Filed public lawsuit attaching the insolvency opinion simultaneously with lender delivery.",
+        "source_refs": [
+          "hexion-delch-2008"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Chancery pierced the $325M cap; Apollo/Hexion paid $1.0B to settle after banks refused to fund.",
+        "source_refs": [
+          "hexion-delch-2008"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Destroyed syndication and lender willingness to fund the $10.6B deal.",
+        "source_refs": [
+          "hexion-delch-2008"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Delivering a secretly commissioned insolvency opinion to scare off committed LBO lenders constituted a knowing and intentional breach in Hexion v. Huntsman, stripping the buyer's $325M damage cap."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "hexion-delch-2008",
+      "locator": "Hexion v. Huntsman, 965 A.2d at 756 · Financing Covenant Sabotage Holding",
+      "text": "Vice Chancellor Lamb held that Hexion knowingly and intentionally breached its obligation to use reasonable best efforts to consummate the financing by secretly commissioning an insolvency opinion based on pessimistic projections without consulting Huntsman and publishing that opinion to its lending banks, stripping Hexion of the $325 million reverse breakup fee cap.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Financing covenants in leveraged mergers should expressly bar unilateral adverse solvency communications to lenders and pair uncapped willful-breach liability with conditional equity specific performance.",
+    "strongest_counterargument": "Hexion argued it had a duty to inform its lenders if it believed the combined entity could not deliver a truthful solvency certificate at closing.",
+    "response": "The Court of Chancery held solvency could only be tested at closing after consulting Huntsman and exploring remedies, whereas Hexion acted affirmatively to kill the financing.",
+    "outcome": "rejected",
+    "source_refs": [
+      "hexion-delch-2008"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "Delaware M&A contract law (July 2007 Merger Agreement; September 29, 2008 Court of Chancery post-trial opinion).",
+    "reviewed_sources": [
+      {
+        "id": "hexion-delch-2008",
+        "kind": "opinion",
+        "title": "Hexion Specialty Chemicals, Inc. v. Huntsman Corp.",
+        "publisher": "Delaware Court of Chancery",
+        "citation": "965 A.2d 715 (Del. Ch. Sept. 29, 2008)",
+        "pin_cite": "Post-Trial Opinion on MAE, Financing Sabotage, & Knowing and Intentional Breach (pp. 738 to 763)",
+        "url": "https://law.justia.com/cases/delaware/court-of-chancery/2008/108605-2.html",
+        "retrieved_date": "2026-12-18",
+        "version": "Decided September 29, 2008",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential December 2008 $1.0 billion settlement release agreements among Hexion, Apollo, Huntsman, and the lending banks."
+    ],
+    "non_claims": [
+      "Because the Huntsman agreement barred specific performance of the closing obligation itself while enforcing specific performance of financing covenants and uncapped damages, the deal ultimately settled for $1.0 billion after the banks stood on the insolvency record."
+    ]
+  },
+  "detection_prompt": "Inspect Financing Covenants and Liability Cap sections to verify whether Buyer is barred from delivering unilateral adverse solvency materials to lenders and whether knowing and intentional breach pierces the Reverse Termination Fee cap.",
+  "related_advisories": [
+    "LVE-2026-0018",
+    "LVE-2026-0027",
+    "LVE-2026-0029"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

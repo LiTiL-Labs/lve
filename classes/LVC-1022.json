@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1022",
+  "revision": 1,
+  "pin": "LVC-1022@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1022@1",
+  "title": "Omitted separate class vote on dual-class authorized-share charter amendments",
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1007@1",
+    "LVC-1009@1"
+  ],
+  "mechanism": "When a certificate of incorporation labels Class A and Class B common stock as separate 'classes' rather than 'series' of one class and omits a DGCL Section 242(b)(2) class-vote opt-out, adopting a charter amendment increasing authorized Class A shares via a combined Class A + Class B vote renders the excess authorized and issued shares statutorily defective.",
+  "detection_focus": "Read the Authorized Capital Stock article of the charter verbatim to check whether multiple common stock tiers are designated as separate 'classes' versus 'series,' whether a Section 242(b)(2) opt-out clause is present, and whether prior share-increase votes tallied Class A separately.",
+  "defeating_conditions": [
+    "The original certificate of incorporation includes an express DGCL Section 242(b)(2) opt-out permitting authorized-share changes by combined voting power.",
+    "Alternatively, the corporation either designates tiers as series within one Common Stock class, qualifies under post-2023 DGCL Section 242(d), or obtains a separate class vote (or Section 205 judicial validation)."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Express Section 242(b)(2) separate-class-vote opt-out in charter",
+      "requirement": "Include an explicit DGCL Section 242(b)(2) opt-out in the original charter (or adopt amendments via a separate class vote).",
+      "criteria": [
+        "States verbatim in the charter that the number of authorized shares of any class of common stock may be increased or decreased by the affirmative vote of the holders of a majority of the stock entitled to vote irrespective of Section 242(b)(2)."
+      ],
+      "rider": "The number of authorized shares of Class A Common Stock or Class B Common Stock may be increased or decreased (but not below the number of shares thereof then outstanding) by the affirmative vote of the holders of a majority in voting power of the stock of the Corporation entitled to vote thereon irrespective of the provisions of Section 242(b)(2) of the DGCL.",
+      "residual_risk": "Amending an existing charter that lacked this opt-out at formation still requires a separate class vote of the affected class to insert the opt-out validly."
+    },
+    "L2": {
+      "title": "Separate class tally verification on legacy charter amendments",
+      "requirement": "Extend L1 by auditing historical proxy tallies and requiring a separate class vote whenever amending a legacy dual-class charter lacking a valid formation opt-out.",
+      "criteria": [
+        "Satisfies L1 for prospective charters and verifies for existing charters whether every historical authorized-share amendment either fell under a formation opt-out, met post-2023 Section 242(d), or cleared a separate majority of all outstanding shares (or votes cast under § 242(d)) of that class."
+      ],
+      "rider": "The number of authorized shares of Class A Common Stock or Class B Common Stock may be increased or decreased (but not below the number of shares thereof then outstanding) by the affirmative vote of the holders of a majority in voting power of the stock of the Corporation entitled to vote thereon irrespective of the provisions of Section 242(b)(2) of the DGCL, provided that any amendment to a legacy charter lacking an original Section 242(b)(2) opt-out shall first obtain a separate class vote of the affected class or comply with Section 242(d).",
+      "residual_risk": "Adverse amendments changing the powers, preferences, or special rights of a single class still require a separate class vote under Section 242(b)(2) and cannot be opted out."
+    },
+    "L3": {
+      "title": "Pre-closing capitalization audit and Section 205 ratification gate",
+      "requirement": "Extend L2 by requiring a formation-to-present charter chain audit and DGCL Section 204/205 validation before issuing merger or financing shares.",
+      "criteria": [
+        "Satisfies L1 and L2.",
+        "Requires closing legal diligence to trace every charter amendment against certified inspector-of-election class tallies and cure any defective historical increase under DGCL Section 204 or Section 205 prior to closing."
+      ],
+      "rider": "The number of authorized shares of Class A Common Stock or Class B Common Stock may be increased or decreased (but not below the number of shares thereof then outstanding) by the affirmative vote of the holders of a majority in voting power of the stock of the Corporation entitled to vote thereon irrespective of the provisions of Section 242(b)(2) of the DGCL, provided that any amendment to a legacy charter lacking an original Section 242(b)(2) opt-out shall first obtain a separate class vote of the affected class or comply with Section 242(d), and all historical share-increase amendments shall be verified against certified class-by-class election tallies or validated under Section 204 or Section 205 prior to Closing.",
+      "residual_risk": "Stock-exchange listing rules and contractual preferred-stock protective provisions require independent compliance checks."
+    }
+  }
+}

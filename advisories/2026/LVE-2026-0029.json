@@ -1,0 +1,277 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0029",
+  "revision": 1,
+  "pin": "LVE-2026-0029@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0029",
+  "json_url": "https://lve.litil.ai/LVE-2026-0029.json",
+  "legacy_aliases": [],
+  "title": "The Snow Phipps Debt-Expiration Squeeze",
+  "historical_tag": "(Snow Phipps, 2021)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1021@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Snow Phipps Group, LLC (DecoPac) / KCAKE Acquisition, Inc. (Kohlberg) Stock Purchase Agreement dated March 6, 2020 ($550M Acquisition)",
+  "proposition": "Where specific performance of a buyout is conditioned on debt financing being funded, a buyer that stalls its own lenders with off-market demands until the Debt Commitment Letter expires cannot escape closing under the prevention doctrine.",
+  "mechanics": [
+    "Kohlberg affiliate KCAKE signs a $550 million purchase agreement for cake-decorating supplier DecoPac on March 6, 2020 with conditional specific performance requiring equity closing only if debt financing is funded.",
+    "As COVID-19 lockdowns begin, KCAKE demands new off-market debt terms outside its signed Debt Commitment Letter that its lenders refuse, running out the clock until the Debt Commitment Letter expires without seeking replacement debt.",
+    "KCAKE refuses to close because debt is unfunded; on April 30, 2021, Chancellor McCormick holds under the prevention doctrine that KCAKE caused the debt condition's failure and orders specific performance of the entire $550 million acquisition."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "snow-phipps-debt-clock-squeeze",
+        "mode": "contract",
+        "class_pin": "LVC-1021@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Buyer stalls definitive credit papers until Debt Commitment Letter clock expires",
+        "premise": "Purchase agreement conditions equity specific performance on debt funding being available, while the Debt Commitment Letter carries a hard expiration clock.",
+        "source_refs": [
+          "snow-phipps-delch-2021"
+        ],
+        "record_outcome": "Chancery applied the prevention doctrine on Apr. 30, 2021 (2021 WL 1714202) and ordered KCAKE to close the $550M buyout.",
+        "steps": [
+          {
+            "id": "off-market-debt-demands",
+            "actor": "KCAKE / Kohlberg",
+            "clause_gate": "Definitive Credit Agreement Drafting",
+            "move": "Demands new borrower-favorable terms outside the executed Debt Commitment Letter after COVID-19 hits.",
+            "effect": "Committed lenders reject the unagreed demands while remaining willing to fund the signed terms.",
+            "source_refs": [
+              "snow-phipps-delch-2021"
+            ]
+          },
+          {
+            "id": "commitment-clock-lapse",
+            "actor": "Buyer & Commitment Clock",
+            "clause_gate": "Debt Commitment Expiration & § 11.14(b)",
+            "move": "Runs out the Debt Commitment Letter expiration date without accepting committed flex terms or seeking alternative debt.",
+            "effect": "Asserts specific performance is barred because debt is no longer funded.",
+            "source_refs": [
+              "snow-phipps-delch-2021"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Aligning expiration dates with the Outside Date prevents an early mismatch, yet a buyer can still stall past the Outside Date itself.",
+                "L2": "Requiring full market-flex acceptance proves covenant breach, yet the buyer still argues the literal 'debt funded' condition in the remedy clause is unmet unless prevention override language applies."
+              },
+              "how_stopped": "L3 aligns expiration dates, mandates full market-flex execution, and expressly enforces closing notwithstanding any debt failure or expiration to which Buyer's breach contributed."
+            }
+          },
+          {
+            "id": "prevention-specific-performance",
+            "actor": "Delaware Court of Chancery",
+            "clause_gate": "Prevention Doctrine",
+            "move": "Excuses the 'debt funded' condition because KCAKE's financing breach caused the lapse.",
+            "effect": "Orders full specific performance of the $550M acquisition.",
+            "source_refs": [
+              "snow-phipps-delch-2021"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Enforceable closing outcome",
+          "before_label": "Signed $550M LBO",
+          "after_label": "Attempted expiration exit",
+          "closed_label": "Prevention & L3 override",
+          "rows": [
+            {
+              "label": "Closing obligation after debt lapse",
+              "before_text": "$550M committed close",
+              "after_text": "Walk away (claimed $0 debt)",
+              "closed_text": "$550M forced closing ordered",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Compares KCAKE's attempted exit following Debt Commitment Letter expiration against the full $550M specific-performance decree ordered by the Court of Chancery.",
+          "source_refs": [
+            "snow-phipps-delch-2021"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2020-03-06"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2020-03-06"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2020-04"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2020-04-17"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2020-04-17"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2021-04-30"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Prevention doctrine enforced in Delaware; commitment-date alignment remains essential in LBO agreements"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2020-04"
+          },
+          "description": "KCAKE demanded unagreed credit modifications from its committed lenders until the Debt Commitment Letter expired and refused to close.",
+          "source_refs": [
+            "snow-phipps-delch-2021"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-04-30"
+          },
+          "description": "Chancellor McCormick ordered KCAKE to close the $550M acquisition under the prevention doctrine (2021 WL 1714202).",
+          "source_refs": [
+            "snow-phipps-delch-2021"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-18",
+      "published_date": "2026-12-18",
+      "last_modified_date": "2026-12-18"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Seller in a private-equity leveraged buyout",
+      "moving_party": "Private-equity buyer vehicle stalling debt documentation",
+      "protection_summary": "Conditional specific performance forces the PE sponsor to fund equity whenever debt commitments are available.",
+      "protection_basis": "Reasonable-best-efforts financing covenant and Equity Commitment Letter enforcement right.",
+      "holder_exposure": "Buyer lets its Debt Commitment Letter expire before closing and claims the 'debt funded' condition to specific performance can never be met.",
+      "mover_optionality": "Demand borrower-favorable rewrites rejected by lenders until the shorter Debt Commitment Letter clock runs out.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Buyer controlled bilateral credit-agreement markups with lenders.",
+        "source_refs": [
+          "snow-phipps-delch-2021"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Exploits tight Debt Commitment Letter expiration date during pre-closing window.",
+        "source_refs": [
+          "snow-phipps-delch-2021"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 11.14(b) conditioned equity specific performance on debt financing being funded.",
+        "source_refs": [
+          "snow-phipps-delch-2021"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Buyer notified seller that debt commitments had lapsed without definitive credit papers.",
+        "source_refs": [
+          "snow-phipps-delch-2021"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Chancery excused the debt-funded condition under prevention doctrine and ordered $550M closing.",
+        "source_refs": [
+          "snow-phipps-delch-2021"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Attempted escape from $550M buyout via expired debt commitment.",
+        "source_refs": [
+          "snow-phipps-delch-2021"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Stalling committed lenders with off-market demands until the Debt Commitment Letter expired triggered the prevention doctrine in Snow Phipps, forcing the buyer to close the $550M buyout anyway."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "snow-phipps-delch-2021",
+      "locator": "Snow Phipps v. KCAKE, 2021 WL 1714202 · Prevention Doctrine Holding",
+      "text": "Chancellor McCormick held that although specific performance of equity funding was expressly conditioned on the Debt Financing being funded, a party cannot escape performance by relying on the failure of a condition precedent where its own breach of financing-efforts covenants materially contributed to the Debt Commitment Letter expiring unfunded.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Sellers should require Debt Commitment Letter expiration dates to cushion past the maximum extended Outside Date and write the prevention-doctrine override directly into the conditional specific-performance clause.",
+    "strongest_counterargument": "KCAKE argued literal satisfaction of the 'debt funded' condition was impossible once the third-party lenders' commitment expired prior to judgment.",
+    "response": "The Court of Chancery held the prevention doctrine excuses the condition precedent where the buyer's breach contributed materially to non-occurrence, compelling the sponsor to close.",
+    "outcome": "rejected",
+    "source_refs": [
+      "snow-phipps-delch-2021"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "Delaware M&A contract law (March 2020 Stock Purchase Agreement; April 30, 2021 Court of Chancery post-trial opinion).",
+    "reviewed_sources": [
+      {
+        "id": "snow-phipps-delch-2021",
+        "kind": "opinion",
+        "title": "Snow Phipps Group, LLC v. KCAKE Acquisition, Inc.",
+        "publisher": "Delaware Court of Chancery",
+        "citation": "C.A. No. 2020-0282-KSJM, 2021 WL 1714202 (Del. Ch. Apr. 30, 2021)",
+        "pin_cite": "Post-Trial Memorandum Opinion Enforcing Specific Performance Under Prevention Doctrine",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=319950",
+        "retrieved_date": "2026-12-18",
+        "version": "Decided April 30, 2021",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Post-judgment May 2021 closing funds-flow statements."
+    ],
+    "non_claims": [
+      "Had the committed lenders refused to fund on the originally agreed Debt Commitment Letter terms without any buyer-side obstruction, the conditional specific-performance gate would have operated to cap buyer exposure at the reverse breakup fee."
+    ]
+  },
+  "detection_prompt": "Compare the expiration timestamp in the Debt Commitment Letter against the maximum extended Outside Date in the Merger Agreement, and verify whether the conditional specific-performance clause excuses debt unavailability caused by Buyer's breach.",
+  "related_advisories": [
+    "LVE-2026-0011",
+    "LVE-2026-0020",
+    "LVE-2026-0027",
+    "LVE-2026-0028"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

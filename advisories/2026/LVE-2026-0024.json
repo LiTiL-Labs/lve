@@ -1,0 +1,266 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0024",
+  "revision": 1,
+  "pin": "LVE-2026-0024@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0024",
+  "json_url": "https://lve.litil.ai/LVE-2026-0024.json",
+  "legacy_aliases": [],
+  "title": "The Pluralsight Non-Guarantor Drop-Down",
+  "historical_tag": "(Pluralsight, 2024)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1001@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Pluralsight, Inc. 2021 Direct-Lending Recurring-Revenue Credit Agreement (~$1.2B Private-Credit Facility)",
+  "proposition": "A first-generation J.Crew blocker that prohibits transferring material intellectual property only to Unrestricted Subsidiaries leaves open an identical collateral strip into a Non-Guarantor Restricted Subsidiary.",
+  "mechanics": [
+    "Pluralsight's 2021 private-credit agreement includes a first-generation J.Crew blocker barring material IP transfers to Unrestricted Subsidiaries, while leaving capped investment baskets into Non-Guarantor Restricted Subsidiaries.",
+    "In June 2024, Pluralsight forms a Non-Guarantor Restricted Subsidiary and transfers core intellectual property into it without designating an Unrestricted Subsidiary.",
+    "The Non-Guarantor Restricted Subsidiary raises $50 million of new sponsor financing secured by the separated IP to fund term-loan interest before an August 2024 consensual debt-for-equity handover."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "pluralsight-non-guarantor-bypass",
+        "mode": "contract",
+        "class_pin": "LVC-1001@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Narrow Unrestricted-Subsidiary J.Crew blocker bypassed via Non-Guarantor Restricted Subsidiary",
+        "premise": "An L1 J.Crew blocker covers only Unrestricted Subsidiaries, leaving Non-Guarantor Restricted Subsidiaries outside the collateral lien while technically inside the restricted group.",
+        "source_refs": [
+          "pluralsight-bdc-10q-2024"
+        ],
+        "record_outcome": "Pluralsight raised $50M against IP in a Non-Guarantor Restricted Subsidiary in June 2024 before handing 100% of equity to private-credit lenders in August 2024.",
+        "steps": [
+          {
+            "id": "l1-blocker-check",
+            "actor": "Borrower & Sponsor Counsel",
+            "clause_gate": "L1 Unrestricted-Subsidiary IP Blocker",
+            "move": "Confirm the credit agreement bars moving Material IP to Unrestricted Subsidiaries while leaving Non-Guarantor Restricted Subsidiary baskets open.",
+            "effect": "Direct unrestricted-subsidiary drop-down is blocked; internal non-guarantor path stays open.",
+            "source_refs": [
+              "pluralsight-bdc-10q-2024"
+            ]
+          },
+          {
+            "id": "non-guarantor-ip-shift",
+            "actor": "Pluralsight Loan Parties",
+            "clause_gate": "Non-Guarantor Restricted Subsidiary Investment Basket",
+            "move": "Transfer core intellectual property into a newly created Non-Guarantor Restricted Subsidiary.",
+            "effect": "Transferred IP leaves the Loan Parties' collateral lien without triggering the Unrestricted Subsidiary blocker.",
+            "source_refs": [
+              "pluralsight-bdc-10q-2024"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 bars transfers only to Unrestricted Subsidiaries, which is the exact limitation Pluralsight routed around."
+              },
+              "how_stopped": "L2 bars transferring or exclusively licensing Material IP to any Subsidiary that is not a Guarantor, overriding all investment baskets."
+            }
+          },
+          {
+            "id": "sponsor-priming-loan",
+            "actor": "Non-Guarantor Sub & Sponsor",
+            "clause_gate": "Non-Guarantor Debt Basket",
+            "move": "Raise $50M of sponsor financing against the separated IP to fund interest payments.",
+            "effect": "Sponsor obtains structural priority over the separated IP ahead of the $1.2B lender group.",
+            "source_refs": [
+              "pluralsight-bdc-10q-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Core IP collateral posture",
+          "before_label": "Expected under L1 blocker",
+          "after_label": "Non-guarantor hop",
+          "closed_label": "With L2 Pluralsight blocker",
+          "rows": [
+            {
+              "label": "IP inside Loan Party lien",
+              "before_text": "Assumed protected",
+              "after_text": "Moved to Non-Guarantor Sub",
+              "closed_text": "Locked inside Guarantors",
+              "before_weight": 100,
+              "after_weight": 35,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Illustrative collateral retention comparing full Loan Party lien coverage against structural subordination behind $50M of non-guarantor IP debt.",
+          "source_refs": [
+            "pluralsight-bdc-10q-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2021"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2021"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2024-06"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2024-06"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Resolved out of court without formal lawsuit via August 2024 debt-for-equity recapitalization"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Resolved out of court in August 2024 via consensual debt-for-equity handover to private-credit lenders"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open in agreements with narrow Unrestricted-Subsidiary-only J.Crew blockers"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2024-06"
+          },
+          "description": "Pluralsight shifted IP to a Non-Guarantor Restricted Subsidiary to secure $50M from Vista Equity Partners and pay term-loan interest, leading to an August 2024 lender equitization.",
+          "source_refs": [
+            "pluralsight-bdc-10q-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-18",
+      "published_date": "2026-12-18",
+      "last_modified_date": "2026-12-18"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Direct-lending private-credit syndicate ($1.2B first-lien lenders)",
+      "moving_party": "Pluralsight, Inc. and sponsor Vista Equity Partners",
+      "protection_summary": "Included J.Crew blocker was expected to keep core software IP inside the lenders' collateral package.",
+      "protection_basis": "First-generation Material IP blocker covering Unrestricted Subsidiaries.",
+      "holder_exposure": "Core software IP exited the collateral pool into an unpledged Non-Guarantor Restricted Subsidiary to back $50M of priming sponsor financing.",
+      "mover_optionality": "Use non-guarantor restricted-subsidiary investment baskets instead of designating an Unrestricted Subsidiary.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executed by borrower and sponsor without lender consent.",
+        "source_refs": [
+          "pluralsight-bdc-10q-2024"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Non-guarantor restricted-subsidiary baskets were not overridden by the narrow J.Crew blocker.",
+        "source_refs": [
+          "pluralsight-bdc-10q-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Blocker text named Unrestricted Subsidiaries rather than all non-Loan-Party subsidiaries.",
+        "source_refs": [
+          "pluralsight-bdc-10q-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed to private-credit lenders upon execution in June 2024.",
+        "source_refs": [
+          "pluralsight-bdc-10q-2024"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "August 2024 out-of-court restructuring handed 100% of equity to private-credit lenders.",
+        "source_refs": [
+          "pluralsight-bdc-10q-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Separated core IP from Loan Party collateral lien.",
+        "source_refs": [
+          "pluralsight-bdc-10q-2024"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Because Pluralsight's J.Crew blocker barred IP transfers only to Unrestricted Subsidiaries, moving IP into a Non-Guarantor Restricted Subsidiary escaped the lenders' lien without breaching the blocker."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "pluralsight-bdc-10q-2024",
+      "locator": "First-Generation J.Crew Blocker Gap · Non-Guarantor Restricted Subsidiary Conduit",
+      "text": "Pluralsight's credit agreement contained a J.Crew blocker prohibiting transfers of material intellectual property to Unrestricted Subsidiaries, while leaving investment baskets permitting transfers into Restricted Subsidiaries that were not Loan Party Guarantors. Moving IP into a Non-Guarantor Restricted Subsidiary removed the IP from the collateral package without designating an Unrestricted Subsidiary.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "An L1 J.Crew blocker confined to Unrestricted Subsidiaries fails to protect collateral whenever the agreement permits non-guarantor restricted subsidiaries (such as foreign or excluded subsidiaries) to hold assets and incur debt.",
+    "strongest_counterargument": "Borrowers argue non-guarantor restricted subsidiaries remain subject to the credit agreement's restricted-group debt and lien covenants unlike unrestricted subsidiaries.",
+    "response": "Even inside the restricted group, assets held by a non-guarantor are unpledged to existing lenders and can back structural priority claims up to non-guarantor debt baskets, prompting private-credit lenders to adopt L2/L3 'Pluralsight blockers' barring material asset transfers to any non-Loan Party.",
+    "outcome": "unresolved",
+    "source_refs": [
+      "pluralsight-bdc-10q-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "New York private-credit loan documentation (2021 Credit Agreement; June 2024 drop-down; August 2024 debt-for-equity restructuring).",
+    "reviewed_sources": [
+      {
+        "id": "pluralsight-bdc-10q-2024",
+        "kind": "filing",
+        "title": "Ares Capital Corporation & Blue Owl Capital Corporation Form 10-Q Schedules of Investments (Pluralsight Recapitalization Disclosures)",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 10-Q (Q3 2024, CIK 0001287750)",
+        "pin_cite": "Schedule of Investments & Pluralsight August 2024 Debt-to-Equity Restructuring Disclosures",
+        "url": "https://www.sec.gov/edgar/browse/?CIK=0001287750",
+        "retrieved_date": "2026-12-18",
+        "version": "Q3 2024 Form 10-Q",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Underlying 2021 private-credit agreement text is non-public; mechanics reflect syndicate lender SEC Form 10-Q disclosures and consistent private-credit market documentation."
+    ],
+    "documents_not_reviewed": [
+      "Non-public 2021 Pluralsight Direct-Lending Credit Agreement and August 2024 restructuring support agreement."
+    ],
+    "non_claims": [
+      "Does not adjudicate whether the June 2024 IP valuation satisfied basket caps; the parties resolved the dispute consensually in August 2024."
+    ]
+  },
+  "detection_prompt": "Check whether the agreement's Material IP / J.Crew blocker bars transfers only to 'Unrestricted Subsidiaries' (L1) or covers every Subsidiary that is not a Loan Party Guarantor (L2/L3).",
+  "related_advisories": [
+    "LVE-2026-0006",
+    "LVE-2026-0015",
+    "LVE-2026-0022"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

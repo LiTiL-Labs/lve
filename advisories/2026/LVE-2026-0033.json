@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0033",
+  "revision": 1,
+  "pin": "LVE-2026-0033@1",
+  "state": "published",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0033",
+  "json_url": "https://lve.litil.ai/LVE-2026-0033.json",
+  "legacy_aliases": [],
+  "title": "California's \"Builder's Remedy\" Zoning Bypass",
+  "historical_tag": "(Builder's Remedy, 2022)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1010@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "California",
+  "affected_instrument": "California Housing Accountability Act, Cal. Gov. Code § 65589.5(d)(5) & § 65589.5(f)(4), as modified by AB 1893 (Stats. 2024, ch. 267, eff. Jan. 1, 2025)",
+  "proposition": "The day a California city misses its eight-year statutory Housing Element certification deadline with HCD, the Housing Accountability Act strips the city of legal authority to deny qualifying mixed-income multifamily projects for violating local single-family zoning or General Plan height and density caps.",
+  "mechanics": [
+    "California cities must adopt an HCD-compliant sixth-cycle Housing Element by their statutory regional deadline; if HCD rejects a city's draft or the deadline lapses, the city enters non-compliance.",
+    "During the non-compliance window, developers file SB 330 preliminary applications invoking Cal. Gov. Code § 65589.5(d)(5) ('Builder's Remedy'), locking in vested rights to build high-density multifamily towers regardless of local zoning or General Plan limits (as occurred across 16 projects totaling ~4,000+ units in Santa Monica in October 2022).",
+    "Effective January 1, 2025, AB 1893 replaced unlimited height/density exposure with calibrated 13% low-income (or 7% very-low / 100% moderate) affordability tiers and 2x to 3x objective density ceilings while codifying Builder's Remedy preemption statewide."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Effective January 1, 2025, AB 1893 (Stats. 2024, ch. 267) bounded uncapped pre-2025 Builder's Remedy height and density exposure to statutory density multipliers (generally 2x to 3x objective baselines plus State Density Bonus) while lowering the mixed-income threshold from 20% to 13% low-income units and preserving local-zoning preemption whenever a city's Housing Element is out of compliance.",
+      "source_refs": [
+        "cal-hha-65589-5",
+        "cal-ab1893-2025"
+      ]
+    },
+    "paths": [
+      {
+        "id": "builders-remedy-zoning-bypass",
+        "mode": "municipal",
+        "class_pin": "LVC-1010@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Missed HCD Housing Element deadline suspends local zoning via SB 330 vesting",
+        "premise": "City misses its eight-year HCD Housing Element certification cutoff while keeping restrictive local zoning and discretionary intake rules on the books.",
+        "source_refs": [
+          "cal-hha-65589-5",
+          "cal-ab1893-2025"
+        ],
+        "record_outcome": "Santa Monica received 16 Builder's Remedy filings (~4,000+ units) during its Oct. 2022 non-compliance window; California enacted AB 1893 effective Jan. 1, 2025 to bound density multiples while affirming preemption.",
+        "steps": [
+          {
+            "id": "hcd-deadline-lapse",
+            "actor": "Non-Compliant City",
+            "clause_gate": "8-Year HCD Housing Element Deadline",
+            "move": "Fails to obtain HCD substantial-compliance certification before the statutory cycle cutoff.",
+            "effect": "Triggers Cal. Gov. Code § 65589.5(d)(5) zoning preemption the following morning.",
+            "source_refs": [
+              "cal-hha-65589-5"
+            ]
+          },
+          {
+            "id": "sb330-preliminary-vesting",
+            "actor": "Multifamily Applicant",
+            "clause_gate": "SB 330 (§ 65941.1) & § 65589.5(d)(5)",
+            "move": "Files a complete SB 330 preliminary application meeting statutory affordability tiers (20% pre-2025; 13% low-income under AB 1893).",
+            "effect": "Locks in vested rights exempt from local zoning and General Plan density caps.",
+            "source_refs": [
+              "cal-hha-65589-5",
+              "cal-ab1893-2025"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Passing a paper council resolution claiming self-certified compliance without HCD sign-off or enacted ministerial code updates fails to restore zoning authority.",
+                "L2": "Updating counter forms after the deadline passes does not retroactively divest SB 330 preliminary applications submitted during the non-compliance window."
+              },
+              "how_stopped": "Timely HCD Housing Element certification paired with enacted objective zoning/subdivision standards, aligned ministerial counter intake, and statutory clock tracking prevents non-compliance preemption."
+            }
+          },
+          {
+            "id": "preempted-zoning-override",
+            "actor": "State Preemption Mandate",
+            "clause_gate": "HAA § 65589.5(d)(5) & AB 1893",
+            "move": "Bars the city from denying the project for local zoning or General Plan density inconsistency.",
+            "effect": "Project proceeds at state-protected multifamily scale despite later Housing Element certification.",
+            "source_refs": [
+              "cal-hha-65589-5",
+              "cal-ab1893-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Enforceable local zoning cap",
+          "before_label": "Compliant city zoning",
+          "after_label": "Pre-2025 Builder's Remedy",
+          "closed_label": "AB 1893 / timely HCD compliance",
+          "rows": [
+            {
+              "label": "Local zoning density enforcement",
+              "before_text": "100% local cap enforced",
+              "after_text": "0% (uncapped height/density)",
+              "closed_text": "AB 1893 2x to 3x cap (or 100% if compliant)",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 75,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Compares full local zoning enforcement under a timely HCD-certified Housing Element against pre-2025 uncapped Builder's Remedy preemption and AB 1893's post-2024 statutory density multipliers.",
+          "source_refs": [
+            "cal-hha-65589-5",
+            "cal-ab1893-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "1990"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "1990"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2022-10"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2022-10"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2023"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Enforced across HCD compliance notices, trial-court writ rulings, and codified/recalibrated by AB 1893"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2025-01-01"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2022-10"
+          },
+          "description": "Developers filed 16 Builder's Remedy preliminary applications (~4,000+ units) in Santa Monica during the window after its Housing Element missed HCD certification.",
+          "source_refs": [
+            "cal-hha-65589-5"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-01-01"
+          },
+          "description": "AB 1893 (Stats. 2024, ch. 267) took effect, capping post-2024 Builder's Remedy density multiples and lowering affordability to 13% low-income while keeping local zoning preempted during non-compliance.",
+          "source_refs": [
+            "cal-ab1893-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-18",
+      "published_date": "2026-12-18",
+      "last_modified_date": "2026-12-18"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Municipal zoning authority (or inversely, mixed-income housing applicants protected against exclusionary delay)",
+      "moving_party": "Housing developers filing SB 330 preliminary applications during a city's HCD non-compliance window",
+      "protection_summary": "Cities retain local zoning and General Plan density control only while maintaining a substantially compliant Housing Element.",
+      "protection_basis": "Cal. Gov. Code §§ 65589.5(d)(5) and 65941.1 (SB 330 vesting).",
+      "holder_exposure": "Missing the Housing Element certification deadline suspends local density and zoning limits for every qualifying project vested before certification.",
+      "mover_optionality": "Lock in vested entitlements via a one-step SB 330 preliminary application the day after a city's Housing Element deadline expires.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Any private housing applicant filing during municipal non-compliance.",
+        "source_refs": [
+          "cal-hha-65589-5"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Open throughout any period a city lacks an HCD-compliant Housing Element.",
+        "source_refs": [
+          "cal-hha-65589-5",
+          "cal-ab1893-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 65589.5(d)(5) expressly bars zoning-inconsistency denials when the Housing Element is non-compliant.",
+        "source_refs": [
+          "cal-hha-65589-5"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "SB 330 preliminary application filed at municipal planning counter.",
+        "source_refs": [
+          "cal-hha-65589-5"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Later Housing Element certification does not retroactively divest already-submitted SB 330 applications.",
+        "source_refs": [
+          "cal-hha-65589-5",
+          "cal-ab1893-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Suspends local zoning height, FAR, and density restrictions.",
+        "source_refs": [
+          "cal-hha-65589-5"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Missing California's Housing Element certification deadline triggers Government Code Section 65589.5(d)(5), suspending local zoning and General Plan density limits for qualifying mixed-income projects vested via SB 330."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cal-hha-65589-5",
+      "locator": "Cal. Gov. Code § 65589.5(d)(5) · Builder's Remedy Preemption Rule",
+      "text": "A local agency shall not disapprove a qualifying housing development project for very low, low-, or moderate-income households, or condition approval in a manner that renders the project infeasible, unless the agency has adopted a revised housing element in substantial compliance with state Housing Element Law prior to submission of the project's preliminary application.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "From a municipal perspective, the sole durable closure against Builder's Remedy zoning bypasses is adopting an HCD-certified Housing Element and aligned ministerial intake ordinances ahead of the statutory cycle cutoff; post-deadline local moratoria or zoning-inconsistency denials are preempted.",
+    "strongest_counterargument": "Non-compliant cities argued between 2022 and 2024 that self-certifying substantial compliance or demanding CEQA and General Plan consistency findings still let them reject Builder's Remedy filings.",
+    "response": "California trial courts, HCD enforcement letters, and the Legislature's 2024 enactment of AB 1893 rejected municipal self-certification loopholes and reinforced vesting from the SB 330 preliminary application date.",
+    "outcome": "upheld",
+    "source_refs": [
+      "cal-hha-65589-5",
+      "cal-ab1893-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "California state land-use preemption law through AB 1893 (effective January 1, 2025).",
+    "reviewed_sources": [
+      {
+        "id": "cal-hha-65589-5",
+        "kind": "statute",
+        "title": "California Housing Accountability Act, Government Code § 65589.5(d)(5)",
+        "publisher": "California Legislature",
+        "citation": "Cal. Gov. Code § 65589.5(d)(5)",
+        "pin_cite": "Mandatory Approval of Affordable Housing Projects During Housing Element Non-Compliance",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=65589.5",
+        "retrieved_date": "2026-12-18",
+        "version": "Current 2026 California Code",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cal-ab1893-2025",
+        "kind": "statute",
+        "title": "California Assembly Bill 1893 (Builder's Remedy Modernization Act)",
+        "publisher": "California Legislature",
+        "citation": "Stats. 2024, ch. 267 (AB 1893, eff. Jan. 1, 2025)",
+        "pin_cite": "Affordability Recalibration (13% Low-Income / 7% Very-Low) & Objective Density Multipliers",
+        "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB1893",
+        "retrieved_date": "2026-12-18",
+        "version": "Effective January 1, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Individual Santa Monica May 2023 settlement agreements trading Builder's Remedy towers for streamlined projects."
+    ],
+    "non_claims": [
+      "Effective January 1, 2025, AB 1893 establishes objective density caps (generally 2x to 3x existing or Mullin-density baselines plus density bonus) and industrial-zone exclusions, replacing the pre-2025 uncapped density regime while keeping local zoning preempted for non-compliant cities."
+    ]
+  },
+  "detection_prompt": "Check the jurisdiction's live HCD Housing Element compliance status on the date of an SB 330 preliminary application alongside AB 1893's density multipliers and ministerial processing rules.",
+  "related_advisories": [
+    "LVE-2026-0001",
+    "LVE-2026-0002"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

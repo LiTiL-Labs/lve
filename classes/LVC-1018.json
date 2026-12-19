@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1018",
+  "revision": 1,
+  "pin": "LVC-1018@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1018@1",
+  "title": "Non-guarantor debt paired with first-lien intercompany loan creating duplicate senior claims",
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1001@1",
+    "LVC-1003@1"
+  ],
+  "mechanism": "A non-guarantor subsidiary issues new debt guaranteed by the existing loan parties (Claim 1) and lends the cash proceeds back to the borrower on a first-lien pari-passu basis pledged to the new lenders (Claim 2), giving one dollar of new financing two separate senior claims against the same collateral pool.",
+  "detection_focus": "Trace non-guarantor debt baskets, upstream/downstream guarantee permissions, and first-lien incremental or ratio debt baskets permitting intercompany loans from non-guarantor subsidiaries to share pari-passu collateral liens.",
+  "defeating_conditions": [
+    "All intercompany debt owed by a Loan Party to a non-guarantor subsidiary must be unsecured and expressly subordinated in right of payment to the Obligations.",
+    "Loan Parties may not guarantee debt of a non-guarantor subsidiary whose proceeds are on-lent to Loan Parties on a secured basis."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Mandatory subordination of inbound intercompany loans",
+      "requirement": "Require any debt owed by a Loan Party to a non-guarantor subsidiary to be unsecured and subordinated.",
+      "criteria": [
+        "Prohibits any Loan Party from granting Liens securing intercompany indebtedness owed to a Subsidiary that is not a Loan Party.",
+        "Subordinates inbound non-guarantor intercompany loans in right of payment to the Obligations."
+      ],
+      "rider": "Any Indebtedness owed by a Loan Party to any Subsidiary that is not a Loan Party shall be unsecured and subordinated in right of payment to the Obligations pursuant to the Intercompany Subordination Agreement.",
+      "residual_risk": "Loan Parties might still provide a direct pari-passu guarantee of non-guarantor subsidiary debt alongside parallel pari-passu co-borrower notes unless claim aggregation caps apply."
+    },
+    "L2": {
+      "title": "Single-claim cap and ban on guaranteed non-guarantor conduit debt",
+      "requirement": "Extend L1 by barring Loan Party guarantees of non-guarantor conduit debt and capping aggregate pari-passu claims at 100% of funded principal.",
+      "criteria": [
+        "Satisfies L1 and prohibits Loan Parties from guaranteeing Indebtedness of a non-guarantor Subsidiary whose proceeds are advanced to Loan Parties.",
+        "Caps aggregate secured and guaranteed claims arising from any financing at one hundred percent of actual funded principal."
+      ],
+      "rider": "Any Indebtedness owed by a Loan Party to any Subsidiary that is not a Loan Party shall be unsecured and subordinated in right of payment to the Obligations pursuant to the Intercompany Subordination Agreement, and no Loan Party shall guarantee Indebtedness of a non-guarantor Subsidiary or permit duplicate claims exceeding one hundred percent of funded principal.",
+      "residual_risk": "A bare Required-Lender majority can waive the intercompany subordination or duplicate-claim cap unless L3 entrenchment applies."
+    },
+    "L3": {
+      "title": "Sacred-right entrenchment of intercompany subordination and single-claim cap",
+      "requirement": "Require each affected lender's consent to waive inbound intercompany subordination or permit duplicate senior claims.",
+      "criteria": [
+        "Satisfies L1 and L2.",
+        "Prohibits amending or waiving the inbound intercompany subordination requirement or single-claim cap without the written consent of each affected Lender."
+      ],
+      "rider": "Any Indebtedness owed by a Loan Party to any Subsidiary that is not a Loan Party shall be unsecured and subordinated in right of payment to the Obligations pursuant to the Intercompany Subordination Agreement, and no Loan Party shall guarantee Indebtedness of a non-guarantor Subsidiary or permit duplicate claims exceeding one hundred percent of funded principal. No amendment or waiver of this single-claim and intercompany-subordination rule shall take effect without the written consent of each affected Lender.",
+      "residual_risk": "Bona fide third-party equipment or foreign local working-capital lines without Loan Party recourse remain permitted within capped baskets."
+    }
+  }
+}

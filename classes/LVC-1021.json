@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1021",
+  "revision": 1,
+  "pin": "LVC-1021@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1021@1",
+  "title": "Buyer-impaired debt financing conditions and commitment-expiration squeezes",
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1013@1",
+    "LVC-1020@1"
+  ],
+  "mechanism": "A leveraged buyer seeking to exit a signed acquisition either commissions an unsolicited insolvency opinion to scare off its own committed lenders or demands off-market credit terms until its debt commitment letter expires before the merger closing can occur.",
+  "detection_focus": "Inspect the Financing Covenants, Debt Commitment Letter expiration date versus Merger Outside Date, solvency-opinion communication restrictions, and knowing-and-intentional breach fee-cap carve-outs.",
+  "defeating_conditions": [
+    "Debt Commitment Letter expiration dates match or exceed the fullest extended Merger Outside Date.",
+    "Buyer is barred from delivering unilateral adverse solvency analyses to lenders or demanding terms beyond the agreed Debt Commitment Letter, and knowing breach strips any liability cap."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Aligned debt-commitment expiration and ban on impairing amendments",
+      "requirement": "Ensure Debt Commitment Letters survive through the final extended Outside Date and bar buyer modifications that impair or delay funding.",
+      "criteria": [
+        "Requires Debt Commitment Letters to remain in force at least as long as the Merger Agreement Outside Date (as extendable).",
+        "Prohibits Buyer from amending, replacing, or waiving Debt Commitment Letter rights in any way that adds conditions or impairs funding."
+      ],
+      "rider": "Parent shall maintain the Debt Commitment Letters in full force through the Outside Date (as extended) and shall not permit any amendment, modification, or action that adds conditions or impairs or delays the funding of the Debt Financing.",
+      "residual_risk": "A remorseful buyer could still privately feed pessimistic projections or third-party insolvency letters to lenders without formally amending the commitment letter."
+    },
+    "L2": {
+      "title": "Ban on unilateral solvency sabotage and mandatory market-flex execution",
+      "requirement": "Extend L1 by barring unilateral adverse solvency deliveries to lenders and requiring Buyer to accept all committed terms and market flex.",
+      "criteria": [
+        "Satisfies L1 and requires Buyer to execute definitive debt documents on the terms and full market-flex provisions in the Debt Commitment Letter.",
+        "Prohibits Buyer from commissioning or delivering to Financing Sources any solvency analysis inconsistent with the agreed transaction model without Target's prior review."
+      ],
+      "rider": "Parent shall maintain the Debt Commitment Letters in full force through the Outside Date (as extended) and shall not permit any amendment, modification, or action that adds conditions or impairs or delays the funding of the Debt Financing. Parent shall accept the full market-flex terms of the Debt Commitment Letters and shall not deliver any unilateral insolvency opinion or adverse solvency materials to Financing Sources.",
+      "residual_risk": "If Buyer intentionally breaches anyway, a capped Reverse Termination Fee could still price the walk-away cheaply unless willful-breach uncapped damages apply."
+    },
+    "L3": {
+      "title": "Prevention-doctrine override and uncapped damages for intentional financing breach",
+      "requirement": "Extend L2 by piercing the reverse-breakup-fee cap upon knowing and intentional financing breach and barring Buyer from relying on self-induced debt expiration.",
+      "criteria": [
+        "Satisfies L1 and L2.",
+        "Excludes knowing and intentional breaches of the Financing Covenant from any Reverse Termination Fee damage cap and bars Buyer from asserting financing unavailability caused in whole or part by its breach."
+      ],
+      "rider": "Parent shall maintain the Debt Commitment Letters in full force through the Outside Date (as extended) and shall not permit any amendment, modification, or action that adds conditions or impairs or delays the funding of the Debt Financing. Parent shall accept the full market-flex terms of the Debt Commitment Letters and shall not deliver any unilateral insolvency opinion or adverse solvency materials to Financing Sources. Knowing and intentional breach of these financing covenants shall not be subject to any Reverse Termination Fee cap, and Parent may not assert any financing failure or expiration to which its breach contributed.",
+      "residual_risk": "True target insolvency independently established under objective closing balance-sheet covenants remains a valid lender condition where expressly negotiated."
+    }
+  }
+}

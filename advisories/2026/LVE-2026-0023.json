@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0023",
+  "revision": 1,
+  "pin": "LVE-2026-0023@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0023",
+  "json_url": "https://lve.litil.ai/LVE-2026-0023.json",
+  "legacy_aliases": [],
+  "title": "The At Home Double-Dip Financing",
+  "historical_tag": "(At Home, 2023)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1018@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "At Home Group Inc. First-Lien Credit Agreement & At Home Cayman Holdings $200M 11.50% Senior Secured Notes (May 2023)",
+  "proposition": "Where a credit agreement lets a non-guarantor restricted subsidiary incur guaranteed debt and lend the proceeds back to Loan Parties on a first-lien basis without mandatory inbound subordination, one dollar of new financing generates two independent senior claims against the collateral group.",
+  "mechanics": [
+    "At Home establishes a non-guarantor Cayman Islands restricted subsidiary that issues $200 million of 11.50% Senior Secured Notes.",
+    "U.S. Loan Parties guarantee the Cayman notes directly (Claim 1: $200 million guarantee claim).",
+    "The Cayman issuer lends the $200 million cash proceeds to the U.S. borrower via a new first-lien intercompany loan and pledges that intercompany note to the Cayman noteholders (Claim 2: $200 million first-lien claim), creating $400 million of senior claims on $200 million of funding."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "athome-double-dip-claims",
+        "mode": "contract",
+        "class_pin": "LVC-1018@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Cayman non-guarantor notes plus first-lien intercompany loan create 2x senior claims",
+        "premise": "Pari-passu first-lien baskets assume $1 of funded debt yields $1 of senior claim, yet separate guarantee and intercompany-loan permissions allow two independent claims.",
+        "source_refs": [
+          "athome-ch11-2025"
+        ],
+        "record_outcome": "At Home's May 2023 Cayman structure established the blueprint replicated across Wheel Pros, Sabre, and Trinseo before lenders introduced double-dip blockers.",
+        "steps": [
+          {
+            "id": "cayman-note-issuance",
+            "actor": "Cayman Non-Guarantor Sub",
+            "clause_gate": "Non-Guarantor Debt & Loan Party Guarantee Baskets",
+            "move": "Issues $200M of 11.50% notes backed by a direct guarantee from the U.S. Loan Parties (Claim 1).",
+            "effect": "Noteholders hold a $200M direct claim against the U.S. group.",
+            "source_refs": [
+              "athome-ch11-2025"
+            ]
+          },
+          {
+            "id": "first-lien-intercompany-loan",
+            "actor": "Cayman Sub & U.S. Borrower",
+            "clause_gate": "First-Lien Ratio / Incremental Debt Basket",
+            "move": "Cayman Sub lends the $200M proceeds to the U.S. Borrower on a first-lien basis and pledges the intercompany note to Cayman noteholders (Claim 2).",
+            "effect": "Noteholders gain a second $200M first-lien claim against the exact same U.S. collateral pool.",
+            "source_refs": [
+              "athome-ch11-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Forcing inbound intercompany loans to be unsecured and subordinated blocks Claim 2's first lien, yet parallel co-borrower or guarantee layering can still duplicate unsecured/deficiency claims unless a 100% funded-principal single-claim cap applies."
+              },
+              "how_stopped": "L2 subordinates all inbound non-guarantor intercompany loans and caps aggregate group claims from any financing at 100% of funded principal."
+            }
+          },
+          {
+            "id": "waterfall-dilution",
+            "actor": "Double-Dip Noteholders",
+            "clause_gate": "Bankruptcy Pari-Passu Waterfall",
+            "move": "Assert $400M of combined senior claims ($200M guarantee + $200M first-lien intercompany loan) in restructuring negotiations.",
+            "effect": "Legacy pari-passu creditors suffer severe pro-rata recovery dilution.",
+            "source_refs": [
+              "athome-ch11-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Senior claim weight on $200M cash",
+          "before_label": "Standard 1x loan",
+          "after_label": "Double-Dip structure",
+          "closed_label": "With L2 Double-Dip blocker",
+          "rows": [
+            {
+              "label": "Senior claim share per $200M funded",
+              "before_text": "$200M (1.0x claim)",
+              "after_text": "$400M (2.0x claims)",
+              "closed_text": "$200M (interco subordinated)",
+              "before_weight": 50,
+              "after_weight": 100,
+              "closed_weight": 50,
+              "polarity": "mover-gain"
+            }
+          ],
+          "footnote": "Weights compare $200M single-claim parity (50%) against $400M combined guarantee and first-lien intercompany claims (100%) generated by $200M of new cash.",
+          "source_refs": [
+            "athome-ch11-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2021"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2021"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2023-05"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2023-05"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2025-06"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Restructured via 2025 Chapter 11 RSSA recognizing double-dip claim seniority"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open in credit agreements lacking inbound intercompany subordination and duplicate-claim caps"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2023-05"
+          },
+          "description": "At Home closed its $200M Cayman subsidiary double-dip financing combining a U.S. guarantee with a pledged first-lien intercompany loan.",
+          "source_refs": [
+            "athome-ch11-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-18",
+      "published_date": "2026-12-18",
+      "last_modified_date": "2026-12-18"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Non-participating first-lien term lenders and legacy noteholders",
+      "moving_party": "At Home Group, sponsor Hellman & Friedman, and participating Cayman noteholders",
+      "protection_summary": "Pari-passu first-lien debt capacity limits senior collateral dilution to actual principal borrowed.",
+      "protection_basis": "First-lien debt baskets and equal-and-ratable collateral waterfall sharing.",
+      "holder_exposure": "Legacy pari-passu recovery share is diluted by 2x senior claims ($400M claim weight for $200M new cash) against the same U.S. operating collateral.",
+      "mover_optionality": "Route new money through a non-guarantor restricted subsidiary to stack an upstream guarantee atop a pledged first-lien intercompany loan.",
+      "who": {
+        "value": "coalition",
+        "detail": "Company and participating creditor group.",
+        "source_refs": [
+          "athome-ch11-2025"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Executed within existing non-guarantor and first-lien debt baskets without minority consent.",
+        "source_refs": [
+          "athome-ch11-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Inbound intercompany loans were not required to be unsecured and subordinated.",
+        "source_refs": [
+          "athome-ch11-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Announced upon closing in May 2023.",
+        "source_refs": [
+          "athome-ch11-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Pari-passu double claims shaped 2025 Chapter 11 equitization recoveries.",
+        "source_refs": [
+          "athome-ch11-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Multiplied new-money senior claim share in collateral waterfall.",
+        "source_refs": [
+          "athome-ch11-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Routing $200M through a Cayman non-guarantor subsidiary paired a U.S. guarantee with a pledged first-lien intercompany loan to manufacture $400M of senior claims."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "athome-ch11-2025",
+      "locator": "May 2023 Double-Dip Structure · First Day Capital Structure Summary",
+      "text": "In May 2023, a newly formed Cayman Islands non-guarantor restricted subsidiary issued $200 million of 11.50% Senior Secured Notes guaranteed by the U.S. Loan Parties and on-lent the proceeds to the U.S. borrower via a $200 million first-lien intercompany loan pledged as collateral for the Cayman Notes, establishing two independent senior claims against the U.S. Loan Parties.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Unless inbound intercompany loans from non-guarantor subsidiaries are mandatorily unsecured and subordinated under an Intercompany Subordination Agreement, a non-guarantor financing conduit can double its pari-passu claim weight in bankruptcy.",
+    "strongest_counterargument": "Excluded creditors argue in bankruptcy that a guarantee and an intercompany loan backing the same underlying economic advance constitute a single economic debt subject to equitable disallowance of duplicate claims.",
+    "response": "Under Ivanhoe Building & Loan Ass'n v. Orr, creditors holding claims against distinct obligors or distinct instruments assert full face claims until paid 100 cents on the dollar, giving double-dip holders decisive restructuring leverage.",
+    "outcome": "untested",
+    "source_refs": [
+      "athome-ch11-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "New York credit and indenture law; Delaware Chapter 11 bankruptcy practice (May 2023 transaction; June 2025 Chapter 11).",
+    "reviewed_sources": [
+      {
+        "id": "athome-ch11-2025",
+        "kind": "docket",
+        "title": "In re At Home Group Inc., First Day Declaration Describing May 2023 Cayman Double-Dip Financing Structure",
+        "publisher": "U.S. Bankruptcy Court for the District of Delaware",
+        "citation": "Case No. 25-11120 (Del. Bankr. June 2025)",
+        "pin_cite": "Capital Structure & May 2023 Cayman Notes / Intercompany First-Lien Loan Summary",
+        "url": "https://www.deb.uscourts.gov/",
+        "retrieved_date": "2026-12-18",
+        "version": "June 2025 Chapter 11 First Day Filing",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Private May 2023 Cayman Notes offering memorandum exhibits."
+    ],
+    "non_claims": [
+      "Bankruptcy recovery remains capped at 100% of par plus post-petition entitlements; the double-dip multiplies the pro-rata waterfall share until par is reached rather than permitting >100% total collection."
+    ]
+  },
+  "detection_prompt": "Check whether Indebtedness owed by a Loan Party to a non-guarantor Restricted Subsidiary must be unsecured and subordinated in right of payment, and whether Loan Parties can guarantee debt of a non-guarantor conduit.",
+  "related_advisories": [
+    "LVE-2026-0006",
+    "LVE-2026-0008",
+    "LVE-2026-0024"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

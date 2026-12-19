@@ -18,6 +18,10 @@ import {
   PLAIN_DOMAIN_LABELS,
   stripClassPinRevision,
 } from "../../litil-labs-site--lve-registry/app/lve/exploit-briefs";
+import {
+  BESPOKE_POC_SPECS,
+  type BespokePocSpec,
+} from "../../litil-labs-site--lve-registry/app/lve/poc-visual-specs";
 import { buildLveCatalogSchema } from "../../litil-labs-site--lve-registry/app/lve/schema-def";
 
 const TARGET_DIR = "/Users/akmac/src/litil/lve";
@@ -43,6 +47,84 @@ function scrubLvxProse(text: string): string {
     .replace(/\bLVX-\d{4}-\d{4}(?:@\d+)?\b/g, "city record")
     .replace(/\bLVX\s+receipts?\b/gi, "city records")
     .replace(/\bLVX\b/g, "record");
+}
+
+function mq(text: string): string {
+  return deDashProse(text)
+    .replace(/"/g, "'")
+    .replace(/\|/g, "/")
+    .replace(/[[\]]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function buildMermaidBlock(advId: string, spec: BespokePocSpec | undefined): string {
+  if (advId === "LVE-2026-0006") {
+    return `\`\`\`mermaid
+flowchart LR
+  subgraph G["LOAN GUARANTEE GROUP"]
+    A["1 · J.Crew Borrowers · $347M U.S. Trademarks Pledged"] -->|"§ 7.02(c)(iv)+(n) · $250M (72.04%)"| B["2 · J.Crew Cayman · Inside Non-Guarantor Sub"]
+  end
+  B -->|"§ 7.02(t) Pass-Through"| C["3 · J.Crew Brand LLC · Outside Unrestricted Sub · Liens Released"]
+  A -.->|"X Direct transfer capped at $100M"| C
+\`\`\``;
+  }
+
+  if (advId === "LVE-2026-0021") {
+    return `\`\`\`mermaid
+flowchart LR
+  A["1 · Non-U.S. Customers · EMEA & APAC Revenue"] -->|"Sales Revenue"| B["2 · Irish OpCo · Taxed in Ireland · Deducts Royalties"]
+  B -->|"0% EU Royalty"| C["3 · Dutch Conduit BV · Treaty Bridge · 0% Outbound Tax"]
+  C -->|"Sublicense Royalty"| D["4 · Irish HoldCo (Managed in Bermuda) · 0% Irish & 0% U.S. Tax"]
+\`\`\``;
+  }
+
+  if (!spec) return "";
+
+  if (spec.kind === "priority-stack") {
+    return `\`\`\`mermaid
+flowchart LR
+  P["${mq(spec.poolLabel)} · ${mq(spec.poolRuleTag)}"] -->|"${mq(spec.clauseTag)}"| M["1st Priority: ${mq(spec.moverName)} · ${mq(spec.moverAfter)}"]
+  P -->|"Subordinated"| E["Demoted Rung: ${mq(spec.excludedName)} · ${mq(spec.excludedAfter)}"]
+  M --> O["${mq(spec.outcomeStamp)}"]
+\`\`\``;
+  }
+
+  if (spec.kind === "vote-threshold") {
+    return `\`\`\`mermaid
+flowchart LR
+  S["Start (${spec.votePcts[0]}%): ${mq(spec.leftBoxTitle)} · ${mq(spec.leftBoxSubs[0])}"] -->|"${mq(spec.arrowClause)}"| T["Crosses ${spec.thresholdPct}% (${mq(spec.thresholdLabel)}) → ${spec.votePcts[1]}%"]
+  T --> R["${mq(spec.rightBoxTitle)} · ${mq(spec.rightBoxSubs[2])}"]
+\`\`\``;
+  }
+
+  if (spec.kind === "perimeter-handoff") {
+    return `\`\`\`mermaid
+flowchart LR
+  subgraph G["${mq(spec.perimeterLabel)}"]
+    N1["${mq(spec.node1Tag)} · ${mq(spec.node1Name)} (${mq(spec.node1Foot)})"]
+  end
+  N1 -->|"${mq(spec.arrow1Label)}"| N2["${mq(spec.node2Tag)} · ${mq(spec.node2Name)} (${mq(spec.node2Foot)})"]
+  N2 -->|"${mq(spec.arrow2Label)}"| N3["${mq(spec.node3Tag)} · ${mq(spec.node3Name)} (${mq(spec.node3Labels[2])})"]
+  N1 -.->|"${mq(spec.blockedArcLabel)}"| N3
+\`\`\``;
+  }
+
+  if (spec.kind === "clause-collision") {
+    return `\`\`\`mermaid
+flowchart LR
+  A["${mq(spec.anchorTag)}: ${mq(spec.anchorTitle)}"] --> U["${mq(spec.upperTag)}: ${mq(spec.upperTitle)} (${mq(spec.upperBlockedStamp)})"]
+  A --> L["${mq(spec.lowerTag)}: ${mq(spec.lowerTitle)} (${mq(spec.lowerClause)})"]
+  L --> R["${mq(spec.resultTag)}: ${mq(spec.resultTitles[2])} · ${mq(spec.resultSubs[2])}"]
+\`\`\``;
+  }
+
+  return `\`\`\`mermaid
+flowchart LR
+  E["${mq(spec.ticks[0])}: ${mq(spec.entryTitle)}"] -.->|"${mq(spec.topLaneStatus)}"| T["${mq(spec.topLaneTag)}: ${mq(spec.topLaneTitle)}"]
+  E -->|"${mq(spec.ticks[1])}"| B["${mq(spec.bottomLaneTag)}: ${mq(spec.bottomLaneTitle)}"]
+  B -->|"${mq(spec.ticks[2])}"| O["${mq(spec.outcomeTitle)} · ${mq(spec.outcomeSub)}"]
+\`\`\``;
 }
 
 function buildReadme(): string {
@@ -80,7 +162,7 @@ function buildReadme(): string {
 
 **Legal Vulnerabilities & Exploits (LVE)** is a public catalog of real loopholes in contracts and statutes, showing how each was used, where similar language appears, and how later drafters closed it.
 
-Live web catalog and browser-local clause scanner: **https://litil.ai/lve** (` + "`lve.litil.ai`" + `)
+Live web catalog and browser-local clause scanner: **https://litil.ai/lve** (\`lve.litil.ai\`)
 
 ---
 
@@ -96,17 +178,17 @@ Knowledge of these loopholes usually stays scattered across court dockets, clien
 
 ## Repository layout
 
-- [\`advisories/2026/\`](advisories/2026): Individual case and statutory loophole briefs in Markdown (\`.md\`) and structured JSON (\`.json\`).
-- [\`classes/\`](classes): Recurring loophole categories (\`LVC\`) with cumulative \`L1\`, \`L2\`, and \`L3\` mitigation criteria in Markdown and JSON.
+- [\`advisories/2026/\`](advisories/2026): ${regIndex.advisories.length} individual case and statutory loophole briefs in Markdown (\`.md\`, each with an embedded Mermaid mechanical diagram) and structured JSON (\`.json\`).
+- [\`classes/\`](classes): ${regIndex.classes.length} recurring loophole categories (\`LVC\`) with cumulative \`L1\`, \`L2\`, and \`L3\` mitigation criteria in Markdown and JSON.
 - [\`catalog.json\`](catalog.json): Complete machine-readable catalog export.
 - [\`schema/v1.1/catalog.schema.json\`](schema/v1.1/catalog.schema.json): JSON Schema Draft 2020-12 specification.
 - [\`CONTRIBUTING.md\`](CONTRIBUTING.md): Guidelines for submitting a new contract or statutory loophole with primary sources.
 
 ---
 
-## Published advisories (\`LVE\`)
+## Published advisories (\`LVE\` · ${regIndex.advisories.length})
 
-Each \`LVE\` entry covers a specific deal, court dispute, or statute: the operative text, the step-by-step mechanics, who lost protection, and what happened afterward.
+Each \`LVE\` entry covers a specific deal, court dispute, or statute: the operative text, the visual proof-of-concept mechanics, who lost protection, and what happened afterward.
 
 | ID | Case / Loophole | Area | Category | Severity | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -114,7 +196,7 @@ ${advRows}
 
 ---
 
-## Recurring loophole categories (\`LVC\`)
+## Recurring loophole categories (\`LVC\` · ${regIndex.classes.length})
 
 Each \`LVC\` category groups transactions or laws built on the same drafting gap, so you can compare variations across matters and see how market clauses or statutory amendments close it.
 
@@ -143,6 +225,7 @@ Published advisories, category definitions, and JSON data in this repository are
 
 function buildAdvisoryMarkdown(adv: (typeof ACTIVE_LVE_ADVISORIES)[number]): string {
   const brief = getExploitBrief(adv);
+  const spec = BESPOKE_POC_SPECS[adv.id];
   const areas = adv.domains.map((d) => PLAIN_DOMAIN_LABELS[d]).join(", ");
   const classLinks = adv.classPins
     .map((pin) => {
@@ -157,15 +240,21 @@ function buildAdvisoryMarkdown(adv: (typeof ACTIVE_LVE_ADVISORIES)[number]): str
     ? `\n### ${brief.cleanClauseLabel} in plain English\n\n> ${deDashProse(brief.plainClauseTranslation)}\n\n<details>\n<summary>Read exact wording from the document (${primaryExcerpt.locator})</summary>\n\n> ${primaryExcerpt.text.split("\n").join("\n> ")}\n\n</details>\n`
     : "";
 
-  const stepsBlock =
-    brief.plainSteps && brief.plainSteps.length > 0
-      ? `\n### Step-by-step sequence\n\n${brief.plainSteps
+  const mermaidDiagram = buildMermaidBlock(adv.id, spec);
+  const stepLines = spec
+    ? spec.steps
+        .map((s, idx) => `${idx + 1}. **${deDashProse(s.mobileTitle)}:** ${deDashProse(s.caption)}`)
+        .join("\n")
+    : brief.plainSteps && brief.plainSteps.length > 0
+      ? brief.plainSteps
           .map(
             (s, idx) =>
               `${idx + 1}. **${deDashProse(s.title)}:** ${deDashProse(s.detail)} *(${deDashProse(s.foot)})*`,
           )
-          .join("\n")}\n`
-      : "";
+          .join("\n")
+      : adv.mechanics.map((m, idx) => `${idx + 1}. ${deDashProse(m)}`).join("\n");
+
+  const pocBlock = `\n### Visual Proof of Concept\n\n${mermaidDiagram}\n\n${stepLines}\n`;
 
   const childReceipts = getReceiptsForAdvisory(adv.id);
   const testedBlock =
@@ -248,7 +337,7 @@ ${excerptBlock}
 ## How it was used and found
 
 ${deDashProse(brief.usedAndFound)}
-${stepsBlock}${testedBlock}
+${pocBlock}${testedBlock}
 ## Mitigation
 
 ${deDashProse(brief.mitigation)}
@@ -358,13 +447,9 @@ ${linkedBlock}
 }
 
 function main() {
-  if (fs.existsSync(TARGET_DIR)) {
-    for (const entry of fs.readdirSync(TARGET_DIR)) {
-      if (entry === ".git") continue;
-      fs.rmSync(path.join(TARGET_DIR, entry), { recursive: true, force: true });
-    }
-  } else {
-    ensureDir(TARGET_DIR);
+  ensureDir(TARGET_DIR);
+  for (const dir of ["advisories", "classes", "schema"]) {
+    fs.rmSync(path.join(TARGET_DIR, dir), { recursive: true, force: true });
   }
 
   // 1. catalog.json & schema
@@ -389,144 +474,7 @@ function main() {
   // 4. README.md
   writeText("README.md", buildReadme());
 
-  // 5. LICENSE (CC BY 4.0 + explicit trademark reservation)
-  writeText(
-    "LICENSE",
-    `Creative Commons Attribution 4.0 International (CC BY 4.0)
-Copyright (c) 2026 Litil Labs, Inc.
-
-Published advisories, loophole category definitions, and JSON catalog files in this
-repository are licensed under the Creative Commons Attribution 4.0 International
-License. To view a copy of this license, visit:
-https://creativecommons.org/licenses/by/4.0/
-
-Attribution Requirement:
-Any redistribution, adaptation, derivative work, or automated ingestion of records
-from this catalog must credit "LVE™ Registry by Litil Labs (https://lve.litil.ai)"
-and indicate if changes were made.
-
-Trademark Reservation:
-CC BY 4.0 does not grant any trademark or service-mark license. "LVE™",
-"Legal Vulnerabilities & Exploits™", and "Litil Labs™" are trademarks and service
-marks of Litil Labs, Inc. for online legal vulnerability research and classification
-services and online contract and ordinance vulnerability screening software.
-
-No Legal Advice:
-All records in this repository examine public legal instruments, court filings, and
-enacted statutes for research and reference only and do not constitute legal advice.
-`,
-  );
-
-  // 6. CONTRIBUTING.md
-  writeText(
-    "CONTRIBUTING.md",
-    `# Contributing to LVE™
-
-LVE catalogs real loopholes in contracts, corporate charters, regulations, and statutes using primary public records.
-
-## What qualifies for an LVE entry
-
-An entry must rest on verifiable public documents rather than speculation or confidential deal material:
-
-1. **Primary public text:** Cite the exact credit agreement, indenture, merger agreement, corporate charter, judicial opinion, SEC exhibit, enacted statute, or municipal code section. Never submit confidential, privileged, or non-public client material.
-2. **Concrete mechanics:** Explain plainly what protection one side relied on, which clauses or statutory provisions were combined, and what changed as a result.
-3. **Accurate status:** State whether a court upheld or rejected the reading, whether a legislature amended the statute, or whether identical wording remains open in unamended contracts or local codes.
-4. **Scope and non-legal-advice boundary:** List the exact documents and cutoff dates reviewed and describe historical market or legislative responses rather than offering legal advice.
-
-## How to submit a loophole
-
-Open an issue using the **Submit a Legal Loophole** form in \`.github/ISSUE_TEMPLATE/submit-loophole.yml\`, or open a pull request adding or updating a draft record and run:
-
-\`\`\`bash
-node scripts/validate.mjs
-\`\`\`
-`,
-  );
-
-  // 7. GitHub Issue Template
-  writeText(
-    ".github/ISSUE_TEMPLATE/submit-loophole.yml",
-    `name: Submit a Legal Loophole
-description: Propose a documented contract, charter, tax, or statutory loophole backed by public filings or court rulings.
-title: "[Candidate LVE]: "
-labels: ["candidate-lve"]
-body:
-  - type: markdown
-    attributes:
-      value: |
-        **Public records only.** Cite publicly filed agreements (SEC EDGAR, court dockets), judicial opinions, or enacted laws. Do not paste confidential or privileged client documents.
-  - type: input
-    id: common_name
-    attributes:
-      label: Common practitioner name
-      description: How lawyers refer to the case, deal, or loophole in practice.
-      placeholder: "e.g., The J.Crew Trapdoor, The Serta Uptier, The Moelis Stockholder Veto"
-    validations:
-      required: true
-  - type: dropdown
-    id: area
-    attributes:
-      label: Practice area
-      options:
-        - Loans & Bonds
-        - Mergers & Buyouts
-        - Board & Founder Control
-        - Taxes & Housing Laws
-        - Other (specify below)
-    validations:
-      required: true
-  - type: input
-    id: instrument_and_law
-    attributes:
-      label: Instrument or statute & governing law
-      placeholder: "e.g., 2016 First-Lien Credit Agreement (New York) or DGCL Section 141(a) (Delaware)"
-    validations:
-      required: true
-  - type: textarea
-    id: loophole_mechanics
-    attributes:
-      label: How the loophole worked
-      description: Explain in plain English what protection was expected, which provisions were combined, and what outcome followed.
-    validations:
-      required: true
-  - type: textarea
-    id: primary_sources
-    attributes:
-      label: Primary public sources
-      description: Links or docket citations to the public filing, judicial opinion, or enacted code.
-    validations:
-      required: true
-  - type: textarea
-    id: status_and_mitigation
-    attributes:
-      label: Current status & market or legislative response
-      description: Was it upheld, struck down, or amended by statute, and how have later drafters addressed it?
-    validations:
-      required: false
-`,
-  );
-
-  // 8. Zero-dependency Node validator + GitHub Actions workflow + package.json + .gitignore
-  writeText(
-    "package.json",
-    JSON.stringify(
-      {
-        name: "@litil-labs/lve",
-        version: "1.1.0",
-        private: true,
-        description: "LVE™ (Legal Vulnerabilities & Exploits™) catalog and JSON Schema by Litil Labs",
-        license: "CC-BY-4.0",
-        scripts: {
-          validate: "node scripts/validate.mjs",
-        },
-      },
-      null,
-      2,
-    ) + "\n",
-  );
-
-  writeText(".gitignore", "node_modules/\n.DS_Store\n");
-
+  // 5. Zero-dependency Node validator
   writeText(
     "scripts/validate.mjs",
     `import assert from "node:assert/strict";
@@ -614,14 +562,17 @@ const clsDir = path.join(ROOT, "classes");
 const advJsonFiles = fs.readdirSync(advDir).filter((f) => f.endsWith(".json"));
 const clsJsonFiles = fs.readdirSync(clsDir).filter((f) => f.endsWith(".json"));
 
-assert.equal(advJsonFiles.length, 18, "Expected 18 active advisory JSON files");
-assert.equal(clsJsonFiles.length, 18, "Expected 18 class JSON files");
+assert.equal(advJsonFiles.length, 30, "Expected 30 active advisory JSON files");
+assert.equal(clsJsonFiles.length, 25, "Expected 25 class JSON files");
 
 for (const file of advJsonFiles) {
   const rec = JSON.parse(fs.readFileSync(path.join(advDir, file), "utf-8"));
   validateNode(rec, schema.$defs.lveAdvisory, \`advisories/2026/\${file}\`);
   const mdFile = file.replace(/\\.json$/, ".md");
-  assert.ok(fs.existsSync(path.join(advDir, mdFile)), \`Missing Markdown file \${mdFile}\`);
+  const mdPath = path.join(advDir, mdFile);
+  assert.ok(fs.existsSync(mdPath), \`Missing Markdown file \${mdFile}\`);
+  const mdRaw = fs.readFileSync(mdPath, "utf-8");
+  assert.ok(mdRaw.includes("\`\`\`mermaid\\nflowchart LR"), \`Missing Mermaid PoC diagram in \${mdFile}\`);
 }
 
 for (const file of clsJsonFiles) {
@@ -658,29 +609,8 @@ for (const mdPath of mdFiles) {
 }
 
 console.log(
-  \`LVE catalog validation passed: \${advJsonFiles.length} advisories, \${clsJsonFiles.length} classes, \${mdFiles.length} Markdown documents.\`,
+  \`LVE catalog validation passed: \${advJsonFiles.length} advisories (30/30 with Mermaid visual PoCs), \${clsJsonFiles.length} classes, \${mdFiles.length} Markdown documents.\`,
 );
-`,
-  );
-
-  writeText(
-    ".github/workflows/validate.yml",
-    `name: Validate LVE Catalog
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-
-jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - run: node scripts/validate.mjs
 `,
   );
 
