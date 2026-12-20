@@ -23,11 +23,11 @@
   ],
   "governing_law": "New York",
   "affected_instrument": "J.Crew Group, Inc. Amended and Restated Credit Agreement (Term Loan B, Mar. 5, 2014)",
-  "proposition": "Chained investment baskets in Section 7.02 permitted loan parties to move 72.04% of domestic J.Crew brand intellectual property into a non-guarantor restricted subsidiary and immediately pass that interest onward into a newly designated unrestricted subsidiary free of senior term-loan liens.",
+  "proposition": "Under J.Crew's reading of chained investment baskets in Section 7.02 (disputed by dissenting lenders and settled in July 2017 before a merits ruling), loan parties moved 72.04% of domestic J.Crew brand intellectual property into a non-guarantor restricted subsidiary and passed that interest onward into a newly designated unrestricted subsidiary free of senior term-loan liens.",
   "mechanics": [
     "Loan parties combine capped non-guarantor and general investment baskets in Sections 7.02(c)(iv) and 7.02(n) to transfer an undivided 72.04% interest in domestic trademarks ($250 million appraised value) into J.Crew Cayman, a Restricted Subsidiary that is not a Loan Party.",
     "Section 7.02(t) permits any Restricted Subsidiary that is not a Loan Party to make unlimited onward investments financed with proceeds received from an investment under Sections 7.02(c)(iv), (i)(B), or (n).",
-    "J.Crew Cayman transfers the contributed intellectual property into newly formed Unrestricted Subsidiaries (J.Crew Brand, LLC and J.Crew Domestic Brand, LLC), releasing term-loan collateral liens automatically and allowing new priming exchange notes secured by the transferred brand."
+    "J.Crew Cayman transfers the contributed intellectual property into newly formed Unrestricted Subsidiaries (J.Crew Brand, LLC and J.Crew Domestic Brand, LLC), triggering automatic collateral-lien release provisions under Credit Agreement Section 9.11 and UCC § 9-315(a)(1) upon a permitted disposition and enabling new IP-backed exchange notes."
   ],
   "poc": {
     "version": 1,
@@ -67,9 +67,9 @@
           {
             "id": "step-2-unrestricted-pass-through",
             "actor": "Non-guarantor restricted subsidiary",
-            "clause_gate": "Section 7.02(t) pass-through investment clause",
+            "clause_gate": "Section 7.02(t) pass-through & Section 9.11 lien release",
             "move": "Passes that 72.04% trademark interest through to newly formed unrestricted BrandCo subsidiaries (J.Crew Brand, LLC and J.Crew Domestic Brand, LLC).",
-            "effect": "Automatic collateral release strips the term lenders' first lien from the transferred 72.04% trademark interest.",
+            "effect": "Although UCC § 9-315(a)(1) preserves a security interest on disposition unless the secured party authorized disposition free of the lien, J.Crew asserted Section 9.11 authorized automatic collateral release on the 72.04% trademark interest; dissenting lenders contested valuation and basket compliance before settling.",
             "source_refs": [
               "jcrew-ca-2014",
               "jcrew-10k-2019"
@@ -79,7 +79,7 @@
             "id": "step-3-license-and-notes",
             "actor": "Unrestricted BrandCo & operating borrower",
             "clause_gate": "IP license agreement & structurally senior debt issuance",
-            "move": "Licenses the trademarks back to operating loan parties for $59 million in annual royalties and pledges those royalty streams to new exchange notes.",
+            "move": "Licenses the 72.04% trademark interest back to operating loan parties for $42.5 million in initial annual royalties ($59 million per year after the remaining 27.96% stake moved in July 2017) and pledges those royalties to new exchange notes.",
             "effect": "New noteholders capture structurally senior recourse to the brand royalties ahead of the 2014 term loan syndicate.",
             "source_refs": [
               "jcrew-10k-2019"
@@ -180,7 +180,7 @@
             "precision": "month",
             "value": "2017-02"
           },
-          "description": "Declaratory lawsuit and lender counterclaims filed in New York Supreme Court (Index No. 650574/2017) prior to June-July 2017 exchange settlement.",
+          "description": "On February 1, 2017, J.Crew filed a preemptive declaratory lawsuit in New York Supreme Court (Index No. 650574/2017) and dissenting lenders counterclaimed; a June-July 2017 tender and amendment retired most claims while residual holdout litigation continued past the exchange.",
           "source_refs": [
             "jcrew-10k-2019"
           ]
@@ -235,7 +235,7 @@
       },
       "undo": {
         "value": "irreversible",
-        "detail": "Subsequent June-July 2017 exchange notes and lender consent solicitation retired the litigation and locked in the IP refinancing.",
+        "detail": "Subsequent June-July 2017 exchange notes and lender consent solicitation retired most claims and locked in the IP refinancing, while residual holdout litigation continued.",
         "source_refs": [
           "jcrew-10k-2019"
         ]
@@ -291,7 +291,7 @@
         "title": "J.Crew Group, Inc. Amended and Restated Credit Agreement",
         "publisher": "SEC EDGAR",
         "citation": "Form 8-K Ex. 10.1 (Accession 0001564590-17-013589)",
-        "pin_cite": "§ 7.02(c)(iv), § 7.02(n), § 7.02(t)",
+        "pin_cite": "§ 7.02(c)(iv), § 7.02(n), § 7.02(t), § 9.11",
         "url": "https://www.sec.gov/Archives/edgar/data/1051251/000156459017013589/jcg-ex101_11.htm",
         "retrieved_date": "2026-12-15",
         "version": "Executed Mar. 5, 2014 (former § 7.02(t) reproduced as struck-through text in the 2017 amendment redline)",

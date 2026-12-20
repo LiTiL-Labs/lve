@@ -43,14 +43,14 @@
         "mode": "contract",
         "class_pin": "LVC-1005@1",
         "profile_index": 0,
-        "basis": "documented",
+        "basis": "illustrative",
         "scenario_title": "A merger fails and neither stockholders nor the target can collect lost-premium damages",
-        "premise": "Pre-2024 ConEd-style merger agreements disclaimed third-party stockholder beneficiaries while defining willful-breach termination damages to include the lost merger premium that stockholders would have received.",
+        "premise": "Pre-2024 ConEd-style merger agreements disclaimed third-party stockholder beneficiaries while defining willful-breach termination damages to include lost stockholder merger premium (subject in Twitter's agreement to a $1 billion monetary damages cap).",
         "source_refs": [
           "crispo-delch-2023",
           "dgcl-261"
         ],
-        "record_outcome": "In Crispo v. Musk (Oct. 31, 2023), after the merger closed, the Court of Chancery denied the stockholder plaintiff's mootness fee petition because he lacked a vested right to enforce the lost-premium provision when he filed suit and reasoned that a target corporation cannot recover expectations belonging solely to non-party stockholders without statutory or representative authority.",
+        "record_outcome": "In Crispo v. Musk (Oct. 31, 2023), after the $44 billion Twitter merger closed via specific-performance litigation, the Court of Chancery denied the stockholder plaintiff's mootness fee petition because he lacked a vested right to enforce the lost-premium provision when he filed suit and reasoned that a target corporation cannot recover expectations belonging solely to non-party stockholders without statutory or representative authority.",
         "steps": [
           {
             "id": "signing-disclaimer-pairing",
@@ -184,7 +184,7 @@
             "precision": "day",
             "value": "2024-08-01"
           },
-          "description": "Delaware SB 313 enacted 8 Del. C. § 261(a)(1) (corporate lost-premium enforcement and retention) and § 261(a)(2) (stockholder representatives), applying to agreements made before or after August 1, 2024 except civil actions completed or pending on or before August 1, 2024.",
+          "description": "Delaware SB 313 (signed July 17, 2024, effective August 1, 2024) enacted 8 Del. C. § 261(a)(1) (corporate lost-premium enforcement and retention) and § 261(a)(2) (stockholder representatives), applying to agreements made before or after August 1, 2024 except civil actions completed or pending on or before August 1, 2024.",
           "source_refs": [
             "dgcl-261",
             "del-sb313-sec6"
@@ -246,12 +246,12 @@
       },
       "what_impaired": {
         "value": "economics",
-        "detail": "Recoverability of lost-premium termination damages.",
+        "detail": "Recoverability of lost-premium termination damages (subject in Twitter's agreement to the $1B Parent Termination Fee cap).",
         "source_refs": [
           "crispo-delch-2023"
         ]
       },
-      "extent": "uncapped",
+      "extent": "capped",
       "lawyer_sentence": "Twitter's merger agreement measured damages by reference to lost stockholder premium, but the Court of Chancery held in Crispo v. Musk that the stockholder plaintiff had no vested right to enforce the clause when he sued and questioned whether a target could recover that premium at common law, prompting Delaware to enact 8 Del. C. § 261(a)(1).",
       "margin_note": {
         "text": "Crispo v. Musk, C.A. No. 2022-0666-KSJM, pp. 31-32 (Del. Ch. Oct. 31, 2023); 8 Del. C. § 261(a)(1)-(2) (SB 313, eff. Aug. 1, 2024).",

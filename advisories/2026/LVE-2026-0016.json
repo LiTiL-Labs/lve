@@ -249,8 +249,8 @@
             },
             {
               "label": "ABL springing maturity trigger",
-              "before_text": "November 2025 stated maturity",
-              "after_text": "Springs to Oct. 31, 2025 if TL unrefinanced",
+              "before_text": "Ordinary stated Nov. 2025 ABL maturity",
+              "after_text": "Springs to Oct. 31, 2025 if Jan. 31, 2026 TL unrefinanced",
               "closed_text": "Maturity schedule unchanged by L2 rider",
               "polarity": "neutral"
             }
@@ -353,8 +353,8 @@
         "value": "2023-08-02"
       },
       "first_exercised_date": {
-        "precision": "day",
-        "value": "2024-12-22"
+        "precision": "unknown",
+        "reason": "Section 11.01(h) out-of-court carve-outs were not shown to be exercised; Dec. 2024 DIP proceeded under Ch. 11 § 364(d)"
       },
       "first_public_date": {
         "precision": "day",
@@ -407,7 +407,7 @@
           ]
         },
         {
-          "kind": "firstExercisedDate",
+          "kind": "firstPublicDate",
           "date": {
             "precision": "day",
             "value": "2024-12-22"
@@ -437,7 +437,7 @@
       "last_modified_date": "2026-12-16"
     }
   },
-  "evidence_status": "Exercised in Market",
+  "evidence_status": "Enacted / Official Record",
   "closure_status": "Contractually Closable (L1-L3)",
   "profiles": [
     {

@@ -5,7 +5,7 @@
   "revision": 1,
   "pin": "LVC-1023@1",
   "canonical_url": "https://lve.litil.ai/classes/LVC-1023@1",
-  "title": "Zeroed-out retained-annuity valuation passing excess asset growth gift-tax-free",
+  "title": "Full-value retained-annuity valuation zeroing out the taxable remainder gift",
   "domains": [
     "Public Law & Preemption"
   ],
@@ -13,7 +13,7 @@
   "related": [
     "LVC-1016@1"
   ],
-  "mechanism": "Under IRC Section 2702 and the IRS Section 7520 actuarial rate, a grantor funds a short-term Grantor Retained Annuity Trust (GRAT) with volatile stock and sets fixed annuity payments back to the grantor (or estate) equal to 100% of principal plus the statutory hurdle rate, pricing the remainder gift at zero while transferring 100% of upside growth to heirs free of gift tax.",
+  "mechanism": "Under IRC Section 2702 and the IRS Section 7520 actuarial rate, a grantor funds a short-term Grantor Retained Annuity Trust (GRAT) with volatile stock and retains fixed annual annuity payments back to the grantor (or estate) valued near 100% of contributed principal, pricing the taxable remainder gift near zero while transferring all appreciation above the Section 7520 hurdle free of gift tax.",
   "detection_focus": "Examine trust term length, Section 7520 actuarial valuation of the retained qualified annuity interest, estate-payable contingency language under Treasury Regulation § 25.2702-3, and in-kind share substitution powers.",
   "defeating_conditions": [
     "Enacted statutory minimum trust terms (e.g., 10-year minimum term) forcing multi-cycle mortality and market-drawdown correlation.",
@@ -37,7 +37,7 @@
         "Satisfies L1 and requires the actuarial remainder interest at funding to equal at least twenty-five percent of contributed asset value (or $500,000), ending zeroed-out GRATs."
       ],
       "rider": "To constitute a qualified annuity interest under Section 2702, the trust instrument must establish a fixed annuity term of not less than ten years and prohibit year-over-year decreases in the required annuity payout, and the actuarial value of the remainder interest at transfer shall be not less than twenty-five percent of the fair market value of the transferred property.",
-      "residual_risk": "Grantors can still lock in mid-term appreciation spikes tax-free by swapping cash or bonds into the grantor trust under IRC Section 675(4)(C) unless asset-substitution gain recognition applies."
+      "residual_risk": "Grantors can still lock in mid-term appreciation spikes tax-free by swapping cash or bonds into the grantor trust under Rev. Rul. 85-13 (via an IRC Section 675(4)(C) substitution power) unless asset-substitution gain recognition applies."
     },
     "L3": {
       "title": "Gain recognition on grantor-trust swaps and satisfaction in kind",

@@ -26,7 +26,7 @@
   "mechanics": [
     "The MAE clause excludes calamities and systemic shocks so the buyer cannot walk away over pandemic valuation declines.",
     "Between signing and closing, the seller temporarily closes two of fifteen luxury hotels, reduces operations at others, and furloughs employees without obtaining the buyer's prior written consent.",
-    "The Delaware Supreme Court affirmed termination without a reverse break fee, holding 'consistent with past practice' measures compliance strictly against the target's own historical operations (ignoring peer responses) and refuses to read MAE exclusions into standalone operating covenants."
+    "The Delaware Supreme Court affirmed buyer termination and return of the buyer's ~$582 million deposit (with interest), holding 'consistent with past practice' measures compliance strictly against the target's own historical operations (ignoring peer responses) and refusing to read MAE exclusions into standalone operating covenants."
   ],
   "poc": {
     "version": 1,
@@ -42,7 +42,7 @@
         "source_refs": [
           "ab-stable-delsupr-2021"
         ],
-        "record_outcome": "On December 8, 2021, the Delaware Supreme Court affirmed that closing two seasonal hotels, furloughing over 5,200 employees, and slashing capital spending without buyer consent breached Section 5.1(a) and excused the buyer from closing a $5.8 billion acquisition.",
+        "record_outcome": "On December 8, 2021, the Delaware Supreme Court affirmed that closing two seasonal hotels, furloughing over 5,200 employees, and slashing capital spending without buyer consent failed the 'in all material respects' bring-down of Section 5.1(a), excusing the buyer from closing the $5.8 billion acquisition with zero reverse break fee and returning the buyer's ~$582 million deposit plus interest and costs.",
         "steps": [
           {
             "id": "external-shock-hits",
@@ -172,8 +172,8 @@
       "moving_party": "Acquirer seeking a pre-closing walk-right",
       "protection_summary": "Closing certainty when an MAE-excluded systemic shock hits between signing and closing.",
       "protection_basis": "Sale and Purchase Agreement, MAE exclusions vs. § 5.1 interim operating covenant.",
-      "holder_exposure": "Seller assumed pandemic risk was allocated to the buyer under the MAE clause, yet lost the $5.8 billion deal and reverse break fee for taking crisis-mitigation measures.",
-      "mover_optionality": "Buyer exited a $5.8 billion hospitality acquisition mid-pandemic at zero break-fee cost via the covenant bring-down condition.",
+      "holder_exposure": "Seller assumed pandemic risk was allocated to the buyer under the MAE clause, yet lost the $5.8 billion closing and could not retain the buyer's ~$582 million escrow deposit after taking unapproved crisis-mitigation measures.",
+      "mover_optionality": "Buyer exited a $5.8 billion hospitality acquisition mid-pandemic and recovered its ~$582 million deposit plus interest via the covenant bring-down condition.",
       "who": {
         "value": "unilateral",
         "detail": "Buyer withholds consent or terminates upon breach of the Section 5.1 bring-down condition.",
@@ -190,7 +190,7 @@
       },
       "text_basis": {
         "value": "express",
-        "detail": "Section 5.1 used unqualified 'shall... only in the ordinary course of business consistent with past practice' language.",
+        "detail": "Section 5.1 required operating 'only in the ordinary course of business consistent with past practice in all material respects' unless the buyer consented in writing (not to be unreasonably withheld).",
         "source_refs": [
           "ab-stable-delsupr-2021"
         ]
@@ -211,7 +211,7 @@
       },
       "what_impaired": {
         "value": "economics",
-        "detail": "Loss of $5.8 billion transaction closing and deposit / reverse-fee recovery.",
+        "detail": "Loss of $5.8 billion transaction closing and return of the buyer's ~$582 million escrow deposit.",
         "source_refs": [
           "ab-stable-delsupr-2021"
         ]

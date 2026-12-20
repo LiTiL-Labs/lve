@@ -22,11 +22,11 @@
   ],
   "governing_law": "Delaware",
   "affected_instrument": "Auris Health, Inc. / Ethicon (Johnson & Johnson) Merger Agreement (Feb. 12, 2019, $2.35B Contingent Earnout)",
-  "proposition": "Tying buyer 'commercially reasonable efforts' to J&J's own priority medical devices yielded major trial liability when J&J pitted Auris's robot against an internal rival, yet conditioning Milestone 1 strictly on FDA '510(k)' clearance cost sellers $300 million on appeal when the Delaware Supreme Court ruled on January 12, 2026 that the implied covenant could not substitute 'De Novo' review.",
+  "proposition": "Tying buyer 'commercially reasonable efforts' to J&J's own priority medical devices yielded major trial liability when J&J pitted Auris's robot against an internal rival, yet conditioning the $400 million contractual Milestone 1 earnout strictly on FDA '510(k)' clearance cost sellers Chancery's $300 million Milestone 1 damages award on appeal when the Delaware Supreme Court ruled on January 12, 2026 that the implied covenant could not substitute 'De Novo' review.",
   "mechanics": [
-    "The merger agreement measures J&J's efforts on $2.35 billion of surgical-robotics milestones against J&J's usual practice for its own priority medical devices, barring J&J from considering earnout payout cost.",
-    "Post-closing, J&J pits Auris's iPlatform against its internal Verb platform ('Project Manhattan') while the FDA shifts first-generation surgical robots from 510(k) premarket notification to the De Novo pathway; the Court of Chancery awards over $1 billion post-trial in September 2024.",
-    "On January 12, 2026, the Delaware Supreme Court affirmed liability on the inward-looking efforts breaches and pre-closing fraud, while reversing and vacating the $300 million Milestone 1 implied-covenant award because the contract explicitly specified '510(k)' clearance with no alternative-pathway substitution clause."
+    "The merger agreement measures J&J's efforts on $2.35 billion of surgical-robotics milestones (including a $400 million Milestone 1 regulatory payout) against J&J's usual practice for its own priority medical devices, barring J&J from considering earnout payout cost.",
+    "Post-closing, J&J pits Auris's iPlatform against its internal Verb platform ('Project Manhattan') while the FDA shifts first-generation surgical robots from 510(k) premarket notification to the De Novo pathway; the Court of Chancery awards over $1 billion post-trial in September 2024 (including $300 million in risk-adjusted damages on the $400 million Milestone 1 tranche).",
+    "On January 12, 2026, the Delaware Supreme Court affirmed liability on the inward-looking efforts breaches and pre-closing fraud, while reversing and vacating the $300 million Milestone 1 implied-covenant damages award because the $400 million contractual milestone explicitly specified '510(k)' clearance with no alternative-pathway substitution clause."
   ],
   "poc": {
     "version": 1,
@@ -37,19 +37,19 @@
         "class_pin": "LVC-1008@1",
         "profile_index": 0,
         "basis": "documented",
-        "scenario_title": "An FDA shift from 510(k) to De Novo wipes out a $300 million single-pathway milestone",
-        "premise": "Auris's 2019 merger agreement keyed Regulatory Milestone 1 ($300 million) specifically to FDA '510(k) premarket notification' clearance without an equivalency clause for De Novo or PMA review.",
+        "scenario_title": "An FDA shift from 510(k) to De Novo wipes out a $300 million trial award on a $400 million milestone",
+        "premise": "Auris's 2019 merger agreement keyed Regulatory Milestone 1 ($400 million contractual payout) specifically to FDA '510(k) premarket notification' clearance without an equivalency clause for De Novo or PMA review.",
         "source_refs": [
           "auris-delch-2024",
           "auris-delsupr-2026"
         ],
-        "record_outcome": "On January 12, 2026, the Delaware Supreme Court reversed Chancery's implied-covenant ruling on Milestone 1, vacating $300 million plus prejudgment interest because sophisticated parties could have foreseen the De Novo pathway.",
+        "record_outcome": "On January 12, 2026, the Delaware Supreme Court reversed Chancery's implied-covenant ruling on Milestone 1, vacating Chancery's $300 million Milestone 1 damages award plus prejudgment interest because sophisticated parties could have foreseen the De Novo pathway.",
         "steps": [
           {
             "id": "fixed-510k-trigger",
             "actor": "Merger agreement drafters",
-            "clause_gate": "Milestone 1 payment definition ($300M)",
-            "move": "Condition the $300 million first robotic-surgery milestone exclusively on achieving FDA 510(k) clearance by the stated deadline.",
+            "clause_gate": "Milestone 1 payment definition ($400M milestone)",
+            "move": "Condition the $400 million first robotic-surgery milestone exclusively on achieving FDA 510(k) clearance by the stated deadline.",
             "effect": "Leaves alternative FDA clearance tracks unaddressed in the text.",
             "source_refs": [
               "auris-delch-2024",
@@ -77,31 +77,31 @@
             "id": "supreme-court-reversal",
             "actor": "Delaware Supreme Court",
             "clause_gate": "Implied covenant of good faith review",
-            "move": "Holds that no contractual gap exists where the FDA's De Novo pathway was foreseeable at signing, vacating the $300 million Milestone 1 award.",
-            "effect": "Selling stockholders permanently forfeit the $300 million Milestone 1 principal plus interest.",
+            "move": "Holds that no contractual gap exists where the FDA's De Novo pathway was foreseeable at signing, vacating Chancery's $300 million Milestone 1 damages award.",
+            "effect": "Selling stockholders permanently forfeit the $300 million Milestone 1 trial award plus interest on the $400 million milestone.",
             "source_refs": [
               "auris-delsupr-2026"
             ]
           }
         ],
         "comparison": {
-          "unit_label": "Milestone 1 ($300M principal)",
+          "unit_label": "Milestone 1 ($400M contract / $300M award)",
           "before_label": "Chancery trial award",
           "after_label": "Del. Supreme Court (2026)",
           "closed_label": "With L2 pathway equivalency",
           "rows": [
             {
-              "label": "Milestone 1 recovery ($300M base)",
+              "label": "Milestone 1 recovery ($400M milestone)",
               "before_text": "$300M awarded via implied covenant",
               "after_text": "$0 (vacated Jan. 12, 2026)",
-              "closed_text": "$300M eligible via De Novo track",
+              "closed_text": "Milestone eligible via De Novo track",
               "before_weight": 100,
               "after_weight": 0,
               "closed_weight": 100,
               "polarity": "protected-loss"
             }
           ],
-          "footnote": "Reflects the $300M Milestone 1 principal vacated in Johnson & Johnson v. Fortis Advisors LLC (Del. Jan. 12, 2026) out of the over-$1B Chancery judgment.",
+          "footnote": "Reflects Chancery's $300M probability-adjusted damages award on the $400M contractual Milestone 1 vacated in Johnson & Johnson v. Fortis Advisors LLC (Del. Jan. 12, 2026) out of the over-$1B Chancery judgment.",
           "source_refs": [
             "auris-delch-2024",
             "auris-delsupr-2026"
@@ -253,7 +253,7 @@
       "moving_party": "Acquirer standing on literal single-pathway 510(k) milestone wording",
       "protection_summary": "Preservation of contingent purchase price when FDA shifts clearance pathways.",
       "protection_basis": "2019 Merger Agreement Milestone 1 Trigger, construed by Del. Supr. (Jan. 12, 2026).",
-      "holder_exposure": "Sellers lost the $300 million Milestone 1 payout on appeal because Milestone 1 expressly specified 510(k) premarket notification without a De Novo or successor-pathway substitution clause.",
+      "holder_exposure": "Sellers lost the $400 million contractual Milestone 1 earnout (vacating Chancery's $300 million probability-adjusted damages award on that milestone) on appeal because Milestone 1 expressly specified 510(k) premarket notification without a De Novo or successor-pathway substitution clause.",
       "mover_optionality": "When FDA closed the 510(k) track for first-generation surgical robots and routed the device to De Novo review, J&J defeated implied-covenant liability on Milestone 1 under the literal 510(k) condition.",
       "who": {
         "value": "outside-actor",
@@ -293,7 +293,7 @@
       },
       "what_impaired": {
         "value": "economics",
-        "detail": "$300 million Milestone 1 contingent earnout payment.",
+        "detail": "$400 million contractual Milestone 1 earnout ($300 million Chancery damages award vacated on appeal).",
         "source_refs": [
           "auris-delsupr-2026"
         ]

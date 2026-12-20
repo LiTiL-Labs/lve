@@ -45,9 +45,11 @@ function validateNode(value, nodeSchema, loc) {
     assert.equal(typeof value, "string", `${loc}: expected string`);
     if (nodeSchema.minLength !== undefined) assert.ok(value.length >= nodeSchema.minLength, `${loc}: minLength`);
     if (nodeSchema.pattern) assert.ok(new RegExp(nodeSchema.pattern).test(value), `${loc}: pattern mismatch`);
-  } else if (nodeSchema.type === "integer") {
-    assert.ok(Number.isInteger(value), `${loc}: expected integer`);
+  } else if (nodeSchema.type === "integer" || nodeSchema.type === "number") {
+    assert.equal(typeof value, "number", `${loc}: expected number`);
+    if (nodeSchema.type === "integer") assert.ok(Number.isInteger(value), `${loc}: expected integer`);
     if (nodeSchema.minimum !== undefined) assert.ok(value >= nodeSchema.minimum, `${loc}: minimum`);
+    if (nodeSchema.maximum !== undefined) assert.ok(value <= nodeSchema.maximum, `${loc}: maximum`);
   } else if (nodeSchema.type === "boolean") {
     assert.equal(typeof value, "boolean", `${loc}: expected boolean`);
   } else if (nodeSchema.type === "array") {
@@ -88,7 +90,8 @@ assert.equal(clsJsonFiles.length, 25, "Expected 25 class JSON files");
 
 for (const file of advJsonFiles) {
   const rec = JSON.parse(fs.readFileSync(path.join(advDir, file), "utf-8"));
-  validateNode(rec, schema.$defs.lveAdvisory, `advisories/2026/${file}`);
+  assert.ok(schema.$defs.LveRecord, "Missing schema.$defs.LveRecord");
+  validateNode(rec, schema.$defs.LveRecord, `advisories/2026/${file}`);
   const mdFile = file.replace(/\.json$/, ".md");
   const mdPath = path.join(advDir, mdFile);
   assert.ok(fs.existsSync(mdPath), `Missing Markdown file ${mdFile}`);
@@ -98,7 +101,8 @@ for (const file of advJsonFiles) {
 
 for (const file of clsJsonFiles) {
   const rec = JSON.parse(fs.readFileSync(path.join(clsDir, file), "utf-8"));
-  validateNode(rec, schema.$defs.lvcClass, `classes/${file}`);
+  assert.ok(schema.$defs.LvcRecord, "Missing schema.$defs.LvcRecord");
+  validateNode(rec, schema.$defs.LvcRecord, `classes/${file}`);
   const mdFile = file.replace(/\.json$/, ".md");
   assert.ok(fs.existsSync(path.join(clsDir, mdFile)), `Missing Markdown file ${mdFile}`);
 }

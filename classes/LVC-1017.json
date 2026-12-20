@@ -5,7 +5,7 @@
   "revision": 1,
   "pin": "LVC-1017@1",
   "canonical_url": "https://lve.litil.ai/classes/LVC-1017@1",
-  "title": "Automatic subsidiary guarantee and lien release upon partial equity transfer",
+  "title": "Automatic subsidiary or parent guarantee release upon partial equity transfer or majority exit vote",
   "domains": [
     "Credit & Indentures"
   ],
@@ -14,11 +14,11 @@
     "LVC-1001@1",
     "LVC-1014@1"
   ],
-  "mechanism": "Boilerplate guarantee and collateral release clauses discharge a subsidiary guarantor automatically whenever it ceases to be a wholly owned subsidiary. Transferring a minority equity slice to a parent or unrestricted affiliate strips 100% of the subsidiary's guarantee and asset lien without triggering unanimous collateral-release voting thresholds.",
-  "detection_focus": "Inspect guarantee-release triggers in the Credit Agreement or Indenture alongside Restricted Payment and Unrestricted Subsidiary investment baskets to check whether transferring a minority equity stake terminates a subsidiary's guarantee.",
+  "mechanism": "If a guarantee-release provision turns on loss of wholly owned status or omits parent/subsidiary guarantees from unanimous sacred rights, a minority equity transfer or 50.1% exit consent can release credit support while the sponsor or parent retains control or leaves holdouts at an insolvent issuer.",
+  "detection_focus": "Inspect guarantee-release triggers in the Credit Agreement or Indenture alongside Restricted Payment baskets, Unrestricted Subsidiary rules, and sacred-rights voting lists to check whether transferring a minority equity stake or passing a 50.1% exit consent terminates a subsidiary or parent guarantee.",
   "defeating_conditions": [
-    "Guarantee release upon loss of wholly owned status applies only to a bona fide disposition of equity to an unaffiliated third party for fair market value where the borrower retains no controlling stake.",
-    "Unanimous or affected-lender consent protects against amending or waiving the anti-PetSmart guarantee-release condition."
+    "Guarantee release upon loss of wholly owned status applies only to a bona fide disposition of equity to an unaffiliated third party for fair market value where the borrower group retains no controlling stake.",
+    "Unanimous or affected-holder consent protects against amending, waiving, or releasing parent or subsidiary guarantees."
   ],
   "closure": {
     "L1": {
@@ -29,7 +29,7 @@
         "Requires a bona fide transaction with an unaffiliated third party."
       ],
       "rider": "No Subsidiary Guarantor shall be released from its Guarantee or Collateral obligations solely because it ceases to be a Wholly Owned Subsidiary unless such transaction is a bona fide sale of Equity Interests to an unaffiliated third party.",
-      "residual_risk": "A minority third-party sale for nominal value can still release 100% of the guarantee while the borrower group keeps majority ownership unless de-minimis and pro-forma investment tests apply."
+      "residual_risk": "A minority third-party sale for nominal value can still release 100% of the guarantee while the borrower group keeps majority ownership unless business-purpose and pro-forma investment tests apply."
     },
     "L2": {
       "title": "Bona fide business purpose and pro-forma investment capacity",
@@ -39,16 +39,16 @@
         "Treats the fair market value of all retained Equity Interests in the released subsidiary as a new Investment tested against non-guarantor investment capacity."
       ],
       "rider": "No Subsidiary Guarantor shall be released from its Guarantee or Collateral obligations solely because it ceases to be a Wholly Owned Subsidiary unless such transaction is a bona fide sale of Equity Interests to an unaffiliated third party for a bona fide business purpose other than releasing Guarantees, and upon any such release the Borrower shall be deemed to have made a new Investment equal to the fair market value of all retained Equity Interests.",
-      "residual_risk": "A Required-Lender majority can still amend or waive the guarantee-release restriction unless L3 affected-lender entrenchment applies."
+      "residual_risk": "A 50.1% majority or exit-consent buyback can still waive the restriction or strip a parent guarantee unless L3 affected-holder entrenchment applies."
     },
     "L3": {
-      "title": "Entrenched anti-release sacred right",
-      "requirement": "Protect L1 and L2 guarantee-release conditions against simple-majority amendment or waiver.",
+      "title": "Entrenched anti-release sacred right for parent and subsidiary guarantees",
+      "requirement": "Protect L1 and L2 guarantee-release conditions and any Parent Guarantee against simple-majority amendment, exit-consent release, or waiver.",
       "criteria": [
         "Satisfies L1 and L2.",
-        "Requires the written consent of each affected Lender before amending, waiving, or relaxing the subsidiary guarantee-release conditions."
+        "Requires the written consent of each affected Lender or Holder before releasing any Parent Guarantee or amending, waiving, or relaxing subsidiary guarantee-release conditions."
       ],
-      "rider": "No Subsidiary Guarantor shall be released from its Guarantee or Collateral obligations solely because it ceases to be a Wholly Owned Subsidiary unless such transaction is a bona fide sale of Equity Interests to an unaffiliated third party for a bona fide business purpose other than releasing Guarantees, and upon any such release the Borrower shall be deemed to have made a new Investment equal to the fair market value of all retained Equity Interests. No amendment or waiver of this guarantee-release restriction shall be effective without the written consent of each affected Lender.",
+      "rider": "No Subsidiary Guarantor shall be released from its Guarantee or Collateral obligations solely because it ceases to be a Wholly Owned Subsidiary unless such transaction is a bona fide sale of Equity Interests to an unaffiliated third party for a bona fide business purpose other than releasing Guarantees, and upon any such release the Borrower shall be deemed to have made a new Investment equal to the fair market value of all retained Equity Interests. No Parent Guarantee release and no amendment or waiver of this guarantee-release restriction shall be effective without the written consent of each affected Lender.",
       "residual_risk": "Full sale of 100% of a subsidiary's equity in a permitted asset disposition remains governed by the agreement's asset-sale sweep covenants."
     }
   }

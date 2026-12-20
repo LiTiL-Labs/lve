@@ -79,7 +79,7 @@
             "actor": "U.S. parent & foreign subs",
             "clause_gate": "IRS Check-the-Box · 26 C.F.R. § 301.7701-3",
             "move": "Check the box on U.S. tax forms so the Irish sales subsidiary and Dutch conduit become 'disregarded' branches of the Bermuda-managed Irish IP company.",
-            "effect": "To the IRS, all three foreign companies merge into one corporation. Royalties paid among them vanish on U.S. returns because a company cannot pay a royalty to itself.",
+            "effect": "To the IRS, the Irish sales subsidiary and Dutch conduit are treated as disregarded branches of Irish Co. #1 as a single foreign corporation (CFC), so royalties among them vanish on U.S. Subpart F returns and U.S. tax is deferred until repatriation.",
             "source_refs": [
               "us-ctb",
               "us-954"
@@ -100,7 +100,7 @@
           },
           {
             "id": "dutch-exit-to-bermuda",
-            "actor": "Dutch B.V. -> Irish Co. #1 (Bermuda)",
+            "actor": "Dutch B.V. → Irish Co. #1 (Bermuda)",
             "clause_gate": "Pre-2021 Dutch outbound law & former Irish TCA 1997 § 23A",
             "move": "Pass the royalty out of the Netherlands to Irish Co. #1, an Irish-incorporated IP owner whose board meets in Bermuda.",
             "effect": "Pre-2021 Dutch law charged no general outbound royalty withholding, and Ireland treated Irish Co. #1 as non-resident because management sat in Bermuda.",
@@ -377,8 +377,8 @@
       "moving_party": "Multinational IP group",
       "protection_summary": "Corporate or withholding tax on overseas IP profits in at least one jurisdiction.",
       "protection_basis": "Corporate residence rules, outbound royalty withholding, and U.S. controlled-foreign-corporation rules.",
-      "holder_exposure": "Ireland allowed a royalty deduction, the Netherlands charged no outbound royalty withholding, and U.S. entity elections treated all three foreign subsidiaries as a single company.",
-      "mover_optionality": "Park foreign IP in a Bermuda-managed Irish company, route royalties through a Dutch conduit, and check the box on U.S. forms so intercompany royalties vanish.",
+      "holder_exposure": "Ireland allowed a royalty deduction (with Irish-to-Dutch withholding relieved under bilateral tax treaties or qualifying EU rules), the Netherlands charged no general outbound royalty withholding under domestic law, and U.S. check-the-box elections treated the lower-tier Dutch and Irish subsidiaries as disregarded branches of the Bermuda-managed Irish holding company (a single CFC), deferring U.S. tax until repatriation.",
+      "mover_optionality": "Hold foreign IP in a Bermuda-managed Irish CFC, route royalties through a disregarded Dutch conduit, and elect disregarded branch status for the lower-tier operating and conduit entities so intercompany royalties disappear under Subpart F.",
       "who": {
         "value": "coalition",
         "detail": "Affiliated entities under common parent control coordinate IP ownership, licensing, and U.S. entity elections.",
@@ -446,7 +446,7 @@
         "to be disregarded as an entity separate from its owner"
       ],
       "highlight_role": "vulnerability",
-      "caption": "Checking this box merged the Irish sales company, the Dutch conduit, and the Bermuda-run IP owner into one company on U.S. tax forms so royalties between them vanished."
+      "caption": "Electing disregarded status for the lower-tier Dutch conduit and Irish operating subsidiary treated them as branches of the Bermuda-managed Irish holding company (a single controlled foreign corporation) on U.S. tax forms, so intercompany royalties among them vanished under Subpart F while overseas profits stayed deferred from U.S. tax until repatriation."
     },
     {
       "source_ref": "ie-2014",

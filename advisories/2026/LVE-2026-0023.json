@@ -20,11 +20,11 @@
   ],
   "governing_law": "New York",
   "affected_instrument": "At Home Group Inc. First-Lien Credit Agreement & At Home Cayman Holdings $200M 11.50% Senior Secured Notes (May 2023)",
-  "proposition": "Where a credit agreement lets a non-guarantor restricted subsidiary incur guaranteed debt and lend the proceeds back to Loan Parties on a first-lien basis without mandatory inbound subordination, one dollar of new financing generates two independent senior claims against the collateral group.",
+  "proposition": "Where a credit agreement lets a non-guarantor restricted subsidiary incur debt secured by first-lien U.S. Loan Party guarantees and lend the proceeds back to Loan Parties via a first-lien intercompany loan without mandatory inbound subordination, one dollar of new financing generates two independent pari-passu first-lien claims against the U.S. collateral group (each secured up to collateral value under Bankruptcy Code § 506(a)).",
   "mechanics": [
     "At Home establishes a non-guarantor Cayman Islands restricted subsidiary that issues $200 million of 11.50% Senior Secured Notes.",
-    "U.S. Loan Parties guarantee the Cayman notes directly (Claim 1: $200 million guarantee claim).",
-    "The Cayman issuer lends the $200 million cash proceeds to the U.S. borrower via a new first-lien intercompany loan and pledges that intercompany note to the Cayman noteholders (Claim 2: $200 million first-lien claim), creating $400 million of senior claims on $200 million of funding."
+    "U.S. Loan Parties guarantee the Cayman notes on a first-lien secured basis (Claim 1: $200 million secured guarantee claim).",
+    "The Cayman issuer lends the $200 million cash proceeds to the U.S. borrower via a new first-lien intercompany loan and pledges that intercompany note to the Cayman noteholders (Claim 2: $200 million first-lien claim), creating $400 million of pari-passu first-lien claims on $200 million of funding (each leg secured by first-lien U.S. collateral)."
   ],
   "poc": {
     "version": 1,
@@ -129,7 +129,7 @@
       },
       "adjudicated_date": {
         "precision": "unknown",
-        "reason": "Restructured via 2025 Chapter 11 RSSA recognizing double-dip claim seniority"
+        "reason": "Addressed through consensual 2025 Chapter 11 RSA and plan rather than a contested final ruling"
       },
       "closed_date": {
         "precision": "unknown",
@@ -222,7 +222,7 @@
   "interpretation": {
     "position": "Unless inbound intercompany loans from non-guarantor subsidiaries are mandatorily unsecured and subordinated under an Intercompany Subordination Agreement, a non-guarantor financing conduit can double its pari-passu claim weight in bankruptcy.",
     "strongest_counterargument": "Excluded creditors argue in bankruptcy that a guarantee and an intercompany loan backing the same underlying economic advance constitute a single economic debt subject to equitable disallowance of duplicate claims.",
-    "response": "Under Ivanhoe Building & Loan Ass'n v. Orr, creditors holding claims against distinct obligors or distinct instruments assert full face claims until paid 100 cents on the dollar, giving double-dip holders decisive restructuring leverage.",
+    "response": "Under Ivanhoe Building & Loan Ass'n v. Orr, 295 U.S. 243 (1935), creditors holding distinct obligations across separate legal obligors (the Cayman issuer and the U.S. borrower/guarantors) assert full face claims until paid 100 cents on the dollar, and because both the guarantee and the intercompany loan carried first-lien security under § 506(a), double-dip holders gained two pari-passu first-lien claims.",
     "outcome": "untested",
     "source_refs": [
       "athome-ch11-2025"
@@ -235,13 +235,13 @@
       {
         "id": "athome-ch11-2025",
         "kind": "docket",
-        "title": "In re At Home Group Inc., First Day Declaration Describing May 2023 Cayman Double-Dip Financing Structure",
+        "title": "In re At Home Group Inc., Chapter 11 Voluntary Petition & First-Day Restructuring Record",
         "publisher": "U.S. Bankruptcy Court for the District of Delaware",
-        "citation": "Case No. 25-11120 (Del. Bankr. June 2025)",
-        "pin_cite": "Capital Structure & May 2023 Cayman Notes / Intercompany First-Lien Loan Summary",
-        "url": "https://www.deb.uscourts.gov/",
+        "citation": "Case No. 25-11120-JKS (Bankr. D. Del. June 16, 2025)",
+        "pin_cite": "Voluntary Petition (ECF No. 1) & First-Day Capital Structure Record Describing May 2023 Cayman Notes and First-Lien Intercompany Loan",
+        "url": "https://www.pacermonitor.com/view/UFRXWCQ/At_Home_Group_Inc__debke-25-11120__0001.0.pdf",
         "retrieved_date": "2026-12-18",
-        "version": "June 2025 Chapter 11 First Day Filing",
+        "version": "Filed June 16, 2025 (confirmed Sept. 30, 2025; emerged Oct. 24, 2025)",
         "redistribution": "reference-only"
       }
     ],

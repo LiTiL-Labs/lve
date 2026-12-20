@@ -20,11 +20,11 @@
   ],
   "governing_law": "Delaware",
   "affected_instrument": "United Rentals, Inc. / RAM Holdings, Inc. (Cerberus) Merger Agreement dated July 22, 2007 (Sections 8.2(e) and 9.10)",
-  "proposition": "Where a merger agreement's specific-performance clause is made 'subject to' a reverse-termination-fee clause barring equitable relief, the fee cap overrides specific performance and converts the signed buyout into a priced walk-away option.",
+  "proposition": "Where a merger agreement's specific-performance clause is made 'subject in all respects to' a reverse-termination-fee clause barring equitable relief, the resulting textual ambiguity allows the buyer's explicit walk-away bargaining history to defeat specific performance under the forthright-negotiator principle.",
   "mechanics": [
-    "Section 9.10 grants United Rentals specific performance to compel buyer RAM Holdings to close the $4 billion merger, while ending with 'subject to the terms and conditions of Section 8.2(e).'",
-    "Section 8.2(e) makes the $100 million reverse termination fee the 'sole and exclusive remedy' and states that in 'no event shall the Company seek equitable relief.'",
-    "When Cerberus repudiates closing in November 2007, Chancellor Chandler resolves the textual clash under the forthright-negotiator principle and permits Cerberus to walk away for $100 million."
+    "Section 9.10 grants United Rentals specific performance to compel buyer RAM Holdings to close the $4 billion merger, while ending with 'subject in all respects to Section 8.2(e) hereof.'",
+    "Section 8.2(e) makes the $100 million Parent Termination Fee the 'sole and exclusive remedy' upon termination and states that 'in no event shall the Company seek equitable relief or seek to recover any money damages in excess of such amount.'",
+    "When Cerberus repudiates closing in November 2007, Chancellor Chandler holds the conflicting provisions textually ambiguous and resolves the clash after trial under the forthright-negotiator principle, permitting Cerberus to walk away for $100 million."
   ],
   "poc": {
     "version": 1,
@@ -92,7 +92,7 @@
               "after_text": "Walk away for $100M (2.5%)",
               "closed_text": "Forced equity draw & close",
               "before_weight": 100,
-              "after_weight": 10,
+              "after_weight": 2.5,
               "closed_weight": 100,
               "polarity": "protected-loss"
             }
@@ -224,20 +224,30 @@
   ],
   "excerpts": [
     {
-      "source_ref": "uri-delch-2007",
-      "locator": "Merger Agreement §§ 9.10 & 8.2(e) (quoted at 937 A.2d at 815 to 817)",
-      "text": "The provisions of this Section 9.10 shall be subject to the terms and conditions of Section 8.2(e)... In no event shall the Company seek equitable relief or seek to recover any money damages in excess of such amount from Parent, Merger Sub or Guarantor.",
+      "source_ref": "uri-merger-edgar",
+      "locator": "Merger Agreement § 9.10 (p. 62)",
+      "text": "The provisions of this Section 9.10 shall be subject in all respects to Section 8.2(e) hereof, which Section shall govern the rights and obligations of the parties hereto (and of the Guarantor, the Parent Related Parties, and the Company Related Parties) under the circumstances provided therein.",
       "treatment": "verbatim",
       "highlight_spans": [
-        "subject to the terms and conditions of Section 8.2(e)",
-        "In no event shall the Company seek equitable relief"
+        "subject in all respects to Section 8.2(e) hereof"
       ],
       "highlight_role": "vulnerability",
-      "caption": "Subordinating Section 9.10 to Section 8.2(e)'s equitable-relief ban turned the buyout into a $100M walk-away option."
+      "caption": "Section 9.10 grants specific performance while subordinating the entire section 'in all respects to Section 8.2(e) hereof.'"
+    },
+    {
+      "source_ref": "uri-merger-edgar",
+      "locator": "Merger Agreement § 8.2(e) (p. 58)",
+      "text": "...and in no event shall the Company seek equitable relief or seek to recover any money damages in excess of such amount from Parent, Merger Sub, Guarantor or any Parent Related Party or any of their respective Representatives.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "in no event shall the Company seek equitable relief"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 8.2(e)'s equitable-relief bar collided with Section 9.10, creating a fatal textual ambiguity resolved against the seller under the forthright-negotiator principle."
     }
   ],
   "interpretation": {
-    "position": "Never subordinate a specific-performance clause ('subject to') to a termination-fee limitation paragraph; modern PE merger agreements explicitly divide pre-termination specific performance (conditioned on debt availability) from post-termination fee exclusivity.",
+    "position": "Subordinating a specific-performance clause ('subject to') to a termination-fee limitation paragraph undermines pre-termination closing enforcement; modern private-equity merger agreements explicitly divide pre-termination specific performance (conditioned on debt availability) from post-termination fee exclusivity.",
     "strongest_counterargument": "United Rentals argued Section 8.2(e) applied only if United Rentals itself chose to terminate the agreement rather than sue for specific performance.",
     "response": "Chancellor Chandler found both readings plausible on the text, and because Cerberus had bluntly told United Rentals during negotiations that $100M was its maximum walk-away price while United Rentals failed to clarify Section 8.2(e), United Rentals lost under the forthright-negotiator doctrine.",
     "outcome": "upheld",
@@ -250,12 +260,24 @@
     "jurisdiction_and_vintage": "Delaware M&A contract law (July 2007 Merger Agreement; December 21, 2007 Court of Chancery post-trial opinion).",
     "reviewed_sources": [
       {
+        "id": "uri-merger-edgar",
+        "kind": "agreement",
+        "title": "United Rentals, Inc. / RAM Holdings, Inc. Agreement and Plan of Merger",
+        "publisher": "SEC EDGAR (United Rentals, Inc. Form 8-K Ex. 2.1)",
+        "citation": "Form 8-K Ex. 2.1 (Accession 0001019056-07-000673, dated July 22, 2007)",
+        "pin_cite": "Sections 8.2(e) & 9.10 (pp. 57 to 58, 62)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067701/000101905607000673/ex2_1.htm",
+        "retrieved_date": "2026-12-18",
+        "version": "Filed July 24, 2007",
+        "redistribution": "reference-only"
+      },
+      {
         "id": "uri-delch-2007",
         "kind": "opinion",
         "title": "United Rentals, Inc. v. RAM Holdings, Inc.",
         "publisher": "Delaware Court of Chancery",
         "citation": "937 A.2d 810 (Del. Ch. Dec. 21, 2007)",
-        "pin_cite": "Post-Trial Opinion Analyzing Sections 8.2(e) & 9.10 and Forthright Negotiator Principle (pp. 830 to 845)",
+        "pin_cite": "Post-Trial Opinion Analyzing Sections 8.2(e) & 9.10 Ambiguity and Forthright Negotiator Principle (pp. 830 to 845)",
         "url": "https://law.justia.com/cases/delaware/court-of-chancery/2007/99990-1.html",
         "retrieved_date": "2026-12-18",
         "version": "Decided December 21, 2007",

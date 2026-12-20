@@ -19,17 +19,17 @@
     "Public Law & Preemption"
   ],
   "governing_law": "California",
-  "affected_instrument": "California Housing Accountability Act, Cal. Gov. Code § 65589.5(d)(5) & § 65589.5(f)(4), as modified by AB 1893 (Stats. 2024, ch. 267, eff. Jan. 1, 2025)",
+  "affected_instrument": "California Housing Accountability Act, Cal. Gov. Code § 65589.5(d)(5) & § 65589.5(f)(4), as modified by AB 1893 (Stats. 2024, ch. 268, eff. Jan. 1, 2025)",
   "proposition": "The day a California city misses its eight-year statutory Housing Element certification deadline with HCD, the Housing Accountability Act strips the city of legal authority to deny qualifying mixed-income multifamily projects for violating local single-family zoning or General Plan height and density caps.",
   "mechanics": [
     "California cities must adopt an HCD-compliant sixth-cycle Housing Element by their statutory regional deadline; if HCD rejects a city's draft or the deadline lapses, the city enters non-compliance.",
-    "During the non-compliance window, developers file SB 330 preliminary applications invoking Cal. Gov. Code § 65589.5(d)(5) ('Builder's Remedy'), locking in vested rights to build high-density multifamily towers regardless of local zoning or General Plan limits (as occurred across 16 projects totaling ~4,000+ units in Santa Monica in October 2022).",
-    "Effective January 1, 2025, AB 1893 replaced unlimited height/density exposure with calibrated 13% low-income (or 7% very-low / 100% moderate) affordability tiers and 2x to 3x objective density ceilings while codifying Builder's Remedy preemption statewide."
+    "During the non-compliance window, developers file SB 330 preliminary applications (§ 65941.1) freezing objective standards as of filing (subject to submitting a full application within 180 days) and invoking Cal. Gov. Code § 65589.5(d)(5) ('Builder's Remedy'), overriding local zoning or General Plan density limits (as occurred across 16 projects totaling ~4,000+ units in Santa Monica in October 2022).",
+    "Effective January 1, 2025, AB 1893 (Stats. 2024, ch. 268) replaced unlimited height/density exposure with calibrated affordability tiers (7% extremely low-income, 10% very low-income, 13% lower-income, or 100% moderate-income) and statutory maximum-of-alternatives density ceilings while codifying Builder's Remedy preemption statewide."
   ],
   "poc": {
     "version": 1,
     "legal_qualification": {
-      "text": "Effective January 1, 2025, AB 1893 (Stats. 2024, ch. 267) bounded uncapped pre-2025 Builder's Remedy height and density exposure to statutory density multipliers (generally 2x to 3x objective baselines plus State Density Bonus) while lowering the mixed-income threshold from 20% to 13% low-income units and preserving local-zoning preemption whenever a city's Housing Element is out of compliance.",
+      "text": "Effective January 1, 2025, AB 1893 (Stats. 2024, ch. 268) bounded uncapped pre-2025 Builder's Remedy exposure to statutory maximum-of-alternatives density ceilings (plus State Density Bonus) and recalibrated affordability to 7% extremely low, 10% very low, 13% lower, or 100% moderate-income units while preserving local-zoning preemption whenever a city's Housing Element is out of compliance.",
       "source_refs": [
         "cal-hha-65589-5",
         "cal-ab1893-2025"
@@ -64,8 +64,8 @@
             "id": "sb330-preliminary-vesting",
             "actor": "Multifamily Applicant",
             "clause_gate": "SB 330 (§ 65941.1) & § 65589.5(d)(5)",
-            "move": "Files a complete SB 330 preliminary application meeting statutory affordability tiers (20% pre-2025; 13% low-income under AB 1893).",
-            "effect": "Locks in vested rights exempt from local zoning and General Plan density caps.",
+            "move": "Files a complete SB 330 preliminary application (followed within 180 days by a full application) meeting statutory affordability tiers (20% pre-2025; 7% extremely low, 10% very low, 13% lower, or 100% moderate under AB 1893).",
+            "effect": "Freezes objective standards as of the preliminary filing date and preempts inconsistent local zoning and General Plan density caps.",
             "source_refs": [
               "cal-hha-65589-5",
               "cal-ab1893-2025"
@@ -101,7 +101,7 @@
               "label": "Local zoning density enforcement",
               "before_text": "100% local cap enforced",
               "after_text": "0% (uncapped height/density)",
-              "closed_text": "AB 1893 2x to 3x cap (or 100% if compliant)",
+              "closed_text": "AB 1893 statutory formula (or 100% if compliant)",
               "before_weight": 100,
               "after_weight": 0,
               "closed_weight": 75,
@@ -165,7 +165,7 @@
             "precision": "day",
             "value": "2025-01-01"
           },
-          "description": "AB 1893 (Stats. 2024, ch. 267) took effect, capping post-2024 Builder's Remedy density multiples and lowering affordability to 13% low-income while keeping local zoning preempted during non-compliance.",
+          "description": "AB 1893 (Stats. 2024, ch. 268) took effect, establishing statutory maximum-of-alternatives density ceilings and four affordability tiers (7% extremely low, 10% very low, 13% lower, or 100% moderate) while keeping local zoning preempted during non-compliance.",
           "source_refs": [
             "cal-ab1893-2025"
           ]
@@ -256,7 +256,7 @@
   },
   "scope_of_claim": {
     "as_of_date": "2026-12-18",
-    "jurisdiction_and_vintage": "California state land-use preemption law through AB 1893 (effective January 1, 2025).",
+    "jurisdiction_and_vintage": "California state land-use preemption law through AB 1893 (Stats. 2024, ch. 268, effective January 1, 2025).",
     "reviewed_sources": [
       {
         "id": "cal-hha-65589-5",
@@ -275,8 +275,8 @@
         "kind": "statute",
         "title": "California Assembly Bill 1893 (Builder's Remedy Modernization Act)",
         "publisher": "California Legislature",
-        "citation": "Stats. 2024, ch. 267 (AB 1893, eff. Jan. 1, 2025)",
-        "pin_cite": "Affordability Recalibration (13% Low-Income / 7% Very-Low) & Objective Density Multipliers",
+        "citation": "Stats. 2024, ch. 268 (AB 1893, eff. Jan. 1, 2025)",
+        "pin_cite": "Affordability Tiers (7% Extremely Low / 10% Very Low / 13% Lower / 100% Moderate) & Statutory Maximum-of-Alternatives Density Caps",
         "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB1893",
         "retrieved_date": "2026-12-18",
         "version": "Effective January 1, 2025",
@@ -288,7 +288,7 @@
       "Individual Santa Monica May 2023 settlement agreements trading Builder's Remedy towers for streamlined projects."
     ],
     "non_claims": [
-      "Effective January 1, 2025, AB 1893 establishes objective density caps (generally 2x to 3x existing or Mullin-density baselines plus density bonus) and industrial-zone exclusions, replacing the pre-2025 uncapped density regime while keeping local zoning preempted for non-compliant cities."
+      "Effective January 1, 2025, AB 1893 (Stats. 2024, ch. 268) sets maximum density at the greatest of statutory alternatives (such as 3x baseline residential density in high-resource/transit sites, 2x elsewhere, or +35 to +65 du/ac over allowed density, plus State Density Bonus) alongside industrial-zone exclusions, while an SB 330 preliminary application freezes standards subject to filing a full application within 180 days."
     ]
   },
   "detection_prompt": "Check the jurisdiction's live HCD Housing Element compliance status on the date of an SB 330 preliminary application alongside AB 1893's density multipliers and ministerial processing rules.",

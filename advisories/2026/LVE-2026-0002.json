@@ -24,7 +24,7 @@
   "mechanics": [
     "Gov. Code § 66411.7(a) and (b)(1) mandate hearing-free ministerial approval of qualifying two-lot urban splits in single-family residential zones notwithstanding any local ordinance.",
     "Cities frequently enact an SB 9 development-standards section inside their Zoning Title (or add an online portal category) without amending their separate Subdivision Title parcel-map chapter.",
-    "Where the enacted parcel-map chapter commands noticed Commission or Council public hearings on 'any division of land into four or less lots' without an SB 9 carve-out (evaluated in LVX-2026-0002), the codified hearing gate conflicts with § 66411.7."
+    "Where the enacted parcel-map chapter commands noticed Commission or Council public hearings on 'any division of land into four or less lots' without an SB 9 carve-out (as documented in the American Canyon city record), the codified hearing gate conflicts with § 66411.7."
   ],
   "poc": {
     "version": 1,
@@ -45,8 +45,8 @@
           {
             "id": "homeowner-filing",
             "actor": "Single-family parcel owner",
-            "clause_gate": "Cal. Gov. Code § 66411.7(a)(1)-(3)",
-            "move": "Files a two-lot parcel map meeting the 40/60 proportional-split minimum, 1,200-square-foot parcel floor, and owner-occupancy affidavit.",
+            "clause_gate": "Cal. Gov. Code § 66411.7(a), (b)(1)-(2) & (g)(1)",
+            "move": "Files a two-lot parcel map meeting the 40/60 proportional-split minimum, 1,200-square-foot parcel floor, and three-year owner-occupancy affidavit.",
             "effect": "The parcel map qualifies for mandatory ministerial consideration without discretionary findings or a hearing.",
             "source_refs": [
               "sb9-statute"
@@ -72,9 +72,9 @@
           {
             "id": "preempted-conditioning",
             "actor": "Hearing body or planning counter",
-            "clause_gate": "Cal. Gov. Code § 66411.7(b) & (d)",
+            "clause_gate": "Cal. Gov. Code § 66411.7(c)(2) & (d)",
             "move": "Imposes subjective design modifications or off-site dedication demands that physically preclude two 800-square-foot units.",
-            "effect": "Any condition exceeding objective standards or precluding two 800-square-foot units violates Section 66411.7.",
+            "effect": "Subjective criteria exceed Section 66411.7(c)(1)'s objective-standards limit, and any objective standard precluding two 800-square-foot units violates Section 66411.7(c)(2).",
             "source_refs": [
               "sb9-statute"
             ]
@@ -101,7 +101,7 @@
               "polarity": "protected-loss"
             }
           ],
-          "footnote": "Section 66411.7(b)(2) prohibits local objective standards that physically preclude constructing up to two units of at least 800 square feet each.",
+          "footnote": "Section 66411.7(c)(2) prohibits local objective standards that physically preclude constructing up to two units of at least 800 square feet each.",
           "source_refs": [
             "sb9-statute"
           ]
@@ -129,7 +129,7 @@
       },
       "first_litigated_date": {
         "precision": "year",
-        "value": "2024"
+        "value": "2022"
       },
       "adjudicated_date": {
         "precision": "unknown",
@@ -137,7 +137,7 @@
       },
       "closed_date": {
         "precision": "unknown",
-        "reason": "Varies by municipality; see LVX-2026-0002"
+        "reason": "Varies by municipality; see the tested American Canyon jurisdiction record"
       },
       "history": [
         {
@@ -246,7 +246,7 @@
         "title": "California Government Code § 66411.7",
         "publisher": "California Legislature",
         "citation": "Cal. Gov. Code § 66411.7",
-        "pin_cite": "subds. (a), (b)(1)",
+        "pin_cite": "subds. (a), (b)(1)-(2), (c)(1)-(2), (g)(1)",
         "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66411.7.",
         "retrieved_date": "2026-12-14",
         "version": "Current 2026",

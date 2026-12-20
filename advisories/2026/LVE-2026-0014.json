@@ -163,7 +163,7 @@
             "precision": "day",
             "value": "2024-02-23"
           },
-          "description": "Court of Chancery (310 A.3d 985) held 18 stockholder-agreement pre-approval requirements facially invalid and void under DGCL § 141(a).",
+          "description": "Court of Chancery (311 A.3d 809) held 18 stockholder-agreement pre-approval requirements facially invalid and void under DGCL § 141(a).",
           "source_refs": [
             "moelis-delch-2024"
           ]
@@ -174,7 +174,7 @@
             "precision": "day",
             "value": "2024-08-01"
           },
-          "description": "Delaware SB 313 enacted 8 Del. C. § 122(18) validating qualifying stockholder governance contracts made before or after August 1, 2024 (civil actions completed or pending on or before August 1, 2024 remained subject to prior law under SB 313 § 6).",
+          "description": "Delaware SB 313 (signed July 17, 2024, effective August 1, 2024) enacted 8 Del. C. § 122(18) validating qualifying stockholder governance contracts made before or after August 1, 2024 (civil actions completed or pending on or before August 1, 2024 remained subject to prior law under SB 313 § 6).",
           "source_refs": [
             "dgcl-122-18",
             "del-sb313-moelis"
@@ -256,7 +256,7 @@
       "extent": "uncapped",
       "lawyer_sentence": "Delaware now protects stockholder-agreement vetoes through DGCL § 122(18) and the Supreme Court's January 2026 ruling that unchartered vetoes are voidable rather than void, yet timely challenges still reach any contract that conflicts with the charter, lacks § 122(18) consideration, compels unlawful director votes, or governs a non-Delaware corporation.",
       "margin_note": {
-        "text": "West Palm Beach Firefighters' Pension Fund v. Moelis & Co., 310 A.3d 985 (Del. Ch. 2024), rev'd on voidability/laches grounds, Del. Supr. (Jan. 20, 2026).",
+        "text": "West Palm Beach Firefighters' Pension Fund v. Moelis & Co., 311 A.3d 809 (Del. Ch. Feb. 23, 2024), rev'd on voidability/laches grounds, Del. Supr. (Jan. 20, 2026).",
         "source_ref": "moelis-delsupr-2026"
       }
     }
@@ -288,7 +288,7 @@
         "kind": "opinion",
         "title": "West Palm Beach Firefighters' Pension Fund v. Moelis & Company (Court of Chancery)",
         "publisher": "Delaware Courts",
-        "citation": "C.A. No. 2023-0309-JTL, 310 A.3d 985",
+        "citation": "C.A. No. 2023-0309-JTL, 311 A.3d 809",
         "pin_cite": "Feb. 23, 2024 (§ 141(a) facial invalidity ruling)",
         "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=360460",
         "retrieved_date": "2026-12-16",

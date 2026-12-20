@@ -22,9 +22,9 @@
   "affected_instrument": "Snow Phipps Group, LLC (DecoPac) / KCAKE Acquisition, Inc. (Kohlberg) Stock Purchase Agreement dated March 6, 2020 ($550M Acquisition)",
   "proposition": "Where specific performance of a buyout is conditioned on debt financing being funded, a buyer that stalls its own lenders with off-market demands until the Debt Commitment Letter expires cannot escape closing under the prevention doctrine.",
   "mechanics": [
-    "Kohlberg affiliate KCAKE signs a $550 million purchase agreement for cake-decorating supplier DecoPac on March 6, 2020 with conditional specific performance requiring equity closing only if debt financing is funded.",
-    "As COVID-19 lockdowns begin, KCAKE demands new off-market debt terms outside its signed Debt Commitment Letter that its lenders refuse, running out the clock until the Debt Commitment Letter expires without seeking replacement debt.",
-    "KCAKE refuses to close because debt is unfunded; on April 30, 2021, Chancellor McCormick holds under the prevention doctrine that KCAKE caused the debt condition's failure and orders specific performance of the entire $550 million acquisition."
+    "Kohlberg affiliate KCAKE signs a $550 million purchase agreement for cake-decorating supplier DecoPac on March 6, 2020 with conditional specific performance requiring equity closing only if debt financing is funded (or will fund simultaneously at closing upon equity funding).",
+    "As COVID-19 lockdowns begin, KCAKE demands new off-market debt terms outside its signed Debt Commitment Letter that its lenders refuse, conducts an inadequate search for alternative financing in breach of Section 6.10, and lets the Debt Commitment Letter expire.",
+    "KCAKE refuses to close because debt is unfunded; on April 30, 2021, Chancellor McCormick holds under the prevention doctrine that KCAKE materially contributed to the debt condition's failure and orders specific performance of the entire $550 million acquisition."
   ],
   "poc": {
     "version": 1,
@@ -56,7 +56,7 @@
             "id": "commitment-clock-lapse",
             "actor": "Buyer & Commitment Clock",
             "clause_gate": "Debt Commitment Expiration & § 11.14(b)",
-            "move": "Runs out the Debt Commitment Letter expiration date without accepting committed flex terms or seeking alternative debt.",
+            "move": "Runs out the Debt Commitment Letter expiration date without accepting committed flex terms or conducting a reasonable alternative-debt search.",
             "effect": "Asserts specific performance is barred because debt is no longer funded.",
             "source_refs": [
               "snow-phipps-delch-2021"
@@ -93,7 +93,7 @@
               "after_text": "Walk away (claimed $0 debt)",
               "closed_text": "$550M forced closing ordered",
               "before_weight": 100,
-              "after_weight": 10,
+              "after_weight": 2.5,
               "closed_weight": 100,
               "polarity": "protected-loss"
             }
@@ -251,7 +251,7 @@
         "publisher": "Delaware Court of Chancery",
         "citation": "C.A. No. 2020-0282-KSJM, 2021 WL 1714202 (Del. Ch. Apr. 30, 2021)",
         "pin_cite": "Post-Trial Memorandum Opinion Enforcing Specific Performance Under Prevention Doctrine",
-        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=319950",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=319750",
         "retrieved_date": "2026-12-18",
         "version": "Decided April 30, 2021",
         "redistribution": "reference-only"

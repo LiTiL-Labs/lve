@@ -22,17 +22,17 @@
     "Corporate Governance"
   ],
   "governing_law": "Delaware",
-  "affected_instrument": "Microsoft / Activision Blizzard Merger Board Approval Packet (Jan. 18, 2022)",
-  "proposition": "Approving a near-final draft merger agreement missing the surviving charter, disclosure schedules, consideration figure, and interim dividend cap stated a conceivable DGCL § 251(b) statutory invalidity claim in Activision Blizzard until Delaware enacted DGCL §§ 147 and 268(b) in 2024, though integration clauses incorporating schedules 'for all purposes' still risk opting out of § 268(b).",
+  "affected_instrument": "Microsoft / Activision Blizzard Merger Board Approval Packet (Jan. 17, 2022) & Merger Agreement (Jan. 18, 2022)",
+  "proposition": "Approving a near-final draft merger agreement on January 17, 2022 missing the surviving charter, disclosure schedules, consideration figure, and interim dividend cap stated a conceivable DGCL § 251(b) statutory invalidity claim in Activision Blizzard until Delaware enacted DGCL §§ 147, 268(a), and 268(b) in 2024, though integration clauses incorporating schedules 'for all purposes' still risk opting out of § 268(b).",
   "mechanics": [
-    "At signing, the board approves a near-final merger draft omitting unfinished disclosure schedules, the surviving company's charter exhibit, and delegated interim dividend terms.",
-    "In Sjunde AP-Fonden v. Activision Blizzard (Feb. 29, 2024), the Court of Chancery denied dismissal of Section 251(b) and unlawful-conversion claims because the board had not approved an essentially complete statutory agreement.",
-    "Effective August 1, 2024 (SB 313), DGCL § 147 permits approving agreements in 'substantially final' form and DGCL § 268(b) excludes disclosure schedules from the statutory merger agreement 'unless expressly provided otherwise in the agreement' (excluding civil actions completed or pending on or before August 1, 2024, and leaving opt-in integration boilerplate and non-Delaware mergers exposed)."
+    "On January 17, 2022 (the night before signing), the board approves a near-final merger draft omitting unfinished disclosure schedules, the surviving company's charter exhibit, and delegated interim dividend terms.",
+    "In Sjunde AP-Fonden v. Activision Blizzard (Feb. 29, 2024), the Court of Chancery denied dismissal of Section 251(b) and unlawful-conversion claims at the pleading stage because plaintiff stated a reasonably conceivable claim that the board had not approved an essentially complete statutory agreement.",
+    "Signed July 17, 2024 and effective August 1, 2024 (SB 313), DGCL § 147 permits approving agreements in 'substantially final' form, DGCL § 268(a) excuses omitting surviving-charter amendments in all-cash mergers where stockholders do not receive surviving stock, and DGCL § 268(b) excludes disclosure schedules from the statutory merger agreement 'unless expressly provided otherwise in the agreement' (excluding civil actions completed or pending on or before August 1, 2024)."
   ],
   "poc": {
     "version": 1,
     "legal_qualification": {
-      "text": "Delaware Senate Bill 313 enacted 8 Del. C. §§ 147 and 268(b) effective August 1, 2024, validating board approval of merger agreements in 'substantially final' form and excluding disclosure schedules from the statutory agreement 'unless expressly provided otherwise in the agreement'. The SB 313 amendments exclude civil actions and proceedings completed or pending on or before August 1, 2024, leaving the Activision litigation governed by prior law, and integration boilerplate incorporating schedules 'for all purposes' can still opt out of § 268(b).",
+      "text": "Delaware Senate Bill 313 enacted 8 Del. C. §§ 147, 268(a), and 268(b) effective August 1, 2024 (signed July 17, 2024), validating board approval of merger agreements in 'substantially final' form, excusing survivor-charter attachments in cash mergers, and excluding disclosure schedules from the statutory agreement 'unless expressly provided otherwise in the agreement'. The SB 313 amendments exclude civil actions and proceedings completed or pending on or before August 1, 2024, leaving the Activision litigation governed by prior law, and integration boilerplate incorporating schedules 'for all purposes' can still opt out of § 268(b).",
       "source_refs": [
         "dgcl-268",
         "del-sb313-activision"
@@ -51,13 +51,13 @@
           "activision-delch-2024",
           "dgcl-268"
         ],
-        "record_outcome": "In Activision (Feb. 29, 2024), the Court of Chancery denied a motion to dismiss Section 251(b) statutory invalidity claims where the board-approved draft omitted the Company Disclosure Letter, survivor charter, consideration amount placeholder, and dividend cap.",
+        "record_outcome": "In Activision (Feb. 29, 2024), the Court of Chancery denied a motion to dismiss Section 251(b) statutory invalidity claims where the draft approved by the board on January 17, 2022 (ahead of January 18 signing) omitted the Company Disclosure Letter, survivor charter, final consideration figure in the draft blank, and dividend cap.",
         "steps": [
           {
             "id": "signing-night-vote",
             "actor": "Target board of directors",
             "clause_gate": "DGCL § 251(b) & § 147 board approval",
-            "move": "Approves a signing-night merger draft while counsel continues finalizing the Company Disclosure Letter and ancillary schedules.",
+            "move": "Approves a near-final merger draft (as on January 17, 2022 in Activision, the evening before January 18 signing) while counsel continues finalizing the Company Disclosure Letter and ancillary schedules.",
             "effect": "Leaves post-vote edits occurring between the board resolution and execution.",
             "source_refs": [
               "activision-delch-2024",
@@ -124,7 +124,7 @@
     "effective": {
       "instrument_date": {
         "precision": "day",
-        "value": "2022-01-18"
+        "value": "2022-01-17"
       },
       "effective_date": {
         "precision": "day",
@@ -132,7 +132,7 @@
       },
       "first_exercised_date": {
         "precision": "day",
-        "value": "2022-01-18"
+        "value": "2022-01-17"
       },
       "first_public_date": {
         "precision": "day",

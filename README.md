@@ -10,7 +10,7 @@ Live web catalog and browser-local clause scanner: **https://litil.ai/lve** (`lv
 
 Contracts, corporate charters, regulations, and statutes are written rules that govern money and control: who owns an asset, who gets paid first, who can block a board decision, and what a business owes in tax. The answer rarely sits in one sentence. It can turn on a defined term fifty pages earlier, a carve-out in another article, an amendment added years later, or how different courts and agencies read the same ordinary words.
 
-Like any complex system, laws and contracts contain gaps, technicalities, and gray areas. When the stakes are high enough, creative counsel combine valid provisions to reach outcomes the drafters never anticipated and the other side assumed were off-limits. In 2016, [J.Crew](advisories/2026/LVE-2026-0006.md) paired two investment baskets in its credit agreement to move $250 million of pledged trademarks out of its lenders' collateral pool without a vote. For two decades, multinationals linked Irish residency rules, Dutch treaties, and U.S. tax elections in the [Double Irish](advisories/2026/LVE-2026-0021.md) to route billions in overseas profits to Bermuda untaxed.
+Like any complex system, laws and contracts contain gaps, technicalities, and gray areas. When the stakes are high enough, creative counsel combine valid provisions to reach outcomes the drafters never anticipated and the other side assumed were off-limits. In 2016, [J.Crew](advisories/2026/LVE-2026-0006.md) combined two investment baskets with a pass-through clause to transfer a 72% stake in its U.S. trademarks ($250 million) into an unrestricted subsidiary and assert a collateral release under Section 9.11 (a reading dissenting lenders contested). For two decades, multinationals combined Irish corporate-residence rules, Dutch royalty conduits, and U.S. entity-classification elections in the [Double Irish](advisories/2026/LVE-2026-0021.md) to shift billions in foreign royalty income to Bermuda and defer U.S. taxation.
 
 Knowledge of these loopholes usually stays scattered across court dockets, client alerts, and deal war stories, while standard market forms keep repeating wording that has already failed elsewhere. **LVE** assigns each one a permanent ID in a single public catalog so lawyers can cite it by number, compare precedents, and check drafts for the same exposure.
 
@@ -54,7 +54,7 @@ Each `LVE` entry covers a specific deal, court dispute, or statute: the operativ
 | [`LVE-2026-0023`](advisories/2026/LVE-2026-0023.md) | **The At Home Double-Dip Financing** (At Home, 2023) | Loans & Bonds | [`LVC-1018`](classes/LVC-1018.md) | High | Open without double-dip cap |
 | [`LVE-2026-0024`](advisories/2026/LVE-2026-0024.md) | **The Pluralsight Non-Guarantor Drop-Down** (Pluralsight, 2024) | Loans & Bonds | [`LVC-1001`](classes/LVC-1001.md) | High | Open in narrow J.Crew blockers |
 | [`LVE-2026-0025`](advisories/2026/LVE-2026-0025.md) | **The Windstream Net-Short Default** (Windstream / Aurelius, 2019) | Loans & Bonds | [`LVC-1019`](classes/LVC-1019.md) | Critical | Open without repose & CDS rules |
-| [`LVE-2026-0026`](advisories/2026/LVE-2026-0026.md) | **The Caesars Parent-Guarantee Strip** (Caesars, 2015) | Loans & Bonds | [`LVC-1017`](classes/LVC-1017.md), [`LVC-1014`](classes/LVC-1014.md) | Critical | Court rejected this use |
+| [`LVE-2026-0026`](advisories/2026/LVE-2026-0026.md) | **The Caesars Parent-Guarantee Strip** (Caesars, 2015) | Loans & Bonds | [`LVC-1017`](classes/LVC-1017.md), [`LVC-1014`](classes/LVC-1014.md) | Critical | Survived dismissal; $5B+ deal |
 | [`LVE-2026-0027`](advisories/2026/LVE-2026-0027.md) | **The United Rentals / Cerberus Specific-Performance Trap** (United Rentals, 2007) | Mergers & Buyouts | [`LVC-1020`](classes/LVC-1020.md) | Critical | Open when remedies conflict |
 | [`LVE-2026-0028`](advisories/2026/LVE-2026-0028.md) | **Hexion v. Huntsman Insolvency-Opinion Walk** (Hexion v. Huntsman, 2008) | Mergers & Buyouts | [`LVC-1021`](classes/LVC-1021.md) | Critical | Court stripped fee cap |
 | [`LVE-2026-0029`](advisories/2026/LVE-2026-0029.md) | **The Snow Phipps Debt-Expiration Squeeze** (Snow Phipps, 2021) | Mergers & Buyouts | [`LVC-1021`](classes/LVC-1021.md) | High | Court forced closing |
@@ -95,7 +95,7 @@ Each `LVC` category groups transactions or laws built on the same drafting gap, 
 | [`LVC-1020`](classes/LVC-1020.md) | **Subordinating forced-closing remedies to a breakup-fee cap** | Mergers & Buyouts | [`LVE-2026-0027`](advisories/2026/LVE-2026-0027.md) |
 | [`LVC-1021`](classes/LVC-1021.md) | **Sabotaging or running out the clock on committed buyout debt** | Mergers & Buyouts | [`LVE-2026-0028`](advisories/2026/LVE-2026-0028.md), [`LVE-2026-0029`](advisories/2026/LVE-2026-0029.md) |
 | [`LVC-1022`](classes/LVC-1022.md) | **Skipping a separate Class A shareholder vote when expanding dual-class shares** | Board & Founder Control, Mergers & Buyouts | [`LVE-2026-0030`](advisories/2026/LVE-2026-0030.md) |
-| [`LVC-1023`](classes/LVC-1023.md) | **Pricing a short-term retained annuity at zero to pass stock gains free of gift tax** | Taxes & Housing Laws | [`LVE-2026-0032`](advisories/2026/LVE-2026-0032.md) |
+| [`LVC-1023`](classes/LVC-1023.md) | **Valuing a short-term retained annuity at ~100% so the remainder gift is priced near zero** | Taxes & Housing Laws | [`LVE-2026-0032`](advisories/2026/LVE-2026-0032.md) |
 
 ---
 
@@ -103,7 +103,7 @@ Each `LVC` category groups transactions or laws built on the same drafting gap, 
 
 - **ID numbers (`LVE-2026-0006`):** `2026` is the year the entry was added to the catalog. The year of the deal or ruling appears in the historical tag, such as *(J.Crew, 2016)*.
 - **Severity (`Critical`, `High`, `Moderate`):** Rates the practical harm if the loophole is used, from stripping a core right, asset, or deal down to adding procedural delay or cost.
-- **Status (`Open`, `Partly closed`, `Closed`, `Rejected in court`):** Whether the loophole still works. Because a court decision binds only the parties before it, identical wording in other unamended agreements often remains open.
+- **Status (`Open`, `Partly closed`, `Closed`, `Rejected in court`):** Whether the loophole still works. A judgment resolves the dispute before the court, and a controlling appellate decision can govern later cases in that jurisdiction, yet whether the same approach remains open elsewhere depends on governing law, exact contract wording, and statutory amendments.
 - **Mitigation tiers (`L1`, `L2`, `L3`):** Category pages organize protective language into three cumulative levels: `L1` blocks the direct move, `L2` closes indirect multi-step workarounds, and `L3` locks the rule against majority amendment or conflicting guidance.
 
 ---
@@ -112,4 +112,4 @@ Each `LVC` category groups transactions or laws built on the same drafting gap, 
 
 **LVE™** and **Legal Vulnerabilities & Exploits™** are service marks of Litil Labs, Inc. for online legal vulnerability research and classification services and online contract and ordinance vulnerability screening software.
 
-Published advisories, category definitions, and JSON data in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) with attribution to `lve.litil.ai` (Litil Labs, Inc.). All entries examine public legal instruments, court filings, and enacted laws for research and educational reference and do not constitute legal advice.
+CC-BY-4.0 applies to Litil Labs' original vulnerability analyses, class definitions, remediation riders, and catalog metadata. Quoted statutory, judicial, regulatory, municipal, and third-party contract excerpts remain subject to their respective public-domain or copyright terms. All entries examine public legal instruments, court filings, and enacted laws for research and educational reference and do not constitute legal advice.

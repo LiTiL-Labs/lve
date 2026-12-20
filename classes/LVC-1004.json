@@ -17,7 +17,7 @@
     "LVC-1002@1",
     "LVC-1003@1"
   ],
-  "mechanism": "Where general amendments require 50.1% and collateral release requires 66 2/3% of notes 'then outstanding', a bare majority amends debt baskets to issue Additional Notes solely to itself and immediately votes the expanded denominator to strip minority liens.",
+  "mechanism": "A majority can amend debt and lien limits. If new notes join the same series immediately, the participants can buy enough of them to clear the 2/3 collateral-release threshold.",
   "detection_focus": "Compare simple-majority debt/lien amendment rules against the definition of 'Outstanding' notes and supermajority collateral-release thresholds.",
   "defeating_conditions": [
     "Disregarding notes or loans issued within a lookback window or linked transaction when calculating supermajority release consent.",
@@ -31,7 +31,7 @@
         "Excludes Additional Notes or Incremental Loans issued in connection with, or within a stated window prior to, a collateral release from both numerator and denominator."
       ],
       "rider": "In determining whether Holders of the required 66 2/3% aggregate principal amount of Notes have consented to any release of Collateral, any Additional Notes issued within 90 days prior to, or in contemplation of, such amendment or release shall be disregarded in both numerator and denominator.",
-      "residual_risk": "A 50.1% majority may still amend the lookback exclusion itself unless the calculation rule is protected at the supermajority threshold."
+      "residual_risk": "A simple majority may still amend the lookback itself unless the calculation rule is protected."
     },
     "L2": {
       "title": "Step-transaction aggregation across baskets, issuances, and releases",
@@ -49,7 +49,7 @@
         "Satisfies L1 and L2 and bars simple-majority modification of the 'Outstanding' definition, Additional Notes mechanics, or Section 9.02 supermajority protections."
       ],
       "rider": "In measuring the required 66 2/3% aggregate principal amount of Notes for any release or subordination of Collateral, all Additional Notes issued within 180 days prior to, or in any series of related transactions with, such action shall be disregarded in numerator and denominator. Neither this calculation rule, the definition of \"Outstanding\", nor any covenant governing Additional Notes may be amended to facilitate a release or subordination without the consent of each affected Holder (or at least 66 2/3% of pre-issuance Notes excluding participating coalition issuances).",
-      "residual_risk": "Gives a >33.34% minority bloc durable holdout leverage over out-of-court collateral releases."
+      "residual_risk": "Holders of more than one third can block a two-thirds release while their share is protected."
     }
   }
 }

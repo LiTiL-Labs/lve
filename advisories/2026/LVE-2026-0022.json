@@ -21,11 +21,11 @@
   ],
   "governing_law": "New York",
   "affected_instrument": "PetSmart, Inc. 2015 Term Loan Credit Agreement (as amended) and Senior Secured / Unsecured Notes Indentures",
-  "proposition": "Where a credit agreement automatically discharges a Subsidiary Guarantor upon ceasing to be a Wholly Owned Subsidiary without requiring a bona fide third-party sale, transferring a minority equity stake to an affiliate strips 100% of the subsidiary's guarantee and asset lien without a lender vote.",
+  "proposition": "A 20% dividend to PetSmart’s parent ended wholly owned status. Section 9.15(2) provided for automatic release at the borrower’s request in connection with a permitted transaction. Whether the transfers were permitted was disputed.",
   "mechanics": [
-    "PetSmart uses Restricted Payment dividend capacity to distribute 20.0% of Chewy common stock to parent Argos Holdings.",
-    "Simultaneously, PetSmart transfers 16.5% of Chewy common stock into a newly designated Unrestricted Subsidiary, leaving 63.5% inside the Restricted Group.",
-    "Because Chewy ceases to be 100% wholly owned, boilerplate release text discharges 100% of Chewy's guarantee and collateral liens across $8 billion+ of loans and notes ahead of Chewy's June 2019 IPO."
+    "On June 1, 2018, PetSmart distributed 20% of Chewy to Argos Holdings, which distributed the shares to its own parent.",
+    "Separately, PetSmart contributed 16.5% to its wholly owned unrestricted subsidiary. PetSmart held 63.5% directly and 80% directly and indirectly.",
+    "Chewy reported release of the term loan guarantee, followed by the note guarantees and related liens. The revolver guarantee and collateral remained in place at that time."
   ],
   "poc": {
     "version": 1,
@@ -36,71 +36,69 @@
         "class_pin": "LVC-1017@1",
         "profile_index": 0,
         "basis": "documented",
-        "scenario_title": "Minority affiliate equity transfer breaks wholly owned status and releases 100% of guarantee",
-        "premise": "Releasing all or substantially all guarantees requires 100% lender consent, while boilerplate release clauses discharge an individual guarantor automatically if it ceases to be wholly owned.",
+        "scenario_title": "A parent dividend ends sole ownership while PetSmart retains 80% in total",
+        "premise": "Section 9.15(2) permits release on request if a permitted transaction ends wholly owned status. It does not specify a minimum percentage or an outside buyer.",
         "source_refs": [
-          "chewy-s1-2019"
+          "chewy-915",
+          "chewy-424b4",
+          "chewy-dismissal"
         ],
-        "record_outcome": "PetSmart shifted 36.5% of Chewy equity to its parent and an unrestricted subsidiary in June 2018, settling lender challenges in April 2019 prior to Chewy's IPO.",
+        "record_outcome": "Chewy reported release of the term loan and note guarantees and related liens. The agent declined to document the release. The parties settled on April 17, 2019.",
         "steps": [
           {
             "id": "wholly-owned-guarantor",
             "actor": "Chewy, Inc. (100% Subsidiary)",
             "clause_gate": "Credit Agreement Guarantee & Collateral Pledge",
-            "move": "Operates inside PetSmart's Restricted Group as a 100% wholly owned Subsidiary Guarantor backing $8B+ of debt.",
+            "move": "Guarantees PetSmart’s term loan, notes and revolver.",
             "effect": "Secured lenders rely on Chewy's enterprise value inside their collateral package.",
             "source_refs": [
-              "chewy-s1-2019"
+              "chewy-424b4"
             ]
           },
           {
             "id": "affiliate-equity-split",
             "actor": "PetSmart Board & Sponsor",
             "clause_gate": "Restricted Payment & Unrestricted Sub Baskets",
-            "move": "Distributes 20% of Chewy shares to parent Argos Holdings and contributes 16.5% to a newly designated Unrestricted Subsidiary.",
-            "effect": "PetSmart retains 63.5% control while Chewy ceases to be a 100% Wholly Owned Subsidiary.",
+            "move": "Distributes 20% of Chewy to parent Argos. Separately contributes 16.5% to a wholly owned unrestricted subsidiary.",
+            "effect": "The dividend ended sole ownership. PetSmart kept 63.5% directly plus 16.5% indirectly, or 80% in total.",
             "source_refs": [
-              "chewy-s1-2019"
-            ],
-            "interception": {
-              "stops_at": "L2",
-              "why_lower_levels_fail": {
-                "L1": "Limiting release to unaffiliated third-party sales blocks affiliate dividends, yet selling 1% of stock to a friendly outsider for nominal cash can still release 100% of the guarantee unless business-purpose and deemed-investment rules apply."
-              },
-              "how_stopped": "L2 restricts automatic release to bona fide third-party sales for a non-evasive business purpose and tests all retained equity as a new non-guarantor Investment."
-            }
+              "chewy-424b4"
+            ]
           },
           {
             "id": "automatic-guarantee-discharge",
-            "actor": "Automatic Release Boilerplate",
-            "clause_gate": "Non-Wholly-Owned Guarantor Release Clause",
-            "move": "Discharges 100% of Chewy's guarantee and collateral liens across the loans and senior notes.",
-            "effect": "Chewy exits the collateral pool without a lender vote and completes its standalone IPO.",
+            "actor": "PetSmart",
+            "clause_gate": "Term Loan Credit Agreement § 9.15(2)",
+            "move": "Requests release following the loss of wholly owned status. The transaction must be permitted under the agreement.",
+            "effect": "Chewy reported that its term loan guarantee, note guarantees and related liens fell away. Support for the revolver continued.",
             "source_refs": [
-              "chewy-s1-2019"
-            ]
+              "chewy-915",
+              "chewy-424b4"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "LVC-1017@1 L1 requires a genuine sale to an unaffiliated buyer. The affiliate transfers can occur without triggering release. L2 separately tests business purpose and the fair value of retained equity against investment capacity."
+            }
           }
         ],
         "comparison": {
           "unit_label": "Chewy credit support",
           "before_label": "Before equity split",
           "after_label": "After 36.5% split",
-          "closed_label": "With L2 Chewy blocker",
+          "closed_label": "With L1 Chewy blocker",
           "rows": [
             {
-              "label": "Lender guarantee & lien on Chewy",
-              "before_text": "100% guaranteed & pledged",
-              "after_text": "0% (auto-released at 63.5%)",
-              "closed_text": "100% retained on affiliate transfer",
-              "before_weight": 100,
-              "after_weight": 0,
-              "closed_weight": 100,
+              "label": "Chewy term loan guarantee",
+              "before_text": "In force",
+              "after_text": "Reported released",
+              "closed_text": "Remains in force after the affiliate transfers",
               "polarity": "protected-loss"
             }
           ],
-          "footnote": "Guarantee coverage drops from 100% to 0% upon transferring 36.5% of Chewy common shares (20.0% parent dividend plus 16.5% unrestricted subsidiary contribution).",
+          "footnote": "Guarantee status is specific to the term loan. The revolver guarantee remained after the June 2018 transfers. L2 can allow a partial third-party sale if its additional conditions are met.",
           "source_refs": [
-            "chewy-s1-2019"
+            "chewy-915",
+            "chewy-424b4"
           ]
         }
       }
@@ -118,15 +116,15 @@
       },
       "first_exercised_date": {
         "precision": "day",
-        "value": "2018-06-04"
+        "value": "2018-06-01"
       },
       "first_public_date": {
-        "precision": "day",
-        "value": "2018-06-04"
-      },
-      "first_litigated_date": {
         "precision": "month",
         "value": "2018-06"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2018-06-26"
       },
       "adjudicated_date": {
         "precision": "unknown",
@@ -143,20 +141,20 @@
             "precision": "day",
             "value": "2015-03-11"
           },
-          "description": "PetSmart executed its LBO Term Loan Credit Agreement containing automatic non-wholly-owned guarantor release language.",
+          "description": "Section 9.15(2) covers a permitted transaction ending wholly owned status and requires a borrower request.",
           "source_refs": [
-            "chewy-s1-2019"
+            "chewy-915"
           ]
         },
         {
           "kind": "firstExercisedDate",
           "date": {
             "precision": "day",
-            "value": "2018-06-04"
+            "value": "2018-06-01"
           },
-          "description": "PetSmart transferred 20% of Chewy equity to its parent and 16.5% to an unrestricted subsidiary, asserting automatic release of Chewy's guarantee and liens.",
+          "description": "The 20% dividend ended sole ownership. A separate 16.5% contribution left PetSmart holding 63.5% directly.",
           "source_refs": [
-            "chewy-s1-2019"
+            "chewy-424b4"
           ]
         }
       ]
@@ -164,7 +162,7 @@
     "registry": {
       "assigned_date": "2026-12-18",
       "published_date": "2026-12-18",
-      "last_modified_date": "2026-12-18"
+      "last_modified_date": "2026-12-19"
     }
   },
   "evidence_status": "Exercised in Market",
@@ -173,87 +171,114 @@
     {
       "protected_party": "PetSmart first-lien term lenders and senior noteholders",
       "moving_party": "PetSmart, Inc. and sponsor BC Partners",
-      "protection_summary": "Releasing all or substantially all collateral or guarantees requires unanimous lender consent.",
-      "protection_basis": "Sacred-right amendment provisions and Subsidiary Guarantor pledge covenants.",
-      "holder_exposure": "Loss of 100% of guarantee and asset-lien recourse against fast-growing crown-jewel subsidiary Chewy while 63.5% of Chewy remained inside the Restricted Group.",
-      "mover_optionality": "Combine partial equity dividend and investment baskets to break 100% wholly owned status by even a minority percentage.",
+      "protection_summary": "Chewy guaranteed PetSmart’s term loan and notes and pledged assets for the secured obligations.",
+      "protection_basis": "Term Loan Credit Agreement § 9.15(2) and the note guarantee provisions.",
+      "holder_exposure": "The reported release cost these creditors Chewy’s support even though PetSmart still held 80% directly and indirectly.",
+      "mover_optionality": "The ownership test could be met without selling a majority or finding an unaffiliated buyer.",
       "who": {
         "value": "unilateral",
-        "detail": "Executed by borrower and sponsor without prior lender consent.",
+        "detail": "PetSmart distributed and contributed shares.",
         "source_refs": [
-          "chewy-s1-2019"
+          "chewy-424b4"
         ]
       },
       "gate": {
-        "value": "open",
-        "detail": "Triggered via available Restricted Payment and Investment baskets.",
+        "value": "conditioned",
+        "detail": "A permitted transaction, loss of wholly owned status and the borrower’s request.",
         "source_refs": [
-          "chewy-s1-2019"
+          "chewy-915"
         ]
       },
       "text_basis": {
         "value": "express",
-        "detail": "Automatic release clause fired upon ceasing to be a Wholly Owned Subsidiary.",
+        "detail": "Section 9.15(2) did not require a third-party sale.",
         "source_refs": [
-          "chewy-s1-2019"
+          "chewy-915"
         ]
       },
       "notice": {
         "value": "disclosure",
-        "detail": "Disclosed after consummation; administrative agent refused lien-release acknowledgment until litigation settled.",
+        "detail": "The agent declined to document the release, and PetSmart sued.",
         "source_refs": [
-          "chewy-s1-2019"
+          "chewy-424b4"
         ]
       },
       "undo": {
-        "value": "irreversible",
-        "detail": "Settled via consent amendment in April 2019 clearing Chewy's June 2019 IPO.",
+        "value": "unknown",
+        "detail": "The parties settled and dismissed the action with prejudice.",
         "source_refs": [
-          "chewy-s1-2019"
+          "chewy-424b4",
+          "chewy-dismissal"
         ]
       },
       "what_impaired": {
         "value": "priority",
-        "detail": "Stripped subsidiary guarantee and collateral lien.",
+        "detail": "Chewy reported release of the term loan and note guarantees and related liens. Its revolver support remained.",
         "source_refs": [
-          "chewy-s1-2019"
+          "chewy-424b4"
         ]
       },
       "extent": "uncapped",
-      "lawyer_sentence": "Transferring 36.5% of Chewy's shares to affiliates broke 100% wholly owned status and triggered automatic release of 100% of Chewy's guarantee and collateral liens."
+      "lawyer_sentence": "Chewy attributed the loss of wholly owned status to the 20% dividend. Section 9.15(2) required a permitted transaction and a borrower request. The case settled before a merits ruling."
     }
   ],
   "excerpts": [
     {
-      "source_ref": "chewy-s1-2019",
-      "locator": "Guarantee & Collateral Release Clause · Summary of Operative Trigger (Chewy Form S-1)",
-      "text": "Under PetSmart's credit facilities and senior notes indentures, a Subsidiary Guarantor was automatically released from its guarantee and collateral obligations upon ceasing to be a wholly owned Restricted Subsidiary. On June 4, 2018, PetSmart distributed 20.0% of Chewy's common stock to its parent company and transferred 16.5% to an unrestricted subsidiary, leaving 63.5% held by PetSmart.",
+      "source_ref": "chewy-915",
+      "locator": "Term Loan Credit Agreement § 9.15, p. 136, clauses (1) and (2)",
+      "text": "One route covers a permitted transaction that ends restricted subsidiary status. The separate route at issue here applies at the borrower’s request when a permitted transaction ends wholly owned status.",
       "treatment": "summary"
     }
   ],
   "interpretation": {
-    "position": "Boilerplate non-wholly-owned guarantor release clauses drafted to facilitate legitimate joint ventures act as a hair-trigger collateral strip unless expressly limited to bona fide sales to unaffiliated third parties.",
-    "strongest_counterargument": "Dissenting lenders and the replaced administrative agent contended PetSmart was insolvent at the time of the 20% dividend and that affiliate transfers lacked commercial substance.",
-    "response": "Even without resolving insolvency, the plain text tied automatic release strictly to loss of 100% wholly owned status, prompting lenders across the syndicated market to adopt express 'Chewy blockers' requiring unaffiliated third-party sales.",
+    "position": "The term loan provision allowed a release after loss of wholly owned status even if PetSmart retained a majority. It did not specify an unaffiliated buyer.",
+    "strongest_counterargument": "The term loan agent disputed the transactions. If the dividend was not permitted, a required condition of this release route was missing.",
+    "response": "Chewy reported the release in its prospectus. The parties settled, so there is no merits determination on compliance.",
     "outcome": "unresolved",
     "source_refs": [
-      "chewy-s1-2019"
+      "chewy-915",
+      "chewy-424b4",
+      "chewy-dismissal"
     ]
   },
   "scope_of_claim": {
-    "as_of_date": "2026-12-18",
+    "as_of_date": "2026-12-19",
     "jurisdiction_and_vintage": "New York leveraged-finance contract law (2015 Credit Agreement; June 2018 equity transfers; April 2019 lender settlement).",
     "reviewed_sources": [
       {
-        "id": "chewy-s1-2019",
+        "id": "chewy-424b4",
         "kind": "filing",
-        "title": "Chewy, Inc. Form S-1 Registration Statement (PetSmart Debt & Guarantee Release Litigation Disclosure)",
+        "title": "Chewy, Inc. | IPO prospectus",
         "publisher": "SEC EDGAR",
-        "citation": "Form S-1 (File No. 333-231095)",
-        "pin_cite": "Risk Factors & Legal Proceedings (June 2018 Equity Transfers & April 2019 Lender Settlement)",
-        "url": "https://www.sec.gov/Archives/edgar/data/1766502/000119312519128813/d665122ds1.htm",
-        "retrieved_date": "2026-12-18",
-        "version": "Filed April 29, 2019",
+        "citation": "Form 424B4, accession 0001193125-19-174261",
+        "pin_cite": "PetSmart Debt Agreements, p. 138 and Note 12, pp. F-29 to F-30. Equity transfers, release, revolver and litigation.",
+        "url": "https://www.sec.gov/Archives/edgar/data/1766502/000119312519174261/d665122d424b4.htm",
+        "retrieved_date": "2026-12-19",
+        "version": "June 13, 2019 prospectus",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "chewy-915",
+        "kind": "agreement",
+        "title": "PetSmart Term Loan Credit Agreement",
+        "publisher": "S.D.N.Y. via RECAP",
+        "citation": "Argos Holdings Inc. v. Wilmington Trust, N.A., No. 1:18-cv-05773-DLC, ECF 93-1",
+        "pin_cite": "Ex. A, § 9.15, clause (2), p. 136 (PDF p. 192). Loss of wholly owned status and borrower request.",
+        "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.496404/gov.uscourts.nysd.496404.93.1.pdf#page=192",
+        "retrieved_date": "2026-12-19",
+        "version": "Filed Oct. 10, 2018",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "chewy-dismissal",
+        "kind": "docket",
+        "title": "Stipulation of dismissal with prejudice",
+        "publisher": "S.D.N.Y. via RECAP",
+        "citation": "Argos Holdings Inc. v. Wilmington Trust, N.A., No. 1:18-cv-05773-DLC, ECF 170",
+        "pin_cite": "p. 1, April 17, 2019. Dismissal following settlement.",
+        "url": "https://storage.courtlistener.com/recap/gov.uscourts.nysd.496404/gov.uscourts.nysd.496404.170.0.pdf#page=1",
+        "retrieved_date": "2026-12-19",
+        "version": "April 17, 2019",
         "redistribution": "reference-only"
       }
     ],
@@ -262,10 +287,10 @@
       "Confidential April 2019 PetSmart lender settlement fee schedules."
     ],
     "non_claims": [
-      "No court entered a final merits ruling on whether PetSmart satisfied solvency conditions for the 20% dividend; the parties settled via an April 2019 credit amendment ahead of Chewy's IPO."
+      "The April 17, 2019 settlement did not decide whether the transfers complied with the agreement. The percentage of shares transferred does not measure the value of the guarantee."
     ]
   },
-  "detection_prompt": "Inspect Section 9.15 / Article 10 Guarantee and Collateral Release provisions to check whether a Subsidiary Guarantor is automatically released upon ceasing to be a Wholly Owned Subsidiary without requiring a bona fide third-party sale for fair market value.",
+  "detection_prompt": "Read each release clause separately. Check for a permitted transaction, borrower request, genuine third-party sale, business purpose and investment capacity for the retained stake.",
   "related_advisories": [
     "LVE-2026-0006",
     "LVE-2026-0024",

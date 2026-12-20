@@ -23,27 +23,30 @@
       "title": "Enact an explicit ministerial subdivision ordinance",
       "requirement": "Amend the enacted subdivision code to exempt qualifying state-law maps from hearings and discretionary findings.",
       "criteria": [
-        "Adds an enacted subdivision-title carve-out routing qualifying maps (such as Cal. Gov. Code §§ 66499.41 and 66411.7) to ministerial staff action within the statutory clock."
+        "Adds an enacted subdivision-title carve-out routing qualifying maps (such as Cal. Gov. Code §§ 66499.41 and 66411.7) to ministerial staff approval or denial within any applicable statutory decision clock."
       ],
-      "rider": "Notwithstanding any public-hearing or discretionary-finding requirement in this Title, any parcel map or tentative and final map qualifying under California Government Code Section 66499.41 or Section 66411.7 shall be considered ministerially by the Director without discretionary review or a public hearing within 60 days of receipt of a completed application.",
+      "rider": "Notwithstanding any public-hearing or discretionary-finding requirement in this Title, any tentative subdivision map or tentative parcel map qualifying under California Government Code Section 66499.41 or Section 66411.7 shall be considered and approved or denied ministerially by the Director without discretionary review or a public hearing, and within 60 days of receipt of a completed application for maps governed by Section 66499.41.",
       "residual_risk": "Applicants at the planning counter still encounter friction if public application packets, online portals, and fee schedules continue demanding hearing deposits and 500-foot mailing labels."
     },
     "L2": {
       "title": "Align public intake forms, online portals, and ministerial fee schedules",
       "requirement": "Satisfy L1 and publish a dedicated ministerial application packet and ministerial fee line waiving 500-foot notices, neighborhood meetings, and discretionary findings.",
       "criteria": [
-        "Satisfies L1, publishes an applicant-facing ministerial checklist and portal category, and establishes a ministerial staff-review fee line."
+        "Adds an enacted subdivision-title carve-out routing qualifying maps (such as Cal. Gov. Code §§ 66499.41 and 66411.7) to ministerial staff approval or denial within any applicable statutory decision clock.",
+        "Publishes an applicant-facing ministerial checklist and portal category, and establishes a ministerial staff-review fee line waiving discretionary hearing prerequisites."
       ],
-      "rider": "In addition to the enacted ministerial subdivision section in L1, the Department shall publish a dedicated Ministerial Subdivision Application and Fee Schedule line waiving CEQA review, public-hearing noticing radii, neighborhood Zoom meetings, and discretionary findings for qualifying applications.",
+      "rider": "Notwithstanding any public-hearing or discretionary-finding requirement in this Title, any tentative subdivision map or tentative parcel map qualifying under California Government Code Section 66499.41 or Section 66411.7 shall be considered and approved or denied ministerially by the Director without discretionary review or a public hearing, and within 60 days of receipt of a completed application for maps governed by Section 66499.41. The Department shall publish a dedicated Ministerial Subdivision Application and Fee Schedule tier waiving CEQA review, public-hearing noticing radii, neighborhood Zoom meetings, and discretionary findings for qualifying applications.",
       "residual_risk": "Incorporating general tentative-map guides by cross-reference (such as legacy flowcharts showing Planning Commission hearings) can leave residual intake ambiguity unless reconciled at L3."
     },
     "L3": {
       "title": "Reconcile cross-referenced guides, completeness clocks, and collateral permits",
-      "requirement": "Satisfy L1 and L2, strip conflicting hearing flowcharts from incorporated guides, calculate the 60-day statutory period from receipt of a completed application, and bar collateral-permit call-up vetoes.",
+      "requirement": "Satisfy L1 and L2, strip conflicting hearing flowcharts from incorporated guides, calculate the 60-day Section 66499.41 decision period from receipt of a completed application, and bar collateral-permit call-up vetoes.",
       "criteria": [
-        "Satisfies L1 and L2, supersedes conflicting diagrams in cross-referenced map guides, records the date a completed application is received without extending the 60-day statutory decision clock, and separates ministerial map approval from discretionary appeal call-ups."
+        "Adds an enacted subdivision-title carve-out routing qualifying maps (such as Cal. Gov. Code §§ 66499.41 and 66411.7) to ministerial staff approval or denial within any applicable statutory decision clock.",
+        "Publishes an applicant-facing ministerial checklist and portal category, and establishes a ministerial staff-review fee line waiving discretionary hearing prerequisites.",
+        "Supersedes conflicting diagrams in cross-referenced map guides, records the date a completed application is received to approve or deny within the 60-day statutory decision clock under Section 66499.41, and separates ministerial map decisions from discretionary appeal call-ups."
       ],
-      "rider": "Qualifying maps under California Government Code Sections 66499.41 and 66411.7 shall be considered ministerially without discretionary review or a public hearing under the dedicated ministerial application and fee tier. Any public-hearing or Commission-appeal step in incorporated subdivision guides is inapplicable, the Department shall record the date it receives a completed application and calculate the 60-day statutory decision period from that date (a later written acknowledgment shall not extend the period), and ministerial approval is not subject to Commission or Council discretionary call-up.",
+      "rider": "Notwithstanding any public-hearing or discretionary-finding requirement in this Title, any tentative subdivision map or tentative parcel map qualifying under California Government Code Section 66499.41 or Section 66411.7 shall be considered and approved or denied ministerially by the Director without discretionary review or a public hearing, and within 60 days of receipt of a completed application for maps governed by Section 66499.41. The Department shall publish a dedicated Ministerial Subdivision Application and Fee Schedule tier waiving CEQA review, public-hearing noticing radii, neighborhood Zoom meetings, and discretionary findings for qualifying applications. Any public-hearing or Commission-appeal step in incorporated subdivision guides is inapplicable to qualifying ministerial maps, the Department shall record the date it receives a completed application and approve or deny Section 66499.41 maps within the 60-day statutory decision period calculated from that date (a later written acknowledgment shall not extend the period), and ministerial decisions are not subject to Commission or Council discretionary call-up.",
       "residual_risk": "Objective health-and-safety building/fire code standards and statutorily excluded hazard/coastal zones remain independently verifiable at intake."
     }
   }

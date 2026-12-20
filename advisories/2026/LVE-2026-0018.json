@@ -43,7 +43,7 @@
           "akorn-delch-2018",
           "akorn-delsupr-2018"
         ],
-        "record_outcome": "On October 1, 2018, the Court of Chancery upheld Fresenius's termination; on December 7, 2018 (198 A.3d 724), the Delaware Supreme Court affirmed refusal to close under § 6.02(c) and termination under § 7.01(c)(i) based on the § 6.02(a)(ii) regulatory bring-down breach, expressly declining to reach the ordinary-course ground.",
+        "record_outcome": "On October 1, 2018, the Court of Chancery upheld Fresenius's termination; on December 7, 2018 (198 A.3d 724), the Delaware Supreme Court affirmed refusal to close and termination under § 7.01(c)(i) based on both the § 6.02(a)(ii) regulatory bring-down breach and the § 6.02(c) standalone general MAE (finding Fresenius's brief antitrust-efforts breach immaterial and declining to reach the ordinary-course ground).",
         "steps": [
           {
             "id": "signing-regulatory-reps",
@@ -128,7 +128,7 @@
           "akorn-delch-2018",
           "akorn-delsupr-2018"
         ],
-        "record_outcome": "Both Chancery and the Delaware Supreme Court held that Akorn's sudden, multi-quarter EBITDA collapse (~55% to 86% year-over-year) was durationally significant and disproportionately severe relative to generic-pharma peers, satisfying Section 6.02(c).",
+        "record_outcome": "Both Chancery and the Delaware Supreme Court held that Akorn's sudden, multi-quarter EBITDA collapse (~55% to 86% year-over-year) was durationally significant and disproportionately severe relative to generic-pharma peers, causing the Section 6.02(c) no-MAE closing condition to fail.",
         "steps": [
           {
             "id": "post-signing-earnings-drop",
@@ -146,7 +146,7 @@
             "actor": "Target & acquirer economic experts",
             "clause_gate": "Section 8.12 MAE clause (A)(1) & disproportionate-effect proviso",
             "move": "Target attributes the collapse to generic-drug industry competition and price erosion; buyer demonstrates Akorn underperformed generic peers by wide margins.",
-            "effect": "Without an agreed peer comparator schedule or cross-condition risk schedule, experts litigate peer selection post-hoc and the incremental collapse satisfies Section 6.02(c).",
+            "effect": "Without an agreed peer comparator schedule or cross-condition risk schedule, experts litigate peer selection post-hoc and the incremental collapse causes the Section 6.02(c) closing condition to fail.",
             "source_refs": [
               "akorn-ma-2017",
               "akorn-delch-2018"
@@ -378,7 +378,7 @@
       },
       "undo": {
         "value": "reversible",
-        "detail": "Fresenius prevailed at trial and on appeal after preserving clean hands on antitrust divestitures.",
+        "detail": "Fresenius prevailed at trial and on appeal: although Chancery found Fresenius briefly breached its antitrust-efforts covenant, that breach was not material under Section 7.01(c)(i) and therefore did not bar termination.",
         "source_refs": [
           "akorn-delch-2018",
           "akorn-delsupr-2018"
@@ -412,7 +412,7 @@
   "interpretation": {
     "position": "Delaware courts enforce materiality-scraped representation bring-downs as risk-allocation tools according to their plain text without importing unscheduled buyer diligence knowledge, and enforce disproportionate-impact provisos when a target collapses far beyond industry peers.",
     "strongest_counterargument": "Akorn argued that Fresenius knew generic-pharma data-integrity risks existed from due diligence, that industry-wide generic price erosion drove its earnings drop, and that Fresenius sought buyer's remorse exit.",
-    "response": "Vice Chancellor Laster and the Delaware Supreme Court held that contractual representations allocate risk of unknown or escalating problems unless specifically scheduled, and that Akorn's ~21% regulatory value impairment and multi-quarter peer underperformance independently satisfied § 6.02(a)(ii) and § 6.02(c).",
+    "response": "Vice Chancellor Laster and the Delaware Supreme Court held that contractual representations allocate risk of unknown or escalating problems unless specifically scheduled, and that Akorn's ~21% regulatory value impairment and multi-quarter peer underperformance independently caused both the § 6.02(a)(ii) and § 6.02(c) closing conditions to fail.",
     "outcome": "upheld",
     "source_refs": [
       "akorn-delch-2018",

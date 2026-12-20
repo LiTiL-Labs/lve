@@ -6,6 +6,7 @@ import {
   getAdvisoriesForClass,
   getReceiptsForAdvisory,
   LVC_CLASSES,
+  LVE_LICENSE_SCOPE,
   toCatalogJson,
   toLvcJsonRecord,
   toLveJsonRecord,
@@ -62,10 +63,10 @@ function buildMermaidBlock(advId: string, spec: BespokePocSpec | undefined): str
   if (advId === "LVE-2026-0006") {
     return `\`\`\`mermaid
 flowchart LR
-  subgraph G["LOAN GUARANTEE GROUP"]
-    A["1 · J.Crew Borrowers · $347M U.S. Trademarks Pledged"] -->|"§ 7.02(c)(iv)+(n) · $250M (72.04%)"| B["2 · J.Crew Cayman · Inside Non-Guarantor Sub"]
+  subgraph G["BORROWER AND RESTRICTED SUBSIDIARIES"]
+    A["1 · J.Crew Loan Parties · $347M U.S. Trademarks Pledged"] -->|"§ 7.02(c)(iv)+(n) · $250M (72.04%)"| B["2 · J.Crew Cayman · Non-Guarantor Restricted Sub"]
   end
-  B -->|"§ 7.02(t) Pass-Through"| C["3 · J.Crew Brand LLC · Outside Unrestricted Sub · Liens Released"]
+  B -->|"§ 7.02(t) Pass-Through"| C["3 · J.Crew Brand LLC · Unrestricted Sub · § 9.11 Lien Release Asserted"]
   A -.->|"X Direct transfer capped at $100M"| C
 \`\`\``;
   }
@@ -74,18 +75,21 @@ flowchart LR
     return `\`\`\`mermaid
 flowchart LR
   A["1 · Non-U.S. Customers · EMEA & APAC Revenue"] -->|"Sales Revenue"| B["2 · Irish OpCo · Taxed in Ireland · Deducts Royalties"]
-  B -->|"0% EU Royalty"| C["3 · Dutch Conduit BV · Treaty Bridge · 0% Outbound Tax"]
-  C -->|"Sublicense Royalty"| D["4 · Irish HoldCo (Managed in Bermuda) · 0% Irish & 0% U.S. Tax"]
+  B -->|"Qualifying 0% Royalty Relief"| C["3 · Dutch Conduit BV · EU Bridge · 0% Pre-2021 Dutch Outbound WHT"]
+  C -->|"Sublicense Royalty"| D["4 · Irish HoldCo (Managed in Bermuda) · 0% Irish Tax & U.S. Tax Deferred"]
 \`\`\``;
   }
 
   if (!spec) return "";
 
   if (spec.kind === "priority-stack") {
+    const moverHead = spec.moverHeadings?.[1] ?? "1st Priority";
+    const exclEdge = spec.noJump ? "Diluted / Exposed" : "Subordinated";
+    const exclHead = spec.excludedHeadings?.[1] ?? "Demoted Rung";
     return `\`\`\`mermaid
 flowchart LR
-  P["${mq(spec.poolLabel)} · ${mq(spec.poolRuleTag)}"] -->|"${mq(spec.clauseTag)}"| M["1st Priority: ${mq(spec.moverName)} · ${mq(spec.moverAfter)}"]
-  P -->|"Subordinated"| E["Demoted Rung: ${mq(spec.excludedName)} · ${mq(spec.excludedAfter)}"]
+  P["${mq(spec.poolLabel)} · ${mq(spec.poolRuleTag)}"] -->|"${mq(spec.clauseTag)}"| M["${mq(moverHead)}: ${mq(spec.moverName)} · ${mq(spec.moverAfter)}"]
+  P -->|"${exclEdge}"| E["${mq(exclHead)}: ${mq(spec.excludedName)} · ${mq(spec.excludedAfter)}"]
   M --> O["${mq(spec.outcomeStamp)}"]
 \`\`\``;
   }
@@ -93,7 +97,7 @@ flowchart LR
   if (spec.kind === "vote-threshold") {
     return `\`\`\`mermaid
 flowchart LR
-  S["Start (${spec.votePcts[0]}%): ${mq(spec.leftBoxTitle)} · ${mq(spec.leftBoxSubs[0])}"] -->|"${mq(spec.arrowClause)}"| T["Crosses ${spec.thresholdPct}% (${mq(spec.thresholdLabel)}) → ${spec.votePcts[1]}%"]
+  S["Start (${spec.votePcts[0]}%): ${mq(spec.leftBoxTitle)} · ${mq(spec.leftBoxSubs[0])}"] -->|"${mq(spec.arrowClause)}"| T["Step 2: ${spec.votePcts[1]}% vs ${spec.thresholdPct}% (${mq(spec.thresholdLabel)})"]
   T --> R["${mq(spec.rightBoxTitle)} · ${mq(spec.rightBoxSubs[2])}"]
 \`\`\``;
   }
@@ -170,7 +174,7 @@ Live web catalog and browser-local clause scanner: **https://litil.ai/lve** (\`l
 
 Contracts, corporate charters, regulations, and statutes are written rules that govern money and control: who owns an asset, who gets paid first, who can block a board decision, and what a business owes in tax. The answer rarely sits in one sentence. It can turn on a defined term fifty pages earlier, a carve-out in another article, an amendment added years later, or how different courts and agencies read the same ordinary words.
 
-Like any complex system, laws and contracts contain gaps, technicalities, and gray areas. When the stakes are high enough, creative counsel combine valid provisions to reach outcomes the drafters never anticipated and the other side assumed were off-limits. In 2016, [J.Crew](advisories/2026/LVE-2026-0006.md) paired two investment baskets in its credit agreement to move $250 million of pledged trademarks out of its lenders' collateral pool without a vote. For two decades, multinationals linked Irish residency rules, Dutch treaties, and U.S. tax elections in the [Double Irish](advisories/2026/LVE-2026-0021.md) to route billions in overseas profits to Bermuda untaxed.
+Like any complex system, laws and contracts contain gaps, technicalities, and gray areas. When the stakes are high enough, creative counsel combine valid provisions to reach outcomes the drafters never anticipated and the other side assumed were off-limits. In 2016, [J.Crew](advisories/2026/LVE-2026-0006.md) combined two investment baskets with a pass-through clause to transfer a 72% stake in its U.S. trademarks ($250 million) into an unrestricted subsidiary and assert a collateral release under Section 9.11 (a reading dissenting lenders contested). For two decades, multinationals combined Irish corporate-residence rules, Dutch royalty conduits, and U.S. entity-classification elections in the [Double Irish](advisories/2026/LVE-2026-0021.md) to shift billions in foreign royalty income to Bermuda and defer U.S. taxation.
 
 Knowledge of these loopholes usually stays scattered across court dockets, client alerts, and deal war stories, while standard market forms keep repeating wording that has already failed elsewhere. **LVE** assigns each one a permanent ID in a single public catalog so lawyers can cite it by number, compare precedents, and check drafts for the same exposure.
 
@@ -210,7 +214,7 @@ ${clsRows}
 
 - **ID numbers (\`LVE-2026-0006\`):** \`2026\` is the year the entry was added to the catalog. The year of the deal or ruling appears in the historical tag, such as *(J.Crew, 2016)*.
 - **Severity (\`Critical\`, \`High\`, \`Moderate\`):** Rates the practical harm if the loophole is used, from stripping a core right, asset, or deal down to adding procedural delay or cost.
-- **Status (\`Open\`, \`Partly closed\`, \`Closed\`, \`Rejected in court\`):** Whether the loophole still works. Because a court decision binds only the parties before it, identical wording in other unamended agreements often remains open.
+- **Status (\`Open\`, \`Partly closed\`, \`Closed\`, \`Rejected in court\`):** Whether the loophole still works. A judgment resolves the dispute before the court, and a controlling appellate decision can govern later cases in that jurisdiction, yet whether the same approach remains open elsewhere depends on governing law, exact contract wording, and statutory amendments.
 - **Mitigation tiers (\`L1\`, \`L2\`, \`L3\`):** Category pages organize protective language into three cumulative levels: \`L1\` blocks the direct move, \`L2\` closes indirect multi-step workarounds, and \`L3\` locks the rule against majority amendment or conflicting guidance.
 
 ---
@@ -219,7 +223,7 @@ ${clsRows}
 
 **LVE™** and **Legal Vulnerabilities & Exploits™** are service marks of Litil Labs, Inc. for online legal vulnerability research and classification services and online contract and ordinance vulnerability screening software.
 
-Published advisories, category definitions, and JSON data in this repository are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE) with attribution to \`lve.litil.ai\` (Litil Labs, Inc.). All entries examine public legal instruments, court filings, and enacted laws for research and educational reference and do not constitute legal advice.
+${deDashProse(LVE_LICENSE_SCOPE).replace("Creative Commons Attribution 4.0 International (CC BY 4.0)", "[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE)")} All entries examine public legal instruments, court filings, and enacted laws for research and educational reference and do not constitute legal advice.
 `;
 }
 
@@ -236,8 +240,12 @@ function buildAdvisoryMarkdown(adv: (typeof ACTIVE_LVE_ADVISORIES)[number]): str
     .join("; ");
 
   const primaryExcerpt = adv.excerpts[0];
+  const excerptSummaryHeading =
+    primaryExcerpt?.treatment === "verbatim"
+      ? `Read exact wording from the document (${primaryExcerpt.locator})`
+      : `Read reviewed summary of the source (${primaryExcerpt?.locator ?? ""})`;
   const excerptBlock = primaryExcerpt
-    ? `\n### ${brief.cleanClauseLabel} in plain English\n\n> ${deDashProse(brief.plainClauseTranslation)}\n\n<details>\n<summary>Read exact wording from the document (${primaryExcerpt.locator})</summary>\n\n> ${primaryExcerpt.text.split("\n").join("\n> ")}\n\n</details>\n`
+    ? `\n### ${brief.cleanClauseLabel} in plain English\n\n> ${deDashProse(brief.plainClauseTranslation)}\n\n<details>\n<summary>${excerptSummaryHeading}</summary>\n\n> ${primaryExcerpt.text.split("\n").join("\n> ")}\n\n</details>\n`
     : "";
 
   const mermaidDiagram = buildMermaidBlock(adv.id, spec);
@@ -256,7 +264,9 @@ function buildAdvisoryMarkdown(adv: (typeof ACTIVE_LVE_ADVISORIES)[number]): str
 
   const pocBlock = `\n### Visual Proof of Concept\n\n${mermaidDiagram}\n\n${stepLines}\n`;
 
-  const childReceipts = getReceiptsForAdvisory(adv.id);
+  const childReceipts = getReceiptsForAdvisory(`${adv.id}@${adv.revision}`).filter(
+    (r) => r.state === "published",
+  );
   const testedBlock =
     childReceipts.length > 0
       ? `\n### Tested jurisdictions (${childReceipts.length})\n\n| Jurisdiction | Status | Summary | Reviewed |\n| :--- | :--- | :--- | :--- |\n${[
@@ -524,9 +534,11 @@ function validateNode(value, nodeSchema, loc) {
     assert.equal(typeof value, "string", \`\${loc}: expected string\`);
     if (nodeSchema.minLength !== undefined) assert.ok(value.length >= nodeSchema.minLength, \`\${loc}: minLength\`);
     if (nodeSchema.pattern) assert.ok(new RegExp(nodeSchema.pattern).test(value), \`\${loc}: pattern mismatch\`);
-  } else if (nodeSchema.type === "integer") {
-    assert.ok(Number.isInteger(value), \`\${loc}: expected integer\`);
+  } else if (nodeSchema.type === "integer" || nodeSchema.type === "number") {
+    assert.equal(typeof value, "number", \`\${loc}: expected number\`);
+    if (nodeSchema.type === "integer") assert.ok(Number.isInteger(value), \`\${loc}: expected integer\`);
     if (nodeSchema.minimum !== undefined) assert.ok(value >= nodeSchema.minimum, \`\${loc}: minimum\`);
+    if (nodeSchema.maximum !== undefined) assert.ok(value <= nodeSchema.maximum, \`\${loc}: maximum\`);
   } else if (nodeSchema.type === "boolean") {
     assert.equal(typeof value, "boolean", \`\${loc}: expected boolean\`);
   } else if (nodeSchema.type === "array") {
@@ -567,7 +579,8 @@ assert.equal(clsJsonFiles.length, 25, "Expected 25 class JSON files");
 
 for (const file of advJsonFiles) {
   const rec = JSON.parse(fs.readFileSync(path.join(advDir, file), "utf-8"));
-  validateNode(rec, schema.$defs.lveAdvisory, \`advisories/2026/\${file}\`);
+  assert.ok(schema.$defs.LveRecord, "Missing schema.$defs.LveRecord");
+  validateNode(rec, schema.$defs.LveRecord, \`advisories/2026/\${file}\`);
   const mdFile = file.replace(/\\.json$/, ".md");
   const mdPath = path.join(advDir, mdFile);
   assert.ok(fs.existsSync(mdPath), \`Missing Markdown file \${mdFile}\`);
@@ -577,7 +590,8 @@ for (const file of advJsonFiles) {
 
 for (const file of clsJsonFiles) {
   const rec = JSON.parse(fs.readFileSync(path.join(clsDir, file), "utf-8"));
-  validateNode(rec, schema.$defs.lvcClass, \`classes/\${file}\`);
+  assert.ok(schema.$defs.LvcRecord, "Missing schema.$defs.LvcRecord");
+  validateNode(rec, schema.$defs.LvcRecord, \`classes/\${file}\`);
   const mdFile = file.replace(/\\.json$/, ".md");
   assert.ok(fs.existsSync(path.join(clsDir, mdFile)), \`Missing Markdown file \${mdFile}\`);
 }

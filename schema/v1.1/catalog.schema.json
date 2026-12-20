@@ -10,6 +10,7 @@
     "canonical_origin",
     "publisher",
     "license",
+    "license_scope",
     "counts",
     "classes",
     "advisories",
@@ -32,6 +33,10 @@
     },
     "license": {
       "const": "CC-BY-4.0"
+    },
+    "license_scope": {
+      "type": "string",
+      "minLength": 1
     },
     "counts": {
       "type": "object",
@@ -93,7 +98,8 @@
   "$defs": {
     "IsoDay": {
       "type": "string",
-      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+      "format": "date",
+      "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12]\\d|3[01])$"
     },
     "LvcId": {
       "type": "string",
@@ -115,34 +121,112 @@
       "type": "string",
       "pattern": "^LVE-\\d{4}-(?:000[1-9]|00[1-9]\\d|0[1-9]\\d{2}|[1-9]\\d{3,})(?:\\.\\d+)*@[1-9]\\d*$"
     },
+    "LvxPin": {
+      "type": "string",
+      "pattern": "^LVX-\\d{4}-(?:000[1-9]|00[1-9]\\d|0[1-9]\\d{2}|[1-9]\\d{3,})@[1-9]\\d*$"
+    },
+    "PracticeDomain": {
+      "enum": [
+        "Credit & Indentures",
+        "Mergers & Acquisitions",
+        "Corporate Governance",
+        "Public Law & Preemption"
+      ]
+    },
+    "EffectiveEvent": {
+      "enum": [
+        "instrumentDate",
+        "effectiveDate",
+        "firstExercisedDate",
+        "firstPublicDate",
+        "firstLitigatedDate",
+        "adjudicatedDate",
+        "closedDate"
+      ]
+    },
+    "EvidenceStatus": {
+      "enum": [
+        "Adjudicated",
+        "Exercised in Market",
+        "Enacted / Official Record",
+        "Model Form Baseline"
+      ]
+    },
+    "ClosureStatus": {
+      "enum": [
+        "Open in Market Baseline",
+        "Statutorily Closed in Part",
+        "Contractually Closable (L1-L3)",
+        "Blocked in Verified Receipt",
+        "Open in Reviewed Record",
+        "Closed by Amendment",
+        "Historical Only",
+        "Undetermined"
+      ]
+    },
+    "RecordState": {
+      "enum": [
+        "published",
+        "disputed",
+        "superseded",
+        "withdrawn"
+      ]
+    },
     "HistoricalDate": {
       "oneOf": [
         {
           "type": "object",
-          "required": [
-            "precision",
-            "value"
-          ],
+          "additionalProperties": false,
           "properties": {
             "precision": {
-              "enum": [
-                "year",
-                "month",
-                "day"
-              ]
+              "const": "year"
             },
             "value": {
               "type": "string",
-              "minLength": 4
+              "pattern": "^\\d{4}$"
             }
-          }
+          },
+          "required": [
+            "precision",
+            "value"
+          ]
         },
         {
           "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "precision": {
+              "const": "month"
+            },
+            "value": {
+              "type": "string",
+              "pattern": "^\\d{4}-(?:0[1-9]|1[0-2])$"
+            }
+          },
           "required": [
             "precision",
-            "reason"
-          ],
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "precision": {
+              "const": "day"
+            },
+            "value": {
+              "$ref": "#/$defs/IsoDay"
+            }
+          },
+          "required": [
+            "precision",
+            "value"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
           "properties": {
             "precision": {
               "const": "unknown"
@@ -151,29 +235,21 @@
               "type": "string",
               "minLength": 1
             }
-          }
+          },
+          "required": [
+            "precision",
+            "reason"
+          ]
         }
       ]
     },
     "Timeline": {
       "type": "object",
-      "required": [
-        "effective",
-        "registry"
-      ],
+      "additionalProperties": false,
       "properties": {
         "effective": {
           "type": "object",
-          "required": [
-            "instrument_date",
-            "effective_date",
-            "first_exercised_date",
-            "first_public_date",
-            "first_litigated_date",
-            "adjudicated_date",
-            "closed_date",
-            "history"
-          ],
+          "additionalProperties": false,
           "properties": {
             "instrument_date": {
               "$ref": "#/$defs/HistoricalDate"
@@ -200,15 +276,10 @@
               "type": "array",
               "items": {
                 "type": "object",
-                "required": [
-                  "kind",
-                  "date",
-                  "description",
-                  "source_refs"
-                ],
+                "additionalProperties": false,
                 "properties": {
                   "kind": {
-                    "type": "string"
+                    "$ref": "#/$defs/EffectiveEvent"
                   },
                   "date": {
                     "$ref": "#/$defs/HistoricalDate"
@@ -221,21 +292,34 @@
                     "type": "array",
                     "minItems": 1,
                     "items": {
-                      "type": "string"
+                      "type": "string",
+                      "minLength": 1
                     }
                   }
-                }
+                },
+                "required": [
+                  "kind",
+                  "date",
+                  "description",
+                  "source_refs"
+                ]
               }
             }
-          }
+          },
+          "required": [
+            "instrument_date",
+            "effective_date",
+            "first_exercised_date",
+            "first_public_date",
+            "first_litigated_date",
+            "adjudicated_date",
+            "closed_date",
+            "history"
+          ]
         },
         "registry": {
           "type": "object",
-          "required": [
-            "assigned_date",
-            "published_date",
-            "last_modified_date"
-          ],
+          "additionalProperties": false,
           "properties": {
             "assigned_date": {
               "$ref": "#/$defs/IsoDay"
@@ -246,24 +330,22 @@
             "last_modified_date": {
               "$ref": "#/$defs/IsoDay"
             }
-          }
+          },
+          "required": [
+            "assigned_date",
+            "published_date",
+            "last_modified_date"
+          ]
         }
-      }
+      },
+      "required": [
+        "effective",
+        "registry"
+      ]
     },
     "ReviewedSource": {
       "type": "object",
-      "required": [
-        "id",
-        "kind",
-        "title",
-        "publisher",
-        "citation",
-        "pin_cite",
-        "url",
-        "retrieved_date",
-        "version",
-        "redistribution"
-      ],
+      "additionalProperties": false,
       "properties": {
         "id": {
           "type": "string",
@@ -312,7 +394,8 @@
           "minLength": 1
         },
         "sha256": {
-          "type": "string"
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
         },
         "redistribution": {
           "enum": [
@@ -320,18 +403,23 @@
             "permitted"
           ]
         }
-      }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "publisher",
+        "citation",
+        "pin_cite",
+        "url",
+        "retrieved_date",
+        "version",
+        "redistribution"
+      ]
     },
     "ScopeOfClaim": {
       "type": "object",
-      "required": [
-        "as_of_date",
-        "jurisdiction_and_vintage",
-        "reviewed_sources",
-        "assumptions",
-        "documents_not_reviewed",
-        "non_claims"
-      ],
+      "additionalProperties": false,
       "properties": {
         "as_of_date": {
           "$ref": "#/$defs/IsoDay"
@@ -363,53 +451,23 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         }
-      }
-    },
-    "Axis": {
-      "type": "object",
+      },
       "required": [
-        "value",
-        "detail",
-        "source_refs"
-      ],
-      "properties": {
-        "value": {
-          "type": "string",
-          "minLength": 1
-        },
-        "detail": {
-          "type": "string",
-          "minLength": 1
-        },
-        "source_refs": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        }
-      }
+        "as_of_date",
+        "jurisdiction_and_vintage",
+        "reviewed_sources",
+        "assumptions",
+        "documents_not_reviewed",
+        "non_claims"
+      ]
     },
     "ExposureProfile": {
       "type": "object",
-      "required": [
-        "protected_party",
-        "moving_party",
-        "protection_summary",
-        "protection_basis",
-        "holder_exposure",
-        "mover_optionality",
-        "who",
-        "gate",
-        "text_basis",
-        "notice",
-        "undo",
-        "what_impaired",
-        "extent",
-        "lawyer_sentence"
-      ],
+      "additionalProperties": false,
       "properties": {
         "protected_party": {
           "type": "string",
@@ -436,22 +494,185 @@
           "minLength": 1
         },
         "who": {
-          "$ref": "#/$defs/Axis"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "unilateral",
+                "coalition",
+                "outside-actor",
+                "unknown"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "value",
+            "detail",
+            "source_refs"
+          ]
         },
         "gate": {
-          "$ref": "#/$defs/Axis"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "open",
+                "conditioned",
+                "event-window",
+                "unknown"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "value",
+            "detail",
+            "source_refs"
+          ]
         },
         "text_basis": {
-          "$ref": "#/$defs/Axis"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "express",
+                "silence",
+                "ambiguity",
+                "conflict",
+                "unknown"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "value",
+            "detail",
+            "source_refs"
+          ]
         },
         "notice": {
-          "$ref": "#/$defs/Axis"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "none",
+                "disclosure",
+                "approval",
+                "unknown"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "value",
+            "detail",
+            "source_refs"
+          ]
         },
         "undo": {
-          "$ref": "#/$defs/Axis"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "irreversible",
+                "damages",
+                "reversible",
+                "unknown"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "value",
+            "detail",
+            "source_refs"
+          ]
         },
         "what_impaired": {
-          "$ref": "#/$defs/Axis"
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "enum": [
+                "priority",
+                "economics",
+                "control",
+                "process"
+              ]
+            },
+            "detail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "value",
+            "detail",
+            "source_refs"
+          ]
         },
         "extent": {
           "enum": [
@@ -464,18 +685,88 @@
         "lawyer_sentence": {
           "type": "string",
           "minLength": 1
+        },
+        "margin_note": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "source_ref": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "text",
+            "source_ref"
+          ]
         }
-      }
+      },
+      "required": [
+        "protected_party",
+        "moving_party",
+        "protection_summary",
+        "protection_basis",
+        "holder_exposure",
+        "mover_optionality",
+        "who",
+        "gate",
+        "text_basis",
+        "notice",
+        "undo",
+        "what_impaired",
+        "extent",
+        "lawyer_sentence"
+      ]
+    },
+    "Interpretation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strongest_counterargument": {
+          "type": "string",
+          "minLength": 1
+        },
+        "response": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outcome": {
+          "enum": [
+            "untested",
+            "upheld",
+            "rejected",
+            "mixed",
+            "procedural",
+            "unresolved"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "position",
+        "strongest_counterargument",
+        "response",
+        "outcome",
+        "source_refs"
+      ]
     },
     "ClosureDefinition": {
       "type": "object",
-      "required": [
-        "title",
-        "requirement",
-        "criteria",
-        "rider",
-        "residual_risk"
-      ],
+      "additionalProperties": false,
       "properties": {
         "title": {
           "type": "string",
@@ -489,7 +780,8 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "rider": {
@@ -500,17 +792,18 @@
           "type": "string",
           "minLength": 1
         }
-      }
+      },
+      "required": [
+        "title",
+        "requirement",
+        "criteria",
+        "rider",
+        "residual_risk"
+      ]
     },
     "SourceExcerpt": {
       "type": "object",
       "additionalProperties": false,
-      "required": [
-        "source_ref",
-        "locator",
-        "text",
-        "treatment"
-      ],
       "properties": {
         "source_ref": {
           "type": "string",
@@ -549,7 +842,96 @@
           "type": "string",
           "minLength": 1
         }
-      }
+      },
+      "required": [
+        "source_ref",
+        "locator",
+        "text",
+        "treatment"
+      ]
+    },
+    "EvaluationCondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "result": {
+          "enum": [
+            "supported",
+            "defeated",
+            "unknown",
+            "not-identified"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "result",
+        "source_refs"
+      ]
+    },
+    "PrimaryExhibit": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "src": {
+          "type": "string",
+          "format": "uri"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "caption": {
+          "type": "string",
+          "minLength": 1
+        },
+        "href": {
+          "type": "string",
+          "format": "uri"
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "tag",
+        "source",
+        "src",
+        "alt",
+        "caption",
+        "href",
+        "source_ref"
+      ]
     },
     "PocInterception": {
       "oneOf": [
@@ -1598,20 +1980,7 @@
     },
     "LvcRecord": {
       "type": "object",
-      "required": [
-        "schema_version",
-        "object",
-        "id",
-        "revision",
-        "pin",
-        "canonical_url",
-        "title",
-        "domains",
-        "mechanism",
-        "detection_focus",
-        "defeating_conditions",
-        "closure"
-      ],
+      "additionalProperties": false,
       "properties": {
         "schema_version": {
           "const": "1.1.0"
@@ -1641,7 +2010,29 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "string"
+            "$ref": "#/$defs/PracticeDomain"
+          }
+        },
+        "legacy_aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "parent": {
+          "$ref": "#/$defs/LvcPin"
+        },
+        "included_variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LvcPin"
+          }
+        },
+        "related": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LvcPin"
           }
         },
         "mechanism": {
@@ -1656,16 +2047,13 @@
           "type": "array",
           "minItems": 1,
           "items": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           }
         },
         "closure": {
           "type": "object",
-          "required": [
-            "L1",
-            "L2",
-            "L3"
-          ],
+          "additionalProperties": false,
           "properties": {
             "L1": {
               "$ref": "#/$defs/ClosureDefinition"
@@ -1676,12 +2064,34 @@
             "L3": {
               "$ref": "#/$defs/ClosureDefinition"
             }
-          }
+          },
+          "required": [
+            "L1",
+            "L2",
+            "L3"
+          ]
         }
-      }
+      },
+      "required": [
+        "schema_version",
+        "object",
+        "id",
+        "revision",
+        "pin",
+        "canonical_url",
+        "title",
+        "domains",
+        "legacy_aliases",
+        "related",
+        "mechanism",
+        "detection_focus",
+        "defeating_conditions",
+        "closure"
+      ]
     },
     "LveRecord": {
       "type": "object",
+      "additionalProperties": false,
       "required": [
         "schema_version",
         "object",
@@ -1691,8 +2101,11 @@
         "state",
         "kind",
         "canonical_url",
+        "json_url",
+        "legacy_aliases",
         "title",
         "historical_tag",
+        "historical_event",
         "class_pins",
         "domains",
         "governing_law",
@@ -1703,7 +2116,13 @@
         "evidence_status",
         "closure_status",
         "profiles",
-        "scope_of_claim"
+        "excerpts",
+        "interpretation",
+        "scope_of_claim",
+        "detection_prompt",
+        "related_advisories",
+        "receipt_ids",
+        "reviewed_by"
       ],
       "properties": {
         "schema_version": {
@@ -1723,12 +2142,7 @@
           "$ref": "#/$defs/LvePin"
         },
         "state": {
-          "enum": [
-            "published",
-            "disputed",
-            "superseded",
-            "withdrawn"
-          ]
+          "$ref": "#/$defs/RecordState"
         },
         "kind": {
           "enum": [
@@ -1738,6 +2152,32 @@
             "enactment"
           ]
         },
+        "canonical_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "json_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "legacy_aliases": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "historical_tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "historical_event": {
+          "$ref": "#/$defs/EffectiveEvent"
+        },
         "class_pins": {
           "type": "array",
           "minItems": 1,
@@ -1745,11 +2185,44 @@
             "$ref": "#/$defs/LvcPin"
           }
         },
+        "domains": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/PracticeDomain"
+          }
+        },
+        "governing_law": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affected_instrument": {
+          "type": "string",
+          "minLength": 1
+        },
+        "proposition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mechanics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
         "poc": {
           "$ref": "#/$defs/VisualPoc"
         },
         "timeline": {
           "$ref": "#/$defs/Timeline"
+        },
+        "evidence_status": {
+          "$ref": "#/$defs/EvidenceStatus"
+        },
+        "closure_status": {
+          "$ref": "#/$defs/ClosureStatus"
         },
         "profiles": {
           "type": "array",
@@ -1764,8 +2237,51 @@
             "$ref": "#/$defs/SourceExcerpt"
           }
         },
+        "interpretation": {
+          "$ref": "#/$defs/Interpretation"
+        },
         "scope_of_claim": {
           "$ref": "#/$defs/ScopeOfClaim"
+        },
+        "detection_prompt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "related_advisories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LveId"
+          }
+        },
+        "receipt_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LvxId"
+          }
+        },
+        "successor": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "advisory": {
+              "$ref": "#/$defs/LveId"
+            },
+            "receipt": {
+              "$ref": "#/$defs/LvxId"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "advisory",
+            "reason"
+          ]
+        },
+        "reviewed_by": {
+          "type": "string",
+          "minLength": 1
         }
       },
       "allOf": [
@@ -1790,26 +2306,7 @@
     },
     "LvxRecord": {
       "type": "object",
-      "required": [
-        "schema_version",
-        "object",
-        "id",
-        "revision",
-        "pin",
-        "state",
-        "advisory",
-        "canonical_url",
-        "subject",
-        "result",
-        "conclusion",
-        "evaluated_route",
-        "coverage",
-        "conditions",
-        "timeline",
-        "profiles",
-        "scope_of_claim",
-        "method"
-      ],
+      "additionalProperties": false,
       "properties": {
         "schema_version": {
           "const": "1.1.0"
@@ -1824,8 +2321,85 @@
           "type": "integer",
           "minimum": 1
         },
+        "pin": {
+          "$ref": "#/$defs/LvxPin"
+        },
+        "state": {
+          "$ref": "#/$defs/RecordState"
+        },
         "advisory": {
           "$ref": "#/$defs/LvePin"
+        },
+        "canonical_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "historical_tag": {
+          "type": "string",
+          "minLength": 1
+        },
+        "class_pins": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/LvcPin"
+          }
+        },
+        "domains": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/PracticeDomain"
+          }
+        },
+        "governing_law": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subject": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "effective_as_of": {
+              "$ref": "#/$defs/HistoricalDate"
+            },
+            "information_as_of": {
+              "$ref": "#/$defs/IsoDay"
+            },
+            "jurisdiction": {
+              "type": "string",
+              "minLength": 1
+            },
+            "protection_perimeter": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "version",
+            "effective_as_of",
+            "information_as_of",
+            "jurisdiction",
+            "protection_perimeter"
+          ]
         },
         "result": {
           "enum": [
@@ -1837,8 +2411,94 @@
             "OUTSIDE_SCOPE"
           ]
         },
+        "conclusion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evaluated_route": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coverage": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "required_documents": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "missing_documents": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "completeness": {
+              "enum": [
+                "complete",
+                "partial"
+              ]
+            }
+          },
+          "required": [
+            "required_documents",
+            "missing_documents",
+            "completeness"
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "completeness": {
+                    "const": "complete"
+                  }
+                },
+                "required": [
+                  "completeness"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "missing_documents": {
+                    "maxItems": 0
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/EvaluationCondition"
+          }
+        },
+        "defeating_conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvaluationCondition"
+          }
+        },
+        "exhibits": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/PrimaryExhibit"
+          }
+        },
         "timeline": {
           "$ref": "#/$defs/Timeline"
+        },
+        "evidence_status": {
+          "$ref": "#/$defs/EvidenceStatus"
+        },
+        "closure_status": {
+          "$ref": "#/$defs/ClosureStatus"
         },
         "profiles": {
           "type": "array",
@@ -1853,13 +2513,93 @@
             "$ref": "#/$defs/SourceExcerpt"
           }
         },
+        "interpretation": {
+          "$ref": "#/$defs/Interpretation"
+        },
         "scope_of_claim": {
           "$ref": "#/$defs/ScopeOfClaim"
         },
         "method": {
           "const": "human-reviewed"
+        },
+        "reviewed_by": {
+          "type": "string",
+          "minLength": 1
         }
-      }
+      },
+      "required": [
+        "schema_version",
+        "object",
+        "id",
+        "revision",
+        "pin",
+        "state",
+        "advisory",
+        "canonical_url",
+        "title",
+        "historical_tag",
+        "class_pins",
+        "domains",
+        "governing_law",
+        "subject",
+        "result",
+        "conclusion",
+        "evaluated_route",
+        "coverage",
+        "conditions",
+        "defeating_conditions",
+        "exhibits",
+        "timeline",
+        "evidence_status",
+        "closure_status",
+        "profiles",
+        "excerpts",
+        "interpretation",
+        "scope_of_claim",
+        "method",
+        "reviewed_by"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "result": {
+                "const": "BLOCKED"
+              }
+            },
+            "required": [
+              "result"
+            ]
+          },
+          "then": {
+            "properties": {
+              "defeating_conditions": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "result": {
+                      "const": "supported"
+                    },
+                    "source_refs": {
+                      "type": "array",
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "result",
+                    "source_refs"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "defeating_conditions"
+            ]
+          }
+        }
+      ]
     }
   }
 }

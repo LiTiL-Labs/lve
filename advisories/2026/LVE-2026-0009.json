@@ -21,12 +21,12 @@
     "Credit & Indentures"
   ],
   "governing_law": "New York",
-  "affected_instrument": "Wesco Aircraft Holdings, Inc. (Incora) 2024 and 2026 Senior Secured Notes Indentures (Nov. 26, 2019)",
-  "proposition": "Although Section 9.02 of the 2026 Indenture required a 66 2/3% supermajority of notes 'then outstanding' to release collateral and minority holders owned a >33.34% blocking stake, a 50.1% majority amended debt baskets to issue $250 million of Additional Notes to itself and immediately voted the expanded denominator to strip the liens, a multi-step sequence rejected by the Bankruptcy Court in July 2024 but upheld on reversal by the U.S. District Court on December 8, 2025.",
+  "affected_instrument": "Wesco Aircraft Holdings, Inc. (Incora) 2024 and 2026 Senior Secured Notes Indentures (Nov. 27, 2019)",
+  "proposition": "The 2026 noteholders who backed the deal held more than 59% of the series, short of the 2/3 needed to release all or substantially all collateral. A majority amended debt and lien limits. The issuer then sold $250M of additional 2026 notes to participants, taking their share above 2/3 of the principal then outstanding.",
   "mechanics": [
-    "Participating holders owning >50% (but <66 2/3%) of the 2026 Senior Secured Notes execute a Third Supplemental Indenture using a 50.1% simple-majority vote to expand debt and lien capacity for Additional 2026 Notes.",
-    "The issuer immediately issues $250 million of Additional 2026 Notes exclusively to the participating group, diluting dissenting holders below 33.34% of the 'then-outstanding' principal denominator.",
-    "Moments later, the expanded coalition executes a Fourth Supplemental Indenture crossing 66 2/3% to release all collateral liens securing the 2026 Notes and exchanges its notes into new senior 1L/1.25L debt; on December 8, 2025, Chief District Judge Randy Crane reversed the Bankruptcy Court and upheld the sequential amendments under the indentures' plain text."
+    "The Third Supplemental Indentures amended the covenants by majority consent in each series. The 2024 group already held more than 2/3 of that series.",
+    "Certain participants bought $250M of new 2026 notes. The new principal counted toward both the supporting amount and the total outstanding in that series.",
+    "The Fourth Supplemental Indentures released the liens. On Dec. 8, 2025, the district court held that the sequence complied with the indentures."
   ],
   "poc": {
     "version": 1,
@@ -37,20 +37,21 @@
         "class_pin": "LVC-1004@1",
         "profile_index": 0,
         "basis": "documented",
-        "scenario_title": "A bare majority issues additional notes to cross a two-thirds lien-release vote",
-        "premise": "Incora's 2026 Senior Secured Notes Indenture required 66 2/3% of notes 'then outstanding' to release collateral, while allowing a >50% simple majority to amend debt covenants and authorize Additional Notes consolidated into the same class.",
+        "scenario_title": "An additional $250M of 2026 notes changes the collateral vote",
+        "premise": "A majority could amend debt and lien covenants. Releasing all or substantially all collateral required at least 2/3 of the principal then outstanding in the series.",
         "source_refs": [
-          "incora-txsb-2024",
+          "incora-exchange",
+          "incora-series",
           "incora-txsd-2025"
         ],
-        "record_outcome": "After the bankruptcy court unwound the 2022 uptier, the U.S. District Court for the Southern District of Texas reversed on December 8, 2025, upholding the sequential supplemental indentures as separate valid steps.",
+        "record_outcome": "On Dec. 8, 2025 the district court rejected the bankruptcy court’s recommendation and found no breach (appeal pending in the Fifth Circuit). It tested each supplement against the notes outstanding when it took effect.",
         "steps": [
           {
             "id": "first-supplemental-basket",
             "actor": "Issuer & participating >50% majority",
             "clause_gate": "Third Supplemental Indenture (>50% consent)",
-            "move": "Use simple-majority consent to amend negative covenants and permit issuance of $250 million in Additional 2026 Secured Notes to the participating group.",
-            "effect": "Expands the aggregate principal amount of 2026 Notes 'then outstanding' in the single voting class.",
+            "move": "Amend the debt and lien covenants by majority consent. Sell $250M of additional 2026 notes to members of the participating group.",
+            "effect": "The new notes count toward both supporting principal and outstanding principal in the 2026 series.",
             "source_refs": [
               "incora-txsb-2024",
               "incora-txsd-2025"
@@ -58,10 +59,10 @@
           },
           {
             "id": "second-supplemental-release",
-            "actor": "Enlarged 66 2/3% supermajority",
-            "clause_gate": "Fourth Supplemental Indenture (66 2/3% 'then outstanding')",
-            "move": "Immediately vote the newly issued $250 million alongside existing majority holdings to clear 66 2/3% and release the 2026 Notes' collateral liens.",
-            "effect": "Minority holders with a >33.34% pre-issuance blocking stake are stripped of their liens and left unsecured.",
+            "actor": "Holders of more than 2/3 of the expanded series",
+            "clause_gate": "Fourth Supplemental Indenture (at least 2/3 then outstanding)",
+            "move": "Use the existing and newly issued notes to approve release of the liens securing the 2026 notes.",
+            "effect": "A blocking stake above one third fell below one third. Nonparticipants lost their collateral.",
             "source_refs": [
               "incora-txsb-2024",
               "incora-txsd-2025"
@@ -89,13 +90,13 @@
           "closed_label": "With L1 90-day exclusion",
           "rows": [
             {
-              "label": "Consenting bloc share vs. 66.67% bar",
-              "before_text": "Below 66.67% (blocked by minority)",
-              "after_text": "Above 66.67% of enlarged pool",
-              "closed_text": "Below 66.67% (new notes excluded)",
-              "before_weight": 60,
-              "after_weight": 70,
-              "closed_weight": 60,
+              "label": "Estimated supporting share vs. 2/3",
+              "before_text": "$524M / $882M, below 2/3",
+              "after_text": "$774M / $1,132M, above 2/3",
+              "closed_text": "$524M / $882M, new notes excluded",
+              "before_weight": 59.41043083900227,
+              "after_weight": 68.37455830388693,
+              "closed_weight": 59.41043083900227,
               "polarity": "mover-gain"
             },
             {
@@ -106,9 +107,10 @@
               "polarity": "protected-loss"
             }
           ],
-          "footnote": "Weights illustrate a majority coalition (~60% pre-issuance) crossing the 66.67% 'then outstanding' threshold after adding $250M of Additional Notes in Wesco Aircraft Holdings v. SSD Investments (S.D. Tex. Dec. 8, 2025).",
+          "footnote": "Rounded exchange amounts approximate votes. ECF 13-2, p. 2 n.1 and ECF 1126-2, p. 6 supply principal. ECF 119, pp. 9 to 12 confirms the crossing. The test is 3 × supporting principal ≥ 2 × outstanding principal.",
           "source_refs": [
-            "incora-txsb-2024",
+            "incora-exchange",
+            "incora-series",
             "incora-txsd-2025"
           ]
         }
@@ -151,7 +153,7 @@
             "actor": "Issuer & participating coalition",
             "clause_gate": "Amended Additional Notes basket",
             "move": "Issue Additional Notes to participating majority holders that immediately count as 'Outstanding'.",
-            "effect": "Dilutes the >33.34% minority blocking stake below the one-third veto threshold.",
+            "effect": "With enough new supporting principal, the original blocking stake falls below one third.",
             "source_refs": [
               "incora-txsb-2024",
               "incora-txsd-2025"
@@ -170,15 +172,15 @@
         ],
         "comparison": {
           "unit_label": "Denominator-rule amendment threshold",
-          "before_label": "Intended 66.67% veto",
+          "before_label": "Intended 2/3 threshold",
           "after_label": "Unentrenched L1/L2 rule",
           "closed_label": "With L3 self-entrenchment",
           "rows": [
             {
               "label": "Vote required to delete lookback rule",
-              "before_text": "Assumed protected at 66.67%+",
+              "before_text": "At least 2/3",
               "after_text": ">50% simple majority",
-              "closed_text": "Each affected Holder (or 66.67% pre-issue)",
+              "closed_text": "Each affected holder (or 2/3 pre-issue)",
               "polarity": "protected-loss"
             }
           ],
@@ -195,15 +197,15 @@
     "effective": {
       "instrument_date": {
         "precision": "day",
-        "value": "2019-11-26"
+        "value": "2019-11-27"
       },
       "effective_date": {
         "precision": "day",
-        "value": "2019-11-26"
+        "value": "2019-11-27"
       },
       "first_exercised_date": {
-        "precision": "month",
-        "value": "2022-03"
+        "precision": "day",
+        "value": "2022-03-28"
       },
       "first_public_date": {
         "precision": "month",
@@ -219,29 +221,31 @@
       },
       "closed_date": {
         "precision": "unknown",
-        "reason": "Upheld by S.D. Tex. District Court Dec. 8, 2025; open in indentures lacking LVC-1004@1 closure"
+        "reason": "Upheld by S.D. Tex. District Court Dec. 8, 2025 (appeal docketed in Fifth Circuit); open in indentures lacking LVC-1004@1 closure"
       },
       "history": [
         {
           "kind": "instrumentDate",
           "date": {
             "precision": "day",
-            "value": "2019-11-26"
+            "value": "2019-11-27"
           },
-          "description": "2024 and 2026 Senior Secured Notes Indentures executed with 50.1% general amendment and 66 2/3% 'then outstanding' lien-release thresholds.",
+          "description": "The indentures distinguish majority amendments from release of all or substantially all collateral, which needs at least 2/3 of the series then outstanding.",
           "source_refs": [
-            "incora-txsb-2024"
+            "incora-series",
+            "incora-txsd-2025"
           ]
         },
         {
           "kind": "firstExercisedDate",
           "date": {
-            "precision": "month",
-            "value": "2022-03"
+            "precision": "day",
+            "value": "2022-03-28"
           },
-          "description": "Multi-step Third and Fourth Supplemental Indentures issued Additional Notes and released collateral liens.",
+          "description": "After the majority amendments, the issuer sold $250M of additional 2026 notes to participants. The enlarged group then approved the release.",
           "source_refs": [
-            "incora-txsb-2024"
+            "incora-series",
+            "incora-txsd-2025"
           ]
         },
         {
@@ -261,7 +265,7 @@
             "precision": "day",
             "value": "2025-12-08"
           },
-          "description": "U.S. District Court S.D. Tex. (No. 4:25-cv-00202, Chief Judge Randy Crane) reversed the Bankruptcy Court and upheld the two-step uptier under the indentures' express terms.",
+          "description": "The district court rejected the bankruptcy court’s recommendation on the 2026 indenture and found no breach.",
           "source_refs": [
             "incora-txsd-2025"
           ]
@@ -271,29 +275,29 @@
     "registry": {
       "assigned_date": "2026-12-15",
       "published_date": "2026-12-15",
-      "last_modified_date": "2026-12-16"
+      "last_modified_date": "2026-12-19"
     }
   },
   "evidence_status": "Adjudicated",
   "closure_status": "Contractually Closable (L1-L3)",
   "profiles": [
     {
-      "protected_party": "Minority 2026 secured noteholders holding a >33.34% blocking stake",
-      "moving_party": "The issuer and participating >50% majority noteholder coalition",
+      "protected_party": "Holders of more than one third of the original 2026 series outside the participating group",
+      "moving_party": "The issuer and participating noteholder coalition (>59% of the 2026 series, clearing the >50% majority threshold)",
       "protection_summary": "Two-thirds supermajority veto over releasing collateral liens.",
       "protection_basis": "2026 Senior Secured Notes Indenture, § 9.02 (66 2/3% collateral-release threshold).",
-      "holder_exposure": "A blocking stake exceeding one-third of the series was diluted below 33.34% via a 50.1% Additional-Notes amendment, stripping all collateral liens from minority notes.",
-      "mover_optionality": "Participating holders converted a bare 50.1% majority into a 66 2/3% supermajority in two sequential supplemental indentures, upheld by the District Court in December 2025.",
+      "holder_exposure": "Holders who could block a release before the issuance held less than one third afterward. Their notes lost the benefit of the liens.",
+      "mover_optionality": "A majority could change debt and lien limits before the issuer sold additional voting notes to participants.",
       "who": {
         "value": "coalition",
-        "detail": "Issuer plus holders of >50% of existing notes willing to purchase Additional Notes.",
+        "detail": "Issuer plus participating holders (>59% of existing 2026 notes, exceeding the >50% amendment threshold) purchasing $250M of Additional Notes.",
         "source_refs": [
           "incora-txsd-2025"
         ]
       },
       "gate": {
-        "value": "open",
-        "detail": "Available whenever Additional Notes capacity can be amended by simple majority.",
+        "value": "conditioned",
+        "detail": "The issue must be permitted and enough new principal must count in the same series to reach at least 2/3.",
         "source_refs": [
           "incora-txsd-2025"
         ]
@@ -328,23 +332,23 @@
         ]
       },
       "extent": "uncapped",
-      "lawyer_sentence": "A bare 50.1% noteholder majority diluted a one-third blocking stake by amending debt baskets to issue Additional Notes to itself moments before voting 66 2/3% to strip all collateral liens, a two-step sequence upheld on District Court reversal in December 2025.",
+      "lawyer_sentence": "The district court counted the additional $250M when applying § 9.02 to the later release. Participants had more than 59% before issuance and more than 2/3 after.",
       "margin_note": {
-        "text": "Wesco Aircraft Holdings, Inc. v. SSD Investments Ltd., No. 4:25-cv-00202 (S.D. Tex. Dec. 8, 2025), reversing Adv. No. 23-03091 (Bankr. S.D. Tex.).",
+        "text": "Wesco Aircraft Holdings, Inc. v. SSD Investments Ltd., No. 4:25-cv-00202, ECF 119, pp. 9 to 12, 18 to 19, 40 (S.D. Tex. Dec. 8, 2025).",
         "source_ref": "incora-txsd-2025"
       }
     }
   ],
   "excerpts": [
     {
-      "source_ref": "incora-txsb-2024",
+      "source_ref": "incora-txsd-2025",
       "locator": "2026 Senior Secured Notes Indenture § 9.02",
       "text": "General supplemental indentures required a majority in aggregate principal amount of the then-outstanding Notes, while releasing all or substantially all of the Collateral required Holders of at least 66 2/3% in aggregate principal amount of the Notes then outstanding.",
       "treatment": "summary"
     }
   ],
   "interpretation": {
-    "position": "The December 8, 2025 District Court reversal confirms that an unguarded 'then-outstanding' supermajority denominator fails to protect a 33.4% blocking position unless LVC-1004@1 lookback and basket-amendment locks are drafted explicitly.",
+    "position": "A blocking stake above one third can disappear if newly issued notes count for a later release. LVC-1004@1 describes ways to protect the original voting pool.",
     "strongest_counterargument": "Minority holders argued the Third and Fourth Supplemental Indentures were a single integrated collateral-release transaction whose 'domino effect' required 66 2/3% consent before Step 1.",
     "response": "Chief Judge Crane rejected the domino-effect theory, holding that each supplemental indenture complied with its respective voting threshold at execution because the drafters did not entrench Additional-Notes capacity as a 66 2/3% sacred right.",
     "outcome": "upheld",
@@ -354,19 +358,43 @@
     ]
   },
   "scope_of_claim": {
-    "as_of_date": "2026-12-16",
+    "as_of_date": "2026-12-19",
     "jurisdiction_and_vintage": "New York indenture law adjudicated in S.D. Tex. bankruptcy and district court proceedings through December 8, 2025.",
     "reviewed_sources": [
       {
+        "id": "incora-exchange",
+        "kind": "docket",
+        "title": "Wesco Aircraft Holdings, Inc. | March 2022 capital structure",
+        "publisher": "Bankr. S.D. Tex. via Verita",
+        "citation": "In re Wesco Aircraft Holdings, Inc., No. 23-90611, ECF 13-2 (June 1, 2023)",
+        "pin_cite": "p. 2, 2026 Secured Notes row and n.1. $882M before, $524M legacy and $250M new principal exchanged.",
+        "url": "https://veritaglobal.net/incora/document/2390611230601000000000026#page=89",
+        "retrieved_date": "2026-12-19",
+        "version": "June 1, 2023",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "incora-series",
+        "kind": "docket",
+        "title": "Wesco Aircraft Holdings, Inc. | Existing notes indentures",
+        "publisher": "Bankr. S.D. Tex. via Verita",
+        "citation": "In re Wesco Aircraft Holdings, Inc., No. 23-90611, ECF 1126-2 (Dec. 22, 2023)",
+        "pin_cite": "p. 6, recitals. Indentures dated Nov. 27, 2019 and $1,132,000,000 of 2026 Notes issued.",
+        "url": "https://veritaglobal.net/incora/document/2390611231222000000000017#page=113",
+        "retrieved_date": "2026-12-19",
+        "version": "Dec. 22, 2023",
+        "redistribution": "reference-only"
+      },
+      {
         "id": "incora-txsb-2024",
         "kind": "docket",
-        "title": "Wesco Aircraft Holdings, Inc. v. SSD Investments Ltd. (Bankruptcy Adversary Record)",
+        "title": "Wesco | District court account of the bankruptcy proceedings",
         "publisher": "U.S. Government Publishing Office (GovInfo)",
-        "citation": "Adv. No. 23-03091, Case No. 23-90611 (Bankr. S.D. Tex.)",
-        "pin_cite": "July 10, 2024 ruling & Jan. 2025 Report and Recommendation",
-        "url": "https://www.govinfo.gov/app/details/USCOURTS-txsb-4_23-ap-03091",
-        "retrieved_date": "2026-12-15",
-        "version": "2024-2025 docket",
+        "citation": "S.D. Tex. 4:25-cv-00202, ECF 119, reviewing Bankr. S.D. Tex. Adv. No. 23-03091",
+        "pin_cite": "Adv. ECF 1474, pp. 13 to 14 and 37. See district ECF 3, pp. 28 to 35 and ECF 119, pp. 14 to 16.",
+        "url": "https://www.govinfo.gov/content/pkg/USCOURTS-txsd-4_25-cv-00202/pdf/USCOURTS-txsd-4_25-cv-00202-0.pdf#page=14",
+        "retrieved_date": "2026-12-19",
+        "version": "Dec. 8, 2025",
         "redistribution": "permitted"
       },
       {
@@ -374,23 +402,25 @@
         "kind": "docket",
         "title": "Wesco Aircraft Holdings, Inc. v. SSD Investments Ltd. (District Court Review)",
         "publisher": "U.S. Government Publishing Office (GovInfo)",
-        "citation": "No. 4:25-cv-00202 (S.D. Tex. Dec. 8, 2025)",
-        "pin_cite": "Memorandum Order reversing Bankruptcy Court 2026-Indenture breach ruling",
-        "url": "https://www.govinfo.gov/app/details/USCOURTS-txsd-4_25-cv-00202",
-        "retrieved_date": "2026-12-16",
+        "citation": "No. 4:25-cv-00202, ECF 119 (S.D. Tex. Dec. 8, 2025)",
+        "pin_cite": "pp. 9 to 12, 18 to 19 and 40. See also Adv. No. 23-03091, ECF 601-8, pp. 130 to 131, § 9.02.",
+        "url": "https://www.govinfo.gov/content/pkg/USCOURTS-txsd-4_25-cv-00202/pdf/USCOURTS-txsd-4_25-cv-00202-0.pdf#page=9",
+        "retrieved_date": "2026-12-19",
         "version": "Dec. 8, 2025",
         "redistribution": "permitted"
       }
     ],
-    "assumptions": [],
+    "assumptions": [
+      "For the chart, rounded exchanged principal approximates support in the 2026 series. ECF 13-2 supplies amounts, and ECF 119 establishes that support crossed 2/3."
+    ],
     "documents_not_reviewed": [
       "Any subsequent Fifth Circuit appellate filings from the December 8, 2025 District Court judgment."
     ],
     "non_claims": [
-      "Reflects the December 8, 2025 District Court reversal; any further Fifth Circuit appeal could alter the final judicial treatment."
+      "The estimates are not a certified consent tally. The outcome shown is the district court’s ruling only."
     ]
   },
-  "detection_prompt": "Audit Indenture Section 9.02 (Supplemental Indentures), Article II (Additional Notes), Debt/Lien Covenants (Sections 4.09/4.12), and the definition of 'Outstanding'. Test whether 50.1% holders can expand debt/lien baskets to issue Additional Notes to themselves and immediately vote 66 2/3% or 75% to release collateral, and check closure against LVC-1004@1 L1-L3.",
+  "detection_prompt": "Check §§ 2.01(e), 4.09, 4.12 and 9.02 of the indenture and the definition of Outstanding. Can a majority expand capacity, sell additional notes to participants and reach at least 2/3 of the series then outstanding? Test the exclusions and amendment protections in LVC-1004@1.",
   "related_advisories": [
     "LVE-2026-0007",
     "LVE-2026-0008"

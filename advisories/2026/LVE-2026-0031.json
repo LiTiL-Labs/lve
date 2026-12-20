@@ -24,7 +24,7 @@
   "mechanics": [
     "National Amusements (NAI) holds 79.7% of CBS's voting Class A stock (~10.3% total economic equity), while CBS's charter leaves DGCL Section 228 immediate stockholder written consents and unilateral stockholder bylaw amendments open.",
     "On May 14, 2018, a Special Committee of independent CBS directors gives notice of a May 17 board meeting to declare a pro-rata Class A voting stock dividend to all Class A and non-voting Class B holders, diluting NAI's voting power from 79.7% to ~17%.",
-    "One hour before the May 17 TRO hearing (and before the board meeting convenes), NAI executes a Section 228 written consent amending CBS's bylaws to require a 90% supermajority board vote across two meetings for any dividend; Chancellor Bouchard denies CBS's TRO, preserving NAI's preemptive strike until settlement."
+    "One hour before the May 16, 2018 TRO hearing (and before the May 17 board meeting convenes), NAI executes and delivers a Section 228 written consent amending CBS's bylaws to require a 90% supermajority board vote across two meetings for any dividend; on May 17, Chancellor Bouchard denies CBS's TRO (without adjudicating final validity or Exchange Act Rule 14c-2 timing), the CBS board votes 11-3 conditionally for the dividend, and the parties settle in September 2018."
   ],
   "poc": {
     "version": 1,
@@ -235,7 +235,7 @@
     "position": "Dual-class governance architecture lives or dies in the Certificate of Incorporation: unless Section 228 written consents, board-size caps, and special-committee powers are expressly fixed in the charter (rather than left to modifiable bylaws or private contracts), the clock disparity between noticed board meetings and immediate § 228 consents decides control.",
     "strongest_counterargument": "CBS's Special Committee argued a 90% director-vote bylaw improperly stripped the board's statutory authority under DGCL § 141(a) to protect minority stockholders against an alleged controller threat.",
     "response": "Chancery noted Delaware precedent had never approved an independent board stripping a voting controller down to 17% via a stock dividend and that the court could review the bylaw post-hoc if necessary rather than enjoining the controller first.",
-    "outcome": "upheld",
+    "outcome": "procedural",
     "source_refs": [
       "cbs-nai-delch-2018"
     ]
@@ -251,7 +251,7 @@
         "publisher": "Delaware Court of Chancery",
         "citation": "C.A. No. 2018-0342-AGB, 2018 WL 2263385 (Del. Ch. May 17, 2018)",
         "pin_cite": "Letter Opinion Denying Temporary Restraining Order Against Controller § 228 Bylaw Amendments",
-        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=273230",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=273090",
         "retrieved_date": "2026-12-18",
         "version": "Decided May 17, 2018",
         "redistribution": "reference-only"
@@ -262,7 +262,7 @@
       "Confidential September 2018 CBS / National Amusements settlement stipulations."
     ],
     "non_claims": [
-      "Chancellor Bouchard denied a temporary restraining order based on the balance of equities under Frantz Mfg. and Adlerstein without reaching a final post-trial judgment on whether a 90% supermajority bylaw violated DGCL § 141(a) or whether the dilution dividend itself was valid; the dispute settled in September 2018."
+      "Chancellor Bouchard denied a temporary restraining order on May 17, 2018 based on the balance of equities under Frantz Mfg. and Adlerstein without reaching a final post-trial judgment on whether the 90% supermajority bylaw violated DGCL § 141(a), when it took effect under SEC Rule 14c-2, or whether the board's conditional 11-3 dilution dividend was valid; the dispute settled in September 2018."
     ]
   },
   "detection_prompt": "Compare the Certificate of Incorporation's DGCL § 228 written-consent rules and charter-level board voting rules against the Bylaws' special-meeting notice period and stockholder bylaw-amendment powers.",

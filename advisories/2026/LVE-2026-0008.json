@@ -23,10 +23,10 @@
   ],
   "governing_law": "New York",
   "affected_instrument": "MLN US HoldCo LLC (Mitel) First-Lien and Second-Lien Credit Agreements (Nov. 30, 2018)",
-  "proposition": "On December 31, 2024, the same day the Fifth Circuit rejected Serta's uptier, the New York Appellate Division, First Department upheld Mitel's uptier because Section 9.08(b)(i) protected only lenders 'directly adversely affected' by a modification to loan terms, omitted an anti-subordination sacred right, and authorized borrower loan 'purchases' without an open-market restriction.",
+  "proposition": "On December 31, 2024, the same day the Fifth Circuit rejected Serta's uptier, the New York Appellate Division, First Department upheld Mitel's uptier because Section 9.08(b)(i) protected only lenders 'directly adversely affected' by a modification to loan terms and omitted an anti-subordination sacred right, while the credit agreement's assignment provisions (§ 9.04) authorized borrower loan 'purchases' without an open-market restriction.",
   "mechanics": [
-    "Majority lenders amend the credit agreements to permit new super-priority tranches without modifying the stated coupon, maturity, or principal of non-participating minority loans.",
-    "Participating lenders assign their existing loans back to the borrower under an unrestricted 'purchase' clause (free of Serta's 'open market' qualifier), cancel them, and receive newly issued super-priority loans.",
+    "Majority lenders amend the credit agreements to authorize three super-priority tranches (first-out, second-out, and third-out) without modifying the stated coupon, maturity, or principal of non-participating minority loans, pushing excluded first-lien lenders to fourth place in the waterfall.",
+    "Participating lenders assign their existing loans back to the borrower under Section 9.04's unrestricted 'purchase' permission (free of Serta's 'open market' qualifier), cancel them, and receive newly issued super-priority loans.",
     "The First Department dismissed minority lenders' contract claims, ruling that slotting senior debt ahead of unchanged loans affects minority holders only indirectly under Section 9.08(b)(i) and that borrower purchase-and-replacement was not an amendment of loan terms."
   ],
   "poc": {
@@ -58,9 +58,9 @@
           {
             "id": "mitel-purchase-gate",
             "actor": "Borrower & participating lenders",
-            "clause_gate": "Section 9.04 / 2.23 borrower 'purchase' exception",
+            "clause_gate": "Section 9.04 borrower 'purchase' authorization",
             "move": "Execute privately negotiated non-pro-rata loan purchases funded with newly issued priming debt rather than cash.",
-            "effect": "Participating loans roll up into senior priority while excluded minority loans stay behind.",
+            "effect": "Participating loans roll up into three super-senior tranches while excluded minority loans drop to fourth place in the waterfall.",
             "source_refs": [
               "mitel-ny-2024"
             ],
@@ -101,7 +101,7 @@
               "polarity": "protected-loss"
             }
           ],
-          "footnote": "Based on Ocean Trails CLO VII v. MLN Topco Ltd., 2024 NY Slip Op 06669 (1st Dep't Dec. 31, 2024).",
+          "footnote": "Based on Ocean Trails CLO VII v. MLN Topco Ltd., 2024 NY Slip Op 06660 (1st Dep't Dec. 31, 2024).",
           "source_refs": [
             "mitel-ny-2024"
           ]

@@ -62,11 +62,8 @@
               "windstream-sdny-2019"
             ],
             "interception": {
-              "stops_at": "L2",
-              "why_lower_levels_fail": {
-                "L1": "A two-year repose sunset blocks notices after 24 months, yet a net-short CDS fund can still trigger technical acceleration inside month 23 unless net-short holder representations apply."
-              },
-              "how_stopped": "L2 pairs the two-year repose cutoff with mandatory Net Short Holder certification excluding CDS-short holders from the 25% threshold."
+              "stops_at": "L1",
+              "how_stopped": "LVC-1019@1 L1 bars default notices delivered more than two years after public SEC disclosure, blocking Aurelius's September 2017 notice (29 months after the April 2015 spin-off). L2 separately disenfranchises net-short CDS holders who serve notices inside the two-year window."
             }
           },
           {
@@ -84,13 +81,13 @@
           "unit_label": "Exposure to historical default notice",
           "before_label": "Assumed finality",
           "after_label": "Unbounded default clause",
-          "closed_label": "With L2 Windstream blocker",
+          "closed_label": "With L1 two-year repose bar",
           "rows": [
             {
               "label": "Default window on disclosed deal",
               "before_text": "Assumed settled",
               "after_text": "Open years post-closing",
-              "closed_text": "Barred after 2 yrs + net-long check",
+              "closed_text": "Barred after 2 yrs (L2 adds net-long check)",
               "before_weight": 20,
               "after_weight": 100,
               "closed_weight": 20,
@@ -219,7 +216,7 @@
         ]
       },
       "extent": "uncapped",
-      "lawyer_sentence": "Without a two-year repose clause or net-short creditor screen, a fund holding credit-default swaps bought 25% of Windstream's notes two years after a disclosed spin-off and won a $310.5M default judgment."
+      "lawyer_sentence": "Without a two-year repose clause or net-short creditor screen, a fund holding credit-default swaps bought 25% of Windstream's notes two years after a disclosed spin-off and won a $310.5M acceleration judgment after a bench trial."
     }
   ],
   "excerpts": [

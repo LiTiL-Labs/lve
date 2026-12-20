@@ -49,8 +49,8 @@
             "id": "term-lender-opposition",
             "actor": "Opposing 2016 Term Loan lenders",
             "clause_gate": "Section 10.1 Required-Lender (>50%) threshold",
-            "move": "Organize an estimated 51.5% of the ~$1.8 billion 2016 Term Loan facility to block an IP-stripping amendment.",
-            "effect": "Holds an apparent majority sufficient to defeat a standalone term-loan vote.",
+            "move": "Organize an estimated 51.5% of the combined term-and-revolving voting pool (including the ~$1.8 billion 2016 Term Loan facility) to block an IP-stripping amendment.",
+            "effect": "Holds an apparent majority sufficient to defeat a Required-Lender vote prior to new revolving commitments.",
             "source_refs": [
               "revlon-ca-2016",
               "revlon-aimco-2023"
@@ -60,7 +60,7 @@
             "id": "revolving-commitment-injection",
             "actor": "Borrower & participating BrandCo lenders",
             "clause_gate": "Section 2.25 Incremental Revolving Commitments + 'Required Lenders'",
-            "move": "Establish $65 million of new revolving commitments ($63.5 million drawn) held by consenting lenders and count them inside the single Required-Lender denominator.",
+            "move": "Establish $65 million of new revolving commitments ($63.5 million drawn) held by consenting lenders, expanding the combined voting denominator.",
             "effect": "Dilutes the opposing coalition from an alleged 51.5% to 49.9%, flipping Required-Lender control above 50%.",
             "source_refs": [
               "revlon-ca-2016",
@@ -223,8 +223,8 @@
         "value": "2020-05"
       },
       "first_litigated_date": {
-        "precision": "day",
-        "value": "2022-10-31"
+        "precision": "month",
+        "value": "2020-08"
       },
       "adjudicated_date": {
         "precision": "day",
@@ -241,7 +241,7 @@
             "precision": "day",
             "value": "2016-09-07"
           },
-          "description": "Revlon Consumer Products Corp. executes the $1.8 billion 2016 Term Loan Credit Agreement and Guarantee and Collateral Agreement (filed Sept. 9, 2016).",
+          "description": "Revlon Consumer Products Corp. executes the initial $1.8 billion 2016 Term Loan Credit Agreement (later augmented by pre-2020 revolving commitments) and Guarantee and Collateral Agreement (filed Sept. 9, 2016).",
           "source_refs": [
             "revlon-ca-2016",
             "revlon-gca-2016"
@@ -253,7 +253,7 @@
             "precision": "month",
             "value": "2020-05"
           },
-          "description": "Revlon establishes incremental revolving commitments, executes the May 2020 BrandCo amendments, assigns brand IP to BrandCo subsidiaries with royalty license-backs, and rolls participating term loans into BrandCo facilities.",
+          "description": "Revlon establishes $65 million of incremental revolving commitments, executes the May 2020 BrandCo amendments, assigns brand IP to BrandCo subsidiaries with royalty license-backs, and rolls participating term loans into BrandCo facilities.",
           "source_refs": [
             "revlon-aimco-2023"
           ]
@@ -261,10 +261,10 @@
         {
           "kind": "firstLitigatedDate",
           "date": {
-            "precision": "day",
-            "value": "2022-10-31"
+            "precision": "month",
+            "value": "2020-08"
           },
-          "description": "Excluded 2016 Term Loan lenders file Adversary Proceeding No. 22-01167 in Revlon's S.D.N.Y. Chapter 11 case seeking equitable unwind and breach remedies.",
+          "description": "Replacement agent UMB Bank files the initial lender complaint in S.D.N.Y. (No. 1:20-cv-06352) challenging the May 2020 BrandCo vote dilution and IP drop-down prior to Revlon's 2022 Chapter 11 filing and October 31, 2022 Adversary Proceeding No. 22-01167.",
           "source_refs": [
             "revlon-aimco-2023"
           ]
@@ -438,7 +438,7 @@
       }
     ],
     "assumptions": [
-      "Voting-percentage shifts (51.5% to 49.9%) reflect complaint estimates recited as background in the Bankruptcy Court's Rule 12 dismissal ruling."
+      "Voting-percentage shifts (51.5% to 49.9% upon adding $65 million of revolving commitments) reflect complaint figures recited as background in the Bankruptcy Court's Rule 12 dismissal ruling across the total combined 2020 Term Loan and pre-existing Revolving Commitment voting pool (rather than the initial 2016 $1.8B term loan alone; the underlying voting ledger was not reviewed)."
     ],
     "documents_not_reviewed": [
       "Unfiled confidential schedules and individual lender assignment ledgers from the May 2020 BrandCo closing."

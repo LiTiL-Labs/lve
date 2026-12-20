@@ -270,7 +270,7 @@
     }
   ],
   "interpretation": {
-    "position": "Consolidates municipal SB 684 partial-patch evaluations under one statewide enactment advisory with individual city receipts (LVX-2026-0001 and LVX-2026-0003 through LVX-2026-0006), including Sacramento's verified BLOCKED receipt on the dedicated ministerial filing and fee route.",
+    "position": "Consolidates municipal SB 684 partial-patch evaluations under one statewide enactment advisory with five individual city records, including Sacramento's verified closed intake and fee route.",
     "strongest_counterargument": "Charter cities might assert municipal-affairs immunity under Cal. Const. art. XI, § 5, or rely on general Subdivision Map Act references in introductory code sections.",
     "response": "The Legislature expressly declared in SB 1123, Section 4 (Stats. 2024, ch. 294) that the starter-home subdivision mandate addresses a matter of statewide concern and applies to charter cities (while § 66499.41(i) governs optional implementing ordinances and CEQA treatment), and introductory references treating local rules as supplemental do not displace mandatory local hearing sections or discretionary intake packets.",
     "outcome": "untested",
@@ -282,7 +282,7 @@
   },
   "scope_of_claim": {
     "as_of_date": "2026-12-15",
-    "jurisdiction_and_vintage": "State of California statewide mandate (applicable to charter cities per Stats. 2024, ch. 294 (SB 1123), § 4), pinned to the 2026 operative text of Gov. Code § 66499.41 with jurisdiction-specific LVX receipts through December 2026. Chaptered SB 1116 amends § 66499.41 for applications received beginning January 1, 2027 and is reserved for separate subsequent-vintage evaluation.",
+    "jurisdiction_and_vintage": "State of California statewide mandate (applicable to charter cities per Stats. 2024, ch. 294 (SB 1123), § 4), pinned to the 2026 operative text of Gov. Code § 66499.41 with jurisdiction-specific city evaluations through December 2026. Chaptered SB 1116 amends § 66499.41 for applications received beginning January 1, 2027 and is reserved for separate subsequent-vintage evaluation.",
     "reviewed_sources": [
       {
         "id": "sb684-statute",
@@ -329,7 +329,7 @@
     ],
     "non_claims": [
       "Ordinary subdivisions outside § 66499.41's eligibility perimeter remain subject to local discretionary map procedures.",
-      "Each city's specific posture is governed by its individual LVX receipt rather than a blanket statewide assumption.",
+      "Each city's specific posture is governed by its individual jurisdiction record rather than a blanket statewide assumption.",
       "Does not evaluate statutory amendments taking effect January 1, 2027 under SB 1116."
     ]
   },

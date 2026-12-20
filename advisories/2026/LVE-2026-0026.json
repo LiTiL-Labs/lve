@@ -20,12 +20,12 @@
     "Credit & Indentures"
   ],
   "governing_law": "New York / Federal Trust Indenture Act",
-  "affected_instrument": "Caesars Entertainment Operating Co. (CEOC) Senior Unsecured Notes Indentures & CEC Parent Guarantee",
-  "proposition": "Combining a 5% subsidiary stock sale with valuable asset transfers and selective majority exit consents to strip a parent guarantee off an insolvent operating subsidiary's bonds exposes the parent to Trust Indenture Act Section 316(b) and contract liability.",
+  "affected_instrument": "Caesars Entertainment Operating Co. (CEOC) 2016 and 2017 Senior Unsecured Notes Indentures & CEC Parent Guarantee",
+  "proposition": "Bondholders' Trust Indenture Act Section 316(b) and contract claims challenging Caesars' 5% subsidiary stock sale, asset transfers, and selective majority exit consents survived a motion to dismiss in S.D.N.Y., ultimately driving a $5B+ parent contribution to CEOC's Chapter 11 reorganization.",
   "mechanics": [
     "Parent CEC transfers flagship casino properties out of heavily indebted operating subsidiary CEOC into parent-controlled affiliates.",
     "In May 2014, CEC sells 5% of CEOC common stock to institutional investors (plus 6% to management) to break 100% wholly owned status under an indenture guarantee-release clause.",
-    "In August 2014, CEC repurchases 50.1% of one bond series at par conditioned on exit consents deleting the parent guarantee; S.D.N.Y. refuses dismissal under TIA Section 316(b) in January 2015."
+    "In August 2014, CEC repurchases majority stakes in CEOC's 2016 and 2017 unsecured notes at par conditioned on exit consents deleting the parent guarantee; S.D.N.Y. denies dismissal under TIA Section 316(b) on January 15, 2015 (the same day CEOC enters Chapter 11), and CEC later contributes $5B+ to CEOC's reorganization plan."
   ],
   "poc": {
     "version": 1,
@@ -36,7 +36,7 @@
         "class_pin": "LVC-1017@1",
         "profile_index": 0,
         "basis": "documented",
-        "scenario_title": "5% subsidiary stock sale plus 50.1% exit consents attempt to strip $7B+ parent guarantee",
+        "scenario_title": "5% subsidiary stock sale plus majority exit consents attempt to strip $7B+ parent guarantee",
         "premise": "OpCo noteholders rely on the solvent parent's guarantee, while indenture fine print links guarantee survival to 100% wholly owned status and leaves exit-consent buybacks unblocked.",
         "source_refs": [
           "caesars-sdny-2015"
@@ -56,17 +56,17 @@
               "stops_at": "L3",
               "why_lower_levels_fail": {
                 "L1": "Limiting non-wholly-owned release to third-party sales blocks affiliate shifts, yet Caesars sold the 5% slice to unaffiliated institutional buyers.",
-                "L2": "Adding a business-purpose test challenges the 5% sale, yet a 50.1% exit-consent buyback can still formally delete the guarantee unless L3 unanimous/affected-holder entrenchment applies."
+                "L2": "Adding a business-purpose test challenges the 5% sale, yet a majority exit-consent buyback can still formally delete the guarantee unless L3 unanimous/affected-holder entrenchment applies."
               },
               "how_stopped": "L3 bars de-minimis equity-sale releases and requires each affected holder's written consent to release or amend any parent or subsidiary guarantee."
             }
           },
           {
             "id": "majority-exit-consent",
-            "actor": "Parent & 50.1% Favored Holders",
-            "clause_gate": "50.1% Supplemental Indenture",
-            "move": "Repurchase 50.1% of notes at par conditioned on exit consents deleting the parent guarantee and restrictive covenants.",
-            "effect": "Excluded 49.9% minority is left holding unguaranteed notes of an insolvent OpCo.",
+            "actor": "Parent & Favored Majority Holders",
+            "clause_gate": "Majority Supplemental Indentures",
+            "move": "Repurchase majority stakes in CEOC's 2016 and 2017 unsecured notes at par conditioned on exit consents deleting the parent guarantee and restrictive covenants.",
+            "effect": "Excluded minority holders are left holding unguaranteed notes of an insolvent OpCo.",
             "source_refs": [
               "caesars-sdny-2015"
             ]
@@ -177,7 +177,7 @@
       "protection_summary": "Parent guarantee cannot be stripped without each holder's consent when stripping leaves holdouts trapped at an emptied subsidiary.",
       "protection_basis": "Parent Guarantee article and Trust Indenture Act Section 316(b) (15 U.S.C. § 77ppp(b)).",
       "holder_exposure": "Left holding unguaranteed claims against an insolvent operating shell stripped of flagship casinos.",
-      "mover_optionality": "Sell 5% of subsidiary equity to break wholly owned status and pay 50.1% of holders for exit consents.",
+      "mover_optionality": "Sell 5% of subsidiary equity to break wholly owned status and pay majority holders in targeted series for exit consents.",
       "who": {
         "value": "coalition",
         "detail": "Parent company and favored majority noteholders.",
@@ -187,14 +187,14 @@
       },
       "gate": {
         "value": "open",
-        "detail": "Triggered via 5% stock sale and 50.1% supplemental indenture.",
+        "detail": "Triggered via 5% stock sale and majority supplemental indentures.",
         "source_refs": [
           "caesars-sdny-2015"
         ]
       },
       "text_basis": {
         "value": "conflict",
-        "detail": "Wholly owned release clause and 50.1% amendment clashed with TIA § 316(b) payment-impairment bar.",
+        "detail": "Wholly owned release clause and majority exit amendment clashed with TIA § 316(b) payment-impairment bar.",
         "source_refs": [
           "caesars-sdny-2015"
         ]
@@ -208,7 +208,7 @@
       },
       "undo": {
         "value": "damages",
-        "detail": "SDNY rulings forced CEC into Chapter 11 contributing $5B+ to creditor recoveries.",
+        "detail": "Operating subsidiary CEOC filed Chapter 11 in Jan. 2015; S.D.N.Y. pleading-stage rulings and examiner findings led parent CEC to contribute $5B+ to CEOC's confirmed reorganization plan.",
         "source_refs": [
           "caesars-sdny-2015"
         ]
@@ -221,28 +221,28 @@
         ]
       },
       "extent": "uncapped",
-      "lawyer_sentence": "Selling 5% of an operating subsidiary's stock and paying 50.1% of holders for exit consents to strip a $7B+ parent guarantee triggered Trust Indenture Act Section 316(b) liability in S.D.N.Y."
+      "lawyer_sentence": "Bondholders' claims under Trust Indenture Act Section 316(b) challenging CEC's 5% CEOC stock sale and favored-holder exit consents survived a motion to dismiss in S.D.N.Y. and drove a $5B+ parent contribution to CEOC's reorganization plan."
     }
   ],
   "excerpts": [
     {
       "source_ref": "caesars-sdny-2015",
       "locator": "MeehanCombs v. Caesars, 80 F. Supp. 3d at 516 · TIA § 316(b) Holding",
-      "text": "August 2014 Transaction's removal of the Guarantees stripped Plaintiffs of their valuable right to collect payment from CEC, leaving them with an empty right to assert a payment default from an insolvent insurer.",
+      "text": "August 2014 Transaction's removal of the Guarantees stripped Plaintiffs of their valuable right to collect payment from CEC, leaving them with an empty right to assert a payment default from an insolvent issuer.",
       "treatment": "verbatim",
       "highlight_spans": [
         "removal of the Guarantees",
         "empty right to assert a payment default"
       ],
       "highlight_role": "vulnerability",
-      "caption": "SDNY held that stripping the parent guarantee while leaving minority holders at an emptied operating company stated a claim under TIA Section 316(b)."
+      "caption": "S.D.N.Y. denied Caesars' motion to dismiss, holding that stripping CEC's parent guarantee while leaving minority holders at insolvent operating subsidiary CEOC stated a claim under TIA Section 316(b)."
     }
   ],
   "interpretation": {
-    "position": "Because 144A high-yield bond indentures are exempt from the federal Trust Indenture Act and the Second Circuit narrowed TIA § 316(b) in 2017, modern bondholders cannot rely on statutory § 316(b) rescue and must lock parent/subsidiary guarantees behind 100% sacred-right clauses and third-party sale rules.",
+    "position": "Because private high-yield notes resold under Rule 144A are exempt from Trust Indenture Act qualification (15 U.S.C. § 77ddd(b)) and the Second Circuit narrowed TIA § 316(b) in Marblegate (2017), modern bondholders cannot rely on statutory § 316(b) rescue and must lock parent and subsidiary guarantees behind 100% sacred-right clauses and third-party sale rules.",
     "strongest_counterargument": "Caesars argued the indentures expressly released CEC's guarantee once CEOC ceased to be wholly owned and permitted majority amendments to non-core covenants.",
-    "response": "SDNY rejected reading boilerplate release triggers to permit a sham 5% equity sale + formal majority guarantee strip, and bankruptcy examiner findings later quantified multi-billion-dollar estate claims.",
-    "outcome": "rejected",
+    "response": "At the pleading stage, S.D.N.Y. denied Caesars' motion to dismiss under TIA § 316(b), and bankruptcy examiner findings later quantified multi-billion-dollar estate claims prior to CEOC's global Chapter 11 settlement.",
+    "outcome": "procedural",
     "source_refs": [
       "caesars-sdny-2015"
     ]

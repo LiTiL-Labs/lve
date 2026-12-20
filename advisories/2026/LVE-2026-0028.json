@@ -40,7 +40,7 @@
         "source_refs": [
           "hexion-delch-2008"
         ],
-        "record_outcome": "Chancery stripped Hexion's $325M fee cap for knowing and intentional breach (965 A.2d 715), forcing a $1.0B cash settlement.",
+        "record_outcome": "Chancery stripped Hexion's $325M fee cap for knowing and intentional breach (965 A.2d 715), forcing a $1.0B settlement package ($750M cash including the $325M fee plus $250M convertible notes).",
         "steps": [
           {
             "id": "secret-insolvency-study",
@@ -90,7 +90,7 @@
             {
               "label": "Buyer financial liability on exit",
               "before_text": "$325M capped fee (3.1%)",
-              "after_text": "$1.0B settlement (cap stripped)",
+              "after_text": "$1.0B package ($750M cash + $250M notes)",
               "closed_text": "Sabotage barred + uncapped",
               "before_weight": 32,
               "after_weight": 100,
@@ -98,7 +98,7 @@
               "polarity": "protected-loss"
             }
           ],
-          "footnote": "Compares Hexion's $325M reverse breakup fee cap against the $1.0B settlement paid after Chancery pierced the cap for knowing and intentional financing sabotage.",
+          "footnote": "Compares Hexion's $325M reverse breakup fee cap against the $1.0B settlement package ($750M cash including the $325M fee plus $250M convertible notes) reached after Chancery pierced the cap for knowing and intentional financing sabotage.",
           "source_refs": [
             "hexion-delch-2008"
           ]
@@ -174,7 +174,7 @@
       "protected_party": "Target corporation in a no-financing-out leveraged acquisition",
       "moving_party": "Leveraged buyer seeking to manufacture a bank-funding refusal",
       "protection_summary": "Committed bank debt and best-efforts financing covenants prevent the buyer from walking away when credit or earnings soften.",
-      "protection_basis": "Section 5.12 Financing Covenants and Section 7.2(e) knowing-and-intentional breach fee-cap carve-out.",
+      "protection_basis": "Section 5.12 Financing Covenants and Sections 7.2(b) and 7.3(d) knowing-and-intentional breach fee-cap carve-outs.",
       "holder_exposure": "Committed banks refuse to fund at closing after receiving the buyer's own insolvency analysis, derailing the $10.6B merger.",
       "mover_optionality": "Commission a pessimistic third-party insolvency letter unilaterally and hand it to financing banks to trigger their solvency condition.",
       "who": {
@@ -207,7 +207,7 @@
       },
       "undo": {
         "value": "damages",
-        "detail": "Chancery pierced the $325M cap; Apollo/Hexion paid $1.0B to settle after banks refused to fund.",
+        "detail": "Chancery pierced the $325M cap; Apollo/Hexion agreed to a $1.0B settlement package ($325M break fee + $425M cash + $250M convertible-note investment) after banks refused to fund.",
         "source_refs": [
           "hexion-delch-2008"
         ]
@@ -249,9 +249,9 @@
         "kind": "opinion",
         "title": "Hexion Specialty Chemicals, Inc. v. Huntsman Corp.",
         "publisher": "Delaware Court of Chancery",
-        "citation": "965 A.2d 715 (Del. Ch. Sept. 29, 2008)",
-        "pin_cite": "Post-Trial Opinion on MAE, Financing Sabotage, & Knowing and Intentional Breach (pp. 738 to 763)",
-        "url": "https://law.justia.com/cases/delaware/court-of-chancery/2008/108605-2.html",
+        "citation": "C.A. No. 3841-VCL, 965 A.2d 715 (Del. Ch. Sept. 29, 2008)",
+        "pin_cite": "Post-Trial Opinion on MAE, Financing Sabotage, & Knowing and Intentional Breach Under §§ 7.2(b) & 7.3(d) (pp. 738 to 763)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=112500",
         "retrieved_date": "2026-12-18",
         "version": "Decided September 29, 2008",
         "redistribution": "reference-only"
@@ -262,7 +262,7 @@
       "Confidential December 2008 $1.0 billion settlement release agreements among Hexion, Apollo, Huntsman, and the lending banks."
     ],
     "non_claims": [
-      "Because the Huntsman agreement barred specific performance of the closing obligation itself while enforcing specific performance of financing covenants and uncapped damages, the deal ultimately settled for $1.0 billion after the banks stood on the insolvency record."
+      "Vice Chancellor Lamb declined to adjudicate whether the combined company would actually be insolvent at closing (holding solvency could only be tested at closing) and, because the agreement barred specific performance of closing itself, the parties settled in December 2008 for a $1.0 billion package ($325M fee, $425M cash, and $250M convertible notes)."
     ]
   },
   "detection_prompt": "Inspect Financing Covenants and Liability Cap sections to verify whether Buyer is barred from delivering unilateral adverse solvency materials to lenders and whether knowing and intentional breach pierces the Reverse Termination Fee cap.",

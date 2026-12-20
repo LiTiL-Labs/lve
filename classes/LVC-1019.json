@@ -37,7 +37,7 @@
         "Satisfies L1 and requires Default notices to include a representation that the noticing holders are not Net Short Holders.",
         "Disregards Notes or Loans held by Net Short Holders (accounting for CDS and short derivative positions) when tallying default, acceleration, or waiver thresholds."
       ],
-      "rider": "No notice of Default or Event of Default may be given with respect to any action publicly disclosed in an SEC filing or lender report more than two years prior to delivery of such notice, and any Holder delivering a Default notice shall represent that it is not a Net Short Holder after accounting for credit default swaps and short derivative positions.",
+      "rider": "No notice of Default or Event of Default may be given with respect to any action publicly disclosed in an SEC filing or lender report more than two years prior to delivery of such notice, and any Holder delivering a Default notice shall represent that it is not a Net Short Holder after accounting for credit default swaps and short derivative positions, with Notes or Loans held by any Net Short Holder disregarded in determining Default, acceleration, or waiver thresholds.",
       "residual_risk": "Majority amendments could strip the repose window or net-short certification unless protected against opportunistic modification."
     },
     "L3": {
@@ -47,8 +47,8 @@
         "Satisfies L1 and L2 across each Holder and its Affiliates.",
         "Invalidates any Default notice where net-long certification is false or omitted and bars waiving net-short verification without affected-class consent."
       ],
-      "rider": "No notice of Default or Event of Default may be given with respect to any action publicly disclosed in an SEC filing or lender report more than two years prior to delivery of such notice, and any Holder delivering a Default notice shall represent across itself and its Affiliates that it is not a Net Short Holder after accounting for credit default swaps and short derivative positions. Any purported Default notice breaching this verification shall be void, and this verification rule may not be waived without the written consent of each affected Lender.",
-      "residual_risk": "Payment defaults at stated maturity and voluntary bankruptcy filings remain exempt from net-short notice restrictions."
+      "rider": "No notice of Default or Event of Default may be given with respect to any action publicly disclosed in an SEC filing or lender report more than two years prior to delivery of such notice, and any Holder delivering a Default notice shall represent across itself and its Affiliates that it is not a Net Short Holder after accounting for credit default swaps and short derivative positions, with Notes or Loans held by any Net Short Holder disregarded in determining Default, acceleration, or waiver thresholds. Any purported Default notice breaching this verification shall be void, and this verification rule may not be waived without the written consent of each affected Lender.",
+      "residual_risk": "Payment defaults at stated maturity and voluntary bankruptcy filings trigger automatic or direct Events of Default independent of a 25% covenant default notice."
     }
   }
 }

@@ -22,18 +22,19 @@
   ],
   "governing_law": "New York",
   "affected_instrument": "Serta Simmons Bedding, LLC First Lien Term Loan Agreement (Nov. 8, 2016)",
-  "proposition": "Section 2.18 mandated ratable payment sharing as a sacred right but carved out non-pro-rata borrower assignments executed through undefined 'open market purchases' in Section 9.05(g); after a majority coalition used Section 9.05(g) for a private $875 million priming debt exchange in 2020, the Fifth Circuit held in 2024-2025 that a privately negotiated uptier exchange is not an open market purchase.",
+  "proposition": "Section 2.18 mandated ratable payment sharing as a sacred right but carved out non-pro-rata borrower assignments executed through undefined 'open market purchases' in Section 9.05(g); after a majority coalition used Section 9.05(g) in 2020 to surrender roughly $1.2 billion of existing loans for $875 million of new second-out super-priority debt alongside $200 million of new-money first-out debt, the Fifth Circuit held in 2024-2025 that a privately negotiated uptier exchange is not an open market purchase.",
   "mechanics": [
-    "Participating lenders holding a bare majority of first-lien term loans vote under Section 9.02 to amend negative covenants and authorize super-priority 1L/2L priming facilities ranking ahead of existing loans.",
+    "Participating lenders holding a bare majority of first-lien term loans vote under Section 9.02(b) to amend negative covenants and authorize super-priority first-out ($200 million) and second-out ($875 million) priming tranches ranking ahead of existing loans.",
     "To retire participating holders' existing loans without offering the exchange pro rata under Section 2.18 or via a pro-rata Dutch Auction under Section 9.05(g)(A), the borrower characterizes the private debt-for-debt swap as an 'open market purchase' under Section 9.05(g)(B).",
     "On appeal from bankruptcy confirmation, the Fifth Circuit reversed, holding that 'open market purchase' refers to acquiring loans on the established syndicated-loan secondary market open to market participants rather than a privately negotiated priming exchange."
   ],
   "poc": {
     "version": 1,
     "legal_qualification": {
-      "text": "On February 14, 2025, the Fifth Circuit issued its revised opinion holding that a privately negotiated uptier debt exchange among a select lender group is not an 'open market purchase' under Section 9.05(g), returning excluded lenders' contract claims for remand.",
+      "text": "On February 14, 2025, the Fifth Circuit issued its revised opinion holding that a privately negotiated uptier debt exchange among a select lender group is not an 'open market purchase' under Section 9.05(g) and excising the Chapter 11 plan's lender indemnity; on July 7, 2026, the remand court awarded excluded lenders roughly $261 million plus interest in contract damages.",
       "source_refs": [
-        "serta-ca5-2025"
+        "serta-ca5-2025",
+        "serta-remand-2026"
       ]
     },
     "paths": [
@@ -47,16 +48,17 @@
         "premise": "Section 2.18 of Serta's 2016 credit agreement mandated ratable payment sharing, while Section 9.05(g) allowed non-pro-rata borrower assignments through Dutch auctions offered to all lenders or undefined 'open market purchases'.",
         "source_refs": [
           "serta-ca5-2025",
-          "serta-cl-2025"
+          "serta-cl-2025",
+          "serta-remand-2026"
         ],
-        "record_outcome": "Serta closed the June 2020 exchange creating $200 million of new-money first-out and $875 million of exchange second-out super-priority loans, which the Fifth Circuit later held fell outside Section 9.05(g)'s open-market exception.",
+        "record_outcome": "Serta closed the June 2020 exchange creating $200 million of new-money first-out and $875 million of exchange second-out super-priority loans, which the Fifth Circuit held breached Section 9.05(g) and Section 2.18, leading to roughly $261 million plus interest in remand damages in July 2026.",
         "steps": [
           {
             "id": "majority-priming-amendment",
             "actor": "Borrower & participating majority lenders",
-            "clause_gate": "Section 9.08(b) Required-Lender amendment",
+            "clause_gate": "Section 9.02(b) Required-Lender amendment",
             "move": "Execute majority amendments authorizing $1.075 billion of super-priority priming tranches and an intercreditor agreement subordinating existing first-lien loans.",
-            "effect": "Because lien subordination was omitted from the unanimous sacred-rights list, a bare majority opens the senior tranche capacity.",
+            "effect": "Because lien subordination was omitted from the unanimous sacred-rights list in Section 9.02(b), a bare majority opens the senior tranche capacity.",
             "source_refs": [
               "serta-ca5-2025"
             ]
@@ -65,7 +67,7 @@
             "id": "private-exchange-purchase",
             "actor": "Borrower & participating majority lenders",
             "clause_gate": "Section 9.05(g) 'open market purchase' exception",
-            "move": "Privately exchange roughly $1.2 billion of participating first-lien and second-lien loans for $875 million of second-out super-priority debt without offering the exchange to excluded lenders.",
+            "move": "Privately exchange roughly $1.2 billion of participating first-lien and second-lien loans for $875 million of second-out super-priority debt (alongside $200 million of first-out new money) without offering the exchange to excluded lenders.",
             "effect": "Under the proponents' reading at closing, calling the private exchange an open market purchase bypassed Section 2.18 ratable sharing.",
             "source_refs": [
               "serta-ca5-2025",
@@ -79,11 +81,12 @@
           {
             "id": "minority-subordination",
             "actor": "Excluded first-lien lenders",
-            "clause_gate": "Post-exchange lien priority waterfall",
+            "clause_gate": "Post-exchange waterfall & appellate remand",
             "move": "Remain in the legacy tranche behind $1.075 billion of new first-out and second-out super-priority obligations and litigate breach of Section 2.18 and Section 9.05(g).",
-            "effect": "Excluded lenders lost first-out collateral priority in 2020 before prevailing on appeal in the Fifth Circuit.",
+            "effect": "Excluded lenders lost first-out collateral priority in 2020, won reversal and indemnity excision in the Fifth Circuit (2024/2025), and won ~$261 million plus interest in remand damages (July 7, 2026).",
             "source_refs": [
-              "serta-ca5-2025"
+              "serta-ca5-2025",
+              "serta-remand-2026"
             ]
           }
         ],
@@ -167,7 +170,7 @@
             "precision": "month",
             "value": "2020-06"
           },
-          "description": "Participating lenders provided $200M of new financing and exchanged $875M of existing loans into higher-priority debt ahead of excluded lenders.",
+          "description": "Participating lenders funded $200M of new-money first-out debt and surrendered roughly $1.2B of existing 1L and 2L loans in exchange for $875M of second-out super-priority debt ahead of excluded lenders.",
           "source_refs": [
             "serta-ca5-2025"
           ]
@@ -192,6 +195,17 @@
           "description": "The Fifth Circuit issued its revised appellate opinion excising the Chapter 11 plan indemnity and remanding breach counterclaims.",
           "source_refs": [
             "serta-ca5-2025"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-07-07"
+          },
+          "description": "On remand, the U.S. Bankruptcy Court for the Southern District of Texas held participating lenders breached Section 2.18 and awarded excluded first-lien lenders $261.13 million in direct damages plus prejudgment interest.",
+          "source_refs": [
+            "serta-remand-2026"
           ]
         }
       ]
@@ -242,9 +256,10 @@
       },
       "undo": {
         "value": "damages",
-        "detail": "The Fifth Circuit rejected the open-market exception, excised the Chapter 11 plan indemnity, and remanded excluded lenders' breach counterclaims.",
+        "detail": "The Fifth Circuit rejected the open-market exception, excised the Chapter 11 plan indemnity, and remanded excluded lenders' breach counterclaims (resulting in a July 7, 2026 bankruptcy-court damages award of roughly $261M plus interest without restoring prepetition lien priority).",
         "source_refs": [
-          "serta-ca5-2025"
+          "serta-ca5-2025",
+          "serta-remand-2026"
         ]
       },
       "what_impaired": {
@@ -280,8 +295,8 @@
     ]
   },
   "scope_of_claim": {
-    "as_of_date": "2026-12-15",
-    "jurisdiction_and_vintage": "New York contract law adjudicated by the U.S. Court of Appeals for the Fifth Circuit through its February 14, 2025 revised opinion.",
+    "as_of_date": "2026-12-18",
+    "jurisdiction_and_vintage": "New York contract law adjudicated by the U.S. Court of Appeals for the Fifth Circuit (Feb. 14, 2025 revised opinion) and on remand by the U.S. Bankruptcy Court for the Southern District of Texas (July 7, 2026 Memorandum Opinion).",
     "reviewed_sources": [
       {
         "id": "serta-ca5-2025",
@@ -290,7 +305,7 @@
         "publisher": "U.S. Court of Appeals for the Fifth Circuit",
         "citation": "No. 23-20181 (consolidated with 23-20450)",
         "pin_cite": "pp. 9-12, 29-38 (Dec. 31, 2024; rev. Feb. 14, 2025)",
-        "url": "https://www.ca5.uscourts.gov/opinions/pub/23/23-20450-CV0.pdf",
+        "url": "https://www.ca5.uscourts.gov/opinions/pub/23/23-20181-CV0.pdf",
         "retrieved_date": "2026-12-15",
         "version": "Revised Feb. 14, 2025",
         "redistribution": "permitted"
@@ -306,15 +321,27 @@
         "retrieved_date": "2026-12-15",
         "version": "Jan.-Feb. 2025",
         "redistribution": "permitted"
+      },
+      {
+        "id": "serta-remand-2026",
+        "kind": "opinion",
+        "title": "Serta Simmons Bedding, LLC v. AG Centre Street Partnership (Remand Memorandum Opinion)",
+        "publisher": "U.S. Government Publishing Office (GovInfo / Bankr. S.D. Tex.)",
+        "citation": "Adv. Pro. No. 23-09001, ECF No. 742 (Bankr. S.D. Tex. July 7, 2026)",
+        "pin_cite": "§ 2.18 breach liability & $261.13M direct damages plus prejudgment interest",
+        "url": "https://www.govinfo.gov/content/pkg/USCOURTS-txsb-4_23-ap-09001/pdf/USCOURTS-txsb-4_23-ap-09001-1.pdf",
+        "retrieved_date": "2026-12-18",
+        "version": "Decided July 7, 2026",
+        "redistribution": "permitted"
       }
     ],
     "assumptions": [],
     "documents_not_reviewed": [
-      "Remand settlement or damages quantification filings subsequent to the Fifth Circuit mandate."
+      "Post-July 2026 appellate filings or final judgment adjustment orders."
     ],
     "non_claims": [
-      "Addresses the ratable-sharing and open-market-purchase text in the 2016 Serta agreement as construed by the Fifth Circuit.",
-      "Makes no finding about differently worded purchase clauses (compare LVE-2026-0008, Mitel), claim valuation, or remand damages."
+      "Addresses the ratable-sharing and open-market-purchase text in the 2016 Serta agreement as construed by the Fifth Circuit and applied on remand.",
+      "Makes no finding about differently worded purchase clauses (compare LVE-2026-0008, Mitel) or collateral-enterprise valuation."
     ]
   },
   "detection_prompt": "Compare Pro-Rata Sharing (Section 2.18), Borrower/Affiliated-Lender Assignments (Section 9.05), Article I definitions, and Sacred Rights. Determine whether non-ratable buybacks rely on 'open market purchases' (LVC-1002.1@1) or broader 'purchase / privately negotiated' wording (LVC-1002.2@1), and assess closure against L1, L2, and L3.",
