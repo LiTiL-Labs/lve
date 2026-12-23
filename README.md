@@ -2,8 +2,7 @@
 
 **Legal Vulnerabilities & Exploits (LVE)** is a public registry of how parties exploit contracts, corporate charters, and statutes. Each record documents the operative text, the outcome in court or the market, and whether precedent, legislation, or tighter clauses closed the opening.
 
-- Live web registry and browser-local clause scanner: **https://litil.ai/lve** (`lve.litil.ai`)
-- Submit a new LVE with primary public records: **https://litil.ai/lve/submit** (`lve.litil.ai/submit`) or [open a GitHub submission issue](https://github.com/LiTiL-Labs/lve/issues/new?template=submit-loophole.yml)
+Live web registry and browser-local clause scanner: **https://litil.ai/lve** (`lve.litil.ai`)
 
 ---
 
