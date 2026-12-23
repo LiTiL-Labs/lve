@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0037",
+  "revision": 1,
+  "pin": "LVE-2026-0037@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0037",
+  "json_url": "https://lve.litil.ai/LVE-2026-0037.json",
+  "legacy_aliases": [],
+  "title": "The Robertshaw \"Required Lender\" Prepayment Vote-Flip",
+  "historical_tag": "(Robertshaw, 2023)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1015@1",
+    "LVC-1004@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Robertshaw US Holding Corp. Super-Priority Credit Agreement (May 2023, succeeding Feb. 28, 2018 1L Credit Agreement) & Amendment No. 5 (Dec. 11, 2023)",
+  "proposition": "When Invesco bought over 50% of First-Out and Second-Out loans to block further priming, sponsor One Rock and rival lenders routed $228.3 million through a newly formed subsidiary to involuntarily prepay $117.6 million of First-Out loans, dropping Invesco below 50.0% on the register just long enough to pass Amendment No. 5, which Judge Christopher Lopez held enforceable despite technical debt-covenant breaches because the agreement lacked a 'null and void' clause.",
+  "mechanics": [
+    "After Robertshaw's May 2023 Super-Priority Credit Agreement ('SPCA') uptier, Invesco accumulated >50.0% of combined First-Out and Second-Out Term Loans ('Required Lenders') and passed Amendments 1-4 imposing a January 2024 Chapter 11 milestone alongside Section 9.02(b)(A)(9) barring amendments issuing debt under the Loan Documents to influence voting thresholds.",
+    "On December 11, 2023, rival lenders (Bain, Canyon, Eaton Vance) and sponsor One Rock formed RS Funding Holdings, LLC, lent it $228.3 million outside the Loan Documents, distributed the cash to Robertshaw, and prepaid $117.6 million of First-Out Term Loans (plus $30.7 million make-whole and $30 million ABL payoff), shrinking Invesco's First-Out position below 50.0% Required Lenders on the Agent's Register, executing Amendment No. 5, and immediately issuing $218 million of new SPCA loans to pay back RS Funding.",
+    "On June 20, 2024 (In re Robertshaw US Holding Corp., 662 B.R. 146, aff'd S.D. Tex. July 1, 2026), Judge Lopez held RS Funding was a covered 'Subsidiary' so its $228.3 million loan breached Sections 6.01 and 2.11(b)(iii), yet because neither covenant rendered the prepayment 'null and void' and 100% prepayment would still have dropped Invesco below 50.0%, Amendment No. 5 stood valid and Invesco was left with an unsecured prepetition claim against the bankrupt borrower."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "robertshaw-rs-funding-prepayment-vote-flip",
+        "mode": "contract",
+        "class_pin": "LVC-1015@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "$228.3M RS Funding subsidiary bridge loan prepays $117.6M First-Out loans to drop Invesco below 50% Required Lenders",
+        "premise": "Invesco holds >50% of First-Out + Second-Out SPCA loans (concentrated in First-Out); §§ 6.01 and 2.11 lack 'null and void' register-freeze language.",
+        "source_refs": [
+          "robertshaw-txsb-2024"
+        ],
+        "record_outcome": "Judge Lopez (662 B.R. 146, aff'd July 1, 2026) found §§ 6.01/2.11(b)(iii) breaches while upholding Amendment No. 5 and limiting Invesco to an unsecured claim.",
+        "steps": [
+          {
+            "id": "rs-funding-bridge-and-first-out-prepayment",
+            "actor": "One Rock, Ad Hoc Group & RS Funding LLC",
+            "clause_gate": "Outside Bridge Loan & § 2.11(b)(vi) First-Out Order",
+            "move": "Lend $228.3M to newly formed RS Funding LLC and distribute cash to Robertshaw to involuntarily prepay $117.6M of First-Out Term Loans (plus $30.7M make-whole).",
+            "effect": "Shrinks First-Out principal so Invesco's combined First-Out + Second-Out share drops below 50.0% on the Agent's Register.",
+            "source_refs": [
+              "robertshaw-txsb-2024"
+            ]
+          },
+          {
+            "id": "amendment-5-and-incremental-takeout",
+            "actor": "Ad Hoc Group (New >50% Required Lenders)",
+            "clause_gate": "Amendment No. 5 & $218M SPCA Refinancing",
+            "move": "Execute Amendment No. 5 waiving defaults and authorizing $228M of incremental SPCA debt; issue $218M of new First-Out/Second-Out loans to immediately pay off RS Funding.",
+            "effect": "Locks in Ad Hoc Group control and sidelines Invesco ahead of Feb. 2024 Chapter 11.",
+            "source_refs": [
+              "robertshaw-txsb-2024"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Excluding new issuances under the Loan Documents from the vote (like Robertshaw's § 9.02(b)(A)(9)) failed to block outside subsidiary debt used to shrink the denominator via prepayment.",
+                "L2": "A 90-day lookback on new loans and commitments still fails if a covenant-breaching prepayment alters the register without an automatic 'null and void' freeze."
+              },
+              "how_stopped": "Post-Robertshaw 'Robertshaw blockers' freeze Required Lender numerator and denominator across any series of related prepayments or issuances within 90 days, bar class-selective prepayments during a Default, and declare any transaction or register change in breach of Article VI or Section 2.11 'null and void ab initio.'"
+            }
+          },
+          {
+            "id": "court-enforces-amendment-despite-breach",
+            "actor": "U.S. Bankruptcy Court (Lopez, J.)",
+            "clause_gate": "Absence of 'Null and Void' Clause + § 9.04 Waiver",
+            "move": "Holds RS Funding breached §§ 6.01 and 2.11(b)(iii), yet enforces Amendment No. 5 because no clause voided the prepayment and § 9.04 waived consequential damages.",
+            "effect": "Ad Hoc Group keeps Required Lender control; Invesco gets only an unsecured prepetition claim.",
+            "source_refs": [
+              "robertshaw-txsb-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Invesco share of First-Out + Second-Out Required Lender vote",
+          "before_label": "Pre-Dec. 11, 2023 register",
+          "after_label": "After $117.6M 1st-Out paydown",
+          "closed_label": "Void-ab-initio register lock",
+          "rows": [
+            {
+              "label": "Invesco voting control",
+              "before_text": ">50.0% (blocking Required Lender)",
+              "after_text": "<50.0% (Amendment No. 5 upheld)",
+              "closed_text": ">50.0% frozen (breaching paydown void)",
+              "before_weight": 55,
+              "after_weight": 42,
+              "closed_weight": 55,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects the December 11, 2023 6-step Robertshaw vote-flip and Judge Lopez's June 20, 2024 post-trial ruling (662 B.R. 146).",
+          "source_refs": [
+            "robertshaw-txsb-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2018-02-28"
+      },
+      "effective_date": {
+        "precision": "month",
+        "value": "2023-05"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2023-12-11"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2023-12"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2023-12"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-06-20"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Amendment No. 5 upheld June 20, 2024 (662 B.R. 146) and affirmed July 1, 2026; open where covenants lack 'null and void' register locks"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-02-28"
+          },
+          "description": "Robertshaw executed its $510M First Lien Credit Agreement (uptiered in May 2023 into the Super-Priority Credit Agreement).",
+          "source_refs": [
+            "robertshaw-uspto-2018",
+            "robertshaw-txsb-2024"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-12-11"
+          },
+          "description": "Ad Hoc Group and One Rock funded $228.3M into RS Funding to prepay $117.6M of First-Out loans, dropping Invesco below 50.0% Required Lenders to pass Amendment No. 5 and issue $218M SPCA debt.",
+          "source_refs": [
+            "robertshaw-txsb-2024"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-02-15"
+          },
+          "description": "Following Invesco's Dec. 2023 N.Y. suit, Robertshaw filed Chapter 11 (Case No. 24-90052) and Adv. Pro. No. 24-03024 in Bankr. S.D. Tex.",
+          "source_refs": [
+            "robertshaw-txsb-2024"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-06-20"
+          },
+          "description": "Judge Lopez found §§ 6.01 and 2.11(b)(iii) breaches by Robertshaw while upholding Amendment No. 5 and Ad Hoc Required Lender status (662 B.R. 146; aff'd S.D. Tex. July 1, 2026).",
+          "source_refs": [
+            "robertshaw-txsb-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Majority blocking creditor (Invesco, >50% of First-Out + Second-Out SPCA loans)",
+      "moving_party": "Borrower, sponsor One Rock, and rival minority lender coalition (Bain, Canyon, Eaton Vance)",
+      "protection_summary": ">50.0% Required Lender blocking control and Section 9.02(b)(A)(9) anti-vote-rigging sacred right.",
+      "protection_basis": "May 2023 SPCA Sections 1.01 ('Required Lenders'), 2.11(b), 6.01, and 9.02(b)(A)(9).",
+      "holder_exposure": "Involuntary class-targeted prepayment funded by unauthorized subsidiary bridge debt strips >50% Required Lender status, and absence of a 'null and void' clause leaves the ousted majority with only a worthless unsecured claim in Chapter 11.",
+      "mover_optionality": "Incur bridge debt outside the Loan Documents to prepay the senior-most tranche where the blocking lender is concentrated, flip the register below 50.0%, pass Amendment No. 5, and refinance the bridge into the SPCA.",
+      "who": {
+        "value": "coalition",
+        "detail": "Borrower, sponsor One Rock, and <50% Ad Hoc Lender Group.",
+        "source_refs": [
+          "robertshaw-txsb-2024"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Executed instantaneously across six steps on December 11, 2023 without Invesco's consent.",
+        "source_refs": [
+          "robertshaw-txsb-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "Sections 6.01 and 2.11 lacked 'null and void' automatic invalidity language, and § 9.02(b)(A)(9) covered only debt issued 'under the Loan Documents.'",
+        "source_refs": [
+          "robertshaw-txsb-2024"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Wired >$90M prepayment proceeds to Invesco simultaneously with executing Amendment No. 5.",
+        "source_refs": [
+          "robertshaw-txsb-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Amendment No. 5 upheld post-trial (662 B.R. 146) and affirmed July 1, 2026; § 9.04 barred consequential damages.",
+        "source_refs": [
+          "robertshaw-txsb-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Stripped >50.0% Required Lender control and DIP financing rights.",
+        "source_refs": [
+          "robertshaw-txsb-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Prohibiting unauthorized subsidiary debt without declaring covenant-breaching prepayments and register shifts 'null and void ab initio' lets a borrower breach first, flip Required Lenders, ratify an uptier amendment, and leave the ousted majority with an unsecured bankruptcy claim."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "robertshaw-txsb-2024",
+      "locator": "May 2023 SPCA §§ 1.01 & 2.11(b)(iii) (Quoted in 662 B.R. 146, Bankr. S.D. Tex. June 20, 2024)",
+      "text": "Required Lender: \"[l]enders having Loans representing more than 50.0% of the sum of the total First-Out New Money Term Loans and Second-Out Term Loans at such time.\"\nSection 2.11(b)(iii): \"In the event that ... any Subsidiaries ... receive Net Proceeds from the issuance or incurrence of Indebtedness of ... any Subsidiaries (other than with respect to Indebtedness permitted under Section 6.01), the Borrowers shall, substantially simultaneously... apply an amount equal to 100% of such Net Proceeds to prepay outstanding Term Loans.\"",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Robertshaw exposed the 'efficient breach' vulnerability in credit-agreement voting rules: unless covenant-violating prepayments, assignments, and issuances are expressly declared 'null and void ab initio' and ineffective to alter the voting register during a Default, a bankrupt-bound borrower pays nothing in real dollars for breaching a covenant to flip Required Lenders.",
+    "strongest_counterargument": "Invesco argued that a party cannot manufacture Required Lender status through an undisputed breach of Sections 6.01 and 2.11(b)(iii) and circumvent an explicit Section 9.02(b)(A)(9) anti-vote-rigging sacred right.",
+    "response": "Judge Lopez enforced New York's strict distinction between a covenant breach (giving rise to unsecured contract damages against Robertshaw) and an ultra vires void act, noting sophisticated drafters omit 'null and void' language at their peril.",
+    "outcome": "upheld",
+    "source_refs": [
+      "robertshaw-txsb-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "New York credit-agreement law adjudicated in Southern District of Texas Chapter 11 proceedings (2024-2026).",
+    "reviewed_sources": [
+      {
+        "id": "robertshaw-txsb-2024",
+        "kind": "opinion",
+        "title": "Robertshaw US Holding Corp. v. Invesco Senior Secured Management, Inc. (In re Robertshaw US Holding Corp.)",
+        "publisher": "U.S. Bankruptcy Court for the Southern District of Texas",
+        "citation": "Adv. Pro. No. 24-03024, 662 B.R. 146, 2024 WL 3200467 (Bankr. S.D. Tex. June 20, 2024), aff'd, No. 4:24-cv-02426 (S.D. Tex. July 1, 2026)",
+        "pin_cite": "Post-Trial Decision Finding §§ 6.01 / 2.11(b)(iii) Breach While Upholding Dec. 11, 2023 Vote-Flip & Amendment No. 5",
+        "url": "https://www.govinfo.gov/app/details/USCOURTS-txsb-4_24-ap-03024/context",
+        "retrieved_date": "2026-12-22",
+        "version": "Memorandum Decision (June 20, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "robertshaw-uspto-2018",
+        "kind": "filing",
+        "title": "Robertshaw US Holding Corp. First Lien Patent Security Agreement Reciting Feb. 28, 2018 Credit Agreement",
+        "publisher": "U.S. Patent and Trademark Office",
+        "citation": "USPTO Reel/Frame 045474/0351 (Feb. 28, 2018)",
+        "pin_cite": "Verification of February 28, 2018 First Lien Credit Agreement with Deutsche Bank AG New York Branch",
+        "url": "https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/45474/351",
+        "retrieved_date": "2026-12-22",
+        "version": "Recorded February 2018",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Unlike Incora (where new notes were issued directly into the indenture series to cross a 2/3 lien-release threshold), Robertshaw flipped Required Lenders by prepaying First-Out loans using outside subsidiary bridge debt, and Amendment No. 5 remained enforceable despite the borrower's covenant breach."
+    ]
+  },
+  "detection_prompt": "Check whether anti-vote-manipulation rules cover both new debt issuances and targeted class prepayments funded inside or outside the Loan Documents, and verify that any prepayment, issuance, or register update occurring during or resulting from a Default is expressly 'null and void ab initio.'",
+  "related_advisories": [
+    "LVE-2026-0009",
+    "LVE-2026-0015",
+    "LVE-2026-0017",
+    "LVE-2026-0007"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

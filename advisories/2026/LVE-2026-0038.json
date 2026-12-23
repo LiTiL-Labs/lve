@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0038",
+  "revision": 1,
+  "pin": "LVE-2026-0038@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0038",
+  "json_url": "https://lve.litil.ai/LVE-2026-0038.json",
+  "legacy_aliases": [],
+  "title": "The Envision / AmSurg Multi-Basket Drop-Down",
+  "historical_tag": "(Envision, 2022)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1001@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Envision Healthcare Corporation First Lien Credit Agreement ($5.45B Term Loan, Oct. 11, 2018) & AmSurg Unrestricted-Subsidiary Financing (Apr. 29, 2022)",
+  "proposition": "Even where a post-J.Crew credit agreement restricts intellectual-property transfers, omitting a single aggregate cap on Unrestricted Subsidiary investments let KKR-backed Envision stack ~$2.5 billion of Builder, General, and Similar-Business baskets to drop its entire AmSurg surgery-center division into an Unrestricted Subsidiary, borrow ~$2.6 billion against it, and hand AmSurg to drop-down lenders in Chapter 11.",
+  "mechanics": [
+    "Under Envision's October 11, 2018 First Lien Credit Agreement ($5.45 billion initial 1L term loan), no aggregate 'Envision blocker' prevented the borrower from combining its post-2018 Cumulative Credit ('Builder') basket, General Investments basket, Similar-Business basket, and Unrestricted-Subsidiary basket into a single transaction.",
+    "On April 29, 2022, Envision stacked ~$2.5 billion of combined basket capacity to designate ~83% (later 100%) of its crown-jewel ambulatory surgery unit AmSurg (>250 surgery centers) as an Unrestricted Subsidiary, automatically releasing legacy 1L liens and guarantees so AmSurg could raise ~$2.45 billion to $2.65 billion of new AmSurg 1L and 2L loans and retire ~$1.98 billion of legacy debt at a $624 million discount (followed in July 2022 by a separate four-tier uptier at Remainco).",
+    "When Envision and AmSurg filed Chapter 11 on May 15, 2023 (Case No. 23-90342, Bankr. S.D. Tex.), the October 11, 2023 confirmed plan permanently severed the companies: AmSurg's drop-down 2L lenders took equity ownership of AmSurg while legacy Remainco creditors were left with the distressed physician-staffing business."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "envision-amsurg-basket-stacking-dropdown",
+        "mode": "contract",
+        "class_pin": "LVC-1001@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "~$2.5B stacked Builder and General baskets move entire AmSurg surgery-center unit out of $5.7B 1L collateral pool",
+        "premise": "2018 Credit Agreement permits combining multiple investment baskets into Unrestricted Subsidiary designations and lacks an all-material-asset blocker.",
+        "source_refs": [
+          "envision-8k-2018",
+          "envision-txsb-2023"
+        ],
+        "record_outcome": "AmSurg raised ~$2.45B-$2.65B of drop-down 1L/2L debt in Apr. 2022; Oct. 11, 2023 Ch. 11 plan handed AmSurg to the drop-down 2L lenders.",
+        "steps": [
+          {
+            "id": "stack-builder-and-general-baskets",
+            "actor": "Envision Healthcare (KKR)",
+            "clause_gate": "Cumulative Builder + General + Similar-Business Baskets",
+            "move": "Aggregates ~$2.5B of unused multi-basket investment capacity accumulated since the Oct. 2018 LBO.",
+            "effect": "Reaches full enterprise valuation needed to move an entire operating division rather than just trademarks.",
+            "source_refs": [
+              "envision-txsb-2023"
+            ]
+          },
+          {
+            "id": "amsurg-unrestricted-designation-and-debt",
+            "actor": "Envision & AmSurg Drop-Down Lenders",
+            "clause_gate": "Unrestricted Subsidiary Designation & Auto-Release",
+            "move": "Designates AmSurg (>250 surgery centers) as an Unrestricted Subsidiary on Apr. 29, 2022 and issues ~$1.1B-$1.3B 1L + $1.35B 2L AmSurg debt to retire ~$1.98B of Envision debt at a discount.",
+            "effect": "Strips legacy 1L lenders of AmSurg collateral and guarantees.",
+            "source_refs": [
+              "envision-txsb-2023"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "An IP-only L1 J.Crew blocker prohibits transferring Material Intellectual Property while leaving operating-subsidiary equity and physical surgery centers unprotected.",
+                "L2": "Extending an IP-only blocker to non-guarantor conduits (L2) still misses the designation of an operating subsidiary whose value sits in clinical facilities and contracts rather than trademarks."
+              },
+              "how_stopped": "LVC-1001@1 L3 extends the anti-drop-down prohibition to all Material Assets (including material operating subsidiaries) and entrenches the restriction behind each-affected-lender consent, paired with an exclusive single-basket cap banning Builder/General stacking."
+            }
+          },
+          {
+            "id": "chapter-11-silo-divorce",
+            "actor": "Bankr. S.D. Tex. Confirmation (Oct. 11, 2023)",
+            "clause_gate": "Bifurcated Chapter 11 Plans",
+            "move": "Confirms separate reorganization plans divorcing AmSurg from Envision Physician Services.",
+            "effect": "Drop-down 2L lenders take AmSurg equity; legacy Remainco lenders are confined to distressed physician staffing.",
+            "source_refs": [
+              "envision-txsb-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Legacy 1L collateral claim on AmSurg (>250 centers)",
+          "before_label": "2018 1L Credit Pool",
+          "after_label": "Apr. 2022 ~$2.5B stack drop-down",
+          "closed_label": "L3 all-material-assets + Envision blocker",
+          "rows": [
+            {
+              "label": "Legacy 1L claim on AmSurg value",
+              "before_text": "100% 1st-lien guarantee & pledge",
+              "after_text": "0% (handed to AmSurg 1L/2L drop-down silo)",
+              "closed_text": "100% locked inside Loan Party perimeter",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects the April 29, 2022 AmSurg Unrestricted Subsidiary financing and October 11, 2023 Chapter 11 confirmation.",
+          "source_refs": [
+            "envision-txsb-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2018-10-11"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2018-10-11"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2022-04-29"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2022-04-29"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2023-05-15"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2023-10-11"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Resolved via bifurcated Oct. 11, 2023 Chapter 11 confirmation; spawned market-wide 'Envision blockers'"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-10-11"
+          },
+          "description": "Envision closed KKR's $9.9B LBO with a $5.45B First Lien Credit Agreement allowing cumulative stacking across Builder and General Investment baskets.",
+          "source_refs": [
+            "envision-8k-2018"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-04-29"
+          },
+          "description": "Envision stacked ~$2.5B of investment baskets to drop AmSurg into an Unrestricted Subsidiary and raise ~$2.45B-$2.65B of priming AmSurg 1L/2L debt.",
+          "source_refs": [
+            "envision-txsb-2023"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-05-15"
+          },
+          "description": "Envision and AmSurg filed Chapter 11 in Bankr. S.D. Tex. (Case No. 23-90342-CML) with >$7.7B in debt.",
+          "source_refs": [
+            "envision-txsb-2023"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-10-11"
+          },
+          "description": "Judge Lopez confirmed bifurcated Chapter 11 plans handing AmSurg ownership to the drop-down 2L lenders and wiping out $3.5B of sponsor equity.",
+          "source_refs": [
+            "envision-txsb-2023"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Legacy first-lien term lenders (~$5.7B pre-drop-down pool)",
+      "moving_party": "Borrower, sponsor KKR, and participating AmSurg drop-down lenders (PIMCO, Centerbridge, HPS, Angelo Gordon)",
+      "protection_summary": "First-lien collateral coverage over Envision's profitable AmSurg surgery-center operating division.",
+      "protection_basis": "2018 First Lien Credit Agreement negative covenants and collateral grant.",
+      "holder_exposure": "Entire $2.5B+ operating business unit (not merely trademarks) leaves the collateral pool via stacked general and builder baskets.",
+      "mover_optionality": "Aggregate retained-earnings Builder capacity with General, Joint-Venture, and Similar-Business baskets to fund an Unrestricted Subsidiary designation.",
+      "who": {
+        "value": "coalition",
+        "detail": "Borrower board designation paired with participating private-credit drop-down syndicate.",
+        "source_refs": [
+          "envision-txsb-2023"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Executed using accrued non-default basket capacity without excluded-lender consent.",
+        "source_refs": [
+          "envision-txsb-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Standard basket-accumulation rule permitted combining multiple Section 7.02 investment baskets.",
+        "source_refs": [
+          "envision-8k-2018",
+          "envision-txsb-2023"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Announced upon April 29, 2022 closing.",
+        "source_refs": [
+          "envision-txsb-2023"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Cemented in the October 11, 2023 Chapter 11 confirmation splitting AmSurg from Envision.",
+        "source_refs": [
+          "envision-txsb-2023"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Removed crown-jewel operating subsidiary from legacy 1L collateral pool.",
+        "source_refs": [
+          "envision-txsb-2023"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Blocking trademark transfers alone ('J.Crew blocker') fails to protect lenders if the borrower can stack Builder, General, and Similar-Business investment baskets to move an entire operating subsidiary into an Unrestricted Subsidiary."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "envision-txsb-2023",
+      "locator": "2018 First Lien Credit Agreement Multi-Basket Unrestricted-Subsidiary Designation (Reviewed Record Summary)",
+      "text": "By aggregating retained-earnings Cumulative Credit ('Builder') basket capacity with General Investment, Similar-Business, and dedicated Unrestricted-Subsidiary baskets (~$2.5 billion combined), Envision designated its AmSurg ambulatory-surgery subsidiary as an Unrestricted Subsidiary in April 2022, triggering automatic guarantee and lien releases and enabling ~$2.45B-$2.65B of structural-senior AmSurg 1L/2L debt.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Envision proved that an IP-only J.Crew blocker is half a patch: durable collateral protection requires both an all-material-assets blocker (LVC-1001@1 L3) and an 'Envision blocker' making a single capped basket the exclusive lane for Unrestricted Subsidiary investments without cross-basket stacking.",
+    "strongest_counterargument": "Envision and participating AmSurg lenders maintained that New York contract law permits combining distinct negative-covenant baskets unless the agreement contains an express exclusivity clause.",
+    "response": "Rather than litigating multi-basket stacking to final judgment, holdout Remainco lenders accepted a Chapter 11 split ceding AmSurg to the drop-down lenders, while institutional lenders immediately added 'exclusive basket / no stacking' Envision blockers to new credit agreements.",
+    "outcome": "unresolved",
+    "source_refs": [
+      "envision-8k-2018",
+      "envision-txsb-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "New York leveraged loan covenants and Southern District of Texas Chapter 11 restructuring (2018-2023).",
+    "reviewed_sources": [
+      {
+        "id": "envision-8k-2018",
+        "kind": "filing",
+        "title": "Envision Healthcare Corporation Form 8-K Reporting Oct. 11, 2018 First Lien Credit Agreement ($5.45B Term Loan)",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 8-K (Oct. 11, 2018, Acc. No. 0001193125-18-297466)",
+        "pin_cite": "Item 1.01 Senior Secured First Lien Term Loan & Revolving Credit Facilities with Credit Suisse AG",
+        "url": "https://www.sec.gov/Archives/edgar/data/1678531/000119312518297466/d637722d8k.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Filed October 11, 2018",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "envision-txsb-2023",
+        "kind": "docket",
+        "title": "In re Envision Healthcare Corporation, Chapter 11 Case Record",
+        "publisher": "U.S. Bankruptcy Court for the Southern District of Texas",
+        "citation": "Case No. 23-90342-CML (Bankr. S.D. Tex. May 15–Oct. 11, 2023)",
+        "pin_cite": "2022 AmSurg Unrestricted Subsidiary Drop-Down, $2.6B Silo Debt & Oct. 11, 2023 Bifurcated Plan Confirmation",
+        "url": "https://www.govinfo.gov/app/details/USCOURTS-txsb-4_23-bk-90342",
+        "retrieved_date": "2026-12-22",
+        "version": "Confirmed October 11, 2023",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Unfiled private post-LBO conformed 2018 First Lien Credit Agreement schedules."
+    ],
+    "non_claims": [
+      "Because Envision went private in KKR's October 2018 LBO, the full text of the 2018 Credit Agreement was not filed as a public SEC exhibit; mechanics reflect the October 11, 2018 Form 8-K and the public May-October 2023 Chapter 11 restructuring record."
+    ]
+  },
+  "detection_prompt": "Check two things together: (1) whether the asset-transfer blocker covers all Material Assets (including operating subsidiary equity, not just IP), and (2) whether Investments in Unrestricted Subsidiaries are confined exclusively to one fixed-dollar basket with Builder and General basket stacking prohibited.",
+  "related_advisories": [
+    "LVE-2026-0006",
+    "LVE-2026-0024",
+    "LVE-2026-0039",
+    "LVE-2026-0040"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

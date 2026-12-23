@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0040",
+  "revision": 1,
+  "pin": "LVE-2026-0040@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0040",
+  "json_url": "https://lve.litil.ai/LVE-2026-0040.json",
+  "legacy_aliases": [],
+  "title": "The DISH / EchoStar Spectrum & 3M-Subscriber Drop-Down",
+  "historical_tag": "(DISH / EchoStar, 2024)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1001@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "DISH DBS Corporation 5.25% due 2026 & 5.75% due 2028 Secured Notes Indenture (Nov. 26, 2021) & Jan. 10, 2024 EchoStar Asset Transfers",
+  "proposition": "Ten days after closing its re-merger with DISH, EchoStar invoked self-determined 'Wireless Business' dividend carve-outs (Sections 4.07(b)(19) and 4.10(6)) and Unrestricted Subsidiary designations to sweep >$9 billion of wireless spectrum, 3 million DISH TV subscribers, and a $4.7 billion intercompany loan receivable out of DISH Network and DISH DBS creditor silos without bondholder consent.",
+  "mechanics": [
+    "DISH DBS's November 26, 2021 Secured Indenture ($5.25 billion of 5.25% and 5.75% Notes) contained bespoke Restricted Payment (§ 4.07(b)(19)) and Asset Sale (§ 4.10(6)) carve-outs permitting distributions to DISH Network of any property 'primarily used, or intended for primary use, in connection with the Wireless Business, as determined in good faith by the Company,' alongside Unrestricted Subsidiary designation rules.",
+    "On January 10, 2024, EchoStar executed a simultaneous triple siphon: (1) moving AWS-4, H-Block, CBRS, C-Band, and mmWave spectrum licenses into EchoStar Wireless Holding L.L.C., (2) transferring ~3 million DISH TV satellite subscribers into DISH DBS Unrestricted Subsidiaries, and (3) assigning DISH DBS's $4.7 billion intercompany loan receivable up to an EchoStar Unrestricted Subsidiary (later raising ~$5.2 billion+ of new spectrum-backed notes and exchanging $4.68 billion of DISH Network convertibles in November 2024).",
+    "Indenture Trustee U.S. Bank Trust Company sued on April 26, 2024 (removed to S.D.N.Y. as No. 1:24-cv-03646-JGLC); on August 21, 2025, Judge Jessica Clarke denied EchoStar/DISH's motion to dismiss the core indenture-breach and Colorado Uniform Fraudulent Transfer Act claims."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "dish-echostar-triple-silo-dropdown",
+        "mode": "contract",
+        "class_pin": "LVC-1001@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "EchoStar sweeps >$9B spectrum, 3M subscribers, and $4.7B loan receivable out of DISH silos in one day",
+        "premise": "2021 DISH DBS Secured Indenture grants an uncapped § 4.07(b)(19) dividend carve-out for 'Wireless Business' property 'as determined in good faith by the Company' plus Unrestricted Subsidiary capacity.",
+        "source_refs": [
+          "echostar-8k-2024",
+          "dish-dbs-10q-2024"
+        ],
+        "record_outcome": "Executed Jan. 10, 2024; bondholders blocked DIRECTV's $1.57B-haircut exchange, and S.D.N.Y. denied dismissal of indenture & CUFTA claims on Aug. 21, 2025.",
+        "steps": [
+          {
+            "id": "jan-2024-triple-siphon",
+            "actor": "EchoStar, DISH Network & DISH DBS",
+            "clause_gate": "Indenture §§ 4.07(b)(19), 4.10(6) & 4.17",
+            "move": "Moves >$9B wireless spectrum to EchoStar Wireless Holding, ~3M satellite subscribers to DISH DBS Unrestricted Subs, and DISH DBS's $4.7B intercompany receivable to an EchoStar Unrestricted Sub.",
+            "effect": "Empties key assets out of DISH Network and DISH DBS bondholder perimeters for $0 cash consideration.",
+            "source_refs": [
+              "echostar-8k-2024"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Blocking direct IP transfers to Unrestricted Subsidiaries (L1) neither stops upstream parent dividends under § 4.07(b)(19) nor covers subscriber contracts and intercompany loan receivables.",
+                "L2": "Blocking non-guarantor IP conduits (L2) still leaves non-IP operating assets, spectrum, and intercompany receivables exposed."
+              },
+              "how_stopped": "LVC-1001@1 L3 extends the overriding transfer prohibition across all Material Assets (explicitly overriding every Restricted Payment, Investment, and Asset Sale carve-out) and locks it behind each-affected-holder consent."
+            }
+          },
+          {
+            "id": "spectrum-backed-debt-and-coercive-offers",
+            "actor": "EchoStar Silos",
+            "clause_gate": "Unencumbered Spectrum Collateral Silo",
+            "move": "Attempts a $1.00 DIRECTV sale conditioned on a $1.57B DISH DBS bond haircut (rejected by holders), then raises ~$5.2B+ new spectrum debt and exchanges $4.68B DISH convertibles.",
+            "effect": "Monetizes dropped-down spectrum ahead of legacy DISH bondholders.",
+            "source_refs": [
+              "dish-dbs-10q-2024"
+            ]
+          },
+          {
+            "id": "sdny-sustains-indenture-and-cufta-claims",
+            "actor": "U.S. District Court S.D.N.Y. (Clarke, J.)",
+            "clause_gate": "No. 1:24-cv-03646 (ECF No. 98, Aug. 21, 2025)",
+            "move": "Denies dismissal of Trustee U.S. Bank's core breach-of-indenture and Colorado Uniform Fraudulent Transfer Act claims.",
+            "effect": "Preserves bondholder clawback and damages litigation against the transferee silos.",
+            "source_refs": [
+              "dish-dbs-10q-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Assets remaining inside DISH DBS Restricted Group",
+          "before_label": "Pre-Jan. 10, 2024 perimeter",
+          "after_label": "Jan. 10, 2024 triple drop-down",
+          "closed_label": "L3 all-material-asset override",
+          "rows": [
+            {
+              "label": "Subscriber & $4.7B receivable backing",
+              "before_text": "All DBS subscribers + $4.7B receivable",
+              "after_text": "3M subscribers & $4.7B receivable removed",
+              "closed_text": "100% retained unless fair cash paid in",
+              "before_weight": 100,
+              "after_weight": 25,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects EchoStar's January 11, 2024 Form 8-K and S.D.N.Y.'s August 21, 2025 Opinion & Order (No. 1:24-cv-03646).",
+          "source_refs": [
+            "echostar-8k-2024",
+            "dish-dbs-10q-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2021-11-26"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2021-11-26"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-01-10"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-01-11"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2024-04-26"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2025-08-21"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "S.D.N.Y. denied motion to dismiss breach-of-indenture and fraudulent-transfer claims on Aug. 21, 2025; open in indentures with subjective business-line dividend carve-outs"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-11-26"
+          },
+          "description": "DISH DBS issued $5.25B of 5.25% and 5.75% Senior Secured Notes under an Indenture containing §§ 4.07(b)(19) and 4.10(6) 'Wireless Business' dividend/disposition carve-outs.",
+          "source_refs": [
+            "echostar-8k-2024",
+            "dish-dbs-10q-2024"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-01-10"
+          },
+          "description": "EchoStar swept wireless spectrum bands, ~3M DISH TV subscribers, and DISH DBS's $4.7B intercompany receivable into unrestricted / parent silos (disclosed Jan. 11, 2024).",
+          "source_refs": [
+            "echostar-8k-2024"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-04-26"
+          },
+          "description": "Trustee U.S. Bank sued DISH DBS and EchoStar affiliates (removed to S.D.N.Y. No. 1:24-cv-03646-JGLC); bondholders later rejected DIRECTV's Sept. 2024 $1.00/$1.57B-haircut exchange.",
+          "source_refs": [
+            "dish-dbs-10q-2024"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-08-21"
+          },
+          "description": "Judge Clarke (S.D.N.Y. ECF No. 98) denied dismissal of core breach-of-indenture and Colorado Uniform Fraudulent Transfer Act claims.",
+          "source_refs": [
+            "dish-dbs-10q-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "DISH DBS Secured & Unsecured Noteholders ($2.5B 5.75% Secured Notes, $2.75B 5.25% Secured Notes, $2.0B 7.75% Notes)",
+      "moving_party": "Parent EchoStar Corporation (controlled by Charles Ergen) and unrestricted subsidiary silos",
+      "protection_summary": "Restricted-group asset perimeter retaining satellite subscribers and the $4.7B upstream loan receivable backing DISH DBS notes.",
+      "protection_basis": "2021 Secured Indenture Sections 4.07, 4.10, 4.17, 5.01, and 9.02(a).",
+      "holder_exposure": "Core subscriber cash flows, >$9B spectrum licenses, and a $4.7B intercompany receivable exit the issuer perimeter for $0 consideration, followed by a coercive $1.57B haircut exchange attempt.",
+      "mover_optionality": "Self-certify multi-billion-dollar intercompany receivables as 'intended for primary use in connection with the Wireless Business' under § 4.07(b)(19) while dropping 3M subscribers into Unrestricted Subsidiaries.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executed by EchoStar/DISH boards across wholly owned corporate silos without bondholder vote.",
+        "source_refs": [
+          "echostar-8k-2024"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Section 4.07(b)(19) turned on unilateral 'good faith' company determination with no dollar cap.",
+        "source_refs": [
+          "echostar-8k-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Uncapped business-line dividend exception in §§ 4.07(b)(19) and 4.10(6) plus Unrestricted Subsidiary baskets.",
+        "source_refs": [
+          "echostar-8k-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Announced after execution in January 11, 2024 Form 8-K.",
+        "source_refs": [
+          "echostar-8k-2024"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Breach-of-indenture and CUFTA fraudulent-transfer claims survived dismissal in S.D.N.Y. on Aug. 21, 2025.",
+        "source_refs": [
+          "dish-dbs-10q-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Siphoned $4.7B receivable, 3M subscribers, and >$9B spectrum outside legacy bondholder recourse.",
+        "source_refs": [
+          "echostar-8k-2024",
+          "dish-dbs-10q-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Granting an issuer an uncapped dividend carve-out for assets 'intended for primary use' in an affiliate business line, as determined by the issuer itself, can empty billions in intercompany receivables and operating assets out of a restricted bond group."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "echostar-8k-2024",
+      "locator": "DISH DBS Nov. 26, 2021 Secured Indenture § 4.07(b)(19) · 'Wireless Business' Dividend Carve-Out",
+      "text": "Section 4.07(b)(19): any dividend or distribution to DISH Network to the extent such dividend or distribution consists of any property owned by the Company or any of its Subsidiaries on the date hereof that is primarily used, or intended for primary use, in connection with the Wireless Business, as determined in good faith by the Company or such Subsidiary, including, without limitation, the property listed on Schedule 1 to the Security Agreement.",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "DISH / EchoStar illustrates how bespoke 'intended for primary use' affiliate carve-outs and Unrestricted Subsidiary baskets can be combined across a multi-entity holding structure to move spectrum, intercompany loans, and millions of subscribers simultaneously, and why state fraudulent-transfer statutes remain a real backstop when zero consideration returns to an indebted subsidiary.",
+    "strongest_counterargument": "DISH and EchoStar argued the November 2021 offering memorandum openly warned bondholders that the $4.7B loan funded DISH Network's 5G wireless buildout and that Section 4.07(b)(19) expressly authorized distributing Wireless Business property upstream.",
+    "response": "S.D.N.Y. held on August 21, 2025 that plaintiffs plausibly pleaded a $4.7B intercompany cash receivable and 3 million pay-TV satellite subscribers fell outside the narrow Wireless Business schedule and plausibly constituted intentional or constructive fraudulent transfers under CUFTA.",
+    "outcome": "mixed",
+    "source_refs": [
+      "echostar-8k-2024",
+      "dish-dbs-10q-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "New York indenture law and Colorado Uniform Fraudulent Transfer Act (S.D.N.Y. 2024-2025).",
+    "reviewed_sources": [
+      {
+        "id": "echostar-8k-2024",
+        "kind": "filing",
+        "title": "EchoStar Corporation / DISH Network / DISH DBS Form 8-K Reporting Jan. 10, 2024 Spectrum, Subscriber & Receivable Transfers",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 8-K (Jan. 11, 2024, Acc. No. 0001104659-24-003089)",
+        "pin_cite": "Transfers to EchoStar Wireless Holding, DISH DBS Issuer LLC & EchoStar Intercompany Receivable Co.",
+        "url": "https://www.sec.gov/Archives/edgar/data/1415404/000110465924003089/tm243082d1_8k.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Filed January 11, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dish-dbs-10q-2024",
+        "kind": "filing",
+        "title": "DISH DBS Corporation Form 10-Q (Q3 2024) & S.D.N.Y. Case No. 1:24-cv-03646-JGLC Record",
+        "publisher": "SEC EDGAR / U.S. District Court S.D.N.Y.",
+        "citation": "Form 10-Q (p. 36) & U.S. Bank Trust Co. v. DISH DBS Corp., No. 1:24-cv-03646 (S.D.N.Y. Aug. 21, 2025)",
+        "pin_cite": "Indenture §§ 4.07(b)(19) & 4.10(6) Disputes, Rejected DIRECTV Haircut & Denial of Motion to Dismiss",
+        "url": "https://www.sec.gov/Archives/edgar/data/1042642/000155837024015693/ddbs-20240930x10q.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Filed November 2024 / Order August 21, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential solvency and spectrum valuation appraisals produced in S.D.N.Y. discovery."
+    ],
+    "non_claims": [
+      "Judge Clarke's August 21, 2025 order denied motions to dismiss core breach-of-indenture and fraudulent-transfer counts at the pleading stage rather than entering a final post-trial judgment."
+    ]
+  },
+  "detection_prompt": "Audit Restricted Payment and Asset Sale exclusions for uncapped 'business line' or 'intended for primary use, as determined by the Company' upstream dividend carve-outs alongside all-material-asset Unrestricted Subsidiary blockers.",
+  "related_advisories": [
+    "LVE-2026-0006",
+    "LVE-2026-0038",
+    "LVE-2026-0039",
+    "LVE-2026-0026"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

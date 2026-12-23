@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1026",
+  "revision": 1,
+  "pin": "LVC-1026@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1026@1",
+  "title": "Majority-controlled statutory conversion shifting fiduciary-liability regime over minority dissent",
+  "domains": [
+    "Corporate Governance"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1009@1",
+    "LVC-1022@1"
+  ],
+  "mechanism": "After Delaware lowered DGCL Section 266's conversion vote from unanimity to a bare majority of voting power, a dual-class controller holding majority voting power with a minority economic stake can convert the corporation to a jurisdiction with narrower fiduciary-liability standards over unaffiliated stockholder opposition under business judgment review when no concrete litigation claim is yet pending.",
+  "detection_focus": "Check the Certificate of Incorporation for supermajority, separate class, or unaffiliated minority-vote protections on statutory conversions under DGCL Section 266, domestications, and reincorporation mergers.",
+  "defeating_conditions": [
+    "Charter provision requiring a majority-of-the-minority vote of unaffiliated stockholders to authorize any statutory conversion or reincorporation merger.",
+    "Independent Special Committee approval, preservation of accrued pre-conversion claims, and charter entrenchment against majority repeal."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Majority-of-the-minority vote on statutory conversions and reincorporations",
+      "requirement": "Require affirmative approval by a majority of unaffiliated minority voting power for any statutory conversion or reincorporation merger.",
+      "criteria": [
+        "Applies to any conversion under DGCL Section 266, domestication, or merger changing the corporation's state of organization.",
+        "Requires a separate affirmative vote of a majority of shares held by stockholders unaffiliated with any controlling stockholder."
+      ],
+      "rider": "Any statutory conversion under Section 266 or reincorporation merger changing the corporation's state of organization shall require the affirmative vote of a majority of the outstanding shares held by unaffiliated minority stockholders.",
+      "residual_risk": "Board timing and proxy framing remain controller-influenced without independent committee negotiation and accrued-claim survival."
+    },
+    "L2": {
+      "title": "Independent Special Committee approval and pre-conversion claim preservation",
+      "requirement": "Extend L1 by requiring an independent Special Committee recommendation and preserving pre-conversion fiduciary claims under prior governing law.",
+      "criteria": [
+        "Applies to any conversion under DGCL Section 266, domestication, or merger changing the corporation's state of organization.",
+        "Requires a separate affirmative vote of a majority of shares held by stockholders unaffiliated with any controlling stockholder.",
+        "Conditions any jurisdiction-shifting conversion on prior recommendation by a wholly independent Special Committee.",
+        "Preserves pre-conversion governing law and forum jurisdiction for any claim arising out of acts or omissions occurring prior to effectiveness."
+      ],
+      "rider": "Any statutory conversion under Section 266 or reincorporation merger changing the corporation's state of organization shall require the affirmative vote of a majority of the outstanding shares held by unaffiliated minority stockholders. Such conversion or reincorporation shall also require prior approval by an independent Special Committee and shall preserve existing governing law and judicial forum for all claims arising from pre-conversion acts or omissions.",
+      "residual_risk": "A dual-class controller could amend the charter first to delete the minority-vote clause unless the protection itself is entrenched."
+    },
+    "L3": {
+      "title": "Anti-bypass charter entrenchment behind unaffiliated minority consent",
+      "requirement": "Extend L2 by locking the conversion safeguard itself behind the same unaffiliated minority stockholder vote.",
+      "criteria": [
+        "Applies to any conversion under DGCL Section 266, domestication, or merger changing the corporation's state of organization.",
+        "Requires a separate affirmative vote of a majority of shares held by stockholders unaffiliated with any controlling stockholder.",
+        "Conditions any jurisdiction-shifting conversion on prior recommendation by a wholly independent Special Committee.",
+        "Preserves pre-conversion governing law and forum jurisdiction for any claim arising out of acts or omissions occurring prior to effectiveness.",
+        "Prohibits amending, repealing, or bypassing the conversion safeguard by charter amendment or merger without the same unaffiliated minority stockholder vote."
+      ],
+      "rider": "Any statutory conversion under Section 266 or reincorporation merger changing the corporation's state of organization shall require the affirmative vote of a majority of the outstanding shares held by unaffiliated minority stockholders. Such conversion or reincorporation shall also require prior approval by an independent Special Committee and shall preserve existing governing law and judicial forum for all claims arising from pre-conversion acts or omissions. No charter amendment, merger, or other corporate action may amend, repeal, or bypass this unaffiliated minority conversion vote and claim-preservation rule without the same affirmative vote of unaffiliated minority stockholders.",
+      "residual_risk": "Unaffiliated stockholders remain free to approve a value-enhancing reincorporation on full disclosure."
+    }
+  }
+}

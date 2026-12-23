@@ -85,8 +85,8 @@ const clsDir = path.join(ROOT, "classes");
 const advJsonFiles = fs.readdirSync(advDir).filter((f) => f.endsWith(".json"));
 const clsJsonFiles = fs.readdirSync(clsDir).filter((f) => f.endsWith(".json"));
 
-assert.equal(advJsonFiles.length, 30, "Expected 30 active advisory JSON files");
-assert.equal(clsJsonFiles.length, 25, "Expected 25 class JSON files");
+assert.equal(advJsonFiles.length, 50, "Expected 50 active advisory JSON files");
+assert.equal(clsJsonFiles.length, 29, "Expected 29 class JSON files");
 
 for (const file of advJsonFiles) {
   const rec = JSON.parse(fs.readFileSync(path.join(advDir, file), "utf-8"));
@@ -134,5 +134,5 @@ for (const mdPath of mdFiles) {
 }
 
 console.log(
-  `LVE catalog validation passed: ${advJsonFiles.length} advisories (30/30 with Mermaid visual PoCs), ${clsJsonFiles.length} classes, ${mdFiles.length} Markdown documents.`,
+  `LVE catalog validation passed: ${advJsonFiles.length} advisories (50/50 with Mermaid visual PoCs), ${clsJsonFiles.length} classes, ${mdFiles.length} Markdown documents.`,
 );

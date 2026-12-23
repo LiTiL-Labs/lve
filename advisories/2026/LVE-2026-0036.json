@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0036",
+  "revision": 1,
+  "pin": "LVE-2026-0036@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0036",
+  "json_url": "https://lve.litil.ai/LVE-2026-0036.json",
+  "legacy_aliases": [],
+  "title": "The TPC Group 67% Supermajority Priming Notes",
+  "historical_tag": "(TPC Group, 2022)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1003@1",
+    "LVC-1014@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "TPC Group Inc. 10.50% Senior Secured Notes due 2024 Indenture (Aug. 2, 2019) & 10.875% Super-Priority Notes Supplemental Indenture (Feb. 2, 2021 / Apr. 2022)",
+  "proposition": "Because TPC Group's 2019 Indenture allowed a 66-2/3% supermajority under Section 9.02(e) to release all collateral and amend the Intercreditor Agreement while limiting unanimous Section 9.02(d)(10) protection to 'application of proceeds of Collateral,' a >67% bondholder coalition lawfully subordinated excluded noteholders behind $204.5 million of new super-priority notes.",
+  "mechanics": [
+    "TPC Group issued $930 million of 10.50% Senior Secured Notes due 2024 under an August 2, 2019 Indenture: Section 9.02(d)(10) required each affected holder's consent to change provisions 'dealing with the application of proceeds of Collateral,' while Section 9.02(e) let a 66-2/3% supermajority release all or substantially all Collateral or modify the Intercreditor Agreement adversely.",
+    "In February 2021 and April 2022, an ad hoc group holding >67% of the 2019 Notes executed a Supplemental Indenture and Intercreditor amendment subordinating the $930 million 2019 Notes behind $204.5 million ($153 million + $51.5 million) of new 10.875% Super-Priority Notes (offered only to the majority coalition and later rolled up in TPC's June 2022 Chapter 11 DIP).",
+    "On July 6, 2022 (In re TPC Group Inc., 2022 WL 2498751), Judge Craig Goldblatt granted summary judgment upholding the uptier: reading the greater power in Section 9.02(e) (66-2/3% can release 100% of collateral) alongside Section 9.02(d)(10), he held Section 9.02(d)(10) governs only the Trustee's intra-series ratable distribution under Section 6.10(a), not senior lien subordination."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "tpc-group-67pct-intercreditor-priming",
+        "mode": "contract",
+        "class_pin": "LVC-1003@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "67%+ noteholder coalition uses § 9.02(e) intercreditor amendment power to subordinate $930M notes behind $204.5M super-priority notes",
+        "premise": "2019 Indenture puts 'application of proceeds of Collateral' in 100% § 9.02(d)(10) while putting collateral release and adverse Intercreditor changes in 66-2/3% § 9.02(e).",
+        "source_refs": [
+          "tpc-bankr-2022",
+          "tpc-stay-2022"
+        ],
+        "record_outcome": "Upheld on summary judgment by Judge Goldblatt (2022 WL 2498751, Bankr. D. Del. July 6, 2022); stays denied.",
+        "steps": [
+          {
+            "id": "coalition-crosses-66-67-threshold",
+            "actor": "Ad Hoc Noteholder Group (>67%)",
+            "clause_gate": "Section 9.02(e) (66-2/3% Supermajority)",
+            "move": "Assembles >67% of the $930M 10.50% Notes and executes a Feb. 2, 2021 Supplemental Indenture and Intercreditor amendment.",
+            "effect": "Crosses the 66-2/3% threshold for adverse Intercreditor modifications without soliciting the ~10% minority.",
+            "source_refs": [
+              "tpc-bankr-2022"
+            ]
+          },
+          {
+            "id": "super-priority-notes-issuance",
+            "actor": "TPC Group & >67% Majority Coalition",
+            "clause_gate": "2021/2022 Super-Priority Indenture",
+            "move": "Issues $204.5M ($153M Feb. 2021 + $51.5M Apr. 2022) of new 10.875% Super-Priority Notes solely to participating holders, priming all $930M 2019 Notes.",
+            "effect": "Excluded minority holders are subordinated behind $204.5M of new notes and subsequent Chapter 11 DIP roll-up.",
+            "source_refs": [
+              "tpc-bankr-2022"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "LVC-1003@1 L1 expressly places any amendment or intercreditor agreement subordinating the Liens or right of payment of the Notes on the 100% affected-holder sacred-rights list and carves subordination out of the 66-2/3% collateral-release clause."
+            }
+          },
+          {
+            "id": "bankruptcy-court-upholds-hierarchy",
+            "actor": "U.S. Bankruptcy Court (Goldblatt, J.)",
+            "clause_gate": "§ 9.02(e) Greater-Includes-Lesser Reading",
+            "move": "Holds § 9.02(d)(10) protects only § 6.10(a) ratable intra-class payouts while § 9.02(e)'s 66-2/3% power to release all collateral includes the lesser power to subordinate liens.",
+            "effect": "Grants summary judgment upholding the $204.5M priming notes and DIP roll-up.",
+            "source_refs": [
+              "tpc-bankr-2022",
+              "tpc-stay-2022"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Consent threshold required to subordinate 1st-lien notes",
+          "before_label": "Assumed § 9.02(d)(10) rule",
+          "after_label": "TPC § 9.02(e) ruling",
+          "closed_label": "Explicit L1 anti-subordination clause",
+          "rows": [
+            {
+              "label": "Required noteholder vote to prime liens",
+              "before_text": "100% of affected holders assumed",
+              "after_text": "66.67% sufficed (>67% coalition upheld)",
+              "closed_text": "100% of each affected holder required",
+              "before_weight": 100,
+              "after_weight": 67,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects Judge Craig Goldblatt's July 6, 2022 summary-judgment ruling in In re TPC Group Inc. (2022 WL 2498751).",
+          "source_refs": [
+            "tpc-bankr-2022"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2019-08-02"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2019-08-02"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2021-02-02"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2021-02-02"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2022-06-01"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2022-07-06"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Upheld on summary judgment in Bankr. D. Del.; remains open in indentures omitting an express anti-subordination sacred right"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-08-02"
+          },
+          "description": "TPC Group issued $930M of 10.50% Senior Secured Notes due 2024 under an Indenture pairing § 9.02(d)(10) proceeds-application sacred rights with § 9.02(e)'s 66-2/3% collateral-release tier.",
+          "source_refs": [
+            "tpc-bankr-2022",
+            "tpc-stay-2022"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-02-02"
+          },
+          "description": "A >67% noteholder majority amended the Indenture and Intercreditor Agreement to issue $153M of super-priority 10.875% notes (upsized by $51.5M to $204.5M in April 2022).",
+          "source_refs": [
+            "tpc-bankr-2022"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-06-01"
+          },
+          "description": "TPC filed Chapter 11 (Case No. 22-10493-CTG) and excluded ~10% holders Bayside and Cerberus filed Adv. Pro. No. 22-50372-CTG.",
+          "source_refs": [
+            "tpc-bankr-2022"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-07-06"
+          },
+          "description": "Judge Goldblatt upheld the $204.5M super-priority priming on summary judgment; Bankr. D. Del. (July 11) and D. Del. (July 26) denied stays pending appeal.",
+          "source_refs": [
+            "tpc-bankr-2022",
+            "tpc-stay-2022"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Excluded minority 10.50% first-lien noteholders (Bayside & Cerberus, ~10% / ~$93M)",
+      "moving_party": "Issuer TPC Group and >67% Ad Hoc Noteholder Group",
+      "protection_summary": "Unanimous affected-holder protection under Section 9.02(d)(10) over collateral proceeds application.",
+      "protection_basis": "2019 Indenture Sections 6.10(a), 9.02(d)(10), and 9.02(e).",
+      "holder_exposure": "Subordinated behind $204.5M of new 10.875% super-priority notes and a Chapter 11 DIP roll-up without being offered participation.",
+      "mover_optionality": "Use a 66-2/3% supermajority under Section 9.02(e) to amend the Intercreditor Agreement and layer new super-priority notes ahead of the entire $930M series.",
+      "who": {
+        "value": "coalition",
+        "detail": ">67% supermajority of 2019 Notes plus issuer.",
+        "source_refs": [
+          "tpc-bankr-2022"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Required ≥66-2/3% principal consent under Section 9.02(e).",
+        "source_refs": [
+          "tpc-bankr-2022"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 9.02(e) authorized 66-2/3% adverse Intercreditor modifications and full collateral release.",
+        "source_refs": [
+          "tpc-bankr-2022"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Executed privately with the >67% majority without a pro-rata offer to minority holders.",
+        "source_refs": [
+          "tpc-bankr-2022"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Summary judgment entered for TPC and majority holders; stays denied July 2022.",
+        "source_refs": [
+          "tpc-bankr-2022",
+          "tpc-stay-2022"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Demoted $930M 10.50% Notes behind $204.5M of priming notes and DIP roll-up.",
+        "source_refs": [
+          "tpc-bankr-2022"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Under TPC Group, an indenture sacred right protecting 'application of proceeds of Collateral' guards only intra-class pro-rata sharing among existing notes and does not block a 66-2/3% collateral-release majority from subordinating the entire series behind new super-priority debt."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "tpc-bankr-2022",
+      "locator": "2019 Indenture § 9.02(d)(10) vs. § 9.02(e) (Quoted in D.I. 72, Bankr. D. Del. July 6, 2022)",
+      "text": "§ 9.02(d)(10) [100% affected-holder tier]: \"make any change in the provisions in the Intercreditor Agreement or this Indenture dealing with the application of proceeds of Collateral that would adversely affect the Holders.\"\n§ 9.02(e) [66-2/3% supermajority tier]: \"Any amendment to, or waiver of, the provisions of this Indenture, any Security Document... that has the effect of releasing all or substantially all of the Collateral... or otherwise modifies the Intercreditor Agreement... in any manner adverse in any material respect to the Holders [requires 66-2/3% consent].\"",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "TPC Group proved that standard high-yield bond boilerplate protecting 'application of proceeds of Collateral' does not operate as an anti-subordination clause when a 66-2/3% tier governs collateral releases and adverse intercreditor edits: anti-priming protection must name lien and payment subordination explicitly.",
+    "strongest_counterargument": "Bayside and Cerberus argued placing $204.5 million of new 10.875% notes ahead of the 2019 Notes in the Intercreditor waterfall directly changed 'the application of proceeds of Collateral' to their detriment under Section 9.02(d)(10).",
+    "response": "Judge Goldblatt reasoned that under New York law the greater power in Section 9.02(e) (66-2/3% can release all collateral completely) includes the lesser power to subordinate liens, confining Section 9.02(d)(10) to ratable intra-class distribution among 10.50% holders.",
+    "outcome": "upheld",
+    "source_refs": [
+      "tpc-bankr-2022",
+      "tpc-stay-2022"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "New York high-yield indenture law adjudicated in Delaware Chapter 11 proceedings (July 2022).",
+    "reviewed_sources": [
+      {
+        "id": "tpc-bankr-2022",
+        "kind": "opinion",
+        "title": "Bayside Capital Inc. v. TPC Group Inc. (In re TPC Group Inc.), Memorandum Opinion",
+        "publisher": "U.S. Bankruptcy Court for the District of Delaware",
+        "citation": "Adv. Pro. No. 22-50372-CTG, 2022 WL 2498751 (Bankr. D. Del. July 6, 2022)",
+        "pin_cite": "Construction of Indenture Sections 6.10(a), 9.02(d)(10) & 9.02(e) Upholding $204.5M Super-Priority Notes",
+        "url": "https://www.deb.uscourts.gov/sites/deb/files/opinions/20220706-tpc-bayside_0.pdf",
+        "retrieved_date": "2026-12-22",
+        "version": "Memorandum Opinion D.I. 72 (July 6, 2022)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "tpc-stay-2022",
+        "kind": "opinion",
+        "title": "Bayside Capital Inc. v. TPC Group Inc. (In re TPC Group Inc.), Opinion Denying Stay Pending Appeal",
+        "publisher": "U.S. Bankruptcy Court for the District of Delaware",
+        "citation": "Adv. Pro. No. 22-50372-CTG, 2022 WL 2657454 (Bankr. D. Del. July 11, 2022)",
+        "pin_cite": "Analysis of Syndicated Indenture Anti-Subordination Express Sacred Rights vs. Custom",
+        "url": "https://www.deb.uscourts.gov/sites/deb/files/opinions/20220711-tpc-bayside_0.pdf",
+        "retrieved_date": "2026-12-22",
+        "version": "Memorandum Opinion D.I. 87 (July 11, 2022)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Judge Goldblatt first held that the Indenture's Section 6.06 no-action clause did not bar minority holders from suing to enforce Section 9.02(d) individual sacred rights, before ruling against them on the merits of Section 9.02(d)(10) vs. Section 9.02(e)."
+    ]
+  },
+  "detection_prompt": "Compare the 100% affected-holder sacred-rights list against the 66-2/3% collateral-release tier in Section 9.02: if 66-2/3% can amend the Intercreditor Agreement and Section 9.02(d) mentions only 'application of proceeds' without explicitly naming lien and payment subordination, priming remains open at 66-2/3%.",
+  "related_advisories": [
+    "LVE-2026-0009",
+    "LVE-2026-0008",
+    "LVE-2026-0016",
+    "LVE-2026-0017"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

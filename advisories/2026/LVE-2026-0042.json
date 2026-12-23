@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0042",
+  "revision": 1,
+  "pin": "LVE-2026-0042@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0042",
+  "json_url": "https://lve.litil.ai/LVE-2026-0042.json",
+  "legacy_aliases": [],
+  "title": "The Momentive Bankruptcy Make-Whole Wipeout",
+  "historical_tag": "(Momentive, 2017)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1024@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Momentive Performance Materials Inc. 8.875% First-Priority Secured Notes Indenture (Oct. 25, 2012) & 10.00% 1.5-Lien Notes Indenture (May 25, 2012)",
+  "proposition": "Because Section 6.02 automatically accelerated principal, 'premium, if any,' and interest upon a bankruptcy filing without expressly declaring the Applicable Premium triggered, the Second Circuit held that Momentive's Chapter 11 filing matured $1.35 billion of high-coupon notes automatically, turning post-petition retirement into a par maturity payment rather than an 'optional redemption' and wiping out ~$200 million in make-whole premiums.",
+  "mechanics": [
+    "Momentive issued $1.1 billion of 8.875% First-Lien Notes (Oct. 25, 2012) and $250 million of 10.00% 1.5-Lien Notes (May 25, 2012); Section 3.01 and Exhibit A Paragraph 5 required payment of the Applicable Premium if Momentive redeemed the Notes 'at its option' prior to October 15, 2015.",
+    "When Apollo-backed Momentive filed Chapter 11 on April 13, 2014 (18 months before the October 15, 2015 call date), Section 6.02 automatically declared 'the principal of, premium, if any, and interest on all the Notes' immediately due and payable ipso facto, and Momentive retired the notes via replacement cramdown notes excluding the ~$200 million Applicable Premium.",
+    "On October 20, 2017 (Matter of MPM Silicones, L.L.C., 874 F.3d 787), the Second Circuit affirmed denial of the ~$200 million make-whole: automatic bankruptcy acceleration advanced maturity to the petition date by contract, post-maturity payment is never a pre-maturity 'redemption,' bankruptcy repayment is mandatory rather than 'at MPM's option,' 'premium, if any' creates no new entitlement, and the automatic stay barred bondholders from rescinding acceleration."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "momentive-section-602-make-whole-wipeout",
+        "mode": "contract",
+        "class_pin": "LVC-1024@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Automatic § 6.02 bankruptcy acceleration matures $1.35B notes early and wipes out ~$200M Applicable Premium",
+        "premise": "Exhibit A ¶ 5 triggers the Applicable Premium on 'Optional Redemption' before Oct. 15, 2015, while § 6.02 accelerates 'principal of, premium, if any, and interest' automatically on bankruptcy.",
+        "source_refs": [
+          "momentive-1l-indenture-2012",
+          "momentive-2cir-2017"
+        ],
+        "record_outcome": "Second Circuit affirmed 3-0 (874 F.3d 787, Oct. 20, 2017) that $0 of the ~$200M make-whole was owed.",
+        "steps": [
+          {
+            "id": "petition-triggers-ipso-facto-maturity",
+            "actor": "Momentive Performance Materials",
+            "clause_gate": "Section 6.01(f)-(g) & Section 6.02",
+            "move": "Files Chapter 11 on April 13, 2014 (18 months before the Oct. 15, 2015 par/step-down call date), triggering automatic § 6.02 acceleration of $1.35B 1L/1.5L notes.",
+            "effect": "Advances contractual maturity of the 8.875% and 10.00% notes to the petition date.",
+            "source_refs": [
+              "momentive-1l-indenture-2012",
+              "momentive-2cir-2017"
+            ]
+          },
+          {
+            "id": "post-maturity-repayment-skips-paragraph-5",
+            "actor": "Momentive Chapter 11 Plan",
+            "clause_gate": "Exhibit A ¶ 5 ('Optional Redemption') & Automatic Stay",
+            "move": "Satisfies the accelerated notes post-petition without paying the ~$200M Applicable Premium; automatic stay blocks trustees from rescinding § 6.02 acceleration.",
+            "effect": "'Premium, if any' in § 6.02 evaluates to $0 because post-maturity satisfaction is not an optional pre-maturity redemption.",
+            "source_refs": [
+              "momentive-2cir-2017"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "LVC-1024@1 L1 ('Momentive rider') states expressly in Section 6.02 that upon any acceleration, including automatic bankruptcy acceleration, the Applicable Premium becomes immediately due and payable as though the Notes had been optionally redeemed on that date (subject in insolvent estates to 11 U.S.C. § 502(b)(2))."
+            }
+          },
+          {
+            "id": "second-circuit-affirms-zero-make-whole",
+            "actor": "U.S. Court of Appeals (2d Cir.)",
+            "clause_gate": "874 F.3d 787 (Oct. 20, 2017)",
+            "move": "Affirms denial of the entire ~$200M make-whole claim across both the 8.875% 1L and 10.00% 1.5L Notes.",
+            "effect": "Noteholders lose ~$200M in call protection (receiving only market-rate cramdown remand).",
+            "source_refs": [
+              "momentive-2cir-2017"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Make-whole Applicable Premium recovery on $1.35B notes",
+          "before_label": "Pre-Oct. 2015 out-of-court call",
+          "after_label": "Ch. 11 § 6.02 acceleration",
+          "closed_label": "Explicit L1 Momentive rider (solvent estate)",
+          "rows": [
+            {
+              "label": "Applicable Premium paid to bondholders",
+              "before_text": "~$200M+ make-whole required",
+              "after_text": "$0 paid (affirmed 874 F.3d 787)",
+              "closed_text": "Contractually triggered upon acceleration",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects the Second Circuit's October 20, 2017 ruling in Matter of MPM Silicones, L.L.C., 874 F.3d 787.",
+          "source_refs": [
+            "momentive-2cir-2017"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2012-10-25"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2012-11-16"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2014-04-13"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2014-04-13"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2014-05-09"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2017-10-20"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Controlling Second Circuit precedent; open in indentures omitting an explicit Momentive make-whole acceleration rider"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2012-10-25"
+          },
+          "description": "Momentive issued $1.1B of 8.875% 1L Notes (alongside $250M of 10.00% 1.5L Notes issued May 25, 2012) with Paragraph 5 Optional Redemption and § 6.02 ipso facto acceleration.",
+          "source_refs": [
+            "momentive-1l-indenture-2012"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2014-04-13"
+          },
+          "description": "Momentive filed Chapter 11 in Bankr. S.D.N.Y. 18 months before the Oct. 15, 2015 call date, triggering § 6.02 automatic acceleration and denying ~$200M in Applicable Premium.",
+          "source_refs": [
+            "momentive-2cir-2017"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-10-20"
+          },
+          "description": "Second Circuit (874 F.3d 787) affirmed denial of the ~$200M make-whole while remanding the cramdown interest rate (cert. denied, 138 S. Ct. 2653, June 18, 2018).",
+          "source_refs": [
+            "momentive-2cir-2017"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "First-lien ($1.1B 8.875%) and 1.5-lien ($250M 10.00%) secured noteholders",
+      "moving_party": "Chapter 11 debtor Momentive Performance Materials and equity sponsor Apollo",
+      "protection_summary": "Three-year non-call / make-whole yield protection through October 15, 2015.",
+      "protection_basis": "2012 Indentures Section 1.01 ('Applicable Premium'), Section 3.01, Exhibit A Paragraph 5, and Section 6.02.",
+      "holder_exposure": "Debtor retires 8.875% and 10.00% secured bonds 18 months inside the non-call window while paying $0 of ~$200M+ make-whole call protection.",
+      "mover_optionality": "File Chapter 11 to trigger automatic Section 6.02 acceleration, maturing the debt at par so refinancing avoids Paragraph 5 'Optional Redemption.'",
+      "who": {
+        "value": "unilateral",
+        "detail": "Debtor unilaterally files voluntary Chapter 11 petition.",
+        "source_refs": [
+          "momentive-2cir-2017"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Available throughout the pre-October 15, 2015 make-whole call-protection window.",
+        "source_refs": [
+          "momentive-1l-indenture-2012"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "Section 6.02 said 'premium, if any' instead of expressly declaring the Applicable Premium due as if optionally redeemed upon bankruptcy acceleration.",
+        "source_refs": [
+          "momentive-1l-indenture-2012",
+          "momentive-2cir-2017"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Triggered ipso facto upon petition filing without notice.",
+        "source_refs": [
+          "momentive-1l-indenture-2012"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Automatic stay barred bondholders' 50.1% rescission notice; make-whole wipeout affirmed (874 F.3d 787).",
+        "source_refs": [
+          "momentive-2cir-2017"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Eliminated ~$200M+ Applicable Premium on $1.35B of senior secured notes.",
+        "source_refs": [
+          "momentive-2cir-2017"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Under Second Circuit precedent in Momentive, generic 'premium, if any' text in a bankruptcy acceleration clause is worthless: unless Section 6.02 explicitly declares the Applicable Premium due upon automatic acceleration as if optionally redeemed, Chapter 11 wipes out call protection."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "momentive-1l-indenture-2012",
+      "locator": "2012 1L Indenture Exhibit A ¶ 5 (Optional Redemption) vs. Section 6.02 (Bankruptcy Acceleration)",
+      "text": "Exhibit A ¶ 5: \"In addition, prior to October 15, 2015, the Issuer may redeem the Notes at its option... at a redemption price equal to 100% of the principal amount of the Notes redeemed plus the Applicable Premium...\"\nSection 6.02: \"If an Event of Default specified in Section 6.01(f) or (g) [bankruptcy] with respect to MPM occurs, the principal of, premium, if any, and interest on all the Notes shall ipso facto become and be immediately due and payable without any declaration or other act...\"",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Momentive created the sharp bright-line rule for New York indentures: 'redemption' means pre-maturity repayment and 'optional' excludes automatic bankruptcy acceleration, so bondholders receive $0 make-whole in bankruptcy unless Section 6.02 contains an explicit 'Momentive rider' equating bankruptcy acceleration with an optional redemption (compare EFIH, 842 F.3d 247, and Hertz, 120 F.4th 1181).",
+    "strongest_counterargument": "1L and 1.5L Trustees argued Momentive voluntarily chose to file Chapter 11 and refinance high-coupon debt, that 'premium, if any' in Section 6.02 referred directly to the Applicable Premium, and that holders had a contractual right under Section 6.02 to rescind acceleration.",
+    "response": "Judge Parker held that contractually advancing maturity via ipso facto acceleration makes any subsequent payment post-maturity (where 'if any' evaluates to zero), and rescinding acceleration post-petition would violate the Bankruptcy Code's automatic stay.",
+    "outcome": "upheld",
+    "source_refs": [
+      "momentive-1l-indenture-2012",
+      "momentive-2cir-2017"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "New York indenture law and Second Circuit bankruptcy law (874 F.3d 787, 2d Cir. 2017).",
+    "reviewed_sources": [
+      {
+        "id": "momentive-1l-indenture-2012",
+        "kind": "agreement",
+        "title": "Momentive Performance Materials Inc. 8.875% First-Priority Senior Secured Notes due 2020 Indenture",
+        "publisher": "SEC EDGAR",
+        "citation": "Indenture (Oct. 25, 2012, Ex. 4.1)",
+        "pin_cite": "Section 1.01 ('Applicable Premium'), Section 3.01, Exhibit A ¶ 5 ('Optional Redemption') & Section 6.02 ('Acceleration')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1405041/000119312512437820/d430379dex41.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Executed October 25, 2012",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "momentive-2cir-2017",
+        "kind": "opinion",
+        "title": "Matter of MPM Silicones, L.L.C. (Momentive Performance Materials Inc. v. BOKF, NA)",
+        "publisher": "U.S. Court of Appeals for the Second Circuit",
+        "citation": "874 F.3d 787 (2d Cir. Oct. 20, 2017), cert. denied, 138 S. Ct. 2653 (2018)",
+        "pin_cite": "Affirmance of Make-Whole Denial Under Section 6.02 & Exhibit A ¶ 5; Remand of Cramdown Rate",
+        "url": "https://law.justia.com/cases/federal/appellate-courts/ca2/15-1771/15-1771-2017-10-20.html",
+        "retrieved_date": "2026-12-22",
+        "version": "Opinion (Oct. 20, 2017)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "While Momentive lost on the cramdown interest rate (where the Second Circuit remanded Judge Drain's below-market Till formula notes for market-rate valuation), the Second Circuit affirmed 3-0 that $0 of the ~$200M Applicable Premium was owed."
+    ]
+  },
+  "detection_prompt": "Inspect Section 6.02 (Acceleration) of any bond indenture or call-protected loan: if bankruptcy triggers automatic acceleration with merely 'premium, if any' rather than an explicit clause declaring the Applicable Premium immediately due as though optionally redeemed, call protection fails under Momentive.",
+  "related_advisories": [
+    "LVE-2026-0043",
+    "LVE-2026-0025",
+    "LVE-2026-0026"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

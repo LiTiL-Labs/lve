@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0050",
+  "revision": 1,
+  "pin": "LVE-2026-0050@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0050",
+  "json_url": "https://lve.litil.ai/LVE-2026-0050.json",
+  "legacy_aliases": [],
+  "title": "The TripAdvisor Delaware-to-Nevada Controller Exit",
+  "historical_tag": "(TripAdvisor, 2025)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1026@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware / Nevada",
+  "affected_instrument": "Tripadvisor, Inc. & Liberty TripAdvisor Holdings, Inc. Plans of Conversion under 8 Del. C. § 266 to Nev. Rev. Stat. § 78.138 (approved June 6, 2023)",
+  "proposition": "Combining Delaware's August 2022 amendment lowering DGCL Section 266 conversion votes from unanimity to a bare voting majority with super-voting Class B shares (~56% voting power on ~21% economic equity) let TripAdvisor's controller reincorporate to Nevada's narrower fiduciary-liability statute over minority stockholder opposition under deferential business judgment review.",
+  "mechanics": [
+    "Effective August 1, 2022, Delaware amended 8 Del. C. § 266(b) so converting a Delaware corporation into a foreign corporation requires a simple majority of outstanding voting power rather than unanimous stockholder approval.",
+    "In April-June 2023, Liberty TripAdvisor Holdings (controlled by CEO/Chairman Gregory Maffei via super-voting shares) used its ~56% voting power in Tripadvisor (~21% economic stake) to approve Section 266 Plans of Conversion moving both companies to Nevada, where NRS § 78.138(7) shields directors and officers from monetary liability unless a plaintiff rebuts the business-judgment presumption and proves intentional misconduct, fraud, or a knowing violation of law; fewer than 30% of unaffiliated minority shares voted in favor.",
+    "On February 4, 2025, a unanimous Delaware Supreme Court reversed Chancery in Maffei v. Palkon (336 A.3d 657), holding that reincorporating to Nevada on a 'clear day' when no concrete pending or threatened litigation claim is impaired confers no material non-ratable benefit on the controller or directors and is governed by business judgment review rather than entire fairness."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "tripadvisor-section-266-nevada-exit",
+        "mode": "contract",
+        "class_pin": "LVC-1026@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Super-voting controller (~56% votes / ~21% equity) approves clear-day Nevada conversion over >70% minority dissent",
+        "premise": "2022 amendment to DGCL § 266(b) lowered conversion threshold from 100% to >50% of voting power; charter lacks a separate minority-class conversion veto.",
+        "source_refs": [
+          "maffei-palkon-delsupr-2025",
+          "tripadvisor-proxy-2023"
+        ],
+        "record_outcome": "Upheld unanimously by the Delaware Supreme Court on Feb. 4, 2025 (336 A.3d 657) under business judgment review.",
+        "steps": [
+          {
+            "id": "board-adopts-clear-day-conversion",
+            "actor": "Tripadvisor & Holdings Boards",
+            "clause_gate": "8 Del. C. § 266(b) & Clear-Day Timing",
+            "move": "Adopt April 2023 resolutions to convert from Delaware to Nevada (NRS § 78.138(7)) at a time when no concrete stockholder litigation claim is pending.",
+            "effect": "Avoids impairing any accrued litigation asset.",
+            "source_refs": [
+              "maffei-palkon-delsupr-2025",
+              "tripadvisor-proxy-2023"
+            ]
+          },
+          {
+            "id": "controller-majority-overrides-public-float",
+            "actor": "Liberty TripAdvisor / Maffei",
+            "clause_gate": "~56% Class B Voting Power vs. >50% § 266 Threshold",
+            "move": "Votes 10-vote Class B block to pass the June 6, 2023 conversion despite >70% opposition among unaffiliated Class A public shares.",
+            "effect": "Satisfies DGCL § 266(b) statutory authorization without minority consent.",
+            "source_refs": [
+              "maffei-palkon-delsupr-2025"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "LVC-1026@1 L1 adds a charter provision requiring the affirmative vote of a majority of shares held by unaffiliated minority stockholders for any Section 266 conversion or reincorporation merger. L2 adds independent Special Committee sign-off and pre-conversion claim preservation, and L3 entrenches the clause against majority repeal."
+            }
+          },
+          {
+            "id": "supreme-court-applies-bjr",
+            "actor": "Delaware Supreme Court",
+            "clause_gate": "Maffei v. Palkon (336 A.3d 657, Feb. 4, 2025)",
+            "move": "Holds speculative reductions in future unaccrued liability are not a material non-ratable benefit and applies business judgment review.",
+            "effect": "Dismisses minority challenge and clears controller reincorporation to Nevada.",
+            "source_refs": [
+              "maffei-palkon-delsupr-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Stockholder vote required to exit Delaware",
+          "before_label": "Pre-Aug 2022 § 266 rule",
+          "after_label": "TripAdvisor June 2023 vote",
+          "closed_label": "Charter L1 minority-vote rule",
+          "rows": [
+            {
+              "label": "Unaffiliated minority veto power",
+              "before_text": "100% unanimous vote required",
+              "after_text": "0% needed (~56% controller passed; >70% public opposed)",
+              "closed_text": ">50% unaffiliated minority approval required",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects the June 6, 2023 Tripadvisor conversion vote and the February 4, 2025 Delaware Supreme Court opinion (336 A.3d 657).",
+          "source_refs": [
+            "maffei-palkon-delsupr-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2023-04-18"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-08-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2023-06-06"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-04-18"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2023-04-21"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2025-02-04"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Upheld unanimously by the Delaware Supreme Court; open in controlled Delaware charters lacking minority-vote conversion clauses"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-08-01"
+          },
+          "description": "Delaware's 2022 amendment to 8 Del. C. § 266(b) lowered statutory out-of-state conversion approval from 100% of all shares to a simple majority of voting stock.",
+          "source_refs": [
+            "maffei-palkon-delsupr-2025"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-04-21"
+          },
+          "description": "Minority Class A stockholders sued in Delaware Court of Chancery (C.A. No. 2023-0449-JTL) after April 2023 proxy disclosures announcing the Nevada conversions.",
+          "source_refs": [
+            "maffei-palkon-delsupr-2025",
+            "tripadvisor-proxy-2023"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-06-06"
+          },
+          "description": "Controller super-voting shares approved the Section 266 Nevada conversions at the June 6, 2023 annual meetings while >70% of unaffiliated shares opposed.",
+          "source_refs": [
+            "maffei-palkon-delsupr-2025"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-02-04"
+          },
+          "description": "Unanimous Delaware Supreme Court (336 A.3d 657) reversed VC Laster's entire-fairness ruling and dismissed the challenge under business judgment review.",
+          "source_refs": [
+            "maffei-palkon-delsupr-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Unaffiliated minority Class A public stockholders holding ~79% of Tripadvisor's economic equity",
+      "moving_party": "Dual-class controller holding ~56% voting power (~21% equity) and board of directors",
+      "protection_summary": "Delaware entire-fairness review of conflicted controller transactions and Court of Chancery fiduciary remedies.",
+      "protection_basis": "Delaware common-law entire-fairness doctrine and DGCL § 266 conversion rules.",
+      "holder_exposure": "Without a charter majority-of-the-minority requirement, a super-voting controller can exit Delaware on a clear day and adopt Nevada's intentional-misconduct liability floor without paying minority stockholders or facing entire-fairness review.",
+      "mover_optionality": "Deliver >50% aggregate voting power under amended DGCL § 266(b) at a time when no specific transaction lawsuit has accrued.",
+      "who": {
+        "value": "coalition",
+        "detail": "Board approval plus controller majority voting power under 8 Del. C. § 266(b).",
+        "source_refs": [
+          "maffei-palkon-delsupr-2025"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Open on any 'clear day' where no concrete existing or threatened litigation claim is impaired.",
+        "source_refs": [
+          "maffei-palkon-delsupr-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "DGCL § 266(b) requires a majority of voting power with no statutory minority-class veto.",
+        "source_refs": [
+          "maffei-palkon-delsupr-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in April 2023 Schedule 14A proxy ahead of June 6, 2023 annual meeting.",
+        "source_refs": [
+          "tripadvisor-proxy-2023"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Unanimously upheld under business judgment review by the Delaware Supreme Court on Feb. 4, 2025.",
+        "source_refs": [
+          "maffei-palkon-delsupr-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Replaces Delaware entire-fairness / duty-of-loyalty litigation baseline with NRS § 78.138(7) statutory exculpation.",
+        "source_refs": [
+          "maffei-palkon-delsupr-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under Maffei v. Palkon and amended DGCL Section 266(b), a dual-class controller can unilaterally convert a Delaware corporation to Nevada or Texas under business judgment review whenever no concrete litigation claim has yet accrued, unless the charter requires an unaffiliated minority vote."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "maffei-palkon-delsupr-2025",
+      "locator": "8 Del. C. § 266(b) (2022 Majority-Vote Rule) & NRS § 78.138(7) (Nevada Exculpation)",
+      "text": "8 Del. C. § 266(b): If a majority of the outstanding shares of stock of the corporation, entitled to vote thereon shall be voted for the adoption of the resolution, the conversion shall be authorized...\nNRS § 78.138(7): ...a director or officer is not individually liable to the corporation or its stockholders or creditors for any damages... unless... (1) The director's or officer's act or failure to act constituted a breach of his or her fiduciary duties... and (2) Such breach involved intentional misconduct, fraud or a knowing violation of law.",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Maffei v. Palkon opened a clean statutory exit lane for controlled Delaware companies: so long as a controller converts under DGCL § 266 on a clear day before a concrete dispute arises, minority public stockholders have neither a statutory veto nor an entire-fairness damages claim unless they bargained for a charter minority-vote protection at IPO.",
+    "strongest_counterargument": "Minority stockholders and VC Laster below reasoned that shifting from Delaware entire fairness to Nevada's NRS § 78.138(7) liability shield handed the controller and directors a valuable non-ratable reduction in future fiduciary liability at minority holders' expense.",
+    "response": "Justice Valihura held for a unanimous Supreme Court that hypothetical reductions in unaccrued future litigation exposure are too speculative to constitute a material non-ratable benefit and that comity precludes treating a sister state's corporate code as a fiduciary injury.",
+    "outcome": "upheld",
+    "source_refs": [
+      "maffei-palkon-delsupr-2025",
+      "tripadvisor-proxy-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "Delaware corporate conversion law (8 Del. C. § 266, post-August 2022 text; Feb. 4, 2025 Delaware Supreme Court decision) and Nevada NRS § 78.138(7).",
+    "reviewed_sources": [
+      {
+        "id": "maffei-palkon-delsupr-2025",
+        "kind": "opinion",
+        "title": "Maffei v. Palkon (TripAdvisor Nevada Conversion Litigation)",
+        "publisher": "Supreme Court of the State of Delaware",
+        "citation": "336 A.3d 657 (Del. Feb. 4, 2025)",
+        "pin_cite": "Unanimous Reversal Applying Business Judgment Review to Clear-Day DGCL § 266 Reincorporation to Nevada",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=374990",
+        "retrieved_date": "2026-12-22",
+        "version": "En Banc Opinion (Feb. 4, 2025)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "tripadvisor-proxy-2023",
+        "kind": "filing",
+        "title": "Tripadvisor, Inc. Proxy Materials on Proposed Conversion from Delaware to Nevada",
+        "publisher": "SEC EDGAR",
+        "citation": "Schedule 14A (May 2023)",
+        "pin_cite": "Plan of Conversion Under 8 Del. C. § 266 & Comparison of Delaware vs. NRS § 78.138 Fiduciary Standards",
+        "url": "https://www.sec.gov/Archives/edgar/data/1526520/000119312523132788/d194105ddefa14a.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Filed May 2023",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Post-conversion Nevada corporate filings following the February 2025 Supreme Court mandate."
+    ],
+    "non_claims": [
+      "The Delaware Supreme Court explicitly distinguished conversions adopted to extinguish an existing, concrete pending or threatened fiduciary claim, which remain subject to heightened equitable scrutiny."
+    ]
+  },
+  "detection_prompt": "Inspect dual-class Delaware certificates of incorporation for whether out-of-state conversions under DGCL § 266 or reincorporation mergers require a separate Class A or majority-of-the-minority unaffiliated stockholder vote.",
+  "related_advisories": [
+    "LVE-2026-0051",
+    "LVE-2026-0030",
+    "LVE-2026-0031",
+    "LVE-2026-0014"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

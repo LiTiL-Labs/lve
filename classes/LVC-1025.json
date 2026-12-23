@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1025",
+  "revision": 1,
+  "pin": "LVC-1025@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1025@1",
+  "title": "Overbroad advance-notice bylaw disclosure and acting-in-concert nomination tripwires",
+  "domains": [
+    "Corporate Governance"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1009@1",
+    "LVC-1022@1"
+  ],
+  "mechanism": "Sprawling advance-notice bylaws combine recursive Stockholder Associated Person definitions, multi-year third-party consulting lookbacks, and unintelligible ownership subparts so an incumbent board can reject a dissident director slate for technical omissions outside the nominating stockholder's knowledge.",
+  "detection_focus": "Audit the advance-notice bylaw's Stockholder Associated Person definition, acting-in-concert clauses, lookback periods, passive limited-partner exemptions, cure mechanics, and whether amendments were adopted mid-contest.",
+  "defeating_conditions": [
+    "Limiting disclosure obligations to the nominating holder, beneficial owner, nominees, and counterparties to an express agreement regarding the corporation.",
+    "Reasonable lookback bounds, a written cure window for good-faith omissions, and a freeze against mid-contest bylaw amendments."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Bounded associated-person scope and passive investor carve-out",
+      "requirement": "Confine advance-notice disclosures to actual nominating principals, nominees, and express election counterparties while carving out passive limited partners.",
+      "criteria": [
+        "Defines covered persons strictly as the record holder, beneficial owner, nominees, and parties to an express agreement concerning the nomination.",
+        "Excludes passive limited partners and recursive daisy-chain acting-in-concert presumptions."
+      ],
+      "rider": "Advance-notice disclosure obligations apply solely to the nominating record holder, the beneficial owner, each proposed nominee, and any person party to an express nomination agreement, excluding passive limited partners and daisy-chain acting-in-concert extensions.",
+      "residual_risk": "Ten-year unrelated public-company lookbacks or zero-cure clerical traps can still disqualify a timely dissident notice."
+    },
+    "L2": {
+      "title": "Twelve-month subject-company lookback and five-day cure window",
+      "requirement": "Extend L1 by limiting lookbacks to twelve months concerning the corporation and granting a prompt cure window for good-faith technical defects.",
+      "criteria": [
+        "Defines covered persons strictly as the record holder, beneficial owner, nominees, and parties to an express agreement concerning the nomination.",
+        "Excludes passive limited partners and recursive daisy-chain acting-in-concert presumptions.",
+        "Caps agreement and transaction lookbacks at twelve months tied directly to the corporation's securities.",
+        "Requires written board notice of any alleged deficiency within five business days and a five-business-day opportunity to cure good-faith omissions."
+      ],
+      "rider": "Advance-notice disclosure obligations apply solely to the nominating record holder, the beneficial owner, each proposed nominee, and any person party to an express nomination agreement, excluding passive limited partners and daisy-chain acting-in-concert extensions. Required disclosures are limited to a twelve-month lookback concerning securities of the corporation, and the board shall provide prompt written deficiency notice with a five-business-day cure period for good-faith omissions prior to disqualifying any nomination.",
+      "residual_risk": "An incumbent board could still adopt new bylaw tripwires after an activist emerges unless mid-cycle amendments are frozen."
+    },
+    "L3": {
+      "title": "Mid-contest amendment freeze for the active annual-meeting cycle",
+      "requirement": "Extend L2 by barring advance-notice bylaw amendments adopted within ninety days of the nomination window from applying to that meeting.",
+      "criteria": [
+        "Defines covered persons strictly as the record holder, beneficial owner, nominees, and parties to an express agreement concerning the nomination.",
+        "Excludes passive limited partners and recursive daisy-chain acting-in-concert presumptions.",
+        "Caps agreement and transaction lookbacks at twelve months tied directly to the corporation's securities.",
+        "Requires written board notice of any alleged deficiency within five business days and a five-business-day opportunity to cure good-faith omissions.",
+        "Defers effectiveness of any board-adopted advance-notice bylaw amendment enacted within ninety days before the nomination window opens or after a nomination notice is announced until the following annual meeting."
+      ],
+      "rider": "Advance-notice disclosure obligations apply solely to the nominating record holder, the beneficial owner, each proposed nominee, and any person party to an express nomination agreement, excluding passive limited partners and daisy-chain acting-in-concert extensions. Required disclosures are limited to a twelve-month lookback concerning securities of the corporation, and the board shall provide prompt written deficiency notice with a five-business-day cure period for good-faith omissions prior to disqualifying any nomination. No board-adopted amendment to these advance-notice bylaws enacted within ninety days prior to the nomination window or after public notice of a stockholder nomination shall apply to the pending meeting cycle.",
+      "residual_risk": "Materially false or deceptive nomination disclosures remain subject to equitable rejection under Delaware law."
+    }
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0039",
+  "revision": 1,
+  "pin": "LVE-2026-0039@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0039",
+  "json_url": "https://lve.litil.ai/LVE-2026-0039.json",
+  "legacy_aliases": [],
+  "title": "The AMC \"Muvico\" 175-Theater & Brand Drop-Down",
+  "historical_tag": "(AMC Entertainment, 2024)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1001@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "AMC Entertainment Holdings, Inc. Conformed Credit Agreement (Apr. 22, 2019) & 7.500% First-Lien Secured Notes Indenture (Feb. 14, 2022)",
+  "proposition": "Combining Section 5.15 Unrestricted Subsidiary designations with automatic collateral-release clauses in Credit Agreement Section 9.15 and Indenture Section 12.02(a) let AMC move 175 top-performing U.S. theaters and the AMC brand into unrestricted subsidiary Muvico, LLC to raise ~$1.61 billion of priming term and exchangeable debt while leaving $950 million of 7.500% first-lien notes behind.",
+  "mechanics": [
+    "Under AMC's Credit Agreement (Sections 5.15 and 9.15) and February 14, 2022 7.500% Senior Secured Notes Indenture ($950 million; Section 12.02(a)), transferring assets to or designating an Unrestricted Subsidiary automatically released first-lien collateral security and subsidiary guarantees so long as permitted under investment baskets.",
+    "On July 22, 2024, AMC transferred 175 domestic theaters plus core AMC brand intellectual property into newly formed Unrestricted Subsidiaries (Centertainment Development, LLC and Muvico, LLC), leased and licensed them back, and issued $1.2 billion of AMC/Muvico co-borrowed Term Loans (rolling up $1.1 billion of 2026 Term Loans via Section 9.04(g) 'open market purchases' plus $104.2 million of 2L notes) alongside $414.4 million of Muvico Exchangeable Notes issued to former 2L noteholders.",
+    "Excluded 7.500% First-Lien Noteholders sued on September 17, 2024 in New York Supreme Court (A Holdings – B LLC v. GLAS Trust Co. & AMC, Index No. 654878/2024) alleging breach of the 2020 1L/2L Intercreditor Agreement; on July 1-24, 2025, AMC settled by granting consenting 7.500% holders new Muvico Senior Secured Notes in exchange for ~$223.3 million of new money and dismissal with prejudice."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "amc-muvico-175-theater-dropdown",
+        "mode": "contract",
+        "class_pin": "LVC-1001@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "175 U.S. theaters + AMC brand IP move to Unrestricted Subsidiary Muvico to back ~$1.61B priming refinancing",
+        "premise": "Credit Agreement § 9.15 and 7.500% Notes Indenture § 12.02(a) automatically release 1L liens on assets transferred to an Unrestricted Subsidiary notwithstanding Intercreditor Agreements.",
+        "source_refs": [
+          "amc-8k-2024",
+          "amc-8k-2025"
+        ],
+        "record_outcome": "Closed July 22, 2024; excluded 7.500% Noteholders sued (Index No. 654878/2024) and settled in July 2025 by funding ~$223.3M for Muvico secured notes.",
+        "steps": [
+          {
+            "id": "muvico-designation-and-asset-transfer",
+            "actor": "AMC Entertainment",
+            "clause_gate": "CA §§ 5.15, 9.15 & Indenture § 12.02(a)",
+            "move": "Transfers 175 top domestic theaters plus AMC brand IP into newly formed Unrestricted Subsidiaries (Centertainment & Muvico, LLC) and leases/licenses them back.",
+            "effect": "Triggers automatic release of 7.500% First-Lien Notes liens over the 175 theaters and brand IP.",
+            "source_refs": [
+              "amc-8k-2024"
+            ]
+          },
+          {
+            "id": "co-borrowed-term-and-2l-exchangeable-debt",
+            "actor": "AMC, Muvico & Participating 1L/2L Creditors",
+            "clause_gate": "CA § 9.04(g) & Muvico Senior Debt Issuance",
+            "move": "Issues $1.2B AMC/Muvico co-borrowed Term Loans (rolling $1.1B 1L Term Loans + $104.2M 2L Notes) and $414.4M Muvico Exchangeable Notes (rolling $414.4M 2L Notes).",
+            "effect": "Elevates participating 1L term and former 2L bondholders onto direct Muvico collateral ahead of $950M excluded 7.500% 1L Notes.",
+            "source_refs": [
+              "amc-8k-2024"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "An IP-only L1 unrestricted-subsidiary blocker would stop the AMC trademark transfer while still allowing the 175 physical theater leases and real estate to drop into Muvico.",
+                "L2": "Blocking indirect IP conduits and exclusive IP licenses (L2) likewise leaves non-IP physical operating properties transferable."
+              },
+              "how_stopped": "LVC-1001@1 L3 bars direct or indirect transfers of any Material Asset (covering both core operating properties/leases and brand IP) to any non-guarantor or Unrestricted Subsidiary and requires each affected creditor's consent to waive."
+            }
+          },
+          {
+            "id": "lawsuit-and-july-2025-new-money-settlement",
+            "actor": "7.500% 1L Noteholders & AMC",
+            "clause_gate": "N.Y. Index No. 654878/2024 → July 2025 TSA",
+            "move": "Excluded 7.500% holders sue over the 2020 Intercreditor Agreement, then settle in July 2025 by funding ~$223.3M of new capital to receive Muvico secured notes.",
+            "effect": "AMC secures multi-year runway and dismisses litigation with prejudice.",
+            "source_refs": [
+              "amc-8k-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "7.500% 1L Notes lien over 175 flagship theaters & brand",
+          "before_label": "Pre-July 2024 1L Pool",
+          "after_label": "July 2024 Muvico drop-down",
+          "closed_label": "L3 all-material-assets blocker",
+          "rows": [
+            {
+              "label": "Excluded 7.500% Notes collateral priority",
+              "before_text": "Shared 1st lien ahead of 2L Notes",
+              "after_text": "Lien released (2L jumped via Muvico)",
+              "closed_text": "1st lien locked across theaters & IP",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects AMC's July 22, 2024 Form 8-K and July 1-24, 2025 Transaction Support Agreement settlement.",
+          "source_refs": [
+            "amc-8k-2024",
+            "amc-8k-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2022-02-14"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-02-14"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-07-22"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-07-22"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2024-09-17"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Settled July 1-24, 2025 via Transaction Support Agreement granting consenting 7.500% holders Muvico secured notes and dismissing Index No. 654878/2024"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open in bond indentures and term loans lacking all-material-asset and intercreditor drop-down blockers"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-02-14"
+          },
+          "description": "AMC issued $950M of 7.500% First-Lien Senior Secured Notes due 2029 alongside its 2019 Credit Agreement, containing § 12.02(a) and § 9.15 automatic collateral-release triggers.",
+          "source_refs": [
+            "amc-8k-2024"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-07-22"
+          },
+          "description": "AMC transferred 175 U.S. theaters and AMC brand IP to Unrestricted Subsidiary Muvico, LLC and issued ~$1.61B of new Muvico term and exchangeable debt.",
+          "source_refs": [
+            "amc-8k-2024"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-09-17"
+          },
+          "description": "Excluded 7.500% First-Lien Noteholders filed Index No. 654878/2024 in N.Y. Supreme Court against GLAS Trust and AMC; settled and dismissed July 24, 2025.",
+          "source_refs": [
+            "amc-8k-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Excluded 7.500% First-Lien Senior Secured Noteholders ($950M series)",
+      "moving_party": "AMC Entertainment, participating Term Lenders, and 10%/12% Second-Lien Noteholders",
+      "protection_summary": "Shared first-lien collateral security over AMC's theaters and brand trademarks ahead of second-lien bondholders.",
+      "protection_basis": "2022 7.500% Notes Indenture, 2019 Credit Agreement, and July 31, 2020 1L/2L Intercreditor Agreement.",
+      "holder_exposure": "175 flagship theaters and AMC brand IP move into Unrestricted Subsidiary Muvico, letting former 2L bondholders leapfrog excluded 1L bondholders on those assets.",
+      "mover_optionality": "Combine Unrestricted Subsidiary designation (§ 5.15) with automatic lien releases (§ 9.15 / § 12.02(a)) and co-borrowed / exchangeable Muvico debt.",
+      "who": {
+        "value": "coalition",
+        "detail": "AMC with participating 1L Term Lenders and 2L Noteholders.",
+        "source_refs": [
+          "amc-8k-2024"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Executed without consent of the 7.500% First-Lien Notes series.",
+        "source_refs": [
+          "amc-8k-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Indenture § 12.02(a)(i)/(iii) and Credit Agreement § 9.15 mandated automatic lien release upon permitted Unrestricted Subsidiary transfers.",
+        "source_refs": [
+          "amc-8k-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed via July 22, 2024 Form 8-K upon closing.",
+        "source_refs": [
+          "amc-8k-2024"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "July 2025 settlement granted consenting 7.500% holders Muvico collateral notes in return for ~$223.3M new money.",
+        "source_refs": [
+          "amc-8k-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Stripped 175 theaters and brand IP from 7.500% 1L Notes collateral pool while elevating former 2L holders.",
+        "source_refs": [
+          "amc-8k-2024",
+          "amc-8k-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Automatic collateral-release boilerplate tied to Unrestricted Subsidiary designations let AMC move 175 theaters and its brand name into Muvico so participating term and second-lien creditors could prime excluded first-lien bondholders on those assets."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "amc-8k-2024",
+      "locator": "AMC 7.500% First-Lien Notes Indenture § 12.02(a) & Credit Agreement § 9.15",
+      "text": "Section 12.02(a): \"Notwithstanding anything to the contrary in the Security Documents, the Intercreditor Agreements and this Indenture, the Company and the Guarantors will be entitled to the release of property and other assets constituting Collateral from the Liens securing the Notes... (i) upon consummation of the sale, transfer or other disposition of such Collateral by the Company or a Guarantor to any Person other than the Company or a Guarantor, to the extent such sale, transfer or other disposition is not prohibited under this Indenture; ... (iii) ... upon the designation by the Company of such issuer of Capital Stock as an Unrestricted Subsidiary...\"",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "AMC Muvico combined a classic J.Crew brand drop-down, an Envision physical-asset drop-down (175 theaters), and a co-borrowed double-dip claim structure, showing why modern blockers must protect both intellectual property and core revenue-producing physical properties across multi-tranche intercreditor stacks.",
+    "strongest_counterargument": "Excluded 7.500% First-Lien Noteholders argued the July 31, 2020 1L/2L Intercreditor Agreement barred Second-Lien holders and their agent GLAS Trust from taking senior collateral claims on stripped first-lien assets ahead of the 7.500% First-Lien Notes.",
+    "response": "AMC relied on Section 12.02(a)'s 'Notwithstanding anything to the contrary in... the Intercreditor Agreements' automatic-release preface, then used the Muvico structural seniority wedge to extract ~$223.3 million of fresh capital from the 7.500% holders in the July 2025 settlement.",
+    "outcome": "unresolved",
+    "source_refs": [
+      "amc-8k-2024",
+      "amc-8k-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "New York credit, high-yield indenture, and intercreditor law (2019-2025).",
+    "reviewed_sources": [
+      {
+        "id": "amc-8k-2024",
+        "kind": "filing",
+        "title": "AMC Entertainment Holdings, Inc. Form 8-K Reporting Muvico 175-Theater Drop-Down & $1.6B Refinancing",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 8-K (July 22, 2024, Acc. No. 0001104659-24-081453)",
+        "pin_cite": "Transfer of 175 Theaters & Brand IP to Muvico, $1.2B Co-Borrowed Term Loans & $414.4M Exchangeable Notes",
+        "url": "https://www.sec.gov/Archives/edgar/data/1411579/000110465924081453/tm2419663d1_8k.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Filed July 22, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "amc-8k-2025",
+        "kind": "filing",
+        "title": "AMC Entertainment Holdings, Inc. Form 8-K Reporting Transaction Support Agreement & Settlement of 7.500% Notes Litigation",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 8-K (July 1, 2025, Acc. No. 0001104659-25-064419)",
+        "pin_cite": "Settlement & Dismissal With Prejudice of A Holdings – B LLC v. GLAS Trust & AMC (Index No. 654878/2024)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1411579/000110465925064419/tm2519525d1_8k.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Filed July 1, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "New York Supreme Court did not issue a merits ruling on the 2020 Intercreditor Agreement challenge in Index No. 654878/2024 because the July 2025 Transaction Support Agreement settled and dismissed the lawsuit with prejudice."
+    ]
+  },
+  "detection_prompt": "Inspect automatic collateral-release sections (such as Indenture § 12.02 and Credit Agreement § 9.15) for 'Notwithstanding the Intercreditor Agreements' language and check whether physical operating properties (stores, theaters, plants) as well as IP are barred from leaving the guarantor group.",
+  "related_advisories": [
+    "LVE-2026-0006",
+    "LVE-2026-0038",
+    "LVE-2026-0023",
+    "LVE-2026-0040"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

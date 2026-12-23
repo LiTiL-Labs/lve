@@ -164,9 +164,10 @@ function buildReadme(): string {
 
   return `# LVE™: Legal Vulnerabilities & Exploits™
 
-**Legal Vulnerabilities & Exploits (LVE)** is a public catalog of real loopholes in contracts and statutes, showing how each was used, where similar language appears, and how later drafters closed it.
+**Legal Vulnerabilities & Exploits (LVE)** is a public registry of how parties exploit contracts, corporate charters, and statutes. Each record documents the operative text, the outcome in court or the market, and whether precedent, legislation, or tighter clauses closed the opening.
 
-Live web catalog and browser-local clause scanner: **https://litil.ai/lve** (\`lve.litil.ai\`)
+- Live web registry and browser-local clause scanner: **https://litil.ai/lve** (\`lve.litil.ai\`)
+- Submit a new LVE with primary public records: **https://litil.ai/lve/submit** (\`lve.litil.ai/submit\`) or [open a GitHub submission issue](https://github.com/LiTiL-Labs/lve/issues/new?template=submit-loophole.yml)
 
 ---
 
@@ -574,8 +575,8 @@ const clsDir = path.join(ROOT, "classes");
 const advJsonFiles = fs.readdirSync(advDir).filter((f) => f.endsWith(".json"));
 const clsJsonFiles = fs.readdirSync(clsDir).filter((f) => f.endsWith(".json"));
 
-assert.equal(advJsonFiles.length, 30, "Expected 30 active advisory JSON files");
-assert.equal(clsJsonFiles.length, 25, "Expected 25 class JSON files");
+assert.equal(advJsonFiles.length, ${ACTIVE_LVE_ADVISORIES.length}, "Expected ${ACTIVE_LVE_ADVISORIES.length} active advisory JSON files");
+assert.equal(clsJsonFiles.length, ${LVC_CLASSES.length}, "Expected ${LVC_CLASSES.length} class JSON files");
 
 for (const file of advJsonFiles) {
   const rec = JSON.parse(fs.readFileSync(path.join(advDir, file), "utf-8"));
@@ -623,7 +624,7 @@ for (const mdPath of mdFiles) {
 }
 
 console.log(
-  \`LVE catalog validation passed: \${advJsonFiles.length} advisories (30/30 with Mermaid visual PoCs), \${clsJsonFiles.length} classes, \${mdFiles.length} Markdown documents.\`,
+  \`LVE catalog validation passed: \${advJsonFiles.length} advisories (${ACTIVE_LVE_ADVISORIES.length}/${ACTIVE_LVE_ADVISORIES.length} with Mermaid visual PoCs), \${clsJsonFiles.length} classes, \${mdFiles.length} Markdown documents.\`,
 );
 `,
   );

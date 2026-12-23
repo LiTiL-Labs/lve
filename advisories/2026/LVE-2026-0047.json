@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0047",
+  "revision": 1,
+  "pin": "LVE-2026-0047@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0047",
+  "json_url": "https://lve.litil.ai/LVE-2026-0047.json",
+  "legacy_aliases": [],
+  "title": "The Desktop Metal CFIUS Clock-Stall Walk Attempt",
+  "historical_tag": "(Desktop Metal, 2025)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1013@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Agreement and Plan of Merger by and among Nano Dimension Ltd., Nano US I, Inc., and Desktop Metal, Inc. (July 2, 2024)",
+  "proposition": "After an activist investor replaced the buyer's board mid-deal, slow-walking CFIUS National Security Agreement negotiations to run out the March 31, 2025 End Date failed: Delaware's Court of Chancery extended the End Date in equity and ordered specific performance forcing the buyer to sign the CFIUS agreement within 48 hours and close.",
+  "mechanics": [
+    "Nano Dimension signed a July 2, 2024 all-cash merger to acquire U.S. 3D-printing company Desktop Metal (~$183M announced value), promising under Section 6.7(b) to 'take... all action necessary to receive CFIUS Approval,' including entering into a national security agreement unless CFIUS barred board control over >10% of revenue ('Affected Business').",
+    "In December 2024, activist fund Murchinson ousted Nano's board on a platform opposing the acquisition; the new board dragged out CFIUS mitigation turnarounds for months, aiming to reach the extended March 31, 2025 End Date without CFIUS clearance and terminate under Section 8.1(b)(i).",
+    "On March 24, 2025 (2025 WL 904521), seven days before the End Date, Chancellor McCormick held Nano breached Section 6.7(b), rejected its >10% control excuse because the NSA let Nano elect a majority of U.S.-citizen directors, equitably extended the End Date, and ordered Nano to sign the CFIUS NSA within 48 hours and close (consummated April 2, 2025 at ~$179.3M / $5.295 per share)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "desktop-metal-cfius-clock-stall-blocked",
+        "mode": "contract",
+        "class_pin": "LVC-1013@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Activist-led buyer CFIUS delay toward March 31, 2025 End Date defeated by 48-hour specific-performance decree",
+        "premise": "Section 6.7(b) mandates all action necessary for CFIUS approval (pre-accepting U.S.-citizen directors), while End Date expires March 31, 2025.",
+        "source_refs": [
+          "desktop-metal-ma-2024",
+          "desktop-metal-delch-2025"
+        ],
+        "record_outcome": "Chancery ordered CFIUS NSA signature within 48 hours on March 24, 2025 and extended the End Date; Nano closed on April 2, 2025 (~$179.3M).",
+        "steps": [
+          {
+            "id": "activist-board-slow-walks-cfius",
+            "actor": "Nano Dimension (Post-Dec. 2024 Board)",
+            "clause_gate": "CFIUS NSA Turnaround & Mar. 31, 2025 End Date",
+            "move": "After activist board takeover, stalls signing the final CFIUS National Security Agreement hoping to reach the March 31, 2025 End Date.",
+            "effect": "Threatens to strand distressed target Desktop Metal past its outside date.",
+            "source_refs": [
+              "desktop-metal-delch-2025"
+            ]
+          },
+          {
+            "id": "section-6-7b-and-breach-bar",
+            "actor": "Merger Agreement §§ 6.7(b) & 8.1(b)(i)",
+            "clause_gate": "Pre-Accepted U.S. Board Mitigation & Breach Bar",
+            "move": "Section 6.7(b) expressly excludes majority-elected U.S.-citizen boards from the 10% control cap, and Section 8.1(b)(i) bars End-Date termination caused by a party's own breach.",
+            "effect": "Strips Nano of both its substantive CFIUS excuse and its End-Date walk-away right.",
+            "source_refs": [
+              "desktop-metal-ma-2024",
+              "desktop-metal-delch-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Automatic regulatory End-Date extensions buy time, yet a determined buyer can still stall agency filings past the final extended End Date unless specific-performance tolling and breach bars apply."
+              },
+              "how_stopped": "Combining explicit pre-accepted mitigation schedules, breach-disqualification provisos, and automatic End-Date tolling while specific-performance litigation is pending stops regulatory clock-stalling cold."
+            }
+          },
+          {
+            "id": "chancery-48hr-specific-performance",
+            "actor": "Delaware Court of Chancery",
+            "clause_gate": "Section 9.11 Specific Performance (Mar. 24, 2025)",
+            "move": "Equitably extends the March 31 End Date and orders Nano to execute the CFIUS NSA within 48 hours and consummate the merger.",
+            "effect": "Nano signs the NSA and closes the ~$179.3M ($5.295/sh) buyout on April 2, 2025.",
+            "source_refs": [
+              "desktop-metal-delch-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Deal completion vs. clock-stall walk-away",
+          "before_label": "Signed ~$183M cash merger",
+          "after_label": "Attempted Mar. 31 clock-out",
+          "closed_label": "Apr. 2, 2025 forced closing",
+          "rows": [
+            {
+              "label": "Target stockholder payout",
+              "before_text": "$5.50 baseline (~$183M deal)",
+              "after_text": "$0 walk-away attempted via CFIUS stall",
+              "closed_text": "$5.295/sh (~$179.3M closed Apr. 2, 2025)",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 98,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects Chancellor McCormick's March 24, 2025 decree (2025 WL 904521) and April 2, 2025 closing.",
+          "source_refs": [
+            "desktop-metal-ma-2024",
+            "desktop-metal-delch-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-07-02"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-07-02"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-12-08"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-12-20"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2024-12-20"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2025-03-24"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2025-04-02"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-07-02"
+          },
+          "description": "Nano Dimension and Desktop Metal executed the Merger Agreement with Section 6.7(b)'s hell-or-high-water CFIUS covenant and Section 8.1(b)(i)'s breach-disqualification proviso.",
+          "source_refs": [
+            "desktop-metal-ma-2024"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-12-08"
+          },
+          "description": "Following activist Murchinson's board takeover at Nano Dimension, Nano stalled execution of the final CFIUS National Security Agreement toward the End Date.",
+          "source_refs": [
+            "desktop-metal-delch-2025"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-12-20"
+          },
+          "description": "Desktop Metal sued in Delaware Court of Chancery (C.A. No. 2024-1303-KSJM) for expedited specific performance.",
+          "source_refs": [
+            "desktop-metal-delch-2025"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-24"
+          },
+          "description": "Chancellor McCormick equitably extended the March 31, 2025 End Date, ordered Nano to sign the CFIUS NSA within 48 hours, and granted specific performance; closing occurred April 2, 2025.",
+          "source_refs": [
+            "desktop-metal-delch-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Blocked in Verified Receipt",
+  "profiles": [
+    {
+      "protected_party": "U.S. target corporation facing cross-border CFIUS review and a mid-deal buyer board flip",
+      "moving_party": "Foreign acquiror under newly installed activist directors seeking to unwind a signed acquisition",
+      "protection_summary": "Hell-or-high-water CFIUS mitigation duty paired with breach disqualification on End-Date termination.",
+      "protection_basis": "Merger Agreement Sections 6.7(b), 8.1(b)(i), and 9.11.",
+      "holder_exposure": "A buyer dissatisfied with a signed deal can slow-walk national-security or antitrust agency responses hoping the End Date expires first.",
+      "mover_optionality": "Attempted to delay CFIUS NSA execution past March 31, 2025 while claiming U.S.-citizen director rules tripped the 10% Affected Business cap.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Acquiror controlled its bilateral mitigation responses and signatures before CFIUS.",
+        "source_refs": [
+          "desktop-metal-delch-2025"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Aimed at the Jan. 31, 2025 initial End Date and March 31, 2025 extended End Date.",
+        "source_refs": [
+          "desktop-metal-ma-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 6.7(b) expressly excluded boards where Parent elects a majority of U.S.-citizen directors from the 10% control cap.",
+        "source_refs": [
+          "desktop-metal-ma-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Challenged via December 20, 2024 Chancery specific-performance complaint before the End Date arrived.",
+        "source_refs": [
+          "desktop-metal-delch-2025"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Chancery equitably extended the End Date and compelled CFIUS signature and closing on April 2, 2025.",
+        "source_refs": [
+          "desktop-metal-delch-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Attempted regulatory clock-stall to manufacture an End-Date walk-away.",
+        "source_refs": [
+          "desktop-metal-delch-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Explicit hell-or-high-water CFIUS mitigation covenants and Section 8.1(b)(i) breach-disqualification provisos let Delaware Chancery extend an impending End Date and force a stalling buyer to sign regulatory mitigation and close."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "desktop-metal-ma-2024",
+      "locator": "Section 6.7(b) (CFIUS Mandate) & Section 8.1(b)(i) (Breach Disqualification)",
+      "text": "Moreover, Parent shall, and shall cause its Affiliates to, take, or cause to be taken, all action necessary to receive CFIUS Approval so as to enable the Closing, including... entering into a mitigation agreement, letter of assurance, national security agreement, proxy agreement, trust agreement or other similar arrangement... provided, further, that Parent shall agree to any requirement that the Affected Business maintain a board of directors or other governing body comprised entirely of United States citizens...",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "When an acquiror covenants to take 'all action necessary' for CFIUS clearance and expressly pre-accepts U.S.-citizen subsidiary board mitigation, a mid-deal activist board takeover gives the buyer zero license to run out the End Date.",
+    "strongest_counterargument": "Nano Dimension argued the proposed CFIUS National Security Agreement stripped operational control over more than 10% of Desktop Metal's revenue under the Affected Business proviso and that a court should not compel execution of a federal national-security contract.",
+    "response": "Chancellor McCormick enforced Section 6.7(b)'s express proviso stating that a subsidiary board where Nano elects a majority of U.S.-citizen directors does not count as a loss of control, ordered execution within 48 hours, and tolled the End Date.",
+    "outcome": "rejected",
+    "source_refs": [
+      "desktop-metal-ma-2024",
+      "desktop-metal-delch-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "Delaware M&A contract law (2024 Merger Agreement; March 2025 Court of Chancery post-trial decree).",
+    "reviewed_sources": [
+      {
+        "id": "desktop-metal-ma-2024",
+        "kind": "agreement",
+        "title": "Agreement and Plan of Merger by and among Nano Dimension Ltd., Nano US I, Inc., and Desktop Metal, Inc.",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 8-K Ex. 2.1 (July 2, 2024)",
+        "pin_cite": "Sections 6.7(b), 7.1(b)(iii), 8.1(b)(i) & 9.11",
+        "url": "https://www.sec.gov/Archives/edgar/data/1754820/000110465924077573/tm2418838d1_ex2-1.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Executed July 2, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "desktop-metal-delch-2025",
+        "kind": "opinion",
+        "title": "Desktop Metal, Inc. v. Nano Dimension Ltd. and Nano US I, Inc.",
+        "publisher": "Delaware Court of Chancery",
+        "citation": "C.A. No. 2024-1303-KSJM, 2025 WL 904521 (Del. Ch. Mar. 24, 2025)",
+        "pin_cite": "Post-Trial Opinion Ordering 48-Hour CFIUS NSA Execution, End-Date Extension & Specific Performance",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=377230",
+        "retrieved_date": "2026-12-22",
+        "version": "Post-Trial Opinion (Mar. 24, 2025)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential CFIUS National Security Agreement security appendices."
+    ],
+    "non_claims": [
+      "Per-share consideration adjusted from $5.50 baseline to $5.295 (~$179.3M equity payout) at the April 2, 2025 closing under the agreement's pre-set Bridge Loan and expense adjustment formulas."
+    ]
+  },
+  "detection_prompt": "Check regulatory efforts clauses for explicit pre-agreed mitigation commitments (such as U.S.-citizen board requirements under CFIUS), breach-disqualification provisos on Outside-Date termination, and automatic End-Date tolling during specific-performance suits.",
+  "related_advisories": [
+    "LVE-2026-0020",
+    "LVE-2026-0029",
+    "LVE-2026-0046"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

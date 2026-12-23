@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0053",
+  "revision": 1,
+  "pin": "LVE-2026-0053@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0053",
+  "json_url": "https://lve.litil.ai/LVE-2026-0053.json",
+  "legacy_aliases": [],
+  "title": "The Leveraged Spin-Off \"Boot Purge\" & Debt-for-Debt Exchange",
+  "historical_tag": "(IRC §§ 355 & 361 Spin-Offs, 1988 to 2026)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1027@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "United States Federal Corporate Tax Law",
+  "affected_instrument": "Internal Revenue Code, 26 U.S.C. §§ 355, 361(b)(3) & 361(c)(3); IRS Rev. Proc. 2018-53 & Rev. Proc. 2025-30 (90 FR 46776, Sept. 30, 2025)",
+  "proposition": "While Congress capped tax-free spin-off cash 'boot purges' at the subsidiary's net adjusted tax basis in 2004 (IRC Section 361(b)(3)), IRC Section 361(c)(3) contains no basis cap on SpinCo debt securities, letting parent corporations enlist intermediary banks to retire billions of parent debt above tax basis with $0 corporate sale tax, a lane Treasury tried to narrow in January 2025 and fully restored in September 2025.",
+  "mechanics": [
+    "Selling an appreciated corporate division for cash triggers 21%+ corporate tax on the entire gain above adjusted basis; instead, in a divisive reorganization under IRC §§ 368(a)(1)(D) and 355 (keeping third-party equity acquisitions below 50% under § 355(e)), SpinCo borrows cash and distributes it to Parent, which purges the cash to Parent creditors tax-free up to net adjusted basis under § 361(b)(3).",
+    "To extract billions more above low tax basis without triggering gain, Parent invokes IRC § 361(c)(3): SpinCo issues SpinCo debt securities ('qualified property' under § 361(c)(2)(B), which lacks § 361(b)(3)'s basis cap) to Parent, and under Rev. Proc. 2018-53 investment banks buy existing Parent debt in the market days before closing and swap it with Parent for the SpinCo notes (immediately resold for cash).",
+    "On January 16, 2025, Treasury/IRS proposed REG-112261-24 (90 FR 5220) to clamp down on investment-bank intermediated debt exchanges; after corporate M&A pushback, Treasury and the IRS formally withdrew REG-112261-24 on September 30, 2025 (90 FR 46776) and issued Rev. Proc. 2025-30 restoring the Rev. Proc. 2018-53 monetization framework."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "spin-off-361c3-debt-exchange-above-basis",
+        "mode": "contract",
+        "class_pin": "LVC-1027@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Intermediated SpinCo debt-for-debt exchange under IRC § 361(c)(3) monetizes division above adjusted tax basis with $0 corporate gain",
+        "premise": "Parent owns a $5B SpinCo division with only $1B net adjusted tax basis; a cash sale would trigger ~$840M federal corporate tax, and a § 361(b)(3) cash boot purge is capped at $1B.",
+        "source_refs": [
+          "irc-361-b3-c3",
+          "irs-withdrawal-2025"
+        ],
+        "record_outcome": "Treasury withdrew its Jan. 2025 proposed crackdown on Sept. 30, 2025 (90 FR 46776) and restored Rev. Proc. 2018-53 via Rev. Proc. 2025-30.",
+        "steps": [
+          {
+            "id": "tier1-basis-capped-cash-boot-purge",
+            "actor": "SpinCo & Distributing Parent",
+            "clause_gate": "IRC § 361(b)(3) Net-Basis Cap",
+            "move": "SpinCo borrows $1B cash and distributes it to Parent, which purges the $1B to Parent creditors up to SpinCo's $1B net adjusted tax basis.",
+            "effect": "Extracts first $1B tax-free; any additional cash distribution would trigger immediate corporate gain.",
+            "source_refs": [
+              "irc-361-b3-c3"
+            ]
+          },
+          {
+            "id": "tier2-uncapped-spinco-debt-exchange",
+            "actor": "Parent & Intermediary Investment Banks",
+            "clause_gate": "IRC § 361(c)(3) & Rev. Proc. 2018-53 / 2025-30",
+            "move": "SpinCo issues $2B of SpinCo debt securities ('qualified property') to Parent; intermediary banks buy $2B of Parent debt pre-closing and swap it for the SpinCo notes, remarketing the SpinCo notes for cash.",
+            "effect": "Retires $2B more of Parent debt above adjusted tax basis with $0 corporate-level gain while distributing ≥80% of SpinCo stock tax-free under § 355.",
+            "source_refs": [
+              "irc-361-b3-c3",
+              "irs-withdrawal-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Reforming RIC custom-basket redemptions under § 852(b)(6) alone leaves corporate divisive reorganizations under §§ 355 and 361(c)(3) untouched."
+              },
+              "how_stopped": "LVC-1027@1 L2 extends § 361(b)(3)'s net adjusted tax-basis cap to SpinCo debt obligations transferred under § 361(c)(3), and L3 aggregates 180-day investment-bank debt intermediation."
+            }
+          },
+          {
+            "id": "treasury-2025-withdrawal-restores-lane",
+            "actor": "U.S. Treasury & IRS",
+            "clause_gate": "90 FR 46776 & Rev. Proc. 2025-30 (Sept. 2025)",
+            "move": "Withdraws Jan. 2025 proposed REG-112261-24 restrictions and restores the Rev. Proc. 2018-53 private-ruling framework.",
+            "effect": "Preserves tax-free above-basis debt-for-debt spin-off monetization.",
+            "source_refs": [
+              "irs-withdrawal-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Tax-free parent deleveraging on $1B-basis / $5B-value SpinCo",
+          "before_label": "§ 361(b)(3) cash cap alone",
+          "after_label": "§ 361(b)(3) + § 361(c)(3) notes",
+          "closed_label": "Unified L2 adjusted-basis cap",
+          "rows": [
+            {
+              "label": "Tax-free value extracted by Parent",
+              "before_text": "$1.0B (capped at net tax basis)",
+              "after_text": "$3.0B ($1B cash + $2B debt swap, $0 tax)",
+              "closed_text": "$1.0B combined cap across cash & SpinCo debt",
+              "before_weight": 33,
+              "after_weight": 100,
+              "closed_weight": 33,
+              "polarity": "mover-gain"
+            }
+          ],
+          "footnote": "Illustrative $5B SpinCo with $1B net adjusted tax basis combining a $1B § 361(b)(3) cash boot purge and a $2B § 361(c)(3) debt-for-debt exchange under Rev. Proc. 2018-53 / Rev. Proc. 2025-30.",
+          "source_refs": [
+            "irc-361-b3-c3",
+            "irs-withdrawal-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2004-10-22"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2018-10-03"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2018-10-03"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-10-03"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2025-01-16"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2025-09-30"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Fully open following Treasury/IRS Sept. 30, 2025 withdrawal of REG-112261-24 and issuance of Rev. Proc. 2025-30"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2004-10-22"
+          },
+          "description": "American Jobs Creation Act of 2004 (Pub. L. 108-357, § 898) capped § 361(b)(3) cash boot purges at net adjusted basis while leaving § 361(c)(3) SpinCo debt-security transfers uncapped by basis.",
+          "source_refs": [
+            "irc-361-b3-c3"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-10-03"
+          },
+          "description": "IRS issued Rev. Proc. 2018-53 standardizing private letter rulings for investment-bank intermediated debt-for-debt and debt-for-equity spin-off monetizations.",
+          "source_refs": [
+            "irs-withdrawal-2025"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-01-16"
+          },
+          "description": "Treasury and IRS published Proposed Regulations REG-112261-24 (90 FR 5220) seeking to restrict intermediary bank debt exchanges and post-closing debt replacement.",
+          "source_refs": [
+            "irs-withdrawal-2025"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-09-30"
+          },
+          "description": "Treasury and IRS withdrew REG-112261-24 in full (90 FR 46776) and issued Rev. Proc. 2025-30 (Sept. 29, 2025), restoring Rev. Proc. 2018-53.",
+          "source_refs": [
+            "irs-withdrawal-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Federal corporate tax base under IRC § 361(b)(3)'s 2004 basis ceiling on spin-off cash extractions",
+      "moving_party": "Distributing parent corporation, SpinCo, and intermediary investment banks",
+      "protection_summary": "2004 statutory cap limiting tax-free spin-off cash monetization to the transferred division's net adjusted tax basis.",
+      "protection_basis": "26 U.S.C. §§ 361(b)(3) and 355(e).",
+      "holder_exposure": "Low-basis divisions worth billions above basis are monetized to retire parent debt with $0 corporate-level gain by issuing SpinCo debt securities instead of distributing SpinCo cash.",
+      "mover_optionality": "Combine a basis-capped § 361(b)(3) cash boot purge with an uncapped § 361(c)(3) intermediated SpinCo debt-for-debt exchange under Rev. Proc. 2018-53 / 2025-30.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed between Parent, SpinCo, and investment-bank debt intermediaries.",
+        "source_refs": [
+          "irc-361-b3-c3",
+          "irs-withdrawal-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires a valid § 355 active-business spin-off with <50% plan-related ownership shift under § 355(e).",
+        "source_refs": [
+          "irc-361-b3-c3"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 361(b)(3)'s adjusted-basis cap textually omits § 361(c)(3) 'qualified property' (which § 361(c)(2)(B) defines to include SpinCo debt securities).",
+        "source_refs": [
+          "irc-361-b3-c3"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in SEC Form 10 registration statements and IRS ruling requests under Rev. Proc. 2025-30.",
+        "source_refs": [
+          "irs-withdrawal-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Treasury withdrew its Jan. 2025 regulatory crackdown on Sept. 30, 2025; closing the basis-cap asymmetry requires legislation.",
+        "source_refs": [
+          "irs-withdrawal-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Allows above-basis corporate divestiture monetization with $0 corporate-level tax.",
+        "source_refs": [
+          "irc-361-b3-c3"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because IRC Section 361(b)(3)'s net-tax-basis cap applies to SpinCo cash while Section 361(c)(3) treats SpinCo debt securities as uncapped 'qualified property,' parent corporations retire billions in parent debt above tax basis tax-free via investment-bank debt-for-debt exchanges."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "irc-361-b3-c3",
+      "locator": "26 U.S.C. § 361(b)(3) (Basis-Capped Cash) vs. § 361(c)(3) (Uncapped SpinCo Securities)",
+      "text": "§ 361(b)(3): ...this paragraph shall apply only to the extent that the sum of the money and the fair market value of other property transferred to such creditors does not exceed the adjusted bases of such assets transferred...\n§ 361(c)(3): For purposes of this subsection, any transfer of qualified property by the corporation to its creditors in connection with the reorganization shall be treated as a distribution to its shareholders pursuant to the plan of reorganization.",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "The § 361(b)(3) vs. § 361(c)(3) split is the workhorse monetization engine of large-cap U.S. spin-offs: after Treasury's September 2025 withdrawal of REG-112261-24 and restoration of Rev. Proc. 2018-53 via Rev. Proc. 2025-30, closing above-basis debt-for-debt exchanges requires Congress to extend the 2004 basis cap to SpinCo debt securities.",
+    "strongest_counterargument": "Treasury's January 2025 proposed regulations (REG-112261-24) argued that investment banks buying parent debt days before closing act as conduits rather than long-standing creditors and circumvent § 361(b)(3)'s statutory anti-abuse grant.",
+    "response": "Following extensive bar comments emphasizing § 361(c)(3)'s plain text and transactional certainty in corporate separations, Treasury and the IRS withdrew REG-112261-24 in full on September 30, 2025 and reinstated Rev. Proc. 2018-53.",
+    "outcome": "upheld",
+    "source_refs": [
+      "irc-361-b3-c3",
+      "irs-withdrawal-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "U.S. federal corporate reorganization tax law (26 U.S.C. §§ 355, 361, 368(a)(1)(D)) through Rev. Proc. 2025-30 (Sept. 2025).",
+    "reviewed_sources": [
+      {
+        "id": "irc-361-b3-c3",
+        "kind": "statute",
+        "title": "Internal Revenue Code, 26 U.S.C. § 361(b)(3) & § 361(c)(3) (Nonrecognition of Gain or Loss to Corporations; Transfers to Creditors)",
+        "publisher": "United States Congress",
+        "citation": "26 U.S.C. § 361(b)(3), (c)(2)(B), (c)(3)",
+        "pin_cite": "Basis-Capped Cash Boot Purge vs. Uncapped SpinCo Debt-Security Creditor Exchanges",
+        "url": "https://www.law.cornell.edu/uscode/text/26/361",
+        "retrieved_date": "2026-12-22",
+        "version": "Current U.S. Code (2026)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "irs-withdrawal-2025",
+        "kind": "regulation",
+        "title": "Treasury & IRS Withdrawal of Notice of Proposed Rulemaking REG-112261-24 (Corporate Separations, Incorporations, and Reorganizations)",
+        "publisher": "Department of the Treasury / Internal Revenue Service",
+        "citation": "90 FR 46776 (Sept. 30, 2025) & Rev. Proc. 2025-30 (Sept. 29, 2025)",
+        "pin_cite": "Withdrawal of Proposed § 361 Debt-Exchange Restrictions & Restoration of Rev. Proc. 2018-53",
+        "url": "https://www.federalregister.gov/documents/2025/09/30/2025-19018/guidance-regarding-certain-matters-relating-to-nonrecognition-of-gain-or-loss-in-corporate",
+        "retrieved_date": "2026-12-22",
+        "version": "Published September 30, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential taxpayer-specific IRS Private Letter Rulings issued under Rev. Proc. 2018-53 and Rev. Proc. 2025-30."
+    ],
+    "non_claims": [
+      "Above-basis debt-for-debt monetization still requires satisfying all general IRC § 355 spin-off requirements (five-year active trade or business, corporate business purpose, non-device, ≥80% control distribution, and avoiding a ≥50% equity acquisition under § 355(e))."
+    ]
+  },
+  "detection_prompt": "Compare the net adjusted tax basis of assets contributed to SpinCo against total parent deleveraging: cash distributed under IRC § 361(b)(3) is capped at net basis, whereas SpinCo debt securities exchanged via intermediary banks under § 361(c)(3) and Rev. Proc. 2025-30 bypass the basis cap.",
+  "related_advisories": [
+    "LVE-2026-0052",
+    "LVE-2026-0021",
+    "LVE-2026-0032"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

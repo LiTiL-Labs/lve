@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0043",
+  "revision": 1,
+  "pin": "LVE-2026-0043@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0043",
+  "json_url": "https://lve.litil.ai/LVE-2026-0043.json",
+  "legacy_aliases": [],
+  "title": "The Hertz Solvent-Debtor Make-Whole Wipeout Attempt",
+  "historical_tag": "(Hertz, 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1024@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York / Federal Bankruptcy Law",
+  "affected_instrument": "The Hertz Corporation Senior Notes Base & Supplemental Indentures (2022, 2024, 2026 & Nov. 25, 2019 6.000% due 2028 Notes, ~$2.7B aggregate)",
+  "proposition": "Emerging solvent from Chapter 11 in June 2021, Hertz paid ~$1.1 billion to existing stockholders while attempting to label ~$2.7 billion of unsecured bondholders 'unimpaired' by paying par plus 0.15% federal judgment interest and $0 of >$270 million in make-whole premiums and contract-rate interest, an exploit the Third Circuit reversed under the absolute priority rule and solvent-debtor exception.",
+  "mechanics": [
+    "Hertz filed Chapter 11 in May 2020 with ~$2.7 billion of Senior Notes (due 2022, 2024, 2026, and 2028), triggering automatic acceleration of principal and accrued interest under Base Indenture Section 602, while Supplemental Indenture Section 6 triggered the Applicable Premium upon redemption prior to stated calendar call dates (e.g., January 15, 2023 on the 2028 Notes) 'and prior to maturity thereof.'",
+    "After used-car prices surged, Hertz emerged solvent on June 30, 2021: its confirmed plan distributed ~$1.1 billion in cash, stock, and 30-year warrants to pre-petition equity holders while paying bondholders par plus ~0.15% federal judgment interest, asserting 11 U.S.C. § 502(b)(2) disallowed ~$147 million in make-whole premiums and ~$125 million+ in post-petition contract interest as 'unmatured interest.'",
+    "On September 10, 2024 (In re The Hertz Corp., 120 F.4th 1181; U.S. Supreme Court cert. denied Jan. 12, 2026, No. 24-1062), the Third Circuit held (1) the ~$147 million redemption premiums were contractually triggered because 'prior to maturity thereof' referred to Stated Maturity, and (2) although make-wholes are unmatured interest under § 502(b)(2) in an insolvent case, the absolute priority rule bars a solvent debtor from handing ~$1.1 billion to equity without first paying creditors' full >$270 million contract make-whole and contract-rate interest."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "hertz-solvent-debtor-make-whole-reversal",
+        "mode": "contract",
+        "class_pin": "LVC-1024@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Solvent Chapter 11 debtor's attempt to hand ~$1.1B to equity while skipping >$270M bond make-wholes & interest reversed",
+        "premise": "Hertz emerges solvent in June 2021 before the 2024/2026/2028 Notes' par-call dates, paying equity ~$1.1B while invoking 11 U.S.C. § 502(b)(2) to pay noteholders 0.15% interest and $0 make-whole.",
+        "source_refs": [
+          "hertz-3cir-2024",
+          "hertz-scotus-2026",
+          "hertz-indenture-2019"
+        ],
+        "record_outcome": "Third Circuit reversed (120 F.4th 1181, Sept. 10, 2024; cert. denied Jan. 12, 2026), ordering payment of >$270M (~$147M make-wholes + ~$125M+ contract interest).",
+        "steps": [
+          {
+            "id": "solvent-plan-pays-equity-skips-makewhole",
+            "actor": "The Hertz Corporation (June 2021 Plan)",
+            "clause_gate": "11 U.S.C. §§ 502(b)(2) & 1124(1) Claim",
+            "move": "Pays ~$1.1B in cash, stock, and warrants to stockholders while retiring ~$2.7B of Senior Notes in cash with 0.15% federal judgment interest and $0 make-whole.",
+            "effect": "Attempts to shift >$270M of call protection and contract interest from senior creditors to junior equity.",
+            "source_refs": [
+              "hertz-3cir-2024"
+            ]
+          },
+          {
+            "id": "contractual-redemption-trigger-confirmed",
+            "actor": "Third Circuit (Contract Prong)",
+            "clause_gate": "Supplemental Indenture § 6 Calendar Call Window",
+            "move": "Holds 'prior to maturity thereof' in § 6(a) refers to Stated Maturity, so Hertz's June 2021 reorganization cash payoff prior to the 2022/2023 par-call dates contractually triggered ~$147M in redemption premiums.",
+            "effect": "Distinguishes Momentive on the indenture text while classifying the make-whole as § 502(b)(2) unmatured interest.",
+            "source_refs": [
+              "hertz-3cir-2024",
+              "hertz-indenture-2019"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Triggering the Applicable Premium upon automatic acceleration (L1) clears Momentive's hurdle, yet a solvent debtor can still contest reorganization plan payoffs or attempt to pay 0.15% statutory post-petition interest."
+              },
+              "how_stopped": "LVC-1024@1 L2 explicitly covers any post-petition repayment, refinancing, or plan distribution prior to the par-call date and preserves full contract default-rate post-petition interest across any solvent-estate proceeding."
+            }
+          },
+          {
+            "id": "absolute-priority-solvent-debtor-reversal",
+            "actor": "Third Circuit & U.S. Supreme Court",
+            "clause_gate": "120 F.4th 1181 (cert. denied Jan. 12, 2026)",
+            "move": "Enforces the absolute priority rule and solvent-debtor exception, holding equity cannot recover ~$1.1B unless creditors receive full contract interest and triggered make-wholes.",
+            "effect": "Awards noteholders >$270M (~$147M make-wholes + ~$125M+ contract interest).",
+            "source_refs": [
+              "hertz-3cir-2024",
+              "hertz-scotus-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Make-whole & post-petition interest above par on ~$2.7B notes",
+          "before_label": "Hertz June 2021 Ch. 11 Plan",
+          "after_label": "Bankr. Ct. 2021-2022 rulings",
+          "closed_label": "3d Cir. 2024 / SCOTUS Jan. 2026",
+          "rows": [
+            {
+              "label": "Noteholder recovery above principal",
+              "before_text": "0.15% federal judgment rate ($0 make-whole)",
+              "after_text": "0.15% rate upheld below (equity kept ~$1.1B)",
+              "closed_text": ">$270M (~$147M make-whole + ~$125M+ contract int.)",
+              "before_weight": 3,
+              "after_weight": 3,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects the Third Circuit's September 10, 2024 decision (120 F.4th 1181) and the U.S. Supreme Court's January 12, 2026 denial of certiorari (No. 24-1062).",
+          "source_refs": [
+            "hertz-3cir-2024",
+            "hertz-scotus-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2019-11-25"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2019-11-25"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2021-06-30"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2021-06-10"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2021-07-01"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-09-10"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2026-01-12"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-11-25"
+          },
+          "description": "Hertz issued its $900M 6.000% Senior Notes due 2028 (alongside 2022, 2024, and 2026 Notes totaling ~$2.7B) with Base § 602 acceleration and Supplemental § 6 calendar-date call protection.",
+          "source_refs": [
+            "hertz-indenture-2019",
+            "hertz-3cir-2024"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-06-30"
+          },
+          "description": "Emerging solvent from Chapter 11, Hertz distributed ~$1.1B to stockholders while paying noteholders $0 make-whole and ~0.15% federal judgment interest.",
+          "source_refs": [
+            "hertz-3cir-2024"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-07-01"
+          },
+          "description": "Trustee Wells Fargo filed Adv. Pro. No. 21-50995-MFW in Bankr. D. Del. seeking >$270M in make-whole premiums and contract-rate post-petition interest.",
+          "source_refs": [
+            "hertz-3cir-2024"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-09-10"
+          },
+          "description": "Third Circuit (120 F.4th 1181) reversed and ordered payment of >$270M in make-wholes and contract interest; U.S. Supreme Court denied certiorari on January 12, 2026 (No. 24-1062).",
+          "source_refs": [
+            "hertz-3cir-2024",
+            "hertz-scotus-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Blocked in Verified Receipt",
+  "profiles": [
+    {
+      "protected_party": "Senior unsecured noteholders (~$2.7B principal across 2022, 2024, 2026 & 2028 series)",
+      "moving_party": "Solvent reorganized Chapter 11 debtor and pre-petition / plan equity holders",
+      "protection_summary": "Seniority over equity for full contractually triggered redemption premiums (~$147M) and contract-rate post-petition interest (~$125M+).",
+      "protection_basis": "Supplemental Indenture Section 6, 11 U.S.C. §§ 1124(1) & 1129(b), and the solvent-debtor absolute priority rule.",
+      "holder_exposure": "Solvent debtor attempts to use Bankruptcy Code § 502(b)(2) to transfer >$270M of creditor yield and call protection directly to junior stockholders.",
+      "mover_optionality": "Classify bondholders as 'unimpaired' under § 1124(1) while paying 0.15% statutory interest and $0 make-whole so equity captures ~$1.1B without a creditor plan vote.",
+      "who": {
+        "value": "coalition",
+        "detail": "Reorganized debtor and plan equity sponsors.",
+        "source_refs": [
+          "hertz-3cir-2024"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Attempted upon solvent Chapter 11 emergence on June 30, 2021.",
+        "source_refs": [
+          "hertz-3cir-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Interaction between 11 U.S.C. § 502(b)(2) unmatured-interest disallowance and § 1129(b) absolute priority in solvent estates.",
+        "source_refs": [
+          "hertz-3cir-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in Chapter 11 plan reserving make-whole and interest litigation post-emergence.",
+        "source_refs": [
+          "hertz-3cir-2024"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Reversed by Third Circuit (120 F.4th 1181); cert. denied Jan. 12, 2026, enforcing >$270M payout.",
+        "source_refs": [
+          "hertz-3cir-2024",
+          "hertz-scotus-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Attempted wipeout of ~$147M make-whole premiums + ~$125M+ post-petition contract interest.",
+        "source_refs": [
+          "hertz-3cir-2024"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "While Third, Fifth, and Ninth Circuit precedent treats make-whole premiums as unmatured interest disallowed in insolvent bankruptcies under Section 502(b)(2), a solvent Chapter 11 debtor cannot distribute value to stockholders without paying contractually triggered make-wholes and contract-rate interest in full."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "hertz-indenture-2019",
+      "locator": "Hertz Nov. 25, 2019 Base Indenture § 602 & First Supplemental Indenture § 6 (2028 Notes)",
+      "text": "Base § 602: \"...if an Event of Default with respect to Notes of any series specified in Section 601(viii) or Section 601(ix) [bankruptcy] with respect to the Company occurs and is continuing... the principal of and accrued but unpaid interest on all the Outstanding Notes of such series will ipso facto become immediately due and payable...\"\nSupp. § 6: \"At any time prior to January 15, 2023, the 2028 Notes may also be redeemed (by the Company or any other person) in whole or in part, at the Company's option, at a price... equal to 100.0% of the principal amount thereof plus the Applicable Premium...\"",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Hertz and Momentive together map the two hurdles every bondholder must clear in Chapter 11: first, the indenture's redemption/acceleration wording must contractually trigger the make-whole on a post-petition payoff (failed in Momentive, cleared in Hertz); second, because three circuits now treat make-wholes as § 502(b)(2) unmatured interest, full cash collection requires a solvent estate (cleared in Hertz) or oversecured § 506(b) status.",
+    "strongest_counterargument": "Hertz (and Judge Porter in partial dissent) argued Section 502(b)(2)'s statutory text flatly disallows unmatured interest without carving out solvent debtors and that § 1124(1) impairment turns on Code disallowance rather than equitable exceptions.",
+    "response": "Judge Ambro held the Bankruptcy Code incorporates the absolute priority rule across unimpaired and impaired classes alike, forbidding a solvent debtor from pocketing Chapter 11's interest pause to enrich junior stockholders by ~$1.1 billion at creditors' expense.",
+    "outcome": "rejected",
+    "source_refs": [
+      "hertz-3cir-2024",
+      "hertz-scotus-2026",
+      "hertz-indenture-2019"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "New York indenture law and Third Circuit federal bankruptcy law (120 F.4th 1181, cert. denied Jan. 12, 2026).",
+    "reviewed_sources": [
+      {
+        "id": "hertz-3cir-2024",
+        "kind": "opinion",
+        "title": "In re The Hertz Corporation (Wells Fargo Bank, N.A. v. The Hertz Corp.)",
+        "publisher": "U.S. Court of Appeals for the Third Circuit",
+        "citation": "120 F.4th 1181 (3d Cir. Sept. 10, 2024)",
+        "pin_cite": "Contractual Trigger of 2024/2026/2028 Redemption Premiums, § 502(b)(2) Classification & Solvent-Debtor Reversal",
+        "url": "https://www2.ca3.uscourts.gov/opinarch/231169p.pdf",
+        "retrieved_date": "2026-12-22",
+        "version": "Precedential Opinion (Sept. 10, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hertz-scotus-2026",
+        "kind": "docket",
+        "title": "The Hertz Corporation v. Wells Fargo Bank, N.A., U.S. Supreme Court Docket No. 24-1062",
+        "publisher": "Supreme Court of the United States",
+        "citation": "No. 24-1062 (cert. denied Jan. 12, 2026)",
+        "pin_cite": "Finality of Third Circuit >$270M Solvent-Debtor Judgment Following Solicitor General Amicus Review",
+        "url": "https://www.supremecourt.gov/docket/docketfiles/html/public/24-1062.html",
+        "retrieved_date": "2026-12-22",
+        "version": "Certiorari Denied January 12, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hertz-indenture-2019",
+        "kind": "agreement",
+        "title": "The Hertz Corporation Senior Notes Base Indenture (Nov. 25, 2019)",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 8-K Ex. 4.1 (Nov. 25, 2019)",
+        "pin_cite": "Section 601(viii)-(ix) & Section 602 Acceleration of Maturity",
+        "url": "https://www.sec.gov/Archives/edgar/data/1657853/000165785319000153/hertz-exhibit41xbasein.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Executed November 25, 2019",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "No make-whole applied to Hertz's 2022 Notes because their par-call window had already opened prior to the June 2021 payoff; the ~$147M make-whole recovery derived from the 2024 Notes early-redemption fee and the 2026 and 2028 Notes Applicable Premiums."
+    ]
+  },
+  "detection_prompt": "Check both prongs of LVC-1024@1: (1) does Section 6.02 / Section 602 expressly trigger the Applicable Premium upon automatic bankruptcy acceleration prior to the par-call date, and (2) does the indenture preserve full contract-rate post-petition interest across solvent-debtor restructurings?",
+  "related_advisories": [
+    "LVE-2026-0042",
+    "LVE-2026-0025",
+    "LVE-2026-0026"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

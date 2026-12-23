@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0049",
+  "revision": 1,
+  "pin": "LVE-2026-0049@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0049",
+  "json_url": "https://lve.litil.ai/LVE-2026-0049.json",
+  "legacy_aliases": [],
+  "title": "The Kellner \"Daisy-Chain\" Advance-Notice Bylaw",
+  "historical_tag": "(Kellner / AIM, 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1025@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Amended and Restated Bylaws of AIM ImmunoTech Inc., Article I, Section 1.4 (adopted Mar. 28, 2023)",
+  "proposition": "Adopting sprawling advance-notice bylaws ahead of a proxy fight (including a 1,099-word single-sentence ownership clause, recursive 'Stockholder Associated Person' daisy chains, and 10-year public-company consulting lookbacks) lets an incumbent board set hidden tripwires to disqualify dissident director slates unless struck down under Delaware's facial-validity and enhanced-scrutiny review.",
+  "mechanics": [
+    "Facing a recurring activist campaign, AIM ImmunoTech's board amended Section 1.4 of its bylaws on March 28, 2023 to layer a recursive 'Stockholder Associated Person' ('SAP') definition across a 24-month AAU lookback (§ 1.4(c)(1)(D)), a 10-year public-company consulting/nomination lookback (§ 1.4(c)(1)(E)), a 'first contact' date rule (§ 1.4(c)(1)(H)), and a 1,099-word single-sentence ownership and 'principal competitor' hedge clause (§ 1.4(c)(3)(B)).",
+    "When stockholder Ted Kellner submitted a director nomination notice on August 3, 2023, the AIM board rejected his slate off the annual-meeting ballot on August 23, 2023 without a cure opportunity.",
+    "On July 11, 2024 (320 A.3d 239), the Delaware Supreme Court held the 1,099-word Ownership Provision facially invalid as unintelligible and held all four appealed March 2023 provisions inequitable and unenforceable because the board adopted them to thwart the proxy contest, while still denying Kellner ballot relief because his notice contained deceptive misstatements violating AIM's valid 2016 bylaw."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "kellner-advance-notice-daisy-chain",
+        "mode": "contract",
+        "class_pin": "LVC-1025@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Cloudy-day 1,099-word ownership and SAP daisy-chain bylaws struck in equity while deceptive notice still fails",
+        "premise": "Incumbent board amends Section 1.4 ahead of an anticipated proxy contest, adding recursive SAP definitions, 10-year consulting lookbacks, and a 1,099-word ownership sentence.",
+        "source_refs": [
+          "kellner-delsupr-2024",
+          "aim-proxy-2023"
+        ],
+        "record_outcome": "Del. Supr. (320 A.3d 239) struck the 1,099-word clause facially and held all four clauses inequitable, while denying ballot access due to false 2016-bylaw disclosures.",
+        "steps": [
+          {
+            "id": "cloudy-day-bylaw-expansion",
+            "actor": "AIM ImmunoTech Board",
+            "clause_gate": "DGCL § 109 & Amended Bylaw § 1.4",
+            "move": "Adopts March 28, 2023 bylaws layering recursive 'Stockholder Associated Person' daisy chains across 24-month AAU, 10-year consulting, first-contact, and 1,099-word ownership clauses.",
+            "effect": "Creates sprawling third-party disclosure tripwires with no deficiency cure period.",
+            "source_refs": [
+              "kellner-delsupr-2024",
+              "aim-proxy-2023"
+            ]
+          },
+          {
+            "id": "ballot-rejection-after-deadline",
+            "actor": "AIM ImmunoTech Board",
+            "clause_gate": "Aug. 23, 2023 Notice Rejection",
+            "move": "Rejects Kellner's August 3, 2023 director nomination notice off the annual-meeting ballot after the nomination window closes.",
+            "effect": "Blocks rival nominees from standing for stockholder election.",
+            "source_refs": [
+              "kellner-delsupr-2024"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Bounding SAP definitions and carving out passive LPs removes third-party daisy chains, yet multi-year unrelated lookbacks and zero-cure traps can still disqualify a timely slate.",
+                "L2": "Capping lookbacks at 12 months and adding a 5-business-day cure period protects good-faith notices, yet an incumbent board can still amend the bylaws on the eve of a contest unless mid-cycle amendments are frozen."
+              },
+              "how_stopped": "LVC-1025@1 L3 combines bounded nominating-party scope, a 12-month subject-company lookback, a 5-business-day cure period, and a 90-day pre-window freeze against mid-contest bylaw amendments."
+            }
+          },
+          {
+            "id": "supreme-court-twice-tested-split",
+            "actor": "Delaware Supreme Court",
+            "clause_gate": "Facial (§ 109) vs. Equitable (Coster) Review",
+            "move": "Strikes the 1,099-word clause facially and holds all four 2023 clauses unenforceable in equity, while affirming ballot denial because Kellner's notice lied under AIM's valid 2016 bylaw.",
+            "effect": "Invalidates cloudy-day tripwires while leaving clear-day broad bylaws facially lawful.",
+            "source_refs": [
+              "kellner-delsupr-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Enforceability of March 2023 bylaw tripwires",
+          "before_label": "Board-adopted 4 clauses",
+          "after_label": "Del. Supr. facial review",
+          "closed_label": "Equitable review & L3 governance rule",
+          "rows": [
+            {
+              "label": "Tripwire survival rate",
+              "before_text": "4 of 4 clauses enforced by board",
+              "after_text": "3 of 4 facially valid (1,099-word struck)",
+              "closed_text": "0 of 4 enforceable in equity (ballot still lost on 2016 lie)",
+              "before_weight": 100,
+              "after_weight": 75,
+              "closed_weight": 0,
+              "polarity": "mover-gain"
+            }
+          ],
+          "footnote": "Reflects the July 11, 2024 Delaware Supreme Court holding in Kellner v. AIM ImmunoTech Inc., 320 A.3d 239.",
+          "source_refs": [
+            "kellner-delsupr-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2023-03-28"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2023-03-28"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2023-08-23"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-03-28"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2023-08-25"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-07-11"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Facially valid 'clear-day' advance-notice bylaws with broad SAP and lookback clauses remain enforceable unless inequitably deployed"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-03-28"
+          },
+          "description": "AIM ImmunoTech's board adopted amended Section 1.4 advance-notice bylaws containing recursive SAP definitions and the 1,099-word Section 1.4(c)(3)(B) sentence.",
+          "source_refs": [
+            "kellner-delsupr-2024",
+            "aim-proxy-2023"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-08-23"
+          },
+          "description": "AIM's board rejected Ted Kellner's August 3, 2023 director nomination notice, keeping his dissident nominees off the annual-meeting ballot.",
+          "source_refs": [
+            "kellner-delsupr-2024"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-08-25"
+          },
+          "description": "Kellner filed expedited Chancery litigation (C.A. No. 2023-0879-LWW) challenging the amended advance-notice bylaws.",
+          "source_refs": [
+            "kellner-delsupr-2024"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-07-11"
+          },
+          "description": "Delaware Supreme Court (320 A.3d 239) held § 1.4(c)(3)(B) facially invalid, held three other clauses facially valid yet inequitably unenforceable, and denied ballot relief due to Kellner's false 2016-bylaw disclosures.",
+          "source_refs": [
+            "kellner-delsupr-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public stockholders nominating rival director candidates at an annual meeting",
+      "moving_party": "Incumbent board adopting defensive advance-notice bylaw amendments under DGCL § 109",
+      "protection_summary": "Stockholder franchise right to nominate and vote for competing director candidates under intelligible rules.",
+      "protection_basis": "DGCL § 109(b) and enhanced equitable scrutiny under Coster v. UIP Cos. and Kellner (Del. 2024).",
+      "holder_exposure": "Because the Supreme Court reversed Chancery's facial invalidation of three clauses, broad 'clear-day' advance-notice bylaws survive facial attack unless challengers prove inequitable board conduct.",
+      "mover_optionality": "Embed expansive SAP definitions, multi-year consulting lookbacks, and first-contact rules on a clear day to create technical disqualification grounds without a cure window.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Adopted unilaterally by the board of directors under charter bylaw-amendment power.",
+        "source_refs": [
+          "kellner-delsupr-2024"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered when a stockholder submits nominations within the annual-meeting notice window.",
+        "source_refs": [
+          "kellner-delsupr-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "ambiguity",
+        "detail": "Recursive 'Stockholder Associated Person' chain and 1,099-word single-sentence ownership clause.",
+        "source_refs": [
+          "kellner-delsupr-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed via Form 8-K; rejection delivered after nomination deadline expires.",
+        "source_refs": [
+          "aim-proxy-2023"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Delaware courts invalidate unintelligible bylaws facially and enjoin 'cloudy-day' preclusive tripwires in equity.",
+        "source_refs": [
+          "kellner-delsupr-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Disqualifies dissident director slates from the annual election ballot.",
+        "source_refs": [
+          "kellner-delsupr-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "While Delaware's Supreme Court struck AIM's 1,099-word ownership sentence facially and condemned 'cloudy-day' tripwires in equity, its holding that broad AAU, 10-year consulting, and first-contact bylaws are facially valid keeps clear-day nomination traps alive unless bounded in the bylaws."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "kellner-delsupr-2024",
+      "locator": "Kellner v. AIM ImmunoTech Inc., 320 A.3d 239, 245 (Del. 2024) · Twice-Tested Bylaw Holding",
+      "text": "Applying this framework to the current appeal, we hold that: (1) one 'unintelligible' bylaw is invalid; (2) the remaining amended advance notice bylaws subject to this appeal are valid because they are consistent with the certificate of incorporation, not prohibited by law, and address a proper subject matter; and (3) the AIM board acted inequitably when it adopted the amended bylaws for the primary purpose of interfering with, and ultimately rejecting, Kellner's nominations.",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Kellner sharply separated facial bylaw validity under DGCL § 109(b) from equitable enforcement: only genuinely indecipherable clauses (like AIM's 1,099-word single sentence) fail on their face, whereas broad clear-day disclosure clauses survive facial challenges and are tested for inequitable 'tripwire' deployment.",
+    "strongest_counterargument": "AIM's board argued that concealed activist recidivism justified sweeping SAP daisy-chain and 10-year consulting disclosures, while Kellner argued all four overbroad provisions should be declared void on their face.",
+    "response": "Chief Justice Seitz rejected facial invalidation for three of the four clauses (requiring facial challengers to prove a bylaw cannot operate lawfully under any circumstance), held all four inequitable as adopted mid-threat, and still barred Kellner's slate for lying under AIM's valid 2016 bylaw.",
+    "outcome": "mixed",
+    "source_refs": [
+      "kellner-delsupr-2024",
+      "aim-proxy-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "Delaware corporate governance law (DGCL § 109(b) and July 2024 Delaware Supreme Court decision).",
+    "reviewed_sources": [
+      {
+        "id": "kellner-delsupr-2024",
+        "kind": "opinion",
+        "title": "Kellner v. AIM ImmunoTech Inc.",
+        "publisher": "Supreme Court of the State of Delaware",
+        "citation": "320 A.3d 239 (Del. July 11, 2024)",
+        "pin_cite": "Facial Invalidity of 1,099-Word Ownership Bylaw, Equitable Unenforceability of Four March 2023 Provisions & Denial of Relief",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=366380",
+        "retrieved_date": "2026-12-22",
+        "version": "En Banc Opinion (July 11, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "aim-proxy-2023",
+        "kind": "filing",
+        "title": "AIM ImmunoTech Inc. Definitive Proxy Statement on Schedule 14A (DEFC14A)",
+        "publisher": "SEC EDGAR",
+        "citation": "Schedule 14A (Nov. 2023)",
+        "pin_cite": "March 28, 2023 Amended Article I, Section 1.4 Advance-Notice Bylaws & Rejection of August 3, 2023 Notice",
+        "url": "https://www.sec.gov/Archives/edgar/data/946644/000119312523268308/d487484ddefc14a.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Filed 2023",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Sealed Chancery deposition exhibits concerning pre-July 2023 insurgent coordination."
+    ],
+    "non_claims": [
+      "Kellner did not win placement on AIM's ballot: although the Delaware Supreme Court held all four appealed 2023 bylaw provisions unenforceable in equity, it affirmed 'no further action warranted' because Kellner submitted false disclosures violating AIM's pre-existing 2016 AAU bylaw."
+    ]
+  },
+  "detection_prompt": "Review advance-notice bylaws for recursive Stockholder Associated Person definitions, multi-year unrelated-company lookbacks, missing passive-LP carve-outs, single-sentence ownership mazes, missing deficiency cure windows, and mid-contest adoption dates.",
+  "related_advisories": [
+    "LVE-2026-0014",
+    "LVE-2026-0031",
+    "LVE-2026-0050"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

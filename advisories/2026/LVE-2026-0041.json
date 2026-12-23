@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0041",
+  "revision": 1,
+  "pin": "LVE-2026-0041@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0041",
+  "json_url": "https://lve.litil.ai/LVE-2026-0041.json",
+  "legacy_aliases": [],
+  "title": "The Sabre \"Pari-Plus\" Intercompany Double-Dip",
+  "historical_tag": "(Sabre, 2023)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1018@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Sabre GLBL Inc. Amended & Restated Credit Agreement (Feb. 19, 2013, as amended through Aug. 15, 2022) & Sabre Financial Borrower, LLC $700M Term Loan / Pari Passu Intercompany Loan (June 13, 2023)",
+  "proposition": "Because Section 7.03(s)(6) barred foreign non-loan-party subsidiaries from guaranteeing new pari-passu first-lien debt of Sabre GLBL directly, Sabre routed $700 million through a non-guarantor SPV (Sabre Financial Borrower, LLC) backed by foreign subsidiary guarantees and lent the cash down to Sabre GLBL on a pari-passu first-lien basis, giving Centerbridge-led lenders both a ratable 1L claim at Sabre GLBL and exclusive foreign-guarantee structural seniority.",
+  "mechanics": [
+    "Under Sabre GLBL Inc.'s Credit Agreement, Section 7.03(s) authorized pari-passu first-lien 'Additional Notes' or loans joining the May 9, 2012 First-Lien Intercreditor Agreement (§ 5.13(a)), subject to proviso (6) stating 'such Additional Notes shall not be subject to any Guarantee by any Restricted Subsidiary other than a Loan Party.'",
+    "To give private-credit lenders led by Centerbridge exclusive structural credit support from unpledged Foreign Subsidiaries without violating Section 7.03(s)(6), Sabre split the June 13, 2023 refinancing into two legs: indirect consolidated SPV Sabre Financial Borrower, LLC borrowed $700 million externally (at 13.25% cash / 14.75% PIK initial rate) guaranteed by intermediate parent Sabre Financing Holdings, LLC and Foreign Subsidiaries across eight countries.",
+    "Sabre Financial Borrower, LLC simultaneously lent the $700 million down to Sabre GLBL Inc. under an Intercompany Secured Term Loan ('Pari Passu Loan Agreement') carrying zero foreign guarantees (satisfying § 7.03(s)(6) and joining the 1L Intercreditor waterfall), then pledged that $700 million 1L intercompany claim to Centerbridge, creating a two-pronged 'pari-plus / double-dip' recovery stack used to retire $650 million of 2025 secured notes and $15 million of term loans."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "sabre-spv-intercompany-pari-plus",
+        "mode": "contract",
+        "class_pin": "LVC-1018@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "SPV Sabre Financial Borrower takes 8-country foreign guarantees and lends $700M to Sabre GLBL on a 1L intercompany basis",
+        "premise": "Section 7.03(s)(6) bars Foreign Non-Loan Parties from guaranteeing new pari-passu 1L debt of Sabre GLBL directly, while allowing Sabre GLBL to borrow a pari-passu 1L intercompany loan.",
+        "source_refs": [
+          "sabre-8k-2023",
+          "sabre-10q-2023"
+        ],
+        "record_outcome": "Closed June 13, 2023 ($700M at 13.25% cash / 14.75% PIK initial rate) without court challenge, retiring $665M of 2025 notes and term loans.",
+        "steps": [
+          {
+            "id": "spv-external-loan-with-foreign-guarantees",
+            "actor": "Sabre Financial Borrower, LLC & Centerbridge",
+            "clause_gate": "Non-Loan-Party Debt & Foreign Subsidiary Guarantees",
+            "move": "Indirect SPV Sabre Financial Borrower borrows $700M guaranteed by intermediate parent Sabre Financing Holdings and Foreign Subsidiaries across 8 countries.",
+            "effect": "Captures unpledged foreign subsidiary credit support outside § 7.03(s)(6).",
+            "source_refs": [
+              "sabre-8k-2023"
+            ]
+          },
+          {
+            "id": "pari-passu-1l-intercompany-loan",
+            "actor": "Sabre Financial Borrower → Sabre GLBL Inc.",
+            "clause_gate": "§ 7.03(s) & 2012 1L Intercreditor § 5.13(a)",
+            "move": "SPV lends the $700M down to Sabre GLBL via the Pari Passu Loan Agreement (with no direct foreign guarantee on the intercompany loan) and pledges that 1L loan to Centerbridge.",
+            "effect": "Joins Sabre GLBL's 1st-lien collateral pool ratably while keeping exclusive foreign guarantees ('pari-plus').",
+            "source_refs": [
+              "sabre-8k-2023",
+              "sabre-10q-2023"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "LVC-1018@1 L1 mandates that any intercompany loan from a non-Loan Party into a Loan Party be completely unsecured and subordinated in right of payment pursuant to the Intercompany Subordination Agreement, preventing the SPV from taking a 1L intercompany lien."
+            }
+          },
+          {
+            "id": "discounted-2025-debt-retirement",
+            "actor": "Sabre GLBL Inc.",
+            "clause_gate": "Proceeds Application",
+            "move": "Uses net proceeds to repurchase $650M of 9.25% Senior Secured Notes due 2025 and $15M of Term Loans.",
+            "effect": "Extends maturity runway while diluting legacy 1L lenders relative to Centerbridge's pari-plus stack.",
+            "source_refs": [
+              "sabre-8k-2023",
+              "sabre-10q-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Collateral & guarantee backing per $1 of 1L debt",
+          "before_label": "Legacy Sabre GLBL 1L debt",
+          "after_label": "June 2023 $700M SPV facility",
+          "closed_label": "L1 mandatory intercompany subordination",
+          "rows": [
+            {
+              "label": "Recourse stack held by lender",
+              "before_text": "Domestic Loan Party 1L pool only",
+              "after_text": "Domestic 1L pool + 8-country foreign guarantees",
+              "closed_text": "Inbound SPV loan forced unsecured & junior",
+              "before_weight": 55,
+              "after_weight": 100,
+              "closed_weight": 55,
+              "polarity": "mover-gain"
+            }
+          ],
+          "footnote": "Reflects Sabre Corporation's June 16, 2023 Form 8-K (Acc. No. 0001193125-23-168444) and Q2 2023 Form 10-Q.",
+          "source_refs": [
+            "sabre-8k-2023",
+            "sabre-10q-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2017-02-22"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-08-15"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2023-06-13"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-06-16"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Executed consensually in June 2023 without court challenge; later refinanced via 2025 SPV notes"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated market-defining pari-plus / double-dip blueprint"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open in credit agreements lacking inbound intercompany-loan subordination and single-claim caps"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-02-22"
+          },
+          "description": "Sabre GLBL Inc. maintained its Amended & Restated Credit Agreement (amended through Aug. 15, 2022) with § 7.03(s)(6)'s direct non-loan-party guarantee restriction and the 2012 1L Intercreditor Agreement.",
+          "source_refs": [
+            "sabre-8k-2023",
+            "sabre-10q-2023"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-06-13"
+          },
+          "description": "Sabre Financial Borrower, LLC funded $700M of foreign-guaranteed term loans and lent $700M to Sabre GLBL via the first-lien Pari Passu Loan Agreement (disclosed June 16, 2023).",
+          "source_refs": [
+            "sabre-8k-2023",
+            "sabre-10q-2023"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Legacy first-lien term lenders and secured noteholders of Sabre GLBL Inc.",
+      "moving_party": "Sabre Corporation, SPV Sabre Financial Borrower, LLC, and Centerbridge-led private-credit lenders",
+      "protection_summary": "Section 7.03(s)(6) rule preventing new pari-passu 1L creditors from grabbing extra guarantees from Foreign Non-Loan-Party Subsidiaries.",
+      "protection_basis": "Credit Agreement Section 7.03(s)(6) and 2012 First-Lien Intercreditor Agreement.",
+      "holder_exposure": "New $700M lenders share ratably in Sabre GLBL's domestic 1L collateral via the pledged intercompany loan while also holding exclusive structural-senior guarantees from eight jurisdictions' Foreign Subsidiaries plus intermediate parent guarantee support.",
+      "mover_optionality": "Place the prohibited Foreign Subsidiary guarantees one rung up on an SPV borrower and drop the cash down via a clean 1L intercompany loan.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed with Centerbridge-led private-credit lenders.",
+        "source_refs": [
+          "sabre-8k-2023"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Used existing § 7.03(s) pari-passu 1L capacity and non-loan-party guarantee capacity without legacy lender consent.",
+        "source_refs": [
+          "sabre-8k-2023",
+          "sabre-10q-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 7.03(s)(6) tested guarantees only on the direct Sabre GLBL obligation ('such Additional Notes'), not on an upstream intercompany lender.",
+        "source_refs": [
+          "sabre-8k-2023"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Reported in Form 8-K filed June 16, 2023.",
+        "source_refs": [
+          "sabre-8k-2023"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Unchallenged in court; became a template alongside At Home, Wheel Pros, and Trinseo.",
+        "source_refs": [
+          "sabre-8k-2023",
+          "sabre-10q-2023"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Bypassed § 7.03(s)(6) anti-pari-plus rule and layered two-legged SPV + 1L intercompany claims.",
+        "source_refs": [
+          "sabre-8k-2023"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Barring non-guarantor subsidiaries from guaranteeing new pari-passu borrower debt fails whenever a non-guarantor SPV can take those guarantees externally and lend the proceeds down to the borrower on a first-lien intercompany basis."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sabre-8k-2023",
+      "locator": "Sabre GLBL Credit Agreement § 7.03(s)(6) · Direct Non-Loan-Party Guarantee Bar Bypassed via SPV Conduit",
+      "text": "SECTION 7.03(s): Indebtedness of the Borrower (which may be guaranteed by one or more Guarantors) in respect of one or more series of... senior secured notes or loans that will be secured by the Collateral (A) on a pari passu basis with the Liens securing the Obligations... (the \"Additional Notes\"); provided that... (6) such Additional Notes shall not be subject to any Guarantee by any Restricted Subsidiary other than a Loan Party...",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Sabre proved that 'anti-pari-plus' clauses like Section 7.03(s)(6) are bypassed by two-step intercompany lending unless inbound intercompany loans from non-loan-party conduits must sit unsecured and payment-subordinated.",
+    "strongest_counterargument": "Legacy lenders could contend that in substance Sabre Financial Borrower acted merely as an alter-ego conduit to attach prohibited Foreign Subsidiary guarantees to a Section 7.03(s) first-lien loan.",
+    "response": "Under New York's entity-by-entity reading of syndicated credit agreements, the Pari Passu Intercompany Loan itself bore no Foreign Subsidiary guarantee, strictly satisfying Section 7.03(s)(6)'s literal text and deterring any litigation challenge.",
+    "outcome": "untested",
+    "source_refs": [
+      "sabre-8k-2023",
+      "sabre-10q-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "New York syndicated credit and intercreditor law (June 2023).",
+    "reviewed_sources": [
+      {
+        "id": "sabre-8k-2023",
+        "kind": "filing",
+        "title": "Sabre Corporation Form 8-K Reporting $700M Sabre Financial Borrower Term Loan & Pari Passu Intercompany Loan",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 8-K (June 16, 2023, Acc. No. 0001193125-23-168444)",
+        "pin_cite": "June 13, 2023 SPV Term Loan, Foreign Subsidiary Guarantees & Pari Passu Intercompany Loan to Sabre GLBL",
+        "url": "https://www.sec.gov/Archives/edgar/data/1597033/000119312523168444/d258407d8k.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Filed June 16, 2023",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sabre-10q-2023",
+        "kind": "filing",
+        "title": "Sabre Corporation Form 10-Q for Q2 Ended June 30, 2023",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 10-Q (Aug. 3, 2023, Acc. No. 0001597033-23-000073)",
+        "pin_cite": "Debt Footnote Disclosures on $700M Sabre Financial Borrower Facility & $665M Debt Repurchases",
+        "url": "https://www.sec.gov/Archives/edgar/data/1597033/000159703323000073/sabr-20230630.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Filed August 3, 2023",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Unlike At Home (where the double-dip created two separate claims against the same domestic loan-party guarantor pool), Sabre's June 2023 structure combined one $700M pari-passu 1L intercompany claim against Sabre GLBL with exclusive Foreign Non-Loan-Party guarantees and an intermediate parent guarantee ('pari-plus' / foreign-credit-support double-dip)."
+    ]
+  },
+  "detection_prompt": "Check whether any non-loan-party subsidiary or affiliate SPV can lend proceeds into the Borrower on a secured or pari-passu basis while issuing externally guaranteed debt, bypassing direct anti-pari-plus provisos like Section 7.03(s)(6).",
+  "related_advisories": [
+    "LVE-2026-0023",
+    "LVE-2026-0006",
+    "LVE-2026-0024",
+    "LVE-2026-0039"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

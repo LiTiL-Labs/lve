@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0048",
+  "revision": 1,
+  "pin": "LVE-2026-0048@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0048",
+  "json_url": "https://lve.litil.ai/LVE-2026-0048.json",
+  "legacy_aliases": [],
+  "title": "The Anthem / Cigna $1.85B Breakup-Fee Termination Race",
+  "historical_tag": "(Anthem / Cigna, 2020)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1013@1",
+    "LVC-1020@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Agreement and Plan of Merger among Anthem, Inc., Anthem Merger Sub Corp., and Cigna Corporation (July 23, 2015)",
+  "proposition": "Conditioning a $1.85 billion antitrust reverse termination fee strictly on termination under Section 7.1(b) or (g) without preserving the fee when the buyer terminates first for covenant breach under Section 7.1(i) let Anthem wipe out Cigna's $1.85 billion fee by winning a split-second termination-notice race when a Chancery TRO lifted, while Cigna escaped $21.1 billion in willful-breach damages by proving DOJ would have blocked the $54.2 billion merger anyway.",
+  "mechanics": [
+    "Under Section 7.3(e) of the July 23, 2015 Merger Agreement ($54.2B), Anthem owed Cigna a $1.85 billion Reverse Termination Fee if either side terminated for an antitrust injunction (§ 7.1(g)) or past the Termination Date with antitrust open (§ 7.1(b)), unless Cigna's Willful Breach caused the antitrust failure; terminating for Cigna's covenant breach under Section 7.1(i) carried no fee.",
+    "After governance fights erupted, Cigna covertly sabotaged integration planning and trial defense, then jumped the gun with an invalid Feb. 14, 2017 termination notice before the extended April 30, 2017 Termination Date, prompting VC Laster to issue a TRO barring Cigna (alone) from terminating.",
+    "On May 12, 2017, moments before Chancery's order lifting the TRO took effect so Cigna could serve a valid Section 7.1(b) fee-triggering notice, Anthem served a Section 7.1(i) breach-termination notice first; VC Laster held (2020 WL 5106556, aff'd 251 A.3d 1015) that Anthem's prior termination left nothing for Cigna to terminate (forfeiting Cigna's $1.85B fee), while awarding Anthem $0 on its $21.1B Willful-Breach claim because independent national-accounts antitrust harm doomed the deal regardless."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "anthem-cigna-termination-race",
+        "mode": "contract",
+        "class_pin": "LVC-1013@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "May 12, 2017 Section 7.1(i) termination notice beats TRO-stayed Section 7.1(b) notice and wipes out $1.85B fee",
+        "premise": "DOJ antitrust injunction blocks $54.2B merger; Section 7.3(e) pays $1.85B only if terminated under § 7.1(b) or (g), not § 7.1(i).",
+        "source_refs": [
+          "anthem-cigna-ma-2015",
+          "anthem-cigna-delch-2020"
+        ],
+        "record_outcome": "Judgment of $0 to both sides (2020 WL 5106556, aff'd 251 A.3d 1015): Cigna lost the $1.85B fee; Anthem lost $21.1B damages on § 245 causation.",
+        "steps": [
+          {
+            "id": "premature-notice-triggers-tro",
+            "actor": "Cigna Corporation",
+            "clause_gate": "Feb. 14, 2017 Premature § 7.1(b) Notice",
+            "move": "Attempts to terminate before the extended April 30, 2017 Termination Date after sabotaging integration defense; Chancery enters a TRO barring Cigna from terminating.",
+            "effect": "Cigna cannot serve a valid Section 7.1(b) notice until Chancery's TRO stay expires on May 12, 2017.",
+            "source_refs": [
+              "anthem-cigna-delch-2020"
+            ]
+          },
+          {
+            "id": "section-7-1i-wins-notice-race",
+            "actor": "Anthem, Inc.",
+            "clause_gate": "Section 7.1(i) Breach Termination vs. § 7.3(e)",
+            "move": "Delivers a Section 7.1(i) breach-termination notice on May 12, 2017 ahead of the TRO lift, before Cigna can serve its Section 7.1(b) notice.",
+            "effect": "Terminates the Merger Agreement first under a non-fee subsection, leaving no live contract for Cigna's later Section 7.1(b) notice.",
+            "source_refs": [
+              "anthem-cigna-ma-2015",
+              "anthem-cigna-delch-2020"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Automatic regulatory End-Date extensions prevent accidental expiration, yet do not resolve which termination subsection governs at final impasse.",
+                "L2": "Separating extension lapses from fee triggers still leaves concurrent breach-versus-regulatory termination races open."
+              },
+              "how_stopped": "Post-Anthem target-protective RTF clauses add a 'concurrent eligibility' rule stating that if the buyer terminates under Section 7.1(i) at a time when the target was entitled (or would upon Outside-Date arrival be entitled) to terminate for an antitrust block not caused by target's Willful Breach, the Reverse Termination Fee remains payable."
+            }
+          },
+          {
+            "id": "mutual-zero-dollar-judgment",
+            "actor": "Delaware Court of Chancery",
+            "clause_gate": "Section 7.3(e) & Restatement § 245 Causation",
+            "move": "Enforces Anthem's prior Section 7.1(i) termination to deny Cigna's $1.85B fee, while holding DOJ's national-accounts win would have occurred even without Cigna's Willful Breach.",
+            "effect": "Both Anthem ($21.1B claim) and Cigna ($1.85B RTF + $14.7B claim) walk away with $0.",
+            "source_refs": [
+              "anthem-cigna-delch-2020"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Antitrust Reverse Termination Fee recovery",
+          "before_label": "§ 7.1(b)/(g) antitrust block",
+          "after_label": "§ 7.1(i) wins May 12 race",
+          "closed_label": "Concurrent-trigger RTF preservation",
+          "rows": [
+            {
+              "label": "Cigna breakup-fee payout",
+              "before_text": "$1.85B Reverse Termination Fee",
+              "after_text": "$0 ($21.1B Anthem claim also $0)",
+              "closed_text": "$1.85B payable unless breach caused block",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects VC Laster's August 31, 2020 post-trial opinion (2020 WL 5106556) and May 3, 2021 Delaware Supreme Court affirmance.",
+          "source_refs": [
+            "anthem-cigna-ma-2015",
+            "anthem-cigna-delch-2020"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2015-07-23"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2015-07-23"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2017-05-12"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2017-02-14"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2017-02-14"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2020-08-31"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in merger agreements where breach-termination notices cut off concurrent regulatory breakup-fee rights"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-07-23"
+          },
+          "description": "Anthem and Cigna signed the $54.2B Merger Agreement tying the $1.85B Reverse Termination Fee strictly to terminations under Section 7.1(b) or (g).",
+          "source_refs": [
+            "anthem-cigna-ma-2015"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-02-14"
+          },
+          "description": "Cigna served a premature termination notice and sued in Chancery; Anthem obtained a Feb. 15, 2017 TRO enjoining Cigna from terminating during D.C. Circuit appeal.",
+          "source_refs": [
+            "anthem-cigna-delch-2020"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-05-12"
+          },
+          "description": "Ahead of the TRO stay expiring on May 12, 2017, Anthem delivered its Section 7.1(i) breach-termination notice first, rendering Cigna's subsequent Section 7.1(b) notice a nullity.",
+          "source_refs": [
+            "anthem-cigna-delch-2020"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-08-31"
+          },
+          "description": "VC Laster entered judgment for $0 on both Anthem's $21.1B Willful-Breach claim and Cigna's $1.85B RTF + $14.7B damages claims (affirmed 251 A.3d 1015, Del. May 3, 2021).",
+          "source_refs": [
+            "anthem-cigna-delch-2020"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Target company counting on a $1.85B antitrust reverse breakup fee (and inversely, buyer counting on regulatory cooperation)",
+      "moving_party": "Buyer racing to terminate under Section 7.1(i) before target can terminate under Section 7.1(b)/(g)",
+      "protection_summary": "$1.85B Reverse Termination Fee upon antitrust block unless target's Willful Breach caused the block.",
+      "protection_basis": "Merger Agreement Sections 7.1(b), 7.1(g), 7.1(i), 7.2, and 7.3(e).",
+      "holder_exposure": "Because Section 7.3(e) lacked a concurrent-trigger preservation clause, losing a timestamp race to a Section 7.1(i) notice forfeited the entire $1.85B fee even where Cigna proved its breach did not cause the DOJ injunction.",
+      "mover_optionality": "Deliver a Section 7.1(i) breach-termination notice while the counterparty is momentarily enjoined under a TRO, extinguishing the contract before a fee-bearing Section 7.1(b) notice lands.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Anthem unilaterally elected Section 7.1(i) termination ahead of the TRO lift.",
+        "source_refs": [
+          "anthem-cigna-delch-2020"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Executed in the May 12, 2017 window before Chancery's TRO stay expired.",
+        "source_refs": [
+          "anthem-cigna-delch-2020"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 7.3(e) conditioned the $1.85B fee exclusively on termination 'pursuant to Section 7.1(g)... or Section 7.1(b).'",
+        "source_refs": [
+          "anthem-cigna-ma-2015"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Competing written termination notices served minutes apart on May 12, 2017.",
+        "source_refs": [
+          "anthem-cigna-delch-2020"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Affirmed en banc by the Delaware Supreme Court on May 3, 2021 (251 A.3d 1015).",
+        "source_refs": [
+          "anthem-cigna-delch-2020"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Extinguished Cigna's $1.85B Reverse Termination Fee while Restatement § 245 causation defeated Anthem's $21.1B claim.",
+        "source_refs": [
+          "anthem-cigna-delch-2020"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Tying an antitrust reverse breakup fee strictly to which termination subsection wins the race to delivery lets a buyer extinguish a $1.85 billion fee via an earlier breach termination even when the target's breach did not cause the antitrust block."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "anthem-cigna-ma-2015",
+      "locator": "Section 7.3(e) · $1,850,000,000 Reverse Termination Fee Trigger",
+      "text": "(e) In the event that this Agreement is terminated by either Anthem or Cigna (i) pursuant to Section 7.1(g), but only if the applicable Legal Restraint constitutes a Regulatory Restraint, or (ii) pursuant to Section 7.1(b)... then Anthem shall pay to Cigna a fee... in the amount of $1,850,000,000 (the “Reverse Termination Fee”); provided, however, that no Reverse Termination Fee shall be payable... in the event that (A) the failure of the condition... is caused by Cigna’s Willful Breach of Section 5.3...",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Anthem-Cigna exposed a subtle drafting trap in multi-prong termination articles: when a reverse breakup fee is payable only upon termination 'pursuant to' regulatory subsections (b) or (g), whichever party lands a valid non-fee termination notice first controls the fee outcome.",
+    "strongest_counterargument": "Cigna argued it was inequitable for Anthem to use the court's own TRO (which restrained Cigna while leaving Anthem free) to win a race to terminate under Section 7.1(i) and avoid a $1.85B fee whose Willful-Breach causation carve-out Anthem could not satisfy.",
+    "response": "VC Laster held Cigna brought the TRO on itself by jumping the gun with an unlawful premature termination notice in February 2017, and Delaware enforces unambiguous section-specific fee triggers as written.",
+    "outcome": "mixed",
+    "source_refs": [
+      "anthem-cigna-ma-2015",
+      "anthem-cigna-delch-2020"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "Delaware M&A contract law (2015 Merger Agreement; 2020 Chancery & 2021 Delaware Supreme Court decisions).",
+    "reviewed_sources": [
+      {
+        "id": "anthem-cigna-ma-2015",
+        "kind": "agreement",
+        "title": "Agreement and Plan of Merger among Anthem, Inc., Anthem Merger Sub Corp., and Cigna Corporation",
+        "publisher": "SEC EDGAR",
+        "citation": "Form 8-K Ex. 2.1 (July 23, 2015)",
+        "pin_cite": "Sections 7.1(b), 7.1(g), 7.1(i), 7.2, 7.3(e) & 8.13 ('Willful Breach')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1156039/000095012315007699/d97261dex21.htm",
+        "retrieved_date": "2026-12-22",
+        "version": "Executed July 23, 2015",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "anthem-cigna-delch-2020",
+        "kind": "opinion",
+        "title": "In re Anthem-Cigna Merger Litigation",
+        "publisher": "Delaware Court of Chancery",
+        "citation": "C.A. No. 2017-0114-JTL, 2020 WL 5106556 (Del. Ch. Aug. 31, 2020), aff'd, 251 A.3d 1015 (Del. 2021)",
+        "pin_cite": "Post-Trial Rulings on May 12, 2017 Section 7.1(i) Termination Race, $1.85B RTF Forfeiture & § 245 Causation",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=310020",
+        "retrieved_date": "2026-12-22",
+        "version": "Post-Trial Opinion (Aug. 31, 2020)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Sealed D.D.C. antitrust trial transcripts on national-accounts health-plan pricing."
+    ],
+    "non_claims": [
+      "VC Laster did not disqualify Cigna's $1.85B fee under Section 7.3(e)(A)'s Willful-Breach causation proviso; rather, Cigna lost the fee because Anthem validly terminated first under Section 7.1(i), leaving no contract to terminate under Section 7.1(b)."
+    ]
+  },
+  "detection_prompt": "Check whether the Reverse Termination Fee clause preserves the target's fee right whenever a regulatory fee trigger exists concurrently at the time the buyer terminates under another subsection (such as a general covenant-breach termination).",
+  "related_advisories": [
+    "LVE-2026-0020",
+    "LVE-2026-0027",
+    "LVE-2026-0028",
+    "LVE-2026-0044"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

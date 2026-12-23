@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0034",
+  "revision": 1,
+  "pin": "LVE-2026-0034@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0034",
+  "json_url": "https://lve.litil.ai/LVE-2026-0034.json",
+  "legacy_aliases": [],
+  "title": "The Boardriders Open-Market Uptier",
+  "historical_tag": "(Boardriders, 2020)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1002.1@1",
+    "LVC-1003@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Boardriders, Inc. Term Loan Credit Agreement (Apr. 6, 2018) & Second Amendment / Super-Priority Credit Agreement (Aug. 31, 2020)",
+  "proposition": "Sponsor Oaktree and a majority of first-lien term lenders amended Boardriders' 2018 Credit Agreement to strip negative covenants, rewrite intercreditor limits, and use Section 2.15's undefined 'open market' repurchase clause to roll $321 million of discounted loans at par behind $110 million of super-priority commitments ahead of ~$85 million in excluded lenders, whose breach-of-contract and implied-covenant claims survived dismissal in New York Supreme Court before settlement.",
+  "mechanics": [
+    "Under the April 6, 2018 Term Loan Credit Agreement ($450 million initial 1L term loan), Section 12.06(a) required pro-rata payment sharing and Section 12.12(a)(vi)-(vii) required each directly affected lender's consent to alter the Section 10.02 waterfall or pro-rata sharing, while Section 2.15 permitted non-pro-rata borrower purchases 'on the open market' without defining that term.",
+    "On August 31, 2020, Oaktree ($35 million loans) and participating lenders ($286 million loans) executed the Second Amendment deleting Articles 8 and 9 covenants, removing the pari-passu restriction on intercreditor agreements, tightening Section 12.23's no-action bar, and exchanging $321 million of loans at par alongside $110 million of new-money commitments into super-priority tranches priming ~$85 million of excluded minority loans.",
+    "On October 17, 2022, Justice Andrea Masley (ICG Global Loan Fund 1 DAC v. Boardriders, Inc., 2022 NY Slip Op 33492(U)) denied dismissal of the excluded lenders' breach-of-contract and implied-covenant claims, holding both Section 12.12(a)'s sacred rights read holistically and undefined 'open market' in Section 2.15 were ambiguous; the parties settled in connection with Authentic Brands Group's September 2023 acquisition of Boardriders."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "boardriders-open-market-uptier",
+        "mode": "contract",
+        "class_pin": "LVC-1002.1@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Majority coalition strips covenants and rolls $321M at par into super-priority tranches via § 2.15 'open market' clause",
+        "premise": "2018 Credit Agreement protects pro-rata sharing under § 12.12(a)(vii) while carving out undefined § 2.15 'open market' purchases and omitting lien subordination from sacred rights.",
+        "source_refs": [
+          "boardriders-nysup-2022"
+        ],
+        "record_outcome": "N.Y. Sup. Ct. (2022 NY Slip Op 33492(U)) denied dismissal of contract and implied-covenant claims on Oct. 17, 2022; settled in 2023.",
+        "steps": [
+          {
+            "id": "second-amendment-covenant-strip",
+            "actor": "Boardriders, Oaktree & Majority Lenders",
+            "clause_gate": "§ 12.12(a) (>50% Required Lenders)",
+            "move": "Execute the Aug. 31, 2020 Second Amendment deleting Articles 8 & 9 covenants, lifting pari-passu intercreditor caps, and tightening § 12.23 no-action rules.",
+            "effect": "Clears capacity for super-priority priming debt and attempts to block minority enforcement.",
+            "source_refs": [
+              "boardriders-nysup-2022"
+            ]
+          },
+          {
+            "id": "par-rollup-open-market-swap",
+            "actor": "Boardriders & Participating Coalition ($321M)",
+            "clause_gate": "§ 2.15 'Open Market Purchase' Carve-Out",
+            "move": "Exchange $321M of discounted 1L loans at par alongside $110M of new-money commitments into three super-priority SPCA tranches.",
+            "effect": "Subordinates ~$85M of excluded minority 1L lenders behind $431M of super-priority claims.",
+            "source_refs": [
+              "boardriders-nysup-2022"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Requiring cash settlement through an unaffiliated broker-dealer stops cashless debt swaps, yet a borrower could still fund selective cash buybacks using newly issued senior debt unless linked priming exchanges are barred."
+              },
+              "how_stopped": "LVC-1002.1@1 L2 restricts Open Market Purchases to unborrowed-cash secondary trades open to all sellers and bars linking buybacks to debt exchanges, roll-ups, or priming tranches; L3 entrenches both lien priority and buyback definitions as sacred rights."
+            }
+          },
+          {
+            "id": "ny-commercial-division-denies-dismissal",
+            "actor": "N.Y. Supreme Court (Masley, J.)",
+            "clause_gate": "2022 NY Slip Op 33492(U) (Oct. 17, 2022)",
+            "move": "Holds §§ 2.15 and 12.12(a) ambiguous and sustains excluded lenders' breach-of-contract and implied-covenant claims.",
+            "effect": "Forces a commercial settlement ahead of Boardriders' Sept. 2023 sale.",
+            "source_refs": [
+              "boardriders-nysup-2022"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Collateral rank of ~$85M excluded 1L lenders",
+          "before_label": "2018 1L Credit Agreement",
+          "after_label": "Aug. 2020 § 2.15 uptier",
+          "closed_label": "Serta / L3 anti-subordination blocker",
+          "rows": [
+            {
+              "label": "Excluded minority priority position",
+              "before_text": "Equal 1st lien across $450M pool",
+              "after_text": "Subordinated behind $431M SPCA debt",
+              "closed_text": "100% affected-lender consent required",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Reflects the August 31, 2020 Boardriders uptier and Justice Masley's October 17, 2022 denial of dismissal.",
+          "source_refs": [
+            "boardriders-nysup-2022"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2018-04-06"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2018-04-06"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2020-08-31"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2020-08-31"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2020-10-09"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2022-10-17"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Settled in connection with Sept. 1, 2023 Authentic Brands acquisition; open in credit agreements with undefined open-market buyback carve-outs"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-04-06"
+          },
+          "description": "Boardriders executed its $450M First-Lien Term Loan Credit Agreement containing Section 2.15's undefined 'open market' loan repurchase exception.",
+          "source_refs": [
+            "boardriders-uspto-2018",
+            "boardriders-nysup-2022"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-08-31"
+          },
+          "description": "Oaktree and participating lenders closed the Second Amendment, covenant strip, and $321M par roll-up + $110M new-money super-priority uptier.",
+          "source_refs": [
+            "boardriders-nysup-2022"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-10-09"
+          },
+          "description": "Excluded minority lenders (~$85M) filed Index No. 655175/2020 in New York Supreme Court Commercial Division.",
+          "source_refs": [
+            "boardriders-nysup-2022"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-10-17"
+          },
+          "description": "Justice Masley denied motions to dismiss breach-of-contract and implied-covenant claims (2022 NY Slip Op 33492(U)), leading to a 2023 settlement.",
+          "source_refs": [
+            "boardriders-nysup-2022"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Excluded first-lien term lenders (~$85M principal)",
+      "moving_party": "Borrower, sponsor Oaktree ($35M), and participating majority lenders ($286M)",
+      "protection_summary": "First-priority collateral rank and pro-rata payment sharing protected by affected-lender sacred rights.",
+      "protection_basis": "2018 Credit Agreement Sections 10.02, 12.06(a), and 12.12(a)(vi)-(vii).",
+      "holder_exposure": "Stripped of negative covenants and subordinated behind $431M of super-priority commitments and par-exchanged loans while excluded from the par roll-up.",
+      "mover_optionality": "Amend negative covenants and intercreditor authority by >50% vote, then execute bilateral debt-for-debt par swaps framed as Section 2.15 'open market' purchases.",
+      "who": {
+        "value": "coalition",
+        "detail": "Borrower, sponsor Oaktree, and majority term-lender group.",
+        "source_refs": [
+          "boardriders-nysup-2022"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Executed without notice to or consent from excluded minority lenders.",
+        "source_refs": [
+          "boardriders-nysup-2022"
+        ]
+      },
+      "text_basis": {
+        "value": "ambiguity",
+        "detail": "Section 2.15 left 'open market' undefined while requiring pro-rata offers only for Dutch Auctions.",
+        "source_refs": [
+          "boardriders-nysup-2022"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Negotiated under NDAs and disclosed upon August 31, 2020 closing.",
+        "source_refs": [
+          "boardriders-nysup-2022"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Breach-of-contract and implied-covenant claims survived dismissal in Oct. 2022 and forced a 2023 payout settlement.",
+        "source_refs": [
+          "boardriders-nysup-2022"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Subordinated excluded 1L loans behind three super-priority tranches.",
+        "source_refs": [
+          "boardriders-nysup-2022"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Pairing simple-majority intercreditor and covenant-strip amendments with an undefined 'open market' repurchase exception let Boardriders' majority coalition prime ~$85 million of minority lenders until New York's Commercial Division sustained contract and implied-covenant claims."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "boardriders-nysup-2022",
+      "locator": "2018 Credit Agreement § 2.15 (Quoted in 2022 NY Slip Op 33492(U))",
+      "text": "[Borrowers/Affiliates] \"may from time to time, at its discretion, conduct modified Dutch auctions in order to purchase Loans...\" and \"may from time to time purchase Loans on the open market (each, an 'Open Market Purchase Offer'...), so long as in each case the following conditions... are satisfied\" ... [Condition (iii):] \"each Dutch Auction Purchase Offer shall be open and offered to all Lenders (or all Lenders of a particular Class) on a pro rata basis[.]\"",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "Boardriders established in New York state court that sacred-rights clauses protecting pro-rata sharing and waterfall order cannot be read in isolation to bless multi-step priming exchanges disguised as 'open market' purchases, especially before the Fifth Circuit went further in Serta and rejected the 'open market' theory outright.",
+    "strongest_counterargument": "Boardriders and Oaktree argued that Section 12.12(a) omitted an express anti-subordination sacred right and that contrasting pro-rata Dutch Auctions with 'open market' purchases in Section 2.15 authorized bilateral non-pro-rata debt exchanges.",
+    "response": "Justice Masley held that accepting defendants' formalistic reading would render Section 12.12(a)(vi)-(vii)'s waterfall and pro-rata sacred rights meaningless and that 'open market' plausibly requires competitive secondary-market trading rather than a closed par debt swap.",
+    "outcome": "mixed",
+    "source_refs": [
+      "boardriders-nysup-2022"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "New York syndicated credit law (2018 Credit Agreement; Oct. 2022 N.Y. Commercial Division ruling).",
+    "reviewed_sources": [
+      {
+        "id": "boardriders-nysup-2022",
+        "kind": "opinion",
+        "title": "ICG Global Loan Fund 1 DAC v. Boardriders, Inc.",
+        "publisher": "Supreme Court of the State of New York, New York County",
+        "citation": "Index No. 655175/2020, 2022 NY Slip Op 33492(U) (Oct. 17, 2022)",
+        "pin_cite": "Denial of Motion to Dismiss Contract & Implied-Covenant Claims on Section 2.15 & Section 12.12(a)",
+        "url": "https://law.justia.com/cases/new-york/other-courts/2022/2022-ny-slip-op-33492-u.html",
+        "retrieved_date": "2026-12-22",
+        "version": "Decision and Order (Oct. 17, 2022)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "boardriders-uspto-2018",
+        "kind": "filing",
+        "title": "Boardriders, Inc. First-Lien Patent Security Agreement Reciting Apr. 6, 2018 Term Loan Credit Agreement",
+        "publisher": "U.S. Patent and Trademark Office",
+        "citation": "USPTO Reel/Frame 045868/0462 (Apr. 23, 2018)",
+        "pin_cite": "Recital Confirming Apr. 6, 2018 Term Loan Credit Agreement with Deutsche Bank AG New York Branch",
+        "url": "https://assignmentcenter.uspto.gov/ipas/search/api/v3/public/download/patent/45868/462",
+        "retrieved_date": "2026-12-22",
+        "version": "Recorded April 2018",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential 2023 settlement terms executed alongside Authentic Brands Group's acquisition."
+    ],
+    "non_claims": [
+      "Justice Masley's October 17, 2022 order denied CPLR 3211 dismissal after finding Sections 2.15 and 12.12(a) ambiguous rather than entering final summary judgment; compare Serta (125 F.4th 555, 5th Cir. 2024, rev. Feb. 2025) holding definitively that a private uptier swap is not an 'open market purchase.'"
+    ]
+  },
+  "detection_prompt": "Check whether loan-repurchase carve-outs leave 'open market purchase' undefined, whether lien subordination is omitted from affected-lender sacred rights, and whether Required Lenders can rewrite intercreditor ranking limits.",
+  "related_advisories": [
+    "LVE-2026-0007",
+    "LVE-2026-0035",
+    "LVE-2026-0008",
+    "LVE-2026-0016"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

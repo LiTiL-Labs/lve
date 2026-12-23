@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0052",
+  "revision": 1,
+  "pin": "LVE-2026-0052@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0052",
+  "json_url": "https://lve.litil.ai/LVE-2026-0052.json",
+  "legacy_aliases": [],
+  "title": "The ETF \"Heartbeat Trade\" Capital-Gains Purge",
+  "historical_tag": "(ETF Heartbeat Trades, 1969 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1027@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "United States Federal Tax & Securities Law",
+  "affected_instrument": "Internal Revenue Code, 26 U.S.C. § 852(b)(6) (vs. § 311(b)(1)) & SEC Rule 6c-11, 17 C.F.R. § 270.6c-11(c)(3)",
+  "proposition": "Pairing a 1969 mutual-fund tax exemption (IRC Section 852(b)(6), overriding corporate gain recognition on in-kind shareholder redemptions) with SEC Rule 6c-11(c)(3) non-pro-rata 'custom baskets' lets U.S. equity ETFs enlist Wall Street market makers in 48-hour inflow/outflow 'heartbeat' spikes that flush billions in low-basis appreciated stock off the fund's books with $0 capital-gains tax distribution.",
+  "mechanics": [
+    "Normally, under IRC § 311(b)(1) (1986 General Utilities repeal), a corporation distributing appreciated property to a shareholder recognizes taxable gain as if sold at fair market value; however, IRC § 852(b)(6) (originating in Pub. L. 91-172 § 905 in 1969 before ETFs existed) exempts Regulated Investment Companies on distributions 'in redemption of its stock upon the demand of the shareholder.'",
+    "Under SEC Rule 6c-11(c)(3) (17 C.F.R. § 270.6c-11(c)(3), adopted Sept. 2019), ETFs may deliver non-pro-rata 'custom baskets' rather than a slice of every stock in the fund.",
+    "Ahead of an index rebalance that would otherwise force a taxable cash stock sale, an Authorized Participant bank pumps hundreds of millions or billions of dollars into the ETF and redeems 24 to 48 hours later ('a heartbeat' on the flow chart), taking out a custom basket composed exclusively of the ETF's oldest, lowest-tax-basis shares so $0 realized capital gain is distributed to taxable ETF holders."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "etf-heartbeat-custom-basket-purge",
+        "mode": "contract",
+        "class_pin": "LVC-1027@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "48-hour Authorized Participant inflow/outflow spike purges low-basis appreciated stock tax-free under IRC § 852(b)(6)",
+        "premise": "Equity ETF holds appreciated stock exiting its index; selling for cash would trigger taxable capital-gains distributions to all fund shareholders.",
+        "source_refs": [
+          "irc-852-b6",
+          "sec-rule-6c11"
+        ],
+        "record_outcome": "Standard operating structure across the >$10T U.S. ETF industry; 2021 Senate Finance § 852(b)(6) repeal draft (~$205B/10-yr) remains unpassed.",
+        "steps": [
+          {
+            "id": "ap-creation-inflow-spike",
+            "actor": "Authorized Participant (Market-Maker Bank)",
+            "clause_gate": "ETF Creation Unit Deposit",
+            "move": "Injects new stocks or cash matching the incoming index weights into the ETF in exchange for newly created ETF shares (day-1 volume spike).",
+            "effect": "Temporarily expands ETF assets ahead of the index rebalance.",
+            "source_refs": [
+              "sec-rule-6c11"
+            ]
+          },
+          {
+            "id": "custom-basket-low-basis-redemption",
+            "actor": "ETF Adviser & Authorized Participant",
+            "clause_gate": "IRC § 852(b)(6) & 17 C.F.R. § 270.6c-11(c)(3)",
+            "move": "24 to 48 hours later, AP redeems its ETF shares 'upon demand' and receives a non-pro-rata custom basket filled solely with the ETF's lowest-basis appreciated tax lots.",
+            "effect": "Section 852(b)(6) overrides § 311(b)(1), so the ETF recognizes $0 taxable gain on the appreciated shares leaving the fund.",
+            "source_refs": [
+              "irc-852-b6",
+              "sec-rule-6c11"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "LVC-1027@1 L1 repeals § 852(b)(6) nonrecognition for non-pro-rata custom-basket distributions so selective appreciated-lot redemptions trigger § 311(b) gain. L3 adds 180-day creation/redemption aggregation."
+            }
+          },
+          {
+            "id": "zero-capital-gain-distribution",
+            "actor": "Ongoing Taxable ETF Shareholders",
+            "clause_gate": "Subchapter M Annual Distribution Test",
+            "move": "Hold rebalanced ETF portfolio carrying fresh high-basis tax lots with zero realized fund-level gain to distribute at year-end.",
+            "effect": "Capital-gains tax is deferred until the investor sells ETF shares (or eliminated via § 1014 basis step-up at death).",
+            "source_refs": [
+              "irc-852-b6"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Fund-level capital-gains tax triggered on rebalance",
+          "before_label": "Cash portfolio sale (mutual fund)",
+          "after_label": "ETF § 852(b)(6) custom heartbeat",
+          "closed_label": "Proposed § 852(b)(6) custom-basket repeal",
+          "rows": [
+            {
+              "label": "Annual realized gain distributed to holders",
+              "before_text": "100% of realized appreciation taxed annually",
+              "after_text": "$0 fund-level gain recognized (§ 852(b)(6))",
+              "closed_text": "§ 311(b) gain recognized on selective lots",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100,
+              "polarity": "protected-loss"
+            }
+          ],
+          "footnote": "Compares taxable cash rebalancing against an IRC § 852(b)(6) + SEC Rule 6c-11(c)(3) custom-basket in-kind redemption.",
+          "source_refs": [
+            "irc-852-b6",
+            "sec-rule-6c11"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1969-12-30"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "1986-10-22"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "1993-01-22"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2019-10-24"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2021-09-10"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Statutorily authorized under current IRC § 852(b)(6) and 17 C.F.R. § 270.6c-11(c)(3); Congress has not enacted repeal"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active across the >$10T U.S. ETF market as of 2026"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "1969-12-30"
+          },
+          "description": "Tax Reform Act of 1969 (Pub. L. 91-172, § 905) exempted open-end RIC redemptions in kind from corporate-level gain; preserved as 26 U.S.C. § 852(b)(6) when TRA 1986 repealed General Utilities.",
+          "source_refs": [
+            "irc-852-b6"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-10-24"
+          },
+          "description": "SEC promulgated final Rule 6c-11 (84 FR 57162, 17 C.F.R. § 270.6c-11(c)(3)), standardizing non-pro-rata custom baskets across open-end ETFs without individual exemptive orders.",
+          "source_refs": [
+            "sec-rule-6c11"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-09-10"
+          },
+          "description": "Senate Finance Committee Chairman Ron Wyden released draft legislation to repeal IRC § 852(b)(6) (~$205B 10-year revenue estimate); Congress left § 852(b)(6) unamended in 2022 and 2025 tax bills.",
+          "source_refs": [
+            "irc-852-b6"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-22",
+      "published_date": "2026-12-22",
+      "last_modified_date": "2026-12-22"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Federal capital-gains tax base (and traditional mutual funds required to distribute realized rebalance gains annually)",
+      "moving_party": "Open-end ETFs and Authorized Participant broker-dealer banks executing 24-to-48-hour creation/redemption cycles",
+      "protection_summary": "Corporate gain recognition on appreciated distributions under IRC § 311(b)(1) and annual RIC capital-gain pass-through taxation.",
+      "protection_basis": "26 U.S.C. §§ 311(b)(1) and 852(b).",
+      "holder_exposure": "Hundreds of billions of dollars in appreciated portfolio positions exit equity ETFs annually during index rebalances with zero current capital-gains tax recognized by the fund or remaining holders.",
+      "mover_optionality": "Combine temporary AP creation/redemption spikes with Rule 6c-11(c)(3) custom baskets targeting solely the lowest-basis tax lots under § 852(b)(6).",
+      "who": {
+        "value": "coalition",
+        "detail": "ETF portfolio manager constructs custom basket; Authorized Participant executes 1-to-2-day creation and redemption.",
+        "source_refs": [
+          "irc-852-b6",
+          "sec-rule-6c11"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Expressly authorized by IRC § 852(b)(6) and 17 C.F.R. § 270.6c-11(c)(3) written custom-basket policies.",
+        "source_refs": [
+          "irc-852-b6",
+          "sec-rule-6c11"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 852(b)(6) states flatly that 'Section 311(b) shall not apply' to redemptions upon shareholder demand.",
+        "source_refs": [
+          "irc-852-b6"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Visible in daily ETF share-count spikes and N-PORT filings.",
+        "source_refs": [
+          "sec-rule-6c11"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Requires congressional amendment of 26 U.S.C. § 852(b)(6).",
+        "source_refs": [
+          "irc-852-b6"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Defers fund-level capital-gains distributions until the ETF investor sells ETF shares (or indefinitely until step-up at death under § 1014).",
+        "source_refs": [
+          "irc-852-b6"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because IRC Section 852(b)(6) exempts shareholder-demanded RIC redemptions from Section 311(b) gain recognition without requiring a pro-rata basket, ETFs use 48-hour Authorized Participant custom-basket redemptions under SEC Rule 6c-11(c)(3) to purge embedded capital gains tax-free."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "irc-852-b6",
+      "locator": "26 U.S.C. § 852(b)(6) · RIC In-Kind Redemption Nonrecognition Rule",
+      "text": "(6) Section 311(b) not to apply to certain distributions.--Section 311(b) shall not apply to any distribution by a regulated investment company to which this part applies, if such distribution is in redemption of its stock upon the demand of the shareholder.",
+      "treatment": "verbatim"
+    }
+  ],
+  "interpretation": {
+    "position": "ETF heartbeat trades are an open, congressionally enacted structural arbitrage created when a 1969 mutual-fund liquidity exemption survived 1986 General Utilities repeal and met 2019 SEC custom-basket rules; only Congress amending IRC § 852(b)(6) can close it.",
+    "strongest_counterargument": "Tax-reform proponents (including the 2021 Senate Finance draft) argue transitory 48-hour creation/redemption cycles with custom single-stock baskets function as disguised tax-free portfolio sales unavailable to ordinary mutual funds or corporations.",
+    "response": "Because § 852(b)(6) contains no pro-rata basket mandate or minimum holding-period requirement on redeeming Authorized Participants and SEC Rule 6c-11(c)(3) expressly authorizes custom baskets in shareholders' best interests, the IRS has never successfully challenged standard ETF heartbeat redemptions.",
+    "outcome": "upheld",
+    "source_refs": [
+      "irc-852-b6",
+      "sec-rule-6c11"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-22",
+    "jurisdiction_and_vintage": "U.S. federal income tax (Subchapter M, 26 U.S.C. § 852(b)(6)) and Investment Company Act Rule 6c-11 through December 2026.",
+    "reviewed_sources": [
+      {
+        "id": "irc-852-b6",
+        "kind": "statute",
+        "title": "Internal Revenue Code, 26 U.S.C. § 852(b)(6) (Taxation of Regulated Investment Companies: In-Kind Redemptions)",
+        "publisher": "United States Congress",
+        "citation": "26 U.S.C. § 852(b)(6) (Pub. L. 91-172 § 905; Pub. L. 99-514 § 631(e)(11))",
+        "pin_cite": "Non-Application of IRC § 311(b) Gain Recognition to Redemptions Upon Shareholder Demand",
+        "url": "https://www.law.cornell.edu/uscode/text/26/852",
+        "retrieved_date": "2026-12-22",
+        "version": "Current U.S. Code (2026)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sec-rule-6c11",
+        "kind": "regulation",
+        "title": "SEC Rule 6c-11: Exchange-Traded Funds (Custom Basket Policies & Procedures)",
+        "publisher": "U.S. Securities and Exchange Commission",
+        "citation": "17 C.F.R. § 270.6c-11(c)(3) (84 FR 57162, Oct. 24, 2019)",
+        "pin_cite": "Authorization and Governance of Non-Pro-Rata Custom Redemption Baskets",
+        "url": "https://www.law.cornell.edu/cfr/text/17/270.6c-11",
+        "retrieved_date": "2026-12-22",
+        "version": "Effective December 23, 2019",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Proprietary Authorized Participant bilateral collateral and hedging fee schedules."
+    ],
+    "non_claims": [
+      "Section 852(b)(6) does not exempt ETF investors from capital-gains tax when they sell their own ETF shares for cash (unless held until a step-up in basis at death under IRC § 1014); rather, it prevents internal portfolio rebalances from triggering annual taxable capital-gain distributions."
+    ]
+  },
+  "detection_prompt": "Check whether an entity distribution of appreciated securities qualifies under IRC § 852(b)(6) and complies with written custom-basket procedures under 17 C.F.R. § 270.6c-11(c)(3), or whether legislative repeal/pro-rata restrictions apply.",
+  "related_advisories": [
+    "LVE-2026-0053",
+    "LVE-2026-0032",
+    "LVE-2026-0021"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}
