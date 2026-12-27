@@ -9,7 +9,7 @@ $ npm --prefix .. run validate
 > @litil-labs/lve@1.1.0 validate
 > node scripts/validate.mjs
 
-LVE catalog validation passed: 30 advisories (30/30 with Mermaid visual PoCs), 25 classes, 57 Markdown documents.
+LVE catalog validation passed: 50 advisories (50/50 with Mermaid visual PoCs), 29 classes, 81 Markdown documents.
 $ lake build
 Build completed successfully.
 Fresh Lean compilation passed. Both JSON replays match Lake byte for byte.
@@ -48,4 +48,4 @@ Build completed successfully.
 .Outside title: 128 cases, 4 sat, 124 unsat
 .Restricted financing: 32 cases, 6 sat, 26 unsat
 ..
-24 passed in 14.11s
+24 passed in 4.10s

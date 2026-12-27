@@ -36,8 +36,18 @@ Cayman is the restricted non-guarantor. The outside bucket combines the unrestri
 - [LVE-2026-0006@1](../advisories/2026/LVE-2026-0006.md) supplies the $347M appraisal and the $250M move. The [company filing](https://www.sec.gov/Archives/edgar/data/1513842/000119312519244895/d741756ds1.htm) reports an undivided 72.04% interest. The rounded dollar ratio 250 / 347 is approximately 72.0461%. The model uses dollars and does not infer the legal percentage from that ratio.
 - In the [March 5, 2014 term loan agreement, Exhibit 10.2](https://www.sec.gov/Archives/edgar/data/1051251/000156459014000667/jcg-ex10_201403057.htm), § 7.02(c)(iv)(B) uses the greater of $150M and 4% of total assets, plus an Available Amount component. Section 7.02(n) uses the greater of $100M and 3.25% plus a conditional component. The fixture fixes unused capacity at the dollar floors, with no Available Amount, § 7.02(i)(B) funding, recycling or additional permissions. The $100M direct limit is conditional on those inputs.
 - Former § 7.02(t) lets the recipient use proceeds of specified investments. The main run treats contributed IP as eligible. The cash-only control changes just that premise. The [2017 redline](https://www.sec.gov/Archives/edgar/data/1051251/000156459017013589/jcg-ex101_11.htm) shows the deletion. Sections 7.05(d) and (e) link dispositions to permitted investments. There is no finding about which reading would prevail in court.
-- The baseline applies § 9.11(a)(ii) at the first permitted transfer out of the protected group. Separate retention switches test different lien timing. There is no standalone release instruction. The model assumes no disqualifying default and treats other designation conditions in § 6.14 as satisfied. It charges the title moved on designation to remaining general capacity. It does not compute leverage, corporate approvals, other debt or actual fair value.
+- The baseline applies § 9.11(a)(ii) at the first permitted transfer out of the protected group. That release was J.Crew's reading. Under UCC § 9-315(a)(1) a security interest survives a disposition unless the secured party authorized disposition free of the lien, and dissenting lenders contested the transfer before the July 2017 settlement. No court ruled on it. Separate retention switches test the lien-survives reading and different lien timing. There is no standalone release instruction. The model assumes no disqualifying default and treats other designation conditions in § 6.14 as satisfied. It charges the title moved on designation to remaining general capacity. It does not compute leverage, corporate approvals, other debt or actual fair value.
 - The ordinary control assumes a permitted nonexclusive license for one unit of IP, in the ordinary course without material interference under § 7.05(h). A nonexclusive license records activity while leaving title and exclusivity in place. Exclusive licenses consume available rights and are tested separately with underlying permission assumed. The $12M equipment sale, $10M internal move, $7M credit and 51/49 votes are synthetic controls.
+
+## Routes outside this model
+
+The protection theorems cover every sequence of the moves listed in [Core.lean](LVE/Core.lean): transfers by the borrower or the inside subsidiary, licenses, secured borrowing, designation of the guarantor, waivers and amendments. They say nothing about moves the model does not contain. Known routes left out:
+
+- **Guarantor release by partial equity sale.** A guarantor holding IP stops guaranteeing when it ceases to be wholly owned. That is [LVC-1017](../classes/LVC-1017.md) (PetSmart / Chewy) and is not blocked by any LVC-1001 tier.
+- **Dividends or other restricted payments of IP to a parent above the borrower.** These run through the restricted-payments covenant, which this model does not represent.
+- **Mergers, consolidations and dissolutions** that move IP by operation of law.
+
+A green result on the site therefore means "none of the modeled moves gets through," not "the IP is safe."
 
 ## What changes between safeguards
 
@@ -64,6 +74,8 @@ Use the pinned Lean 4.14.0 toolchain with Lake and no external Lean libraries. T
 cd /Users/akmac/src/litil/lve/models
 ./verify.sh --fresh
 ```
+
+`python3 search/mutate.py` weakens one safeguard or accounting rule at a time (nine mutations, such as dropping L2's coverage of inside subsidiaries, letting a basket be reused, or letting a subsidiary pledge IP it never received) and confirms each one breaks a proof. A mutation that still compiled would mean a theorem did not depend on that rule. All nine currently fail to compile, as they should.
 
 `./verify.sh` runs the same checks without the second compilation. The fresh run uses a separate empty library directory under ignored `.local/`. Both modes compare the saved results without replacing them. `pytest -q` works from the catalog root or this directory and asks Lake to build before replay. To inspect one solver input and its answer, run
 
