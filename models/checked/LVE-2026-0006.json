@@ -13,10 +13,10 @@
     "Full scope also covers exclusive rights and designation. No waiver in solver queries."
   ],
   "sourceSHA256": {
-    "advisories/2026/LVE-2026-0006.json": "e2999ed004cd1e760243524b199466efebfc2b26e1051efb8abd6ea854fd6f32",
-    "advisories/2026/LVE-2026-0006.md": "8a55fcd9b9050387963c022a9438d3fa0dd6da1618ff0ecfc0d6785ed7354f70",
+    "advisories/2026/LVE-2026-0006.json": "198120b4be4365eb3d89101554d160a2c7cf7ac6f83d321b490a07a4bcb62751",
+    "advisories/2026/LVE-2026-0006.md": "b83bfd66ffc61bed3294feff165d1e0859599d7739fcdb003d245f35269944af",
     "classes/LVC-1001.json": "acf437176f89de98e99de8bbd8df103b56bf4db4a318e51b1e2f0b5abb10868d",
-    "classes/LVC-1001.md": "ae27659b6df93ef8ae62128989ff39e57fa9517934fdf7d54adea5dbfaaf89aa",
+    "classes/LVC-1001.md": "996f931a501b12d48b0fca01f3d752af696541d7510356c1368d06600d751f37",
     "models/Export.lean": "90f3a10b283780b3a6e5656b50e74c5a39ea274563098d0c7d83d48eb234c011",
     "models/LVE/Backing.lean": "22e0f09dbbf27304170e67defc620c8b9a43900223c0da15e8a7a7823e9c7538",
     "models/LVE/Core.lean": "9d663a3b3d7c7fea045bd6fc3e272a72618afdbff076ef304e67a803e4d717cb",
