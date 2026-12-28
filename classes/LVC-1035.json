@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1035",
+  "revision": 1,
+  "pin": "LVC-1035@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1035@1",
+  "title": "Border-state tariff classification engineering and statutory skinny-label indication carve-outs",
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1008@1",
+    "LVC-1027@1"
+  ],
+  "mechanism": "Regulated importers and generic manufacturers optimize physical border state or statutory label omissions: adding temporary features at customs entry (rear passenger seats on cargo vans or thin felt flocking on sneaker soles) to drop into a lower Harmonized Tariff Schedule heading, or omitting a patented medical indication under Hatch-Waxman Section viii (21 U.S.C. § 355(j)(2)(A)(viii)) while state AB-substitution fills prescriptions across all uses.",
+  "detection_focus": "Compare the physical configuration and marketing at customs entry or FDA approval against immediate post-entry domestic stripping, principal-use tariff criteria under HTSUS General Rules of Interpretation, and generic therapeutic-equivalence press releases or catalogs.",
+  "defeating_conditions": [
+    "Principal-use classification under HTSUS Heading 8703 ('principally designed for the transport of persons'), piercing temporary features stripped immediately after customs clearance (Ford Motor Co. v. United States, 926 F.3d 741 (Fed. Cir. 2019)), and Chapter 64 durability notes disregarding non-durable textile sole flocking.",
+    "Induced-infringement liability under 35 U.S.C. § 271(b) when a generic manufacturer pairs a Section viii skinny label with AB-equivalence promotional statements and clinical label cross-references encouraging patented use (GSK v. Teva, 7 F.4th 1320 (Fed. Cir. 2021))."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Post-entry configuration look-through and durable-material tariff classification standard",
+      "requirement": "Classify imported articles according to durable design characteristics and post-entry commercial configuration rather than transitory border features removed prior to first retail sale.",
+      "criteria": [
+        "Disregards temporary seats, windows, or non-durable textile sole flocking stripped or worn off prior to ordinary consumer use."
+      ],
+      "rider": "Tariff classification under the Harmonized Tariff Schedule shall disregard transitory components removed or modified prior to first domestic retail delivery and any non-durable outsole flocking lacking structural wear durability.",
+      "residual_risk": "Statutory indication carve-outs in adjacent regulatory regimes such as Hatch-Waxman Section viii still create collision risk between omitted label text and promotional AB-equivalence claims."
+    },
+    "L2": {
+      "title": "Clear statutory safe harbor separating passive Section viii skinny labels from active promotional inducement",
+      "requirement": "Define in statute that omitting a patented indication under 21 U.S.C. § 355(j)(2)(A)(viii) and stating truthful FDA AB-rating facts alone does not constitute induced patent infringement absent active off-label promotion.",
+      "criteria": [
+        "Disregards temporary seats, windows, or non-durable textile sole flocking stripped or worn off prior to ordinary consumer use.",
+        "Protects truthful FDA therapeutic-equivalence listings while preserving inducement liability for active marketing of carved-out indications."
+      ],
+      "rider": "Tariff classification under the Harmonized Tariff Schedule shall disregard transitory components removed or modified prior to first domestic retail delivery and any non-durable outsole flocking lacking structural wear durability. Filing a Section viii statement omitting a patented method of use and stating FDA therapeutic-equivalence ratings without promoting the carved-out indication shall not establish induced infringement under 35 U.S.C. Section 271(b).",
+      "residual_risk": "Importers or manufacturers can still shift country-of-origin or sub-assembly valuations across related affiliates unless post-entry audit certifications and anti-circumvention penalties apply."
+    },
+    "L3": {
+      "title": "Post-entry domestic-modification reporting and anti-circumvention penalty lock",
+      "requirement": "Require customs disclosure of any pre-planned post-entry domestic stripping or conversion within 90 days of importation and coordinate FDA Orange Book use-code precision rules.",
+      "criteria": [
+        "Disregards temporary seats, windows, or non-durable textile sole flocking stripped or worn off prior to ordinary consumer use.",
+        "Protects truthful FDA therapeutic-equivalence listings while preserving inducement liability for active marketing of carved-out indications.",
+        "Mandates upfront customs declaration of planned post-entry vehicle or product conversions and caps overbroad patent use-code descriptions."
+      ],
+      "rider": "Tariff classification under the Harmonized Tariff Schedule shall disregard transitory components removed or modified prior to first domestic retail delivery and any non-durable outsole flocking lacking structural wear durability. Filing a Section viii statement omitting a patented method of use and stating FDA therapeutic-equivalence ratings without promoting the carved-out indication shall not establish induced infringement under 35 U.S.C. Section 271(b). Importers executing pre-planned domestic structural modifications within 90 days of customs clearance must declare the final commercial configuration at entry under civil penalty liability, and Orange Book patent use codes may not exceed the scope of claimed methods.",
+      "residual_risk": "Genuine permanent design modifications engineered into consumer products sold intact at retail remain lawful tariff engineering under Supreme Court precedent (Merritt v. Welsh)."
+    }
+  }
+}

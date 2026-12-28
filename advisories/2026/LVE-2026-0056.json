@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0056",
+  "revision": 1,
+  "pin": "LVE-2026-0056@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0056",
+  "json_url": "https://lve.litil.ai/LVE-2026-0056.json",
+  "legacy_aliases": [],
+  "title": "The ThoughtWorks Preferred-Stock Redemption Freeze",
+  "historical_tag": "(ThoughtWorks, 2011)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1028@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "ThoughtWorks, Inc. Amended Charter Article IV(B), Section 4(a) ('Redeem... out of funds legally available therefor', $66.9M Redemption Demand)",
+  "proposition": "Even when a profitable operating company holds tens of millions in positive accounting net-asset surplus, limiting mandatory five-year VC preferred-stock redemption to 'funds legally available therefor' lets the board refuse redemption whenever paying cash would deplete working capital or threaten ongoing solvency, leaving preferred holders with no creditor judgment and no forced-sale right.",
+  "mechanics": [
+    "SV Investment Partners invested $26.6 million in ThoughtWorks Series A Preferred Stock in 2000 under a charter granting a mandatory five-year put redemption 'out of funds legally available therefor' (expressly excluding 'funds designated by the Board of Directors as necessary to provide for working capital' only during the first year, leading SVIP to assume working-capital deductions expired thereafter).",
+    "When SVIP demanded full redemption (grown with accrued dividends to ~$66.9 million), ThoughtWorks was a thriving global IT consultancy generating ~$180 million in revenue with substantial going-concern enterprise value, yet its board determined quarterly that free cash beyond working-capital needs left only ~$4.1 million 'legally available' on eight occasions over 16 quarters.",
+    "SVIP sued for a $66.9 million money judgment so it could levy as a judgment creditor; on November 15, 2011 (37 A.3d 205), the Delaware Supreme Court unanimously affirmed that 'funds legally available' incorporates common-law insolvency and readily available cash limits beyond bare DGCL § 160 balance-sheet surplus, denying any debt judgment."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "thoughtworks-surplus-cash-freeze",
+        "mode": "contract",
+        "class_pin": "LVC-1028@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Going-concern cash reserve blocks $66.9M mandatory preferred redemption indefinitely",
+        "premise": "SVIP holds Series A Preferred with a 5-year mandatory redemption right 'out of funds legally available therefor' in an operating business worth $68M+ in equity surplus but carrying working-capital cash needs.",
+        "source_refs": [
+          "thoughtworks-delsupr-2011",
+          "dgcl-160-statute"
+        ],
+        "record_outcome": "Delaware Supreme Court unanimously denied SVIP's $66.9M judgment claim (37 A.3d 205), leaving preferred equity locked in until a voluntary exit.",
+        "steps": [
+          {
+            "id": "exercise-66-9m-redemption-put",
+            "actor": "SV Investment Partners (Series A Holder)",
+            "clause_gate": "Charter Art. IV(B) § 4(a) Five-Year Put",
+            "move": "Exercises mandatory five-year preferred redemption right seeking ~$66.9M (principal plus accrued dividends) after the explicit 1-year working-capital carve-out expires.",
+            "effect": "Triggers quarterly board review of 'funds legally available' rather than an unconditional debt maturity.",
+            "source_refs": [
+              "thoughtworks-delsupr-2011"
+            ]
+          },
+          {
+            "id": "board-reserves-working-capital",
+            "actor": "ThoughtWorks Board of Directors",
+            "clause_gate": "DGCL § 160 + Common-Law Going-Concern Solvency",
+            "move": "Retains operating cash for payroll, debt covenants, and working capital, paying only ~$4.1M on eight occasions over 16 quarters while declining to sell the company.",
+            "effect": "Freezes ~$62.8M of unpaid preferred redemption obligation despite positive enterprise equity value.",
+            "source_refs": [
+              "thoughtworks-delsupr-2011",
+              "dgcl-160-statute"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses common-stock floors and drag-along appraisal waivers rather than unpaid preferred redemptions."
+              },
+              "how_stopped": "L2 pairs 'funds legally available' limits with quarterly dividend step-ups and an investor right to direct a company-wide sale process if redemption goes unpaid past 180 days."
+            }
+          },
+          {
+            "id": "court-denies-money-judgment",
+            "actor": "Delaware Chancery & Supreme Court",
+            "clause_gate": "Equity vs. Creditor Priority Rule",
+            "move": "Rejects SVIP's suit for a $66.9M creditor money judgment, holding 'funds' requires liquid cash spendable without rendering the firm unable to pay debts in ordinary course.",
+            "effect": "Leaves preferred investor with zero judicial collection lever absent a charter sale-trigger rider.",
+            "source_refs": [
+              "thoughtworks-delsupr-2011"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "$66.9M Mandatory Preferred Redemption Claim",
+          "before_label": "Investor Assumed 5-Year Put",
+          "after_label": "Actual ThoughtWorks Ruling",
+          "closed_label": "With L2 180-Day Sale-Process Trigger",
+          "rows": [
+            {
+              "label": "Enforceable Immediate Liquidity",
+              "before_text": "$66.9M cash or judgment claim",
+              "after_text": "~$4.1M trickle; $0 money judgment",
+              "closed_text": "Mandatory M&A sale process + step-up coupon",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 6,
+              "closed_weight": 90
+            },
+            {
+              "label": "Founder / Issuer Retention of Control",
+              "before_text": "Must refinance or sell at Year 5",
+              "after_text": "100% operating control retained indefinitely",
+              "closed_text": "Must redeem in 180 days or run sale process",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 100,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Figures from SV Investment Partners, LLC v. ThoughtWorks, Inc., 37 A.3d 205 (Del. 2011).",
+          "source_refs": [
+            "thoughtworks-delsupr-2011"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2000-04-05"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2000-04-05"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2005-07-09"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2010-11-10"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2006"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2011-11-15"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Standard charter 'funds legally available' redemption clauses remain uncollectible without forced-sale or board-flip remedies"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2000-04-05"
+          },
+          "description": "SVIP purchased $26.6M of ThoughtWorks Series A Preferred Stock carrying a five-year mandatory redemption right out of 'funds legally available therefor.'",
+          "source_refs": [
+            "thoughtworks-delsupr-2011"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2005-07-09"
+          },
+          "description": "SVIP exercised its mandatory redemption put; ThoughtWorks's board paid small quarterly cash increments (~$4.1M total) while withholding operating working capital.",
+          "source_refs": [
+            "thoughtworks-delsupr-2011"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2011-11-15"
+          },
+          "description": "The Delaware Supreme Court affirmed 5-0 (37 A.3d 205) that 'funds legally available' requires readily available cash without rendering the business unable to pay debts in the ordinary course.",
+          "source_refs": [
+            "thoughtworks-delsupr-2011",
+            "dgcl-160-statute"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Venture and growth-equity preferred investors relying on a 5-year mandatory redemption exit right",
+      "moving_party": "Founder-controlled operating company continuing operations while declining to sell or borrow to fund redemption",
+      "protection_summary": "Mandatory five-year charter put guaranteeing liquidity if the company neither goes public nor sells itself.",
+      "protection_basis": "Charter Mandatory Redemption Covenant and DGCL § 160 net-asset surplus valuation.",
+      "holder_exposure": "Equity redemption is never debt: even with $68M+ in appraised enterprise equity surplus, lack of spare cash beyond operating working capital freezes redemption indefinitely.",
+      "mover_optionality": "Have the board make good-faith quarterly cash-availability determinations reserving working capital, blocking any money judgment or forced liquidation.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Issuer board determines quarterly cash legally available in good faith.",
+        "source_refs": [
+          "thoughtworks-delsupr-2011"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Applies automatically under Delaware common law and DGCL § 160 whenever cash outflow would impair going-concern solvency.",
+        "source_refs": [
+          "thoughtworks-delsupr-2011",
+          "dgcl-160-statute"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Boilerplate phrase 'out of funds legally available therefor' in Charter Article IV(B) § 4(a).",
+        "source_refs": [
+          "thoughtworks-delsupr-2011"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Quarterly board determinations communicated after put exercise.",
+        "source_refs": [
+          "thoughtworks-delsupr-2011"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Affirmed unanimously by the Delaware Supreme Court (37 A.3d 205).",
+        "source_refs": [
+          "thoughtworks-delsupr-2011"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Trapped ~$66.9M preferred redemption claim inside an illiquid private company with $0 judgment recovery.",
+        "source_refs": [
+          "thoughtworks-delsupr-2011"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under ThoughtWorks (37 A.3d 205), a bare charter promise to redeem preferred stock 'out of funds legally available therefor' cannot force a cash-tight operating business to sell itself, borrow debt, or suffer a creditor money judgment even when going-concern equity value exceeds the redemption price."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "thoughtworks-delsupr-2011",
+      "locator": "37 A.3d at 210-11 · Meaning of 'Funds Legally Available'",
+      "text": "'Funds legally available' means not only that there is no impairment of capital under Section 160, but also that the corporation has 'funds' (i.e., cash) readily available, and that those funds can be deployed 'legally' without rendering the corporation insolvent or unable to pay its debts as they become due in the usual course of business.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "without rendering the corporation insolvent or unable to pay its debts"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Preferred stock remains equity rather than debt until validly redeemed; 'funds legally available' requires both non-impairment of statutory capital under DGCL § 160 and liquid cash expendable without threatening going-concern solvency.",
+    "strongest_counterargument": "SVIP proved ThoughtWorks's fair-market enterprise surplus exceeded $68 million and argued that once the charter's one-year explicit 'working capital' carve-out expired, SVIP was entitled to a $66.9 million judgment.",
+    "response": "Both Vice Chancellor Laster and Chief Justice Steele explained that converting an unfulfilled equity redemption into a $66.9 million creditor judgment would evade DGCL § 160 and common-law insolvency constraints by letting preferred equity levy against operating assets ahead of trade creditors.",
+    "outcome": "upheld",
+    "source_refs": [
+      "thoughtworks-delsupr-2011",
+      "dgcl-160-statute"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Delaware corporate finance law (2000 Charter; Nov. 15, 2011 Delaware Supreme Court affirmance).",
+    "reviewed_sources": [
+      {
+        "id": "thoughtworks-delsupr-2011",
+        "kind": "opinion",
+        "title": "SV Investment Partners, LLC v. ThoughtWorks, Inc.",
+        "publisher": "Supreme Court of the State of Delaware",
+        "citation": "37 A.3d 205 (Del. Nov. 15, 2011) (aff'g 7 A.3d 973 (Del. Ch. 2010))",
+        "pin_cite": "Unanimous Construction of 'Funds Legally Available' & Denial of $66.9M Money Judgment",
+        "url": "https://www.courtlistener.com/opinion/5144967/sv-investment-partners-llc-v-thoughtworks-inc/",
+        "retrieved_date": "2026-12-28",
+        "version": "En Banc Opinion (Nov. 15, 2011)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dgcl-160-statute",
+        "kind": "statute",
+        "title": "Delaware General Corporation Law § 160 (Corporation's Powers Respecting Ownership & Redemption of Its Own Stock)",
+        "publisher": "State of Delaware",
+        "citation": "8 Del. C. § 160(a)(1)",
+        "pin_cite": "Statutory Prohibition Against Capital Impairment on Stock Redemptions",
+        "url": "https://delcode.delaware.gov/title8/c001/sc05/index.html#160",
+        "retrieved_date": "2026-12-28",
+        "version": "8 Del. C. § 160",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Proprietary AlixPartners quarterly cash-flow forecasts submitted to the ThoughtWorks board."
+    ],
+    "non_claims": [
+      "Bad-faith or fraudulent board manipulation of surplus calculations remains reviewable in Chancery, though SVIP failed to prove bad faith by ThoughtWorks's board."
+    ]
+  },
+  "detection_prompt": "Inspect any mandatory preferred-stock redemption clause for fallback mechanics when cash is unavailable: check for quarterly dividend step-ups, board-majority seat flips, or a drag-along forced-sale trigger ('sale-of-the-company' election) after 180 days.",
+  "related_advisories": [
+    "LVE-2026-0054",
+    "LVE-2026-0055",
+    "LVE-2026-0028"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

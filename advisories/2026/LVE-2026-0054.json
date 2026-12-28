@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0054",
+  "revision": 1,
+  "pin": "LVE-2026-0054@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0054",
+  "json_url": "https://lve.litil.ai/LVE-2026-0054.json",
+  "legacy_aliases": [],
+  "title": "The Trados Preferred-Over-Common Zero-Payout Sale",
+  "historical_tag": "(Trados, 2013)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1028@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Trados Inc. Amended Certificate of Incorporation ($57.9M Preferred Liquidation Preference), Management Incentive Plan & July 2005 SDL plc Merger Agreement ($60M)",
+  "proposition": "Pairing a $57.9 million venture preferred liquidation preference with a $7.8 million management incentive carve-out allowed a VC-dominated board majority to sell Trados for $60 million while paying common stockholders $0, and still win $0 post-trial damages under entire fairness once the company's standalone common stock was valued at zero.",
+  "mechanics": [
+    "Seven directors sat on Trados's board: three venture-capital designees holding preferred stock with $57.9 million in accrued liquidation preferences, two executives receiving $5.1 million from a newly adopted Management Incentive Plan (MIP) funded off the top of merger proceeds, one VC-affiliated outside director, and one independent director.",
+    "In July 2005, the board approved a $60 million cash-and-stock sale to SDL plc: the MIP paid management the first $7.8 million (13%), preferred holders collected the remaining $52.2 million toward their $57.9 million liquidation preference, and common stockholders (including a 5% common plaintiff) received $0.",
+    "In August 2013 (73 A.3d 17), Vice Chancellor Laster held that 6 of 7 directors were conflicted relative to common stockholders (stripping business judgment protection because fiduciary duties run to permanent common equity rather than contractual preferred rights), yet entered judgment for defendants because standalone common equity had $0 fair value."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "trados-mip-preference-squeeze",
+        "mode": "contract",
+        "class_pin": "LVC-1028@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "MIP carve-out plus $57.9M liquidation preference zeroes common equity in $60M sale",
+        "premise": "Trados carries $57.9M in accrued preferred liquidation preferences; SDL offers $60M, which would leave $2.1M for common equity absent a top-of-waterfall management carve-out.",
+        "source_refs": [
+          "trados-chancery-2013",
+          "nvca-voting-form"
+        ],
+        "record_outcome": "Chancery held 6 of 7 directors conflicted (unfair dealing) while awarding $0 damages because standalone common fair value was $0 (73 A.3d 17).",
+        "steps": [
+          {
+            "id": "adopt-7-8m-mip",
+            "actor": "VC-Dominated Board Majority",
+            "clause_gate": "Board Bonus Authority + $57.9M Charter Preference",
+            "move": "Adopts a Management Incentive Plan paying officers the first 13% ($7.8M) of a $60M sale while forming no independent common committee.",
+            "effect": "Aligns two executive directors with three VC directors (6 of 7 conflicted) and pushes net deal proceeds ($52.2M) below the $57.9M preferred cap.",
+            "source_refs": [
+              "trados-chancery-2013"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 requires approval by an independent committee or a separate vote of disinterested Common Stockholders for any sale where preferences and management carve-outs reduce common consideration to zero."
+            }
+          },
+          {
+            "id": "close-60m-zero-common-merger",
+            "actor": "Trados Board & Preferred Majority",
+            "clause_gate": "Charter Waterfall Article + Merger Vote",
+            "move": "Closes the $60M SDL merger, paying $7.8M to MIP executives, $52.2M to preferred stockholders, and $0 to common stockholders.",
+            "effect": "Extinguishes common shares and their future upside option value without disinterested common approval.",
+            "source_refs": [
+              "trados-chancery-2013"
+            ]
+          },
+          {
+            "id": "win-zero-damages-under-entire-fairness",
+            "actor": "Court of Chancery Post-Trial Valuation",
+            "clause_gate": "Entire Fairness Unified Fair-Price Test",
+            "move": "Appraises Trados's standalone DCF value below the $57.9M preference stack despite holding the board's process unfair.",
+            "effect": "Enters judgment for director defendants with $0 damages to common plaintiffs.",
+            "source_refs": [
+              "trados-chancery-2013"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "$60M SDL Merger Proceeds Allocation",
+          "before_label": "Without MIP ($60M vs. $57.9M Pref)",
+          "after_label": "Executed Sale ($7.8M MIP + $52.2M Pref)",
+          "closed_label": "Under L1 Common Gate / Sharing Floor",
+          "rows": [
+            {
+              "label": "Common Stockholder Recovery",
+              "before_text": "$2.1M residual + standalone option value",
+              "after_text": "$0 merger payout + $0 trial damages",
+              "closed_text": "Independent committee floor or common veto",
+              "polarity": "protected-loss",
+              "before_weight": 20,
+              "after_weight": 0,
+              "closed_weight": 25
+            },
+            {
+              "label": "Preferred & MIP Insider Share",
+              "before_text": "$57.9M capped liquidation preference",
+              "after_text": "$60.0M (100% of deal proceeds)",
+              "closed_text": "Subject to disinterested common process",
+              "polarity": "mover-gain",
+              "before_weight": 80,
+              "after_weight": 100,
+              "closed_weight": 75
+            }
+          ],
+          "footnote": "Dollar allocations from In re Trados Inc. S'holder Litig., 73 A.3d 17 (Del. Ch. 2013).",
+          "source_refs": [
+            "trados-chancery-2013"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2005-07-05"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2005-07-05"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2005-07-05"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2005-07-05"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2005"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2013-08-16"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in venture charters lacking common-payout floors or independent committee gates on underwater exits"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2005-07-05"
+          },
+          "description": "Trados's VC-majority board approved a $60M sale to SDL plc paying $7.8M to the Management Incentive Plan, $52.2M to preferred holders, and $0 to common stockholders.",
+          "source_refs": [
+            "trados-chancery-2013"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2013-08-16"
+          },
+          "description": "Vice Chancellor Laster ruled post-trial (73 A.3d 17) that the board failed fair dealing toward common stockholders, while awarding $0 damages because common stock had $0 fair price.",
+          "source_refs": [
+            "trados-chancery-2013",
+            "nvca-voting-form"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Founders, employees, and angel common stockholders sitting behind stacked preferred liquidation preferences",
+      "moving_party": "VC-appointed board majority and MIP-incentivized executives exiting below the preferred preference stack",
+      "protection_summary": "Directors owe fiduciary duties to maximize long-term value for residual common stockholders rather than preferred liquidation preferences.",
+      "protection_basis": "Delaware corporate fiduciary duty of loyalty to common stockholders (In re Trados, 73 A.3d at 40-41).",
+      "holder_exposure": "A MIP aligns management with preferred investors to sell immediately near the preference cap, wiping out common stock's option value with $0 recovery if standalone fair value is zero.",
+      "mover_optionality": "Fund a management bonus carve-out off the top of merger proceeds to close a $60M exit delivering $52.2M to VCs and $0 to common holders.",
+      "who": {
+        "value": "coalition",
+        "detail": "Six of seven directors (three VC principals, one VC-tied director, and two MIP-compensated officers) approved the sale.",
+        "source_refs": [
+          "trados-chancery-2013"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Preferred and aligned common shares held voting power to approve the merger without a separate disinterested common vote.",
+        "source_refs": [
+          "trados-chancery-2013"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Charter $57.9M liquidation waterfall combined with board-adopted MIP bonus plan.",
+        "source_refs": [
+          "trados-chancery-2013"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Stockholder merger notice issued after board approval.",
+        "source_refs": [
+          "trados-chancery-2013"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Post-trial judgment entered for defendants with $0 damages despite unfair dealing.",
+        "source_refs": [
+          "trados-chancery-2013"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Extinguished 100% of common-stock upside option value in exchange for $0.",
+        "source_refs": [
+          "trados-chancery-2013"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Pairing stacked preferred liquidation preferences with a management carve-out bonus plan lets a VC-controlled board close an underwater sale paying common stockholders $0 while surviving entire-fairness review whenever common stock appraises at zero."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "trados-chancery-2013",
+      "locator": "73 A.3d at 20, 76-78 · Post-Trial Holding",
+      "text": "The Merger price was $60 million. The first $7.8 million went to management under the MIP; the remaining $52.2 million went to the preferred stockholders under their $57.9 million liquidation preference; the common stockholders received nothing. Although defendants did not adopt a fair process toward the common stockholders, the common stock had no economic value before the Merger, resulting in a fair price of zero.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Fiduciary duties run to residual common stockholders rather than preferred charter rights, triggering entire-fairness review when VC directors and MIP-paid officers force an exit below the preference stack; yet zero standalone value yields $0 liability.",
+    "strongest_counterargument": "Plaintiff argued Trados was cash-flow positive and turning profitable, giving common stock real option value destroyed when the MIP shifted $2.1 million above the $57.9 million preference away from common holders.",
+    "response": "Chancery found Trados lacked realistic growth financing to outrun its growing dividend-accruing liquidation preference and that without the MIP executives would not have delivered the $60 million deal at all.",
+    "outcome": "upheld",
+    "source_refs": [
+      "trados-chancery-2013"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Delaware corporate fiduciary law and venture-backed preferred-stock charters (2005 merger; 2013 post-trial Chancery ruling).",
+    "reviewed_sources": [
+      {
+        "id": "trados-chancery-2013",
+        "kind": "opinion",
+        "title": "In re Trados Incorporated Shareholder Litigation",
+        "publisher": "Court of Chancery of the State of Delaware",
+        "citation": "73 A.3d 17 (Del. Ch. Aug. 16, 2013)",
+        "pin_cite": "Post-Trial Opinion on VC Director Conflicts, MIP Alignment & $0 Common Fair Value",
+        "url": "https://courts.delaware.gov/opinions/download.aspx?id=193520",
+        "retrieved_date": "2026-12-28",
+        "version": "Post-Trial Opinion (Aug. 16, 2013)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "nvca-voting-form",
+        "kind": "model-form",
+        "title": "NVCA Model Voting Agreement (Drag-Along & Board Composition Commentary on Trados)",
+        "publisher": "National Venture Capital Association",
+        "citation": "NVCA Model Legal Documents",
+        "pin_cite": "Section 3 Drag-Along & Fiduciary Process Footnotes",
+        "url": "https://nvca.org/model-legal-documents/",
+        "retrieved_date": "2026-12-28",
+        "version": "NVCA Model Voting Agreement",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential post-trial valuation models sealed in the Chancery record beyond figures quoted in 73 A.3d 17."
+    ],
+    "non_claims": [
+      "Where common stock possesses positive standalone fair value or the MIP disproportionately diverts common proceeds, conflicted directors remain personally liable for entire-fairness damages (see Nine Systems, 2014 WL 4383127)."
+    ]
+  },
+  "detection_prompt": "Compare total accrued preferred liquidation preferences plus any management sale-bonus carve-out against realistic exit valuations, and check whether common stockholders hold a separate class veto or minimum waterfall sharing percentage.",
+  "related_advisories": [
+    "LVE-2026-0055",
+    "LVE-2026-0056",
+    "LVE-2026-0014"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

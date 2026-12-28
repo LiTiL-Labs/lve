@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0069",
+  "revision": 1,
+  "pin": "LVE-2026-0069@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0069",
+  "json_url": "https://lve.litil.ai/LVE-2026-0069.json",
+  "legacy_aliases": [],
+  "title": "The Allergan Tribal Sovereign-Immunity Patent Shield",
+  "historical_tag": "(Allergan / Saint Regis Mohawk Tribe, 2017 to 2018)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1033@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "United States Federal Patent & Sovereign-Immunity Law",
+  "affected_instrument": "Allergan / Saint Regis Mohawk Tribe Patent Assignment ($13.75M Upfront + $15M/Yr Royalties) & Exclusive Grant-Back License (Sept. 8, 2017)",
+  "proposition": "Weeks before a Patent Trial and Appeal Board Inter Partes Review (IPR) hearing threatening its $1.5 billion/year Restasis dry-eye patents, Allergan assigned formal patent title to the Saint Regis Mohawk Tribe (paying the Tribe $13.75 million upfront plus $15 million/year while taking back an exclusive commercial license) so the Tribe could demand sovereign-immunity dismissal, an arbitrage unanimously rejected by the Federal Circuit.",
+  "mechanics": [
+    "After state universities won early PTAB dismissals of IPR patent challenges under Eleventh Amendment state sovereign immunity, Allergan faced consolidated IPR trials instituted on petition by Mylan, Teva, and Akorn against six Orange Book patents covering Restasis.",
+    "On September 8, 2017 (less than a week before the scheduled PTAB final oral hearing), Allergan executed a Patent Assignment transferring legal title to the Saint Regis Mohawk Tribe in exchange for a $13.75 million payment from Allergan to the Tribe plus $15 million in annual royalties, simultaneously taking back an irrevocable exclusive license across all FDA-approved pharmaceutical uses; the Tribe immediately moved to terminate the IPR based on tribal sovereign immunity.",
+    "The PTAB denied dismissal in February 2018, and on July 20, 2018 (896 F.3d 1322, cert. denied, 139 S. Ct. 1547 (2019)), the Federal Circuit affirmed 3-0 that tribal sovereign immunity cannot block USPTO Inter Partes Review because IPR operates as a federal agency's reconsideration of a public patent grant rather than a private common-law suit (while a separate district-court judgment invalidating the core Restasis patents for obviousness was affirmed on Nov. 13, 2018 at 742 F. App'x 511)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "allergan-tribal-ipr-immunity",
+        "mode": "authority",
+        "authority_label": "Federal Circuit Precedent in Saint Regis Mohawk Tribe v. Mylan, 896 F.3d 1322 (2018)",
+        "original_law_label": "Pre-2018 PTAB Sovereign-Immunity Dismissal Theory",
+        "revised_law_label": "896 F.3d 1322 Public-Franchise Rule",
+        "authority_source_refs": [
+          "saint-regis-fedcir-2018",
+          "aia-311-statute"
+        ],
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Patentee pays Tribe $13.75M + $15M/yr to hold bare Restasis title and claim sovereign immunity days before IPR trial",
+        "premise": "Six Orange Book patents protecting $1.5B/yr Restasis face imminent PTAB Inter Partes Review invalidation petitioned by generic rivals.",
+        "source_refs": [
+          "saint-regis-fedcir-2018",
+          "aia-311-statute"
+        ],
+        "record_outcome": "Rejected 3-0 by the Federal Circuit (896 F.3d 1322, cert. denied, 139 S. Ct. 1547); Restasis patents invalidated for obviousness.",
+        "steps": [
+          {
+            "id": "assign-bare-patent-title-to-tribe",
+            "actor": "Allergan + Saint Regis Mohawk Tribe",
+            "clause_gate": "USPTO Patent Assignment ($13.75M Paid to Assignee)",
+            "move": "Six days before the PTAB hearing, Allergan transfers legal title to the Tribe while paying the Tribe $13.75M upfront + $15M/yr royalties.",
+            "effect": "Places a federally recognized sovereign tribe on the caption as record patent owner.",
+            "source_refs": [
+              "saint-regis-fedcir-2018"
+            ]
+          },
+          {
+            "id": "take-exclusive-grantback-and-move-to-dismiss",
+            "actor": "Tribe & Allergan (Exclusive Licensee)",
+            "clause_gate": "Grant-Back License + Tribal Immunity Motion",
+            "move": "Allergan retains all FDA commercial and enforcement rights via grant-back license while the Tribe moves to terminate the IPR on sovereign immunity.",
+            "effect": "Attempts to kill PTAB validity jurisdiction while leaving commercial monopoly untouched.",
+            "source_refs": [
+              "saint-regis-fedcir-2018"
+            ],
+            "interception": {
+              "stops_at": "statutory-only",
+              "how_stopped": "The Federal Circuit held 3-0 (896 F.3d 1322) that USPTO Inter Partes Review is a federal agency reconsideration of a public patent grant where tribal sovereign immunity does not apply (and PTAB held Allergan remained effective owner).",
+              "source_refs": [
+                "saint-regis-fedcir-2018"
+              ]
+            }
+          },
+          {
+            "id": "fed-cir-affirms-and-cancels-claims",
+            "actor": "PTAB & Federal Circuit",
+            "clause_gate": "35 U.S.C. § 311 Public-Rights Jurisdiction",
+            "move": "Denies sovereign-immunity termination, proceeds to merits judgment, and invalidates the Restasis claims for obviousness.",
+            "effect": "Shuts down sovereign-immunity rental across U.S. patent portfolios.",
+            "source_refs": [
+              "saint-regis-fedcir-2018",
+              "aia-311-statute"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "PTAB Inter Partes Review Exposure on $1.5B/Yr Drug Patents",
+          "before_label": "Standard Commercial Patent Owner",
+          "after_label": "Attempted Tribal Title + Grant-Back Shield",
+          "closed_label": "Post-Saint Regis Federal Circuit Rule",
+          "rows": [
+            {
+              "label": "PTAB Jurisdiction to Cancel Invalid Claims",
+              "before_text": "100% subject to 35 U.S.C. § 311 IPR",
+              "after_text": "Asserted 0% jurisdiction (immune dismissal)",
+              "closed_text": "100% preserved (tribal & state IPR immunity barred)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Ability to Rent Sovereign Immunity by Contract",
+              "before_text": "Unavailable to private pharma companies",
+              "after_text": "Attempted for $13.75M + $15M/yr fee",
+              "closed_text": "Foreclosed 3-0; cert denied (139 S. Ct. 1547)",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 90,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "Based on Saint Regis Mohawk Tribe v. Mylan Pharmaceuticals Inc., 896 F.3d 1322 (Fed. Cir. 2018).",
+          "source_refs": [
+            "saint-regis-fedcir-2018"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2017-09-08"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2017-09-08"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2017-09-08"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2017-09-08"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2017-09-22"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2018-07-20"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2019-04-15"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-09-08"
+          },
+          "description": "Allergan assigned six Restasis patents to the Saint Regis Mohawk Tribe ($13.75M upfront + $15M/yr royalties with exclusive grant-back) and moved to dismiss pending PTAB IPRs.",
+          "source_refs": [
+            "saint-regis-fedcir-2018"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-07-20"
+          },
+          "description": "The Federal Circuit affirmed 3-0 (896 F.3d 1322) that tribal sovereign immunity does not apply to USPTO Inter Partes Review proceedings.",
+          "source_refs": [
+            "saint-regis-fedcir-2018",
+            "aia-311-statute"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-04-15"
+          },
+          "description": "The U.S. Supreme Court denied certiorari (139 S. Ct. 1547), cementing the Federal Circuit's bar on tribal sovereign-immunity IPR shields (extended to state universities in Regents of Univ. of Minn. v. LSI Corp., 926 F.3d 1327 (Fed. Cir. 2019)).",
+          "source_refs": [
+            "saint-regis-fedcir-2018"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Closed by Amendment",
+  "profiles": [
+    {
+      "protected_party": "Generic drug and technology challengers petitioning the PTAB to cancel obvious or invalid patents under the America Invents Act",
+      "moving_party": "Patent owner renting sovereign status via bare-title assignment and commercial grant-back license",
+      "protection_summary": "35 U.S.C. § 311 subjects issued U.S. patents to streamlined PTAB administrative validity review.",
+      "protection_basis": "America Invents Act IPR framework (35 U.S.C. §§ 311 to 319) and public-rights doctrine.",
+      "holder_exposure": "Had bare-title sovereign assignments succeeded, any pharmaceutical or tech monopolist could buy immunity from PTAB review for a fixed annual fee.",
+      "mover_optionality": "Pay a sovereign tribe to hold bare patent title while retaining 100% commercial exclusivity under a grant-back license.",
+      "who": {
+        "value": "coalition",
+        "detail": "Bilateral assignment and grant-back license between commercial patentee and sovereign tribe.",
+        "source_refs": [
+          "saint-regis-fedcir-2018"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Closed across both tribal and state sovereign immunity in IPR proceedings (896 F.3d 1322; 926 F.3d 1327).",
+        "source_refs": [
+          "saint-regis-fedcir-2018"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "35 U.S.C. § 311 contains no explicit sovereign-immunity waiver, forcing courts to classify IPR between private adjudication and agency enforcement.",
+        "source_refs": [
+          "aia-311-statute",
+          "saint-regis-fedcir-2018"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Recorded on USPTO assignment rolls and PTAB docket.",
+        "source_refs": [
+          "saint-regis-fedcir-2018"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Unanimously rejected by PTAB and Federal Circuit; cert denied by Supreme Court.",
+        "source_refs": [
+          "saint-regis-fedcir-2018"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Attempted to strip PTAB administrative validity jurisdiction days before trial.",
+        "source_refs": [
+          "saint-regis-fedcir-2018"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Renting tribal sovereign immunity by paying $13.75 million to park bare patent title in a sovereign tribe while taking back an exclusive commercial license failed 3-0 in the Federal Circuit because USPTO Inter Partes Review reconsiders a federal public franchise."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "saint-regis-fedcir-2018",
+      "locator": "896 F.3d at 1327-29 · Agency Reconsideration Holding",
+      "text": "Ultimately, several factors convince us that IPR is more like an agency enforcement action than a civil suit brought by a private party, and we conclude that tribal immunity is not implicated... The Director bears the political responsibility of determining which instituted IPRs should proceed.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "tribal immunity is not implicated"
+      ],
+      "highlight_role": "patch"
+    }
+  ],
+  "interpretation": {
+    "position": "Sovereign immunity cannot be commoditized via assign-and-license-back agreements to defeat federal agency reconsideration of issued patents, and PTAB separately concluded Allergan remained the effective patent owner under the exclusive grant-back license.",
+    "strongest_counterargument": "Allergan and the Tribe cited Federal Maritime Commission v. South Carolina Ports Authority (535 U.S. 743 (2002)), arguing adversarial agency trials initiated by private competitors closely resemble private civil litigation barred by sovereign immunity.",
+    "response": "Judge Moore distinguished FMC because the USPTO Director possesses complete political discretion to deny institution and the PTAB can continue review even after private petitioners drop out.",
+    "outcome": "rejected",
+    "source_refs": [
+      "saint-regis-fedcir-2018",
+      "aia-311-statute"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal patent and sovereign-immunity law (2018 Federal Circuit decision; cert. denied Apr. 15, 2019).",
+    "reviewed_sources": [
+      {
+        "id": "saint-regis-fedcir-2018",
+        "kind": "opinion",
+        "title": "Saint Regis Mohawk Tribe v. Mylan Pharmaceuticals Inc.",
+        "publisher": "U.S. Court of Appeals for the Federal Circuit",
+        "citation": "896 F.3d 1322 (Fed. Cir. July 20, 2018), cert. denied, 139 S. Ct. 1547 (2019)",
+        "pin_cite": "Unanimous Holding That Tribal Sovereign Immunity Cannot Block USPTO Inter Partes Review",
+        "url": "https://www.courtlistener.com/opinion/4519007/saint-regis-mohawk-tribe-v-mylan-pharmaceuticals-inc/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (July 20, 2018)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "aia-311-statute",
+        "kind": "statute",
+        "title": "Leahy-Smith America Invents Act, 35 U.S.C. § 311 (Inter Partes Review)",
+        "publisher": "United States Code",
+        "citation": "35 U.S.C. §§ 311 to 318",
+        "pin_cite": "Statutory Framework for PTAB Administrative Patent Reconsideration",
+        "url": "https://www.law.cornell.edu/uscode/text/35/311",
+        "retrieved_date": "2026-12-28",
+        "version": "35 U.S.C. § 311",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Genuine tribal and state sovereign immunity continues to bar private civil damages or declaratory-judgment lawsuits in Article III district courts where the sovereign is an indispensable real party in interest and has not waived immunity by filing suit."
+    ]
+  },
+  "detection_prompt": "Inspect any IP, claim, or debt assignment to a sovereign tribe or state entity for concurrent exclusive grant-back licenses: both PTAB real-owner analysis and Saint Regis / Univ. of Minnesota precedent block sovereign-immunity shields in administrative patent reviews.",
+  "related_advisories": [
+    "LVE-2026-0068",
+    "LVE-2026-0074",
+    "LVE-2026-0013"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

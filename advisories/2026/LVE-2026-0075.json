@@ -1,0 +1,351 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0075",
+  "revision": 1,
+  "pin": "LVE-2026-0075@1",
+  "state": "published",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0075",
+  "json_url": "https://lve.litil.ai/LVE-2026-0075.json",
+  "legacy_aliases": [],
+  "title": "Check-the-Box Hybrid Entities & IRC § 954(c)(6) Look-Through",
+  "historical_tag": "(Treas. Reg. § 301.7701-3 & IRC § 954(c)(6), 1997 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1016@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "United States Federal International Tax Law",
+  "affected_instrument": "Treas. Reg. § 301.7701-3 ('Check-the-Box' Disregarded Entity Election, Form 8832) & Internal Revenue Code § 954(c)(6) CFC Look-Through Rule (Made Permanent July 2025)",
+  "proposition": "Intended in 1997 merely to spare domestic small businesses painful four-factor partnership-classification tests, Treasury's 'Check-the-Box' regulation (Treas. Reg. § 301.7701-3) let U.S. multinationals check one box on IRS Form 8832 to make high-tax foreign operating corporations vanish into 'disregarded branches' for U.S. tax law while remaining tax-deducting corporations abroad, erasing hundreds of billions in intercompany interest and royalty payments from U.S. Subpart F passive-income capture (a result Congress later codified permanently in IRC § 954(c)(6)).",
+  "mechanics": [
+    "Enacted in 1962, IRC Subpart F (§ 954(c)) was specifically designed to tax U.S. multinationals immediately at full U.S. rates whenever a Controlled Foreign Corporation (CFC) in a low-tax haven extracted passive interest, rents, or royalties from a sister operating subsidiary in a high-tax country like Germany, France, or Japan.",
+    "Effective January 1, 1997, Treasury finalized Treas. Reg. § 301.7701-3 allowing almost any non-per-se foreign subsidiary to elect 'disregarded entity' branch status under its parent CFC via IRS Form 8832. Overnight, a German GmbH remained a separate corporation under German law (deducting interest and royalties paid to a Cayman/Irish/Luxembourg parent CFC against 30% German corporate tax) while vanishing completely as a 'nothing' on the U.S. tax return (because a taxpayer cannot pay interest or royalties to itself, Subpart F saw no cross-border payment).",
+    "When Treasury tried to shut down foreign hybrid branches in January 1998 (Notice 98-11), intense multinational lobbying prompted Senate Finance and House Ways & Means leaders to force Treasury's withdrawal (Notice 98-35); in 2006 Congress went further and enacted IRC § 954(c)(6) extending formal look-through non-Subpart-F exemption even to separate-CFC-to-CFC interest/royalty/dividend stripping, renewing it repeatedly until making § 954(c)(6) permanent in July 2025 (Pub. L. 119-21, One Big Beautiful Bill Act), leaving anti-hybrid defense primarily to foreign OECD BEPS Action 2 deduction-denial rules and the 15% global minimum tax / NCTI regime."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "IRC § 954(c)(6) and Form 8832 remain permanent features of U.S. tax law (Pub. L. 119-21, July 2025); however, EU ATAD 2 (effective 2020) denies foreign deductions on Deduction/No-Inclusion hybrid payments and post-2017 U.S. GILTI/NCTI plus 15% Pillar Two rules tax low-taxed CFC pools.",
+      "source_refs": [
+        "treas-reg-301-7701-3",
+        "irc-954c6-statute"
+      ]
+    },
+    "paths": [
+      {
+        "id": "check-the-box-hybrid-subpart-f-erase",
+        "mode": "authority",
+        "authority_label": "EU ATAD 2 / OECD BEPS Action 2 Deduction-Without-Inclusion Disallowance & Pillar Two Floor",
+        "original_law_label": "1997 Form 8832 Hybrid Branch + § 954(c)(6)",
+        "revised_law_label": "ATAD 2 Hybrid Deduction Denial + Minimum Tax",
+        "authority_source_refs": [
+          "treas-reg-301-7701-3",
+          "irs-notice-98-11-35",
+          "irc-954c6-statute"
+        ],
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Form 8832 makes German/French tax-deducting subsidiary vanish on U.S. return, blinding Subpart F",
+        "premise": "U.S. parent owns a low-tax Holding CFC that owns 100% of a high-tax Foreign Operating GmbH/SARL paying $500M in intercompany interest and royalties.",
+        "source_refs": [
+          "treas-reg-301-7701-3",
+          "irs-notice-98-11-35",
+          "irc-954c6-statute"
+        ],
+        "record_outcome": "Treasury forced to withdraw Notice 98-11; Congress codified permanent § 954(c)(6) look-through (July 2025), leaving closure to foreign EU ATAD 2 hybrid deduction denials and minimum-tax floors.",
+        "steps": [
+          {
+            "id": "file-form-8832-disregarded-election",
+            "actor": "U.S. Multinational Tax Group",
+            "clause_gate": "Treas. Reg. § 301.7701-3 (Form 8832)",
+            "move": "Checks the disregarded-entity box on Form 8832 for the lower-tier Foreign Operating Subsidiary while foreign corporate law continues treating it as an opaque corporation.",
+            "effect": "Creates a 'hybrid entity': a separate corporate taxpayer abroad and an invisible internal branch in the U.S.",
+            "source_refs": [
+              "treas-reg-301-7701-3"
+            ]
+          },
+          {
+            "id": "deduct-royalty-abroad-vanish-in-us",
+            "actor": "Foreign OpCo -> Low-Tax Parent CFC",
+            "clause_gate": "Foreign Deduction vs. U.S. Intra-Branch Non-Event",
+            "move": "Foreign OpCo pays $500M of interest/royalties to Low-Tax Parent CFC, deducting $500M against 25%-30% foreign tax while U.S. tax law sees zero payment between a CFC and its own disregarded branch (and § 954(c)(6) later extends the same result across separate CFCs).",
+            "effect": "Wipes out 25%-30% foreign operating tax with $0 Subpart F passive-income inclusion.",
+            "source_refs": [
+              "treas-reg-301-7701-3",
+              "irs-notice-98-11-35",
+              "irc-954c6-statute"
+            ],
+            "interception": {
+              "stops_at": "statutory-only",
+              "how_stopped": "OECD BEPS Action 2 / EU ATAD 2 hybrid-mismatch rules disallow the payer's local royalty or interest deduction whenever a hybrid/disregarded branch creates a deduction without ordinary-income inclusion in the recipient or parent country.",
+              "source_refs": [
+                "irs-notice-98-11-35",
+                "irc-954c6-statute"
+              ]
+            }
+          },
+          {
+            "id": "codify-permanent-954c6-lookthrough",
+            "actor": "U.S. Congress (2006 to July 2025)",
+            "clause_gate": "IRC § 954(c)(6) Permanent Look-Through",
+            "move": "Blocks Treasury's Notice 98-11 repeal and codifies permanent related-CFC look-through under § 954(c)(6) while taxing residual pools at reduced GILTI/NCTI minimum rates.",
+            "effect": "Preserves U.S. look-through permanently while foreign anti-hybrid laws police pure 0%-tax mismatches.",
+            "source_refs": [
+              "irs-notice-98-11-35",
+              "irc-954c6-statute"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Tax Treatment of $500M Foreign-to-Haven Intercompany Royalty / Interest",
+          "before_label": "1962 Subpart F Design (Two Separate CFCs)",
+          "after_label": "1997 Form 8832 Hybrid Branch (Pre-ATAD 2)",
+          "closed_label": "Post-2020 EU ATAD 2 + Minimum Tax Floor",
+          "rows": [
+            {
+              "label": "U.S. Full-Rate Subpart F Passive Inclusion",
+              "before_text": "100% taxed immediately as Subpart F FPHCI",
+              "after_text": "$0 Subpart F (payment vanishes / § 954(c)(6))",
+              "closed_text": "No Subpart F, subject to GILTI/NCTI & 15% floor",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 45
+            },
+            {
+              "label": "Foreign Source-Country Tax Deduction",
+              "before_text": "Deductible against 25%-30% local tax",
+              "after_text": "100% deductible into 0% haven ('D/NI')",
+              "closed_text": "Disallowed under EU ATAD 2 on D/NI hybrid mismatch",
+              "polarity": "protected-loss",
+              "before_weight": 60,
+              "after_weight": 0,
+              "closed_weight": 85
+            }
+          ],
+          "footnote": "Based on Treas. Reg. § 301.7701-3 (1997), Notice 98-11 / 98-35, and 26 U.S.C. § 954(c)(6) (made permanent July 2025).",
+          "source_refs": [
+            "treas-reg-301-7701-3",
+            "irs-notice-98-11-35",
+            "irc-954c6-statute"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1996-12-18"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "1997-01-01"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "1997"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "1998-01-16"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Governed by Treasury regulations and acts of Congress rather than judicial challenge"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2006-05-17"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "IRC § 954(c)(6) was made permanent in U.S. law in July 2025 (Pub. L. 119-21); offset in foreign source countries only where EU ATAD 2 / OECD Pillar Two rules disallow hybrid deductions or apply a 15% floor"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "1997-01-01"
+          },
+          "description": "Treas. Reg. § 301.7701-3 ('Check-the-Box') took effect, permitting foreign subsidiaries to elect disregarded-branch status on Form 8832 and erase inter-branch royalties/interest from Subpart F.",
+          "source_refs": [
+            "treas-reg-301-7701-3",
+            "irs-notice-98-11-35"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "1998-01-16"
+          },
+          "description": "Treasury issued Notice 98-11 targeting abusive foreign hybrid branches under Subpart F, then withdrew it five months later in Notice 98-35 after bipartisan congressional pushback.",
+          "source_refs": [
+            "irs-notice-98-11-35"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2006-05-17"
+          },
+          "description": "Congress enacted IRC § 954(c)(6) (Pub. L. 109-222) codifying CFC-to-CFC look-through exemption for active earnings, and made § 954(c)(6) permanent in July 2025 (Pub. L. 119-21) alongside post-2017 GILTI/NCTI and EU ATAD 2 anti-hybrid rules.",
+          "source_refs": [
+            "irc-954c6-statute"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "1962 U.S. Subpart F anti-deferral architecture and foreign operating-country corporate tax bases",
+      "moving_party": "U.S.-parented multinationals pairing Form 8832 disregarded-branch elections and § 954(c)(6) look-through across high-tax and low-tax CFCs",
+      "protection_summary": "Subpart F (§ 954(c) Foreign Personal Holding Company Income) taxes passive intercompany interest and royalties stripped into low-tax havens.",
+      "protection_basis": "26 U.S.C. § 954(c)(1) vs. Treas. Reg. § 301.7701-3 and 26 U.S.C. § 954(c)(6).",
+      "holder_exposure": "A single administrative simplification regulation accidentally eroded 35 years of Subpart F foreign-to-foreign base-erosion policing and proved politically impossible for Treasury to retract.",
+      "mover_optionality": "Check Form 8832 to disregard lower-tier operating entities (or invoke permanent § 954(c)(6) look-through) so foreign tax-deductible interest and royalties trigger zero full-rate Subpart F inclusion.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executed unilaterally by filing IRS Form 8832 within 75 days (or relying on statutory § 954(c)(6) look-through).",
+        "source_refs": [
+          "treas-reg-301-7701-3",
+          "irc-954c6-statute"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Remains permanently available in U.S. domestic tax law for non-per-se entities and active-earnings CFC look-through, subject to foreign ATAD 2 / Pillar Two and U.S. GILTI/NCTI minimum rates.",
+        "source_refs": [
+          "treas-reg-301-7701-3",
+          "irc-954c6-statute"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Entity-classification mismatch: separate corporate taxpayer abroad vs. non-existent branch in the U.S.",
+        "source_refs": [
+          "treas-reg-301-7701-3"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Filed with IRS on Form 8832 and Form 5471 / Form 8858.",
+        "source_refs": [
+          "treas-reg-301-7701-3"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Notice 98-11 withdrawn; IRC § 954(c)(6) made permanent in July 2025 (Pub. L. 119-21).",
+        "source_refs": [
+          "irs-notice-98-11-35",
+          "irc-954c6-statute"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Enabled hundreds of billions in foreign-to-foreign earnings stripping outside full-rate Subpart F (serving as the engine underneath the Double Irish and LuxLeaks structures).",
+        "source_refs": [
+          "irs-notice-98-11-35",
+          "irc-954c6-statute"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Treasury's 1997 Check-the-Box simplicity rule (Treas. Reg. § 301.7701-3) accidentally let multinationals make foreign tax-deducting subsidiaries vanish on their U.S. returns, erasing intercompany royalties and interest from Subpart F so thoroughly that Congress eventually made the look-through permanent in IRC Section 954(c)(6)."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "treas-reg-301-7701-3",
+      "locator": "26 C.F.R. § 301.7701-3(a) · Elective Entity Disregard",
+      "text": "A business entity that is not classified as a corporation under § 301.7701-2(b)(1), (3), (4), (5), (6), (7), or (8) (an eligible entity) can elect its classification for federal tax purposes as provided in this section... An eligible entity with a single owner can elect to be classified as an association or to be disregarded as an entity separate from its owner.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "disregarded as an entity separate from its owner"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Check-the-Box is the textbook illustration of a benign domestic simplification rule triggering large-scale unintended cross-border arbitrage: once multinationals built global treasury centers on Form 8832 disregarded branches, political economy converted an accidental loophole into permanent statutory law (§ 954(c)(6)), forcing foreign source nations (EU ATAD 2 / OECD BEPS Action 2) to disallow the deductions on their end instead.",
+    "strongest_counterargument": "U.S. multinational tax counsel argue Subpart F was overbroad when applied to foreign-to-foreign cash redeployment because stripping French or German tax bases harms foreign treasuries rather than the U.S. fisc and lowers U.S. companies' foreign tax credits.",
+    "response": "Letting U.S. firms strip foreign high-tax earnings into 0% havens simultaneously starved U.S. headquarters investment and triggered two decades of European digital-tax, state-aid, and OECD Pillar Two retaliation.",
+    "outcome": "upheld",
+    "source_refs": [
+      "treas-reg-301-7701-3",
+      "irs-notice-98-11-35",
+      "irc-954c6-statute"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal international tax law & EU/OECD hybrid-mismatch rules (1997 Check-the-Box rules through 2025 permanent codification of § 954(c)(6)).",
+    "reviewed_sources": [
+      {
+        "id": "treas-reg-301-7701-3",
+        "kind": "regulation",
+        "title": "26 C.F.R. § 301.7701-3 (Classification of Certain Business Entities / 'Check-the-Box')",
+        "publisher": "Electronic Code of Federal Regulations / U.S. Treasury",
+        "citation": "26 C.F.R. § 301.7701-3(a)-(c) (T.D. 8697, effective Jan. 1, 1997)",
+        "pin_cite": "Elective Disregarded-Entity Treatment on Form 8832 for Eligible Foreign Entities",
+        "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-F/part-301/subpart-ECFR5ffaf3fa923f6a7/section-301.7701-3",
+        "retrieved_date": "2026-12-28",
+        "version": "Current eCFR",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "irs-notice-98-11-35",
+        "kind": "regulation",
+        "title": "IRS Notice 98-11 (1998-1 C.B. 433) & Withdrawal via IRS Notice 98-35 (1998-2 C.B. 34)",
+        "publisher": "Internal Revenue Service / U.S. Department of the Treasury",
+        "citation": "Notice 98-11 (Jan. 16, 1998) & Notice 98-35 (June 19, 1998)",
+        "pin_cite": "Identification of Foreign Hybrid-Branch Subpart F Arbitrage & Forced Regulatory Retreat",
+        "url": "https://www.irs.gov/pub/irs-drop/n-98-35.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "IRS Official Notices (1998)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "irc-954c6-statute",
+        "kind": "statute",
+        "title": "Internal Revenue Code § 954(c)(6) (Look-Thru Rule for Related Controlled Foreign Corporations)",
+        "publisher": "United States Code",
+        "citation": "26 U.S.C. § 954(c)(6) (enacted 2006; made permanent by Pub. L. 119-21 in July 2025)",
+        "pin_cite": "Exclusion of Related-CFC Dividends, Interest, Rents, and Royalties From Subpart F Foreign Personal Holding Company Income",
+        "url": "https://www.law.cornell.edu/uscode/text/26/954",
+        "retrieved_date": "2026-12-28",
+        "version": "26 U.S.C. § 954(c)(6)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "While inter-branch disregarded payments and § 954(c)(6) flows avoid full-rate Subpart F inclusion, post-2017 U.S. GILTI / Net CFC Tested Income rules, IRC § 267A (for U.S.-side hybrid deductions), EU ATAD 2 deduction denials, and 15% Pillar Two top-up taxes substantially curb zero-tax haven endpoints today."
+    ]
+  },
+  "detection_prompt": "When reviewing cross-border intercompany loans or IP licenses involving Form 8832 disregarded entities or § 954(c)(6) CFC look-through, check whether the payer's foreign country disallows the deduction under OECD BEPS Action 2 / EU ATAD 2 ('deduction without inclusion' hybrid mismatch rules) and compute U.S. GILTI/NCTI + Pillar Two 15% top-up exposure.",
+  "related_advisories": [
+    "LVE-2026-0021",
+    "LVE-2026-0053",
+    "LVE-2026-0032"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

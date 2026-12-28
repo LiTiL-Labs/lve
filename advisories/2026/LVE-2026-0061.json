@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0061",
+  "revision": 1,
+  "pin": "LVE-2026-0061@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0061",
+  "json_url": "https://lve.litil.ai/LVE-2026-0061.json",
+  "legacy_aliases": [],
+  "title": "The Section 12(g) \"Held of Record\" Private-Unicorn Shield",
+  "historical_tag": "(Facebook SPV, 2011 to JOBS Act, 2012)",
+  "historical_event": "firstPublicDate",
+  "class_pins": [
+    "LVC-1030@1"
+  ],
+  "domains": [
+    "Securities & Derivatives"
+  ],
+  "governing_law": "United States Federal Securities Law",
+  "affected_instrument": "Securities Exchange Act § 12(g)(1) (15 U.S.C. § 78l(g)(1)) & SEC Rule 12g5-1 (17 C.F.R. § 240.12g5-1)",
+  "proposition": "Because SEC Rule 12g5-1(a) counts each corporation, partnership, trust, or street-name depository registered on an issuer's stock ledger as a single 'holder of record' rather than looking through to underlying beneficial owners, multi-billion-dollar private unicorns pool thousands of indirect accredited investors inside single-line feeder SPVs (and Congress raised the statutory cap from 500 to 2,000 accredited record holders in 2012) without triggering public Form 10-K reporting.",
+  "mechanics": [
+    "Under Exchange Act Section 12(g)(1), an issuer exceeding $10 million in assets must register publicly once a class of equity is 'held of record' by the statutory cap (500 persons prior to April 2012; 2,000 persons or 500 non-accredited persons after the 2012 JOBS Act, excluding Rule 12g5-1(a)(8) employee-plan shares).",
+    "Under SEC Rule 12g5-1(a)(1)-(3), securities identified as held by a corporation, partnership, LLC, or trust are counted as held of record by 'one person' unless the issuer knows or has reason to know the vehicle is used primarily to circumvent Section 12(g) under anti-evasion Rule 12g5-1(b)(3).",
+    "In January 2011, Goldman Sachs arranged a $1.5 billion private financing featuring a $1.0 billion special-purpose feeder vehicle to let hundreds of private-wealth clients invest in pre-IPO Facebook while adding only 1 'holder of record' on Facebook's cap table (restricting the vehicle to non-U.S. clients after SEC scrutiny); Congress responded in April 2012 (Pub. L. 112-106) by quadrupling the cap to 2,000 accredited record holders and excluding employee equity, locking in the modern multi-layer SPV private-unicorn market."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "section-12g-spv-record-shield",
+        "mode": "contract",
+        "class_pin": "LVC-1030@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Multi-investor feeder vehicles + employee exclusion keep 10,000+ economic owners below 2,000 record cap",
+        "premise": "A $50B+ private company has 8,000 employee equity holders and raises billions from 5,000 accredited investors pooled across venture funds and feeder vehicles.",
+        "source_refs": [
+          "exchange-act-12g",
+          "rule-12g5-1-cfr",
+          "jobs-act-12g-sec-2016"
+        ],
+        "record_outcome": "Congress expanded the cap to 2,000 accredited record holders + unlimited Rule 12g5-1(a)(8) employees in 2012; single-issuer SPVs remain constrained only by Rule 12g5-1(b)(3).",
+        "steps": [
+          {
+            "id": "exclude-employee-equity-pool",
+            "actor": "Private Unicorn Issuer",
+            "clause_gate": "JOBS Act § 502 & Rule 12g5-1(a)(8)",
+            "move": "Issues RSUs and options to 8,000+ employees under compensatory benefit plans exempted from Section 12(g) record-holder counts.",
+            "effect": "8,000 employee owners add 0 holders of record toward the 2,000 threshold.",
+            "source_refs": [
+              "exchange-act-12g",
+              "jobs-act-12g-sec-2016"
+            ]
+          },
+          {
+            "id": "aggregate-investors-in-vehicles",
+            "actor": "Feeder Funds & Multi-Asset Vehicles",
+            "clause_gate": "Rule 12g5-1(a)(2) 'One Person' Entity Rule",
+            "move": "Pools 5,000 accredited investors across ~150 partnerships and LLCs, each entered as 1 line on the issuer's stock ledger while restricting direct individual transfers.",
+            "effect": "5,000 beneficial investors register as ~150 'holders of record,' staying <10% of the 2,000 statutory trigger.",
+            "source_refs": [
+              "rule-12g5-1-cfr"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses cash-settled derivative aggregation and Rule 10b5-1 insider cooling-off periods rather than Section 12(g) SPV look-through."
+              },
+              "how_stopped": "L2 looks through any Special Purpose Vehicle formed primarily to hold securities of a single issuer and counts each underlying beneficial investor as a separate holder of record."
+            }
+          },
+          {
+            "id": "stay-private-indefinitely",
+            "actor": "Late-Stage Private Issuer",
+            "clause_gate": "15 U.S.C. § 78l(g)(1)(A) Non-Trigger",
+            "move": "Remains below 2,000 ledger entries (and 500 non-accredited holders) across secondary tender rounds without filing Form 10 or periodic Form 10-Ks.",
+            "effect": "Operates at large-cap public scale with zero public SEC financial reporting.",
+            "source_refs": [
+              "exchange-act-12g",
+              "jobs-act-12g-sec-2016"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Counted Holders Toward Section 12(g) 2,000-Holder Cap",
+          "before_label": "Direct Individual Ledger Registration",
+          "after_label": "Rule 12g5-1 Entity + Employee Shield",
+          "closed_label": "Under L2 Single-Issuer SPV Look-Through",
+          "rows": [
+            {
+              "label": "Counted Section 12(g) Holders of Record",
+              "before_text": "13,000+ owners -> mandatory Form 10/10-K",
+              "after_text": "~150 fund/vehicle entries -> stays private",
+              "closed_text": "Single-issuer feeder LPs counted individually",
+              "polarity": "mover-gain",
+              "before_weight": 100,
+              "after_weight": 8,
+              "closed_weight": 75
+            },
+            {
+              "label": "Public Audited Financial Disclosure",
+              "before_text": "Full quarterly 10-Q / annual 10-K reporting",
+              "after_text": "Zero public SEC periodic reporting",
+              "closed_text": "Triggered once single-issuer SPVs cross 2,000",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 80
+            }
+          ],
+          "footnote": "Statutory framework under 15 U.S.C. § 78l(g)(1)(A) and 17 C.F.R. § 240.12g5-1.",
+          "source_refs": [
+            "exchange-act-12g",
+            "rule-12g5-1-cfr"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1965-01-05"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "1965-01-05"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2011-01-03"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2011-01-03"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Addressed via SEC inquiries and Congressional JOBS Act legislation rather than court judgment"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2012-04-05"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open; multi-investor SPVs and nominee platforms routinely hold private-company shares as single record holders"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "1965-01-05"
+          },
+          "description": "SEC adopted Rule 12g5-1 defining 'held of record' around single entity/nominee ledger entries subject to Rule 12g5-1(b)(3) anti-circumvention.",
+          "source_refs": [
+            "rule-12g5-1-cfr"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2011-01-03"
+          },
+          "description": "Goldman Sachs marketed a $1.5B single-record-holder SPV for Facebook shares, sparking SEC scrutiny and limiting the placement to offshore clients.",
+          "source_refs": [
+            "jobs-act-12g-sec-2016"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2012-04-05"
+          },
+          "description": "Congress enacted the JOBS Act (Pub. L. 112-106 §§ 501-502), raising Section 12(g)(1)(A) to 2,000 record holders (or 500 non-accredited) and excluding employee-compensation shares.",
+          "source_refs": [
+            "exchange-act-12g",
+            "jobs-act-12g-sec-2016"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Secondary-market investors, employees, and public capital markets lacking audited 10-K/10-Q disclosures from $50B+ private issuers",
+      "moving_party": "Late-stage private issuers and venture/secondary feeder funds aggregating investors inside single-entry SPVs",
+      "protection_summary": "Mandatory SEC periodic reporting once an enterprise taps broad public-scale investor capital.",
+      "protection_basis": "Exchange Act Section 12(g)(1) (15 U.S.C. § 78l(g)(1)) and Rule 12g5-1(b)(3) anti-circumvention.",
+      "holder_exposure": "Companies valued above $50 billion to $200 billion remain indefinitely private with tens of thousands of indirect economic owners stacked inside fund and SPV tiers.",
+      "mover_optionality": "Restrict stock-ledger transfers to approved institutional funds or multi-asset vehicles counted as 1 record holder each while excluding all employee RSUs/options under Rule 12g5-1(a)(8).",
+      "who": {
+        "value": "coalition",
+        "detail": "Private issuer transfer restrictions coordinated with venture funds and secondary SPV sponsors.",
+        "source_refs": [
+          "rule-12g5-1-cfr",
+          "jobs-act-12g-sec-2016"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Subject to Rule 12g5-1(b)(3) anti-circumvention risk if an issuer actively organizes single-stock retail feeder SPVs.",
+        "source_refs": [
+          "rule-12g5-1-cfr"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Rule 12g5-1(a)(2) counts a corporation, partnership, or trust as 'one person' on the stock ledger.",
+        "source_refs": [
+          "rule-12g5-1-cfr"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Private issuers file no public shareholder count or Form 10-K.",
+        "source_refs": [
+          "exchange-act-12g"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Codified and expanded by Congress in the 2012 JOBS Act.",
+        "source_refs": [
+          "exchange-act-12g",
+          "jobs-act-12g-sec-2016"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Indefinitely defers Exchange Act public financial reporting despite broad beneficial ownership.",
+        "source_refs": [
+          "exchange-act-12g"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Measuring Exchange Act Section 12(g)'s 2,000-investor registration wire by stock-ledger 'holders of record' under Rule 12g5-1 (while excluding employee equity) lets decacorn issuers raise billions from thousands of indirect SPV and fund investors without going public."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "rule-12g5-1-cfr",
+      "locator": "17 C.F.R. § 240.12g5-1(a)(2) & (b)(3) · Entity Record-Holder Rule",
+      "text": "(a)(2) Securities identified as held of record by a corporation, a partnership, a trust whether or not the trustees are named, or other organization shall be included as so held by one person... (b)(3) If the issuer knows or has reason to know that the form of holding securities of record is used primarily to circumvent the provisions of section 12(g)... the beneficial owners of such securities shall be deemed to be the record owners thereof.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "held by one person",
+        "primarily to circumvent"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Counting multi-investor partnerships and LLCs as a single 'holder of record' under Rule 12g5-1(a)(2) while excluding employee equity under Rule 12g5-1(a)(8) decoupled Section 12(g) from actual beneficial investor counts, enabling multi-decade private unicorns.",
+    "strongest_counterargument": "Private-market proponents note Congress ratified higher private capital-formation capacity in the 2012 JOBS Act (raising the cap to 2,000 accredited holders) because premature 1964-era reporting burdened high-growth startups.",
+    "response": "While Congress raised the cap to 2,000, stacking multi-tier feeder SPVs multiplies beneficial ownership far past 2,000 without triggering audited reporting, prompting ongoing SEC reform proposals on single-issuer SPV look-through.",
+    "outcome": "upheld",
+    "source_refs": [
+      "exchange-act-12g",
+      "rule-12g5-1-cfr",
+      "jobs-act-12g-sec-2016"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal securities law (15 U.S.C. § 78l(g); 17 C.F.R. § 240.12g5-1; 2012 JOBS Act & 2016 SEC Final Rule).",
+    "reviewed_sources": [
+      {
+        "id": "exchange-act-12g",
+        "kind": "statute",
+        "title": "Securities Exchange Act of 1934 § 12(g)(1) & (g)(5)",
+        "publisher": "United States Code",
+        "citation": "15 U.S.C. § 78l(g)(1)(A) & (g)(5) (as amended by Pub. L. 112-106)",
+        "pin_cite": "2,000 Record Holder / 500 Non-Accredited Threshold & Employee-Plan Exclusion",
+        "url": "https://www.law.cornell.edu/uscode/text/15/78l",
+        "retrieved_date": "2026-12-28",
+        "version": "15 U.S.C. § 78l(g)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "rule-12g5-1-cfr",
+        "kind": "regulation",
+        "title": "17 C.F.R. § 240.12g5-1 (Definition of Securities 'Held of Record')",
+        "publisher": "Electronic Code of Federal Regulations",
+        "citation": "17 C.F.R. § 240.12g5-1(a)(2), (a)(8) & (b)(3)",
+        "pin_cite": "Single-Person Entity Counting vs. Anti-Circumvention Look-Through Rule",
+        "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFRac8bf78e823f95c/section-240.12g5-1",
+        "retrieved_date": "2026-12-28",
+        "version": "Current eCFR",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "jobs-act-12g-sec-2016",
+        "kind": "regulation",
+        "title": "Changes to Exchange Act Registration Requirements to Implement Title V and Title VI of the JOBS Act",
+        "publisher": "U.S. Securities and Exchange Commission",
+        "citation": "Release No. 33-10075, 81 FR 28689 (May 3, 2016)",
+        "pin_cite": "Codification of JOBS Act 2,000-Holder Threshold & Rule 12g5-1(a)(8) Employee Compensation Safe Harbor",
+        "url": "https://www.sec.gov/files/rules/final/2016/33-10075.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Final Rule (May 3, 2016)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "If an issuer knows or has reason to know a single-stock voting trust or special-purpose vehicle is used primarily to circumvent Section 12(g), SEC Rule 12g5-1(b)(3) authorizes looking through to count each underlying beneficial certificate or interest holder."
+    ]
+  },
+  "detection_prompt": "Audit private-company cap tables and secondary SPV subscriptions under Rule 12g5-1(b)(3): single-asset feeder LLCs marketed with issuer involvement risk look-through counting of every underlying LP toward the 2,000 total / 500 non-accredited wire.",
+  "related_advisories": [
+    "LVE-2026-0059",
+    "LVE-2026-0062",
+    "LVE-2026-0056"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

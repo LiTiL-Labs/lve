@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0065",
+  "revision": 1,
+  "pin": "LVE-2026-0065@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0065",
+  "json_url": "https://lve.litil.ai/LVE-2026-0065.json",
+  "legacy_aliases": [],
+  "title": "The \"Texas Two-Step\" Divisive-Merger Tort Partition",
+  "historical_tag": "(J&J / LTL Management, 2021 to 2023)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1032@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "Texas Corporate Law & United States Federal Bankruptcy Law",
+  "affected_instrument": "Texas Business Organizations Code § 1.002(55)(A) Plan of Divisional Merger + Chapter 11 Petition & Funding Agreement (In re LTL Management, LLC, 64 F.4th 84)",
+  "proposition": "Converting an operating subsidiary into a Texas LLC and executing a Texas 'divisive merger' to place $61.5 billion of operating consumer-health assets in GoodCo and 38,000+ cosmetic-talc lawsuits in newly formed BadCo LLC ('LTL Management') sought to freeze all tort trials against AAA-rated Johnson & Johnson without putting J&J or its operating business into bankruptcy, until the Third Circuit dismissed the Chapter 11 case 3-0 for lack of imminent financial distress.",
+  "mechanics": [
+    "Under Texas Business Organizations Code §§ 1.002(55)(A) and 10.001, a single domestic entity can 'merge' by dividing into two or more new entities and allocating assets and liabilities between them without a third-party buyer or creditor consent.",
+    "In October 2021, J&J converted its 1979 New Jersey subsidiary (JJCI) into a Texas LLC, divided it hours later into (1) New Consumer Inc. (holding all productive consumer-health operating assets) and (2) LTL Management LLC (assigned all cosmetic-talc tort liabilities plus a $61.5 billion J&J/NewCo funding backstop), re-domiciled LTL to North Carolina, and filed Chapter 11 two days later while winning a bankruptcy injunction halting 38,000+ talc lawsuits against non-bankrupt J&J.",
+    "On January 30, 2023 (64 F.4th 84), the Third Circuit reversed 3-0 and ordered LTL's Chapter 11 petition dismissed as filed in bad faith under 11 U.S.C. § 1112(b), holding that only a putative debtor in immediate financial distress may invoke Chapter 11 and that LTL's $61.5 billion parent funding backstop negated distress (subsequent LTL 2.0 and Red River Talc refilings were likewise dismissed in July 2023 and March 2025)."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Dismissed 3-0 in the Third Circuit (64 F.4th 84 (2023)) for lack of financial distress and further constrained nationwide by Harrington v. Purdue Pharma, 603 U.S. 204 (2024) barring non-consensual third-party releases; pre-Purdue divisive-merger cases like Bestwall persisted longer in the Fourth Circuit.",
+      "source_refs": [
+        "ltl-3dcir-2023"
+      ]
+    },
+    "paths": [
+      {
+        "id": "texas-two-step-ltl-partition",
+        "mode": "contract",
+        "class_pin": "LVC-1032@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Texas divisive merger severs $61.5B operating business from talc Chapter 11 shell before 3d Cir. dismissal",
+        "premise": "AAA-rated parent wants Chapter 11's litigation stay and global talc cap without placing its $61.5B consumer-health business into bankruptcy.",
+        "source_refs": [
+          "ltl-3dcir-2023",
+          "tboc-divisive-merger"
+        ],
+        "record_outcome": "Third Circuit dismissed LTL's Chapter 11 case 3-0 under 11 U.S.C. § 1112(b) because the $61.5B parent backstop eliminated financial distress (64 F.4th 84).",
+        "steps": [
+          {
+            "id": "divide-into-goodco-and-badco",
+            "actor": "Solvent Parent & Converted Texas LLC",
+            "clause_gate": "Tex. Bus. Orgs. Code § 1.002(55)(A) Divisive Merger",
+            "move": "Converts operating subsidiary to Texas and divides it into New Consumer ($61.5B operating assets) and LTL Management (all 38,000+ talc liabilities + funding agreement).",
+            "effect": "Quarantines mass-tort liabilities outside the productive operating company in 48 hours without creditor vote.",
+            "source_refs": [
+              "ltl-3dcir-2023",
+              "tboc-divisive-merger"
+            ]
+          },
+          {
+            "id": "file-badco-chapter-11-and-stay-parent",
+            "actor": "LTL Management LLC (48 Hours Old)",
+            "clause_gate": "Chapter 11 Petition + § 105(a) Stay Extension",
+            "move": "Files Chapter 11 for LTL alone and obtains a preliminary injunction halting all 38,000+ state and federal jury trials against non-debtor J&J.",
+            "effect": "Delivers bankruptcy's automatic-stay shield to a non-bankrupt $400B parent.",
+            "source_refs": [
+              "ltl-3dcir-2023"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 mandates dismissal under 11 U.S.C. § 1112(b) of any Chapter 11 petition filed by a divisive-merger shell lacking immediate financial distress after accounting for parent funding backstops."
+            }
+          },
+          {
+            "id": "third-circuit-dismisses-petition",
+            "actor": "U.S. Court of Appeals for the Third Circuit",
+            "clause_gate": "11 U.S.C. § 1112(b) Good-Faith Distress Gate",
+            "move": "Holds LTL's $61.5B funding right against New Consumer and J&J left LTL highly solvent with zero immediate financial distress.",
+            "effect": "Dismisses Chapter 11 petition 3-0 and dissolves the non-debtor litigation stay.",
+            "source_refs": [
+              "ltl-3dcir-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Tort Claimant Recourse & Operating-Asset Exposure",
+          "before_label": "Pre-Division Operating Subsidiary",
+          "after_label": "During LTL Two-Step Stay (2021 to 2023)",
+          "closed_label": "Post-3d Cir. Dismissal (64 F.4th 84)",
+          "rows": [
+            {
+              "label": "Active Jury Trials Against Solvent Enterprise",
+              "before_text": "38,000+ tort suits proceeding in court",
+              "after_text": "0 trials (halted via non-debtor stay)",
+              "closed_text": "Chapter 11 dismissed; civil trials restored",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Operating Assets Subject to Chapter 11 Control",
+              "before_text": "Full enterprise required to file for stay",
+              "after_text": "$0 of New Consumer operating assets in Ch. 11",
+              "closed_text": "No Chapter 11 stay without genuine distress",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Based on In re LTL Management, LLC, 64 F.4th 84 (3d Cir. Jan. 30, 2023).",
+          "source_refs": [
+            "ltl-3dcir-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2021-10-12"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2021-10-12"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2021-10-14"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2021-10-14"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2021-11-10"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2023-01-30"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2023-01-30"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-10-12"
+          },
+          "description": "J&J converted JJCI to Texas and executed a TBOC § 1.002(55)(A) divisive merger separating operating assets (New Consumer) from talc liabilities (LTL Management).",
+          "source_refs": [
+            "ltl-3dcir-2023",
+            "tboc-divisive-merger"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-10-14"
+          },
+          "description": "LTL Management filed Chapter 11 two days after formation and obtained a preliminary injunction staying 38,000+ talc suits against non-debtor J&J.",
+          "source_refs": [
+            "ltl-3dcir-2023"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-01-30"
+          },
+          "description": "The Third Circuit reversed 3-0 (64 F.4th 84) and dismissed LTL's bankruptcy under 11 U.S.C. § 1112(b) for lack of immediate financial distress (with LTL 2.0 and Red River Talc later dismissed too).",
+          "source_refs": [
+            "ltl-3dcir-2023"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "38,000+ tort claimants holding jury-trial rights against a $400B+ AAA-rated solvent operating enterprise",
+      "moving_party": "Solvent parent corporation isolating mass-tort liabilities inside a newly divided Chapter 11 shell",
+      "protection_summary": "Solvent corporations cannot obtain Chapter 11's automatic litigation stay and cramdown settlement powers without subjecting their operating enterprise to bankruptcy oversight.",
+      "protection_basis": "11 U.S.C. § 1112(b) good-faith filing requirement and Seventh Amendment jury-trial recourse.",
+      "holder_exposure": "In jurisdictions applying looser good-faith standards (such as Fourth Circuit divisions prior to Purdue), divisive-merger shells froze jury trials against non-debtor parents for years.",
+      "mover_optionality": "Use TBOC § 1.002(55)(A) to sever operating businesses from tort liabilities in 48 hours and seek a Section 105(a) stay shielding the solvent parent.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executed entirely via internal parent corporate filings without creditor or claimant vote.",
+        "source_refs": [
+          "ltl-3dcir-2023",
+          "tboc-divisive-merger"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Blocked in the Third Circuit absent immediate debtor financial distress (64 F.4th 84); contested in Fourth/Fifth Circuits.",
+        "source_refs": [
+          "ltl-3dcir-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "TBOC § 1.002(55)(A) expressly defines 'merger' to include dividing one entity into two and allocating liabilities.",
+        "source_refs": [
+          "tboc-divisive-merger"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed only upon filing the Chapter 11 petition 48 hours after division.",
+        "source_refs": [
+          "ltl-3dcir-2023"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Chapter 11 petition dismissed 3-0 by the Third Circuit under 11 U.S.C. § 1112(b).",
+        "source_refs": [
+          "ltl-3dcir-2023"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Stays civil jury trials against a non-bankrupt fortune-50 parent while shielding operating assets.",
+        "source_refs": [
+          "ltl-3dcir-2023"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Chaining Texas's divisive-merger statute with a Chapter 11 filing sought to give a $400 billion solvent parent the litigation shield of bankruptcy without the burdens of bankruptcy, until the Third Circuit dismissed the filing 3-0 for lack of financial distress."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ltl-3dcir-2023",
+      "locator": "64 F.4th at 109-10 · Financial Distress Gate",
+      "text": "Good faith is a gateway to Chapter 11, and only a putative debtor in financial distress can pass through it... Because LTL had a funding backstop, not to mention a legal right to $61.5 billion from New Consumer and J&J, it was highly solvent with access to cash to meet comfortably its liabilities as they came due for the foreseeable future.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "only a putative debtor in financial distress",
+        "$61.5 billion"
+      ],
+      "highlight_role": "patch"
+    }
+  ],
+  "interpretation": {
+    "position": "The Texas Two-Step places solvent parents in a dilemma under Third Circuit precedent: funding BadCo LLC generously enough to defeat fraudulent-transfer claims defeats financial distress under § 1112(b), while starving BadCo LLC invites a $61.5 billion fraudulent-transfer clawback against GoodCo.",
+    "strongest_counterargument": "Proponents argue Chapter 11 trust settlements distribute funds faster and more equitably across current and future mass-tort claimants than years of lottery-like multi-district tort trials.",
+    "response": "Judge Ambro wrote that Congress reserved Chapter 11's coercive stays for debtors facing actual financial distress (and non-consensual third-party releases were independently barred by the Supreme Court in Purdue Pharma in 2024).",
+    "outcome": "rejected",
+    "source_refs": [
+      "ltl-3dcir-2023",
+      "tboc-divisive-merger"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Texas corporate law & U.S. federal bankruptcy law (Third Circuit dismissal Jan. 30, 2023; parallel Georgia-Pacific / Bestwall Fourth Circuit disputes).",
+    "reviewed_sources": [
+      {
+        "id": "ltl-3dcir-2023",
+        "kind": "opinion",
+        "title": "In re LTL Management, LLC",
+        "publisher": "U.S. Court of Appeals for the Third Circuit",
+        "citation": "64 F.4th 84 (3d Cir. Jan. 30, 2023)",
+        "pin_cite": "Unanimous Reversal & Dismissal of Divisive-Merger Chapter 11 Petition Under 11 U.S.C. § 1112(b) Good-Faith Financial-Distress Gate",
+        "url": "https://www2.ca3.uscourts.gov/opinarch/222003p.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Jan. 30, 2023)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "tboc-divisive-merger",
+        "kind": "statute",
+        "title": "Texas Business Organizations Code §§ 1.002(55)(A) & 10.008(a)(2)-(3)",
+        "publisher": "State of Texas",
+        "citation": "Tex. Bus. Orgs. Code § 1.002(55)(A)",
+        "pin_cite": "Statutory Definition of Merger Including Division of Single Domestic Entity & Allocation of Liabilities",
+        "url": "https://statutes.capitol.texas.gov/Docs/BO/htm/BO.1.htm",
+        "retrieved_date": "2026-12-28",
+        "version": "Tex. Bus. Orgs. Code",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Had the parent omitted or severely underfunded the backstop agreement to manufacture insolvency in BadCo LLC, transferring $61.5 billion of operating assets away from tort creditors would immediately expose GoodCo to fraudulent-transfer avoidance under 11 U.S.C. § 548."
+    ]
+  },
+  "detection_prompt": "When evaluating any divisive-merger bankruptcy (TBOC § 1.002(55)(A) or 18 Del. C. § 18-217), test the funding agreement simultaneously under 11 U.S.C. § 1112(b) financial-distress dismissal (LTL) and 11 U.S.C. § 548 fraudulent-transfer exposure, and check venue against Fourth vs. Third Circuit precedent.",
+  "related_advisories": [
+    "LVE-2026-0066",
+    "LVE-2026-0043",
+    "LVE-2026-0067"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

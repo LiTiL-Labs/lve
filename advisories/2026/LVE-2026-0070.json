@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0070",
+  "revision": 1,
+  "pin": "LVE-2026-0070@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0070",
+  "json_url": "https://lve.litil.ai/LVE-2026-0070.json",
+  "legacy_aliases": [],
+  "title": "The Elliott / Argentina Sovereign Pari Passu Clearinghouse Blockade",
+  "historical_tag": "(NML Capital v. Argentina, 2012 to 2016)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1034@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Republic of Argentina 1994 Fiscal Agency Agreement Paragraph 1(c) ('The payment obligations of the Republic under the Securities shall at all times rank at least equally...')",
+  "proposition": "Because sovereign governments hold sovereign immunity on domestic treasuries and have no Bankruptcy Code, holdout fund NML Capital (Elliott Management) turned a five-word boilerplate pari passu sentence in Argentina's 1994 Fiscal Agency Agreement into a New York federal injunction forbidding BNY Mellon, Euroclear, and Clearstream from distributing a single coupon on $29 billion of restructured bonds unless holdouts were paid 100% in cash simultaneously, forcing a 2014 sovereign default and a $4.65 billion cash settlement.",
+  "mechanics": [
+    "After Argentina's $80B+ 2001 default, ~93% of bondholders accepted 2005 and 2010 restructuring exchanges taking ~70% haircuts; because the 1994 Fiscal Agency Agreement required 100% holder consent to cut principal (zero Collective Action Clauses), Elliott's NML Capital bought defaulted bonds at deep discounts, refused the exchanges, and found few attachable Argentine assets abroad under the Foreign Sovereign Immunities Act.",
+    "Instead of attaching Argentine assets, NML sued under Paragraph 1(c)'s second sentence ('The payment obligations of the Republic under the Securities shall at all times rank at least equally with all its other present and future unsecured and unsubordinated External Indebtedness') alongside Argentina's Lock Law, winning an order from Judge Griesa (affirmed by the Second Circuit at 699 F.3d 246 (2012) and 727 F.3d 230 (2013)) requiring 'ratable payment': whenever Argentina paid 100% of a due coupon to Exchange Bondholders, it had to pay NML 100% of its $1.33B+ accelerated principal and past-due interest simultaneously.",
+    "Crucially, under FRCP 65(d)(2), the injunction bound third-party financial plumbing (Indenture Trustee BNY Mellon, DTC, Euroclear, Clearstream, and correspondent banks) from processing Argentina's $539 million June 2014 coupon deposit, pushing Argentina into technical default until a new administration paid holdouts ~$4.65 billion in cash in February 2016 (and prompting the global sovereign market to adopt ICMA's 2014 disavowed-pari-passu + Single-Limb CAC template)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "nml-argentina-pari-passu-blockade",
+        "mode": "contract",
+        "class_pin": "LVC-1034@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Five-word pari passu payment clause freezes BNY Mellon & Euroclear on $29B of restructured sovereign bonds",
+        "premise": "93% of sovereign creditors accept 70%-haircut Exchange Bonds while 7% holdouts keep unamended 1994 FAA bonds carrying 100% modification unanimity and ¶ 1(c) 'payment obligations rank equally' wording.",
+        "source_refs": [
+          "nml-2dcir-2012",
+          "nml-2dcir-2013",
+          "icma-2014-cac-pari"
+        ],
+        "record_outcome": "Second Circuit affirmed clearinghouse ratable-payment injunction (699 F.3d 246; 727 F.3d 230), freezing $539M coupon and forcing a $4.65B cash holdout payout in 2016.",
+        "steps": [
+          {
+            "id": "hold-out-under-100pct-faa",
+            "actor": "Holdout Funds (NML / Aurelius)",
+            "clause_gate": "1994 FAA 100% Unanimity Rule (Zero CAC)",
+            "move": "Acquires defaulted 1994 FAA bonds at steep discounts and refuses the 2005 and 2010 restructuring exchanges accepted by ~93% of bondholders.",
+            "effect": "Preserves 100% accelerated principal + statutory 9% NY interest claims unaffected by the 93% exchange.",
+            "source_refs": [
+              "nml-2dcir-2012"
+            ]
+          },
+          {
+            "id": "win-ratable-payment-clearinghouse-injunction",
+            "actor": "Holdouts in SDNY & Second Circuit",
+            "clause_gate": "FAA ¶ 1(c) 'Payment Obligations Rank Equally' + FRCP 65(d)(2)",
+            "move": "Obtains federal injunction barring Argentina from paying Exchange Bond coupons unless NML receives 100% of its accelerated judgment simultaneously, binding BNY Mellon, DTC, Euroclear, and Clearstream.",
+            "effect": "Freezes Argentina's $539M June 2014 coupon deposit inside BNY Mellon and blocks service of $29B of restructured debt.",
+            "source_refs": [
+              "nml-2dcir-2012",
+              "nml-2dcir-2013"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 explicitly states that pari passu governs legal ranking only (disclaiming ratable contemporaneous payments and clearinghouse injunctions) and adopts a 75% Single-Limb aggregated CAC to bind holdout series at exchange."
+            }
+          },
+          {
+            "id": "extract-4-65b-cash-settlement",
+            "actor": "Republic of Argentina (Feb. 2016)",
+            "clause_gate": "Capital-Market Lockout Resolution",
+            "move": "Locked out of international bond markets after the 2014 technical default, Argentina settles with holdouts for ~$4.65B in cash (~300%+ to >1,000% returns over distressed purchase cost).",
+            "effect": "Forces global sovereign bond market to adopt ICMA's 2014 Single-Limb CAC and revised pari passu clause.",
+            "source_refs": [
+              "nml-2dcir-2013",
+              "icma-2014-cac-pari"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Sovereign Holdout Leverage vs. 93% Restructured Debt Service",
+          "before_label": "Assumed Sovereign Immunity Baseline",
+          "after_label": "NML Pari Passu Clearinghouse Injunction",
+          "closed_label": "Under L1 2014 ICMA Pari Passu + Single-Limb CAC",
+          "rows": [
+            {
+              "label": "93% Exchange Bond Coupon Clearing",
+              "before_text": "Uninterrupted payment via BNY Mellon",
+              "after_text": "$539M frozen; $29B bonds pushed into default",
+              "closed_text": "Clearinghouse injunctions barred; series bound at 75%",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Holdout Recovery vs. 30-Cent Exchange",
+              "before_text": "Uncollectible judgment under FSIA § 1609",
+              "after_text": "$4.65B cash payout (par + accrued interest)",
+              "closed_text": "Crammed down into exchange once 75% pool votes yes",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 100,
+              "closed_weight": 30
+            }
+          ],
+          "footnote": "Based on NML Capital, Ltd. v. Republic of Argentina, 699 F.3d 246 (2d Cir. 2012) and 727 F.3d 230 (2d Cir. 2013).",
+          "source_refs": [
+            "nml-2dcir-2012",
+            "nml-2dcir-2013",
+            "icma-2014-cac-pari"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1994-10-19"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "1994-10-19"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2012-02-23"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2012-10-26"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2010"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2013-08-23"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Closed in post-2014 ICMA sovereign issues; legacy pre-2014 New York-law sovereign bonds without pari passu carve-outs remain exposed in distress"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "1994-10-19"
+          },
+          "description": "Argentina executed the 1994 New York-law Fiscal Agency Agreement containing Paragraph 1(c)'s 'payment obligations... rank at least equally' sentence and 100% principal-amendment unanimity.",
+          "source_refs": [
+            "nml-2dcir-2012"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2012-10-26"
+          },
+          "description": "The Second Circuit affirmed Judge Griesa's ratable-payment pari passu interpretation (699 F.3d 246), and on Aug. 23, 2013 (727 F.3d 230) affirmed the 100% payment formula and clearinghouse reach (cert. denied June 16, 2014).",
+          "source_refs": [
+            "nml-2dcir-2012",
+            "nml-2dcir-2013"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2014-06-30"
+          },
+          "description": "The injunction froze $539M deposited by Argentina at BNY Mellon for Exchange Bondholders, triggering sovereign default until Argentina paid holdouts ~$4.65B in Feb. 2016.",
+          "source_refs": [
+            "nml-2dcir-2013",
+            "icma-2014-cac-pari"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Restructuring sovereign issuers and 93% participating exchange bondholders relying on uninterrupted coupon clearing",
+      "moving_party": "Distressed-debt holdout funds buying unamended legacy series with 'payment obligations rank equally' text",
+      "protection_summary": "Boilerplate pari passu ranking was widely assumed to forbid creating senior legal debt classes, never to enjoin third-party bond trustees from paying performing debt.",
+      "protection_basis": "Foreign Sovereign Immunities Act (28 U.S.C. § 1609) and traditional corporate pari passu usage.",
+      "holder_exposure": "A 7% holdout minority can take $29 billion of restructured bonds hostage at the BNY Mellon / Euroclear choke point until paid 100 cents on the dollar plus years of statutory interest.",
+      "mover_optionality": "Skip asset attachment altogether and enjoin New York and European payment intermediaries from forwarding sovereign coupons unless accelerated holdout debt is paid 100% simultaneously.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Any individual holdout bondholder under a 100%-consent Fiscal Agency Agreement.",
+        "source_refs": [
+          "nml-2dcir-2012"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered by ongoing sovereign non-payment of holdouts paired with regular service of restructured debt (subsequent NY rulings required egregious extraordinary subordination facts beyond mere non-payment).",
+        "source_refs": [
+          "nml-2dcir-2012",
+          "nml-2dcir-2013"
+        ]
+      },
+      "text_basis": {
+        "value": "ambiguity",
+        "detail": "Two distinct sentences in FAA ¶ 1(c): Securities rank equally and 'payment obligations... shall at all times rank at least equally.'",
+        "source_refs": [
+          "nml-2dcir-2012"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Litigated openly on SDNY and Second Circuit dockets.",
+        "source_refs": [
+          "nml-2dcir-2012"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Certiorari denied June 16, 2014; forced $4.65B cash holdout settlement in 2016.",
+        "source_refs": [
+          "nml-2dcir-2013",
+          "icma-2014-cac-pari"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Turned unsecured holdout bonds into a de facto gatekeeper blocking $29B of performing sovereign bonds.",
+        "source_refs": [
+          "nml-2dcir-2013"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "NML Capital v. Republic of Argentina (699 F.3d 246; 727 F.3d 230) turned five words ('payment obligations... rank at least equally') into a global clearinghouse blockade freezing $29 billion of restructured bonds and extracting a $4.65 billion cash holdout payout."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "nml-2dcir-2012",
+      "locator": "1994 Fiscal Agency Agreement ¶ 1(c), quoted at 699 F.3d at 251",
+      "text": "The Securities will constitute... direct, unconditional, unsecured and unsubordinated obligations of the Republic and shall at all times rank pari passu without any preference among themselves. The payment obligations of the Republic under the Securities shall at all times rank at least equally with all its other present and future unsecured and unsubordinated External Indebtedness.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "payment obligations of the Republic under the Securities shall at all times rank at least equally"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Drafting a sovereign Status clause with a second sentence specifying that 'payment obligations' rank equally (inside a bond lacking aggregated CACs) exposed international payment trustees to third-party injunctions freezing restructured debt service.",
+    "strongest_counterargument": "Argentina, the U.S. Treasury (as amicus), and the Exchange Bondholder Group argued 'pari passu' is universal boilerplate addressing formal legal subordination in liquidation, never forcing a debtor to pay all unsecured creditors simultaneously or punishing innocent third-party bondholders.",
+    "response": "The Second Circuit gave separate effect to Paragraph 1(c)'s second sentence ('payment obligations') paired with Argentina's statutory Lock Law, prompting ICMA and the IMF in October 2014 to rewrite sovereign bond forms worldwide.",
+    "outcome": "upheld",
+    "source_refs": [
+      "nml-2dcir-2012",
+      "nml-2dcir-2013",
+      "icma-2014-cac-pari"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "New York sovereign-bond contract law (1994 FAA; 2012-2013 Second Circuit opinions; 2014 ICMA market rewrite).",
+    "reviewed_sources": [
+      {
+        "id": "nml-2dcir-2012",
+        "kind": "opinion",
+        "title": "NML Capital, Ltd. v. Republic of Argentina (Pari Passu Liability Appeal)",
+        "publisher": "U.S. Court of Appeals for the Second Circuit",
+        "citation": "699 F.3d 246 (2d Cir. Oct. 26, 2012)",
+        "pin_cite": "Construction of 1994 FAA Paragraph 1(c) Two-Prong Pari Passu Clause & Affirmance of Equal-Treatment Injunction",
+        "url": "https://www.courtlistener.com/opinion/810884/nml-capital-ltd-v-republic-of-argentina/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Oct. 26, 2012)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "nml-2dcir-2013",
+        "kind": "opinion",
+        "title": "NML Capital, Ltd. v. Republic of Argentina (Ratable Payment Formula & Third-Party Intermediaries)",
+        "publisher": "U.S. Court of Appeals for the Second Circuit",
+        "citation": "727 F.3d 230 (2d Cir. Aug. 23, 2013), cert. denied, 134 S. Ct. 2819 (2014)",
+        "pin_cite": "Affirmance of 100% Accelerated Ratable Payment Formula & FRCP 65(d)(2) Application to BNY Mellon and Clearing Systems",
+        "url": "https://www.courtlistener.com/opinion/1038272/nml-capital-ltd-v-republic-of-argentina/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Aug. 23, 2013)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "icma-2014-cac-pari",
+        "kind": "model-form",
+        "title": "ICMA Standard Aggregated Collective Action Clauses (CACs) and Pari Passu Clause for Sovereign Debt Securities",
+        "publisher": "International Capital Market Association (Endorsed by IMF Oct. 2014)",
+        "citation": "ICMA Sovereign Model Clauses (Aug. 2014)",
+        "pin_cite": "Explicit Disavowal of Ratable Payment Obligations & 75% Single-Limb Aggregated CAC",
+        "url": "https://www.icmagroup.org/resources-2/Sovereign-Debt-Information/",
+        "retrieved_date": "2026-12-28",
+        "version": "ICMA August 2014 Standard Clauses",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "In White Hawthorne, LLC v. Republic of Argentina (2016 WL 7441699 (S.D.N.Y. Dec. 22, 2016)), SDNY clarified that mere non-payment of holdouts while paying other creditors (absent legislative Lock-Law subordination) does not automatically breach pari passu."
+    ]
+  },
+  "detection_prompt": "Check any sovereign or quasi-sovereign bond issued prior to late 2014 (or under legacy shelf programs) for two things: (1) whether the Status / Pari Passu clause mentions 'payment obligations' without the 2014 ICMA non-ratable-payment proviso, and (2) whether series lack cross-series Single-Limb aggregation.",
+  "related_advisories": [
+    "LVE-2026-0071",
+    "LVE-2026-0026",
+    "LVE-2026-0009"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

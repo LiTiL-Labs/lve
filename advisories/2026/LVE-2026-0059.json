@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0059",
+  "revision": 1,
+  "pin": "LVE-2026-0059@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0059",
+  "json_url": "https://lve.litil.ai/LVE-2026-0059.json",
+  "legacy_aliases": [],
+  "title": "The CSX & Archegos Total-Return-Swap 13D Stealth Stake",
+  "historical_tag": "(CSX, 2008 to Archegos, 2021)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1030@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Corporate Governance"
+  ],
+  "governing_law": "United States Federal Securities Law",
+  "affected_instrument": "ISDA Cash-Settled Equity Total Return Swap Confirmations vs. Exchange Act § 13(d) & SEC Rule 13d-3 (17 C.F.R. § 240.13d-3)",
+  "proposition": "Because SEC Rule 13d-3(a) defines 'beneficial ownership' around voting or dispositive power over physical shares, funds accumulated 14% to 50%+ synthetic equity stakes across multiple prime brokers via cash-settled total-return swaps (knowing dealer banks would buy and hold physical hedge shares) without filing a 5% Schedule 13D, concealing activist control bids in CSX and $36 billion+ in concentrated Archegos exposure until it imploded.",
+  "mechanics": [
+    "Under 17 C.F.R. § 240.13d-3(a), crossing 5% 'beneficial ownership' triggers public Schedule 13D disclosure only when a holder possesses or shares 'voting power' or 'investment power' over the underlying equity security; standard ISDA cash-settled total-return swaps settle strictly in cash and disclaim any contractual right to vote or receive the dealer's hedge shares.",
+    "In CSX v. Children's Investment Fund (2008 to 2011), TCI held 4.2% physical CSX stock while parking an additional ~11% across eight dealer banks in cash-settled TRSs ahead of a proxy fight; in March 2021, Archegos Capital Management used cash-settled TRSs across six prime brokers to build undisclosed synthetic stakes exceeding 30% to 50% of ViacomCBS and Discovery float before defaulting and inflicting >$10 billion in bank losses.",
+    "The Second Circuit in CSX (654 F.3d 276 (2d Cir. 2011)) declined to sterilize TCI's votes and left cash-settled swap beneficial-ownership status unresolved; on October 10, 2023 (Release Nos. 33-11253; 34-98704), the SEC shortened initial 13D filings to 5 business days and amended Schedule 13D Item 6 to mandate cash-settled derivative disclosure once a filer crosses 5%, while still declining to count pure cash-settled swaps automatically toward the initial 5% trigger."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "SEC Release No. 33-11253 (effective Feb. 5, 2024) shortened 13D filings to 5 business days and required Item 6 cash-settled swap disclosure once a filer crosses 5%, while withdrawing proposed automatic 5%-trigger counting of pure cash-settled swaps.",
+      "source_refs": [
+        "sec-13d-modernization-2023"
+      ]
+    },
+    "paths": [
+      {
+        "id": "trs-13d-stealth-accumulation",
+        "mode": "contract",
+        "class_pin": "LVC-1030@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Sub-5% physical stock + multi-dealer cash-settled TRSs build stealth 15% to 50% float lock-up",
+        "premise": "Fund caps direct physical share purchases at 4.2% to 4.9% while entering bilateral cash-settled Total Return Swaps across six to eight prime brokers.",
+        "source_refs": [
+          "csx-2dcir-2011",
+          "sec-13d-modernization-2023",
+          "rule-13d3-cfr"
+        ],
+        "record_outcome": "2d Cir. refused to sterilize CSX votes (654 F.3d 276); SEC Oct. 2023 rules added Item 6 disclosure for >5% filers while leaving pure cash-settled TRSs outside automatic 5% counting.",
+        "steps": [
+          {
+            "id": "cap-physical-below-5pct",
+            "actor": "Activist Fund or Family Office",
+            "clause_gate": "Exchange Act § 13(d) 5.0% Physical Threshold",
+            "move": "Acquires 4.2% (CSX) or 0% (Archegos) physical common stock, halting below the 5.0% physical Schedule 13D trigger.",
+            "effect": "Triggers zero public Schedule 13D filing obligation on physical shares alone.",
+            "source_refs": [
+              "csx-2dcir-2011",
+              "rule-13d3-cfr"
+            ]
+          },
+          {
+            "id": "fragment-cash-settled-swaps",
+            "actor": "Fund Across 6 to 8 Prime-Broker Dealers",
+            "clause_gate": "ISDA Cash-Settlement Only Clause vs. Rule 13d-3(a)",
+            "move": "Enters bilateral cash-settled TRSs for another 11% to 50% of float across separate banks (who buy physical hedge shares on their own books without disclosing each other's exposure).",
+            "effect": "Locks up float economically with zero public 13D warning while hiding total leverage from both the issuer and rival prime brokers.",
+            "source_refs": [
+              "csx-2dcir-2011",
+              "sec-13d-modernization-2023"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 explicitly counts all notional shares referenced by cash-settled total-return swaps and synthetic equity derivatives toward beneficial-ownership thresholds."
+            }
+          },
+          {
+            "id": "unwind-into-proxy-or-margin-shock",
+            "actor": "Fund at Proxy Contest or Margin Call",
+            "clause_gate": "2d Cir. Anti-Sterilization Rule (654 F.3d 276)",
+            "move": "Unwinds swaps to purchase physical voting blocks ahead of a proxy fight (CSX) or suffers simultaneous multi-bank liquidation (Archegos).",
+            "effect": "Votes cannot be sterilized post-acquisition in the Second Circuit, or dealer fire-sales inflict >$10B in bank losses.",
+            "source_refs": [
+              "csx-2dcir-2011",
+              "sec-13d-modernization-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Publicly Disclosed Ownership Before Crossing 5% Physical Stock",
+          "before_label": "Direct Physical Stock Purchase (15% to 35%)",
+          "after_label": "4.2% Physical + Multi-Dealer Cash TRSs",
+          "closed_label": "Under L1 Synthetic Derivative Aggregation",
+          "rows": [
+            {
+              "label": "Public Schedule 13D / Threshold Visibility",
+              "before_text": "Mandatory filing within 5 business days past 5%",
+              "after_text": "0% synthetic stake visible while physical <5%",
+              "closed_text": "Notional TRS shares counted 1-for-1 at 5%",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 100
+            },
+            {
+              "label": "Stealth Float Accumulation Headroom",
+              "before_text": "Capped at 4.99% total exposure",
+              "after_text": "15% (CSX) to >50% float (Archegos)",
+              "closed_text": "Capped at 4.99% combined physical + synthetic",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 95,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Based on CSX Corp. v. TCI, 654 F.3d 276 (2d Cir. 2011), and SEC Release No. 33-11253 (Oct. 10, 2023).",
+          "source_refs": [
+            "csx-2dcir-2011",
+            "sec-13d-modernization-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2007"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2007"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2008-03-17"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2008-06-11"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2008-03-17"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2011-07-18"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2023-10-10"
+      },
+      "history": [
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2008-03-17"
+          },
+          "description": "CSX sued TCI and 3G in SDNY over TCI's ~11% undisclosed cash-settled total-return-swap stake parked across eight banks alongside 4.2% physical shares.",
+          "source_refs": [
+            "csx-2dcir-2011"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2011-07-18"
+          },
+          "description": "The Second Circuit (654 F.3d 276) barred voting sterilization on untimely 13D claims and declined to adopt a bright-line beneficial-ownership rule for cash-settled swaps.",
+          "source_refs": [
+            "csx-2dcir-2011"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-03-26"
+          },
+          "description": "Archegos Capital Management collapsed after secretly amassing >30%-50% synthetic float exposure via cash-settled TRSs across six prime brokers with zero 13D filings, causing >$10B in bank losses.",
+          "source_refs": [
+            "sec-13d-modernization-2023"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-10-10"
+          },
+          "description": "SEC Release Nos. 33-11253 / 34-98704 cut 13D deadlines to 5 business days and required Item 6 cash-settled swap disclosure by 5%+ filers, while keeping pure cash-settled swaps outside the initial 5% physical count.",
+          "source_refs": [
+            "sec-13d-modernization-2023",
+            "rule-13d3-cfr"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Public issuers, market investors, and prime brokers blinded to large concentrated equity accumulations",
+      "moving_party": "Activist hedge funds or leveraged family offices fragmenting cash-settled TRSs across dealer banks",
+      "protection_summary": "Williams Act 5% public early-warning disclosure whenever an accumulator locks up a major block of company float.",
+      "protection_basis": "Exchange Act Section 13(d) (15 U.S.C. § 78m(d)) and SEC Rule 13d-3.",
+      "holder_exposure": "Keeping physical shares at 4.9% while holding 25% in cash-settled swaps across five banks avoids crossing the initial 5% Rule 13d-3(a) trigger unless an anti-evasion scheme under Rule 13d-3(b) is proved.",
+      "mover_optionality": "Park economic exposure in cash-settled swaps across multiple dealers (who predictably buy physical hedge stock) and unwind into physical shares only when ready to strike.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Bilateral ISDA confirmations executed separately with multiple prime brokers.",
+        "source_refs": [
+          "csx-2dcir-2011",
+          "sec-13d-modernization-2023"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Pure cash-settled swaps without voting/delivery understandings remain outside automatic Rule 13d-3(a) counting.",
+        "source_refs": [
+          "sec-13d-modernization-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "Rule 13d-3(a) tests physical voting or dispositive power rather than synthetic economic exposure.",
+        "source_refs": [
+          "rule-13d3-cfr"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Zero public 13D notice if physical shares stay below 5% and swaps confer no voting/delivery power.",
+        "source_refs": [
+          "sec-13d-modernization-2023"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Second Circuit barred share sterilization once acquired before proxy contest (654 F.3d 276).",
+        "source_refs": [
+          "csx-2dcir-2011"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Permits stealth float lock-ups and hidden multi-dealer leverage concentrations.",
+        "source_refs": [
+          "csx-2dcir-2011",
+          "sec-13d-modernization-2023"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Keeping physical shares below 4.99% while fragmenting cash-settled total-return swaps across prime brokers continues to test the boundary between Rule 13d-3(a)'s physical-power trigger and Rule 13d-3(b)'s anti-evasion rule even after the SEC's October 2023 Schedule 13D amendments."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "rule-13d3-cfr",
+      "locator": "17 C.F.R. § 240.13d-3(a) · Beneficial Ownership Trigger",
+      "text": "For the purposes of sections 13(d) and 13(g) of the Act a beneficial owner of a security includes any person who, directly or indirectly, through any contract, arrangement, understanding, relationship, or otherwise has or shares: (1) Voting power which includes the power to vote, or to direct the voting of, such security; and/or, (2) Investment power which includes the power to dispose, or to direct the disposition of, such security.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Voting power",
+        "Investment power"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Cash-settled swaps conferring zero contractual voting or physical-delivery rights stay outside automatic Rule 13d-3(a) counting unless paired with dealer voting understandings or an evidentiary scheme to evade reporting under Rule 13d-3(b), leaving sub-5% physical + large TRS positions partially open even after the SEC withdrew proposed Rule 13d-3(e) in October 2023.",
+    "strongest_counterargument": "Issuers and the SEC's initial 2022 proposal argued economic compulsion forces swap dealers to buy physical hedge stock 1-for-1 and unwind on cue, making large cash-settled TRS holders de facto beneficial owners.",
+    "response": "Judge Winter's concurrence in CSX (654 F.3d at 298-308) and the SEC's final October 2023 release both concluded that absent an understanding over voting or physical unwind delivery to the swap buyer, pure cash-settled economic swaps do not confer beneficial ownership under Rule 13d-3(a).",
+    "outcome": "mixed",
+    "source_refs": [
+      "csx-2dcir-2011",
+      "sec-13d-modernization-2023",
+      "rule-13d3-cfr"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal securities law (Exchange Act § 13(d); 2d Cir. 2011; Oct. 10, 2023 SEC Final Rule effective Feb. 5, 2024).",
+    "reviewed_sources": [
+      {
+        "id": "csx-2dcir-2011",
+        "kind": "opinion",
+        "title": "CSX Corp. v. Children's Investment Fund Management (UK) LLP",
+        "publisher": "U.S. Court of Appeals for the Second Circuit",
+        "citation": "654 F.3d 276 (2d Cir. July 18, 2011)",
+        "pin_cite": "Denial of Vote Sterilization & Panel Split / Winter Concurrence on Cash-Settled Equity Swaps Under § 13(d)",
+        "url": "https://www.courtlistener.com/opinion/221139/csx-corp-v-childrens-investment-fund-management-uk-llp/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (July 18, 2011)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sec-13d-modernization-2023",
+        "kind": "regulation",
+        "title": "Modernization of Beneficial Ownership Reporting (Final Rule)",
+        "publisher": "U.S. Securities and Exchange Commission",
+        "citation": "Release Nos. 33-11253; 34-98704, 88 FR 76896 (Oct. 10, 2023)",
+        "pin_cite": "5-Business-Day 13D Deadline, Amended Item 6 Derivative Disclosure & Cash-Settled TRS Guidance",
+        "url": "https://www.sec.gov/files/rules/final/2023/33-11253.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Final Rule (effective Feb. 5, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "rule-13d3-cfr",
+        "kind": "regulation",
+        "title": "17 C.F.R. § 240.13d-3 (Determination of Beneficial Owner)",
+        "publisher": "Electronic Code of Federal Regulations",
+        "citation": "17 C.F.R. § 240.13d-3(a)-(b)",
+        "pin_cite": "Voting/Investment Power Test vs. Rule 13d-3(b) Divestiture/Evasion Provision",
+        "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR46fb5f6b9aa96c7/section-240.13d-3",
+        "retrieved_date": "2026-12-28",
+        "version": "Current eCFR",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Once a person already exceeds 5% physical beneficial ownership, Schedule 13D Item 6 (as clarified in Oct. 2023) requires full disclosure of all cash-settled derivative contracts referencing the issuer's equity, and separate criminal market-manipulation charges were brought against Archegos principals."
+    ]
+  },
+  "detection_prompt": "Check corporate Rights Plans and charter ownership thresholds to verify whether 'Beneficial Ownership' includes 'Synthetic Equity Positions' and notional shares referenced under cash-settled derivatives regardless of SEC Rule 13d-3(a).",
+  "related_advisories": [
+    "LVE-2026-0060",
+    "LVE-2026-0058",
+    "LVE-2026-0025"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

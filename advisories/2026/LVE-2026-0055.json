@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0055",
+  "revision": 1,
+  "pin": "LVE-2026-0055@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0055",
+  "json_url": "https://lve.litil.ai/LVE-2026-0055.json",
+  "legacy_aliases": [],
+  "title": "The Manti Drag-Along Appraisal-Rights Waiver",
+  "historical_tag": "(Manti v. Authentix, 2021)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1028@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Authentix Acquisition Company, Inc. 2008 Stockholders Agreement Section 3(e) ('Refrain from Exercising Appraisal Rights')",
+  "proposition": "By inserting an advance covenant to 'refrain from exercising any rights of appraisal' inside a private Stockholders Agreement rather than the corporate charter, a PE controller sold Authentix in a 2017 cash merger paying little to common holders and stripped rollover founders of their statutory DGCL Section 262 court-appraisal remedy (upheld 4-1 by the Delaware Supreme Court).",
+  "mechanics": [
+    "When Carlyle acquired control of Authentix in 2008, rolled-over minority stockholders signed a Stockholders Agreement whose Section 3(e) obligated them, in any board- and majority-approved Company Sale, to 'refrain from the exercise of appraisal rights with respect to such transaction.'",
+    "In September 2017, Carlyle's board majority approved a sale to Blue Water Energy via merger without advance minority involvement; under the charter waterfall nearly all initial proceeds went to preferred stock, leaving common holders minimal payout.",
+    "When Manti Holdings petitioned for statutory judicial appraisal under DGCL Section 262, Authentix moved to enforce Section 3(e); on September 13, 2021 (261 A.3d 1199), the Delaware Supreme Court held 4-1 that sophisticated stockholders represented by counsel can validly waive mandatory Section 262 appraisal rights ex ante in a private contract without putting the restriction in the charter under DGCL Section 151(a)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "manti-section-3e-appraisal-bar",
+        "mode": "contract",
+        "class_pin": "LVC-1028@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Private drag-along covenant strips DGCL § 262 appraisal remedy in zero-floor merger",
+        "premise": "Rollover common holders sign a 2008 Stockholders Agreement promising to 'refrain from the exercise of appraisal rights' in any board- and majority-approved Company Sale, with no minimum common price floor.",
+        "source_refs": [
+          "manti-delsupr-2021",
+          "dgcl-262-statute"
+        ],
+        "record_outcome": "Delaware Supreme Court affirmed 4-1 (261 A.3d 1199) dismissing Manti's § 262 appraisal petition and upholding contractual fee-shifting.",
+        "steps": [
+          {
+            "id": "sign-unfloored-3e-waiver",
+            "actor": "Rollover Stockholders & PE Sponsor",
+            "clause_gate": "Stockholders Agreement § 3(e)",
+            "move": "Executes an off-charter drag-along covenant waiving DGCL § 262 appraisal rights across any future Company Sale regardless of common payout.",
+            "effect": "Detaches statutory fair-value protection without stating any minimum per-share common floor.",
+            "source_refs": [
+              "manti-delsupr-2021"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 restricts any advance Section 262 appraisal waiver strictly to unaffiliated third-party sales paying at least a stated minimum common floor per share."
+            }
+          },
+          {
+            "id": "close-preferred-heavy-merger",
+            "actor": "PE-Controlled Board Majority",
+            "clause_gate": "Written-Consent Merger + Preferred Waterfall",
+            "move": "Approves a 2017 cash sale to Blue Water Energy by written consent where preferred preferences absorb almost the entire initial purchase price.",
+            "effect": "Cashes out minority common stock for minimal proceeds without advance notice.",
+            "source_refs": [
+              "manti-delsupr-2021"
+            ]
+          },
+          {
+            "id": "dismiss-262-petition",
+            "actor": "Surviving Corporation in Chancery",
+            "clause_gate": "Section 3(e) Enforcement & Fee-Shifting",
+            "move": "Obtains summary judgment dismissing Manti's statutory appraisal petition and shifts litigation fees onto the dissenting holders.",
+            "effect": "Forecloses judicial fair-value appraisal completely (affirmed 4-1 at 261 A.3d 1199).",
+            "source_refs": [
+              "manti-delsupr-2021",
+              "dgcl-262-statute"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Minority Stockholder Statutory Appraisal Recourse",
+          "before_label": "Default DGCL § 262 Rule",
+          "after_label": "With Unfloored § 3(e) Drag Waiver",
+          "closed_label": "Under L1 Price-Floored Waiver",
+          "rows": [
+            {
+              "label": "DGCL § 262 Judicial Fair-Value Right",
+              "before_text": "100% preserved in cash-out merger",
+              "after_text": "0% (petition dismissed + fees shifted)",
+              "closed_text": "Preserved whenever payout falls below floor",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Controller Exit Certainty Below Common Floor",
+              "before_text": "Subject to Chancery fair-value trial",
+              "after_text": "Clean cash-out with zero appraisal holdback",
+              "closed_text": "Requires meeting agreed common floor",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 100,
+              "closed_weight": 50
+            }
+          ],
+          "footnote": "Based on Manti Holdings, LLC v. Authentix Acquisition Co., 261 A.3d 1199 (Del. 2021).",
+          "source_refs": [
+            "manti-delsupr-2021"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2008"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2008"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2017-09-13"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-08-14"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2017"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2021-09-13"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Standard NVCA and PE drag-along agreements continue to enforce advance Section 262 appraisal waivers"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "year",
+            "value": "2008"
+          },
+          "description": "Rollover Authentix stockholders executed the 2008 Stockholders Agreement containing Section 3(e)'s advance covenant to refrain from exercising appraisal rights.",
+          "source_refs": [
+            "manti-delsupr-2021"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-09-13"
+          },
+          "description": "Authentix closed its cash merger with Blue Water Energy and invoked Section 3(e) to bar Manti's DGCL § 262 appraisal petition.",
+          "source_refs": [
+            "manti-delsupr-2021"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-09-13"
+          },
+          "description": "The Delaware Supreme Court affirmed 4-1 (261 A.3d 1199) that ex ante contractual waivers of statutory appraisal rights are enforceable against sophisticated stockholders.",
+          "source_refs": [
+            "manti-delsupr-2021",
+            "dgcl-262-statute"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Rollover founders and minority common stockholders squeezed out in a preferred-heavy sale",
+      "moving_party": "Controlling PE sponsor or VC majority enforcing a drag-along sale agreement",
+      "protection_summary": "DGCL Section 262 ('shall be entitled to an appraisal') guarantees dissenting cash-out stockholders a judicial fair-value determination.",
+      "protection_basis": "8 Del. C. § 262 statutory appraisal right and § 151(a) charter-visibility rule.",
+      "holder_exposure": "Signing a standard drag-along voting agreement years earlier permanently forfeits statutory court appraisal even in a near-zero common payout sale.",
+      "mover_optionality": "Close a quick merger by written consent and invoke the private Stockholders Agreement to dismiss dissenting common appraisal petitions on summary judgment.",
+      "who": {
+        "value": "coalition",
+        "detail": "Controller and board majority triggering a Company Sale under the Stockholders Agreement.",
+        "source_refs": [
+          "manti-delsupr-2021"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Section 3(e) contained no minimum common price floor before the appraisal waiver fired.",
+        "source_refs": [
+          "manti-delsupr-2021"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express covenant to 'refrain from the exercise of appraisal rights' upheld 4-1.",
+        "source_refs": [
+          "manti-delsupr-2021"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Merger approved by written consent; post-hoc notice delivered to minority holders.",
+        "source_refs": [
+          "manti-delsupr-2021"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Appraisal petition dismissed with fee-shifting enforced against petitioners.",
+        "source_refs": [
+          "manti-delsupr-2021"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Strips statutory judicial fair-value appraisal under DGCL § 262.",
+        "source_refs": [
+          "manti-delsupr-2021",
+          "dgcl-262-statute"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under Manti v. Authentix (261 A.3d 1199), an unconditioned drag-along appraisal waiver buried in a private stockholders agreement permanently extinguishes minority stockholders' DGCL Section 262 fair-value remedy even at a near-zero common sale price."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "manti-delsupr-2021",
+      "locator": "2008 Stockholders Agreement § 3(e), quoted at 261 A.3d at 1205",
+      "text": "In the event that a Company Sale is approved by the Board and... the holders of at least fifty percent (50%) of the then-outstanding Shares, each Other Holder shall consent to and raise no objections against such transaction... and refrain from the exercise of appraisal rights with respect to such transaction.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "refrain from the exercise of appraisal rights"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Because DGCL § 262 does not expressly prohibit private contractual waivers, sophisticated stockholders represented by counsel are bound by an unambiguous drag-along covenant to refrain from seeking judicial appraisal even without a charter provision or price floor.",
+    "strongest_counterargument": "Justice Valihura (in dissent) argued DGCL § 262 uses mandatory language ('shall be entitled') core to Delaware's corporate architecture and that under § 151(a) stock-level limitations must sit inside the public charter rather than private side contracts.",
+    "response": "The four-justice majority treated Section 3(e) as a personal contractual promise by consenting signatories rather than an in rem stock defect, a private-ordering principle Delaware reinforced in 2024 via DGCL § 122(18).",
+    "outcome": "upheld",
+    "source_refs": [
+      "manti-delsupr-2021",
+      "dgcl-262-statute"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Delaware corporate and contract law (2008 Stockholders Agreement; Sept. 13, 2021 Delaware Supreme Court ruling; later codified in DGCL § 122(18)).",
+    "reviewed_sources": [
+      {
+        "id": "manti-delsupr-2021",
+        "kind": "opinion",
+        "title": "Manti Holdings, LLC v. Authentix Acquisition Co., Inc.",
+        "publisher": "Supreme Court of the State of Delaware",
+        "citation": "261 A.3d 1199 (Del. Sept. 13, 2021)",
+        "pin_cite": "4-1 Opinion Upholding Ex Ante Contractual Waiver of DGCL § 262 Appraisal Rights",
+        "url": "https://www.courtlistener.com/opinion/5093423/manti-holdings-llc-v-authentix-acquisition-company-inc/",
+        "retrieved_date": "2026-12-28",
+        "version": "En Banc Opinion (Sept. 13, 2021)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dgcl-262-statute",
+        "kind": "statute",
+        "title": "Delaware General Corporation Law § 262 (Appraisal Rights)",
+        "publisher": "State of Delaware",
+        "citation": "8 Del. C. § 262(a)",
+        "pin_cite": "Statutory Entitlement to Judicial Fair-Value Appraisal in Cash-Out Mergers",
+        "url": "https://delcode.delaware.gov/title8/c001/sc09/index.html#262",
+        "retrieved_date": "2026-12-28",
+        "version": "8 Del. C. § 262",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Separate post-affirmance fiduciary breach proceedings in Manti Holdings v. Carlyle Group (Del. Ch. 2022)."
+    ],
+    "non_claims": [
+      "Waiving DGCL § 262 statutory appraisal rights does not waive equitable breach-of-fiduciary-duty claims against conflicted controllers unless separately and validly addressed."
+    ]
+  },
+  "detection_prompt": "Check every Voting or Stockholders Agreement drag-along clause for appraisal-waiver covenants and verify whether the waiver requires an unaffiliated third-party buyer, equal form of consideration, and a minimum common per-share payout floor.",
+  "related_advisories": [
+    "LVE-2026-0054",
+    "LVE-2026-0014",
+    "LVE-2026-0056"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

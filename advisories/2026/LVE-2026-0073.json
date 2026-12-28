@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0073",
+  "revision": 1,
+  "pin": "LVE-2026-0073@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0073",
+  "json_url": "https://lve.litil.ai/LVE-2026-0073.json",
+  "legacy_aliases": [],
+  "title": "Converse & Marvel \"Mutant Toy\" Tariff Classification Engineering",
+  "historical_tag": "(Toy Biz, 2003 & Converse Felt Outsoles)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1035@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "United States Federal Customs & Trade Law",
+  "affected_instrument": "HTSUS Heading 9502 ('Dolls Representing Only Human Beings') vs. 9503 ('Other Toys') & HTSUS Chapter 64 Note 4(b) (6404 Rubber-Sole Sneakers vs. 6405 Textile-Sole Footwear)",
+  "proposition": "Unlike Ford's stripped van seats, tariff engineering succeeds when the engineered attribute stays on the retail product: Marvel's Toy Biz won a Court of International Trade judgment cutting import tariffs in half by proving X-Men mutants were 'nonhuman creatures' (toys, not human dolls), while Converse molded a thin layer of felt fuzz across >50% of Chuck Taylor outsoles so canvas sneakers cleared customs as textile-soled slippers (3% to 12.5% duty instead of up to 37.5%).",
+  "mechanics": [
+    "Under the pre-harmonized HTSUS toy schedule, 'Dolls representing only human beings' (Heading 9502) carried a 12% import tariff whereas 'Other toys' including non-human creatures, monsters, and robots (Heading 9503) carried 6.8% (later reduced to 0%). Marvel's Toy Biz sued CBP in the Court of International Trade arguing its X-Men (Wolverine, Storm, Magneto) and Fantastic Four figures were mutants possessing claws and superpowers rather than 'human beings'; on January 3, 2003 (248 F. Supp. 2d 1234), Judge Wallach agreed, awarding duty refunds (before WCO harmonized 9503 to merge dolls and toys at 0%).",
+    "Under HTSUS Chapter 64 Note 4(b), the constituent material of a shoe's outer sole is determined strictly by 'the constituent material having the greatest surface area in contact with the ground.' Standard canvas uppers with rubber outer soles fall under Heading 6404 (historically taxed at 37.5% or 20% + $0.90/pair), whereas footwear with textile outer soles falls under Heading 6405 (3% to 12.5% duty).",
+    "By flocking or molding a thin layer of fuzzy textile felt over more than 50% of the ground-contacting rubber tread and selling the shoes intact at retail (where the felt wears off naturally on pavement after a few weeks), Converse and peer footwear importers cut customs duties by up to 25+ percentage points, prompting Congress and CBP in 2011-2013 (Chapter 64 Additional U.S. Note 5) to require textile sole materials to exhibit genuine 'durability' features of a textile outer sole to count."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "WCO/USITC harmonized dolls and toys at 0% under Heading 9503 in 2007, and Congress enacted Chapter 64 Additional U.S. Note 5 in Oct. 2011 requiring textile sole layers to meet durability testing (leaving durable textile-insert outsoles lawful at lower Heading 6405 rates).",
+      "source_refs": [
+        "toybiz-cit-2003",
+        "htsus-ch64-notes"
+      ]
+    },
+    "paths": [
+      {
+        "id": "toybiz-converse-retail-tariff-engineering",
+        "mode": "contract",
+        "class_pin": "LVC-1035@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Retail 'nonhuman mutant' traits and >50.1% durable textile sole inserts drop 12% to 37.5% tariffs legally",
+        "premise": "HTSUS imposes binary cliffs: 12% on dolls representing 'only human beings' (vs. 6.8%/0% on nonhuman toys) and up to 37.5% on rubber-soled canvas sneakers (vs. 3% to 12.5% when textile covers >50% of ground contact).",
+        "source_refs": [
+          "toybiz-cit-2003",
+          "htsus-ch64-notes"
+        ],
+        "record_outcome": "CIT ruled for Marvel's Toy Biz on summary judgment (248 F. Supp. 2d 1234); Congress added Ch. 64 Note 5 durability testing in 2011 while durable >50% textile sole inserts continue to qualify.",
+        "steps": [
+          {
+            "id": "identify-binary-htsus-qualifier",
+            "actor": "Trade & Product Engineering Counsel",
+            "clause_gate": "HTSUS 9502 ('Only Human') & Ch. 64 Note 4(b) (>50% Area)",
+            "move": "Maps literal statutory exclusions: any non-human mutant trait exits Heading 9502, and >50.1% textile ground-contact area exits Heading 6404.",
+            "effect": "Isolates a physical attribute that can remain permanently on the retail product without harming consumer appeal.",
+            "source_refs": [
+              "toybiz-cit-2003",
+              "htsus-ch64-notes"
+            ]
+          },
+          {
+            "id": "mold-retail-feature-above-threshold",
+            "actor": "Manufacturer (Sold Intact to Consumers)",
+            "clause_gate": "Merritt v. Welsh Lawful Tariff Engineering",
+            "move": "Highlights mutant claws/robotic lore on X-Men figures and molds textile felt across >50.1% of Chuck Taylor rubber treads sold intact in retail shoeboxes.",
+            "effect": "Satisfies literal customs inspection at the dock with zero post-import stripping.",
+            "source_refs": [
+              "toybiz-cit-2003",
+              "htsus-ch64-notes"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 disregards non-durable outsole flocking lacking structural wear durability (codified in 2011 Ch. 64 Add'l Note 5), requiring genuine durable outer-sole materials."
+            }
+          },
+          {
+            "id": "collect-lower-duty-bracket",
+            "actor": "Court of International Trade / CBP Entry",
+            "clause_gate": "HTSUS 9503 (6.8%->0%) & 6405 (3% to 12.5%)",
+            "move": "Enters summary judgment reclassifying X-Men as nonhuman toys and clears durable textile-insert outsoles at 3% to 12.5% instead of 37.5%.",
+            "effect": "Saves tens of millions in cumulative customs duties legally.",
+            "source_refs": [
+              "toybiz-cit-2003",
+              "htsus-ch64-notes"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "U.S. Import Duty Rate Across Binary HTSUS Boundaries",
+          "before_label": "Default High-Tariff Heading (9502 / 6404)",
+          "after_label": "Engineered Retail Attribute (9503 / 6405)",
+          "closed_label": "Post-2011 Ch. 64 Add'l Note 5 Durability Rule",
+          "rows": [
+            {
+              "label": "Canvas Footwear Outsole Tariff Rate",
+              "before_text": "Up to 37.5% (100% rubber sole, 6404)",
+              "after_text": "3.0% to 12.5% (>50.1% textile contact, 6405)",
+              "closed_text": "Spray dust barred; durable textile inserts valid",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 55
+            },
+            {
+              "label": "Action-Figure Tariff Rate (Toy Biz)",
+              "before_text": "12.0% ('dolls: only human beings')",
+              "after_text": "6.8% -> 0% ('nonhuman creatures' toys)",
+              "closed_text": "Merged at 0% in 2007 HTSUS revision",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "Based on Toy Biz, Inc. v. United States, 248 F. Supp. 2d 1234 (Ct. Int'l Trade 2003), and HTSUS Ch. 64 Note 4(b) & Add'l Note 5.",
+          "source_refs": [
+            "toybiz-cit-2003",
+            "htsus-ch64-notes"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "1995"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "1995"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "1995"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2003-01-03"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "1997"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2003-01-03"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2011-12-03"
+      },
+      "history": [
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2003-01-03"
+          },
+          "description": "The U.S. Court of International Trade ruled in Toy Biz, Inc. v. United States (248 F. Supp. 2d 1234) that over 60 Marvel X-Men and mutant figures represented 'nonhuman creatures' under lower-duty Heading 9503 rather than human 'dolls' under Heading 9502.",
+          "source_refs": [
+            "toybiz-cit-2003"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2011-12-03"
+          },
+          "description": "Presidential Proclamation 8742 added HTSUS Chapter 64 Additional U.S. Note 5 (76 FR 68273, effective Dec. 3, 2011) and CBP enforced ISO 20871 durability testing requiring textile sole layers to possess durable textile outer-sole characteristics rather than ephemeral spray flocking, while durable woven/molded textile-insert outsoles continue under Heading 6405.",
+          "source_refs": [
+            "htsus-ch64-notes"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "U.S. Customs tariff collections under Depression-era protective rubber-footwear and doll schedules",
+      "moving_party": "Consumer-goods importers designing retail character lore or >50.1% outsole surface geometry around literal HTSUS definitions",
+      "protection_summary": "High protective tariff brackets on imported human dolls (pre-2007) and rubber-soled canvas sneakers (up to 37.5%).",
+      "protection_basis": "HTSUS Headings 9502/9503 and Chapter 64 Note 4(b) & Additional U.S. Note 5.",
+      "holder_exposure": "Rigid binary tariff boundaries ('only human beings'; '>50% ground contact area') let a 1-cent durable textile sole insert or character backstory drop duty rates by 65% to 100%.",
+      "mover_optionality": "Prove product attributes satisfy the lower-taxed heading on the finished retail item sold to consumers (distinguishing Ford's illegal post-port stripping).",
+      "who": {
+        "value": "unilateral",
+        "detail": "Engineered into factory outsole molds and customs classification protests.",
+        "source_refs": [
+          "toybiz-cit-2003",
+          "htsus-ch64-notes"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Lawful under Merritt v. Welsh and Citroen whenever the attribute is genuine, durable (post-2011 Note 5), and sold intact to consumers.",
+        "source_refs": [
+          "toybiz-cit-2003",
+          "htsus-ch64-notes"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Literal words 'representing only human beings' (Heading 9502) and 'greatest surface area in contact with the ground' (Ch. 64 Note 4(b)).",
+        "source_refs": [
+          "toybiz-cit-2003",
+          "htsus-ch64-notes"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Declared openly on customs entries and litigated via CIT classification protests.",
+        "source_refs": [
+          "toybiz-cit-2003"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Upheld by CIT in Toy Biz (248 F. Supp. 2d 1234); durable molded felt/textile inserts remain valid under Chapter 64 Note 4(b) + Note 5.",
+        "source_refs": [
+          "toybiz-cit-2003",
+          "htsus-ch64-notes"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Legally reduced footwear duties from ~37.5% down to 3%-12.5% and toy duties from 12% to 6.8%/0%.",
+        "source_refs": [
+          "toybiz-cit-2003",
+          "htsus-ch64-notes"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Because customs law allows genuine tariff engineering on products sold intact at retail, proving X-Men figures weren't 'only human beings' (248 F. Supp. 2d 1234) and molding >50.1% durable textile felt onto Chuck Taylor outsoles legally shifted imports out of 12% to 37.5% tariff brackets."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "toybiz-cit-2003",
+      "locator": "248 F. Supp. 2d at 1244-45, 1253 · 'Only Human Beings' Construction",
+      "text": "The unambiguous language of heading 9502, 'Dolls representing only human beings,' excludes figures that possess non-human characteristics... Whatever the degree to which they resemble human beings, the court finds that these action figures do not represent human beings, and are therefore not classifiable as 'dolls' under heading 9502.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Dolls representing only human beings",
+        "do not represent human beings"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Toy Biz and Converse mark the lawful side of the tariff-engineering boundary opposite Ford Transit Connect: when a tariff statute draws sharp geometric or categorical lines ('only human beings'; '>50% ground contact') and the product goes to retail consumers unchanged, courts enforce the lower rate strictly.",
+    "strongest_counterargument": "CBP argued consumers buy Chuck Taylors as rubber-soled sneakers (not house slippers) and kids view Wolverine and Storm as human characters in costumes.",
+    "response": "Under eo nomine and Note 4(b) surface-area rules, neither consumer footwear nicknames nor human facial features override explicit statutory qualifiers ('only human beings' and 'greatest surface area in contact with the ground'), forcing Congress to pass Note 5 in 2011 to police ultra-thin spray flocking.",
+    "outcome": "upheld",
+    "source_refs": [
+      "toybiz-cit-2003",
+      "htsus-ch64-notes"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal customs classification law (2003 CIT judgment; 2007 HTSUS 9503 consolidation; 2011 Chapter 64 Note 5 durability amendment).",
+    "reviewed_sources": [
+      {
+        "id": "toybiz-cit-2003",
+        "kind": "opinion",
+        "title": "Toy Biz, Inc. v. United States",
+        "publisher": "United States Court of International Trade",
+        "citation": "248 F. Supp. 2d 1234 (Ct. Int'l Trade Jan. 3, 2003)",
+        "pin_cite": "Summary Judgment Reclassifying X-Men & Fantastic Four Action Figures as 'Nonhuman Creatures' Under Heading 9503 Rather Than 'Dolls' Under Heading 9502",
+        "url": "https://www.courtlistener.com/opinion/818995/toy-biz-inc-v-united-states/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published CIT Opinion (Jan. 3, 2003)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "htsus-ch64-notes",
+        "kind": "statute",
+        "title": "Harmonized Tariff Schedule of the United States, Chapter 64 Note 4(b) & Additional U.S. Note 5 (Headings 6404 & 6405)",
+        "publisher": "United States International Trade Commission",
+        "citation": "HTSUS Chapter 64 (19 U.S.C. § 1202; Pres. Proc. 8742, 76 FR 68273 (2011))",
+        "pin_cite": "Greatest Ground-Contact Surface-Area Rule (37.5% Rubber Sole vs. 12.5% / 3% Textile Sole) & 2011 Textile-Durability Standard",
+        "url": "https://hts.usitc.gov/current",
+        "retrieved_date": "2026-12-28",
+        "version": "HTSUS Chapter 64",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Ephemeral micron-thin flock dust that rubs off immediately upon lab abrasion testing fails 2011 Chapter 64 Additional U.S. Note 5; qualifying footwear must incorporate durable woven/molded textile inserts possessing characteristics of a textile outer sole."
+    ]
+  },
+  "detection_prompt": "Compare HTSUS tariff-engineering designs against two statutory checks: (1) does a Chapter or Additional U.S. Note (like Ch. 64 Add'l Note 5) impose a physical durability lab test on the qualifying layer, and (2) is the feature retained permanently through retail consumer sale?",
+  "related_advisories": [
+    "LVE-2026-0072",
+    "LVE-2026-0074",
+    "LVE-2026-0052"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

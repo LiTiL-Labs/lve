@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1033",
+  "revision": 1,
+  "pin": "LVC-1033@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1033@1",
+  "title": "Pre-service 'snap removal' and sovereign-assignment forum immunity maneuvers",
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Public Law & Preemption"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1010@1",
+    "LVC-1032@1"
+  ],
+  "mechanism": "Litigants bypass statutory forum limits by exploiting literal timing or status triggers: monitoring electronic state dockets to remove diversity suits to federal court minutes before a home-state defendant is 'properly joined and served' under 28 U.S.C. § 1441(b)(2), or assigning challenged patents to a sovereign tribe with a grant-back license to claim sovereign immunity in agency IPR proceedings.",
+  "detection_focus": "Check 28 U.S.C. § 1441(b)(2) removal timestamps against proof of service on every named in-state defendant under governing circuit precedent, and inspect patent or asset assignments to sovereign entities for retained economic control and sham-assignment markers.",
+  "defeating_conditions": [
+    "Amending 28 U.S.C. § 1441(b)(2) (or requiring at least one defendant to be served prior to removal) so the forum-defendant bar applies based on citizenship of any properly joined forum defendant served within the Rule 4 window.",
+    "Evaluating sovereign immunity in agency patent reconsiderations and commercial suits based on the public-rights nature of IPRs and the real party in interest holding substantial patent rights (Saint Regis Mohawk Tribe v. Mylan, 896 F.3d 1322 (Fed. Cir. 2018))."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Elimination of the pre-service removal gap for joined forum defendants",
+      "requirement": "Bar diversity removal whenever any non-fraudulently joined defendant is a citizen of the forum state, provided service is completed within the statutory service window.",
+      "criteria": [
+        "Applies the forum-defendant bar upon filing regardless of whether electronic removal precedes physical service of process.",
+        "Preserves removal if the plaintiff fails to serve the forum defendant within the applicable service deadline."
+      ],
+      "rider": "A civil action removable solely on diversity jurisdiction may not be removed if any properly joined defendant is a citizen of the State in which the action is brought, regardless of whether service precedes the notice of removal, provided service on such forum defendant is completed within the statutory period.",
+      "residual_risk": "Parties can still attempt nominal title assignments to sovereign tribes or state entities to invoke sovereign immunity against administrative validity challenges."
+    },
+    "L2": {
+      "title": "Real-party-in-interest look-through on sovereign patent and claim assignments",
+      "requirement": "Deny sovereign-immunity dismissal where a private commercial licensee retains substantial economic or enforcement rights or where an agency reconsiders a federal public franchise.",
+      "criteria": [
+        "Applies the forum-defendant bar upon filing regardless of whether electronic removal precedes physical service of process.",
+        "Preserves removal if the plaintiff fails to serve the forum defendant within the applicable service deadline.",
+        "Tests sovereign immunity against the real economic owner and confirms USPTO Inter Partes Review operates as public-rights agency reconsideration."
+      ],
+      "rider": "A civil action removable solely on diversity jurisdiction may not be removed if any properly joined defendant is a citizen of the State in which the action is brought, regardless of whether service precedes the notice of removal, provided service on such forum defendant is completed within the statutory period. Transfer of bare legal title coupled with a commercial grant-back license shall not confer sovereign immunity in administrative validity reviews or civil actions where a non-sovereign party retains substantial economic or enforcement rights.",
+      "residual_risk": "Litigants may still manufacture single-judge federal division assignment or nominal out-of-state co-defendants unless division-wide random draw and remand fee-shifting apply."
+    },
+    "L3": {
+      "title": "District-wide random judge assignment and mandatory remand fee-shifting",
+      "requirement": "Randomize civil cases seeking broad injunctive relief across the entire federal district and award automatic costs and fees on improper pre-service or sham-assignment forum maneuvers.",
+      "criteria": [
+        "Applies the forum-defendant bar upon filing regardless of whether electronic removal precedes physical service of process.",
+        "Preserves removal if the plaintiff fails to serve the forum defendant within the applicable service deadline.",
+        "Tests sovereign immunity against the real economic owner and confirms USPTO Inter Partes Review operates as public-rights agency reconsideration.",
+        "Eliminates predictable single-judge division selection and shifts attorney fees under 28 U.S.C. § 1447(c) for evasive removals."
+      ],
+      "rider": "A civil action removable solely on diversity jurisdiction may not be removed if any properly joined defendant is a citizen of the State in which the action is brought, regardless of whether service precedes the notice of removal, provided service on such forum defendant is completed within the statutory period. Transfer of bare legal title coupled with a commercial grant-back license shall not confer sovereign immunity in administrative validity reviews or civil actions where a non-sovereign party retains substantial economic or enforcement rights. Actions removed or filed in single-judge divisions shall be assigned by district-wide random draw, and any remand following pre-service forum-defendant removal or sham-immunity assignment shall carry mandatory fee-shifting under Section 1447(c).",
+      "residual_risk": "Bona fide state-university owned inventions developed with public research funds remain subject to Eleventh Amendment rules where no sham assignment occurred."
+    }
+  }
+}

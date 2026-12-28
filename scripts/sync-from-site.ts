@@ -166,7 +166,7 @@ function buildReadme(): string {
 
 **Legal Vulnerabilities & Exploits (LVE)** is a public registry of how parties exploit contracts, corporate charters, and statutes. Each record documents the operative text, the outcome in court or the market, and whether precedent, legislation, or tighter clauses closed the opening.
 
-Live web registry and browser-local clause scanner: **https://litil.ai/lve** (\`lve.litil.ai\`)
+Live web registry: **https://litil.ai/lve** (\`lve.litil.ai\`)
 
 ---
 
@@ -174,9 +174,9 @@ Live web registry and browser-local clause scanner: **https://litil.ai/lve** (\`
 
 Contracts, corporate charters, regulations, and statutes are written rules that govern money and control: who owns an asset, who gets paid first, who can block a board decision, and what a business owes in tax. The answer rarely sits in one sentence. It can turn on a defined term fifty pages earlier, a carve-out in another article, an amendment added years later, or how different courts and agencies read the same ordinary words.
 
-Like any complex system, laws and contracts contain gaps, technicalities, and gray areas. When the stakes are high enough, creative counsel combine valid provisions to reach outcomes the drafters never anticipated and the other side assumed were off-limits. In 2016, [J.Crew](advisories/2026/LVE-2026-0006.md) combined two investment baskets with a pass-through clause to transfer a 72% stake in its U.S. trademarks ($250 million) into an unrestricted subsidiary and assert a collateral release under Section 9.11 (a reading dissenting lenders contested). For two decades, multinationals combined Irish corporate-residence rules, Dutch royalty conduits, and U.S. entity-classification elections in the [Double Irish](advisories/2026/LVE-2026-0021.md) to shift billions in foreign royalty income to Bermuda and defer U.S. taxation.
+Commercial documents and public laws fail under pressure in two ways, which is why the catalog covers both **vulnerabilities** and **exploits**. Sometimes counsel chains valid provisions or open-textured terms across an agreement or code to execute a move the counterparty assumed was off-limits: in 2016, [J.Crew](advisories/2026/LVE-2026-0006.md) combined two investment baskets with a pass-through clause to transfer a 72% stake in its U.S. trademarks ($250 million) into an unrestricted subsidiary and assert a collateral release under Section 9.11, and for two decades multinationals paired Irish corporate-residence rules, Dutch conduits, and U.S. entity elections in the [Double Irish](advisories/2026/LVE-2026-0021.md) to shift billions in foreign royalties to Bermuda. Other times, a litigator enforces a plain statute in court and breaks a standard market clause that hundreds of deals relied on, as when Delaware courts invalidated off-charter stockholder vetoes in [Moelis](advisories/2026/LVE-2026-0014.md).
 
-Knowledge of these loopholes usually stays scattered across court dockets, client alerts, and deal war stories, while standard market forms keep repeating wording that has already failed elsewhere. **LVE** assigns each one a permanent ID in a single public catalog so lawyers can cite it by number, compare precedents, and check drafts for the same exposure.
+In bilateral contracts and charters, one side's vulnerability is often the other side's bargained-for flexibility. Every **LVE** record documents both chairs at the table alongside primary filings, judicial outcomes, and later market or statutory responses, assigning each mechanism a permanent ID so lawyers can cite it by number and trace how workarounds evolved across deals, courts, and statutes.
 
 ---
 
@@ -202,7 +202,7 @@ ${advRows}
 
 ## Recurring loophole categories (\`LVC\` · ${regIndex.classes.length})
 
-Each \`LVC\` category groups transactions or laws built on the same drafting gap, so you can compare variations across matters and see how market clauses or statutory amendments close it.
+Each \`LVC\` category groups deals, disputes, or laws built on the same structural mechanism, so you can trace how a pattern evolved across matters and see how market clauses, court rulings, or statutory amendments addressed it.
 
 | Class | Category | Area | Advisories |
 | :--- | :--- | :--- | :--- |
@@ -221,7 +221,7 @@ ${clsRows}
 
 ## License, trademarks, and disclaimer
 
-**LVE™** and **Legal Vulnerabilities & Exploits™** are service marks of Litil Labs, Inc. for online legal vulnerability research and classification services and online contract and ordinance vulnerability screening software.
+**LVE™** and **Legal Vulnerabilities & Exploits™** are service marks of Litil Labs, Inc. for online legal vulnerability research, registry, and classification services.
 
 ${deDashProse(LVE_LICENSE_SCOPE).replace("Creative Commons Attribution 4.0 International (CC BY 4.0)", "[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE)")} All entries examine public legal instruments, court filings, and enacted laws for research and educational reference and do not constitute legal advice.
 `;

@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0062",
+  "revision": 1,
+  "pin": "LVE-2026-0062@1",
+  "state": "published",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0062",
+  "json_url": "https://lve.litil.ai/LVE-2026-0062.json",
+  "legacy_aliases": [],
+  "title": "Rule 10b5-1 Zero-Cooling-Off & Overlapping-Plan Trading",
+  "historical_tag": "(SEC Rule 10b5-1, 2000 to 2023)",
+  "historical_event": "closedDate",
+  "class_pins": [
+    "LVC-1030@1"
+  ],
+  "domains": [
+    "Securities & Derivatives"
+  ],
+  "governing_law": "United States Federal Securities Law",
+  "affected_instrument": "Pre-2023 SEC Rule 10b5-1(c)(1) Affirmative Defense (17 C.F.R. § 240.10b5-1, 2000 Original Text vs. Release No. 33-11138, effective Feb. 27, 2023)",
+  "proposition": "From 2000 until February 2023, SEC Rule 10b5-1(c)(1) conferred an insider-trading affirmative defense on written trading plans with zero mandatory waiting period, zero ban on single-trade 'bullet' plans, and zero ban on overlapping conflicting plans, enabling executives to adopt a plan and dump shares the very next day ahead of bad news or selectively cancel the losing leg of paired plans.",
+  "mechanics": [
+    "Adopted in August 2000, original Rule 10b5-1(c)(1) shielded any corporate insider trade executed pursuant to a prior written contract, instruction, or plan entered into when the insider claimed to lack material nonpublic information (MNPI), without requiring any cooling-off delay between plan adoption and first execution.",
+    "Empirical studies cited by the SEC (analyzing >20,000 plans) found 14% of plans began trading within 30 days (and 1% on the very day of adoption), with short-cooling-off single-trade plans systematically avoiding steep imminent stock losses; executives could also establish overlapping plans (or cancel a plan penalty-free mid-quarter because cancelling a trade is not a 'purchase or sale' under Section 10(b)).",
+    "On December 14, 2022 (Release No. 33-11138, unanimous 5-0 vote, effective February 27, 2023), the SEC closed these openings by imposing a mandatory 90-to-120-day cooling-off window on directors and officers, banning multiple overlapping open-market 10b5-1 plans, capping single-trade plans at one per 12 months, and adding an ongoing 'operated in good faith' condition."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "rule-10b5-1-zero-cooling-off",
+        "mode": "authority",
+        "authority_label": "SEC Rule 10b5-1 Amendments (Rel. No. 33-11138, effective Feb. 27, 2023)",
+        "original_law_label": "2000 Original Rule 10b5-1(c) (0-Day Wait)",
+        "revised_law_label": "2023 Amended Rule 10b5-1(c)(1)(ii) (90 to 120 Days)",
+        "authority_source_refs": [
+          "sec-10b5-1-final-2022",
+          "rule-10b5-1-cfr"
+        ],
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Next-day single-trade 10b5-1 bullet sale and selective cancellation ahead of earnings",
+        "premise": "An executive observes soft mid-quarter demand weakness before formal earnings numbers crystallize and adopts a single-trade or paired Rule 10b5-1 plan.",
+        "source_refs": [
+          "sec-10b5-1-final-2022",
+          "rule-10b5-1-cfr"
+        ],
+        "record_outcome": "Closed prospectively for officers and directors on Feb. 27, 2023 via 90-to-120-day cooling-off, overlapping-plan ban, and Form 4 checkbox disclosure.",
+        "steps": [
+          {
+            "id": "adopt-bullet-or-paired-plan",
+            "actor": "Corporate Officer or Director",
+            "clause_gate": "Pre-2023 Rule 10b5-1(c)(1)(i) Written Plan",
+            "move": "Adopts a single-trade 'bullet' sale plan (or overlapping plans with different triggers) before formal quarterly results are compiled.",
+            "effect": "Claims 'pre-scheduled plan' status with zero public announcement at adoption.",
+            "source_refs": [
+              "sec-10b5-1-final-2022"
+            ]
+          },
+          {
+            "id": "execute-next-day-before-earnings",
+            "actor": "Plan Broker (Day 1 to Day 14)",
+            "clause_gate": "Zero Mandatory Cooling-Off Window (Pre-2023)",
+            "move": "Dumps the entire share block within days of plan adoption (and before quarterly earnings release), or cancels whichever overlapping plan turns unprofitable.",
+            "effect": "Locks in pre-drop sale proceeds before the upcoming Form 10-Q / 10-K reveals the weak quarter.",
+            "source_refs": [
+              "sec-10b5-1-final-2022"
+            ],
+            "interception": {
+              "stops_at": "statutory-only",
+              "how_stopped": "Amended 17 C.F.R. § 240.10b5-1(c)(1)(ii)(B) & (D) bars any officer/director trade until 90 to 120 days (and two business days past Form 10-Q/10-K earnings release), bans overlapping open-market plans, and caps single-trade plans at one per 12 months.",
+              "source_refs": [
+                "sec-10b5-1-final-2022",
+                "rule-10b5-1-cfr"
+              ]
+            }
+          },
+          {
+            "id": "invoke-affirmative-defense",
+            "actor": "Insider Defense Counsel",
+            "clause_gate": "Rule 10b5-1(c) Affirmative Defense",
+            "move": "Invokes the written plan to defeat Rule 10b-5 scienter and MNPI claims after the stock drops on earnings.",
+            "effect": "Insulates opportunistic pre-earnings sales unless prosecutors prove crystallized MNPI at the hour of signing.",
+            "source_refs": [
+              "sec-10b5-1-final-2022"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Officer & Director Rule 10b5-1 Plan Constraints",
+          "before_label": "2000 to Feb. 2023 Rule",
+          "after_label": "Opportunistic Bullet / Paired Plan Use",
+          "closed_label": "Post-Feb. 27, 2023 Amended Rule",
+          "rows": [
+            {
+              "label": "Minimum Wait Before First Sale",
+              "before_text": "0 days required by rule",
+              "after_text": "Same-day or next-week execution before earnings",
+              "closed_text": "90 to 120 days (past next 10-Q / 10-K)",
+              "polarity": "protected-loss",
+              "before_weight": 0,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Overlapping & Repeated Bullet Plans",
+              "before_text": "Unlimited overlapping & bullet plans",
+              "after_text": "Selective cancellation of losing leg",
+              "closed_text": "0 overlapping plans; max 1 single-trade/12 mos",
+              "polarity": "mover-gain",
+              "before_weight": 100,
+              "after_weight": 100,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Based on SEC Release No. 33-11138, 87 FR 80362 (Dec. 14, 2022; effective Feb. 27, 2023).",
+          "source_refs": [
+            "sec-10b5-1-final-2022",
+            "rule-10b5-1-cfr"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2000-10-23"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2000-10-23"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2001"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2021-01-25"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2022-09-21"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2022-12-14"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2023-02-27"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2000-10-23"
+          },
+          "description": "Original SEC Rule 10b5-1(c) took effect with zero mandatory cooling-off period and zero limits on single-trade or overlapping plans.",
+          "source_refs": [
+            "sec-10b5-1-final-2022"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-12-14"
+          },
+          "description": "The SEC unanimously adopted Release No. 33-11138 overhauling Rule 10b5-1(c)(1) after citing pervasive loss-avoidance in zero-cooling-off and single-trade plans.",
+          "source_refs": [
+            "sec-10b5-1-final-2022"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-02-27"
+          },
+          "description": "Amended 17 C.F.R. § 240.10b5-1 took effect, mandating 90-to-120-day officer/director cooling-off windows and barring overlapping plans.",
+          "source_refs": [
+            "sec-10b5-1-final-2022",
+            "rule-10b5-1-cfr"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Closed by Amendment",
+  "profiles": [
+    {
+      "protected_party": "Public-market counterparties buying stock from corporate officers and directors ahead of negative corporate news",
+      "moving_party": "Corporate officers or directors adopting short-window single-trade or overlapping Rule 10b5-1 plans",
+      "protection_summary": "Rule 10b-5 bars insiders from trading on soft, unripe negative internal trends while claiming passive pre-scheduled immunity.",
+      "protection_basis": "Exchange Act Section 10(b) and amended 17 C.F.R. § 240.10b5-1(c)(1)(ii).",
+      "holder_exposure": "Under pre-2023 text, an executive sensing deteriorating quarter trends before formal MNPI crystallized could adopt a single-trade 10b5-1 plan and sell tens of millions of dollars of stock within 24 hours under an affirmative defense.",
+      "mover_optionality": "Execute same-week single-trade 'bullet' sales or cancel unfavorable overlapping plans without Section 10(b) liability.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Adopted unilaterally by individual officers, directors, or issuers (pre-2023).",
+        "source_refs": [
+          "sec-10b5-1-final-2022"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Pre-2023 rule imposed 0-day waiting period; closed for directors/officers as of Feb. 27, 2023.",
+        "source_refs": [
+          "sec-10b5-1-final-2022"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "2000 rule text omitted cooling-off windows, plan-count caps, and post-adoption good-faith operation duties.",
+        "source_refs": [
+          "sec-10b5-1-final-2022"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Pre-2023 Form 4s lacked a 10b5-1 checkbox and plans were not disclosed quarterly until Item 408 took effect.",
+        "source_refs": [
+          "sec-10b5-1-final-2022"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Prospectively closed for officers and directors on Feb. 27, 2023 (issuer share-buyback cooling-off remained unmandated).",
+        "source_refs": [
+          "sec-10b5-1-final-2022",
+          "rule-10b5-1-cfr"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Enabled abnormal insider loss-avoidance ahead of earnings misses for two decades.",
+        "source_refs": [
+          "sec-10b5-1-final-2022"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "For twenty-two years, original Rule 10b5-1(c) let executives adopt a 'pre-scheduled' trading plan and dump shares the next trading day or selectively cancel overlapping legs until the SEC imposed mandatory 90-to-120-day cooling-off periods in February 2023."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "rule-10b5-1-cfr",
+      "locator": "17 C.F.R. § 240.10b5-1(c)(1)(ii)(B)(1) · 2023 Cooling-Off Amendment",
+      "text": "If the person who entered into the contract, instruction, or plan is a director or officer... no purchases or sales occur until expiration of a cooling-off period consisting of the later of: (i) Ninety days after the adoption of the contract, instruction, or plan or (ii) Two business days following the disclosure of the issuer's financial results in a Form 10-Q or Form 10-K for the completed fiscal quarter in which the plan was adopted... (but, in any event, this required cooling-off period is subject to a maximum of 120 days)...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Ninety days after the adoption",
+        "maximum of 120 days"
+      ],
+      "highlight_role": "patch"
+    }
+  ],
+  "interpretation": {
+    "position": "Omitting a cooling-off delay and plan-multiplicity limits turned original Rule 10b5-1(c) from a passive diversification shield into an opportunistic bullet-sale defense; the February 2023 amendments closed this for officers and directors while leaving issuer buybacks outside the cooling-off mandate.",
+    "strongest_counterargument": "Defense counsel argued pre-2023 Rule 10b5-1 already required good faith at adoption and denied immunity whenever prosecutors proved actual possession of MNPI.",
+    "response": "Because soft pre-quarter deterioration is notoriously hard to prove as crystallized MNPI on day zero, forcing a 90-to-120-day wait past the next Form 10-Q/10-K flushes any unripe informational edge before the first share sells.",
+    "outcome": "rejected",
+    "source_refs": [
+      "sec-10b5-1-final-2022",
+      "rule-10b5-1-cfr"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal securities regulation (17 C.F.R. § 240.10b5-1; closed for officers/directors effective Feb. 27, 2023).",
+    "reviewed_sources": [
+      {
+        "id": "sec-10b5-1-final-2022",
+        "kind": "regulation",
+        "title": "Insider Trading Arrangements and Related Disclosures (Final Rule)",
+        "publisher": "U.S. Securities and Exchange Commission",
+        "citation": "Release Nos. 33-11138; 34-96492, 87 FR 80362 (Dec. 14, 2022)",
+        "pin_cite": "Empirical Findings on Short-Cooling-Off Loss Avoidance & Adoption of 90-to-120-Day Cooling-Off / Overlapping-Plan Ban",
+        "url": "https://www.sec.gov/files/rules/final/2022/33-11138.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Final Rule (effective Feb. 27, 2023)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "rule-10b5-1-cfr",
+        "kind": "regulation",
+        "title": "17 C.F.R. § 240.10b5-1(c)(1)(ii) (Conditions to Affirmative Defense)",
+        "publisher": "Electronic Code of Federal Regulations",
+        "citation": "17 C.F.R. § 240.10b5-1(c)(1)(ii)(B)-(E)",
+        "pin_cite": "Mandatory Cooling-Off Period, Overlapping-Plan Ban, Single-Trade Limit & Good-Faith Operation",
+        "url": "https://www.ecfr.gov/current/title-17/chapter-II/part-240/subject-group-ECFR46fb5f6b9aa96c7/section-240.10b5-1",
+        "retrieved_date": "2026-12-28",
+        "version": "Current eCFR",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Issuer corporate share-repurchase plans under Rule 10b5-1 remain exempt from the mandatory cooling-off period and overlapping-plan ban under 17 C.F.R. § 240.10b5-1(c)(1)(ii)(B)(3) & (D)."
+    ]
+  },
+  "detection_prompt": "Check corporate insider-trading policies and issuer repurchase plans: confirm officer/director plans enforce the 90-to-120-day cooling-off period, written MNPI certification, and single-plan rules, and note whether issuer buyback plans impose voluntary cooling-off delays.",
+  "related_advisories": [
+    "LVE-2026-0059",
+    "LVE-2026-0060",
+    "LVE-2026-0061"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

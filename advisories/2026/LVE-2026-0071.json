@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0071",
+  "revision": 1,
+  "pin": "LVE-2026-0071@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0071",
+  "json_url": "https://lve.litil.ai/LVE-2026-0071.json",
+  "legacy_aliases": [],
+  "title": "The Sovereign \"Pac-Man\" Single-Limb CAC Redesignation",
+  "historical_tag": "(Argentina $65B Restructuring, 2020)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1034@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Republic of Argentina 2016 Trust Indenture (2014 ICMA Single-Limb Aggregation & Modification Clauses) & 2020 $65B Exchange Invitation Supplements",
+  "proposition": "Built in 2014 to stop Elliott-style holdouts via a 75% single-limb vote across pooled bond series, first-generation ICMA Single-Limb CACs contained a symmetry bug: sovereign issuers could drop dissenting bond series after seeing the votes ('re-designation') to close a sub-75% initial exchange, then sequentially pool those newly issued 100%-friendly bonds with holdout series one by one ('Pac-Man') to force a cramdown despite losing an aggregate 75% vote across the original debt stock.",
+  "mechanics": [
+    "Under Argentina's 2016 New York-law Indenture (tracking ICMA's 2014 Single-Limb CAC), Argentina could modify multiple bond series at once with a single 75% aggregate vote (skipping series-by-series votes) provided all pooled series received 'uniformly applicable' consideration, and the Indenture allowed Argentina to choose which series sat inside the voting pool.",
+    "During Argentina's contentious $65 billion restructuring in spring/summer 2020 (after major creditor committees holding >50% rejected its April 2020 offer), Argentina's counsel unveiled two linked contractual maneuvers: (1) 're-designation' (excluding dissenting series after votes came in so the remaining subset cleared 75% without giving consenting holders a chance to withdraw), and (2) the 'Pac-Man' sequential offer (issuing large new Exchange Bond tranches in Round 1, then pooling those cooperative new holders with an excluded holdout series in Round 2 with a tiny consent sweetener so the combined pool easily topped 75%, repeating series by series).",
+    "Institutional bondholder committees (Ad Hoc, Exchange, and Argentina Creditor Committees) refused to settle until Argentina contractually committed in August 2020 to curb unfettered re-designation and Pac-Man mechanics on its new bonds (terms echoed in Ecuador's August 2020 restructuring and endorsed by the IMF in Policy Paper No. 2020/043)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "sovereign-pacman-single-limb-cac",
+        "mode": "contract",
+        "class_pin": "LVC-1034@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Post-vote series re-designation + sequential 'Pac-Man' re-pooling crams down >25% sovereign blocking coalition",
+        "premise": "Creditor committees holding 45% of a sovereign's 2016-indenture bonds reject an aggressive restructuring offer, leaving total support at 55% (well below the 75% Single-Limb CAC bar).",
+        "source_refs": [
+          "imf-2020-sovereign-cac",
+          "argentina-sec-424b5-2020"
+        ],
+        "record_outcome": "Used as central restructuring leverage in Argentina's 2020 $65B workout; restricted in August 2020 New Bonds via revocation windows and 36-month 75%-floor anti-Pac-Man clauses.",
+        "steps": [
+          {
+            "id": "redesignate-pool-after-vote-tally",
+            "actor": "Sovereign Issuer at Offer Deadline",
+            "clause_gate": "2014 ICMA Single-Limb Pool Designation Clause",
+            "move": "Sees aggregate votes reach only ~55%, unilaterally drops heavily dissenting series from the voting pool ('re-designation'), and tallies >75% inside the cherry-picked consenting subset.",
+            "effect": "Binds and exchanges the subset into ~$30B of new bonds without letting trapped voters withdraw.",
+            "source_refs": [
+              "imf-2020-sovereign-cac",
+              "argentina-sec-424b5-2020"
+            ]
+          },
+          {
+            "id": "launch-sequential-pacman-round",
+            "actor": "Sovereign + Newly Minted Exchange Holders",
+            "clause_gate": "Cross-Series Single-Limb Aggregation + Sweetener",
+            "move": "Pools the ~$30B of newly minted Exchange Bonds (offered a small 50-bps consent fee to vote 100% 'Yes') with one excluded $5B holdout series at a time.",
+            "effect": "$30B 'Yes' vs. $5B 'No' manufactures an 85.7% Single-Limb supermajority, swallowing holdout series sequentially like Pac-Man.",
+            "source_refs": [
+              "imf-2020-sovereign-cac"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 adopts the 2014 75% Single-Limb CAC that introduced the re-designation and Pac-Man vector.",
+                "L2": "L2 grants a 5-day revocation window on Round 1 re-designation without stopping a sovereign that closes a smaller Round 1 pool from launching a Round 2 Pac-Man vote."
+              },
+              "how_stopped": "L3 prohibits aggregating newly issued Exchange Bonds with any previously excluded Series within 36 months unless the initial exchange already achieved 75% consent across all originally designated Series and offers equivalent terms."
+            }
+          },
+          {
+            "id": "swallow-remaining-series-below-75pct",
+            "actor": "Sovereign Debtor Across Sequential Rounds",
+            "clause_gate": "Mandatory Single-Limb Modification Binding Dissenters",
+            "move": "Repeats sequential pooling across remaining excluded series until 100% of the debt stock is forced into the haircut.",
+            "effect": "Nullifies the 25%+ aggregate blocking stake across unpatched 2014-to-2020 sovereign bonds.",
+            "source_refs": [
+              "imf-2020-sovereign-cac"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Creditor Support Required to Force Sovereign Haircut",
+          "before_label": "Intended 2014 Single-Limb Bargain",
+          "after_label": "Re-Designation + 'Pac-Man' Sequence",
+          "closed_label": "Under L2/L3 Post-2020 Anti-Pac-Man Riders",
+          "rows": [
+            {
+              "label": "Initial Whole-Pool Support Needed for Cramdown",
+              "before_text": ">=75.0% across all pooled series",
+              "after_text": "<55% overall (via subset + sequential eating)",
+              "closed_text": ">=75.0% original pool + 5-day revocation right",
+              "polarity": "protected-loss",
+              "before_weight": 75,
+              "after_weight": 45,
+              "closed_weight": 75
+            },
+            {
+              "label": "Effectiveness of a 30% Creditor Blocking Coalition",
+              "before_text": "Blocks modification across pooled debt",
+              "after_text": "Swallowed series-by-series in Round 2+",
+              "closed_text": "Protected for 36 mos unless 75% floor met",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Mechanics documented in IMF Policy Paper No. 2020/043 (Oct. 2020) and Argentina Aug. 2020 Form 424B5.",
+          "source_refs": [
+            "imf-2020-sovereign-cac",
+            "argentina-sec-424b5-2020"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2016-04-22"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2016-04-22"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2020-04-21"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2020-05-25"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Negotiated and restricted in the August 2020 Argentina & Ecuador restructuring indentures before judicial challenge"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2020-08-31"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in 2014-to-2020 vintage sovereign bonds issued before post-2020 anti-gerrymandering riders"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2016-04-22"
+          },
+          "description": "Argentina issued post-holdout New York-law bonds under a 2016 Trust Indenture incorporating first-generation 2014 ICMA Single-Limb CACs.",
+          "source_refs": [
+            "imf-2020-sovereign-cac"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-04-21"
+          },
+          "description": "Argentina's $65B SEC Exchange Invitation reserved broad post-deadline series re-designation rights and raised 'Pac-Man' sequential single-limb aggregation leverage against dissenting committees.",
+          "source_refs": [
+            "imf-2020-sovereign-cac",
+            "argentina-sec-424b5-2020"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-08-31"
+          },
+          "description": "Argentina closed its $65B restructuring (~99% after CACs) only after embedding anti-re-designation revocation rights and sequential anti-Pac-Man minimum thresholds into the 2020 New Bonds (later reflected in IMF/ICMA best practices).",
+          "source_refs": [
+            "imf-2020-sovereign-cac",
+            "argentina-sec-424b5-2020"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Institutional bondholder committees holding >25% blocking stakes across a sovereign's aggregate foreign-law bond stock",
+      "moving_party": "Sovereign debtor gerrymandering Single-Limb voting pools post-vote and chaining sequential exchange rounds",
+      "protection_summary": "ICMA's 75% Single-Limb CAC replaced series-by-series vetoes with an assurance that at least 75% of the pooled creditor body must approve any uniform haircut.",
+      "protection_basis": "2014 ICMA Single-Limb 75% Aggregation & Uniformly Applicable Consideration Clauses.",
+      "holder_exposure": "A sovereign winning only 45% to 55% overall support can carve out consenting series via post-vote re-designation, mint friendly new bonds, and eat remaining blocking series one at a time like Pac-Man.",
+      "mover_optionality": "Reserve unilateral post-deadline pool re-designation in the Exchange Invitation and aggregate newly minted exchange series into subsequent Single-Limb votes.",
+      "who": {
+        "value": "coalition",
+        "detail": "Sovereign issuer plus <75% initial consenting subset whose exchanged bonds vote 100% yes in Round 2.",
+        "source_refs": [
+          "imf-2020-sovereign-cac"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Permitted under unamended 2014-vintage Single-Limb CAC indentures lacking re-designation revocation and sequential-pooling floors.",
+        "source_refs": [
+          "imf-2020-sovereign-cac"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "2014 ICMA Single-Limb text neither froze pool designation prior to voting nor barred pooling newly exchanged bonds with excluded legacy series.",
+        "source_refs": [
+          "imf-2020-sovereign-cac"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in SEC Rule 424(b)(5) Invitation Supplements.",
+        "source_refs": [
+          "argentina-sec-424b5-2020"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once a re-designated Single-Limb threshold clears 75%, dissenting bonds in the pool are mandatorily exchanged.",
+        "source_refs": [
+          "imf-2020-sovereign-cac"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Defeats a >25% aggregate creditor blocking coalition across 2014-2020 vintage sovereign bonds.",
+        "source_refs": [
+          "imf-2020-sovereign-cac"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "The 2014 Single-Limb Collective Action Clause built to stop NML-style holdouts inadvertently enabled post-vote pool gerrymandering ('re-designation') and sequential cramdowns ('Pac-Man') capable of defeating a >25% aggregate creditor blocking stake across 2014-to-2020 sovereign bonds."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "imf-2020-sovereign-cac",
+      "locator": "IMF Policy Paper No. 2020/043, pp. 18-20 · Re-Designation & 'Pac-Man' Mechanics",
+      "text": "In Argentina's 2020 restructuring, creditor groups objected to two potential uses of the 2016 Indenture's single-limb CAC: 're-designation' (excluding non-consenting series after the expiration of the offer to reach 75% among remaining series without allowing consenting holders to withdraw) and the 'Pac-Man' strategy (aggregating newly restructured bonds with previously excluded holdout series in sequential single-limb votes to reach 75% without achieving 75% across the original bond stock). The final August 2020 bond terms restricted both mechanisms.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Just as Incora (LVE-2026-0009) diluted a 66.7% corporate bond vote by printing new notes into the voting class, first-generation 2014 Single-Limb CACs allowed post-vote series exclusion plus sequential re-pooling of exchanged bonds unless locked by 2020-vintage revocation and 36-month aggregate-support floors.",
+    "strongest_counterargument": "Sovereign-debt scholars (e.g., Buchheit and Gulati) noted flexibility in series pooling prevents specialized single-series holdout funds from derailing IMF-backed debt-sustainability workouts when overall participation is near the line.",
+    "response": "Allowing unilateral post-vote pool edits without a withdrawal right and sub-75% sequential Pac-Man cramdowns undermines the core 75% inter-creditor bargain that persuaded investors to surrender series-by-series vetoes in 2014.",
+    "outcome": "mixed",
+    "source_refs": [
+      "imf-2020-sovereign-cac",
+      "argentina-sec-424b5-2020"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "New York & English sovereign-bond indenture practice (2014 ICMA Single-Limb CACs; August 2020 Argentina & Ecuador anti-Pac-Man upgrades).",
+    "reviewed_sources": [
+      {
+        "id": "imf-2020-sovereign-cac",
+        "kind": "staff-report",
+        "title": "The International Architecture for Resolving Sovereign Debt Involving Private-Sector Creditors: Recent Developments, Challenges, and Reform Options",
+        "publisher": "International Monetary Fund",
+        "citation": "IMF Policy Paper No. 2020/043 (Oct. 1, 2020)",
+        "pin_cite": "Box 2 & Annex Analysis of Argentina/Ecuador 2020 Re-Designation & 'Pac-Man' Single-Limb CAC Mechanics and Contractual Fixes",
+        "url": "https://www.imf.org/en/Publications/Policy-Papers/Issues/2020/09/30/The-International-Architecture-for-Resolving-Sovereign-Debt-Involving-Private-Sector-49796",
+        "retrieved_date": "2026-12-28",
+        "version": "IMF Policy Paper (Oct. 2020)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "argentina-sec-424b5-2020",
+        "kind": "filing",
+        "title": "Republic of Argentina Prospectus Supplement (Invitation to Exchange Eligible Foreign-Currency Bonds & Amended 2020 Indenture CAC Safeguards)",
+        "publisher": "SEC EDGAR",
+        "citation": "Registration No. 333-237773, Form 424B5 (Apr. 21, 2020 & Aug. 17, 2020 Supplements)",
+        "pin_cite": "Re-Designation Mechanics & August 2020 Creditor-Negotiated Anti-Pac-Man / 5-Business-Day Revocation Modifications",
+        "url": "https://www.sec.gov/edgar/browse/?CIK=0000914021",
+        "retrieved_date": "2026-12-28",
+        "version": "SEC Form 424B5 Supplements (2020)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Because Argentina and its creditor groups reached a consensual ~$65 billion deal in August 2020 incorporating anti-Pac-Man safeguards into the new bonds, no New York court adjudicated whether an aggressive sub-75% Pac-Man sequence would survive an implied-covenant challenge."
+    ]
+  },
+  "detection_prompt": "In any sovereign bond issued between October 2014 and late 2020, inspect the Single-Limb Modification clause for (1) a 5-business-day holder revocation right upon any post-launch series exclusion, and (2) a 36-month bar on pooling new exchange bonds against excluded series unless the initial offer cleared 75% overall.",
+  "related_advisories": [
+    "LVE-2026-0070",
+    "LVE-2026-0009",
+    "LVE-2026-0017"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

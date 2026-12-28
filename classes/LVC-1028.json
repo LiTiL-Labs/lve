@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1028",
+  "revision": 1,
+  "pin": "LVC-1028@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1028@1",
+  "title": "Preferred-stock charter waterfalls, drag-along appraisal waivers, and surplus-gated redemptions",
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1009@1",
+    "LVC-1022@1"
+  ],
+  "mechanism": "Venture and growth-equity charters pair senior liquidation preferences, management carve-out plans, advance drag-along waivers of DGCL Section 262 appraisal rights, and mandatory redemption clauses limited to 'funds legally available therefor,' letting preferred-controlled boards force zero-common exits while trapping minority preferred holders when accounting surplus falls short of working-capital needs.",
+  "detection_focus": "Compare the Certificate of Incorporation liquidation-preference and redemption sections against Voting Agreement drag-along covenants and management carve-out bonus plans to check common-stock vote floors, appraisal-waiver conditions, and forced-sale remedies upon failed redemptions.",
+  "defeating_conditions": [
+    "Separate disinterested common-stock approval or minimum common-payout floor when merger proceeds fall below aggregate liquidation preferences plus management incentive carve-outs.",
+    "Conditioning any contractual waiver of DGCL Section 262 appraisal rights on an unaffiliated third-party buyer and receipt of minimum per-share floor consideration, paired with an automatic sale-process trigger if mandatory preferred redemption remains unpaid past 180 days."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Disinterested director or common-class approval on underwater preferred sales and third-party drag-along floor",
+      "requirement": "Condition drag-along appraisal waivers on a bona fide unaffiliated third-party sale above a stated common-stock floor and require disinterested approval when common holders receive zero consideration.",
+      "criteria": [
+        "Limits any advance waiver of statutory appraisal rights under DGCL Section 262 to bona fide sales to unaffiliated third parties meeting a minimum per-share common floor.",
+        "Requires separate disinterested common-stock or independent committee approval for any merger where management carve-outs and liquidation preferences reduce common proceeds to zero."
+      ],
+      "rider": "Any advance waiver of statutory appraisal rights under Section 262 applies solely to a bona fide sale to an unaffiliated third party yielding at least the agreed minimum common floor per share, and any sale yielding zero common consideration requires approval by an independent committee or a separate vote of disinterested Common Stockholders.",
+      "residual_risk": "Preferred investors exercising mandatory redemption rights can still be frozen indefinitely when an operating company lacks free cash surplus beyond working-capital reserves."
+    },
+    "L2": {
+      "title": "Automatic escalating dividend and forced-sale process remedy upon unfulfilled preferred redemption",
+      "requirement": "Supplement 'funds legally available' redemption language with escalating coupons, board-control remedies, or a mandatory company-sale process if redemption remains unpaid for 180 days.",
+      "criteria": [
+        "Limits any advance waiver of statutory appraisal rights under DGCL Section 262 to bona fide sales to unaffiliated third parties meeting a minimum per-share common floor.",
+        "Requires separate disinterested common-stock or independent committee approval for any merger where management carve-outs and liquidation preferences reduce common proceeds to zero.",
+        "Triggers cumulative step-up dividends and mandatory surplus-revaluation audits when a scheduled preferred redemption installment goes unpaid.",
+        "Grants redeeming preferred holders the right to initiate a company-wide sale process or elect a board majority if full redemption remains unsatisfied 180 days past maturity."
+      ],
+      "rider": "Any advance waiver of statutory appraisal rights under Section 262 applies solely to a bona fide sale to an unaffiliated third party yielding at least the agreed minimum common floor per share, and any sale yielding zero common consideration requires approval by an independent committee or a separate vote of disinterested Common Stockholders. If any mandatory preferred redemption installment remains unpaid out of funds legally available for more than 180 days, the dividend rate shall step up quarterly and the redeeming Preferred Holders may direct the Board to conduct a company sale process.",
+      "residual_risk": "A majority preferred coalition and board could amend the voting agreement or charter to strip minority floors unless entrenched."
+    },
+    "L3": {
+      "title": "Class-specific amendment lock on appraisal-waiver conditions and redemption fallback remedies",
+      "requirement": "Require separate class consent of affected Common Stockholders for drag-along floor changes and affected Preferred Holders for redemption-remedy waivers.",
+      "criteria": [
+        "Limits any advance waiver of statutory appraisal rights under DGCL Section 262 to bona fide sales to unaffiliated third parties meeting a minimum per-share common floor.",
+        "Requires separate disinterested common-stock or independent committee approval for any merger where management carve-outs and liquidation preferences reduce common proceeds to zero.",
+        "Triggers cumulative step-up dividends and mandatory surplus-revaluation audits when a scheduled preferred redemption installment goes unpaid.",
+        "Grants redeeming preferred holders the right to initiate a company-wide sale process or elect a board majority if full redemption remains unsatisfied 180 days past maturity.",
+        "Bars amending or waiving the appraisal-waiver floor without the affirmative vote of disinterested Common Stockholders.",
+        "Bars deferring or waiving the 180-day failed-redemption sale remedy without each affected series of redeeming Preferred Stock."
+      ],
+      "rider": "Any advance waiver of statutory appraisal rights under Section 262 applies solely to a bona fide sale to an unaffiliated third party yielding at least the agreed minimum common floor per share, and any sale yielding zero common consideration requires approval by an independent committee or a separate vote of disinterested Common Stockholders. If any mandatory preferred redemption installment remains unpaid out of funds legally available for more than 180 days, the dividend rate shall step up quarterly and the redeeming Preferred Holders may direct the Board to conduct a company sale process. No charter or voting-agreement amendment may modify the appraisal-waiver floor without a separate vote of disinterested Common Stockholders or waive the failed-redemption sale remedy without the consent of each affected redeeming Preferred series.",
+      "residual_risk": "Statutory capital-impairment limits under DGCL Section 160 continue to govern cash redemptions prior to a full company sale."
+    }
+  }
+}

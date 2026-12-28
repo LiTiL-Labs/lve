@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0072",
+  "revision": 1,
+  "pin": "LVE-2026-0072@1",
+  "state": "published",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0072",
+  "json_url": "https://lve.litil.ai/LVE-2026-0072.json",
+  "legacy_aliases": [],
+  "title": "The Ford Transit Connect \"Chicken Tax\" Passenger-Seat Shred",
+  "historical_tag": "(Ford Transit Connect, 2009 to 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1035@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "United States Federal Customs & Trade Law",
+  "affected_instrument": "Harmonized Tariff Schedule of the United States (HTSUS) Heading 8703 (2.5% Passenger Vehicles) vs. Heading 8704 (25% Cargo Trucks / 'Chicken Tax') & 19 U.S.C. § 1592",
+  "proposition": "Invoking the century-old customs rule that goods are taxed strictly in their physical condition as imported at the dock, Ford bolted temporary cost-reduced rear seats into ~163,000 Turkish-built Transit Connect vans to clear U.S. Customs at the 2.5% passenger-car tariff rather than the 25% 'Chicken Tax' truck tariff, then unbolted and recycled the rear seats inside the port fence before dealership delivery, an exploit the Federal Circuit overturned and the DOJ penalized for $365 million in March 2024.",
+  "mechanics": [
+    "Since President Lyndon Johnson's 1964 Proclamation 3564 retaliating against European poultry tariffs, imported motor vehicles for the transport of goods (HTSUS Heading 8704) carry a 25% 'Chicken Tax' duty, whereas motor vehicles 'principally designed for the transport of persons' (HTSUS Heading 8703) carry a 2.5% duty (a 10x tariff cliff).",
+    "Under United States v. Citroen (1912), importers may legitimately design products around tariff schedules based on physical condition at import. From 2009 to 2013, Ford ordered Transit Connect cargo vans from its Kocaeli, Turkey plant equipped with a cheap, non-matching rear bench seat (lacking headrests, cargo-bay trim, or rear air vents and never crash-marketed for U.S. passengers), cleared CBP at 2.5% under Heading 8703, and hired a port subcontractor to rip out and shred the rear seats and weld steel plates over the footwells before delivering two-seat commercial cargo vans.",
+    "CBP reclassified the vans at 25%; after the Court of International Trade initially sided with Ford in 2017, the Federal Circuit reversed 3-0 on June 7, 2019 (926 F.3d 741, cert. denied, 140 S. Ct. 2802 (2020)), holding Heading 8703's words 'principally designed for' authorize examining intended post-import commercial use and sham pre-planned stripping, culminating in Ford's $365 million DOJ civil penalty settlement on March 11, 2024."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "ford-chicken-tax-seat-shred",
+        "mode": "authority",
+        "authority_label": "Federal Circuit Ruling in Ford Motor Co. v. United States, 926 F.3d 741 (2019) & 19 U.S.C. § 1592",
+        "original_law_label": "CIT Literal 'At-the-Dock' Physical Inspection",
+        "revised_law_label": "Fed. Cir. 926 F.3d 741 Principal-Design Look-Through",
+        "authority_source_refs": [
+          "ford-fedcir-2019",
+          "doj-ford-365m-2024"
+        ],
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Temporary rear bench seats slash 25% Chicken Tax to 2.5% before port-side shredding triggers $365M DOJ penalty",
+        "premise": "Importing two-seat commercial cargo vans from Turkey triggers a 25% tariff under HTSUS 8704, whereas passenger wagons pay 2.5% under HTSUS 8703.",
+        "source_refs": [
+          "ford-fedcir-2019",
+          "doj-ford-365m-2024"
+        ],
+        "record_outcome": "Federal Circuit reversed CIT 3-0 (926 F.3d 741, cert. denied, 140 S. Ct. 2802); Ford paid $365M DOJ civil penalty settlement on March 11, 2024.",
+        "steps": [
+          {
+            "id": "install-sacrificial-rear-seat",
+            "actor": "Turkish Assembly Plant (2009 to 2013)",
+            "clause_gate": "Citroen 'Condition as Imported' Doctrine",
+            "move": "Bolts a cost-reduced, headrest-free temporary rear seat and rear glass into commercial-spec Transit Connect vans bound for U.S. cargo customers.",
+            "effect": "Presents a five-seat physical interior at the U.S. port of entry.",
+            "source_refs": [
+              "ford-fedcir-2019"
+            ]
+          },
+          {
+            "id": "clear-at-2-5pct-and-shred-seat",
+            "actor": "Importer & Port Upfitter Contractor",
+            "clause_gate": "HTSUS 8703 (2.5%) vs. HTSUS 8704 (25%)",
+            "move": "Clears U.S. Customs at the 2.5% passenger rate, then immediately unbolts and recycles the rear seats at port and covers the anchors before shipping two-seat cargo vans to dealers.",
+            "effect": "Attempts to pocket a 22.5-percentage-point duty reduction while selling 100% pure cargo vans.",
+            "source_refs": [
+              "ford-fedcir-2019",
+              "doj-ford-365m-2024"
+            ],
+            "interception": {
+              "stops_at": "statutory-only",
+              "how_stopped": "The Federal Circuit held 3-0 (926 F.3d 741) that HTSUS 8703's 'principally designed for the transport of persons' test pierces pre-planned post-import seat destruction, classifying the vans at 25% under 8704 and sustaining 19 U.S.C. § 1592 civil penalties.",
+              "source_refs": [
+                "ford-fedcir-2019",
+                "doj-ford-365m-2024"
+              ]
+            }
+          },
+          {
+            "id": "assess-25pct-duty-and-365m-penalty",
+            "actor": "CBP, Federal Circuit & DOJ (2019 to 2024)",
+            "clause_gate": "HTSUS 8704 Reclassification + 19 U.S.C. § 1592",
+            "move": "Reclassifies 2009-2013 imports at the 25% truck rate and collects $365M in civil customs penalties.",
+            "effect": "Forecloses strip-after-customs tariff engineering across U.S. ports.",
+            "source_refs": [
+              "ford-fedcir-2019",
+              "doj-ford-365m-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "U.S. Customs Duty & Penalty Outcome on Imported Cargo Vans",
+          "before_label": "Direct Two-Seat Cargo Import (8704)",
+          "after_label": "Temporary-Seat Import (8703 Claim)",
+          "closed_label": "Fed. Cir. Reclassification + DOJ Settlement",
+          "rows": [
+            {
+              "label": "Effective U.S. Customs Tariff Rate",
+              "before_text": "25.0% ('Chicken Tax' truck duty)",
+              "after_text": "2.5% claimed passenger-car duty",
+              "closed_text": "25.0% back duty + $365M civil penalty",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 100
+            },
+            {
+              "label": "Survival of Post-Entry Stripping Strategy",
+              "before_text": "Not attempted",
+              "after_text": "Won at CIT (2017); used 2009 to 2013",
+              "closed_text": "Reversed 3-0 (926 F.3d 741); cert denied",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 90,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "Based on Ford Motor Co. v. United States, 926 F.3d 741 (Fed. Cir. 2019), and DOJ $365M Settlement (Mar. 11, 2024).",
+          "source_refs": [
+            "ford-fedcir-2019",
+            "doj-ford-365m-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2009"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2009"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2009"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2013-01-30"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2013"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2019-06-07"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2024-03-11"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "year",
+            "value": "2009"
+          },
+          "description": "Ford began importing Turkish-built Transit Connect vans with cost-reduced rear bench seats at 2.5% under HTSUS 8703 and stripping the seats at port into two-seat cargo vans.",
+          "source_refs": [
+            "ford-fedcir-2019",
+            "doj-ford-365m-2024"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-06-07"
+          },
+          "description": "The Federal Circuit reversed CIT 3-0 (926 F.3d 741; cert. denied June 29, 2020, 140 S. Ct. 2802), holding Transit Connects were 'principally designed' for cargo under HTSUS 8704 (25% duty).",
+          "source_refs": [
+            "ford-fedcir-2019"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-03-11"
+          },
+          "description": "DOJ announced Ford paid $365 million to settle civil customs penalties under 19 U.S.C. § 1592 over the 2009-2013 Transit Connect import scheme.",
+          "source_refs": [
+            "doj-ford-365m-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Closed by Amendment",
+  "profiles": [
+    {
+      "protected_party": "U.S. Treasury customs revenue and domestic commercial-van competitors paying full 25% tariff or U.S. manufacturing costs",
+      "moving_party": "Automotive importer installing temporary passenger seats solely to cross the customs boundary at 2.5%",
+      "protection_summary": "HTSUS Heading 8704 imposes a 25% tariff on imported commercial cargo vans.",
+      "protection_basis": "HTSUS Headings 8703 vs. 8704 and 19 U.S.C. § 1592 customs-fraud civil penalties.",
+      "holder_exposure": "Tenfold tariff cliffs (25% vs. 2.5%) tempt importers to bolt sacrificial components onto industrial goods solely for the 48-hour port crossing.",
+      "mover_optionality": "Import cargo vans as 5-seat passenger wagons at 2.5% and strip the rear seats at a port processing center prior to title delivery.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Engineered across importer factory specs and port-side upfitter contractors.",
+        "source_refs": [
+          "ford-fedcir-2019"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Foreclosed by Federal Circuit holding that 'principally designed for' looks past sham transitory features stripped before retail sale.",
+        "source_refs": [
+          "ford-fedcir-2019",
+          "doj-ford-365m-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "ambiguity",
+        "detail": "Collision between Citroen's 'condition as imported' doctrine and Heading 8703's inherent-use phrase 'principally designed for.'",
+        "source_refs": [
+          "ford-fedcir-2019"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Declared on CBP Entry Form 7501 under Heading 8703 (without highlighting immediate seat destruction).",
+        "source_refs": [
+          "doj-ford-365m-2024"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Retroactive 25% duty assessment plus $365M DOJ civil penalty settlement.",
+        "source_refs": [
+          "ford-fedcir-2019",
+          "doj-ford-365m-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Shaved 22.5 percentage points off import duties across four model years before back-duty + $365M clawback.",
+        "source_refs": [
+          "doj-ford-365m-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Bolting sacrificial rear seats into Turkish cargo vans to pay a 2.5% passenger-car tariff instead of the 25% Chicken Tax and shredding the seats inside the port failed 3-0 in the Federal Circuit (926 F.3d 741) and cost Ford a $365 million DOJ penalty."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ford-fedcir-2019",
+      "locator": "926 F.3d at 750, 753-54 · Inherent Use & Post-Import Stripping",
+      "text": "Heading 8703 is an eo nomine provision that inherently suggests a type of use, 'principally designed for the transport of persons.'... The post-importation stripping of the rear seats, which was pre-planned and executed on every cargo-ordered vehicle prior to customer delivery, is relevant evidence confirming that the second-row seats were never intended to transport persons.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "principally designed for the transport of persons",
+        "post-importation stripping of the rear seats"
+      ],
+      "highlight_role": "patch"
+    }
+  ],
+  "interpretation": {
+    "position": "While importers may genuinely engineer retail products into lower tariff brackets, installing sacrificial components slated for 100% destruction between the customs booth and the dealership fails principal-design headings and triggers nine-figure 19 U.S.C. § 1592 penalties.",
+    "strongest_counterargument": "Ford and the Court of International Trade relied on Merritt v. Welsh (1881) and Citroen (1912), arguing bright-line inspection of physical seats bolted to the floor at the moment of entry prevents subjective customs inquiries into a buyer's future plans.",
+    "response": "The Federal Circuit drew a crisp line: when a tariff heading asks what a machine is 'principally designed for,' cheap unpadded seats lacking headrests and pre-scheduled for port-side shredding prove the vehicle was designed for cargo all along.",
+    "outcome": "rejected",
+    "source_refs": [
+      "ford-fedcir-2019",
+      "doj-ford-365m-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal customs and international trade law (HTSUS 8703/8704; 2019 Fed. Cir. opinion; Mar. 11, 2024 DOJ settlement).",
+    "reviewed_sources": [
+      {
+        "id": "ford-fedcir-2019",
+        "kind": "opinion",
+        "title": "Ford Motor Company v. United States",
+        "publisher": "U.S. Court of Appeals for the Federal Circuit",
+        "citation": "926 F.3d 741 (Fed. Cir. June 7, 2019), cert. denied, 140 S. Ct. 2802 (2020)",
+        "pin_cite": "Reversal of CIT & Holding That Heading 8703 'Principally Designed For' Examines Pre-Planned Post-Import Seat Stripping",
+        "url": "https://www.courtlistener.com/opinion/4627316/ford-motor-company-v-united-states/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (June 7, 2019)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "doj-ford-365m-2024",
+        "kind": "staff-report",
+        "title": "Ford Motor Company Agrees to Pay $365M to Settle Customs Civil Penalty Claims Relating to Misclassified and Under-Valued Vehicles",
+        "publisher": "U.S. Department of Justice, Office of Public Affairs",
+        "citation": "DOJ Press Release No. 24-275 (Mar. 11, 2024)",
+        "pin_cite": "$365 Million Settlement Under 19 U.S.C. § 1592 for 2009-2013 Transit Connect Rear-Seat Tariff Scheme",
+        "url": "https://www.justice.gov/opa/pr/ford-motor-company-agrees-pay-365m-settle-customs-civil-penalty-claims-relating",
+        "retrieved_date": "2026-12-28",
+        "version": "DOJ Official Release (Mar. 11, 2024)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Lawful tariff engineering where imported design features remain permanently part of the retail product sold to consumers (such as Subaru's 1978-1987 BRAT welded truck-bed jump seats or Converse's retail felt outsoles) remains distinct from transitory features stripped prior to delivery."
+    ]
+  },
+  "detection_prompt": "In any supply-chain tariff-engineering review, verify two bright lines: (1) whether the target HTSUS heading contains 'principally designed for' or principal-use language, and (2) whether 100% of the tariff-qualifying feature remains intact through retail consumer sale.",
+  "related_advisories": [
+    "LVE-2026-0073",
+    "LVE-2026-0074",
+    "LVE-2026-0021"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

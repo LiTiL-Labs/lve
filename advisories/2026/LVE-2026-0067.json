@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0067",
+  "revision": 1,
+  "pin": "LVE-2026-0067@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0067",
+  "json_url": "https://lve.litil.ai/LVE-2026-0067.json",
+  "legacy_aliases": [],
+  "title": "The Neiman Marcus \"MyTheresa\" Unrestricted-Subsidiary Dividend Strip",
+  "historical_tag": "(Neiman Marcus / MyTheresa, 2018 to 2020)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1001@1",
+    "LVC-1032@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York & United States Federal Bankruptcy Law",
+  "affected_instrument": "Neiman Marcus Group 2013 Cash Pay / PIK Toggle Notes Indentures & Term Loan Credit Agreement (March 2017 Designation & Sept. 2018 MyTheresa Sponsor Dividend)",
+  "proposition": "Unlike J.Crew (which kept dropped IP inside a borrower-owned subsidiary to refinance debt), Neiman Marcus's PE sponsors designated crown-jewel luxury e-commerce unit MyTheresa (~$1B IPO value) as an Unrestricted Subsidiary in 2017 and dividended 100% of its equity straight up to the sponsor parent holdco in 2018 completely past ~$5 billion of insolvent debt, triggering a Chapter 11 fraudulent-transfer settlement returning 140 million MYT Series B Preferred shares + $10 million cash to unsecured creditors.",
+  "mechanics": [
+    "In March 2017, while carrying ~$4.8 billion of leveraged buyout debt trading at deep distress discounts, Neiman Marcus used investment-basket capacity under its 2013 Indentures and Credit Agreement to designate rapidly growing Munich luxury e-commerce subsidiary MyTheresa as an Unrestricted Subsidiary.",
+    "In September 2018, Neiman distributed 100% of MyTheresa's equity out of the restricted group entirely via a tax-free spin/dividend up to ultimate PE sponsor parent Neiman Marcus Group, Inc. (controlled by Ares Management and CPPIB), removing ~$1 billion of equity value from creditor reach altogether (then locking in majority bondholder releases in a June 2019 out-of-court exchange).",
+    "After Neiman filed Chapter 11 in May 2020 (Case No. 20-32519, Bankr. S.D. Tex.) and independent restructuring manager Scott Vogel alongside court-appointed Examiner involvement flagged colorable constructive and intentional fraudulent-transfer claims against the sponsors, Ares and CPPIB surrendered 140,000,000 shares of MYT Holding Co. Series B Preferred Stock (10% coupon, $140M initial liquidation face prior to MyTheresa's $2.2B NYSE IPO) plus $10 million cash to the Liquidating GUC Trust to obtain plan releases."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "neiman-mytheresa-dividend-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1001@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Unrestricted-Sub designation + upstream sponsor dividend extracts ~$1B MyTheresa unit past $5B debt",
+        "premise": "Heavily indebted retailer (~$4.8B debt) owns fast-growing luxury e-commerce unit MyTheresa inside its restricted group.",
+        "source_refs": [
+          "neiman-confirmation-2020",
+          "neiman-guc-settlement-2020"
+        ],
+        "record_outcome": "Sponsors kept MyTheresa common equity (taken public at $2.2B in Jan. 2021) after contributing 140M MYT Series B Preferred shares + $10M cash to settle Chapter 11 clawback claims.",
+        "steps": [
+          {
+            "id": "designate-mytheresa-unrestricted",
+            "actor": "Neiman Marcus Board (Mar. 2017)",
+            "clause_gate": "2013 Indenture / Loan Investment Baskets",
+            "move": "Designates luxury e-commerce subsidiary MyTheresa as an Unrestricted Subsidiary using early carrying-value basket capacity.",
+            "effect": "Releases MyTheresa from guarantees and negative covenants while still owned by the borrower.",
+            "source_refs": [
+              "neiman-confirmation-2020"
+            ]
+          },
+          {
+            "id": "dividend-equity-upstream-to-sponsors",
+            "actor": "Borrower -> Non-Debtor Sponsor HoldCo (Sept. 2018)",
+            "clause_gate": "Restricted Payment Distribution Baskets",
+            "move": "Distributes 100% of MyTheresa equity upstream as an in-kind dividend to sponsor-owned parent holdco completely outside the ~$5B debtor group.",
+            "effect": "Removes all MyTheresa equity value from Neiman's eventual May 2020 Chapter 11 estate.",
+            "source_refs": [
+              "neiman-confirmation-2020",
+              "neiman-guc-settlement-2020"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 bars transfers of Material IP rather than equity of a non-IP e-commerce operating subsidiary.",
+                "L2": "L2 blocks IP conduit pass-throughs without prohibiting all Material Asset designations and upstream equity dividends."
+              },
+              "how_stopped": "L3 extends the transfer and unrestricted-designation ban to all Material Assets (including operating subsidiaries) and bars upstream in-kind subsidiary equity distributions without each affected lender's consent."
+            }
+          },
+          {
+            "id": "settle-ch11-clawback-keep-ipo-upside",
+            "actor": "Sponsors & Disinterested Manager (Sept. 2020)",
+            "clause_gate": "11 U.S.C. § 548 Settlement & Jan. 2021 IPO",
+            "move": "Contributes 140M MYT Series B Preferred shares ($140M face) + $10M cash to the GUC Trust for Chapter 11 releases, then takes MyTheresa public at $2.2B four months later.",
+            "effect": "Creditors recover partial preferred paper while sponsors keep hundreds of millions in common IPO value.",
+            "source_refs": [
+              "neiman-confirmation-2020",
+              "neiman-guc-settlement-2020"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Creditor Recourse to MyTheresa ($2.2B Jan. 2021 IPO Valuation)",
+          "before_label": "Inside Restricted Guarantor Group",
+          "after_label": "Post-2018 Upstream Sponsor Dividend",
+          "closed_label": "Under L3 All-Material-Asset & Dividend Lock",
+          "rows": [
+            {
+              "label": "Estate / Creditor Claim on MyTheresa Value",
+              "before_text": "100% enterprise value backs ~$5B debt",
+              "after_text": "$0 pre-petition; $140M MYT Pref + $10M settled",
+              "closed_text": "100% retained inside guarantor perimeter",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 18,
+              "closed_weight": 100
+            },
+            {
+              "label": "Sponsor Unencumbered Common Equity Retained",
+              "before_text": "Wiped out behind ~$5B senior/unsecured debt",
+              "after_text": "100% of MYT common equity into $2.2B IPO",
+              "closed_text": "Subordinated behind full creditor recovery",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 85,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "Settlement terms from In re Neiman Marcus Group LTD LLC, Case No. 20-32519, Dkt. 1795 (Bankr. S.D. Tex. Sept. 4, 2020).",
+          "source_refs": [
+            "neiman-confirmation-2020",
+            "neiman-guc-settlement-2020"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2013-10-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2013-10-21"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2018-09-18"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2017-03-14"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2018-12-10"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2020-09-04"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in indentures and loans permitting in-kind equity dividends of unrestricted subsidiaries while balance-sheet solvency is contested"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-03-14"
+          },
+          "description": "Neiman Marcus disclosed designating luxury e-commerce subsidiary MyTheresa as an Unrestricted Subsidiary under its 2013 debt agreements.",
+          "source_refs": [
+            "neiman-confirmation-2020"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-09-18"
+          },
+          "description": "Neiman distributed 100% of MyTheresa equity upstream as a dividend to sponsor-controlled parent Neiman Marcus Group, Inc., outside the ~$5B debtor group.",
+          "source_refs": [
+            "neiman-confirmation-2020",
+            "neiman-guc-settlement-2020"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-09-04"
+          },
+          "description": "Bankr. S.D. Tex. confirmed Neiman's Chapter 11 plan incorporating the Disinterested Manager fraudulent-transfer settlement transferring 140M MYT Series B Preferred shares + $10M cash to unsecured creditors.",
+          "source_refs": [
+            "neiman-confirmation-2020",
+            "neiman-guc-settlement-2020"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Senior lenders and unsecured bondholders (~$5B debt) relying on high-growth e-commerce equity value inside the enterprise",
+      "moving_party": "Private-equity sponsors (Ares / CPPIB) extracting an unencumbered ~$1B growth subsidiary above the debtor group before Chapter 11",
+      "protection_summary": "Restricted Payment covenants and fraudulent-transfer law bar insolvent borrowers from dividending crown-jewel subsidiaries to equity sponsors for $0.",
+      "protection_basis": "Indenture Restricted Payment baskets and 11 U.S.C. §§ 544 / 548 fraudulent-conveyance clawback.",
+      "holder_exposure": "Once an asset is designated Unrestricted at a low carrying valuation, distributing its shares upstream leaves debtor creditors with $0 claim on its multi-billion-dollar IPO unless clawed back in bankruptcy.",
+      "mover_optionality": "Designate a fast-growing unit Unrestricted early at low book/appraisal value, dividend 100% of its shares to the sponsor holdco, and settle residual clawback claims in Chapter 11 for preferred paper while keeping 100% of common IPO upside.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executed unilaterally by sponsor-controlled borrower board under investment and dividend baskets.",
+        "source_refs": [
+          "neiman-confirmation-2020"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Used builder/general Restricted Payment baskets without a pro forma solvency test on upstream equity spins.",
+        "source_refs": [
+          "neiman-confirmation-2020"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Chained Unrestricted Subsidiary designation baskets with Restricted Payment distribution capacity.",
+        "source_refs": [
+          "neiman-confirmation-2020"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed after execution in SEC Form 10-K / 8-K filings.",
+        "source_refs": [
+          "neiman-confirmation-2020"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Settled in Chapter 11 for 140M MYT Series B Preferred shares + $10M cash while sponsors retained MYT common equity into its $2.2B Jan. 2021 IPO.",
+        "source_refs": [
+          "neiman-guc-settlement-2020"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Stripped ~$1B+ MyTheresa common equity completely out of the bankrupt Neiman estate.",
+        "source_refs": [
+          "neiman-confirmation-2020",
+          "neiman-guc-settlement-2020"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Chaining an early Unrestricted-Subsidiary designation with an upstream sponsor dividend let Neiman Marcus's PE owners extract MyTheresa completely past $5 billion of debt and keep its $2.2 billion IPO common equity after settling Chapter 11 clawback claims for $140 million in preferred stock."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "neiman-guc-settlement-2020",
+      "locator": "Case No. 20-32519, Third Amended Plan / Disclosure Statement · Sponsor MYT Settlement",
+      "text": "To resolve the Estates' investigation and potential fraudulent transfer claims arising from the March 2017 designation of MyTheresa as an Unrestricted Subsidiary and the September 2018 distribution of MyTheresa to non-debtor Parent, the Sponsors agreed to contribute 140,000,000 shares of MYT Holding Co. Series B Preferred Stock (carrying a $1.00 initial liquidation preference and 10% cumulative dividend) plus $10,000,000 in cash for distribution to General Unsecured Creditors.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Even when indenture Restricted Payment baskets technically permit dividending an Unrestricted Subsidiary upstream to a sponsor, doing so while the operating debtor carries $5 billion of distressed debt triggers Chapter 11 fraudulent-transfer leverage; even so, the sponsors retained hundreds of millions in net common IPO upside after settling.",
+    "strongest_counterargument": "The sponsors argued Neiman complied strictly with every 2013 basket, remained current on interest for 19 months after the 2018 spin until COVID-19 shuttered department stores in 2020, and obtained >90% creditor consent in its June 2019 debt exchange.",
+    "response": "The Disinterested Manager and UCC concluded estate fraudulent-transfer claims carried substantial litigation value notwithstanding basket compliance, extracting $150M+ in nominal settlement value before confirmation.",
+    "outcome": "mixed",
+    "source_refs": [
+      "neiman-confirmation-2020",
+      "neiman-guc-settlement-2020"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "New York debt covenant law & U.S. Chapter 11 fraudulent-transfer law (2017-2018 MyTheresa transfer; Sept. 4, 2020 SDTX confirmation).",
+    "reviewed_sources": [
+      {
+        "id": "neiman-confirmation-2020",
+        "kind": "opinion",
+        "title": "In re Neiman Marcus Group LTD LLC, Order Confirming Debtors' Third Amended Joint Plan of Reorganization",
+        "publisher": "U.S. Bankruptcy Court for the Southern District of Texas",
+        "citation": "Case No. 20-32519 (DRJ), Docket No. 1795 (Bankr. S.D. Tex. Sept. 4, 2020)",
+        "pin_cite": "Approval of MyTheresa Estate Fraudulent-Transfer Settlement & Plan Releases",
+        "url": "https://cases.stretto.com/public/X067/10260/PLEADINGS/1026009042080000000159.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Confirmation Order (Sept. 4, 2020)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "neiman-guc-settlement-2020",
+        "kind": "filing",
+        "title": "Disclosure Statement & Disinterested Manager MyTheresa Settlement Summary (140M MYT Series B Preferred + $10M Cash)",
+        "publisher": "U.S. Bankruptcy Court for the Southern District of Texas (Stretto Docket)",
+        "citation": "Case No. 20-32519, Docket No. 1390 (July 30, 2020)",
+        "pin_cite": "Terms of Sponsor Contribution of 140,000,000 MYT Series B Preferred Shares & $10M Cash to Liquidating GUC Trust",
+        "url": "https://cases.stretto.com/neimanmarcus",
+        "retrieved_date": "2026-12-28",
+        "version": "Third Amended Disclosure Statement (July 30, 2020)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Activist fund Marble Ridge Capital's pre-bankruptcy state lawsuit was dismissed on indenture standing/no-action grounds, and Marble Ridge's founder later pleaded guilty to wire fraud over unrelated UCC-committee trading misconduct during the bankruptcy."
+    ]
+  },
+  "detection_prompt": "Check both halves of a 'dividend strip': (1) whether Unrestricted-Subsidiary designations test fair market value at an independent appraisal floor, and (2) whether Restricted Payment baskets bar in-kind distributions of subsidiary equity to parent sponsors altogether.",
+  "related_advisories": [
+    "LVE-2026-0006",
+    "LVE-2026-0022",
+    "LVE-2026-0038"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

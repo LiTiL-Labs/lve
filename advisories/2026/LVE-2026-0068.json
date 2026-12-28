@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0068",
+  "revision": 1,
+  "pin": "LVE-2026-0068@1",
+  "state": "published",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0068",
+  "json_url": "https://lve.litil.ai/LVE-2026-0068.json",
+  "legacy_aliases": [],
+  "title": "\"Snap Removal\" Before Forum-Defendant Service",
+  "historical_tag": "(28 U.S.C. § 1441(b)(2), 2018 to 2026)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1033@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "United States Federal Civil Procedure",
+  "affected_instrument": "28 U.S.C. § 1441(b)(2) Forum-Defendant Rule ('any of the parties in interest properly joined and served as defendants is a citizen of the State')",
+  "proposition": "Congress added the words 'properly joined and served' to 28 U.S.C. § 1441(b)(2) in 1948 to stop plaintiffs from naming a sham home-state defendant they never intended to serve; in the electronic-docket era, home-state corporate defendants run automated court-scraping alerts and remove state lawsuits to federal court in the minutes between e-filing and physical process-server delivery, defeating the forum-defendant bar under the Second, Third, and Fifth Circuits' literal text reading.",
+  "mechanics": [
+    "Under 28 U.S.C. § 1441(b)(2), an out-of-state plaintiff suing a company in that company's own home-state court (e.g., suing a Delaware corporation in Delaware state court or a New Jersey pharma company in NJ state court) is supposed to stay in state court because a home-state defendant faces zero out-of-state bias: removal is barred if any defendant 'properly joined and served' is a forum citizen.",
+    "Modern state-court e-filing portals publish new complaints online minutes or hours before the clerk issues a stamped summons or a human process server can physically hand papers to CT Corporation. Defense firms deploy automated docket-monitoring bots that download the complaint immediately and e-file a federal Notice of Removal before service occurs.",
+    "In Encompass Ins. Co. v. Stone Mansion Restaurant (902 F.3d 147 (3d Cir. 2018)), Gibbons v. Bristol-Myers Squibb Co. (919 F.3d 699 (2d Cir. 2019)), and Texas Brine Co. v. AAA (955 F.3d 482 (5th Cir. 2020)), all three federal appellate courts enforced the plain literal words 'and served,' upholding snap removal because reading out 'and served' is not 'absurd' enough to override unambiguous statutory text (whereas the Eleventh Circuit and several district courts in other circuits curb extreme pre-service gamesmanship)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "snap-removal-1441b2-window",
+        "mode": "authority",
+        "authority_label": "Proposed Statutory Removal Reform Amending 28 U.S.C. § 1441(b)(2)",
+        "original_law_label": "Current 28 U.S.C. § 1441(b)(2) ('Joined and Served')",
+        "revised_law_label": "Post-Service Lookback Statutory Text",
+        "authority_source_refs": [
+          "usc-1441b2-statute",
+          "encompass-3dcir-2018",
+          "gibbons-2dcir-2019"
+        ],
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Docket-monitoring bot removes home-state suit in the 20-minute e-filing gap before clerk summons service",
+        "premise": "Out-of-state plaintiff e-files a complete-diversity complaint in Delaware Superior Court against a Delaware-incorporated defendant.",
+        "source_refs": [
+          "usc-1441b2-statute",
+          "encompass-3dcir-2018",
+          "gibbons-2dcir-2019"
+        ],
+        "record_outcome": "Upheld across the 2d, 3d, and 5th Circuits (Gibbons, 919 F.3d 699; Encompass, 902 F.3d 147; Texas Brine, 955 F.3d 482); pending congressional bills propose deleting the pre-service gap.",
+        "steps": [
+          {
+            "id": "plaintiff-efiles-state-complaint",
+            "actor": "Out-of-State Plaintiff (T = 0:00)",
+            "clause_gate": "Mandatory State-Court E-Filing Portal",
+            "move": "Uploads complaint naming a home-state corporate defendant and waits for clerk summons issuance before physical registered-agent service can occur.",
+            "effect": "Complaint becomes publicly visible online while 0 defendants are 'served.'",
+            "source_refs": [
+              "gibbons-2dcir-2019"
+            ]
+          },
+          {
+            "id": "bot-files-pre-service-removal",
+            "actor": "Home-State Defendant Docket Alert (T = 0:18)",
+            "clause_gate": "28 U.S.C. § 1441(b)(2) 'Properly Joined and Served'",
+            "move": "Downloads the unserved complaint and e-files a federal Notice of Removal + state notice before the process server reaches CT Corporation.",
+            "effect": "Divests the state court of jurisdiction under 28 U.S.C. § 1446(d) at a timestamp when zero forum defendants were 'served.'",
+            "source_refs": [
+              "usc-1441b2-statute",
+              "encompass-3dcir-2018",
+              "gibbons-2dcir-2019"
+            ],
+            "interception": {
+              "stops_at": "statutory-only",
+              "how_stopped": "Amending 28 U.S.C. § 1441(b)(2) (such as the Removal Jurisdiction Clarification Act) bars removal whenever any properly joined defendant is a forum citizen served within the Rule 4 statutory window, regardless of whether removal preceded service.",
+              "source_refs": [
+                "usc-1441b2-statute"
+              ]
+            }
+          },
+          {
+            "id": "federal-court-denies-remand",
+            "actor": "Federal District & Appellate Courts (2d/3d/5th Cir.)",
+            "clause_gate": "Plain-Text Statutory Enforcement",
+            "move": "Denies plaintiff's motion to remand because at the moment of removal no forum defendant had been both 'joined and served.'",
+            "effect": "Locks home-state defendant safely inside federal diversity / MDL court.",
+            "source_refs": [
+              "encompass-3dcir-2018",
+              "gibbons-2dcir-2019"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Forum-Defendant Bar Effectiveness (NY, DE, NJ, PA, TX)",
+          "before_label": "1948 Paper-Filing Design",
+          "after_label": "E-Filing + Docket-Scraper Snap Removal",
+          "closed_label": "Under Amended § 1441(b)(2) Service Lookback",
+          "rows": [
+            {
+              "label": "Plaintiff State-Court Choice vs. Home Defendant",
+              "before_text": "Protected on every served forum defendant",
+              "after_text": "Bypassed in minutes before summons issues",
+              "closed_text": "Remanded once forum defendant is timely served",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 100
+            },
+            {
+              "label": "Home-State Defendant Access to Federal Court",
+              "before_text": "Barred by § 1441(b)(2)",
+              "after_text": "Routine across 2d, 3d, and 5th Circuits",
+              "closed_text": "Limited to unserved sham forum joinders",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 95,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Based on Encompass Ins. Co. v. Stone Mansion, 902 F.3d 147 (3d Cir. 2018), and Gibbons v. BMS, 919 F.3d 699 (2d Cir. 2019).",
+          "source_refs": [
+            "usc-1441b2-statute",
+            "encompass-3dcir-2018",
+            "gibbons-2dcir-2019"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1948-06-25"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "1948-09-01"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2007"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-08-22"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2017-01-20"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2020-04-07"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open nationwide in the 2d, 3d, and 5th Circuits pending congressional amendment of 28 U.S.C. § 1441(b)(2)"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "1948-06-25"
+          },
+          "description": "Congress enacted 28 U.S.C. § 1441(b) inserting the words 'properly joined and served' in the pre-electronic paper-filing era.",
+          "source_refs": [
+            "usc-1441b2-statute"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-08-22"
+          },
+          "description": "The Third Circuit (Encompass, 902 F.3d 147) upheld pre-service snap removal by a solo home-state defendant under the plain text of § 1441(b)(2).",
+          "source_refs": [
+            "encompass-3dcir-2018"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-03-26"
+          },
+          "description": "The Second Circuit (Gibbons v. Bristol-Myers Squibb, 919 F.3d 699) upheld pre-service snap removal in mass product-liability suits filed against BMS and Pfizer in Delaware state court, followed by the Fifth Circuit in Texas Brine (955 F.3d 482, Apr. 7, 2020).",
+          "source_refs": [
+            "gibbons-2dcir-2019"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Out-of-state plaintiffs exercising their statutory right to sue a corporate defendant in its own home-state court",
+      "moving_party": "Home-state corporate defendants running real-time state-docket monitors to remove into federal MDL / diversity court",
+      "protection_summary": "28 U.S.C. § 1441(b)(2) preserves plaintiff's state-court forum choice whenever the defendant is sued at home.",
+      "protection_basis": "28 U.S.C. § 1441(b)(2) forum-defendant rule.",
+      "holder_exposure": "Where state courts require e-filing and clerk summons review before physical service is legally possible, plaintiffs have 0 minutes to beat an automated federal removal script.",
+      "mover_optionality": "Monitor state dockets continuously and file a federal Notice of Removal in the gap between complaint upload and physical registered-agent service.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Filed unilaterally by defense counsel upon electronic docket alert.",
+        "source_refs": [
+          "encompass-3dcir-2018",
+          "gibbons-2dcir-2019"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Open whenever complete diversity exists and zero forum defendants have been physically served yet.",
+        "source_refs": [
+          "usc-1441b2-statute",
+          "gibbons-2dcir-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Plain statutory requirement 'properly joined and served' in 28 U.S.C. § 1441(b)(2).",
+        "source_refs": [
+          "usc-1441b2-statute"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Notice of removal served and filed under 28 U.S.C. § 1446(d).",
+        "source_refs": [
+          "usc-1441b2-statute"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Upheld across the 2d, 3d, and 5th Circuits (covering NY, DE, NJ, PA, TX).",
+        "source_refs": [
+          "encompass-3dcir-2018",
+          "gibbons-2dcir-2019"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Nullifies the forum-defendant bar across major commercial and mass-tort jurisdictions.",
+        "source_refs": [
+          "gibbons-2dcir-2019"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Automated electronic docket monitoring turned 1948 anti-fraud language ('properly joined and served') in 28 U.S.C. Section 1441(b)(2) into a literal race-to-the-server that lets Delaware, New York, New Jersey, and Texas defendants remove home-state lawsuits before a process server can knock on the door."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "usc-1441b2-statute",
+      "locator": "28 U.S.C. § 1441(b)(2) · Forum-Defendant Rule",
+      "text": "(2) A civil action otherwise removable solely on the basis of the jurisdiction under section 1332(a) of this title may not be removed if any of the parties in interest properly joined and served as defendants is a citizen of the State in which such action is brought.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "properly joined and served"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Because 28 U.S.C. § 1441(b)(2) unambiguously conditions the removal bar on a forum defendant being both 'properly joined and served,' textualist appellate courts refuse to rewrite the statute for the e-filing era, leaving closure strictly to Congress.",
+    "strongest_counterargument": "Plaintiffs argue Congress never imagined defendants reading unserved complaints off web portals minutes after upload, making pre-service removal by a sole home-state defendant a technological absurdity defeating the entire forum-defendant rule.",
+    "response": "The Second, Third, and Fifth Circuits all acknowledged the technological anomaly while holding that an odd modern consequence of clear 1948 text falls well short of the narrow constitutional/textual 'absurdity' threshold required for judges to delete 'and served' from the U.S. Code.",
+    "outcome": "upheld",
+    "source_refs": [
+      "usc-1441b2-statute",
+      "encompass-3dcir-2018",
+      "gibbons-2dcir-2019"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal diversity-jurisdiction civil procedure (28 U.S.C. § 1441(b)(2); upheld in 2d, 3d & 5th Circuits; split district precedent in 1st, 7th, 9th & 11th Circuits).",
+    "reviewed_sources": [
+      {
+        "id": "usc-1441b2-statute",
+        "kind": "statute",
+        "title": "28 U.S.C. § 1441(b)(2) (Removal Based on Diversity of Citizenship)",
+        "publisher": "United States Code",
+        "citation": "28 U.S.C. § 1441(b)(2)",
+        "pin_cite": "Statutory Forum-Defendant Bar Triggered Only When Forum Defendant Is 'Properly Joined and Served'",
+        "url": "https://www.law.cornell.edu/uscode/text/28/1441",
+        "retrieved_date": "2026-12-28",
+        "version": "28 U.S.C. § 1441(b)(2)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "encompass-3dcir-2018",
+        "kind": "opinion",
+        "title": "Encompass Insurance Co. v. Stone Mansion Restaurant Inc.",
+        "publisher": "U.S. Court of Appeals for the Third Circuit",
+        "citation": "902 F.3d 147 (3d Cir. Aug. 22, 2018)",
+        "pin_cite": "Appellate Validation of Solo Home-State Defendant Pre-Service Snap Removal Under Plain Statutory Text",
+        "url": "https://www2.ca3.uscourts.gov/opinarch/171479p.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Aug. 22, 2018)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "gibbons-2dcir-2019",
+        "kind": "opinion",
+        "title": "Gibbons v. Bristol-Myers Squibb Co.",
+        "publisher": "U.S. Court of Appeals for the Second Circuit",
+        "citation": "919 F.3d 699 (2d Cir. Mar. 26, 2019)",
+        "pin_cite": "Affirmance of Pre-Service Snap Removal of Delaware State Suits Against Delaware-Incorporated Defendants",
+        "url": "https://www.courtlistener.com/opinion/8443941/gibbons-v-bristol-myers-squibb-co/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Mar. 26, 2019)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Snap removal applies only where complete diversity of citizenship under 28 U.S.C. § 1332(a) already exists between every plaintiff and every named defendant; naming a non-diverse co-defendant defeats diversity subject-matter jurisdiction regardless of service."
+    ]
+  },
+  "detection_prompt": "In complete-diversity state suits against Delaware, New York, New Jersey, Pennsylvania, or Texas corporate citizens, check whether state rules allow simultaneous summons issuance / personal agent service at the instant of filing; otherwise expect automated snap removal unless Congress amends § 1441(b)(2).",
+  "related_advisories": [
+    "LVE-2026-0069",
+    "LVE-2026-0020",
+    "LVE-2026-0001"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

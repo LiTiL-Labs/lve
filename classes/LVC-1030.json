@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1030",
+  "revision": 1,
+  "pin": "LVC-1030@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1030@1",
+  "title": "Derivative decoupling of voting power, economic exposure, and record ownership",
+  "domains": [
+    "Securities & Derivatives",
+    "Corporate Governance"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1025@1",
+    "LVC-1026@1"
+  ],
+  "mechanism": "Market participants separate voting rights, economic exposure, and statutory 'holder of record' counts using cash-settled total-return swaps (accumulating stealth stakes while prime brokers hold physical hedge shares), hedged equity swaps ('empty voting' with zero net economic risk), pre-2023 zero-cooling-off Rule 10b5-1 plans, or single-nominee SPVs counted as one record holder under Exchange Act Section 12(g) and Rule 12g5-1.",
+  "detection_focus": "Check rights plans, charter ownership caps, and proxy rules for synthetic derivative aggregation; verify whether voting power is tested net of short/swap hedges; confirm Rule 10b5-1 cooling-off compliance; and check Rule 12g5-1 anti-evasion look-through exposure on multi-investor feeder SPVs.",
+  "defeating_conditions": [
+    "Aggregating cash-settled total-return swaps and synthetic long derivatives alongside physical shares in ownership thresholds and Schedule 13D Item 6 disclosures.",
+    "Disregarding or sterilizing empty votes where the record holder has hedged away net economic exposure, enforcing 90-to-120-day Rule 10b5-1 cooling-off periods, and looking through single-issuer feeder SPVs formed to evade Section 12(g) registration."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Synthetic derivative aggregation and mandatory cooling-off disclosure",
+      "requirement": "Count cash-settled equity swaps toward ownership thresholds, disclose synthetic positions within five business days, and enforce mandatory Rule 10b5-1 cooling-off periods.",
+      "criteria": [
+        "Counts notional shares referenced by cash-settled total-return swaps and security-based swaps toward ownership reporting and poison-pill thresholds.",
+        "Enforces a mandatory 90-to-120-day cooling-off period and single-plan restriction on officer and director Rule 10b5-1 trading plans."
+      ],
+      "rider": "Beneficial ownership and threshold calculations shall include all notional shares referenced by cash-settled total-return swaps or synthetic equity derivatives, and any insider trading plan must observe a minimum 90-day cooling-off window with zero overlapping open-market plans.",
+      "residual_risk": "Record-date voters holding physical shares hedged by offsetting short swaps can still cast empty votes with zero or negative economic interest, and multi-investor SPVs can still mask beneficial owner counts."
+    },
+    "L2": {
+      "title": "Net-long economic voting alignment and single-issuer feeder SPV look-through",
+      "requirement": "Weight contested shareholder votes by net positive economic ownership and look through single-purpose feeder vehicles formed to hold one issuer's stock under Rule 12g5-1(b)(3).",
+      "criteria": [
+        "Counts notional shares referenced by cash-settled total-return swaps and security-based swaps toward ownership reporting and poison-pill thresholds.",
+        "Enforces a mandatory 90-to-120-day cooling-off period and single-plan restriction on officer and director Rule 10b5-1 trading plans.",
+        "Requires contested-vote ballots and nomination notices to certify net-long economic exposure after deducting short sales, puts, and total-return swaps.",
+        "Counts each underlying beneficial investor in a single-issuer Special Purpose Vehicle as a separate holder of record under Rule 12g5-1 anti-evasion principles."
+      ],
+      "rider": "Beneficial ownership and threshold calculations shall include all notional shares referenced by cash-settled total-return swaps or synthetic equity derivatives, and any insider trading plan must observe a minimum 90-day cooling-off window with zero overlapping open-market plans. Voting eligibility in contested elections or merger approvals requires certified net-long economic ownership after deducting offsetting short or swap hedges, and any Special Purpose Vehicle formed primarily to hold securities of a single issuer shall look through to count each underlying investor as a holder of record.",
+      "residual_risk": "Cross-dealer swap fragmentation below reporting thresholds or post-record-date swap unwinds can evade static snapshots unless continuous reporting and entrenchment apply."
+    },
+    "L3": {
+      "title": "Multi-dealer position aggregation and charter entrenchment of net-long voting rules",
+      "requirement": "Aggregate derivative legs across all prime-broker counterparties and lock net-long voting and synthetic-ownership definitions against unilateral board waiver.",
+      "criteria": [
+        "Counts notional shares referenced by cash-settled total-return swaps and security-based swaps toward ownership reporting and poison-pill thresholds.",
+        "Enforces a mandatory 90-to-120-day cooling-off period and single-plan restriction on officer and director Rule 10b5-1 trading plans.",
+        "Requires contested-vote ballots and nomination notices to certify net-long economic exposure after deducting short sales, puts, and total-return swaps.",
+        "Counts each underlying beneficial investor in a single-issuer Special Purpose Vehicle as a separate holder of record under Rule 12g5-1 anti-evasion principles.",
+        "Aggregates synthetic and physical positions across all affiliated funds and dealer counterparties through the meeting date.",
+        "Requires shareholder approval to waive synthetic-ownership aggregation or net-long voting certification rules."
+      ],
+      "rider": "Beneficial ownership and threshold calculations shall include all notional shares referenced by cash-settled total-return swaps or synthetic equity derivatives, and any insider trading plan must observe a minimum 90-day cooling-off window with zero overlapping open-market plans. Voting eligibility in contested elections or merger approvals requires certified net-long economic ownership after deducting offsetting short or swap hedges, and any Special Purpose Vehicle formed primarily to hold securities of a single issuer shall look through to count each underlying investor as a holder of record. Synthetic and physical positions shall be aggregated continuously across all affiliated accounts and dealer counterparties through the meeting date, and no waiver of net-long voting or synthetic-ownership aggregation shall take effect without affirmative shareholder approval.",
+      "residual_risk": "SEC enforcement of Rule 13d-3(b) and Rule 12g5-1(b)(3) turns on fact-specific proof of evasion intent or dealer voting understandings."
+    }
+  }
+}

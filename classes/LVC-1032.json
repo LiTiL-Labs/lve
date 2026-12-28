@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1032",
+  "revision": 1,
+  "pin": "LVC-1032@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1032@1",
+  "title": "Entity-division tort partitioning and non-consensual Chapter 11 third-party releases",
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1001@1",
+    "LVC-1024@1"
+  ],
+  "mechanism": "Solvent corporate groups or controlling owners seek to extinguish or cap mass-tort and fraudulent-transfer liabilities without subjecting operating assets or personal wealth to creditor recovery, either by dividing a company under state divisive-merger statutes (putting only the liability shell into Chapter 11) or by inserting non-consensual third-party releases into a Chapter 11 plan under 11 U.S.C. § 1123(b)(6).",
+  "detection_focus": "Inspect pre-petition corporate conversions, divisive-merger plans, capped parent funding agreements, unrestricted-subsidiary asset distributions, and Chapter 11 plan release/opt-out clauses to determine whether non-debtors receive permanent injunctions without claimant consent or whether a newly minted debtor lacks independent financial distress.",
+  "defeating_conditions": [
+    "Good-faith dismissal under 11 U.S.C. § 1112(b) when a divisive-merger liability subsidiary holds an uncapped or solvent-parent funding backstop eliminating immediate financial distress (In re LTL Management, 64 F.4th 84 (3d Cir. 2023)).",
+    "Strict requirement of affirmative individual claimant consent for any non-debtor third-party release outside 11 U.S.C. § 524(g) asbestos trusts (Harrington v. Purdue Pharma, 603 U.S. 204 (2024))."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Prohibition of non-consensual non-debtor releases and mandatory financial-distress threshold",
+      "requirement": "Bar Chapter 11 plans from extinguishing direct claims against non-debtors without affirmative claimant consent and dismiss filings by newly divided shells lacking imminent financial distress.",
+      "criteria": [
+        "Prohibits non-consensual releases or permanent injunctions shielding non-debtor owners, officers, or affiliates outside Section 524(g).",
+        "Requires genuine, immediate financial distress tested after accounting for parent funding agreements before invoking Chapter 11."
+      ],
+      "rider": "No Chapter 11 plan provision under Section 1123(b)(6) shall release or enjoin direct claims held by non-consenting creditors against non-debtor third parties, and any petition filed by an entity created via divisive merger without immediate financial distress shall be dismissed under Section 1112(b).",
+      "residual_risk": "Debtors may still engineer silence-equals-consent 'opt-out' ballot traps or strip crown-jewel subsidiaries out of the estate years ahead of filing."
+    },
+    "L2": {
+      "title": "Affirmative opt-in requirement for third-party releases and four-year divisive-merger / drop-down clawback",
+      "requirement": "Require affirmative opt-in consent on separate disclosure ballots for third-party releases and treat pre-petition divisive mergers or sponsor asset dividends within four years as voidable transfers unless creditors remain unimpaired.",
+      "criteria": [
+        "Prohibits non-consensual releases or permanent injunctions shielding non-debtor owners, officers, or affiliates outside Section 524(g).",
+        "Requires genuine, immediate financial distress tested after accounting for parent funding agreements before invoking Chapter 11.",
+        "Rejects passive opt-out defaults as valid consent for releasing non-debtor third parties.",
+        "Subjects divisive-merger asset allocations and unrestricted-subsidiary sponsor dividends within four years of bankruptcy to estate clawback."
+      ],
+      "rider": "No Chapter 11 plan provision under Section 1123(b)(6) shall release or enjoin direct claims held by non-consenting creditors against non-debtor third parties, and any petition filed by an entity created via divisive merger without immediate financial distress shall be dismissed under Section 1112(b). Valid third-party release consent requires an affirmative written opt-in rather than ballot silence, and any divisive-merger asset separation or sponsor dividend executed within four years prior to bankruptcy remains subject to fraudulent-transfer avoidance across the combined enterprise.",
+      "residual_risk": "Forum shopping into favorable judicial districts with differing good-faith dismissal standards can still prolong automatic-stay extensions on non-debtors unless venue and stay extensions are locked."
+    },
+    "L3": {
+      "title": "Ban on preliminary automatic-stay extensions to solvent parents and principal-asset venue lock",
+      "requirement": "Bar Section 105(a) injunctions extending the automatic stay to solvent non-debtor parents for more than 30 days and anchor venue to the operating group's long-standing headquarters.",
+      "criteria": [
+        "Prohibits non-consensual releases or permanent injunctions shielding non-debtor owners, officers, or affiliates outside Section 524(g).",
+        "Requires genuine, immediate financial distress tested after accounting for parent funding agreements before invoking Chapter 11.",
+        "Rejects passive opt-out defaults as valid consent for releasing non-debtor third parties.",
+        "Subjects divisive-merger asset allocations and unrestricted-subsidiary sponsor dividends within four years of bankruptcy to estate clawback.",
+        "Disregards affiliate entities formed within two years of filing for Chapter 11 venue selection.",
+        "Terminates any temporary litigation stay protecting solvent non-debtors after 30 days unless those entities file bankruptcy themselves."
+      ],
+      "rider": "No Chapter 11 plan provision under Section 1123(b)(6) shall release or enjoin direct claims held by non-consenting creditors against non-debtor third parties, and any petition filed by an entity created via divisive merger without immediate financial distress shall be dismissed under Section 1112(b). Valid third-party release consent requires an affirmative written opt-in rather than ballot silence, and any divisive-merger asset separation or sponsor dividend executed within four years prior to bankruptcy remains subject to fraudulent-transfer avoidance across the combined enterprise. Bankruptcy venue shall disregard any subsidiary organized or converted within 24 months of filing, and no preliminary injunction may extend the automatic stay to shield solvent non-debtor parents or owners beyond 30 days.",
+      "residual_risk": "Express statutory channeling injunctions for asbestos trusts meeting all requirements of 11 U.S.C. § 524(g) remain governed by that specialized statute."
+    }
+  }
+}

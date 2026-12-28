@@ -1,0 +1,351 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0074",
+  "revision": 1,
+  "pin": "LVE-2026-0074@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0074",
+  "json_url": "https://lve.litil.ai/LVE-2026-0074.json",
+  "legacy_aliases": [],
+  "title": "The Hatch-Waxman Section viii \"Skinny Label\" Patent Carve-Out",
+  "historical_tag": "(GSK v. Teva, 2007 to 2023)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1035@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "United States Federal Patent & FDA Drug Law",
+  "affected_instrument": "Hatch-Waxman Act Section viii (21 U.S.C. § 355(j)(2)(A)(viii)) Generic Label Carve-Out vs. 35 U.S.C. § 271(b) Induced Patent Infringement (GSK v. Teva, 7 F.4th 1320)",
+  "proposition": "Congress enacted Hatch-Waxman Section viii so generic drugmakers can delete a brand drug's still-patented medical use from their FDA label and launch immediately once the base compound patent expires (knowing state pharmacy AB-substitution laws automatically fill generic pills across all prescriptions), yet in GSK v. Teva the Federal Circuit held 2-1 that calling a skinny-labeled generic 'AB-rated generic equivalent' while clinical cross-references remained on the label supported a $235 million induced-infringement verdict.",
+  "mechanics": [
+    "When a brand drug's primary chemical compound patent expires, brand manufacturers frequently list secondary 'method-of-use' patents in the FDA Orange Book covering one specific disease indication to delay generic entry for another decade. Under 21 U.S.C. § 355(j)(2)(A)(viii), a generic applicant bypasses the 30-month patent litigation stay by filing a 'Section viii statement' carving the patented indication out of its FDA package insert while launching for unpatented indications.",
+    "Because state pharmacy laws require or permit pharmacists to substitute an FDA 'AB-rated' generic automatically unless the doctor writes 'Dispense as Written' (without checking which disease the patient has), a skinny-labeled generic routinely captures 80% to 90%+ of total prescriptions across both unpatented and carved-out patented uses.",
+    "In 2007, Teva launched generic carvedilol (GSK's Coreg) with an FDA-approved skinny label carving out congestive heart failure (covered by GSK's reissued RE40,000 patent) while retaining hypertension and post-MI left ventricular dysfunction; however, Teva's press releases and catalogs advertised an 'AB-rated generic equivalent of Coreg tablets' and clinical tables still cross-referenced heart-failure study data. Reversing JMOL 2-1 on rehearing (7 F.4th 1320 (Fed. Cir. 2021), cert. denied, 143 S. Ct. 2483 (May 15, 2023) over the U.S. Solicitor General's objection), the Federal Circuit reinstated GSK's $235 million lost-profits jury verdict on $74 million of total Teva sales; on June 4, 2026, the U.S. Supreme Court unanimously cabined pleading-stage skinny-label inducement in Hikma Pharmaceuticals USA Inc. v. Amarin Pharma, Inc. (146 S. Ct. 1391), requiring affirmative steps encouraging the patented use."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "On June 4, 2026, the U.S. Supreme Court held 9-0 in Hikma Pharmaceuticals USA Inc. v. Amarin Pharma, Inc., 146 S. Ct. 1391, that a Section viii skinny label paired with routine generic-equivalence marketing fails to state active inducement absent affirmative encouragement, while incomplete clinical-section carve-outs under GSK v. Teva remain actionable.",
+      "source_refs": [
+        "hikma-amarin-scotus-2026",
+        "gsk-teva-fedcir-2021"
+      ]
+    },
+    "paths": [
+      {
+        "id": "gsk-teva-section-viii-skinny-label",
+        "mode": "contract",
+        "class_pin": "LVC-1035@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Section viii CHF label carve-out + 'AB-rated equivalent' press releases collide in $235M patent verdict",
+        "premise": "Compound patent on Coreg ($1B+/yr) expires while reissued CHF method patent runs to 2015; generic files Section viii skinny label deleting CHF header.",
+        "source_refs": [
+          "gsk-teva-fedcir-2021",
+          "usc-355j-viii"
+        ],
+        "record_outcome": "Federal Circuit reinstated $235M jury verdict 2-1 (7 F.4th 1320; cert. denied, 143 S. Ct. 2483); Supreme Court narrowed pleading-stage inducement 9-0 in Hikma v. Amarin, 146 S. Ct. 1391 (2026).",
+        "steps": [
+          {
+            "id": "file-section-viii-chf-carveout",
+            "actor": "Generic Applicant (Teva, 2007)",
+            "clause_gate": "21 U.S.C. § 355(j)(2)(A)(viii) Carve-Out",
+            "move": "Deletes the Congestive Heart Failure indication header from its FDA label while leaving hypertension, post-MI LVD, and cross-referenced clinical tables required by FDA template rules.",
+            "effect": "Clears FDA approval immediately without a 30-month patent stay and triggers automatic state AB pharmacy substitution across all prescriptions.",
+            "source_refs": [
+              "gsk-teva-fedcir-2021",
+              "usc-355j-viii"
+            ]
+          },
+          {
+            "id": "publish-ab-equivalence-press-releases",
+            "actor": "Generic Marketing & Product Catalogs",
+            "clause_gate": "35 U.S.C. § 271(b) Active Inducement",
+            "move": "Issues press releases and product catalogs calling its tablets 'AB-rated generic equivalents of Coreg' without disclaiming the carved-out CHF indication.",
+            "effect": "Gives brand patentee evidence linking remaining LVD clinical lines + equivalence claims to physician CHF prescribing.",
+            "source_refs": [
+              "gsk-teva-fedcir-2021"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses Harmonized Tariff Schedule border-configuration durability rather than Hatch-Waxman Section viii inducement."
+              },
+              "how_stopped": "L2 codifies a statutory safe harbor providing that omitting a patented method under Section viii and stating truthful FDA AB-equivalence ratings without actively promoting the carved-out use cannot establish induced infringement under 35 U.S.C. § 271(b)."
+            }
+          },
+          {
+            "id": "brand-collects-235m-lost-profits",
+            "actor": "Brand Patentee (GSK) & Federal Circuit (2-1)",
+            "clause_gate": "Brand Lost-Profits Damages ($235M on $74M Sales)",
+            "move": "Reinstates $235M jury award equal to GSK's high-margin brand lost profits rather than Teva's $74M generic revenue.",
+            "effect": "Chills skinny-label generic launches whenever Orange Book use codes overlap shared clinical sections.",
+            "source_refs": [
+              "gsk-teva-fedcir-2021"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Generic Section viii Launch Economics vs. Patent Liability",
+          "before_label": "Intended Hatch-Waxman Section viii Design",
+          "after_label": "GSK v. Teva Outcome (7 F.4th 1320)",
+          "closed_label": "Under L2 Statutory Skinny-Label Safe Harbor",
+          "rows": [
+            {
+              "label": "Generic Inducement Liability on FDA Carve-Out",
+              "before_text": "$0 (carved-out indication omitted)",
+              "after_text": "$235M verdict on $74M total generic sales",
+              "closed_text": "$0 absent active promotion of carved-out use",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Brand Extension of Monopoly Past Compound Expiry",
+              "before_text": "Limited strictly to un-carved patented prescriptions",
+              "after_text": "Recovers brand lost profits across AB-substituted Rx",
+              "closed_text": "Orange Book use codes capped to claimed methods",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 95,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Based on GlaxoSmithKline LLC v. Teva Pharmaceuticals USA, Inc., 7 F.4th 1320 (Fed. Cir. 2021), cert. denied, 143 S. Ct. 2483 (2023), and Hikma Pharmaceuticals USA Inc. v. Amarin Pharma, Inc., 146 S. Ct. 1391 (2026).",
+          "source_refs": [
+            "gsk-teva-fedcir-2021",
+            "hikma-amarin-scotus-2026",
+            "usc-355j-viii"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1984-09-24"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "1984-09-24"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2007-09-05"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2014-07-03"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2014-07-03"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2021-08-05"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Narrowed 9-0 at the pleading stage in Hikma v. Amarin, 146 S. Ct. 1391 (June 4, 2026), while incomplete clinical-section carve-outs under GSK v. Teva remain actionable"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2007-09-05"
+          },
+          "description": "Teva launched generic carvedilol under a Hatch-Waxman Section viii skinny label carving out congestive heart failure while issuing 'AB-rated generic equivalent of Coreg' press releases.",
+          "source_refs": [
+            "gsk-teva-fedcir-2021",
+            "usc-355j-viii"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-08-05"
+          },
+          "description": "On panel rehearing (7 F.4th 1320), the Federal Circuit held 2-1 that substantial evidence supported the jury's $235M induced-infringement verdict against Teva during the skinny-label period.",
+          "source_refs": [
+            "gsk-teva-fedcir-2021"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-05-15"
+          },
+          "description": "Despite an amicus brief from the U.S. Solicitor General urging reversal to protect statutory skinny labels, the U.S. Supreme Court denied certiorari (143 S. Ct. 2483).",
+          "source_refs": [
+            "gsk-teva-fedcir-2021"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-04"
+          },
+          "description": "In Hikma Pharmaceuticals USA Inc. v. Amarin Pharma, Inc., 146 S. Ct. 1391 (2026), the U.S. Supreme Court unanimously (9-0) reversed the Federal Circuit and held that a Section viii skinny label paired with routine generic-equivalence statements fails to state a plausible active-inducement claim absent affirmative encouragement.",
+          "source_refs": [
+            "hikma-amarin-scotus-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Generic drug manufacturers and healthcare payers relying on Congress's Section viii skinny-label pathway (or, conversely, brand method-patent holders)",
+      "moving_party": "Brand pharma patent holder relying on residual clinical-study lines and standard 'AB-rated equivalent' press releases under 35 U.S.C. § 271(b)",
+      "protection_summary": "Hatch-Waxman Section viii expressly authorizes generic launch on off-patent indications by omitting patented uses from the FDA label.",
+      "protection_basis": "21 U.S.C. § 355(j)(2)(A)(viii) vs. 35 U.S.C. § 271(b) active inducement.",
+      "holder_exposure": "A generic earning $74 million in total revenue (at a net loss) on an FDA-approved skinny label was hit with a $235 million brand lost-profits verdict (3.2x gross generic revenue) because remaining post-MI heart clinical lines and AB-equivalence announcements let a jury infer inducement.",
+      "mover_optionality": "Draft method-of-use claims overlapping clinical study sections that the FDA refuses to let generics delete, then sue skinny-label generics for brand lost profits.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Triggered by brand patentee lawsuit testing generic FDA label text and launch press releases before a jury.",
+        "source_refs": [
+          "gsk-teva-fedcir-2021"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Constrained by Hikma v. Amarin, 146 S. Ct. 1391 (2026) (requiring affirmative steps encouraging the patented use beyond passive skinny labels and routine equivalence statements), while incomplete clinical-section carve-outs remain exposed under GSK v. Teva.",
+        "source_refs": [
+          "gsk-teva-fedcir-2021",
+          "hikma-amarin-scotus-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Direct statutory friction between 21 U.S.C. § 355(j)(2)(A)(viii) + state AB-substitution laws and 35 U.S.C. § 271(b) induced infringement.",
+        "source_refs": [
+          "usc-355j-viii",
+          "gsk-teva-fedcir-2021"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Suit filed 7 years after Teva's 2007 launch following patent reissue.",
+        "source_refs": [
+          "gsk-teva-fedcir-2021"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Certiorari denied in GSK v. Teva on May 15, 2023 (143 S. Ct. 2483), locking in the $235M judgment.",
+        "source_refs": [
+          "gsk-teva-fedcir-2021"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Exposed a $74M generic launch to $235M in brand lost-profits damages.",
+        "source_refs": [
+          "gsk-teva-fedcir-2021"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "GSK v. Teva (7 F.4th 1320) turned a two-direction statutory exploit inside out: generics use Section viii skinny labels plus state AB-substitution to capture patented prescriptions without listing them, while brands combine residual FDA clinical-trial cross-references with 'AB-rated equivalent' press releases to pursue brand lost-profits verdicts unless barred at the pleading stage under Hikma v. Amarin (146 S. Ct. 1391 (2026))."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "gsk-teva-fedcir-2021",
+      "locator": "7 F.4th at 1326, 1338-40 · Partial Label & AB-Rating Inducement",
+      "text": "Substantial evidence supports the jury's finding that Teva's partial label, in combination with its marketing materials and press releases advertising its carvedilol tablets as 'AB rated generic equivalents of GlaxoSmithKline's Coreg tablets,' encouraged doctors to prescribe generic carvedilol for the patented congestive heart failure method.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "partial label, in combination with its marketing materials",
+        "AB rated generic equivalents"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Until Congress enacts an explicit Section viii safe harbor (as proposed in the Skinny Labels, Big Savings Act), every generic Section viii launch walks a tightrope: FDA same-labeling rules forbid deleting shared clinical-study data, while calling the drug an 'AB-rated equivalent' risks nine-figure brand lost-profits damages if remaining clinical sections satisfy every step of the method claim.",
+    "strongest_counterargument": "Judge Prost (in dissent) and the U.S. Solicitor General warned that Teva followed the exact statutory carve-out Congress created and merely stated a truthful FDA regulatory fact ('AB-rated'), turning automatic state pharmacy substitution into nine-figure generic liability.",
+    "response": "The two-judge majority framed the holding narrowly around Teva's incomplete carve-out (where the surviving post-MI left-ventricular-dysfunction section still met every limitation of GSK's CHF patent claims) combined with Teva's unhedged equivalence press releases, a boundary the Supreme Court reinforced 9-0 in Hikma v. Amarin (2026).",
+    "outcome": "mixed",
+    "source_refs": [
+      "gsk-teva-fedcir-2021",
+      "hikma-amarin-scotus-2026",
+      "usc-355j-viii"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal patent and pharmaceutical regulatory law (21 U.S.C. § 355(j)(2)(A)(viii) & 35 U.S.C. § 271(b); 2021 Fed. Cir. ruling; 2023 cert denial; June 4, 2026 Supreme Court Hikma ruling).",
+    "reviewed_sources": [
+      {
+        "id": "gsk-teva-fedcir-2021",
+        "kind": "opinion",
+        "title": "GlaxoSmithKline LLC v. Teva Pharmaceuticals USA, Inc.",
+        "publisher": "U.S. Court of Appeals for the Federal Circuit",
+        "citation": "7 F.4th 1320 (Fed. Cir. Aug. 5, 2021), cert. denied, 143 S. Ct. 2483 (May 15, 2023)",
+        "pin_cite": "2-1 Rehearing Opinion Reinstating $235M Induced-Infringement Verdict Over Hatch-Waxman Section viii Skinny-Label Period",
+        "url": "https://www.courtlistener.com/opinion/4905514/glaxosmithkline-llc-v-teva-pharmaceuticals-usa-inc/",
+        "retrieved_date": "2026-12-28",
+        "version": "Modified Panel Opinion (Aug. 5, 2021)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hikma-amarin-scotus-2026",
+        "kind": "opinion",
+        "title": "Hikma Pharmaceuticals USA Inc. v. Amarin Pharma, Inc.",
+        "publisher": "Supreme Court of the United States",
+        "citation": "146 S. Ct. 1391, No. 24-889 (U.S. June 4, 2026) (rev'g 104 F.4th 1370 (Fed. Cir. 2024))",
+        "pin_cite": "Unanimous 9-0 Holding That Section viii Skinny Labels Paired With Routine Equivalence Statements Do Not State Active Inducement Without Affirmative Steps",
+        "url": "https://www.supremecourt.gov/opinions/25pdf/24-889_5i36.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Supreme Court Opinion (June 4, 2026)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-355j-viii",
+        "kind": "statute",
+        "title": "Federal Food, Drug, and Cosmetic Act § 505(j)(2)(A)(viii) (Hatch-Waxman Method-of-Use Carve-Out)",
+        "publisher": "United States Code",
+        "citation": "21 U.S.C. § 355(j)(2)(A)(viii)",
+        "pin_cite": "Statutory Authorization for ANDA Applicants to Omit Method-of-Use Patent Indications",
+        "url": "https://www.law.cornell.edu/uscode/text/21/355",
+        "retrieved_date": "2026-12-28",
+        "version": "21 U.S.C. § 355(j)(2)(A)(viii)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "In Hikma Pharmaceuticals USA Inc. v. Amarin Pharma, Inc., 146 S. Ct. 1391 (June 4, 2026), the U.S. Supreme Court unanimously reversed the Federal Circuit (104 F.4th 1370) and held that where a skinny label excises patented-use instructions, routine press releases and website references to an 'AB-rated generic equivalent' or total brand sales do not plausibly state active inducement under 35 U.S.C. § 271(b) absent affirmative steps encouraging the patented method."
+    ]
+  },
+  "detection_prompt": "Before a Section viii skinny-label launch, map every remaining clinical-pharmacology, dosage, and clinical-studies paragraph word-for-word against all claim elements of the carved-out Orange Book patent (not merely the Indications header), and strip unqualified 'generic equivalent for all Coreg uses' language from press releases and catalogs.",
+  "related_advisories": [
+    "LVE-2026-0069",
+    "LVE-2026-0013",
+    "LVE-2026-0072"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

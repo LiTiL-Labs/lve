@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0063",
+  "revision": 1,
+  "pin": "LVE-2026-0063@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0063",
+  "json_url": "https://lve.litil.ai/LVE-2026-0063.json",
+  "legacy_aliases": [],
+  "title": "The 2024 AI \"Reverse Acqui-Hire\" & Non-Exclusive License",
+  "historical_tag": "(Microsoft / Inflection, Amazon / Adept & Google / Character.AI, 2024)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1031@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "United States Federal Antitrust Law (HSR Act)",
+  "affected_instrument": "Hart-Scott-Rodino Act (15 U.S.C. § 18a; 16 C.F.R. Part 801) vs. Non-Exclusive Foundation-Model License + Executive Workforce Hiring + Legal-Waiver Agreements",
+  "proposition": "Because hiring employees is not acquiring 'voting securities' and FTC Premerger Notification Office doctrine treats only exclusive IP licenses as reportable 'asset' acquisitions, Big Tech acquirors absorbed frontier AI challengers immediately in 2024 by hiring their co-founders and R&D teams while paying $650 million to $2.7 billion for 'non-exclusive' model licenses that cashed out the startups' venture investors with zero pre-closing HSR standstill.",
+  "mechanics": [
+    "Under 15 U.S.C. § 18a, deals exceeding the HSR size-of-transaction threshold ($119.5 million in 2024) trigger a mandatory 30-day pre-closing waiting period (extendable for months or years via a Second Request) only when the buyer acquires 'voting securities,' non-corporate 'control' (>=50%), or 'assets' (which long-standing FTC PNO rules limit to exclusive patent/IP licenses transferring the right to exclude).",
+    "In March 2024, Microsoft hired Inflection AI's co-founders (Mustafa Suleyman and Karén Simonyan) and nearly its entire ~70-person technical staff while paying Inflection $650 million ($620 million as a non-exclusive model-licensing fee plus $30 million to waive mass-hiring legal claims), enabling Inflection to make its venture backers whole without selling a single share of stock or exclusive IP right to Microsoft.",
+    "Amazon replicated the exact template with Adept AI in June 2024 and Google followed with Character.AI (~$2.7 billion non-exclusive license and investor buyout + founder/team transfer) in August 2024, closing all three talent transfers on Day 1 while relegating the FTC, DOJ, and UK CMA to retrospective post-closing Section 6(b) and merger-evasion inquiries."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "ai-reverse-acquihire-hsr-bypass",
+        "mode": "contract",
+        "class_pin": "LVC-1031@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "At-will team hiring + $650M-$2.7B non-exclusive IP license closes AI buyout in 0 days without HSR filing",
+        "premise": "A direct $650M to $2.7B stock or exclusive-asset buyout of a frontier AI startup would face an automatic HSR waiting period and a 12-to-24-month FTC/DOJ Second Request freeze.",
+        "source_refs": [
+          "hsr-18a-statute",
+          "hsr-801-90-cfr",
+          "uk-cma-inflection-2024"
+        ],
+        "record_outcome": "Microsoft/Inflection ($650M), Amazon/Adept, and Google/Character.AI (~$2.7B) all closed talent and model transfers immediately in 2024 ahead of post-closing FTC probes.",
+        "steps": [
+          {
+            "id": "hire-founders-and-core-staff",
+            "actor": "Tech Platform Acquiror",
+            "clause_gate": "Individual At-Will Employment Contracts",
+            "move": "Extends direct employment offers to the AI startup's co-founders and ~70-person technical staff and pays $30M to waive hiring/non-solicit claims.",
+            "effect": "Moves human R&D capability on Day 1 without acquiring voting securities or corporate assets.",
+            "source_refs": [
+              "uk-cma-inflection-2024"
+            ]
+          },
+          {
+            "id": "buy-non-exclusive-model-license",
+            "actor": "Acquiror & Startup Shell",
+            "clause_gate": "FTC PNO Non-Exclusive IP Rule vs. 15 U.S.C. § 18a",
+            "move": "Pays $620M (Inflection) to ~$2.7B (Character.AI) for a non-exclusive license to pre-existing foundation models while leaving nominal title in the startup.",
+            "effect": "Avoids HSR 'asset' reportability reserved for exclusive IP licenses transferring the right to exclude.",
+            "source_refs": [
+              "hsr-18a-statute",
+              "uk-cma-inflection-2024"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 classifies any paid-up IP license exceeding the HSR dollar threshold coupled with hiring the licensor's executive or core R&D workforce as a reportable asset acquisition subject to pre-closing waiting periods."
+            }
+          },
+          {
+            "id": "cash-out-target-vc-investors",
+            "actor": "Residual Startup Board",
+            "clause_gate": "Investor Share Buyback / Distribution",
+            "move": "Uses the license proceeds to buy out venture-capital stockholders at a profit while pivoting the residual shell.",
+            "effect": "Delivers M&A exit economics to VCs and talent/models to the buyer before antitrust review begins.",
+            "source_refs": [
+              "uk-cma-inflection-2024",
+              "hsr-801-90-cfr"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Pre-Closing Antitrust Standstill & Deal Timeline",
+          "before_label": "Standard $650M-$2.7B Stock Merger",
+          "after_label": "2024 Reverse Acqui-Hire + Non-Exclusive License",
+          "closed_label": "Under L1 Coupled License/Workforce HSR Rule",
+          "rows": [
+            {
+              "label": "Pre-Closing HSR Waiting & Second Request Freeze",
+              "before_text": "30 days + 12 to 18 mo Second Request stall",
+              "after_text": "0 days (team & weights transfer on Day 1)",
+              "closed_text": "Mandatory 30-day pre-closing HSR review",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 100,
+              "closed_weight": 20
+            },
+            {
+              "label": "Viability of Standalone Rival During Review",
+              "before_text": "Preserved intact until antitrust clearance",
+              "after_text": "Core R&D team absorbed immediately",
+              "closed_text": "Standstill preserves team prior to clearance",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 10,
+              "closed_weight": 90
+            }
+          ],
+          "footnote": "Deal structure figures from UK CMA Microsoft/Inflection Decision ME/7103/24 (Sept. 4, 2024) and 15 U.S.C. § 18a.",
+          "source_refs": [
+            "hsr-18a-statute",
+            "uk-cma-inflection-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-03-19"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-03-19"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-03-19"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-03-19"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2024-06-06"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Subject to ongoing FTC/DOJ post-closing antitrust inquiries; UK CMA cleared Microsoft/Inflection on Phase 1 merits in Sept. 2024 after asserting merger jurisdiction"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Non-exclusive IP licenses coupled with employee offers remain outside automatic HSR pre-closing triggers unless 16 C.F.R. § 801.90 evasion is proved"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-03-19"
+          },
+          "description": "Microsoft hired Inflection AI's co-founders and technical team and agreed to pay $650M ($620M non-exclusive license + $30M hiring-claim waiver) with zero pre-closing HSR filing.",
+          "source_refs": [
+            "uk-cma-inflection-2024",
+            "hsr-18a-statute"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-06-06"
+          },
+          "description": "FTC opened civil investigative inquiries into Microsoft/Inflection, followed by Amazon/Adept (June 2024) and Google/Character.AI (~$2.7B, Aug. 2024).",
+          "source_refs": [
+            "uk-cma-inflection-2024",
+            "hsr-801-90-cfr"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Antitrust enforcers (FTC/DOJ) and AI market competition relying on pre-merger HSR standstill review before rivals are absorbed",
+      "moving_party": "Trillion-dollar tech platform and venture-backed AI startup seeking immediate exit liquidity without an 18-month Second Request freeze",
+      "protection_summary": "HSR pre-closing waiting periods prevent dominant incumbents from absorbing emerging competitors before antitrust review.",
+      "protection_basis": "Hart-Scott-Rodino Act (15 U.S.C. § 18a) and 16 C.F.R. § 801.90 anti-avoidance rule.",
+      "holder_exposure": "Once the core R&D team moves onto the buyer's payroll and the shell company distributes license cash to VCs, no viable independent competitor remains to restore post-hoc.",
+      "mover_optionality": "Split a buyout into (1) direct at-will employment offers to founders/researchers, (2) a $620M to $2.7B 'non-exclusive' IP license, and (3) an anti-poaching waiver fee used by the leftover shell to redeem VC preferred stock.",
+      "who": {
+        "value": "coalition",
+        "detail": "Coordinated across Big Tech acquiror, target founders, target board, and venture stockholders.",
+        "source_refs": [
+          "uk-cma-inflection-2024"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Acquires 0% voting stock and 0 exclusive IP rights, avoiding bright-line HSR filing gates.",
+        "source_refs": [
+          "hsr-18a-statute",
+          "uk-cma-inflection-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "HSR defines reportable IP licenses around exclusivity and excludes individual employment hiring.",
+        "source_refs": [
+          "hsr-18a-statute"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Announced via blog post on the day founders start work at the acquiror.",
+        "source_refs": [
+          "uk-cma-inflection-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Courts cannot easily force at-will researchers back into a hollowed-out startup shell years later.",
+        "source_refs": [
+          "uk-cma-inflection-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Eliminates mandatory pre-closing HSR waiting periods and Second Request injunctions.",
+        "source_refs": [
+          "hsr-18a-statute",
+          "hsr-801-90-cfr"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Splitting an acquisition into individual employee job offers plus a nine- or ten-figure 'non-exclusive' model license transfers an AI startup's competitive core and cashes out its VCs on Day 1 without triggering pre-merger HSR notification."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "hsr-801-90-cfr",
+      "locator": "16 C.F.R. § 801.90 · Devices for Avoidance",
+      "text": "Any transaction(s) or other device(s) entered into or employed for the purpose of avoiding the obligation to comply with the requirements of the act shall be disregarded, and the obligation to comply shall be determined by applying the act and these rules to the substance of the transaction.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "substance of the transaction"
+      ],
+      "highlight_role": "documentary"
+    }
+  ],
+  "interpretation": {
+    "position": "Pairing mass executive/researcher hiring with a multi-hundred-million-dollar 'non-exclusive' IP license funded to redeem target investors bypasses HSR's technical asset and voting-security triggers on Day 1 unless agencies litigate and prove an avoidance device under 16 C.F.R. § 801.90.",
+    "strongest_counterargument": "Transaction counsel emphasize that the leftover startup entity legally retains ownership of its IP, remains free to license the same weights to third parties, and merely replaced a research consumer app with an enterprise API model.",
+    "response": "As the UK CMA ruled in asserting merger jurisdiction over Microsoft/Inflection in September 2024, transferring virtually the entire core foundation-model team alongside weights and investor buyout cash transfers the functional enterprise as a going concern.",
+    "outcome": "unresolved",
+    "source_refs": [
+      "hsr-18a-statute",
+      "hsr-801-90-cfr",
+      "uk-cma-inflection-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal merger-control law (15 U.S.C. § 18a; 16 C.F.R. Part 801; March to August 2024 AI reverse acqui-hire wave).",
+    "reviewed_sources": [
+      {
+        "id": "hsr-18a-statute",
+        "kind": "statute",
+        "title": "Hart-Scott-Rodino Antitrust Improvements Act of 1976 (15 U.S.C. § 18a)",
+        "publisher": "United States Code",
+        "citation": "15 U.S.C. § 18a(a)",
+        "pin_cite": "Premerger Notification Trigger Limited to Acquisitions of Voting Securities or Assets",
+        "url": "https://www.law.cornell.edu/uscode/text/15/18a",
+        "retrieved_date": "2026-12-28",
+        "version": "15 U.S.C. § 18a",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hsr-801-90-cfr",
+        "kind": "regulation",
+        "title": "16 C.F.R. § 801.90 (Transactions or Devices for Avoidance) & FTC PNO Exclusive-License Doctrine",
+        "publisher": "Electronic Code of Federal Regulations / FTC",
+        "citation": "16 C.F.R. §§ 801.2 & 801.90",
+        "pin_cite": "Substance-Over-Form Anti-Avoidance Rule vs. Non-Reportability of Non-Exclusive IP Licenses",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-H/part-801/section-801.90",
+        "retrieved_date": "2026-12-28",
+        "version": "Current eCFR",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "uk-cma-inflection-2024",
+        "kind": "opinion",
+        "title": "Microsoft Corporation's hiring of certain former employees of Inflection and its entry into associated arrangements with Inflection (Phase 1 Decision)",
+        "publisher": "UK Competition and Markets Authority",
+        "citation": "ME/7103/24 (Sept. 4, 2024)",
+        "pin_cite": "Official Findings on $620M Non-Exclusive License, $30M Hiring Waiver, Team Transfer & 'Relevant Merger Situation' Jurisdiction",
+        "url": "https://www.gov.uk/cma-cases/microsoft-slash-inflection-ai-inquiry",
+        "retrieved_date": "2026-12-28",
+        "version": "CMA Phase 1 Decision (Sept. 4, 2024)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Non-public FTC civil investigative demand responses from Microsoft, Amazon, and Google."
+    ],
+    "non_claims": [
+      "Non-reportability under HSR confers zero immunity from post-closing substantive antitrust enforcement under Clayton Act Section 7, Sherman Act Sections 1-2, or civil penalties up to $51,744+/day if a court finds an HSR-evasion device under 16 C.F.R. § 801.90."
+    ]
+  },
+  "detection_prompt": "When structuring or reviewing a large non-exclusive technology license above the HSR threshold, check whether concurrent founder hiring, no-poach waivers, and target investor distributions expose the parties to daily HSR civil penalties under 16 C.F.R. § 801.90 or foreign 'material influence' merger review.",
+  "related_advisories": [
+    "LVE-2026-0064",
+    "LVE-2026-0047",
+    "LVE-2026-0048"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

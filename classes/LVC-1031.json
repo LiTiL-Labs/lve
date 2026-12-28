@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1031",
+  "revision": 1,
+  "pin": "LVC-1031@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1031@1",
+  "title": "Merger-control filing avoidance via non-exclusive IP licenses, team acqui-hires, and 49.9% LLC stakes",
+  "domains": [
+    "Mergers & Acquisitions",
+    "Public Law & Preemption"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1007@1",
+    "LVC-1013@1"
+  ],
+  "mechanism": "Under the Hart-Scott-Rodino Act, pre-closing antitrust review attaches to acquisitions of voting securities, assets (including exclusive patent/IP licenses), or 'control' (50%+ profits or dissolution assets under 16 C.F.R. § 801.1(b)) of non-corporate entities, letting acquirors absorb a target's entire executive/research team plus a perpetual 'non-exclusive' IP license or acquire 49.9% of an LLC without a pre-merger HSR freeze.",
+  "detection_focus": "Inspect technology-license exclusivity covenants, concurrent founder/workforce employment offers, target investor payout distributions, and LLC profit/dissolution waterfalls to determine whether substance transfers de facto control or guts a standalone competitor outside formal HSR triggers.",
+  "defeating_conditions": [
+    "Treating perpetual high-value 'non-exclusive' licenses paired with mass hiring of the licensor's core technical team and wind-down payouts as reportable asset acquisitions under HSR anti-avoidance Rule 801.90.",
+    "Lowering non-corporate LLC reportability to capture de facto governance vetoes, board control, or staged step-up options crossing size-of-transaction thresholds below 50% economic ownership."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Reportability of coupled workforce transfers and paid-up foundation licenses under HSR anti-avoidance rules",
+      "requirement": "Treat any non-exclusive IP license exceeding the HSR size-of-transaction threshold coupled with hiring a target's founders or core R&D team as a reportable asset acquisition.",
+      "criteria": [
+        "Aggregates upfront license fees, compute credits, and legal-waiver payments paid to a target or its investors.",
+        "Triggers pre-closing HSR notification when a license exceeding the statutory dollar threshold pairs with hiring core technical personnel."
+      ],
+      "rider": "Any perpetual or paid-up intellectual-property license exceeding the Hart-Scott-Rodino size-of-transaction threshold coupled with employment transfers of the licensor's executive or core technical workforce shall constitute a reportable asset acquisition subject to mandatory pre-closing waiting periods.",
+      "residual_risk": "Acquirors can still purchase 49.9% economic interests in non-corporate LLCs or LPs coupled with contractual management vetoes without crossing 16 C.F.R. § 801.1(b)'s 50% control test."
+    },
+    "L2": {
+      "title": "De facto governance control and 25% economic reportability on large non-corporate LLC investments",
+      "requirement": "Extend HSR reportability to non-corporate LLC and partnership acquisitions above the size-of-transaction threshold that confer board appointment rights, budget vetoes, or 25%+ economic interests.",
+      "criteria": [
+        "Aggregates upfront license fees, compute credits, and legal-waiver payments paid to a target or its investors.",
+        "Triggers pre-closing HSR notification when a license exceeding the statutory dollar threshold pairs with hiring core technical personnel.",
+        "Captures non-corporate acquisitions below 50% profits or dissolution assets when paired with governance vetoes or conversion options."
+      ],
+      "rider": "Any perpetual or paid-up intellectual-property license exceeding the Hart-Scott-Rodino size-of-transaction threshold coupled with employment transfers of the licensor's executive or core technical workforce shall constitute a reportable asset acquisition subject to mandatory pre-closing waiting periods. An acquisition of non-corporate LLC or partnership interests exceeding the statutory size-of-transaction threshold shall require pre-closing HSR notification whenever it confers at least 25% economic participation, manager-appointment rights, or negative control vetoes.",
+      "residual_risk": "Staged multi-tranche option exercises, compute-hosting dependencies, or post-closing investor redemptions could still fragment consideration unless aggregated."
+    },
+    "L3": {
+      "title": "Three-year anti-fragmentation aggregation across licenses, compute commitments, and option tranches",
+      "requirement": "Aggregate all license payments, employee buyout waivers, commercial cloud commitments, and option tranches between the parties over a rolling 36-month window under 16 C.F.R. § 801.90.",
+      "criteria": [
+        "Aggregates upfront license fees, compute credits, and legal-waiver payments paid to a target or its investors.",
+        "Triggers pre-closing HSR notification when a license exceeding the statutory dollar threshold pairs with hiring core technical personnel.",
+        "Captures non-corporate acquisitions below 50% profits or dissolution assets when paired with governance vetoes or conversion options.",
+        "Applies substance-over-form aggregation across sequential licensing, hiring, and non-corporate unit purchases within 36 months."
+      ],
+      "rider": "Any perpetual or paid-up intellectual-property license exceeding the Hart-Scott-Rodino size-of-transaction threshold coupled with employment transfers of the licensor's executive or core technical workforce shall constitute a reportable asset acquisition subject to mandatory pre-closing waiting periods. An acquisition of non-corporate LLC or partnership interests exceeding the statutory size-of-transaction threshold shall require pre-closing HSR notification whenever it confers at least 25% economic participation, manager-appointment rights, or negative control vetoes. All license fees, workforce-waiver payments, commercial cloud commitments, and staged equity or LLC option tranches executed between the parties within a 36-month window shall be aggregated as a single transaction under HSR anti-avoidance rules.",
+      "residual_risk": "Substantive antitrust challenges under Clayton Act Section 7 and FTC Act Section 5 remain available post-closing even when a deal is non-reportable under HSR."
+    }
+  }
+}

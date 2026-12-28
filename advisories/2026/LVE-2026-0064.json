@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0064",
+  "revision": 1,
+  "pin": "LVE-2026-0064@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0064",
+  "json_url": "https://lve.litil.ai/LVE-2026-0064.json",
+  "legacy_aliases": [],
+  "title": "The HSR Non-Corporate LLC 50%-Control Blind Spot",
+  "historical_tag": "(16 C.F.R. § 801.1(b), 2005 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1031@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "United States Federal Antitrust Law (HSR Rules)",
+  "affected_instrument": "16 C.F.R. §§ 801.1(b)(1)(ii) & 801.2(f)(1)(i) (HSR Non-Corporate Interest Control Rules)",
+  "proposition": "Whereas acquiring $119.5 million+ (2024 threshold; $126.4M in 2025) of a corporation's voting stock triggers mandatory HSR pre-merger filing even at a 10% minority stake, acquiring non-corporate interests in an LLC or LP is reportable under 16 C.F.R. § 801.2(f)(1)(i) only if the buyer crosses 50.0% of profits or dissolution assets, letting strategic buyers acquire 49.9% of a multi-billion-dollar LLC plus board seats and contractual vetoes with zero HSR filing.",
+  "mechanics": [
+    "Under 16 C.F.R. § 801.1(b)(1)(ii), 'control' of an unincorporated entity (LLC, LP, or partnership) is defined strictly by an economic math test: holding the right to 50% or more of the entity's profits, or 50% or more of its assets upon dissolution (completely ignoring manager-appointment rights or contractual governance vetoes that define corporate control).",
+    "Under 16 C.F.R. § 801.2(f)(1)(i), an acquisition of non-corporate interests is potentially HSR-reportable only when it confers 'control' (>=50% profits or dissolution assets) on the acquiring person; any acquisition stopping at 49.9% of profits and dissolution assets is non-reportable regardless of whether the purchase price is $200 million or $5 billion.",
+    "Moreover, if three consortium sponsors form or buy an operating LLC split 33.3% / 33.3% / 33.3% (or two sponsors hold 49.9% / 49.9% with a 0.2% management class), nobody 'controls' the LLC under § 801.1(b), making the LLC its own standalone Ultimate Parent Entity (UPE) so sponsor portfolio revenues and overlaps are shielded on downstream add-on deals (partially spotlighted in the FTC's October 2024 HSR form overhaul disclosures for controlled deals, while the 50% reportability trigger itself remains intact)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "hsr-llc-49-9-control-cliff",
+        "mode": "contract",
+        "class_pin": "LVC-1031@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "49.9% Delaware LLC unit purchase + board vetoes skips HSR filing required on 15% corporate stock",
+        "premise": "A strategic acquiror invests $500M for a 49.9% stake plus manager seats and budget vetoes in an operating business organized as a Delaware LLC rather than a Delaware corporation.",
+        "source_refs": [
+          "hsr-801-1b-cfr",
+          "hsr-801-2f-cfr",
+          "ftc-hsr-final-2024"
+        ],
+        "record_outcome": "Zero HSR filing required under 16 C.F.R. § 801.2(f)(1)(i) unless the buyer crosses 50.0% of profits or dissolution assets.",
+        "steps": [
+          {
+            "id": "organize-target-as-llc",
+            "actor": "Target Entity / Sponsor Consortium",
+            "clause_gate": "Delaware LLC Form vs. Corporate Voting Stock",
+            "move": "Houses the operating enterprise in a Limited Liability Company issuing non-corporate membership units rather than corporate voting shares.",
+            "effect": "Shifts HSR analysis from dollar-threshold voting securities to § 801.2(f)(1)(i)'s 50% control cliff.",
+            "source_refs": [
+              "hsr-801-2f-cfr"
+            ]
+          },
+          {
+            "id": "cap-economic-waterfall-at-49-9",
+            "actor": "Strategic Buyer ($500M+ Check)",
+            "clause_gate": "16 C.F.R. § 801.1(b)(1)(ii) 50% Profits / Dissolution Test",
+            "move": "Caps both profit allocations and hypothetical balance-sheet dissolution payouts at 49.9% while taking contractual manager seats and major-decision vetoes.",
+            "effect": "Confers negative governance control without crossing the 50.0% economic 'control' wire.",
+            "source_refs": [
+              "hsr-801-1b-cfr",
+              "hsr-801-2f-cfr"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 targets non-exclusive IP licenses paired with workforce transfers rather than non-corporate LLC unit thresholds."
+              },
+              "how_stopped": "L2 requires pre-closing HSR notification on non-corporate LLC or LP acquisitions above the statutory dollar threshold whenever they confer >=25% economic participation, manager appointments, or negative control vetoes."
+            }
+          },
+          {
+            "id": "close-with-zero-hsr-filing",
+            "actor": "Buyer & LLC Target",
+            "clause_gate": "16 C.F.R. § 801.2(f)(1)(i) Non-Acquisition Rule",
+            "move": "Closes the $500M+ investment immediately with zero HSR notification and zero 30-day waiting period.",
+            "effect": "Avoids pre-closing HSR standstill completely (and keeps <=49.9% consortium LLCs as standalone UPEs).",
+            "source_refs": [
+              "hsr-801-2f-cfr",
+              "ftc-hsr-final-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "HSR Reportability on a $500M, 49.9% Stake With Board Vetoes",
+          "before_label": "Delaware C-Corp Voting Stock",
+          "after_label": "Delaware LLC Units (16 C.F.R. § 801.2(f))",
+          "closed_label": "Under L2 25% / Governance-Veto LLC Rule",
+          "rows": [
+            {
+              "label": "Mandatory Pre-Closing HSR Filing",
+              "before_text": "Required past $126.4M (even at 15% stake)",
+              "after_text": "Not reportable up to 49.9% regardless of $ size",
+              "closed_text": "Reportable past dollar threshold at 25% or veto",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 15
+            },
+            {
+              "label": "Pre-Merger Agency Visibility",
+              "before_text": "Full HSR filing + 30-day waiting period",
+              "after_text": "Zero pre-closing HSR notice",
+              "closed_text": "Aligned across corporate & LLC forms",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            }
+          ],
+          "footnote": "Based on 16 C.F.R. §§ 801.1(b)(1)(ii) and 801.2(f)(1)(i).",
+          "source_refs": [
+            "hsr-801-1b-cfr",
+            "hsr-801-2f-cfr"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2005-03-02"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2005-04-07"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2005"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2005-03-02"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Expressly authorized under FTC formal HSR rulemaking in 16 C.F.R. §§ 801.1(b) and 801.2(f)"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-10-10"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "The 50% non-corporate control reportability threshold in 16 C.F.R. § 801.2(f)(1)(i) remains in force"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2005-03-02"
+          },
+          "description": "FTC promulgated the 2005 Non-Corporate Interest HSR Rules (70 FR 11502), limiting LLC/LP acquisition filings to deals crossing 50% profits or dissolution assets.",
+          "source_refs": [
+            "hsr-801-1b-cfr",
+            "hsr-801-2f-cfr"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-10-10"
+          },
+          "description": "FTC adopted the 2024 HSR Premerger Notification Final Rule (89 FR 89216, effective Feb. 10, 2025) expanding minority LP/LLC disclosures on reportable filings while leaving the 50% § 801.2(f)(1)(i) filing threshold unchanged.",
+          "source_refs": [
+            "ftc-hsr-final-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Antitrust enforcers blinded to sub-50% horizontal joint ventures, multi-billion-dollar LLC minority stakes, and multi-sponsor consortiums",
+      "moving_party": "Strategic buyers or PE consortiums organizing targets as LLCs and capping individual economic slices at 49.9%",
+      "protection_summary": "HSR requires pre-closing antitrust notice on large minority corporate voting-stock stakes exceeding the statutory dollar threshold.",
+      "protection_basis": "15 U.S.C. § 18a vs. 16 C.F.R. §§ 801.1(b)(1)(ii) and 801.2(f)(1)(i).",
+      "holder_exposure": "Converting or housing a target inside a Delaware LLC lets a direct competitor buy a $2 billion, 49.9% stake plus board seats and budget vetoes with zero HSR filing.",
+      "mover_optionality": "Structure target or acquisition vehicle as an LLC with <=49.9% profit/dissolution shares per buyer so neither the minority purchase nor sponsor UPE attribution fires.",
+      "who": {
+        "value": "coalition",
+        "detail": "Structured between acquiror(s) and LLC target or co-investing PE sponsors.",
+        "source_refs": [
+          "hsr-801-1b-cfr",
+          "hsr-801-2f-cfr"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Expressly non-reportable under current FTC regulations whenever each holder stays below 50.0% profits and dissolution assets.",
+        "source_refs": [
+          "hsr-801-2f-cfr"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Bright-line 50% profits or dissolution-assets definition in 16 C.F.R. § 801.1(b)(1)(ii).",
+        "source_refs": [
+          "hsr-801-1b-cfr"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Zero pre-merger HSR filing required below 50.0% LLC economic control.",
+        "source_refs": [
+          "hsr-801-2f-cfr"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Subject only to post-closing Clayton Act § 7 or § 8 interlocking-directorate enforcement.",
+        "source_refs": [
+          "ftc-hsr-final-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Exempts sub-50% multi-billion-dollar LLC stakes and 3-way PE consortiums from HSR pre-merger reporting or UPE look-through.",
+        "source_refs": [
+          "hsr-801-1b-cfr",
+          "hsr-801-2f-cfr"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because 16 C.F.R. Section 801.1(b) tests LLC control strictly at 50% of profits or dissolution assets rather than board seats or dollar size, a $2 billion 49.9% acquisition of a Delaware LLC skips HSR filing completely where the exact same stake in a Delaware corporation would be mandatory."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "hsr-801-2f-cfr",
+      "locator": "16 C.F.R. § 801.2(f)(1)(i) · Non-Corporate Interest Acquisition Trigger",
+      "text": "An acquisition of non-corporate interests which confers control of a non-corporate entity is an acquisition of all the underlying assets of that entity. Any acquisition of non-corporate interests which does not confer control of the non-corporate entity is not an acquisition of voting securities or assets.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "does not confer control",
+        "is not an acquisition of voting securities or assets"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Treating every sub-50% LLC or LP unit acquisition as 'neither voting securities nor assets' under 16 C.F.R. § 801.2(f)(1)(i) creates a stark corporate-form arbitrage where identical $500M+ 49.9% investments trigger mandatory HSR filings in corporations while closing unreported in LLCs.",
+    "strongest_counterargument": "When adopting the 2005 non-corporate rules, the FTC reasoned LLCs lack uniform 'voting stock' and concluded sub-50% partnership investments rarely transfer unilateral operational control.",
+    "response": "Modern Delaware LLC agreements routinely vest 49.9% strategic investors with manager-appointment rights and broad negative vetoes indistinguishable from corporate control blocks.",
+    "outcome": "upheld",
+    "source_refs": [
+      "hsr-801-1b-cfr",
+      "hsr-801-2f-cfr",
+      "ftc-hsr-final-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal merger-control regulations (16 C.F.R. §§ 801.1(b) & 801.2(f); 2005 rulemaking through 2025 HSR form overhaul).",
+    "reviewed_sources": [
+      {
+        "id": "hsr-801-1b-cfr",
+        "kind": "regulation",
+        "title": "16 C.F.R. § 801.1(b)(1)(ii) (Definition of Control for Unincorporated Entities)",
+        "publisher": "Electronic Code of Federal Regulations",
+        "citation": "16 C.F.R. § 801.1(b)(1)(ii)",
+        "pin_cite": "50-Percent Profits or Assets-Upon-Dissolution Test (Excluding Board Appointment Power)",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-H/part-801/section-801.1",
+        "retrieved_date": "2026-12-28",
+        "version": "Current eCFR",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hsr-801-2f-cfr",
+        "kind": "regulation",
+        "title": "16 C.F.R. § 801.2(f)(1)(i) (Acquisitions of Non-Corporate Interests)",
+        "publisher": "Electronic Code of Federal Regulations",
+        "citation": "16 C.F.R. § 801.2(f)(1)(i)",
+        "pin_cite": "HSR Reportability Restricted Strictly to Acquisitions Conferring >=50% Control",
+        "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-H/part-801/section-801.2",
+        "retrieved_date": "2026-12-28",
+        "version": "Current eCFR",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ftc-hsr-final-2024",
+        "kind": "regulation",
+        "title": "Premerger Notification; Reporting and Waiting Period Requirements (2024 Final Rule)",
+        "publisher": "Federal Trade Commission",
+        "citation": "89 FR 89216 (Nov. 12, 2024; adopted Oct. 10, 2024, effective Feb. 10, 2025)",
+        "pin_cite": "Expanded 5%-to-49.9% Minority Holder Disclosures on Otherwise Reportable Filings",
+        "url": "https://www.federalregister.gov/documents/2024/11/12/2024-25024/premerger-notification-reporting-and-waiting-period-requirements",
+        "retrieved_date": "2026-12-28",
+        "version": "Final Rule (effective Feb. 10, 2025)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "If an LLC waterfall grants variable profit tiers, 16 C.F.R. § 801.1(b)(1)(ii) tests whether any holder would receive >=50% of residual assets upon hypothetical dissolution on the most recent balance sheet, and Clayton Act § 8 still bars competing board interlocks."
+    ]
+  },
+  "detection_prompt": "When evaluating LLC or partnership unit acquisitions, test both prongs of 16 C.F.R. § 801.1(b)(1)(ii) (current profit share and hypothetical balance-sheet liquidation waterfall including preferred return preferences that can push a 49% common holder above 50% of dissolution assets).",
+  "related_advisories": [
+    "LVE-2026-0063",
+    "LVE-2026-0057",
+    "LVE-2026-0048"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

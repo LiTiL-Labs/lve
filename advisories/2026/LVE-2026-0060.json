@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0060",
+  "revision": 1,
+  "pin": "LVE-2026-0060@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0060",
+  "json_url": "https://lve.litil.ai/LVE-2026-0060.json",
+  "legacy_aliases": [],
+  "title": "The Perry / Mylan \"Empty Voting\" Merger Vote Arbitrage",
+  "historical_tag": "(Perry / Mylan-King, 2004 to 2009)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1030@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "United States Federal Securities & Corporate Law",
+  "affected_instrument": "Mylan Laboratories Record-Date Common Shares (26.6M Shares / 9.89%) Paired With Offsetting ISDA Short Equity Swaps (Mylan / King Merger, Nov. 2004)",
+  "proposition": "By purchasing 9.89% (26.6 million shares) of acquiror Mylan's physical voting stock while simultaneously entering 1-for-1 offsetting short equity swaps with dealer banks, hedge fund Perry Corp. became Mylan's largest voting shareholder with $0 net economic exposure to Mylan's stock drop, intending to vote Mylan into overpaying for target King Pharmaceuticals where Perry held a 7 million-share long profit stake.",
+  "mechanics": [
+    "In July 2004, Mylan Laboratories agreed to acquire King Pharmaceuticals in a $4 billion stock-for-stock merger at a 61% premium; Mylan's stock immediately plunged 16%, activist Carl Icahn took a 9.8% stake in Mylan to vote the deal down, and King's stock traded far below the implied deal price.",
+    "Perry Corp. owned 7 million King shares standing to make ~$28 million if Mylan closed the deal. Over four weeks in late 2004, Perry bought 26.6 million physical Mylan shares (9.89% of Mylan's vote) from Bear Stearns and Goldman Sachs while simultaneously entering short equity swaps and risk-reversal hedges canceling 100% of Perry's economic exposure to Mylan's share price (leaving Perry with 9.89% of Mylan's votes and negative net economic alignment once its King stake was counted).",
+    "Moreover, Perry delayed public disclosure by claiming 'passive institutional' Schedule 13G eligibility until after Icahn sued (the merger ultimately collapsed on unrelated King accounting restatements); on July 21, 2009 (Exchange Act Rel. No. 60351), the SEC fined Perry $150,000 for misusing passive Schedule 13G when acquiring shares specifically to swing a merger vote, while underlying corporate law still counts record-date legal shares regardless of economic hedging."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "perry-mylan-empty-vote",
+        "mode": "contract",
+        "class_pin": "LVC-1030@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "26.6M physical shares + 1-for-1 short equity swaps manufacture 9.89% merger vote at $0 acquiror risk",
+        "premise": "Arbitrage fund holds 7M shares of target King (profiting ~$28M if Mylan closes) while Mylan shares plunge 16% and face a 9.8% activist 'No' bloc.",
+        "source_refs": [
+          "sec-perry-2009",
+          "hu-black-empty-voting"
+        ],
+        "record_outcome": "SEC fined Perry $150K for late Schedule 13D disclosure (Rel. No. 60351, 2009); state corporate law continues to count swap-hedged shares absent charter net-long rules.",
+        "steps": [
+          {
+            "id": "buy-physical-acquiror-votes",
+            "actor": "Merger-Arbitrage Hedge Fund (Perry)",
+            "clause_gate": "Record-Date Share Voting Rule",
+            "move": "Purchases 26.6M physical shares of acquiror Mylan (9.89% of total voting stock) from prime brokers ahead of the merger record date.",
+            "effect": "Becomes Mylan's single largest record-date voting shareholder.",
+            "source_refs": [
+              "sec-perry-2009"
+            ]
+          },
+          {
+            "id": "zero-economics-via-short-swaps",
+            "actor": "Fund + Prime-Broker Derivatives Desks",
+            "clause_gate": "ISDA 1-for-1 Short Equity Swap Hedge",
+            "move": "Simultaneously enters offsetting short equity swaps on 26.6M Mylan shares, transferring 100% of Mylan price gains and losses back to the dealer banks.",
+            "effect": "Holds 9.89% of Mylan's votes with $0 net Mylan economic risk and a ~$28M target-side incentive for Mylan to overpay.",
+            "source_refs": [
+              "sec-perry-2009",
+              "hu-black-empty-voting"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 forces 5-day synthetic disclosure past 5%, which exposes the hedge publicly without disqualifying the hedged votes or stopping <5% empty blocs."
+              },
+              "how_stopped": "L2 conditions contested-election and merger voting eligibility on certified net-long economic ownership after deducting offsetting short or swap hedges."
+            }
+          },
+          {
+            "id": "delay-disclosure-via-13g",
+            "actor": "Arbitrage Fund Before Vote",
+            "clause_gate": "Rule 13d-1(b) Institutional 13G Claim",
+            "move": "Withholds prompt 13D disclosure by claiming passive institutional 13G status until exposed; SEC later sanctions the 13G misuse ($150K penalty) in 2009.",
+            "effect": "Confirms 13D disclosure applies past 5% when buying to vote, while sub-5% empty voting and vote counting remain open.",
+            "source_refs": [
+              "sec-perry-2009"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Mylan Acquiror Voting Weight vs. Net Economic Stake",
+          "before_label": "Unhedged 9.89% Stockholder",
+          "after_label": "Perry 9.89% Swap-Hedged Position",
+          "closed_label": "Under L2 Net-Long Voting Alignment",
+          "rows": [
+            {
+              "label": "Voting Power in Acquiror Merger Vote",
+              "before_text": "9.89% (26.6M votes)",
+              "after_text": "9.89% (26.6M votes)",
+              "closed_text": "0% eligible votes (net economic stake = 0)",
+              "polarity": "mover-gain",
+              "before_weight": 99,
+              "after_weight": 99,
+              "closed_weight": 0
+            },
+            {
+              "label": "Economic Loss If Acquiror Overpays",
+              "before_text": "9.89% of Mylan market-cap drop",
+              "after_text": "$0 on Mylan (+$28M gain on King target)",
+              "closed_text": "Voting weight matched 1-for-1 to net risk",
+              "polarity": "protected-loss",
+              "before_weight": 99,
+              "after_weight": 0,
+              "closed_weight": 99
+            }
+          ],
+          "footnote": "Data from In re Perry Corp., SEC Exchange Act Rel. No. 60351 (July 21, 2009).",
+          "source_refs": [
+            "sec-perry-2009",
+            "hu-black-empty-voting"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2004-07-26"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2004-09-24"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2004-11-19"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2004-11-29"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2004-12-13"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2009-07-21"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "State corporate statutes still attach one vote per record share without testing whether economic risk was hedged away"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2004-11-19"
+          },
+          "description": "Perry crossed 5% and accumulated 26.6M physical Mylan shares (9.89%) hedged dollar-for-dollar via short equity swaps to vote Mylan in favor of acquiring King.",
+          "source_refs": [
+            "sec-perry-2009",
+            "hu-black-empty-voting"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2004-12-13"
+          },
+          "description": "High River / Carl Icahn sued Perry in federal court seeking to enjoin Perry's hedged empty votes in the Mylan-King merger.",
+          "source_refs": [
+            "hu-black-empty-voting"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2009-07-21"
+          },
+          "description": "SEC Exchange Act Release No. 60351 censured and fined Perry Corp. $150,000 for failing to file Schedule 13D within 10 days after buying shares to influence a merger vote.",
+          "source_refs": [
+            "sec-perry-2009"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Unhedged acquiror stockholders relying on fellow voters to share economic downside of an overpriced acquisition",
+      "moving_party": "Merger-arbitrage fund long the target and holding fully hedged physical shares in the acquiror",
+      "protection_summary": "Corporate democracy assumes a 9.9% voter suffers 9.9% of the loss if an acquisition destroys acquiror value.",
+      "protection_basis": "One-share-one-vote corporate statutes (e.g., DGCL § 212 / Pa. BCL) and Exchange Act § 13(d) disclosure.",
+      "holder_exposure": "A fund long the target can rent 9.9% of the acquiror's voting power for pennies in swap financing fees with $0 acquiror price risk, voting the acquiror into an overpayment.",
+      "mover_optionality": "Buy physical voting shares for the record date while simultaneously shorting 100% of the economic exposure back to the prime broker via equity swaps.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executed bilaterally between the arbitrage fund and prime-broker equity derivatives desks.",
+        "source_refs": [
+          "sec-perry-2009"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Timed across the merger proxy record date.",
+        "source_refs": [
+          "sec-perry-2009",
+          "hu-black-empty-voting"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "State corporate law attaches voting power strictly to record share ownership on the record date.",
+        "source_refs": [
+          "hu-black-empty-voting"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Requires Schedule 13D within 5 business days past 5% (Perry's 13G delay was sanctioned); below 5% empty voting stays undisclosed.",
+        "source_refs": [
+          "sec-perry-2009"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Votes cast by record shares remain valid under default corporate statutes unless charter or court restricts empty votes.",
+        "source_refs": [
+          "hu-black-empty-voting"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Decouples 9.89% voting control completely from economic ownership (creating negative net economic alignment).",
+        "source_refs": [
+          "sec-perry-2009",
+          "hu-black-empty-voting"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Pairing physical record-date stock purchases with 1-for-1 offsetting short equity swaps lets a merger arbitrageur buy 9.9% of an acquiror's vote for zero net economic risk to force through a deal benefiting its target stake."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sec-perry-2009",
+      "locator": "SEC Exchange Act Rel. No. 60351, ¶¶ 2, 13-15 (July 21, 2009)",
+      "text": "Perry acquired shares of Mylan common stock in order to vote those shares in favor of a proposed merger between Mylan and King Pharmaceuticals, Inc. ('King'), in which Perry held 7 million shares... Through a series of hedging transactions involving equity swaps, Perry eliminated all economic exposure to Mylan's stock price while acquiring voting power over 9.89% of Mylan's common stock.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "eliminated all economic exposure",
+        "voting power over 9.89%"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "While the SEC barred using passive Schedule 13G to hide >5% hedged vote-buying (Rel. No. 60351), sub-5% hedged empty voting requires zero 13D disclosure and default corporate statutes still count 100% hedged shares on par with unhedged shares.",
+    "strongest_counterargument": "Defenders of empty voting argue liquid derivative markets price voting power separately only when governance value is contested and that disqualifying hedged shares would complicate street-name proxy tabulation.",
+    "response": "Unlike unhedged owners, a voter long the target and 100% hedged on the acquiror profits directly from destroying acquiror value, inverting the premise of stockholder merger approval.",
+    "outcome": "upheld",
+    "source_refs": [
+      "sec-perry-2009",
+      "hu-black-empty-voting"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. federal securities law (Exchange Act § 13(d)) and state corporate voting law (2004 Mylan-King merger; July 21, 2009 SEC Order; DGCL § 213(a) dual record-date response).",
+    "reviewed_sources": [
+      {
+        "id": "sec-perry-2009",
+        "kind": "opinion",
+        "title": "In the Matter of Perry Corp. (Order Instituting Cease-and-Desist Proceedings)",
+        "publisher": "U.S. Securities and Exchange Commission",
+        "citation": "Exchange Act Release No. 60351, Admin. Proc. File No. 3-13561 (July 21, 2009)",
+        "pin_cite": "Findings of Fact on 26.6M Hedged Mylan Shares (9.89%), Zero Economic Exposure & Schedule 13D Violation",
+        "url": "https://www.sec.gov/litigation/admin/2009/34-60351.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "SEC Administrative Order (July 21, 2009)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hu-black-empty-voting",
+        "kind": "staff-report",
+        "title": "Henry T.C. Hu & Bernard Black, The New Vote Buying: Empty Voting and Hidden (Morphable) Ownership",
+        "publisher": "Southern California Law Review / ECGI Finance Working Paper",
+        "citation": "79 S. Cal. L. Rev. 811, 828-36 (2006)",
+        "pin_cite": "Primary Case Study & Structural Mechanics of Perry-Mylan-King Empty Voting Transaction",
+        "url": "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=904004",
+        "retrieved_date": "2026-12-28",
+        "version": "79 S. Cal. L. Rev. 811 (2006)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "In 2009, Delaware amended DGCL § 213(a) to permit boards to set a later voting record date closer to the meeting date than the notice record date, reducing post-record-date empty-voting drift without prohibiting swap-hedged shares held through the meeting date."
+    ]
+  },
+  "detection_prompt": "In contested acquiror merger votes or proxy contests, check Schedule 13D Item 6 filings for offsetting short swaps, set split notice/voting record dates under DGCL § 213(a), and check charter/bylaw rules for net-long economic certification.",
+  "related_advisories": [
+    "LVE-2026-0059",
+    "LVE-2026-0049",
+    "LVE-2026-0009"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

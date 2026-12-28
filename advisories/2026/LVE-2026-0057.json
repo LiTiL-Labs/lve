@@ -1,0 +1,330 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0057",
+  "revision": 1,
+  "pin": "LVE-2026-0057@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0057",
+  "json_url": "https://lve.litil.ai/LVE-2026-0057.json",
+  "legacy_aliases": [],
+  "title": "The Regency MLP 'Conclusive Good Faith' Conflict Shield",
+  "historical_tag": "(Dieckman v. Regency, 2017 to 2021)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1029@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Regency Energy Partners LP Amended Limited Partnership Agreement Sections 7.9(a)-(b) & 7.10(b) ($11B Affiliate Merger with Energy Transfer Partners, Jan. 2015)",
+  "proposition": "Eliminating all default fiduciary duties under 6 Del. C. § 17-1101(d) and granting a General Partner a 'conclusive presumption of good faith' upon Conflicts Committee sign-off or a banker fairness opinion let Energy Transfer close an $11 billion conflicted MLP roll-up and ultimately defeat damages post-trial even after the Delaware Supreme Court found deceptive committee rotation breached the implied covenant.",
+  "mechanics": [
+    "Regency's LP Agreement waived all common-law fiduciary duties under 6 Del. C. § 17-1101(d) and provided in Section 7.9(a)-(b) that any conflicted transaction approved by 'Special Approval' of a two-member independent Conflicts Committee (or unitholder approval, or backed by a fairness opinion under Section 7.10(b)) was conclusively presumed in good faith and immune from challenge.",
+    "To clear an $11 billion unit-for-unit merger into common-controller Energy Transfer Partners in January 2015, an affiliate director joined Regency's two-person Conflicts Committee on January 16 while still serving on a sister Sunoco LP board, resigned from Sunoco four days later on January 20, approved the merger on January 25, and rejoined the sister board the day the merger closed.",
+    "In January 2017 (155 A.3d 358), the Delaware Supreme Court held the GP could not invoke the Section 7.9(a) safe harbor because deceptive committee rotation and misleading proxy claims violated the non-waivable implied covenant; yet on remand (2021 WL 537325, aff'd, 264 A.3d 641 (Del. 2021)), the GP still won $0 damages by satisfying the agreement's stripped-down fallback 'fair and reasonable' clause."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "regency-mlp-safe-harbor-stack",
+        "mode": "contract",
+        "class_pin": "LVC-1029@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Fiduciary waiver + revolving-door Conflicts Committee shields $11B affiliate MLP merger",
+        "premise": "Regency's LP Agreement waives all fiduciary duties under 6 Del. C. § 17-1101(d) and insulates conflicted deals cleared via two-member Conflicts Committee Special Approval or fallback contractual standards.",
+        "source_refs": [
+          "dieckman-delsupr-2017",
+          "dieckman-posttrial-2021",
+          "drulpa-17-1101"
+        ],
+        "record_outcome": "Supreme Court pierced safe harbors under the implied covenant (155 A.3d 358), yet defendants won $0 damages post-trial under the LP Agreement's fallback test (264 A.3d 641).",
+        "steps": [
+          {
+            "id": "rotate-sister-board-director",
+            "actor": "Sponsor General Partner Board",
+            "clause_gate": "LP Agreement § 7.9(a)(i) Special Approval Definition",
+            "move": "Has an affiliate director resign from a sister Energy Transfer board for the merger negotiation window, join Regency's two-person Conflicts Committee, and rejoin the sister board on closing day.",
+            "effect": "Claims technical literal satisfaction of committee non-affiliation to trigger an irrebuttable good-faith shield.",
+            "source_refs": [
+              "dieckman-delsupr-2017"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 bars any person serving on an affiliate board within two years before or after committee service from sitting on a Conflicts Committee and removes standalone fairness-opinion conclusive shields."
+            }
+          },
+          {
+            "id": "pierce-safe-harbor-via-implied-covenant",
+            "actor": "Delaware Supreme Court (2017)",
+            "clause_gate": "Non-Waivable Implied Covenant (6 Del. C. § 17-1101(d))",
+            "move": "Holds deceptive committee staging and omitted proxy disclosures invalidate both Special Approval and unitholder-vote safe harbors.",
+            "effect": "Sends the $11B closed merger back to Chancery for trial under the LP Agreement's remaining text.",
+            "source_refs": [
+              "dieckman-delsupr-2017",
+              "drulpa-17-1101"
+            ]
+          },
+          {
+            "id": "win-zero-damages-on-fallback",
+            "actor": "General Partner at Post-Trial Remand",
+            "clause_gate": "LP Agreement § 7.9(a)(iv) 'Fair and Reasonable' Fallback",
+            "move": "Proves the unit-for-unit exchange ratio satisfied the bare contractual 'fair and reasonable' fallback without fiduciary disgorgement remedies.",
+            "effect": "Ends six years of litigation with $0 damages paid to public unitholders (affirmed 264 A.3d 641).",
+            "source_refs": [
+              "dieckman-posttrial-2021"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Judicial Review & Unitholder Remedy on $11B Conflicted Merger",
+          "before_label": "Corporate Entire-Fairness Baseline",
+          "after_label": "MLP Waived-Duty Stack (Regency)",
+          "closed_label": "Under L1/L2 Strict Independence & Disclosure Rider",
+          "rows": [
+            {
+              "label": "Conflicted Committee Disqualification",
+              "before_text": "Automatic entire-fairness burden on controller",
+              "after_text": "Pierced only via 6-year implied-covenant fight",
+              "closed_text": "Express 2-year pre/post affiliate-board ban",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 25,
+              "closed_weight": 90
+            },
+            {
+              "label": "Final Monetary Recovery on Process Breach",
+              "before_text": "Equitable rescissory or fair-dealing damages",
+              "after_text": "$0 post-trial recovery (264 A.3d 641)",
+              "closed_text": "Objective fairness & full disclosure floor",
+              "polarity": "mover-gain",
+              "before_weight": 30,
+              "after_weight": 100,
+              "closed_weight": 40
+            }
+          ],
+          "footnote": "Litigation history from Dieckman v. Regency GP LP, 155 A.3d 358 (Del. 2017) and 264 A.3d 641 (Del. 2021).",
+          "source_refs": [
+            "dieckman-delsupr-2017",
+            "dieckman-posttrial-2021"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2015-01-25"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2015-04-30"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2015-01-25"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2015-01-26"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2015-06-10"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2021-11-03"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Delaware LP and LLC agreements continue to eliminate default fiduciary duties under 6 Del. C. §§ 17-1101(d) and 18-1101(c)"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-01-25"
+          },
+          "description": "Regency GP's two-member Conflicts Committee (including a director temporarily rotated off a sister Energy Transfer board) approved the $11B affiliate merger with ETP.",
+          "source_refs": [
+            "dieckman-delsupr-2017"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-01-20"
+          },
+          "description": "The Delaware Supreme Court reversed dismissal (155 A.3d 358), holding the implied covenant bars deceptive manufacture of Conflicts Committee independence.",
+          "source_refs": [
+            "dieckman-delsupr-2017",
+            "drulpa-17-1101"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-11-03"
+          },
+          "description": "Following remand trial (2021 WL 537325), the Delaware Supreme Court affirmed $0 damages (264 A.3d 641) because the deal satisfied the agreement's contractual 'fair and reasonable' fallback.",
+          "source_refs": [
+            "dieckman-posttrial-2021"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public minority unitholders in Delaware MLPs and LLCs with waived fiduciary duties",
+      "moving_party": "Sponsor-controlled General Partner merging sibling partnerships on conflicted exchange ratios",
+      "protection_summary": "Genuinely independent Conflicts Committee bargaining and unconflicted valuation review.",
+      "protection_basis": "LP Agreement Section 7.9(a) Special Approval prerequisites and the non-waivable implied covenant under 6 Del. C. § 17-1101(d).",
+      "holder_exposure": "Waiving fiduciary duties replaces entire-fairness scrutiny with layered contractual shields (Special Approval, unitholder vote, fairness opinion, and subjective good faith) where even a proven committee breach can yield $0 recovery.",
+      "mover_optionality": "Eliminate common-law fiduciary duties by statute and layer Special Approval, fairness-opinion presumptions, and contractual fallback tests.",
+      "who": {
+        "value": "unilateral",
+        "detail": "General Partner controls board appointments, committee staffing, and merger initiation.",
+        "source_refs": [
+          "dieckman-delsupr-2017"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered upon Conflicts Committee approval or fairness-opinion reliance under Sections 7.9 and 7.10.",
+        "source_refs": [
+          "dieckman-delsupr-2017"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express fiduciary elimination authorized by 6 Del. C. § 17-1101(d).",
+        "source_refs": [
+          "drulpa-17-1101"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Proxy statement mailed ahead of unitholder vote (omitting sister-board rotation).",
+        "source_refs": [
+          "dieckman-delsupr-2017"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Post-trial judgment awarded $0 damages despite breaching committee-independence covenant (264 A.3d 641).",
+        "source_refs": [
+          "dieckman-posttrial-2021"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Eliminated common-law fiduciary remedies across an $11B conflicted merger.",
+        "source_refs": [
+          "dieckman-delsupr-2017",
+          "dieckman-posttrial-2021"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Delaware LP and LLC agreements that strip fiduciary duties under 6 Del. C. Section 17-1101(d) stack conclusive good-faith presumptions so deeply that public unitholders recovered $0 post-trial even after proving a revolving-door Conflicts Committee breach."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "dieckman-delsupr-2017",
+      "locator": "Regency LP Agreement § 7.9(a), quoted at 155 A.3d at 362-63",
+      "text": "Unless otherwise expressly provided... whenever a potential conflict of interest exists or arises between the General Partner or any of its Affiliates, on the one hand, and the Partnership... any resolution or course of action by the General Partner or its Affiliates in respect of such conflict of interest shall be permitted and deemed approved by all Partners, and shall not constitute a breach of this Agreement... if the resolution or course of action is (i) approved by Special Approval...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "permitted and deemed approved by all Partners"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Even when common-law fiduciary duties are eliminated under 6 Del. C. § 17-1101(d), the implied covenant forbids manufacturing Conflicts Committee independence via temporary affiliate-board resignations or misleading unitholder disclosures, though plaintiffs must still prove economic damages against the contract's fallback standard.",
+    "strongest_counterargument": "Regency GP argued that because the LP Agreement expressly defined exact technical exclusions for Conflicts Committee service, literal compliance at the moment of appointment precluded any implied-covenant inquiry.",
+    "response": "The Delaware Supreme Court unanimously rejected technical literalism on safe-harbor conditions (155 A.3d at 368-69), while Chancery later held post-trial that the 13% exchange-ratio premium caused $0 compensable loss.",
+    "outcome": "mixed",
+    "source_refs": [
+      "dieckman-delsupr-2017",
+      "dieckman-posttrial-2021",
+      "drulpa-17-1101"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Delaware alternative-entity (LP/LLC) law (2015 Regency/ETP merger; 2017 & 2021 Delaware Supreme Court rulings).",
+    "reviewed_sources": [
+      {
+        "id": "dieckman-delsupr-2017",
+        "kind": "opinion",
+        "title": "Dieckman v. Regency GP LP",
+        "publisher": "Supreme Court of the State of Delaware",
+        "citation": "155 A.3d 358 (Del. Jan. 20, 2017)",
+        "pin_cite": "Implied-Covenant Reversal of Safe-Harbor Dismissal on Revolving-Door Conflicts Committee",
+        "url": "https://courts.delaware.gov/opinions/download.aspx?id=251660",
+        "retrieved_date": "2026-12-28",
+        "version": "En Banc Opinion (Jan. 20, 2017)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dieckman-posttrial-2021",
+        "kind": "opinion",
+        "title": "Dieckman v. Regency GP LP (Post-Trial & Affirmance)",
+        "publisher": "Court of Chancery & Supreme Court of Delaware",
+        "citation": "2021 WL 537325 (Del. Ch. Feb. 15, 2021), aff'd, 264 A.3d 641 (Del. Nov. 3, 2021)",
+        "pin_cite": "Post-Trial Finding of Breach Without Damages Under Section 7.9(a)(iv) Fair-and-Reasonable Standard",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=316760",
+        "retrieved_date": "2026-12-28",
+        "version": "Post-Trial Opinion & Affirmance (2021)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "drulpa-17-1101",
+        "kind": "statute",
+        "title": "Delaware Revised Uniform Limited Partnership Act § 17-1101(d)",
+        "publisher": "State of Delaware",
+        "citation": "6 Del. C. § 17-1101(d)",
+        "pin_cite": "Statutory Authorization to Eliminate Fiduciary Duties While Preserving Implied Covenant",
+        "url": "https://delcode.delaware.gov/title6/c017/sc11/index.html#17-1101",
+        "retrieved_date": "2026-12-28",
+        "version": "6 Del. C. § 17-1101(d)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential J.P. Morgan valuation presentations not reproduced in the 2021 post-trial Chancery opinion."
+    ],
+    "non_claims": [
+      "Where a conflicted MLP merger also causes acute financial harm failing the fallback contractual standard (as in Baker Hughes / Energy Transfer 'Sprint' cases), substantial damages can be awarded once safe harbors are pierced."
+    ]
+  },
+  "detection_prompt": "In any Delaware LP or LLC agreement waiving fiduciary duties, check all four safe-harbor tracks (Conflicts Committee Special Approval, majority-of-units vote, fairness-opinion conclusive presumption in § 7.10(b), and 'fair and reasonable' fallback) plus multi-year lookback rules on committee independence.",
+  "related_advisories": [
+    "LVE-2026-0044",
+    "LVE-2026-0050",
+    "LVE-2026-0054"
+  ],
+  "receipt_ids": [],
+  "reviewed_by": "Litil Labs Registry Review"
+}

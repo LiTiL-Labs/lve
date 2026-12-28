@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1029",
+  "revision": 1,
+  "pin": "LVC-1029@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1029@1",
+  "title": "Alternative-entity fiduciary elimination and conclusive good-faith safe harbors",
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1009@1",
+    "LVC-1026@1"
+  ],
+  "mechanism": "Under 6 Del. C. §§ 17-1101(d) and 18-1101(c), Delaware LP and LLC agreements routinely eliminate all common-law fiduciary duties and confer an irrebuttable 'conclusive presumption of good faith' whenever a conflicted General Partner or Manager obtains Special Approval from a Conflicts Committee or attaches an investment-bank fairness opinion.",
+  "detection_focus": "Inspect the Partnership or Operating Agreement Fiduciary Duties and Conflict-Resolution sections to see whether common-law duties are replaced by a contractual 'subjective good faith' standard and whether an investment-bank fairness opinion alone triggers a conclusive presumption of good faith without a committee review.",
+  "defeating_conditions": [
+    "Requiring Conflicts Committee members to satisfy strict multi-year independence rules prohibiting overlapping affiliate board seats before or immediately after committee service.",
+    "Eliminating standalone fairness-opinion conclusive presumptions so conflicted drop-downs require both uncoerced Conflicts Committee negotiation and accurate proxy disclosure."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Strict multi-year Conflicts Committee independence and elimination of standalone fairness-opinion shields",
+      "requirement": "Bar affiliate directors from Conflicts Committee seats and require affirmative committee approval rather than a standalone banker fairness opinion to invoke safe-harbor protection.",
+      "criteria": [
+        "Disqualifies any individual serving on, or offered a seat on, any affiliate board within two years before or after Conflicts Committee service.",
+        "Eliminates conclusive good-faith presumptions triggered solely by an investment-bank fairness opinion without independent committee approval."
+      ],
+      "rider": "Special Approval requires a Conflicts Committee composed exclusively of members holding no affiliate board seat within two years before or after service, and no investment-bank fairness opinion alone shall confer a conclusive presumption of good faith without Special Approval.",
+      "residual_risk": "Incomplete financial projections or undisclosed sponsor conflicts withheld from the committee or unitholders can still distort the committee vote."
+    },
+    "L2": {
+      "title": "Full material disclosure condition on safe-harbor validity and objective fairness baseline",
+      "requirement": "Condition Special Approval safe-harbor protection on complete disclosure of material facts and affiliate relationships to both the Conflicts Committee and public unitholders.",
+      "criteria": [
+        "Disqualifies any individual serving on, or offered a seat on, any affiliate board within two years before or after Conflicts Committee service.",
+        "Eliminates conclusive good-faith presumptions triggered solely by an investment-bank fairness opinion without independent committee approval.",
+        "Voids any contractual presumption of good faith if material financial projections or committee-member conflicts are omitted or misstated.",
+        "Preserves an objective 'fair and reasonable to the Partnership' floor when safe-harbor prerequisites fail."
+      ],
+      "rider": "Special Approval requires a Conflicts Committee composed exclusively of members holding no affiliate board seat within two years before or after service, and no investment-bank fairness opinion alone shall confer a conclusive presumption of good faith without Special Approval. Any contractual presumption of good faith attaches only where all material projections, alternatives, and affiliate relationships are fully disclosed to the Conflicts Committee and unitholders, failing which the transaction must be proved objectively fair and reasonable.",
+      "residual_risk": "The General Partner could amend the partnership agreement with affiliate-held units to weaken committee prerequisites unless entrenched."
+    },
+    "L3": {
+      "title": "Unaffiliated minority unitholder consent lock on fiduciary and safe-harbor amendments",
+      "requirement": "Require approval by a majority of unaffiliated common units to amend conflict-resolution, fiduciary, or Special Approval provisions.",
+      "criteria": [
+        "Disqualifies any individual serving on, or offered a seat on, any affiliate board within two years before or after Conflicts Committee service.",
+        "Eliminates conclusive good-faith presumptions triggered solely by an investment-bank fairness opinion without independent committee approval.",
+        "Voids any contractual presumption of good faith if material financial projections or committee-member conflicts are omitted or misstated.",
+        "Preserves an objective 'fair and reasonable to the Partnership' floor when safe-harbor prerequisites fail.",
+        "Excludes General Partner and affiliate units from any vote modifying fiduciary standards or conflict safe harbors."
+      ],
+      "rider": "Special Approval requires a Conflicts Committee composed exclusively of members holding no affiliate board seat within two years before or after service, and no investment-bank fairness opinion alone shall confer a conclusive presumption of good faith without Special Approval. Any contractual presumption of good faith attaches only where all material projections, alternatives, and affiliate relationships are fully disclosed to the Conflicts Committee and unitholders, failing which the transaction must be proved objectively fair and reasonable. No amendment or restatement of the conflict-resolution or Special Approval provisions shall take effect without the affirmative vote of a majority of outstanding units held by unaffiliated public unitholders.",
+      "residual_risk": "Delaware's non-waivable implied covenant of good faith and fair dealing continues to police deceptive committee formation under Dieckman."
+    }
+  }
+}
