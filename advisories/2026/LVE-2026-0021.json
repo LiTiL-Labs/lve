@@ -728,6 +728,5 @@
   },
   "detection_prompt": "For the relevant tax year, identify the legal owner of the IP, each company's incorporation and residence, every entity classification election, the payer and beneficial owner of each royalty, the applicable withholding provisions and the corresponding income inclusion.",
   "related_advisories": [],
-  "receipt_ids": [],
   "reviewed_by": "Litil Labs Registry Review"
 }

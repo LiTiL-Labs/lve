@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0078",
+  "revision": 1,
+  "pin": "LVE-2026-0078@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0078",
+  "json_url": "https://lve.litil.ai/LVE-2026-0078.json",
+  "legacy_aliases": [],
+  "title": "The Lehman Repo 105 Haircut-Driven True-Sale Window Dressing",
+  "historical_tag": "(Lehman Repo 105 / SFAS 140, 2008)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1036@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "United States Federal Securities / England & Wales (True-Sale Opinion)",
+  "affected_instrument": "FASB SFAS 140 ¶¶ 9, 47-49, 218 ('98%-to-102%' Collateral Margin Rule) + Linklaters English-Law GMRA True-Sale Opinion",
+  "proposition": "Because SFAS 140 presumed a repurchase borrower surrendered 'effective control' whenever a repo haircut exceeded 2% (collateral >= 102% of cash) and an attorney issued a true-sale opinion, Lehman routed $38.6B to $50.38B of fixed-income securities through its London affiliate under a 5% to 8% haircut ('Repo 105/108') right before each 2007-2008 quarter-end, booking short-term borrowings as true sales to use the cash to pay down other liabilities and cut reported net leverage from 13.9x to 12.1x without footnote disclosure until FASB ASU 2011-03 eliminated the collateral-margin test.",
+  "mechanics": [
+    "Under SFAS 140 (Accounting for Transfers and Servicing of Financial Assets), short-term repurchase agreements were normally booked as secured borrowings on the balance sheet because the seller retained 'effective control' over the securities; however, Paragraphs 47-49 and 218 treated effective control as surrendered if the cash received was outside 98% to 102% of collateral value (i.e., at least a 5% haircut for fixed income or 8% for equities) and counsel delivered a bankruptcy 'true sale' opinion.",
+    "Unable to obtain a U.S.-law true-sale opinion on standard fixed-price repos, Lehman transferred U.S. inventory to Lehman Brothers International (Europe) in London to execute Global Master Repurchase Agreements backed by a Linklaters English-law true-sale letter, removing $38.6B (Q4 2007), $49.1B (Q1 2008), and $50.38B (Q2 2008) of assets from its balance sheet for a few days across quarter-end, using the cash proceeds to pay down other debt, and repurchasing the securities days after the Form 10-Q snapshot.",
+    "Lehman's Forms 10-K and 10-Q treated Repo 105 inside swap/derivative commitments rather than disclosing the $50B quarter-end balance-sheet drop; following the March 2010 Valukas Examiner Report and investor/SEC suits (In re Lehman Bros. Sec. & ERISA Litig., 799 F. Supp. 2d 258 (S.D.N.Y. 2011)), FASB issued ASU 2011-03 (Apr. 2011), deleting the 98%-to-102% collateral-maintenance criterion from ASC 860 so fixed-repurchase repos remain on balance sheet as secured debt."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "FASB ASU 2011-03 (effective Dec. 15, 2011) eliminated SFAS 140's collateral-margin test so haircut-driven fixed repos remain on balance sheet as secured borrowings, and S.D.N.Y. sustained federal securities claims over undisclosed Repo 105 usage (799 F. Supp. 2d 258).",
+      "source_refs": [
+        "lehman-repo105-sdny-2011",
+        "usc-15-78m"
+      ]
+    },
+    "paths": [
+      {
+        "id": "lehman-repo-105-quarter-end-sale",
+        "mode": "contract",
+        "class_pin": "LVC-1036@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "5% London repo haircut erases $50.38B of quarter-end assets and debt under SFAS 140",
+        "premise": "A U.S. broker-dealer facing ratings pressure transfers $50.38B of fixed-income inventory to its London subsidiary days before Q2 2008 close to execute 105%-collateralized repos under an English true-sale letter.",
+        "source_refs": [
+          "lehman-repo105-sdny-2011",
+          "usc-15-78m"
+        ],
+        "record_outcome": "Cut reported Q2 2008 net leverage from ~13.9x to 12.1x; after Lehman's collapse, securities-fraud claims survived dismissal (799 F. Supp. 2d 258) and FASB ASU 2011-03 closed the accounting rule.",
+        "steps": [
+          {
+            "id": "route-inventory-to-london-lbie",
+            "actor": "U.S. Broker-Dealer & London Affiliate (LBIE)",
+            "clause_gate": "Linklaters English-Law GMRA True-Sale Opinion",
+            "move": "Transfers $50.38B of U.S. securities to London affiliate LBIE days before quarter-end to access English GMRA title-transfer repos.",
+            "effect": "Obtains the bankruptcy 'true sale' legal letter unobtainable under New York repo law.",
+            "source_refs": [
+              "lehman-repo105-sdny-2011"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 (codified in FASB ASU 2011-03) treats fixed-price repurchase obligations as on-balance-sheet secured debt regardless of collateral haircuts."
+            }
+          },
+          {
+            "id": "post-105-haircut-and-pay-down-debt",
+            "actor": "Lehman Treasury Desk",
+            "clause_gate": "SFAS 140 ¶¶ 47-49 (<98% Cash Proceeds Threshold)",
+            "move": "Posts $105 of bonds per $100 of cash (a 5% haircut), books the cash inflow as a true sale rather than debt, and uses the $50B cash to pay down other liabilities across the 10-Q snapshot.",
+            "effect": "Shaves reported Q2 2008 net leverage from ~13.9x down to 12.1x on the public Form 10-Q balance sheet.",
+            "source_refs": [
+              "lehman-repo105-sdny-2011"
+            ]
+          },
+          {
+            "id": "repurchase-days-later-and-face-10b5-suit",
+            "actor": "Lehman Post-Quarter & S.D.N.Y. Securities Court",
+            "clause_gate": "Forward Repurchase Leg + Exchange Act § 10(b) / § 11",
+            "move": "Buys back the $50.38B of securities days into the new quarter; following Chapter 11, investors sue officers, underwriters, and auditors.",
+            "effect": "S.D.N.Y. sustains fraud and § 11 claims (799 F. Supp. 2d 258) and FASB repeals the haircut sale rule.",
+            "source_refs": [
+              "lehman-repo105-sdny-2011",
+              "usc-15-78m"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Lehman Q2 2008 Reported Balance Sheet ($50.38B Repo 105)",
+          "before_label": "Standard Repo (On-Balance-Sheet)",
+          "after_label": "Repo 105 Snapshot (Q2 2008 10-Q)",
+          "closed_label": "Post-ASU 2011-03 + Daily Avg MD&A",
+          "rows": [
+            {
+              "label": "Visible Repo Debt & Net Leverage Ratio",
+              "before_text": "$50.38B on balance sheet (13.9x net leverage)",
+              "after_text": "$0 repo debt booked (12.1x reported leverage)",
+              "closed_text": "100% on balance sheet + intra-quarter avg table",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 100
+            },
+            {
+              "label": "Quarter-End De-Leveraging Window Dressing",
+              "before_text": "Zero balance-sheet reduction from borrowing",
+              "after_text": "$50.38B temporary asset/liability erasure",
+              "closed_text": "Eliminated by ASC 860 & SEC daily-avg rules",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 100,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "Figures from In re Lehman Bros. Sec. & ERISA Litig., 799 F. Supp. 2d 258, 268-270 (S.D.N.Y. 2011).",
+          "source_refs": [
+            "lehman-repo105-sdny-2011"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2001"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2001"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2001"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2010-03-11"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2010"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2011-07-27"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2011-12-15"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2008-05"
+          },
+          "description": "At Q2 2008 quarter-end, Lehman removed $50.38 billion of assets off balance sheet via London-routed Repo 105/108 transactions, trimming reported net leverage by roughly 1.8 turns.",
+          "source_refs": [
+            "lehman-repo105-sdny-2011"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2011-07-27"
+          },
+          "description": "Judge Lewis Kaplan sustained core Exchange Act § 10(b) and Securities Act § 11 claims over Repo 105 net-leverage disclosures in In re Lehman Bros. Sec. & ERISA Litig., 799 F. Supp. 2d 258 (S.D.N.Y. 2011).",
+          "source_refs": [
+            "lehman-repo105-sdny-2011",
+            "usc-15-78m"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2011-12-15"
+          },
+          "description": "FASB Accounting Standards Update 2011-03 took effect under ASC 860, removing the collateral-margin ('ability to repurchase') test that enabled Repo 105 sale accounting.",
+          "source_refs": [
+            "lehman-repo105-sdny-2011"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Historical Only",
+  "profiles": [
+    {
+      "protected_party": "Public bondholders, equity investors, and counterparties relying on quarterly Form 10-Q leverage ratios",
+      "moving_party": "Leveraged financial institution executing cross-border overcollateralized repos across quarter-end reporting dates",
+      "protection_summary": "Fixed-price repurchase borrowings must stay on the balance sheet as debt so quarterly filings reflect true leverage.",
+      "protection_basis": "Securities Exchange Act § 13(a) (15 U.S.C. § 78m), SEC Reg. S-K Item 303 MD&A, and GAAP ASC 860.",
+      "holder_exposure": "A bright-line 98%-to-102% accounting margin test paired with a foreign true-sale letter hid $50.38B of short-term debt on every quarterly snapshot.",
+      "mover_optionality": "Accept a 5% collateral haircut in London for seven days across quarter-end, derecognize $50B of securities as a 'sale,' pay down visible debt with the cash, and buy the assets right back in week one of the new quarter.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executed internally via intercompany transfer to London affiliate LBIE and standard GMRA counterparties.",
+        "source_refs": [
+          "lehman-repo105-sdny-2011"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Required >=105% collateralization (5% haircut) and an English-law true-sale opinion under pre-2011 SFAS 140.",
+        "source_refs": [
+          "lehman-repo105-sdny-2011"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Combined SFAS 140 ¶¶ 47-49 bright-line collateral test with cross-border Linklaters English-law GMRA opinion.",
+        "source_refs": [
+          "lehman-repo105-sdny-2011"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Omitted from Form 10-Q repo footnotes; surfaced publicly in the March 2010 Examiner Report.",
+        "source_refs": [
+          "lehman-repo105-sdny-2011"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Eliminated under GAAP by FASB ASU 2011-03; sustained against officers and auditors under federal securities law (799 F. Supp. 2d 258).",
+        "source_refs": [
+          "lehman-repo105-sdny-2011",
+          "usc-15-78m"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Understated reported Q2 2008 net leverage from ~13.9x down to 12.1x by erasing $50.38B of balance-sheet assets and debt.",
+        "source_refs": [
+          "lehman-repo105-sdny-2011"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Before FASB ASU 2011-03 closed SFAS 140's collateral-margin loophole and Judge Kaplan sustained securities-fraud claims (799 F. Supp. 2d 258), routing 105%-collateralized repos through an English affiliate let Lehman erase $50.38 billion of debt from quarter-end 10-Q snapshots."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "lehman-repo105-sdny-2011",
+      "locator": "799 F. Supp. 2d at 268-270 (Describing SFAS 140 & Quarter-End Repo 105 Execution)",
+      "text": "Because Lehman could not obtain a true-sale legal opinion under U.S. law for Repo 105 transactions, it routed securities to its London affiliate LBIE under an English-law opinion and SFAS 140's >=102% overcollateralization threshold, temporarily removing $38.6B, $49.1B, and $50.38B of assets and debt at Q4 2007, Q1 2008, and Q2 2008 quarter-ends before repurchasing them days later.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Under pre-2011 SFAS 140 ¶¶ 9 and 47-49, posting 105% collateral meant the cash received fell below the 98%-to-102% 'substantially all' margin band, formally classifying the repo as a true sale plus forward repurchase derivative when paired with a Linklaters English-law true-sale opinion.",
+    "strongest_counterargument": "Economically, Lehman remained 100% obligated to repurchase the exact same bonds days later with interest, and hiding $50B of systematic quarter-end de-leveraging violated MD&A Item 303 and Exchange Act Rule 10b-5 regardless of technical SFAS 140 mechanics.",
+    "response": "Judge Kaplan denied dismissal of investor misrepresentation claims (799 F. Supp. 2d 258, leading to nine-figure officer, underwriter, and auditor settlements), and FASB ASU 2011-03 permanently excised the collateral-margin derecognition test from U.S. GAAP.",
+    "outcome": "rejected",
+    "source_refs": [
+      "lehman-repo105-sdny-2011",
+      "usc-15-78m"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. GAAP (SFAS 140 prior to FASB ASU 2011-03), English GMRA true-sale law, and U.S. federal securities law (799 F. Supp. 2d 258).",
+    "reviewed_sources": [
+      {
+        "id": "lehman-repo105-sdny-2011",
+        "kind": "opinion",
+        "title": "In re Lehman Brothers Securities and ERISA Litigation",
+        "publisher": "U.S. District Court for the Southern District of New York",
+        "citation": "799 F. Supp. 2d 258 (S.D.N.Y. July 27, 2011)",
+        "pin_cite": "Sustaining Securities Act & Exchange Act Claims Over Undisclosed $50.38B Quarter-End Repo 105 Window Dressing",
+        "url": "https://www.courtlistener.com/opinion/2147579/in-re-lehman-bros-securities-and-erisa-litigation/",
+        "retrieved_date": "2026-12-28",
+        "version": "Opinion & Order (July 27, 2011)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-15-78m",
+        "kind": "statute",
+        "title": "Securities Exchange Act of 1934 § 13(a) (Periodical and Other Reports)",
+        "publisher": "United States Code",
+        "citation": "15 U.S.C. § 78m(a)",
+        "pin_cite": "Statutory Requirement for Accurate Periodic Balance-Sheet and MD&A Reporting",
+        "url": "https://www.law.cornell.edu/uscode/text/15/78m",
+        "retrieved_date": "2026-12-28",
+        "version": "15 U.S.C. § 78m",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Technical compliance with a bright-line GAAP rule does not insulate quarterly filings from federal securities liability when overall balance-sheet and MD&A leverage disclosures mislead reasonable investors (799 F. Supp. 2d at 279-283)."
+    ]
+  },
+  "detection_prompt": "Compare period-end short-term repo and commercial-paper balances against intra-quarter daily-average borrowing disclosures in MD&A to detect quarter-end balance-sheet window dressing.",
+  "related_advisories": [
+    "LVE-2026-0076",
+    "LVE-2026-0077",
+    "LVE-2026-0059"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0094",
+  "revision": 1,
+  "pin": "LVE-2026-0094@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0094",
+  "json_url": "https://lve.litil.ai/LVE-2026-0094.json",
+  "legacy_aliases": [],
+  "title": "The Private-Equity Accelerated Monitoring-Fee Extraction",
+  "historical_tag": "(SEC v. Blackstone, 2015 / Apollo, 2016)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1040@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Investment Advisers Act of 1940 § 206(2) & § 206(4) (15 U.S.C. § 80b-6)",
+  "affected_instrument": "Private-Equity Fund Limited Partnership Agreement Management-Fee Offset Clause + Portfolio-Company 10-Year Monitoring Services Agreement ('Lump-Sum Acceleration Upon IPO or Sale')",
+  "proposition": "While private-equity LPAs disclosed that the GP could sign annual 'monitoring agreements' with acquired portfolio companies (often subject to only a 50% to 80% LP management-fee offset, or zero cash rebate once offsets exceeded remaining fund management fees), sponsors signed 10-to-12-year or evergreen portfolio-company monitoring contracts after LP capital closed and triggered lump-sum 'termination accelerations' upon Year-3 IPOs or sales, collecting tens of millions for seven years of future advisory services they would never render until SEC enforcement orders ($39M Blackstone, IA-4219; $52.7M Apollo, IA-4493) penalized post-commitment acceleration undisclosed in the LPA.",
+  "mechanics": [
+    "Private-equity funds acquire operating companies using LP equity and debt. Separate from the fund's 1.5% to 2.0% LP management fee, the GP enters a bilateral 'Monitoring Agreement' directly with each acquired portfolio company paying the GP $1M to $5M per year for board and consulting oversight; under many legacy LPAs, monitoring fees were offset only 50% to 80% against LP management fees (or excess offset credits vanished at fund wind-down with zero cash rebate to LPs).",
+    "Crucially, GPs signed portfolio-company Monitoring Agreements carrying 10-to-12-year terms (or automatic evergreen renewals) alongside a 'termination fee' accelerating the net present value of all remaining future years' fees in a single lump sum whenever the portfolio company went public in an IPO or was sold to a buyer, even though the GP ceased monitoring the sold company and the portfolio company could not negotiate at arm's length against its own controlling owner.",
+    "Because the fund LPA disclosed routine annual monitoring fees while omitting lump-sum post-exit accelerations for unperformed future years (executed years after LPs committed capital), the SEC charged Advisers Act §§ 206(2) and 206(4) breaches in In re Blackstone Management Partners ($39M settlement, Rel. No. IA-4219, Oct. 7, 2015), In re Apollo Management ($52.7M total, Rel. No. IA-4493, Aug. 23, 2016), and In re TPG Capital Advisors ($13M, Rel. No. IA-4830, Dec. 21, 2017); after the Fifth Circuit vacated the SEC's categorical 2023 ban on fees for unperformed services in NAPFM v. SEC (2024), protection again rests on pre-commitment LPA disclosure and 100% cash-rebate fee offsets."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "pe-accelerated-monitoring-fee-extraction",
+        "mode": "contract",
+        "class_pin": "LVC-1040@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "10-year portfolio monitoring agreement accelerates 7 unperformed years into lump-sum IPO payout",
+        "premise": "After LPs lock in 10-year capital under an LPA with incomplete fee-offset rebates, the GP signs a 10-year monitoring contract with an acquired company and triggers lump-sum acceleration upon a Year-3 IPO.",
+        "source_refs": [
+          "sec-blackstone-ia4219",
+          "sec-apollo-ia4493"
+        ],
+        "record_outcome": "SEC ordered $39M (Blackstone, IA-4219) and $52.7M (Apollo, IA-4493) in disgorgement and penalties for failure to disclose acceleration prior to LP commitment.",
+        "steps": [
+          {
+            "id": "close-fund-with-partial-or-nonrebated-offset",
+            "actor": "Private-Equity General Partner",
+            "clause_gate": "LPA Management-Fee Offset Clause",
+            "move": "Closes LP commitments under an LPA permitting portfolio monitoring fees with <100% offset (or zero cash rebate for excess offset carryforwards at fund end).",
+            "effect": "Creates leakage where portfolio-level lump sums exceed offset credits.",
+            "source_refs": [
+              "sec-blackstone-ia4219"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 bars accelerating monitoring fees for unperformed post-exit periods and mandates a 100% dollar-for-dollar management-fee offset plus end-of-fund cash rebate."
+            }
+          },
+          {
+            "id": "sign-10yr-monitoring-contract-and-accelerate-at-yr3-ipo",
+            "actor": "Sponsor-Controlled Portfolio Board",
+            "clause_gate": "Portfolio Monitoring Agreement Termination Clause",
+            "move": "Executes a 10-to-12-year monitoring contract and collects a lump-sum NPV payout for Years 4 through 10 upon a Year-3 IPO or sale.",
+            "effect": "Extracts millions from portfolio equity for future services never rendered.",
+            "source_refs": [
+              "sec-blackstone-ia4219",
+              "sec-apollo-ia4493"
+            ]
+          },
+          {
+            "id": "sec-206-enforcement-on-undisclosed-acceleration",
+            "actor": "U.S. Securities and Exchange Commission",
+            "clause_gate": "Advisers Act §§ 206(2) & 206(4) Fiduciary Duty",
+            "move": "Rules post-commitment ADV/S-1 disclosure insufficient to waive GP conflicts and orders $39M and $52.7M settlements.",
+            "effect": "Shifts market focus to explicit pre-commitment PPM carve-outs versus 100% LP cash-rebate riders.",
+            "source_refs": [
+              "sec-blackstone-ia4219",
+              "sec-apollo-ia4493"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Disposition of Year 4-10 Post-Exit Portfolio Monitoring Fees",
+          "before_label": "Annual Services Rendered Only",
+          "after_label": "Accelerated Exit Lump Sum",
+          "closed_label": "100% LPA Offset + Cash Rebate (L1)",
+          "rows": [
+            {
+              "label": "LP Fund & Exit Proceeds Retained",
+              "before_text": "100% of post-exit value stays in deal equity",
+              "after_text": "Reduced by 7+ yrs unperformed fee lump sum",
+              "closed_text": "100% credited or rebated in cash to LPs",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 35,
+              "closed_weight": 100
+            },
+            {
+              "label": "GP Extra Post-Exit Fee Capture",
+              "before_text": "$0 after portfolio company exits fund",
+              "after_text": "Millions collected for unperformed future years",
+              "closed_text": "$0 net extra retention above agreed mgmt fee",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 100,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "In re Blackstone Mgmt. Partners, IA-4219 (Oct. 7, 2015); In re Apollo Mgmt. V, IA-4493 (Aug. 23, 2016).",
+          "source_refs": [
+            "sec-blackstone-ia4219",
+            "sec-apollo-ia4493"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2006"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2006"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2010"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2015-10-07"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2015-10-07"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2016-08-23"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Categorical SEC rule ban vacated by Fifth Circuit in June 2024 (103 F.4th 1097); governed by pre-commitment LPA disclosure and 100% offset negotiation"
+      },
+      "history": [
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-10-07"
+          },
+          "description": "SEC entered cease-and-desist and $39M disgorgement/penalty order in In re Blackstone Management Partners L.L.C. (Rel. No. IA-4219) over undisclosed accelerated monitoring fees.",
+          "source_refs": [
+            "sec-blackstone-ia4219"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2016-08-23"
+          },
+          "description": "SEC entered $52.7M order in In re Apollo Management V, L.P. (Rel. No. IA-4493) over undisclosed lump-sum accelerated monitoring fees upon early portfolio exits.",
+          "source_refs": [
+            "sec-apollo-ia4493"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Private-equity Limited Partners and IPO public-company buyers whose deal proceeds are reduced by lump-sum termination payouts",
+      "moving_party": "Private-equity General Partner executing long-dated portfolio-company monitoring contracts with IPO/sale acceleration triggers",
+      "protection_summary": "Portfolio-company advisory fees are meant to compensate ongoing oversight during fund ownership rather than extract years of post-exit fees for unperformed work.",
+      "protection_basis": "Investment Advisers Act § 206(2)/(4) fiduciary disclosure duty and LPA Management-Fee Offset Article.",
+      "holder_exposure": "If pre-commitment PPM/LPA disclosures expressly authorize accelerated monitoring fees and cap fee offsets below 100% (or omit end-of-fund cash rebates for unused offset credits), sponsors retain post-exit lump-sum payouts legally.",
+      "mover_optionality": "Disclose potential portfolio-company fee acceleration upfront in the PPM and LPA before LP closing while structuring partial offsets or non-rebated excess offset carryforwards.",
+      "who": {
+        "value": "unilateral",
+        "detail": "GP controls both sides of the portfolio-company Monitoring Agreement at acquisition closing.",
+        "source_refs": [
+          "sec-blackstone-ia4219",
+          "sec-apollo-ia4493"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Permissible under Advisers Act § 206 only if clearly disclosed to LPs prior to capital commitment (after vacatur of Rule 211(h)(2)-1).",
+        "source_refs": [
+          "sec-blackstone-ia4219",
+          "sec-apollo-ia4493"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Combines 10-to-12-year portfolio Monitoring Agreement acceleration clause with partial or non-rebated LPA management-fee offsets.",
+        "source_refs": [
+          "sec-blackstone-ia4219",
+          "sec-apollo-ia4493"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Historically buried in post-exit IPO S-1 footnotes rather than pre-commitment LPA schedules.",
+        "source_refs": [
+          "sec-blackstone-ia4219"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Subject to SEC § 206 disgorgement when undisclosed pre-commitment; contractually preventable only via 100% LPA offset + cash rebate.",
+        "source_refs": [
+          "sec-blackstone-ia4219",
+          "sec-apollo-ia4493"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Skims tens of millions off portfolio-company exit value ahead of LP equity waterfall distributions.",
+        "source_refs": [
+          "sec-blackstone-ia4219",
+          "sec-apollo-ia4493"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "As documented in In re Blackstone Management Partners (IA-4219) and In re Apollo Management (IA-4493), pairing 10-year portfolio-company monitoring contracts with IPO/sale acceleration clauses drains fund exit proceeds unless the LPA enforces a 100% dollar-for-dollar management-fee offset with end-of-fund cash rebates."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sec-blackstone-ia4219",
+      "locator": "Advisers Act Release No. 4219 ¶ 3 (Oct. 7, 2015)",
+      "text": "First, from at least 2010 through March 2015, upon either the private sale of a portfolio company or an initial public offering ('IPO'), Blackstone terminated certain monitoring agreements and accelerated the payment of future monitoring fees as set forth in the agreements.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "terminated certain monitoring agreements and accelerated the payment of future monitoring fees"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Because the GP sits on both sides of the portfolio-company monitoring contract after LPs are locked into a 10-year blind-pool fund, LPAC or post-closing Form ADV updates cannot cure omitting lump-sum post-exit fee acceleration prior to LP capital commitment.",
+    "strongest_counterargument": "Sponsors noted IPO underwriters and S-1 prospectuses openly disclosed the termination payout at exit and that partial fee offsets still shared most of the accelerated fee with LPs through reduced management fees.",
+    "response": "The SEC held S-1 and post-commitment disclosures come too late for locked-in LPs to consent, while post-NAPFM (2024) pre-commitment PPM disclosure makes contractual 100% LPA cash-rebate offsets the decisive LP safeguard.",
+    "outcome": "rejected",
+    "source_refs": [
+      "sec-blackstone-ia4219",
+      "sec-apollo-ia4493"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Investment Advisers Act of 1940 §§ 206(2) & 206(4) (2015-2016 SEC orders; 2024 Fifth Circuit vacatur of categorical SEC Private Fund Adviser Rule 211(h)(2)-1).",
+    "reviewed_sources": [
+      {
+        "id": "sec-blackstone-ia4219",
+        "kind": "opinion",
+        "title": "In the Matter of Blackstone Management Partners L.L.C., et al.",
+        "publisher": "U.S. Securities and Exchange Commission",
+        "citation": "Investment Advisers Act Release No. 4219 (Oct. 7, 2015)",
+        "pin_cite": "$39M Enforcement Order Over Undisclosed Accelerated Portfolio-Company Monitoring Fees Under Advisers Act §§ 206(2) & 206(4)",
+        "url": "https://www.sec.gov/files/litigation/admin/2015/ia-4219.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Admin. Proc. File No. 3-16887",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sec-apollo-ia4493",
+        "kind": "opinion",
+        "title": "In the Matter of Apollo Management V, L.P., et al.",
+        "publisher": "U.S. Securities and Exchange Commission",
+        "citation": "Investment Advisers Act Release No. 4493 (Aug. 23, 2016)",
+        "pin_cite": "$52.7M Enforcement Order Over Lump-Sum Accelerated Monitoring Fees for Unperformed Post-Exit Years",
+        "url": "https://www.sec.gov/files/litigation/admin/2016/ia-4493.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Admin. Proc. File No. 3-17497",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Most institutional buyout LPAs negotiated after 2016 include 100% transaction- and monitoring-fee offsets, though orphan offset carryforwards without end-of-fund cash rebates and lower-middle-market LPAs still leak value."
+    ]
+  },
+  "detection_prompt": "Check private-fund LPAs and PPMs for (1) authorization of accelerated monitoring/consulting fees upon portfolio exit, (2) management-fee offset percentages below 100%, and (3) whether unused fee-offset credits at fund termination evaporate or trigger a mandatory cash rebate to LPs.",
+  "related_advisories": [
+    "LVE-2026-0095",
+    "LVE-2026-0057",
+    "LVE-2026-0097"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

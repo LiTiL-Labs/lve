@@ -4,7 +4,6 @@ import {
   ACTIVE_LVE_ADVISORIES,
   buildRegistryIndex,
   getAdvisoriesForClass,
-  getReceiptsForAdvisory,
   LVC_CLASSES,
   LVE_LICENSE_SCOPE,
   toCatalogJson,
@@ -12,13 +11,13 @@ import {
   toLveJsonRecord,
 } from "../../litil-labs-site--lve-registry/app/lve/catalog";
 import {
-  CHECK_COPY,
   CLASS_PATTERN_SUMMARIES,
   getExploitBrief,
   PLAIN_CLASS_REMEDIATION,
   PLAIN_DOMAIN_LABELS,
   stripClassPinRevision,
 } from "../../litil-labs-site--lve-registry/app/lve/exploit-briefs";
+import { MUNICIPAL_EXAMPLES } from "../../litil-labs-site--lve-registry/app/lve/municipal-examples-data";
 import {
   BESPOKE_POC_SPECS,
   type BespokePocSpec,
@@ -264,19 +263,14 @@ function buildAdvisoryMarkdown(adv: (typeof ACTIVE_LVE_ADVISORIES)[number]): str
 
   const pocBlock = `\n### Visual Proof of Concept\n\n${mermaidDiagram}\n\n${stepLines}\n`;
 
-  const childReceipts = getReceiptsForAdvisory(`${adv.id}@${adv.revision}`).filter(
-    (r) => r.state === "published",
-  );
+  const muniExamples = MUNICIPAL_EXAMPLES[adv.id] ?? [];
   const testedBlock =
-    childReceipts.length > 0
-      ? `\n### Tested jurisdictions (${childReceipts.length})\n\n| Jurisdiction | Status | Summary | Reviewed |\n| :--- | :--- | :--- | :--- |\n${[
-          ...childReceipts,
-        ]
-          .sort((a, b) => b.scopeOfClaim.asOfDate.localeCompare(a.scopeOfClaim.asOfDate))
-          .map((r) => {
-            const plain = CHECK_COPY[r.id];
-            return `| **${deDashProse(plain?.title ?? r.subject.jurisdiction)}** | \`${r.result}\` | ${deDashProse(scrubLvxProse(plain?.summary ?? r.conclusion))} | ${r.scopeOfClaim.asOfDate} |`;
-          })
+    muniExamples.length > 0
+      ? `\n### Reviewed municipal codes (${muniExamples.length})\n\n| Jurisdiction | Status | Summary | Reviewed |\n| :--- | :--- | :--- | :--- |\n${muniExamples
+          .map(
+            (r) =>
+              `| **${deDashProse(r.jurisdiction)}** | \`${r.badgeLabel}\` | ${deDashProse(scrubLvxProse(r.summary))} | ${r.asOfDate} |`,
+          )
           .join("\n")}\n`
       : "";
 

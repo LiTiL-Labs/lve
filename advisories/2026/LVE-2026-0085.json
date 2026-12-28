@@ -1,0 +1,301 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0085",
+  "revision": 1,
+  "pin": "LVE-2026-0085@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0085",
+  "json_url": "https://lve.litil.ai/LVE-2026-0085.json",
+  "legacy_aliases": [],
+  "title": "The Mass-Arbitration Employer-Fee Reversal",
+  "historical_tag": "(Abernathy v. DoorDash, N.D. Cal. 2020)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1038@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "United States Federal Arbitration Act (9 U.S.C. § 4)",
+  "affected_instrument": "DoorDash Independent Contractor Agreement Mutual Arbitration Provision (Class-Action Waiver + AAA Commercial/Employment Employer-Paid Filing Fee Schedule)",
+  "proposition": "To ensure mandatory class-action waivers survived unconscionability review after AT&T Mobility v. Concepcion, gig and consumer platforms promised in their own contracts to pay nearly 100% of upfront AAA filing fees ($1,900+ per case) and banned any aggregation; when plaintiff firm Keller Lenkner filed 5,879 simultaneous individual arbitration demands, DoorDash refused to pay its $12 million upfront AAA invoice and petitioned to stay arbitration in favor of a class action, only for Judge William Alsup (438 F. Supp. 3d 1062) to compel DoorDash to arbitrate all 5,010 verified claims individually and pay millions in immediate administrative fees.",
+  "mechanics": [
+    "Following AT&T Mobility v. Concepcion (2011) and Epic Systems v. Lewis (2018), corporate employment and consumer contracts banned class, collective, or representative actions of any kind and required strictly one-by-one AAA arbitration; because California and federal unconscionability doctrine strikes down mandatory arbitration if workers must pay thousands in upfront forum fees, platforms wrote into the contract that the worker pays $300 and the company pays all remaining AAA filing ($1,900) and case-management fees.",
+    "In August and September 2019, plaintiffs' counsel coordinated 5,879 DoorDash couriers to file individual AAA demands simultaneously; couriers paid over $1.2 million in claimant shares, triggering nearly $12 million in non-refundable upfront employer AAA filing fees before a single merits hearing occurred. DoorDash refused to pay AAA, tried to switch mid-dispute to a new CPR mass-arbitration protocol it helped draft, and asked the federal court to stay arbitration in favor of a class-action settlement.",
+    "On February 10, 2020 (438 F. Supp. 3d 1062), Judge William Alsup denounced the hypocrisy of companies that spent decades extinguishing class actions suddenly fleeing their own individual-arbitration clauses and ordered DoorDash under 9 U.S.C. § 4 to pay the multi-million-dollar AAA invoices and arbitrate all 5,010 qualified individual claims, triggering eight- and nine-figure mass-arbitration settlements across Uber, Intuit, Postmates, and Snap, and prompting Amazon to drop consumer arbitration entirely in 2021."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "doordash-mass-arbitration-fee-reversal",
+        "mode": "contract",
+        "class_pin": "LVC-1038@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "5,879 simultaneous individual demands turn class-action waiver into ~$12M upfront AAA fee bill",
+        "premise": "DoorDash's contractor contract bans any class or consolidated proceeding and commits DoorDash to pay AAA's $1,900/case employer filing fee; plaintiffs file 5,879 simultaneous individual demands.",
+        "source_refs": [
+          "abernathy-ndcal-2020",
+          "usc-9-4"
+        ],
+        "record_outcome": "N.D. Cal. compelled DoorDash under 9 U.S.C. § 4 to arbitrate 5,010 verified individual claims and pay millions in immediate AAA fees (438 F. Supp. 3d 1062).",
+        "steps": [
+          {
+            "id": "ban-aggregation-and-promise-employer-fees",
+            "actor": "Gig Platform Drafters",
+            "clause_gate": "Class-Action Waiver + Employer-Paid AAA Fee Schedule",
+            "move": "Prohibits any collective or consolidated proceeding while committing the company to pay per-case AAA filing and administrative fees.",
+            "effect": "Creates uncapped linear fee multiplication ($1,900+ x N) if thousands file individually at once.",
+            "source_refs": [
+              "abernathy-ndcal-2020"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 pairs flat-fee intake verification (such as 2024 AAA Mass Arbitration schedules) with symmetric tolled batch mediation without binding non-party bellwether precedent."
+            }
+          },
+          {
+            "id": "file-5879-simultaneous-individual-demands",
+            "actor": "Coordinated Claimants & Mass-Arb Counsel",
+            "clause_gate": "Individual AAA Filing Intake",
+            "move": "Submits 5,879 individual arbitration demands and advances over $1.2M in claimant shares, triggering ~$12M in upfront employer AAA invoices.",
+            "effect": "Confronts the company with an immediate eight-figure sunk fee bill before merits discovery.",
+            "source_refs": [
+              "abernathy-ndcal-2020"
+            ]
+          },
+          {
+            "id": "compel-5010-arbitrations-under-faa-4",
+            "actor": "U.S. District Court (Judge Alsup)",
+            "clause_gate": "9 U.S.C. § 4 Enforcement Order (438 F. Supp. 3d 1062)",
+            "move": "Rejects DoorDash's plea to switch mid-stream to CPR or hide behind a class action and orders individual AAA arbitration of 5,010 claims.",
+            "effect": "Forces immediate multi-million-dollar fee payment and settlement.",
+            "source_refs": [
+              "abernathy-ndcal-2020",
+              "usc-9-4"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Upfront Forum Cost on 5,000+ Small Individual Claims",
+          "before_label": "Isolated Single-Worker Arbitrations",
+          "after_label": "Coordinated Mass-Arb Wave (Abernathy)",
+          "closed_label": "Flat Intake + Symmetric Batching (L1)",
+          "rows": [
+            {
+              "label": "Platform Upfront Pre-Merits Fee Exposure",
+              "before_text": "<$50K/yr across handful of solo filings",
+              "after_text": "~$9.5M to $12M upfront AAA invoice on Day 1",
+              "closed_text": "Flat initiation fee + symmetric tolled batches",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 0,
+              "closed_weight": 80
+            },
+            {
+              "label": "Claimant Pre-Discovery Settlement Leverage",
+              "before_text": "Small individual claims rarely economical",
+              "after_text": "Eight-figure sunk-fee pressure via FAA § 4",
+              "closed_text": "Merits-focused staged batch resolution",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 55
+            }
+          ],
+          "footnote": "Abernathy v. DoorDash, Inc., 438 F. Supp. 3d 1062 (N.D. Cal. Feb. 10, 2020).",
+          "source_refs": [
+            "abernathy-ndcal-2020"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2018"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2018"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2019-08"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2019-11"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2019-11"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2020-02-10"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains active against legacy AAA/JAMS employer-paid individual arbitration clauses; aggressive corporate bellwether rewrites face unconscionability invalidation under Heckman (2024)"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2019-08"
+          },
+          "description": "5,879 DoorDash couriers filed simultaneous individual AAA demands, triggering nearly $12M in upfront employer AAA filing fees under DoorDash's own class-waiver contract.",
+          "source_refs": [
+            "abernathy-ndcal-2020"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-02-10"
+          },
+          "description": "In Abernathy v. DoorDash, Inc. (438 F. Supp. 3d 1062), Judge Alsup ordered DoorDash under FAA § 4 to arbitrate 5,010 individual claims and pay the multi-million-dollar AAA fee bill.",
+          "source_refs": [
+            "abernathy-ndcal-2020",
+            "usc-9-4"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Consumer or gig platform relying on mandatory individual arbitration and class-action waivers to cap litigation exposure",
+      "moving_party": "Coordinated mass-arbitration claimants filing thousands of individual demands simultaneously to trigger upfront employer forum fees",
+      "protection_summary": "Mandatory individual arbitration clauses paired with class waivers were drafted to prevent aggregated eight-figure settlement leverage.",
+      "protection_basis": "Mutual Arbitration Clause class waiver and Federal Arbitration Act (9 U.S.C. §§ 2, 4).",
+      "holder_exposure": "Combining a strict ban on claim consolidation with per-case employer-paid AAA/JAMS filing fees turns 10,000 small $500 claims into an immediate $15M to $30M non-refundable filing-fee invoice.",
+      "mover_optionality": "Use automated web intake to sign up 5,000 to 50,000 individual claimants, advance their capped claimant fee share, and compel the company under FAA § 4 to pay eight figures in upfront administrative invoices before merits discovery begins.",
+      "who": {
+        "value": "coalition",
+        "detail": "Thousands of individual claimants represented by coordinated mass-arbitration counsel.",
+        "source_refs": [
+          "abernathy-ndcal-2020"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Company's own contract banned consolidation and mandated employer payment of per-case AAA filing fees.",
+        "source_refs": [
+          "abernathy-ndcal-2020"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express per-case individual arbitration mandate + AAA employer fee schedule enforced under 9 U.S.C. § 4.",
+        "source_refs": [
+          "abernathy-ndcal-2020",
+          "usc-9-4"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Simultaneous individual arbitration demands triggering 30-to-60-day AAA fee invoices.",
+        "source_refs": [
+          "abernathy-ndcal-2020"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Federal court rejected mid-dispute switch to CPR batching and compelled immediate AAA payment.",
+        "source_refs": [
+          "abernathy-ndcal-2020"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Imposes eight-figure non-refundable upfront forum fees independent of underlying claim merits.",
+        "source_refs": [
+          "abernathy-ndcal-2020"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under Abernathy v. DoorDash (438 F. Supp. 3d 1062 (N.D. Cal. 2020)), pairing an absolute ban on claim aggregation with employer-paid per-case AAA filing fees lets coordinated plaintiffs trigger an enforceable multi-million-dollar upfront invoice under 9 U.S.C. § 4 before a single claim is tried."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "abernathy-ndcal-2020",
+      "locator": "438 F. Supp. 3d at 1067-1068 (Judge Alsup Compelling DoorDash Under Its Own Individual-Arbitration Mandate)",
+      "text": "For decades, the employer-side bar and their employer clients have forced arbitration clauses upon workers, thus taking away their right to go to court, and forced class-action waivers upon them too... DoorDash, faced with having to actually honor its side of the bargain, now blanches at the cost of the filing fees it agreed to pay in the arbitration clause. No doubt, DoorDash never expected that so many would actually seek arbitration. Instead, in irony upon irony, DoorDash now wishes to resort to a class-wide lawsuit, the very device it denied to the workers, to avoid its duty to arbitrate.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "forced class-action waivers upon them too",
+        "blanches at the cost of the filing fees it agreed to pay"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Having drafted an adhesive contract forbidding workers from aggregating claims in any forum and promising to pay AAA's per-case employer filing fees, DoorDash is bound under 9 U.S.C. § 4 to arbitrate all 5,010 verified demands individually and pay the resulting invoices.",
+    "strongest_counterargument": "DoorDash argued many mass-intake claimants lacked verified arbitration agreements and sought either a stay pending a state-court class settlement or retroactive migration to CPR's new batching protocol.",
+    "response": "Judge Alsup required sworn verification (sustaining 5,010 of 5,879 claimants), barred retroactive migration to CPR for demands already filed at AAA, and ordered DoorDash to perform its exact written bargain.",
+    "outcome": "upheld",
+    "source_refs": [
+      "abernathy-ndcal-2020",
+      "usc-9-4"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Federal Arbitration Act (9 U.S.C. § 4; N.D. Cal. Feb. 10, 2020); pre-2024 AAA Employment/Consumer Fee Schedules and 2024 AAA Mass Arbitration Supplementary Rules.",
+    "reviewed_sources": [
+      {
+        "id": "abernathy-ndcal-2020",
+        "kind": "opinion",
+        "title": "Abernathy v. DoorDash, Inc.",
+        "publisher": "U.S. District Court for the Northern District of California",
+        "citation": "438 F. Supp. 3d 1062 (N.D. Cal. Feb. 10, 2020)",
+        "pin_cite": "Order Compelling Individual AAA Arbitration of 5,010 Claims and Immediate Payment of Employer AAA Fees",
+        "url": "https://www.courtlistener.com/opinion/9596415/abernathy-v-doordash-inc/",
+        "retrieved_date": "2026-12-28",
+        "version": "Order Compelling Arbitration (Feb. 10, 2020)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-9-4",
+        "kind": "statute",
+        "title": "Federal Arbitration Act § 4 (9 U.S.C. § 4: Compelling Arbitration in Accordance With Agreement)",
+        "publisher": "United States Code",
+        "citation": "9 U.S.C. § 4",
+        "pin_cite": "Mandatory Enforcement of Agreed Arbitration Forum and Terms Upon Party Refusal",
+        "url": "https://www.law.cornell.edu/uscode/text/9/4",
+        "retrieved_date": "2026-12-28",
+        "version": "9 U.S.C. § 4",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "In 2024, AAA updated its Mass Arbitration Supplementary Rules to replace per-case upfront filing invoices with a flat initiation fee ($8,125-$11,250) followed by staged per-case merits fees, shifting mass-fee exposure past initial intake verification."
+    ]
+  },
+  "detection_prompt": "Check consumer, user, and contractor arbitration clauses for (1) strict bans on batching or consolidation paired with per-case employer-paid forum fees, and (2) whether any replacement mass-arbitration batching rider avoids the asymmetric bellwether defects struck down in Heckman v. Live Nation.",
+  "related_advisories": [
+    "LVE-2026-0086",
+    "LVE-2026-0091",
+    "LVE-2026-0088"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

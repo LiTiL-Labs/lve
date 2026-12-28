@@ -24,7 +24,7 @@
   "mechanics": [
     "State legislature enacts Gov. Code § 66499.41 (SB 684 eff. July 1, 2024; expanded to vacant single-family infill by SB 1123 eff. July 1, 2025; reinforced by AB 130 in 2025), requiring hearing-free ministerial map review and imposing automatic deemed approval if a city fails to act within 60 days of a completed application.",
     "Municipalities routinely amend their Zoning Titles for ADUs, density bonuses, and SB 9 while leaving their separate Subdivision Titles, public application guides, and fee schedules untouched.",
-    "Across audited California municipalities, individual Exposure Receipts (LVX-2026-0001 and LVX-2026-0003 through LVX-2026-0006) distinguish enacted hearing conflicts and borrowed discretionary procedures from Sacramento's verified BLOCKED ministerial filing and fee route (Ord. 2025-0038, Form CDD-0684, and $4,471 fee line on CDD-0089)."
+    "Across reviewed California municipalities, local records split between unamended hearing mandates, borrowed discretionary permit steps, and Sacramento's dedicated ministerial filing and fee route (Ord. 2025-0038, Form CDD-0684, and $4,471 fee line on CDD-0089)."
   ],
   "poc": {
     "version": 1,
@@ -42,7 +42,7 @@
           "sb1123-bill",
           "hcd-factsheet-2026"
         ],
-        "record_outcome": "Reviewed municipal packets split across unamended hearing ordinances, unaligned counter checklists, and Sacramento's verified ministerial code and fee route (LVX-2026-0006).",
+        "record_outcome": "Reviewed municipal packets split across unamended hearing ordinances, unaligned counter checklists, and Sacramento's dedicated ministerial code and fee route.",
         "steps": [
           {
             "id": "complete-application",
@@ -154,7 +154,7 @@
       },
       "closed_date": {
         "precision": "unknown",
-        "reason": "Varies by municipality; see child LVX receipts"
+        "reason": "Varies by municipality across enacted subdivision codes and counter intake guides"
       },
       "history": [
         {
@@ -186,7 +186,7 @@
             "precision": "day",
             "value": "2026-12-14"
           },
-          "description": "California municipal audit documented partial patching across zoning vs. subdivision titles, alongside Sacramento's verified ministerial filing and fee route (LVX-2026-0006).",
+          "description": "Municipal code comparisons documented partial patching across zoning vs. subdivision titles alongside Sacramento's dedicated ministerial filing and fee route.",
           "source_refs": [
             "sb684-statute",
             "hcd-factsheet-2026"
@@ -336,13 +336,6 @@
   "detection_prompt": "Audit the municipality's enacted Subdivision Title, Zoning Title housing updates, public Tentative/Parcel Map application forms, online permit portal categories, internal staff memos, and Master Fee Schedule against Cal. Gov. Code § 66499.41 (LVC-1010@1 L1-L3).",
   "related_advisories": [
     "LVE-2026-0002"
-  ],
-  "receipt_ids": [
-    "LVX-2026-0001",
-    "LVX-2026-0003",
-    "LVX-2026-0004",
-    "LVX-2026-0005",
-    "LVX-2026-0006"
   ],
   "reviewed_by": "Litil Labs Registry Review"
 }

@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0090",
+  "revision": 1,
+  "pin": "LVE-2026-0090@1",
+  "state": "published",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0090",
+  "json_url": "https://lve.litil.ai/LVE-2026-0090.json",
+  "legacy_aliases": [],
+  "title": "The Open-Source 'Distribution' Cloud-Hosting Gap (ASP Loophole & SSPL)",
+  "historical_tag": "(AWS Managed OSS vs. MongoDB SSPL / Elastic / Redis, 2018-2024)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "United States Federal Copyright (17 U.S.C. § 106) & Open-Source Licensing",
+  "affected_instrument": "GNU General Public License v2.0 § 2 / Apache 2.0 ('Convey' or 'Distribute' Copies) vs. GNU AGPL v3.0 § 13 & MongoDB Server Side Public License (SSPL) § 13",
+  "proposition": "Classic copyleft licenses (GPL v2) trigger reciprocal source-code sharing only when a user 'distributes' binary or source copies to third parties; because running database or search software inside a cloud data center and charging customers for network API calls transfers zero copies under 17 U.S.C. § 106(3), hyperscalers launched multi-billion-dollar managed cloud services atop open-source projects without owing royalties or releasing cloud management layers, triggering the 2018-2024 relicensing wave (MongoDB SSPL, Elastic, HashiCorp BSL, Redis) and open-source forks (OpenSearch, OpenTofu, Valkey).",
+  "mechanics": [
+    "Drafted in 1991 before cloud computing, GPL v2 Section 2 conditions copyleft source disclosure strictly on 'distributing or publishing' copies of a modified program (tracking Copyright Act § 106(3) distribution of copies), while permissive licenses (Apache 2.0, BSD, MIT) allow unrestricted commercial hosting; even GNU AGPL v3.0 Section 13 (2007), designed to close this 'Application Service Provider (ASP) loophole,' requires disclosing only the modified database program itself when users interact over a network, not the cloud provider's surrounding proprietary billing, provisioning, monitoring, and multi-tenant control plane.",
+    "Hyperscale cloud vendors (led by AWS) took unmodified or lightly patched open-source infrastructure code (MongoDB, Elasticsearch, Redis, Terraform) and sold turnkey managed SaaS services generating hundreds of millions in annual cloud revenue while keeping their proprietary cloud-orchestration stack closed and paying $0 to the upstream corporate maintainer.",
+    "Starting in October 2018, MongoDB abandoned AGPL v3 for the Server Side Public License (SSPL v1), whose Section 13 requires anyone offering the program as a third-party service to open-source the database alongside the entire surrounding 'Service Source Code' (all management, user-interface, automation, backup, and hosting software), an expansive copyleft requirement rejected by the Open Source Initiative (OSI) that Elastic (2021), HashiCorp (2023 BSL), and Redis (2024 SSPL/RSALv2) followed, prompting AWS and Linux Foundation coalitions to fork the last pre-relicense commits into OpenSearch, OpenTofu, and Valkey."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "oss-cloud-distribution-gap-and-sspl",
+        "mode": "contract",
+        "class_pin": "LVC-1039@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Network SaaS hosting bypasses GPL 'distribution' trigger, prompting SSPL § 13 stack rule and forks",
+        "premise": "An infrastructure vendor releases database code under GPL/AGPL expecting commercial users to buy enterprise licenses; a cloud giant hosts unmodified database instances behind a proprietary cloud control plane.",
+        "source_refs": [
+          "osi-agpl-v3",
+          "mongodb-sspl-v1"
+        ],
+        "record_outcome": "Cloud host owes $0 royalties and zero control-plane source code under GPL/AGPL; vendor switches future versions to SSPL § 13, and cloud coalition forks the final pre-SSPL commit.",
+        "steps": [
+          {
+            "id": "host-oss-over-network-without-distribution",
+            "actor": "Hyperscale Cloud Provider",
+            "clause_gate": "17 U.S.C. § 106(3) + GPL Distribution / AGPL Unmodified Binary Gap",
+            "move": "Runs open-source database binaries inside cloud servers behind a proprietary provisioning/billing control plane and sells network API access.",
+            "effect": "Distributes zero software copies to customers, owing $0 royalties and zero control-plane code disclosure.",
+            "source_refs": [
+              "osi-agpl-v3"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 governs clickwrap assent and version-pinned Terms of Service rather than open-source network hosting."
+              },
+              "how_stopped": "L2 pairs upfront network-copyleft or time-delayed commercial managed-hosting bounds at project inception with separate trademark licensing, avoiding midstream CLA bait-and-switch forks."
+            }
+          },
+          {
+            "id": "relicense-to-sspl-section-13-control-plane",
+            "actor": "Upstream Single-Vendor Maintainer (Holding CLAs)",
+            "clause_gate": "SSPL v1 § 13 ('Service Source Code' Expansion)",
+            "move": "Uses Contributor License Agreements to relicense future releases under SSPL § 13, demanding open-sourcing of the host's entire cloud stack.",
+            "effect": "Makes commercial cloud hosting of new releases impossible without buying a commercial license.",
+            "source_refs": [
+              "mongodb-sspl-v1"
+            ]
+          },
+          {
+            "id": "fork-final-irrevocable-open-commit",
+            "actor": "Cloud Coalition & Foundation Maintainers",
+            "clause_gate": "Irrevocability of Prior Open-Source Grants",
+            "move": "Forks the last pre-relicense commit into an independent foundation project (OpenSearch, OpenTofu, Valkey).",
+            "effect": "Splits ecosystem development permanently between the vendor trunk and open fork.",
+            "source_refs": [
+              "osi-agpl-v3",
+              "mongodb-sspl-v1"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Commercial Managed-Cloud Monetization & Ecosystem Unity",
+          "before_label": "Expected Enterprise Dual-License",
+          "after_label": "Cloud SaaS Bypass & Midstream SSPL",
+          "closed_label": "Upfront Managed-Cloud & Trademark Split (L2)",
+          "rows": [
+            {
+              "label": "Creator Protection Against Third-Party Managed SaaS",
+              "before_text": "Assumed copyleft forces commercial license",
+              "after_text": "0% under GPL/AGPL · Forked after SSPL switch",
+              "closed_text": "Clear upfront commercial hosting & mark rules",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 20,
+              "closed_weight": 80
+            },
+            {
+              "label": "Hyperscaler Royalty-Free Managed SaaS Capture",
+              "before_text": "Blocked if distributing on-prem binaries",
+              "after_text": "100% legal on network SaaS / pre-SSPL forks",
+              "closed_text": "Bounded by upfront commercial hosting license",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 100,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "Compare GNU AGPL v3.0 § 13 (2007) with MongoDB Server Side Public License v1 § 13 (Oct. 16, 2018).",
+          "source_refs": [
+            "osi-agpl-v3",
+            "mongodb-sspl-v1"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "1991"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2007"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2018-10-16"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-10-16"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Fought primarily through license switches, OSI certification denials, and hyperscaler forks rather than final appellate judgment"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "No final appellate precedent testing SSPL Section 13 copyright-misuse limits"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "GPL v2 and permissive OSS remain open to managed-cloud wrapping; SSPL/BSL blocks cloud competitors at the cost of losing OSI 'open source' status and triggering forks"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2007-11-19"
+          },
+          "description": "Free Software Foundation published GNU Affero General Public License v3.0 (AGPL v3 § 13) to trigger source disclosure upon remote network interaction, while leaving surrounding host infrastructure outside copyleft.",
+          "source_refs": [
+            "osi-agpl-v3"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-10-16"
+          },
+          "description": "MongoDB introduced the Server Side Public License (SSPL § 13), requiring managed-cloud hosts to open-source their entire surrounding cloud orchestration and billing stack, initiating the 2018-2024 OSS cloud-licensing wave.",
+          "source_refs": [
+            "mongodb-sspl-v1",
+            "osi-agpl-v3"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Commercial open-source software creators relying on copyleft reciprocity (and enterprise adopters relying on stable open-source licensing)",
+      "moving_party": "Hyperscale cloud provider monetizing hosted network access without 'distributing' copies under GPL v2 / AGPL v3",
+      "protection_summary": "Copyleft open-source licenses were built so commercial actors profiting from the software must contribute improvements back rather than enclosing it in a proprietary wrapper.",
+      "protection_basis": "17 U.S.C. § 106(3) distribution right, GPL v2 § 2, AGPL v3 § 13, and Contributor License Agreements (CLAs).",
+      "holder_exposure": "Under GPL v2, remote SaaS access is zero 'distribution'; even under AGPL v3, running an unmodified binary behind a proprietary cloud control plane triggers zero duty to open-source the cloud control plane.",
+      "mover_optionality": "Wrap unmodified or lightly shimmed open-source software inside a proprietary cloud management plane and sell managed SaaS instances without distributing copies, or, on the vendor side, use unilateral CLA rights to flip the repo midstream to SSPL/BSL.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Cloud host deploys software behind a network API; single-vendor OSS owner holding CLAs unilaterally relicenses future commits.",
+        "source_refs": [
+          "osi-agpl-v3",
+          "mongodb-sspl-v1"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Copyright Act § 106(3) 'distribution' requires transfer of copies rather than remote API execution.",
+        "source_refs": [
+          "osi-agpl-v3"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "GPL 'distribute/convey' excludes pure network SaaS execution; AGPL § 13 covers only the 'Modified Version' rather than host orchestration software.",
+        "source_refs": [
+          "osi-agpl-v3",
+          "mongodb-sspl-v1"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Public managed-service launch or repository LICENSE commit switch.",
+        "source_refs": [
+          "mongodb-sspl-v1"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Prior open-source commits are irrevocable, enabling hyperscalers to fork the final pre-SSPL commit permanently.",
+        "source_refs": [
+          "osi-agpl-v3",
+          "mongodb-sspl-v1"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Captures commercial SaaS monetization of upstream R&D without triggering copyleft share-alike obligations.",
+        "source_refs": [
+          "mongodb-sspl-v1"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because remote API execution transfers zero copies under 17 U.S.C. § 106(3) and AGPL v3 § 13 reaches only modified program code rather than surrounding cloud orchestration software, cloud providers can sell managed SaaS atop open-source code unless the licensor adopts non-OSI source-available terms like SSPL § 13 at inception."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "mongodb-sspl-v1",
+      "locator": "Server Side Public License v1 § 13 ('Offering the Program as a Service')",
+      "text": "If you make the functionality of the Program or a modified version available to third parties as a service, you must make the Service Source Code available via network download to everyone at no charge, under the terms of this License... 'Service Source Code' means the Corresponding Source for the Program or the modified version, and the Corresponding Source for all programs that you use to make the Program or modified version available as a service, including, without limitation, management software, user interfaces, application program interfaces, automation software, monitoring software, backup software, storage software and hosting software...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "available to third parties as a service",
+        "all programs that you use to make the Program or modified version available as a service"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Under Copyright Act § 106, executing software on one's own servers to respond to customer network requests involves neither public display nor distribution of copies, leaving GPL v2 (and unmodified AGPL v3 binaries) completely open to third-party managed-cloud monetization.",
+    "strongest_counterargument": "Single-vendor maintainers argue hyperscalers strip-mine community R&D, justifying SSPL § 13's requirement to open-source the entire cloud control plane; critics counter that extending copyleft to unrelated backup and hosting software risks copyright misuse and triggers permanent community forks.",
+    "response": "Because prior permissive/AGPL commits cannot be revoked, midstream switches to SSPL or BSL consistently bifurcate ecosystems into a proprietary commercial trunk and a hyperscaler-backed open-source fork (OpenSearch, OpenTofu, Valkey).",
+    "outcome": "mixed",
+    "source_refs": [
+      "osi-agpl-v3",
+      "mongodb-sspl-v1"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. Copyright Act (17 U.S.C. § 106) and Open-Source / Source-Available Software Licenses (1991 GPL v2; 2007 AGPL v3; 2018-2024 SSPL/BSL wave).",
+    "reviewed_sources": [
+      {
+        "id": "osi-agpl-v3",
+        "kind": "model-form",
+        "title": "GNU Affero General Public License Version 3 (AGPL-3.0) § 13",
+        "publisher": "Free Software Foundation / Open Source Initiative",
+        "citation": "GNU AGPL v3.0 § 13 (Nov. 19, 2007)",
+        "pin_cite": "Remote Network Interaction Clause Requiring Source Offer Only for Modified Program Versions",
+        "url": "https://opensource.org/license/agpl-3.0",
+        "retrieved_date": "2026-12-28",
+        "version": "AGPL-3.0",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "mongodb-sspl-v1",
+        "kind": "model-form",
+        "title": "Server Side Public License Version 1 (SSPL v1) § 13",
+        "publisher": "MongoDB, Inc.",
+        "citation": "SSPL v1 § 13 (Oct. 16, 2018)",
+        "pin_cite": "Offering the Program as a Service Clause Requiring Release of All Management, Automation, and Hosting 'Service Source Code'",
+        "url": "https://www.mongodb.com/legal/licensing/server-side-public-license",
+        "retrieved_date": "2026-12-28",
+        "version": "SSPL v1.0",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "SSPL v1 is not an OSI-approved Open Source license, and enforcing SSPL § 13 to compel release of pre-existing, independently authored cloud infrastructure code remains untested against federal copyright-misuse defenses."
+    ]
+  },
+  "detection_prompt": "In tech M&A and software-licensing reviews, check (1) whether target core IP relies on GPL/AGPL without commercial managed-cloud bounds, (2) whether Contributor License Agreements (CLAs) permit unilateral relicensing, and (3) whether target cloud infrastructure ingests SSPL- or BSL-licensed dependencies.",
+  "related_advisories": [
+    "LVE-2026-0091",
+    "LVE-2026-0093",
+    "LVE-2026-0063"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

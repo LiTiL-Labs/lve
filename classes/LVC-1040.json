@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1040",
+  "revision": 1,
+  "pin": "LVC-1040@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1040@1",
+  "title": "Private-fund accelerated fee extraction, GP-led continuation conflicts, SPAC redemption-promote disconnects, and D&O bump-up exclusions",
+  "domains": [
+    "Securities & Derivatives",
+    "Mergers & Acquisitions",
+    "Corporate Governance"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1026@1",
+    "LVC-1029@1"
+  ],
+  "mechanism": "Private-fund LPAs and deal structures let sponsors collect decade-long accelerated portfolio-company monitoring fees upon early exit, sell prized assets to GP-controlled continuation funds with conflicted roll-or-cash-out clocks after Fifth Circuit vacatur of SEC private-fund rules, decouple SPAC public-share redemptions from yes-votes protecting a 20% zero-cost sponsor promote, or leave M&A buyer- and seller-side share-price settlements uncovered under D&O policy 'bump-up' exclusions.",
+  "detection_focus": "Review LPA management-fee offset clauses for post-IPO/sale accelerated monitoring fees, LPAC conflict-waiver and fairness-opinion requirements on GP-led secondaries, SPAC proxy disclosures and founder-promote earnout alignment, and D&O insurance policy 'bump-up' exclusion definitions of 'an acquisition.'",
+  "defeating_conditions": [
+    "100% management-fee offsets banning accelerated unperformed monitoring fees and mandatory independent fairness opinions plus symmetric LP roll options on GP-led continuation funds.",
+    "Conditioning SPAC founder promotes on non-redeemed public equity performance and carving target-side merger settlements out of D&O policy bump-up exclusions."
+  ],
+  "closure": {
+    "L1": {
+      "title": "100% LPA fee offset against accelerated monitoring fees and explicit target-side D&O bump-up coverage",
+      "requirement": "Prohibit charging portfolio companies accelerated fees for unperformed post-exit years unless offset 100% dollar-for-dollar (with cash rebate of excess offsets) against LP management fees, and confine D&O bump-up exclusions strictly to buyer-side overpayment claims.",
+      "criteria": [
+        "Requires pre-commitment LPA disclosure and 100% management-fee offset (plus end-of-fund cash rebate) for any accelerated monitoring or transaction fee.",
+        "Amends the D&O policy bump-up exclusion so it applies solely when the Insured is the acquiring entity paying increased consideration, preserving coverage for target-side seller settlements."
+      ],
+      "rider": "No Portfolio Company Monitoring Agreement may accelerate fees beyond actual services rendered unless 100% of such amount is credited dollar-for-dollar against Management Fees or rebated in cash to Limited Partners, and the D&O Policy Bump-Up Exclusion applies solely where the Named Insured acts as the Acquiring Entity.",
+      "residual_risk": "GP-led continuation funds and de-SPAC mergers can still pit sponsor carried-interest resets and founder promotes against passive LPs and non-redeeming public stockholders."
+    },
+    "L2": {
+      "title": "Independent continuation-fund fairness opinions, 30-day LP election windows, and promote-redemption ratchets",
+      "requirement": "Require an unaffiliated valuation fairness opinion, full side-letter fee parity on status-quo LP rollovers, and at least 30 business days on GP-led continuation elections, while scaling SPAC sponsor promotes inversely with public share redemptions.",
+      "criteria": [
+        "Requires pre-commitment LPA disclosure and 100% management-fee offset (plus end-of-fund cash rebate) for any accelerated monitoring or transaction fee.",
+        "Amends the D&O policy bump-up exclusion so it applies solely when the Insured is the acquiring entity paying increased consideration, preserving coverage for target-side seller settlements.",
+        "Mandates an independent financial-advisor fairness opinion and a true status-quo rollover option (zero fee step-up or crystallization penalty) on any GP-led secondary.",
+        "Forfeits or defers SPAC founder promote shares proportionally as public trust redemptions exceed 50% and subjects remaining promote shares to post-closing price earnouts."
+      ],
+      "rider": "No Portfolio Company Monitoring Agreement may accelerate fees beyond actual services rendered unless 100% of such amount is credited dollar-for-dollar against Management Fees or rebated in cash to Limited Partners, and the D&O Policy Bump-Up Exclusion applies solely where the Named Insured acts as the Acquiring Entity. Any GP-led continuation transaction requires an independent fairness opinion, a 30-business-day LP election window, and a status-quo rollover option carrying no higher fee or carry rate, while Sponsor promote shares vest proportionally to non-redeemed trust capital and post-closing share-price thresholds.",
+      "residual_risk": "Selective fee-rebate side letters and incomplete customer-concentration disclosures can still skew LPAC and de-SPAC stockholder decisions."
+    },
+    "L3": {
+      "title": "Full MFN transparency on sponsor side letters and entire-fairness majority-of-non-redeeming-shares gate",
+      "requirement": "Disclose all economic side letters prior to closing, bar conflicted LPAC voters with co-investment stakes from clearing GP-led secondaries, and condition de-SPAC closings on minimum unredeemed public cash or disinterested non-redeeming approval.",
+      "criteria": [
+        "Requires pre-commitment LPA disclosure and 100% management-fee offset (plus end-of-fund cash rebate) for any accelerated monitoring or transaction fee.",
+        "Amends the D&O policy bump-up exclusion so it applies solely when the Insured is the acquiring entity paying increased consideration, preserving coverage for target-side seller settlements.",
+        "Mandates an independent financial-advisor fairness opinion and a true status-quo rollover option (zero fee step-up or crystallization penalty) on any GP-led secondary.",
+        "Forfeits or defers SPAC founder promote shares proportionally as public trust redemptions exceed 50% and subjects remaining promote shares to post-closing price earnouts.",
+        "Disqualifies LPAC members holding buy-side continuation co-investment allocations from voting on conflict waivers.",
+        "Requires minimum unredeemed public trust cash (distinct from sponsor backstops) and complete material customer-attrition disclosure before de-SPAC closing."
+      ],
+      "rider": "No Portfolio Company Monitoring Agreement may accelerate fees beyond actual services rendered unless 100% of such amount is credited dollar-for-dollar against Management Fees or rebated in cash to Limited Partners, and the D&O Policy Bump-Up Exclusion applies solely where the Named Insured acts as the Acquiring Entity. Any GP-led continuation transaction requires an independent fairness opinion, a 30-business-day LP election window, and a status-quo rollover option carrying no higher fee or carry rate, while Sponsor promote shares vest proportionally to non-redeemed trust capital and post-closing share-price thresholds. LPAC members participating on the buy side of any GP-led transaction shall abstain from conflict-waiver votes, and de-SPAC consummation requires satisfaction of a minimum unredeemed public-trust cash floor following full customer and projection disclosure.",
+      "residual_risk": "Following NAPFM v. SEC (103 F.4th 1097), LPs must negotiate continuation-fund and fee protections contractually inside the LPA rather than relying on SEC Advisers Act rules."
+    }
+  }
+}

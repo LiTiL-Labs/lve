@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0084",
+  "revision": 1,
+  "pin": "LVE-2026-0084@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0084",
+  "json_url": "https://lve.litil.ai/LVE-2026-0084.json",
+  "legacy_aliases": [],
+  "title": "The Commercial Lease Declaratory-Judgment & Yellowstone Injunction Waiver",
+  "historical_tag": "(159 MP Corp. v. Redbridge Bedford, N.Y. 2019)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1037@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Brooklyn Commercial Supermarket Lease Rider ¶ 67(H) ('Tenant Waives Its Right to Bring a Declaratory Judgment Action With Respect to Any Provision of This Lease')",
+  "proposition": "For fifty years since First National Stores v. Yellowstone Shopping Center (1968), New York commercial tenants facing a disputed default notice routinely obtained a 'Yellowstone injunction' pausing the 10-to-30-day cure clock while a court decided whether a default actually existed; in 159 MP Corp. v. Redbridge Bedford, LLC (33 N.Y.3d 353), however, a divided New York Court of Appeals held 4-3 that adding a single rider sentence waiving 'the right to bring a declaratory judgment action' legally strips commercial tenants of all Yellowstone injunction protection, forcing them either to capitulate before adjudication or gamble their entire 20-year lease in summary eviction court.",
+  "mechanics": [
+    "Under First Nat. Stores v. Yellowstone Shopping Ctr. (21 N.Y.2d 630 (1968)), once a commercial lease's short contractual cure period expires without cure, New York courts lack power to revive the terminated lease even if the tenant later offers to fix the violation; to avoid forfeiting valuable build-outs, tenants file a Supreme Court declaratory-judgment action before the cure period runs and obtain a routine Yellowstone injunction tolling the cure clock.",
+    "Redbridge Bedford inserted Rider Paragraph 67(H) into two 20-year Brooklyn Foodtown supermarket leases: 'Tenant waives its right to bring a declaratory judgment action with respect to any provision of this Lease or with respect to any notice sent pursuant to the provisions of this Lease.' When Redbridge later served a 15-day notice alleging duct-work and building-permit breaches, the tenants sued for declaratory relief and a Yellowstone toll.",
+    "On May 7, 2019 (33 N.Y.3d 353, 2019 NY Slip Op 03526), Chief Judge DiFiore and a 4-3 Court of Appeals majority affirmed dismissal of both the declaratory suit and the Yellowstone injunction: because a Yellowstone injunction is strictly ancillary to a pending declaratory-judgment action and sophisticated commercial parties remained free to contest eviction after termination in Civil Court summary holdover proceedings (with zero cure opportunity if they lost), waiving declaratory relief violated no New York public policy (a result the New York Legislature reversed seven months later by enacting N.Y. Real Property Law § 235-h, effective Dec. 20, 2019, declaring commercial-lease declaratory-judgment waivers null and void as against public policy)."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Statutorily voided in New York effective December 20, 2019 by N.Y. Real Property Law § 235-h (L. 2019, ch. 710); remains a contractual hazard in states lacking a statutory ban on commercial cure-tolling waivers.",
+      "source_refs": [
+        "ny-rpl-235h",
+        "mp159-ny-2019"
+      ]
+    },
+    "paths": [
+      {
+        "id": "mp159-declaratory-waiver-yellowstone-bar",
+        "mode": "contract",
+        "class_pin": "LVC-1037@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Single-sentence declaratory-judgment waiver kills cure-clock injunction on 20-year lease",
+        "premise": "A 20-year supermarket lease includes Rider ¶ 67(H) waiving Tenant's right to bring a declaratory-judgment action on any lease notice; the landlord serves a disputed 15-day permit/ductwork default notice.",
+        "source_refs": [
+          "mp159-ny-2019",
+          "ny-rpl-235h"
+        ],
+        "record_outcome": "NY Court of Appeals affirmed dismissal 4-3 (33 N.Y.3d 353, May 2019) before the NY Legislature enacted RPL § 235-h (Dec. 2019) voiding such waivers in New York.",
+        "steps": [
+          {
+            "id": "waive-declaratory-judgment-in-lease-rider",
+            "actor": "Commercial Landlord & Supermarket Tenant",
+            "clause_gate": "Lease Rider ¶ 67(H) Declaratory-Judgment Waiver",
+            "move": "Inserts a sentence waiving Tenant's right to bring a declaratory-judgment action regarding any lease provision or notice.",
+            "effect": "Eliminates the underlying cause of action required to obtain an ancillary cure-tolling injunction.",
+            "source_refs": [
+              "mp159-ny-2019"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 (and N.Y. RPL § 235-h in New York) preserves both parties' right to seek judicial declaratory relief and tolls disputed non-monetary cure clocks pending adjudication."
+            }
+          },
+          {
+            "id": "serve-15-day-default-and-oppose-tolling",
+            "actor": "Commercial Landlord",
+            "clause_gate": "15-Day Cure Notice + Motion to Dismiss",
+            "move": "Serves a 15-day technical building-violation notice and moves to dismiss Tenant's pre-expiration declaratory and Yellowstone complaint.",
+            "effect": "Lets the 15-day termination clock expire before any court rules on whether a default actually occurred.",
+            "source_refs": [
+              "mp159-ny-2019"
+            ]
+          },
+          {
+            "id": "enforce-4-3-then-statutory-rpl-235h-ban",
+            "actor": "NY Court of Appeals (May 2019) & NY Legislature (Dec. 2019)",
+            "clause_gate": "Freedom of Contract (33 N.Y.3d 353) vs. N.Y. RPL § 235-h",
+            "move": "Court of Appeals enforces the waiver 4-3; seven months later, NY Legislature enacts RPL § 235-h declaring commercial declaratory waivers void.",
+            "effect": "Closes the waiver inside New York while exposing commercial tenants in non-RPL § 235-h states.",
+            "source_refs": [
+              "mp159-ny-2019",
+              "ny-rpl-235h"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Tenant Right to Contest Disputed Default Without Forfeiting 20-Yr Lease",
+          "before_label": "Standard Yellowstone Tolling",
+          "after_label": "With Rider ¶ 67(H) Waiver (33 N.Y.3d 353)",
+          "closed_label": "Under L1 Rider / NY RPL § 235-h",
+          "rows": [
+            {
+              "label": "Pre-Termination Cure-Clock Protection",
+              "before_text": "100% tolled while court decides dispute",
+              "after_text": "0% (cure expires; all-or-nothing eviction bet)",
+              "closed_text": "100% preserved by RPL § 235-h / L1 rider",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Landlord Below-Market Lease Termination Leverage",
+              "before_text": "Tenant cures after adverse declaratory ruling",
+              "after_text": "Immediate capitulation or forfeiture pressure",
+              "closed_text": "Good-faith defaults adjudicated before forfeiture",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 100,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "159 MP Corp. v. Redbridge Bedford, LLC, 33 N.Y.3d 353 (May 7, 2019); abrogated in NY by N.Y. RPL § 235-h (eff. Dec. 20, 2019).",
+          "source_refs": [
+            "mp159-ny-2019",
+            "ny-rpl-235h"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "month",
+        "value": "2010-04"
+      },
+      "effective_date": {
+        "precision": "month",
+        "value": "2010-04"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2014-03"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-01-31"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2014-03"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2019-05-07"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2019-12-20"
+      },
+      "history": [
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-05-07"
+          },
+          "description": "In 159 MP Corp. v. Redbridge Bedford, LLC (33 N.Y.3d 353), the New York Court of Appeals held 4-3 that commercial lease waivers of declaratory-judgment actions are enforceable and eliminate Yellowstone injunctions.",
+          "source_refs": [
+            "mp159-ny-2019"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-12-20"
+          },
+          "description": "New York enacted Real Property Law § 235-h (L. 2019, ch. 710, effective Dec. 20, 2019), declaring any commercial-lease waiver of declaratory-judgment or Yellowstone injunction rights null and void as against public policy in New York.",
+          "source_refs": [
+            "ny-rpl-235h",
+            "mp159-ny-2019"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Commercial retail or office tenant holding multi-million-dollar leasehold build-outs",
+      "moving_party": "Commercial landlord serving a short 10-to-15-day default notice under a lease waiving declaratory relief",
+      "protection_summary": "A commercial tenant disputing an alleged non-monetary default in good faith can pause the lease cure clock in court so it does not forfeit a 20-year lease merely for testing whether it actually breached.",
+      "protection_basis": "Yellowstone equitable cure-tolling doctrine and N.Y. Real Property Law § 235-h.",
+      "holder_exposure": "In New York before RPL § 235-h (and today across commercial jurisdictions lacking New York's Dec. 2019 statutory ban), waiving declaratory-judgment actions forces a tenant to wager total forfeiture of its 20-year lease just to contest a disputed repair notice.",
+      "mover_optionality": "Insert a rider waiving declaratory-judgment actions on lease notices, serve a 15-day technical default notice on a below-market tenant, and defeat any pre-termination cure-tolling injunction.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Landlord serves 15-day default notice and moves to dismiss any declaratory/injunction complaint under Rider ¶ 67(H).",
+        "source_refs": [
+          "mp159-ny-2019"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Applies to 'any notice sent pursuant to the provisions of this Lease.'",
+        "source_refs": [
+          "mp159-ny-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express waiver of declaratory-judgment actions enforced 4-3 by NY Court of Appeals before NY RPL § 235-h overruled it.",
+        "source_refs": [
+          "mp159-ny-2019",
+          "ny-rpl-235h"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "15-day default notice ticking down toward irreversible termination.",
+        "source_refs": [
+          "mp159-ny-2019"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Overruled by statute in New York on Dec. 20, 2019 (N.Y. RPL § 235-h), while remaining unprohibited by statute in most other U.S. states.",
+        "source_refs": [
+          "ny-rpl-235h",
+          "mp159-ny-2019"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Eliminates pre-termination judicial cure-clock tolling, creating an all-or-nothing lease forfeiture gamble.",
+        "source_refs": [
+          "mp159-ny-2019"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "The 4-3 ruling in 159 MP Corp. v. Redbridge Bedford (33 N.Y.3d 353 (2019)) proved that waiving declaratory-judgment actions strips commercial tenants of pre-termination cure injunctions until New York enacted RPL § 235-h in December 2019, leaving the tactic live in states without an equivalent statutory bar."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "mp159-ny-2019",
+      "locator": "33 N.Y.3d at 356, 2019 NY Slip Op 03526 (Quoting Commercial Lease Rider ¶ 67(H))",
+      "text": "Tenant waives its right to bring a declaratory judgment action with respect to any provision of this Lease or with respect to any notice sent pursuant to the provisions of this Lease.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "waives its right to bring a declaratory judgment action",
+        "any notice sent pursuant to the provisions of this Lease"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Because freedom of contract carries controlling weight between counseled commercial entities and the tenant retained the right to defend a post-termination holdover eviction proceeding in Civil Court, waiving pre-termination declaratory relief did not leave the tenant completely without a judicial forum.",
+    "strongest_counterargument": "Judge Wilson's 3-judge dissent warned that defending a post-termination holdover is a fatal trap: if the tenant loses a close lease-interpretation dispute after the 15-day cure window ran, the 20-year supermarket lease is permanently forfeited with zero chance to cure.",
+    "response": "Seven months after the 4-3 decision, the New York Legislature sided with Judge Wilson's dissent and enacted N.Y. Real Property Law § 235-h (Dec. 20, 2019) to void commercial declaratory/Yellowstone waivers statewide, while non-NY commercial leases still require contractual vigilance.",
+    "outcome": "mixed",
+    "source_refs": [
+      "mp159-ny-2019",
+      "ny-rpl-235h"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "New York commercial lease law (May 7, 2019 Court of Appeals ruling; statutorily abrogated in NY by RPL § 235-h effective Dec. 20, 2019; active in non-RPL § 235-h commercial states).",
+    "reviewed_sources": [
+      {
+        "id": "mp159-ny-2019",
+        "kind": "opinion",
+        "title": "159 MP Corp. v. Redbridge Bedford, LLC",
+        "publisher": "New York Court of Appeals",
+        "citation": "33 N.Y.3d 353, 128 N.E.3d 128, 104 N.Y.S.3d 1, 2019 NY Slip Op 03526 (N.Y. May 7, 2019)",
+        "pin_cite": "4-3 Opinion Enforcing Commercial Lease Waiver of Declaratory-Judgment Actions and Barring Yellowstone Relief",
+        "url": "https://www.nycourts.gov/reporter/3dseries/2019/2019_03526.htm",
+        "retrieved_date": "2026-12-28",
+        "version": "2019 NY Slip Op 03526 (May 7, 2019)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ny-rpl-235h",
+        "kind": "statute",
+        "title": "New York Real Property Law § 235-h (Waiver of Right to Bring a Declaratory Judgment Action)",
+        "publisher": "New York State Legislature",
+        "citation": "N.Y. Real Prop. Law § 235-h (L. 2019, ch. 710, eff. Dec. 20, 2019)",
+        "pin_cite": "Voiding Commercial Lease Waivers of Declaratory-Judgment and Yellowstone Injunction Rights in New York",
+        "url": "https://www.nysenate.gov/legislation/laws/RPP/235-H",
+        "retrieved_date": "2026-12-28",
+        "version": "L. 2019, ch. 710",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "In New York, Real Property Law § 235-h renders any commercial-lease waiver of the right to bring a declaratory-judgment action or seek a Yellowstone injunction null and void as against public policy."
+    ]
+  },
+  "detection_prompt": "Search commercial lease dispute and remedies riders (especially outside New York) for waivers of 'declaratory judgment,' 'injunctive relief,' or 'equitable tolling of cure periods' upon receipt of a landlord default notice.",
+  "related_advisories": [
+    "LVE-2026-0080",
+    "LVE-2026-0083",
+    "LVE-2026-0055"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

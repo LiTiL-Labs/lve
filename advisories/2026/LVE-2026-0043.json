@@ -197,7 +197,7 @@
     }
   },
   "evidence_status": "Adjudicated",
-  "closure_status": "Blocked in Verified Receipt",
+  "closure_status": "Contractually Closable (L1-L3)",
   "profiles": [
     {
       "protected_party": "Senior unsecured noteholders (~$2.7B principal across 2022, 2024, 2026 & 2028 series)",
@@ -325,6 +325,5 @@
     "LVE-2026-0025",
     "LVE-2026-0026"
   ],
-  "receipt_ids": [],
   "reviewed_by": "Litil Labs Registry Review"
 }

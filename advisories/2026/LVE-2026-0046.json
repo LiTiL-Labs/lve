@@ -194,7 +194,7 @@
     }
   },
   "evidence_status": "Adjudicated",
-  "closure_status": "Blocked in Verified Receipt",
+  "closure_status": "Contractually Closable (L1-L3)",
   "profiles": [
     {
       "protected_party": "Public target company and stockholders enforcing a signed $44B cash merger",
@@ -326,6 +326,5 @@
     "LVE-2026-0027",
     "LVE-2026-0029"
   ],
-  "receipt_ids": [],
   "reviewed_by": "Litil Labs Registry Review"
 }

@@ -1,0 +1,303 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0095",
+  "revision": 1,
+  "pin": "LVE-2026-0095@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0095",
+  "json_url": "https://lve.litil.ai/LVE-2026-0095.json",
+  "legacy_aliases": [],
+  "title": "The GP-Led Continuation-Fund Self-Sale & Advisers Act Rule Vacatur",
+  "historical_tag": "(NAPFM v. SEC, 5th Cir. 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1040@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Investment Advisers Act § 211(h) & § 206(4) (15 U.S.C. § 80b-11(h)) / Delaware LP Law",
+  "affected_instrument": "Private-Fund LPA LPAC Conflict-Waiver Clause + GP-Led Continuation Vehicle Roll-or-Sell Election (Following Vacatur of 17 C.F.R. § 275.211(h)(2)-2)",
+  "proposition": "In a GP-led continuation fund ($60B+/yr market), a private-equity sponsor acts simultaneously as seller for Fund I and buyer/fee-earner for a new Continuation Vehicle, crystallizing carried interest while giving passive LPs as little as 10 to 20 business days to cash out at a GP-negotiated price or roll into reset fees; after the SEC adopted Rule 211(h)(2)-2 in August 2023 mandating independent fairness opinions and side-letter fee disclosures across the $25T private-fund industry, the Fifth Circuit vacated the entire rule package 3-0 in NAPFM v. SEC (103 F.4th 1097), holding Dodd-Frank § 913's word 'customers' in § 211(h) covers retail brokers rather than private-fund LPs.",
+  "mechanics": [
+    "As traditional M&A and IPO exits slowed, sponsors increasingly transferred single crown-jewel assets out of aging Fund I into a newly formed Continuation Vehicle managed by the exact same GP: the GP negotiates the price with lead secondary buyers (who often receive lucrative co-investment or fee breaks), clears the self-dealing conflict through a 3-to-7-member LP Advisory Committee (LPAC) waiver under the LPA, crystallizes Fund I carried interest, and restarts a fresh management-fee and carry clock.",
+    "Existing Fund I LPs typically receive a short election packet ('sell at the lead secondary buyer's discount-anchored price, or roll into the new vehicle's modified terms') without a mandatory independent valuation fairness opinion or visibility into economic side letters granted to anchor secondary buyers. To curb these structural conflicts, the SEC invoked Dodd-Frank § 913 (15 U.S.C. § 80b-11(h)) and § 206(4) in August 2023 to mandate third-party fairness/valuation opinions on all GP-led secondaries and ban undisclosed preferential redemption/fee side letters.",
+    "On June 5, 2024 (103 F.4th 1097), a unanimous Fifth Circuit panel vacated all five Private Fund Adviser Rules nationwide: Judge Kurt Engelhardt held that § 211(h) sits inside Dodd-Frank's retail broker-dealer title ('retail customers') rather than private-fund Title IV and that § 206(4) requires a specific predicate showing of widespread fraud lacking in arm's-length institutional funds, leaving continuation-fund fairness opinions, 30-day election clocks, and side-letter parity purely a matter of private LPA negotiation."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "gp-led-continuation-fund-post-napfm",
+        "mode": "contract",
+        "class_pin": "LVC-1040@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Fifth Circuit vacatur of SEC Rule 211(h)(2)-2 leaves GP-led continuation self-sales governed solely by LPAC waivers",
+        "premise": "A GP transfers Fund I's top portfolio company to a GP-managed Continuation Vehicle via LPAC waiver with a 20-day roll-or-sell notice; LPs cannot rely on vacated SEC Rule 211(h)(2)-2 for a mandatory fairness opinion.",
+        "source_refs": [
+          "napfm-5cir-2024",
+          "usc-15-80b-11"
+        ],
+        "record_outcome": "Fifth Circuit vacated SEC Rule 211(h)(2)-2 nationwide 3-0 (103 F.4th 1097), restoring pure contractual LPA governance.",
+        "steps": [
+          {
+            "id": "structure-gp-led-cv-via-lpac-waiver",
+            "actor": "Private-Equity GP & Lead Secondary Buyer",
+            "clause_gate": "LPA Affiliate-Transaction LPAC Waiver + 6 Del. C. § 17-1101",
+            "move": "Forms a new Continuation Vehicle managed by the same GP, negotiates price with a secondary lead, and clears self-dealing via majority LPAC vote without an independent fairness opinion.",
+            "effect": "Crystallizes Fund I carry and resets fees while presenting passive LPs a compressed roll-or-cash-out choice.",
+            "source_refs": [
+              "napfm-5cir-2024"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 eliminates accelerated portfolio monitoring fees rather than governing fund-to-fund continuation sales."
+              },
+              "how_stopped": "L2 mandates an independent valuation fairness opinion, a 30-business-day election window, and a true status-quo rollover option carrying zero fee or carry increase."
+            }
+          },
+          {
+            "id": "sec-adopts-then-loses-rule-211h2-2",
+            "actor": "SEC vs. Private-Fund Industry Associations",
+            "clause_gate": "15 U.S.C. § 80b-11(h) & § 206(4) Challenge",
+            "move": "Industry trade groups petition the Fifth Circuit, arguing Dodd-Frank § 913 ('retail customers') does not authorize private-fund governance rules.",
+            "effect": "Fifth Circuit vacates all five Private Fund Adviser Rules nationwide 3-0 (103 F.4th 1097).",
+            "source_refs": [
+              "napfm-5cir-2024",
+              "usc-15-80b-11"
+            ]
+          },
+          {
+            "id": "lpa-contract-text-becomes-sole-backstop",
+            "actor": "Fund I Limited Partners",
+            "clause_gate": "Unamended LPA Conflict Safe Harbor",
+            "move": "Without vacated SEC Rule 211(h)(2)-2 or bespoke LPA riders, passive LPs remain bound by the LPAC conflict waiver and short election default.",
+            "effect": "Shifts 100% of continuation-fund protection back onto upfront LPA drafting.",
+            "source_refs": [
+              "napfm-5cir-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "LP Safeguards in GP-Led Continuation Vehicle Sales",
+          "before_label": "2023 SEC Rule 211(h)(2)-2",
+          "after_label": "Post-NAPFM Unamended LPA",
+          "closed_label": "Contractual ILPA Continuation Rider (L2/L3)",
+          "rows": [
+            {
+              "label": "Mandatory Fairness Opinion & Side-Letter Parity",
+              "before_text": "Required nationwide by federal SEC rule",
+              "after_text": "0 federal mandate (vacated 3-0 at 103 F.4th 1097)",
+              "closed_text": "Enforced contractually + buy-side LPAC recusal",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 15,
+              "closed_weight": 95
+            },
+            {
+              "label": "GP Discretion Over CV Pricing & Roll Terms",
+              "before_text": "Constrained by mandatory third-party opinion",
+              "after_text": "Cleared via simple majority LPAC waiver",
+              "closed_text": "Bounded by fairness opinion + 30-day status-quo roll",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 100,
+              "closed_weight": 45
+            }
+          ],
+          "footnote": "Nat'l Ass'n of Private Fund Managers v. SEC, 103 F.4th 1097 (5th Cir. June 5, 2024).",
+          "source_refs": [
+            "napfm-5cir-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2023-08-23"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2023-11-13"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2019"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-08-23"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2023-09-01"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-06-05"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "SEC declined to seek Supreme Court certiorari after the June 5, 2024 Fifth Circuit vacatur, leaving private-fund continuation-fund rules governed solely by LPA text"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-08-23"
+          },
+          "description": "SEC adopted the Private Fund Adviser Rules (Release No. IA-6383), requiring fairness/valuation opinions on GP-led secondaries (Rule 211(h)(2)-2) and preferential side-letter disclosures.",
+          "source_refs": [
+            "napfm-5cir-2024",
+            "usc-15-80b-11"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-06-05"
+          },
+          "description": "In National Association of Private Fund Managers v. SEC (103 F.4th 1097), the Fifth Circuit vacated the entire Private Fund Adviser Rules package 3-0 as exceeding statutory authority under §§ 211(h) and 206(4).",
+          "source_refs": [
+            "napfm-5cir-2024",
+            "usc-15-80b-11"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Legacy Fund I Limited Partners facing a compressed roll-or-cash-out election on a sponsor self-sale",
+      "moving_party": "Private-equity General Partner selling a Fund I crown-jewel company to its own Continuation Vehicle via LPAC conflict waiver",
+      "protection_summary": "Fiduciary prohibition on self-dealing sales where the same fiduciary sits on both the selling and buying side while resetting its own fee and carry stream.",
+      "protection_basis": "Delaware LP contractual fiduciary waivers (6 Del. C. § 17-1101(d)) and Advisers Act §§ 206, 211(h).",
+      "holder_exposure": "With SEC Rule 211(h)(2)-2 vacated nationwide, an LPA lacking an explicit fairness-opinion mandate, 30-day election floor, and true status-quo rollover right lets a simple LPAC majority bless a conflicted GP-led secondary with zero independent valuation check.",
+      "mover_optionality": "Obtain an LPAC conflict waiver under the Delaware LPA's contractual safe harbor, price off a single secondary lead (who also invests in the GP's next flagship fund), crystallize carry, and default non-responding LPs into cashing out.",
+      "who": {
+        "value": "coalition",
+        "detail": "GP paired with lead secondary buyer and majority LPAC conflict-waiver vote.",
+        "source_refs": [
+          "napfm-5cir-2024"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires LPAC conflict waiver under standard LPA Affiliate Transaction clauses; federal fairness-opinion rule vacated.",
+        "source_refs": [
+          "napfm-5cir-2024",
+          "usc-15-80b-11"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Fifth Circuit confined 15 U.S.C. § 80b-11(h) ('investors') to Dodd-Frank Title IX retail customers, leaving Delaware LP freedom-of-contract supreme.",
+        "source_refs": [
+          "napfm-5cir-2024",
+          "usc-15-80b-11"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "LP Roll-or-Sell Election Notice (frequently 15 to 20 business days).",
+        "source_refs": [
+          "napfm-5cir-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "SEC declined certiorari; once LPAC waives conflict under a Delaware LPA, common-law fiduciary challenges are barred.",
+        "source_refs": [
+          "napfm-5cir-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Risks underpricing Fund I's best asset while resetting management-fee and carried-interest economics.",
+        "source_refs": [
+          "napfm-5cir-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because NAPFM v. SEC (103 F.4th 1097 (5th Cir. 2024)) vacated the SEC's mandatory continuation-fund fairness-opinion and side-letter rules nationwide, passive LPs in Delaware private funds have zero federal right to an independent valuation opinion or status-quo fee rollover unless negotiated directly into the LPA."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "napfm-5cir-2024",
+      "locator": "103 F.4th at 1111-1114 (Holding Advisers Act §§ 211(h) & 206(4) Do Not Authorize Restructuring Private-Fund LPA Bargains)",
+      "text": "Congress enacted Section 913 of Dodd-Frank (adding § 211(h)) to address retail customers rather than sophisticated private-fund governance governed by Title IV, and the Commission cannot invoke § 206(4) anti-fraud authority to rewrite freely negotiated private-fund partnership terms without defining a specific fraudulent act.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Under Delaware LP freedom of contract and the Fifth Circuit's vacatur in NAPFM v. SEC, institutional LPs and sponsors are governed strictly by the conflict-resolution mechanics written in their LPA rather than federal fairness-opinion or side-letter mandates.",
+    "strongest_counterargument": "The SEC argued Section 211(h)'s literal text ('promulgate rules prohibiting or restricting certain sales practices, conflicts of interest, and compensation schemes for... investment advisers') contains no 'retail' limitation, and GP-led secondaries carry inherent bilateral conflicts even for pension LPs.",
+    "response": "With the Fifth Circuit's nationwide vacatur unappealed, ILPA-aligned LPs must bake independent fairness opinions, 30-business-day election windows, conflicted-LPAC recusals, and true status-quo rollovers directly into LPA side letters and Affiliate Transaction articles.",
+    "outcome": "upheld",
+    "source_refs": [
+      "napfm-5cir-2024",
+      "usc-15-80b-11"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Federal Administrative & Securities Law (5th Cir. June 5, 2024) and Delaware Limited Partnership Law (6 Del. C. § 17-1101).",
+    "reviewed_sources": [
+      {
+        "id": "napfm-5cir-2024",
+        "kind": "opinion",
+        "title": "National Association of Private Fund Managers v. Securities and Exchange Commission",
+        "publisher": "U.S. Court of Appeals for the Fifth Circuit",
+        "citation": "103 F.4th 1097 (5th Cir. June 5, 2024)",
+        "pin_cite": "Vacating SEC Private Fund Adviser Rules (Including GP-Led Secondary Fairness-Opinion Rule 211(h)(2)-2) Under Advisers Act §§ 211(h) & 206(4)",
+        "url": "https://www.courtlistener.com/opinion/9511324/na-of-private-fund-managers-v-sec/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (June 5, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-15-80b-11",
+        "kind": "statute",
+        "title": "Investment Advisers Act of 1940 § 211(h) (15 U.S.C. § 80b-11(h))",
+        "publisher": "United States Code",
+        "citation": "15 U.S.C. § 80b-11(h)",
+        "pin_cite": "Dodd-Frank Section 913 Rulemaking Provision Construed by Fifth Circuit as Limited to Retail Customers",
+        "url": "https://www.law.cornell.edu/uscode/text/15/80b-11",
+        "retrieved_date": "2026-12-28",
+        "version": "15 U.S.C. § 80b-11",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "General anti-fraud enforcement under Advisers Act § 206(1)-(2) still applies where a GP makes affirmative material misstatements or conceals stapler/cross-fund quid pro quos from the LPAC."
+    ]
+  },
+  "detection_prompt": "In LPA negotiations, inspect the Affiliate Transactions and LPAC Waiver sections to check whether GP-led continuation sales require (1) an independent financial-advisor fairness opinion, (2) recusal of LPAC members co-investing on the buy side, (3) >=30 business days to elect, and (4) a status-quo fee/carry rollover option.",
+  "related_advisories": [
+    "LVE-2026-0094",
+    "LVE-2026-0057",
+    "LVE-2026-0101"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

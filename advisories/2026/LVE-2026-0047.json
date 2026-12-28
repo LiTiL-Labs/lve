@@ -192,7 +192,7 @@
     }
   },
   "evidence_status": "Adjudicated",
-  "closure_status": "Blocked in Verified Receipt",
+  "closure_status": "Contractually Closable (L1-L3)",
   "profiles": [
     {
       "protected_party": "U.S. target corporation facing cross-border CFIUS review and a mid-deal buyer board flip",
@@ -308,6 +308,5 @@
     "LVE-2026-0029",
     "LVE-2026-0046"
   ],
-  "receipt_ids": [],
   "reviewed_by": "Litil Labs Registry Review"
 }

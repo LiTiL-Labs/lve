@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1037",
+  "revision": 1,
+  "pin": "LVC-1037@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1037@1",
+  "title": "Commercial real-estate solvency recourse triggers, lease rent-cliff remedies, and cure-injunction waivers",
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1003@1",
+    "LVC-1010@1"
+  ],
+  "mechanism": "Commercial mortgage loans and long-term leases embed undefined 'financial institution' assignment bars, single-purpose-entity solvency covenants incorporated into non-recourse carve-out guaranties, liquidated zero-rent co-tenancy cliffs, payment-exempt force majeure clauses, unencumbered-land ground-lease resets, and waivers of declaratory-judgment actions needed to toll lease cure clocks.",
+  "detection_focus": "Cross-read CMBS non-recourse carve-out guaranties against SPE separateness covenants, loan assignment definitions of 'financial institutions,' retail co-tenancy rent-abatement remedies, force majeure rent carve-outs, 99-year ground-lease appraisal instructions, and tenant waivers of declaratory relief.",
+  "defeating_conditions": [
+    "Decoupling balance-sheet insolvency or inability to pay debts from personal bad-boy recourse triggers and defining 'financial institutions' objectively in loan assignment clauses.",
+    "Requiring proportional harm calibration on retail co-tenancy rent remedies, explicit government-closure abatement rules, encumbered-use ground-lease valuation caps, and preserved declaratory-judgment tolling rights."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Exclusion of balance-sheet insolvency from non-recourse guaranties and preservation of Yellowstone tolling",
+      "requirement": "Exclude mere property cash-flow shortfall or balance-sheet insolvency from SPE bad-boy recourse triggers and preserve commercial tenants' right to seek declaratory judgments and cure-period injunctions.",
+      "criteria": [
+        "States expressly that property revenue shortfalls, failure to pay debt service, or balance-sheet insolvency shall not constitute an SPE separateness breach triggering personal recourse.",
+        "Preserves both parties' right to seek judicial declaratory relief and toll disputed non-monetary default cure windows pending resolution."
+      ],
+      "rider": "Neither insufficient property cash flow nor balance-sheet insolvency absent voluntary bankruptcy or intentional misappropriation shall trigger Guarantor recourse, and nothing herein waives Tenant's right to seek declaratory relief or tolling of disputed non-monetary cure periods.",
+      "residual_risk": "Open-ended retail co-tenancy rent cliffs, force majeure payment carve-outs, and 'vacant and unencumbered' ground-lease appraisals can still cause abrupt economic forfeiture."
+    },
+    "L2": {
+      "title": "Proportional co-tenancy rent caps, government-order abatement sharing, and defined loan-assignee rosters",
+      "requirement": "Tie retail co-tenancy remedies to reasonable sales-drop formulas with landlord termination kick-outs, specify government-mandated closure rent allocation, and define eligible loan assignees explicitly.",
+      "criteria": [
+        "States expressly that property revenue shortfalls, failure to pay debt service, or balance-sheet insolvency shall not constitute an SPE separateness breach triggering personal recourse.",
+        "Preserves both parties' right to seek judicial declaratory relief and toll disputed non-monetary default cure windows pending resolution.",
+        "Caps co-tenancy substitute rent reductions at a negotiated percentage for up to 18 months before requiring tenant election to resume base rent or terminate.",
+        "Defines 'Eligible Assignee' explicitly to include or exclude private credit funds and distressed investment vehicles rather than relying on bare 'financial institutions' undefined prose."
+      ],
+      "rider": "Neither insufficient property cash flow nor balance-sheet insolvency absent voluntary bankruptcy or intentional misappropriation shall trigger Guarantor recourse, and nothing herein waives Tenant's right to seek declaratory relief or tolling of disputed non-monetary cure periods. Co-tenancy rent abatement shall not exceed eighteen (18) consecutive months before Tenant elects either full base-rent resumption or lease termination, and Eligible Assignee status shall be governed by an explicit institutional schedule.",
+      "residual_risk": "Long-term ground-lease rent resets keyed to 'highest and best vacant unencumbered land value' can still multiply ground rent beyond existing building cash flow."
+    },
+    "L3": {
+      "title": "Existing-improvement valuation basis and corridor caps on multi-decade ground-lease rent resets",
+      "requirement": "Value ground-lease renewal resets subject to existing lawful building bulk and lease restrictions and apply a collar capping any single reset jump relative to trailing net operating income.",
+      "criteria": [
+        "States expressly that property revenue shortfalls, failure to pay debt service, or balance-sheet insolvency shall not constitute an SPE separateness breach triggering personal recourse.",
+        "Preserves both parties' right to seek judicial declaratory relief and toll disputed non-monetary default cure windows pending resolution.",
+        "Caps co-tenancy substitute rent reductions at a negotiated percentage for up to 18 months before requiring tenant election to resume base rent or terminate.",
+        "Defines 'Eligible Assignee' explicitly to include or exclude private credit funds and distressed investment vehicles rather than relying on bare 'financial institutions' undefined prose.",
+        "Appraises renewal land value encumbered by the existing lease use and structural envelope rather than hypothetical zoning upsizing.",
+        "Caps periodic ground-rent reset increases within a stated percentage collar or debt-service coverage floor."
+      ],
+      "rider": "Neither insufficient property cash flow nor balance-sheet insolvency absent voluntary bankruptcy or intentional misappropriation shall trigger Guarantor recourse, and nothing herein waives Tenant's right to seek declaratory relief or tolling of disputed non-monetary cure periods. Co-tenancy rent abatement shall not exceed eighteen (18) consecutive months before Tenant elects either full base-rent resumption or lease termination, and Eligible Assignee status shall be governed by an explicit institutional schedule. Renewal ground rent shall be appraised taking into account the existing lease terms and lawful improvements in place, subject to a maximum reset increase collar preserving a minimum 1.25x property net-operating-income coverage ratio.",
+      "residual_risk": "Mandatory statutory changes in local building codes or property taxes still require explicit pass-through allocation schedules."
+    }
+  }
+}

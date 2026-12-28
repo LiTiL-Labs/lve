@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0083",
+  "revision": 1,
+  "pin": "LVE-2026-0083@1",
+  "state": "published",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0083",
+  "json_url": "https://lve.litil.ai/LVE-2026-0083.json",
+  "legacy_aliases": [],
+  "title": "The 99-Year Ground-Lease 'Vacant and Unencumbered' Rent-Reset Wipeout",
+  "historical_tag": "(Wallace v. 600 Partners / Manhattan Ground Resets, 1995-2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1037@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Manhattan Long-Term Ground Lease Renewal Appraisal Clause ('6% to 8% of Fair Market Value of the Land Considered as Vacant, Unimproved, and Unencumbered by This Lease')",
+  "proposition": "Long-term Manhattan office and cooperative ground leases routinely reset rent every 21 to 33 years at 6% to 8% of the land's fair market value appraised 'as if vacant, unimproved, and unencumbered by this lease'; when midtown zoning later permits luxury condominium towers worth 5x to 10x an aging office building or residential co-op's actual cash flow, New York's Court of Appeals enforces the literal hypothetical-land formula strictly (Wallace v. 600 Partners Co., 86 N.Y.2d 543), multiplying annual ground rent above the building's entire net operating income and wiping out leasehold equity and leasehold mortgages.",
+  "mechanics": [
+    "Under classic 50-to-99-year New York ground leases (used across Midtown icons like Chrysler Building, Lever House, Lipstick Building, and Carnegie House), the ground tenant owns and finances the building above while paying fixed ground rent for an initial 25-to-33-year term, followed by renewal resets equal to a fixed yield (typically 6% to 8%) multiplied by the appraised 'fair market value of the land considered as vacant, unimproved, and unencumbered by this lease' at highest and best zoning use.",
+    "Decades after construction, Manhattan land values and luxury residential zoning surge while the actual existing building remains legally and physically locked into lower-yielding older commercial or rent-regulated residential space; because the appraisal instruction ignores the lease encumbrance and existing structure, appraisers value the dirt as if a brand-new luxury tower could be built tomorrow, jumping annual ground rent 300% to 800% overnight (e.g., Chrysler Building ground rent jumping from $7.75M to $32.5M in 2018, triggering a distressed 2019 sale and 2024 lease termination, or residential co-op ground rents jumping from $4.4M to $24M+).",
+    "In Wallace v. 600 Partners Co. (86 N.Y.2d 543, Oct. 24, 1995) and decades of unbroken New York precedent (Plaza Hotel Assocs. v. Wellington Assocs., 37 N.Y.2d 273), the New York Court of Appeals enforced literal ground-lease valuation dates and 'vacant and unencumbered' formulas strictly as written regardless of harsh economic forfeiture, turning leasehold buildings worth hundreds of millions just five years earlier into $1 hand-backs to the fee owner."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "manhattan-ground-lease-unencumbered-reset",
+        "mode": "contract",
+        "class_pin": "LVC-1037@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "'Vacant and unencumbered' appraisal jumps ground rent above 100% of existing building NOI",
+        "premise": "A 99-year Manhattan ground lease resets Year-33 rent to 6.5% of land FMV 'as if vacant, unimproved, and unencumbered by this lease'; local zoning now allows luxury residential towers worth 5x the existing office/co-op structure.",
+        "source_refs": [
+          "wallace-ny-1995"
+        ],
+        "record_outcome": "Enforced strictly under Wallace v. 600 Partners Co. (86 N.Y.2d 543), multiplying annual ground rent 4x to 6x and wiping out leasehold equity.",
+        "steps": [
+          {
+            "id": "draft-unencumbered-vacant-land-reset",
+            "actor": "Fee Owner & Original Ground Tenant",
+            "clause_gate": "Renewal Rent Clause ('Vacant and Unencumbered' FMV)",
+            "move": "Keys Year-33 renewal rent to 6% to 8% of land value appraised as vacant and unencumbered by the lease, with zero reset collar.",
+            "effect": "Ties future rent to speculative redevelopment zoning rather than existing building cash flows.",
+            "source_refs": [
+              "wallace-ny-1995"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses CMBS solvency triggers and cure-period injunctions rather than multi-decade ground-lease appraisals.",
+                "L2": "L2 caps retail co-tenancy cliffs and defines loan assignees without constraining ground-lease valuation bases."
+              },
+              "how_stopped": "L3 mandates appraising land encumbered by the existing lease and lawful building bulk, paired with a percentage reset collar preserving at least 1.25x NOI coverage."
+            }
+          },
+          {
+            "id": "appraise-dirt-at-luxury-condo-zoning",
+            "actor": "Fee Owner's Reset Appraiser",
+            "clause_gate": "Highest-and-Best-Use Hypothetical Land Valuation",
+            "move": "Values the parcel off surrounding luxury tower land sales, multiplying annual ground rent 4x to 6x (e.g., $7.75M to $32.5M/yr).",
+            "effect": "Pushes annual ground rent past 100% of the existing building's net operating income.",
+            "source_refs": [
+              "wallace-ny-1995"
+            ]
+          },
+          {
+            "id": "strict-enforcement-wipes-out-leasehold",
+            "actor": "New York Courts & Fee Owner",
+            "clause_gate": "Wallace v. 600 Partners Strict Contract Rule (86 N.Y.2d 543)",
+            "move": "Enforces the literal appraisal award with zero equitable cap, forcing leasehold surrender or distressed restructuring.",
+            "effect": "Transfers a nine-figure building improvement back to the fee landowner as leasehold equity drops to zero.",
+            "source_refs": [
+              "wallace-ny-1995"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Leasehold Building Equity & Cash Flow at Year-33 Reset",
+          "before_label": "Pre-Reset Fixed Ground Rent",
+          "after_label": "Uncapped 'Vacant & Unencumbered' Reset",
+          "closed_label": "'Encumbered by Lease' + NOI Collar (L3)",
+          "rows": [
+            {
+              "label": "Leasehold Owner & Lender Residual Value",
+              "before_text": "Positive NOI + nine-figure leasehold value",
+              "after_text": "Negative cash flow · Leasehold wiped out",
+              "closed_text": ">=1.25x NOI coverage preserved across reset",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 0,
+              "closed_weight": 80
+            },
+            {
+              "label": "Fee Landowner Share of Property Cash Flow",
+              "before_text": "Fixed minority ground-rent coupon",
+              "after_text": ">100% of building NOI (forces surrender)",
+              "closed_text": "Encumbered-use market step-up within collar",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 100,
+              "closed_weight": 55
+            }
+          ],
+          "footnote": "Wallace v. 600 Partners Co., 86 N.Y.2d 543 (1995); compare NY Overnight Partners v. Gordon, 88 N.Y.2d 716 (1996).",
+          "source_refs": [
+            "wallace-ny-1995"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "1960"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "1960"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "1975"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "1995-10-24"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "1993"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "1995-10-24"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Hundreds of mid-century Manhattan office and residential co-op ground leases continue hitting uncapped 'vacant and unencumbered' reset cliffs through 2024-2035"
+      },
+      "history": [
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "1995-10-24"
+          },
+          "description": "In Wallace v. 600 Partners Co. (86 N.Y.2d 543), the New York Court of Appeals reaffirmed strict literal enforcement of Manhattan ground-lease rent-reset appraisal formulas despite severe economic disparity.",
+          "source_refs": [
+            "wallace-ny-1995"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "year",
+            "value": "2018"
+          },
+          "description": "Scheduled 'vacant and unencumbered' Manhattan ground-lease resets (including Chrysler Building jumping from $7.75M to $32.5M/yr in 2018 ahead of its 2019 distressed sale, and Lever House/Lipstick/co-op resets) wiped out nine-figure leasehold equity stakes.",
+          "source_refs": [
+            "wallace-ny-1995"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Ground-lease building owner, residential co-op shareholders, and leasehold mortgage lenders",
+      "moving_party": "Fee-simple landowner enforcing an uncapped 'vacant, unimproved, and unencumbered' highest-and-best-use appraisal reset",
+      "protection_summary": "Periodic rent adjustments on an existing building's ground lease should leave positive operating cash flow to support the building and its leasehold mortgage.",
+      "protection_basis": "Leasehold ownership investment expectations and commercial practicability.",
+      "holder_exposure": "Six words ('vacant, unimproved, and unencumbered by this lease') decouple ground rent from what the existing building can ever earn, letting one appraisal jump ground rent past 100% of building NOI.",
+      "mover_optionality": "Submit highest-and-best luxury condo redevelopment land comps in baseball arbitration, reset annual ground rent 4x to 8x higher, and take ownership of the entire building for $0 upon leasehold default.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Scheduled renewal appraisal clause fires automatically on the 21-to-33-year reset date.",
+        "source_refs": [
+          "wallace-ny-1995"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Contains zero percentage collar and zero debt-service or building-NOI cap.",
+        "source_refs": [
+          "wallace-ny-1995"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express 'vacant, unimproved, and unencumbered by this lease' instruction enforced strictly under NY Court of Appeals precedent.",
+        "source_refs": [
+          "wallace-ny-1995"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Appraisal exchange window 6 to 24 months ahead of reset date.",
+        "source_refs": [
+          "wallace-ny-1995"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "NY Court of Appeals rejects equitable rewriting of harsh ground-lease valuation clauses between commercial parties.",
+        "source_refs": [
+          "wallace-ny-1995"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Absorbs >100% of building NOI, rendering the leasehold estate and leasehold mortgage worthless.",
+        "source_refs": [
+          "wallace-ny-1995"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under New York Court of Appeals precedent (Wallace v. 600 Partners Co., 86 N.Y.2d 543 (1995)), an uncapped ground-lease reset appraising land 'as if vacant, unimproved, and unencumbered by this lease' legally prices the ground under hypothetical luxury redevelopment zoning, routinely pushing ground rent above the existing building's total net operating income."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "wallace-ny-1995",
+      "locator": "86 N.Y.2d at 548 (Strict Enforcement of Unambiguous Ground-Lease Rent-Reset Mechanics)",
+      "text": "Thus, 'clear, complete writings should generally be enforced according to their terms'... This 'sensible proposition of law', which we reaffirm today, imparts 'stability to commercial transactions...' The rule has even greater force in the context of real property transactions, 'where commercial certainty is a paramount concern'...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "clear, complete writings should generally be enforced according to their terms",
+        "real property transactions, 'where commercial certainty is a paramount concern'"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Appraising land 'as if vacant, unimproved, and unencumbered by this lease' unambiguously requires valuing the site at its highest and best current zoning potential without discounting for the tenant's aging building or remaining lease term.",
+    "strongest_counterargument": "The ground tenant cannot legally demolish an occupied landmarked office tower or rent-regulated co-op to build luxury condos, so pricing ground rent off an impossible hypothetical build confiscates the tenant's entire building investment.",
+    "response": "The New York Court of Appeals holds sophisticated ground-lease parties strictly to the difference between 'unencumbered' (Plaza Hotel / Wallace) and 'encumbered by this lease' (NY Overnight Partners, 88 N.Y.2d 716), refusing equitable reformation.",
+    "outcome": "upheld",
+    "source_refs": [
+      "wallace-ny-1995"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "New York real-property and ground-lease law (86 N.Y.2d 543; Manhattan mid-century to present 99-year ground leases).",
+    "reviewed_sources": [
+      {
+        "id": "wallace-ny-1995",
+        "kind": "opinion",
+        "title": "Wallace v. 600 Partners Co.",
+        "publisher": "New York Court of Appeals",
+        "citation": "86 N.Y.2d 543, 658 N.E.2d 715, 634 N.Y.S.2d 669 (N.Y. Oct. 24, 1995)",
+        "pin_cite": "Enforcing Literal Ground-Lease Renewal Appraisal Formula Strictly as Written Notwithstanding Economic Hardship",
+        "url": "https://www.courtlistener.com/opinion/2087920/wallace-v-600-partners-co/",
+        "retrieved_date": "2026-12-28",
+        "version": "Opinion of the Court (Oct. 24, 1995)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Where a ground lease specifies appraisal 'encumbered by the terms and use restrictions of this Lease' (as in New York Overnight Partners v. Gordon, 88 N.Y.2d 716 (1996)), appraisers must discount land value for the existing building and lease restrictions."
+    ]
+  },
+  "detection_prompt": "Inspect every ground lease and leasehold mortgage for the exact phrase 'vacant, unimproved, and unencumbered by this lease' in renewal rent-reset articles and check whether any percentage collar or NOI coverage cap limits the reset.",
+  "related_advisories": [
+    "LVE-2026-0084",
+    "LVE-2026-0080",
+    "LVE-2026-0081"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

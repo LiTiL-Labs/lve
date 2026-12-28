@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0079",
+  "revision": 1,
+  "pin": "LVE-2026-0079@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0079",
+  "json_url": "https://lve.litil.ai/LVE-2026-0079.json",
+  "legacy_aliases": [],
+  "title": "The Meridian Sunrise 'Financial Institutions' Distressed-Fund Vote Strip",
+  "historical_tag": "(Meridian Sunrise Village, W.D. Wash. 2014)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1037@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "Washington / U.S. Bankruptcy Code",
+  "affected_instrument": "Meridian Sunrise Village, LLC $75M U.S. Bank Construction & Shopping-Center Loan Agreement § 13.2 ('Eligible Assignee' Limited to 'Commercial Bank, Insurance Company, Financial Institution or Institutional Lender')",
+  "proposition": "Because the shopping-center borrower negotiated a sentence limiting post-default loan assignments to a 'commercial bank, insurance company, financial institution or institutional lender,' a federal district court affirmed stripping distressed-debt hedge funds (NB Distressed Debt Limited Fund, NB Distressed Debt Master Fund, and Strategic Value Special Situations Master Fund II) of their Chapter 11 plan voting ballots after Bank of America sold them a blocking loan tranche during bankruptcy (2014 WL 909219).",
+  "mechanics": [
+    "When Meridian Sunrise Village borrowed $75 million from U.S. Bank in 2008 to build a Puyallup, Washington retail center, Meridian asked U.S. Bank to tighten the standard Eligible Assignee clause so its loan could not be dumped onto 'predatory' loan-to-own funds; the signed agreement (§ 13.2) defined Eligible Assignee to cover 'any commercial bank, insurance company, financial institution or institutional lender.'",
+    "After Meridian filed Chapter 11 over a non-monetary default while remaining current on interest, syndicate member Bank of America sold its syndicated loan share to NB Distressed Debt, which split the position across three distressed hedge funds (NB Distressed Debt Limited Fund, NB Distressed Debt Master Fund LP, and Strategic Value Special Situations Master Fund II, L.P.) so the funds could cast negative ballots blocking confirmation of Meridian's reorganization plan under 11 U.S.C. § 1126(c).",
+    "Meridian moved to disenfranchise the funds; on March 7, 2014 (Case No. 3:13-cv-05503-RBL, 2014 WL 909219), Judge Ronald Leighton affirmed the Bankruptcy Court's injunction barring the funds from voting as Eligible Assignees, applying ejusdem generis ('commercial banks, insurance companies, or other financial institutions') plus the negotiated drafting history to exclude distressed-debt hedge funds that merely buy defaulted loans rather than originating credit, forcing LSTA model forms to expressly add 'investment funds and entities investing in commercial loans.'"
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "meridian-eligible-assignee-vote-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1037@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Undefined 'financial institutions' list strips distressed hedge funds of Chapter 11 blocking ballots",
+        "premise": "A $75M shopping-center loan restricts post-default assignments to a 'commercial bank, insurance company, financial institution or institutional lender'; during Chapter 11, BofA sells its blocking loan tranche to distressed hedge funds to defeat the debtor's plan.",
+        "source_refs": [
+          "meridian-wdwash-2014",
+          "usc-11-1126"
+        ],
+        "record_outcome": "W.D. Wash. affirmed barring the distressed funds from voting as Eligible Assignees (2014 WL 909219), allowing plan confirmation.",
+        "steps": [
+          {
+            "id": "insert-ejusdem-generis-list",
+            "actor": "Real-Estate Borrower & Originating Bank",
+            "clause_gate": "Loan Agreement Assignment Clause ('Other Financial Institutions')",
+            "move": "Adds 'commercial banks, insurance companies, or other financial institutions' without defining whether secondary credit funds qualify.",
+            "effect": "Embeds an ejusdem generis trap constraining post-default loan trading.",
+            "source_refs": [
+              "meridian-wdwash-2014"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses non-recourse insolvency guaranties and lease cure injunctions rather than secondary loan-assignment eligibility."
+              },
+              "how_stopped": "L2 replaces bare 'financial institutions' prose with an explicit institutional Eligible Assignee definition (and named Disqualified Institution list)."
+            }
+          },
+          {
+            "id": "sell-blocking-tranche-to-distressed-funds",
+            "actor": "Syndicate Bank (BofA) & Distressed Hedge Funds",
+            "clause_gate": "Secondary Post-Default Loan Trade + 11 U.S.C. § 1126(c)",
+            "move": "Transfers BofA's syndicated loan share across three distressed-debt funds to defeat § 1126(c) class numerosity and two-thirds dollar thresholds.",
+            "effect": "Attempts to block Meridian's Chapter 11 plan and force foreclosure.",
+            "source_refs": [
+              "meridian-wdwash-2014",
+              "usc-11-1126"
+            ]
+          },
+          {
+            "id": "disenfranchise-funds-and-confirm-plan",
+            "actor": "Chapter 11 Debtor & Federal Courts",
+            "clause_gate": "Ejusdem Generis Disenfranchisement Order",
+            "move": "Enjoins the distressed funds from casting separate Eligible Assignee ballots and counts only eligible bank lenders.",
+            "effect": "Confirms the debtor's reorganization plan over the funds' objection (affirmed Mar. 7, 2014).",
+            "source_refs": [
+              "meridian-wdwash-2014",
+              "usc-11-1126"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Chapter 11 Lender-Class Plan Blocking Power (§ 1126(c))",
+          "before_label": "Post-2014 LSTA Explicit Fund Clause",
+          "after_label": "Bare 'Financial Institutions' Clause",
+          "closed_label": "Explicit Eligible Assignee + DQ Schedule (L2)",
+          "rows": [
+            {
+              "label": "Distressed-Fund Assignee Voting Standing",
+              "before_text": "Full § 1126(c) blocking ballots counted",
+              "after_text": "0 votes (disenfranchised as ineligible)",
+              "closed_text": "Predictable upfront fund/DQ allocation",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 90
+            },
+            {
+              "label": "Debtor Plan-Confirmation Leverage",
+              "before_text": "Blocked by >33.4% or >=50% dissenting class",
+              "after_text": "Plan confirmed after fund ballots stripped",
+              "closed_text": "Governed by transparent named DQ list",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 100,
+              "closed_weight": 50
+            }
+          ],
+          "footnote": "Meridian Sunrise Village, LLC v. NB Distressed Debt Inv. Fund Ltd., 2014 WL 909219 (W.D. Wash. Mar. 7, 2014).",
+          "source_refs": [
+            "meridian-wdwash-2014"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "month",
+        "value": "2008-04"
+      },
+      "effective_date": {
+        "precision": "month",
+        "value": "2008-04"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2013"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2013-06"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2013-05"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2014-03-07"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "LSTA updated model assignment forms in 2014, while bespoke bilateral real-estate and middle-market loans still use bare 'financial institutions' wording"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "month",
+            "value": "2008-04"
+          },
+          "description": "Meridian Sunrise Village executed its $75M shopping-center Loan Agreement restricting Eligible Assignees to commercial banks, insurance companies, or other financial institutions.",
+          "source_refs": [
+            "meridian-wdwash-2014"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2013-05"
+          },
+          "description": "After Bank of America transferred its loan share in Chapter 11 to distressed funds to block plan confirmation, Meridian invoked the Eligible Assignee clause to strip the funds' Chapter 11 ballots.",
+          "source_refs": [
+            "meridian-wdwash-2014",
+            "usc-11-1126"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2014-03-07"
+          },
+          "description": "U.S. District Court (W.D. Wash.) affirmed disenfranchising the distressed-debt hedge funds under ejusdem generis (2014 WL 909219), prompting immediate LSTA assignment revisions.",
+          "source_refs": [
+            "meridian-wdwash-2014"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Secondary loan sellers and distressed-debt investment funds acquiring post-default bank debt",
+      "moving_party": "Chapter 11 real-estate borrower invoking ejusdem generis on an undefined 'financial institutions' assignment restriction",
+      "protection_summary": "Post-default commercial bank loans trade freely into secondary distressed credit funds with full Chapter 11 plan voting rights.",
+      "protection_basis": "Secondary bank-loan liquidity practice and 11 U.S.C. § 1126(a) creditor plan-voting rights.",
+      "holder_exposure": "Undefined ejusdem generis phrasing ('commercial banks, insurance companies, or other financial institutions') lets a debtor strip distressed hedge funds of Chapter 11 voting ballots.",
+      "mover_optionality": "Challenge secondary hedge-fund buyers as ineligible assignees in bankruptcy court, disenfranchise their blocking tranche, and cram through the debtor's reorganization plan with remaining bank votes.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Debtor moves in bankruptcy court to invalidate the secondary assignment's voting rights.",
+        "source_refs": [
+          "meridian-wdwash-2014"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Turned on undefined 'other financial institutions' paired with 'commercial banks, insurance companies' and borrower negotiation emails.",
+        "source_refs": [
+          "meridian-wdwash-2014"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Ejusdem generis construction of 'other financial institutions' to mean regulated credit originators rather than distressed debt buyers.",
+        "source_refs": [
+          "meridian-wdwash-2014"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Adversary objection filed upon secondary claim transfer in Chapter 11.",
+        "source_refs": [
+          "meridian-wdwash-2014"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Distressed funds barred from casting separate ballots; Chapter 11 plan confirmed over their objection.",
+        "source_refs": [
+          "meridian-wdwash-2014",
+          "usc-11-1126"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Extinguishes secondary distressed-fund buyers' Chapter 11 class-blocking vote under 11 U.S.C. § 1126(c).",
+        "source_refs": [
+          "meridian-wdwash-2014",
+          "usc-11-1126"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under Meridian Sunrise Village (2014 WL 909219 (W.D. Wash. 2014)), pairing undefined 'other financial institutions' after 'commercial banks, insurance companies' lets a Chapter 11 borrower disenfranchise secondary distressed-debt hedge funds under ejusdem generis and confirm a reorganization plan without their votes."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "meridian-wdwash-2014",
+      "locator": "Case No. 3:13-cv-05503-RBL, Dkt. 48 (2014 WL 909219) (Quoting Eligible Assignee Restriction)",
+      "text": "Because the Loan Agreement limited permissible assignees to 'commercial banks, insurance companies, or other financial institutions,' reading 'financial institutions' to cover any entity that manages money would render 'commercial banks' and 'insurance companies' surplusage and defeat the parties' negotiated exclusion of distressed-debt funds.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Under ejusdem generis and the rule against surplusage, 'other financial institutions' trailing 'commercial banks, insurance companies' refers to regulated institutions that originate commercial credit rather than distressed hedge funds buying defaulted debt to block reorganization.",
+    "strongest_counterargument": "Seventh Circuit and Bankruptcy Code definitions treat hedge funds and CLOs that buy and hold commercial debt as 'financial institutions' in ordinary financial usage, and restricting post-default assignments chills bank secondary-market liquidity.",
+    "response": "Judge Leighton relied on Meridian's extrinsic pre-signing emails requesting protection from predatory distressed buyers alongside ejusdem generis, prompting the LSTA to rewrite model Eligible Assignee clauses across the syndicated loan market.",
+    "outcome": "upheld",
+    "source_refs": [
+      "meridian-wdwash-2014",
+      "usc-11-1126"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Washington contract law and U.S. Bankruptcy Code (W.D. Wash. Mar. 7, 2014); post-2014 LSTA Credit Agreement revisions.",
+    "reviewed_sources": [
+      {
+        "id": "meridian-wdwash-2014",
+        "kind": "opinion",
+        "title": "Meridian Sunrise Village, LLC v. NB Distressed Debt Investment Fund Ltd., et al.",
+        "publisher": "U.S. District Court for the Western District of Washington",
+        "citation": "Case No. 3:13-cv-05503-RBL, 2014 WL 909219 (W.D. Wash. Mar. 7, 2014)",
+        "pin_cite": "Order Affirming Bankruptcy Court Disenfranchisement of Distressed Hedge Funds Under 'Financial Institutions' Eligible Assignee Clause",
+        "url": "https://law.justia.com/cases/federal/district-courts/washington/wawdce/3:2013cv05503/193758/48/",
+        "retrieved_date": "2026-12-28",
+        "version": "Order on Appeal (Mar. 7, 2014)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-1126",
+        "kind": "statute",
+        "title": "11 U.S.C. § 1126(c) (Acceptance of Plan: Class Voting Thresholds)",
+        "publisher": "United States Code",
+        "citation": "11 U.S.C. § 1126(c)",
+        "pin_cite": "Two-Thirds Dollar Amount and More-Than-One-Half Numerosity Class Acceptance Rule",
+        "url": "https://www.law.cornell.edu/uscode/text/11/1126",
+        "retrieved_date": "2026-12-28",
+        "version": "Title 11 § 1126",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Most syndicated LSTA credit agreements define 'Eligible Assignee' broadly to include any entity or fund engaged in making, purchasing, holding, or investing in bank loans, defeating ejusdem generis challenges."
+    ]
+  },
+  "detection_prompt": "Inspect the assignment and participation section of bilateral and real-estate loan agreements for bare 'commercial banks, insurance companies, or other financial institutions' lists lacking explicit coverage (or an explicit DQ schedule) for debt investment funds and CLOs.",
+  "related_advisories": [
+    "LVE-2026-0080",
+    "LVE-2026-0009",
+    "LVE-2026-0037"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0076",
+  "revision": 1,
+  "pin": "LVE-2026-0076@1",
+  "state": "published",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0076",
+  "json_url": "https://lve.litil.ai/LVE-2026-0076.json",
+  "legacy_aliases": [],
+  "title": "The ISDA Section 2(a)(iii) Perpetual Swap-Payment Freeze",
+  "historical_tag": "(Lehman / Metavante & Firth Rixson, 2009-2012)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1036@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York / England & Wales",
+  "affected_instrument": "1992 and 2002 ISDA Master Agreement Section 2(a)(iii) (Condition Precedent to Payment Obligations)",
+  "proposition": "Because ISDA Section 2(a)(iii) conditions each periodic swap payment on the absence of any continuing Event of Default with no time limit to terminate, out-of-the-money counterparties facing bankrupt Lehman refused to pay net amounts owed while declining to close out the swap, creating a cross-Atlantic split between Judge Peck's U.S. one-year waiver ruling (Metavante, 2009) and the English Court of Appeal's literal indefinite-suspension ruling (Lomas v. JFB Firth Rixson, 2012) until the 2014 ISDA 90-day sunset amendment.",
+  "mechanics": [
+    "Under Section 2(a)(iii) of the 1992 and 2002 ISDA Master Agreements, each party's obligation to make scheduled periodic swap payments is subject to the condition precedent that 'no Event of Default or Potential Event of Default with respect to the other party has occurred and is continuing,' while Section 6(a) makes designating an Early Termination Date optional ('may') rather than mandatory.",
+    "When Lehman Brothers filed Chapter 11 in September 2008 while interest rates dropped sharply, Metavante Corp. owed Lehman roughly $6.6 million net on a $600 million interest-rate swap; rather than terminating under the Bankruptcy Code Section 560 safe harbor (which would force Metavante to pay Lehman the full mark-to-market close-out sum), Metavante stayed silent for a year and withheld quarterly payments under Section 2(a)(iii) while keeping a free one-way interest-rate hedge.",
+    "On September 15, 2009 (Bench Ruling, Bankr. S.D.N.Y. Case No. 08-13555), Judge James Peck ruled that sitting on Section 2(a)(iii) for eleven months violated 11 U.S.C. §§ 365(e)(1) and 560's prompt-liquidation window and ordered Metavante to perform; conversely, on April 3, 2012 ([2012] EWCA Civ 419), the English Court of Appeal held in Lomas v. JFB Firth Rixson that English-law Section 2(a)(iii) suspends payment obligations indefinitely until swap maturity without extinguishing the underlying debt, prompting ISDA's June 2014 90-day time-limit amendment."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "isda-2aiii-indefinite-freeze",
+        "mode": "contract",
+        "class_pin": "LVC-1036@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Out-of-the-money swap party withholds net payments without triggering two-way close-out",
+        "premise": "An in-the-money derivatives dealer enters insolvency while interest-rate swaps carry positive value to the estate; the out-of-the-money counterparty neither pays quarterly net sums nor terminates under Section 6(a).",
+        "source_refs": [
+          "firth-rixson-ewca-2012",
+          "usc-11-365",
+          "usc-11-560"
+        ],
+        "record_outcome": "Blocked in U.S. Chapter 11 after 11 months (Metavante, Bankr. S.D.N.Y. 2009), but upheld through swap maturity under English law in Lomas v. JFB Firth Rixson ([2012] EWCA Civ 419).",
+        "steps": [
+          {
+            "id": "invoke-2aiii-condition-precedent",
+            "actor": "Out-of-the-Money Counterparty",
+            "clause_gate": "ISDA Master Agreement § 2(a)(iii) + Optional § 6(a)",
+            "move": "Halts scheduled quarterly net payments upon the dealer's insolvency filing while declining to designate an Early Termination Date.",
+            "effect": "Avoids paying immediate Second Method two-way mark-to-market termination value to the insolvent estate.",
+            "source_refs": [
+              "firth-rixson-ewca-2012"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 adopts the 2014 ISDA 90-day sunset rider so Section 2(a)(iii) suspension expires 90 days after notice unless the non-defaulting party closes out and settles two-way value."
+            }
+          },
+          {
+            "id": "retain-free-one-way-rate-hedge",
+            "actor": "Non-Defaulting Counterparty",
+            "clause_gate": "Asymmetric Optionality Window",
+            "move": "Sits on the suspended swap for years, keeping the option to terminate only if market rates reverse in its favor.",
+            "effect": "Deprives the insolvent estate of millions in positive asset cash flows while imposing uncompensated market risk.",
+            "source_refs": [
+              "firth-rixson-ewca-2012",
+              "usc-11-560"
+            ]
+          },
+          {
+            "id": "forum-split-us-vs-uk",
+            "actor": "S.D.N.Y. Bankruptcy Court vs. English Court of Appeal",
+            "clause_gate": "11 U.S.C. §§ 365(e)(1) & 560 vs. Literal English Contract Law",
+            "move": "U.S. court orders performance after 11 months (Metavante), while English Court of Appeal upholds suspension until maturity (Firth Rixson).",
+            "effect": "Creates stark forum divergence across NY-law/U.S.-estate versus English-law Master Agreements.",
+            "source_refs": [
+              "firth-rixson-ewca-2012",
+              "usc-11-365"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "In-the-Money Insolvent Dealer Swap Recovery",
+          "before_label": "Second Method Two-Way Close-Out",
+          "after_label": "Unamended English-Law § 2(a)(iii)",
+          "closed_label": "With 2014 ISDA 90-Day Sunset (L1)",
+          "rows": [
+            {
+              "label": "Insolvent Estate Net Swap Cash Recovery",
+              "before_text": "100% mark-to-market paid at close-out",
+              "after_text": "$0 paid for years through swap maturity",
+              "closed_text": "Mandatory payment resumption or close-out at Day 90",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 95
+            },
+            {
+              "label": "Out-of-the-Money Counterparty Payment Deferral",
+              "before_text": "Immediate lump-sum settlement owed",
+              "after_text": "Multi-year freeze + free one-way option",
+              "closed_text": "Capped at 90-day evaluation window",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 100,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Compare Metavante (Bankr. S.D.N.Y. Sept. 15, 2009) with Lomas v. JFB Firth Rixson, [2012] EWCA Civ 419.",
+          "source_refs": [
+            "firth-rixson-ewca-2012"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "1992"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "1992"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2008-11"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2009-05-29"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2009-05-29"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2012-04-03"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "2014 ISDA Section 2(a)(iii) Amendment is bilateral/optional; unamended legacy Master Agreements retain open-ended condition-precedent text"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2008-11"
+          },
+          "description": "Following Lehman's Sept. 2008 bankruptcy, Metavante and dozens of out-of-the-money swap counterparties withheld periodic net swap payments under ISDA Section 2(a)(iii) without designating an Early Termination Date.",
+          "source_refs": [
+            "firth-rixson-ewca-2012",
+            "usc-11-560"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2009-05-29"
+          },
+          "description": "Lehman moved in S.D.N.Y. Bankruptcy Court to compel Metavante to perform, winning Judge Peck's Sept. 15, 2009 bench ruling barring indefinite ipso facto suspension.",
+          "source_refs": [
+            "usc-11-365",
+            "usc-11-560"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2012-04-03"
+          },
+          "description": "In Lomas v. JFB Firth Rixson ([2012] EWCA Civ 419), the English Court of Appeal enforced literal Section 2(a)(iii) suspension through swap maturity under English law, leading ISDA to publish a 90-day sunset amendment in June 2014.",
+          "source_refs": [
+            "firth-rixson-ewca-2012"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "In-the-money insolvent swap estate and its unsecured creditors",
+      "moving_party": "Out-of-the-money non-defaulting swap counterparty withholding both periodic payments and close-out termination",
+      "protection_summary": "Two-way mark-to-market settlement ensures an out-of-the-money counterparty cannot walk away from net swap value owed to a defaulting dealer.",
+      "protection_basis": "1992/2002 ISDA Section 6(e) Second Method full two-way payment and 11 U.S.C. §§ 365(e)(1), 560.",
+      "holder_exposure": "Under English-law Master Agreements lacking the 2014 sunset rider, an out-of-the-money counterparty can withhold net cash flows for years until final maturity.",
+      "mover_optionality": "Invoke Section 2(a)(iii) to pay $0 during default while retaining the unilateral option to close out if rates move back in the counterparty's favor.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Non-defaulting counterparty withholds scheduled net payments without terminating under Section 6(a).",
+        "source_refs": [
+          "firth-rixson-ewca-2012"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires a continuing Event of Default (such as insolvency) with respect to the in-the-money party.",
+        "source_refs": [
+          "firth-rixson-ewca-2012"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express condition precedent in ISDA Section 2(a)(iii) with zero expiration clock in standard 1992/2002 text.",
+        "source_refs": [
+          "firth-rixson-ewca-2012"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Operates automatically as a condition precedent without requiring a termination notice.",
+        "source_refs": [
+          "firth-rixson-ewca-2012"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Blocked after roughly one year in U.S. Chapter 11 (Metavante), but upheld through maturity under English law (Firth Rixson).",
+        "source_refs": [
+          "firth-rixson-ewca-2012",
+          "usc-11-365"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Freezes periodic swap inflows and converts a two-way swap into a free one-way rate option against the estate.",
+        "source_refs": [
+          "firth-rixson-ewca-2012"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Unless amended with the 2014 ISDA 90-day sunset rider, Section 2(a)(iii) under English law (Lomas v. JFB Firth Rixson, [2012] EWCA Civ 419) lets an out-of-the-money counterparty suspend net swap payments indefinitely during a dealer insolvency without paying two-way close-out value."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "firth-rixson-ewca-2012",
+      "locator": "1992/2002 ISDA Master Agreement § 2(a)(iii), quoted at [2012] EWCA Civ 419 ¶ 10",
+      "text": "Each obligation of each party under Section 2(a)(i) is subject to (1) the condition precedent that no Event of Default or Potential Event of Default with respect to the other party has occurred and is continuing...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "condition precedent that no Event of Default",
+        "has occurred and is continuing"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Because Section 2(a)(iii) is drafted as a continuing condition precedent with no expiration date and Section 6(a) makes close-out optional, an out-of-the-money party under English law owes zero periodic payments while its counterparty remains in insolvency default.",
+    "strongest_counterargument": "1992 ISDA replaced the 1987 'walkaway' clause with 'Second Method' full two-way payment precisely so out-of-the-money parties could not reap a windfall from dealer insolvency, and in U.S. Chapter 11 indefinite suspension operates as an unlawful ipso facto forfeiture under 11 U.S.C. § 365(e)(1).",
+    "response": "U.S. bankruptcy courts enforced that anti-windfall rule by deeming an 11-month delay a waiver of Section 560 safe-harbor termination (Metavante), whereas the English Court of Appeal enforced the literal text in Firth Rixson, forcing market participants to adopt ISDA's 2014 90-day sunset amendment.",
+    "outcome": "mixed",
+    "source_refs": [
+      "firth-rixson-ewca-2012",
+      "usc-11-365",
+      "usc-11-560"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. Bankruptcy Code (S.D.N.Y. 2009 Metavante ruling) vs. English contract law ([2012] EWCA Civ 419); 1992 and 2002 ISDA Master Agreements.",
+    "reviewed_sources": [
+      {
+        "id": "firth-rixson-ewca-2012",
+        "kind": "opinion",
+        "title": "Lomas & Ors v. JFB Firth Rixson Inc & Ors (Lehman Brothers International (Europe) Administration)",
+        "publisher": "Court of Appeal of England and Wales (Civil Division)",
+        "citation": "[2012] EWCA Civ 419 (Apr. 3, 2012)",
+        "pin_cite": "Holding ISDA Section 2(a)(iii) Suspends Payment Obligations Indefinitely During Continuing Default Until Maturity",
+        "url": "https://www.bailii.org/ew/cases/EWCA/Civ/2012/419.html",
+        "retrieved_date": "2026-12-28",
+        "version": "Approved Judgment (Apr. 3, 2012)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-365",
+        "kind": "statute",
+        "title": "11 U.S.C. § 365(e)(1) (Executory Contracts Ipso Facto Prohibition)",
+        "publisher": "United States Code",
+        "citation": "11 U.S.C. § 365(e)(1)",
+        "pin_cite": "Invalidating Post-Petition Contract Modifications Conditioned on Insolvency Outside Safe-Harbor Termination",
+        "url": "https://www.law.cornell.edu/uscode/text/11/365",
+        "retrieved_date": "2026-12-28",
+        "version": "Title 11 § 365",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-560",
+        "kind": "statute",
+        "title": "11 U.S.C. § 560 (Contractual Right to Liquidate, Terminate, or Accelerate a Swap Agreement)",
+        "publisher": "United States Code",
+        "citation": "11 U.S.C. § 560",
+        "pin_cite": "Swap Safe Harbor Protecting Prompt Termination and Netting Rather Than Perpetual Non-Performance",
+        "url": "https://www.law.cornell.edu/uscode/text/11/560",
+        "retrieved_date": "2026-12-28",
+        "version": "Title 11 § 560",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [
+      "Confidential post-ruling settlement schedule between Lehman Brothers Special Financing Inc. and Metavante Corp."
+    ],
+    "non_claims": [
+      "Under U.S. Chapter 11 jurisdiction, bankruptcy courts compel non-defaulting counterparties that waive prompt Section 560 termination to resume regular swap payments under 11 U.S.C. § 365."
+    ]
+  },
+  "detection_prompt": "Check every 1992 or 2002 ISDA Master Agreement Schedule (especially English-law governed schedules) for adoption of the June 2014 ISDA Section 2(a)(iii) Amendment capping payment suspension at 90 days after notice.",
+  "related_advisories": [
+    "LVE-2026-0077",
+    "LVE-2026-0078",
+    "LVE-2026-0103"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

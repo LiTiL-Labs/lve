@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0099",
+  "revision": 1,
+  "pin": "LVE-2026-0099@1",
+  "state": "published",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0099",
+  "json_url": "https://lve.litil.ai/LVE-2026-0099.json",
+  "legacy_aliases": [],
+  "title": "The IRC § 1202 QSBS Non-Grantor Multi-Trust $10M-Per-Trust Stacking",
+  "historical_tag": "(IRC § 1202(b)(1) & § 1202(h) Gift Tacking vs. § 643(f), 2010-2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1041@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Mergers & Acquisitions",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "United States Internal Revenue Code §§ 1202(b), 1202(h) & 643(f)",
+  "affected_instrument": "IRC § 1202(b)(1) ('Per-Taxpayer' $10M / 10x Basis Gain Exclusion) + IRC § 1202(h)(1)-(2) ('Transfer by Gift' Original-Issuance Tacking Into Separate Non-Grantor Trusts)",
+  "proposition": "IRC § 1202 excludes 100% of federal capital-gains tax on Qualified Small Business Stock (QSBS) held five years, capped at the greater of $10 million or 10x basis 'per taxpayer' per issuer; because IRC § 1202(h) lets any recipient of a gift step into the founder's original-issuance and holding-period shoes while IRC § 641 treats each irrevocable non-grantor trust as a separate 'taxpayer,' startup founders and early VCs gift penny-valued founder shares across four, six, or ten separate family non-grantor trusts prior to an acquisition, multiplying a single $10 million tax exclusion into $50 million to $100 million+ of 0%-taxed exit proceeds (policed at the outer edge only by IRC § 643(f)'s anti-multiple-trust rule).",
+  "mechanics": [
+    "Normally, IRC § 1202(c)(1)(B) requires a taxpayer to acquire C-corporation QSBS 'at its original issue' (gross assets <=$50M and $10M cap for stock issued on or before July 4, 2025; raised to $75M gross assets and $15M per-taxpayer cap for post-July 4, 2025 issuances under P.L. 119-21) to exclude up to $10 million (or 10x basis) of federal capital gain after five years. If a founder with $0 basis sells for $60 million personally, only $10 million is excluded under § 1202(b)(1)(A) and the remaining $50 million pays 23.8% federal capital-gains/NIIT tax (~$11.9 million).",
+    "Section 1202(h)(1)-(2), however, provides a broad gift-transfer exception: a transferee receiving QSBS 'by gift' or 'at death' is treated as having acquired the stock in the exact same original-issuance manner as the transferor and tacks the transferor's prior holding period, while Section 1202(b)(1) imposes its $10 million cap on 'the taxpayer' for the taxable year rather than attributing gifted shares back to a single per-founder lifetime pool (barring only married spouses filing separately at $5M each under § 1202(b)(3)).",
+    "Because an irrevocable non-grantor trust (unlike a grantor trust) is an independent income-tax 'taxpayer' under Subchapter J, a founder with three children gifts shares early (using minimal gift-tax exemption when shares appraise at $1-$2M) into five distinct non-grantor trusts with differentiated beneficiaries and distribution terms, claiming $60 million of 0% federal tax ($10M personal + 5 x $10M trusts) upon a cash acquisition. In February 2019 (T.D. 9847, Treas. Reg. § 1.643(f)-1, effective for tax years ending after Aug. 16, 2018), Treasury activated IRC § 643(f) to collapse two or more trusts into one taxpayer if they have 'substantially the same grantor(s) and substantially the same primary beneficiary(ies)' and a principal tax-avoidance purpose, pushing planners to use genuinely distinct beneficiary trusts (Child A, Child B, Child C, descendants/charitable remainder) rather than mirror clones."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Treas. Reg. § 1.643(f)-1 (T.D. 9847, 2019) collapses mirror non-grantor trusts sharing substantially identical grantors and primary beneficiaries, and non-conforming states like California deny IRC § 1202 exclusions altogether; distinct-beneficiary federal non-grantor trust stacking remains open.",
+      "source_refs": [
+        "cfr-26-1-643f-1",
+        "usc-26-643",
+        "usc-26-1202"
+      ]
+    },
+    "paths": [
+      {
+        "id": "qsbs-1202h-multi-trust-gift-stacking",
+        "mode": "authority",
+        "authority_label": "Treas. Reg. § 1.643(f)-1 & Proposed Per-Donor § 1202 Cap",
+        "original_law_label": "IRC § 1202(b)(1) Per-Taxpayer Cap + § 1202(h) Gift Tacking",
+        "revised_law_label": "§ 643(f) Identical-Beneficiary Collapse / Per-Issuer Donor Cap",
+        "authority_source_refs": [
+          "usc-26-1202",
+          "usc-26-643",
+          "cfr-26-1-643f-1"
+        ],
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Gifting low-basis founder QSBS into four distinct non-grantor trusts multiplies $10M cap to $50M at 0% federal tax",
+        "premise": "A C-corp founder holds $0-basis QSBS heading toward a $50M Year-6 cash buyout; two years before exit (at a $4M 409A valuation), the founder gifts 20% slices to four separate irrevocable non-grantor trusts for four distinct family beneficiaries.",
+        "source_refs": [
+          "usc-26-1202",
+          "usc-26-643",
+          "cfr-26-1-643f-1"
+        ],
+        "record_outcome": "At the $50M exit, the founder and all four non-grantor trusts each claim a separate $10M § 1202(b)(1) exclusion ($50M total at 0% federal tax, saving ~$9.52M vs. a single $10M cap).",
+        "steps": [
+          {
+            "id": "gift-early-qsbs-slices-to-distinct-nongrantor-trusts",
+            "actor": "Startup Founder & Estate/Tax Counsel",
+            "clause_gate": "IRC § 1202(h)(2)(A) Gift Tacking + Subchapter J Non-Grantor Status",
+            "move": "Executes completed irrevocable gifts of 20% founder share blocks to four independent non-grantor trusts (one for each distinct beneficiary) using ~$3.2M of lifetime gift exemption.",
+            "effect": "Each trust steps into original-issuance QSBS status and tacks the founder's prior holding years.",
+            "source_refs": [
+              "usc-26-1202"
+            ]
+          },
+          {
+            "id": "differentiate-beneficiaries-to-clear-643f",
+            "actor": "Trust Drafter",
+            "clause_gate": "IRC § 643(f) & Treas. Reg. § 1.643(f)-1 Distinct-Beneficiary Design",
+            "move": "Assigns genuinely separate primary beneficiaries and independent distribution terms across the four trusts rather than cloning four mirror trusts for the same person.",
+            "effect": "Prevents IRS § 643(f) aggregation of the four trusts into one taxpayer.",
+            "source_refs": [
+              "usc-26-643",
+              "cfr-26-1-643f-1"
+            ]
+          },
+          {
+            "id": "claim-five-separate-10m-exclusions-at-sale",
+            "actor": "Founder & Four Non-Grantor Trustees at M&A Closing",
+            "clause_gate": "Five Separate Tax Returns Under IRC § 1202(b)(1)(A)",
+            "move": "Sells 100% of shares after Year 5 for $50M cash ($10M founder + $10M x 4 trusts), excluding $10M on Form 1040 and $10M on each of the four Forms 1041.",
+            "effect": "Excludes all $50M from federal capital-gains and 3.8% NIIT tax ($9.52M federal tax saved).",
+            "source_refs": [
+              "usc-26-1202"
+            ],
+            "interception": {
+              "stops_at": "statutory-only",
+              "how_stopped": "Treas. Reg. § 1.643(f)-1 already collapses mirror trusts for the same primary beneficiary; eliminating distinct-beneficiary trust multiplication requires Congress to amend IRC § 1202(b)/(h) so all gratuitous transferees share the original founder's single per-issuer exclusion pool.",
+              "source_refs": [
+                "usc-26-1202",
+                "cfr-26-1-643f-1"
+              ]
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Federal Capital-Gains + NIIT Tax on $50M Founder QSBS Exit ($0 Basis)",
+          "before_label": "Single Founder Cap ($10M Excluded)",
+          "after_label": "Founder + 4 Distinct Trusts ($50M Excluded)",
+          "closed_label": "Per-Original-Holder Cap Sharing",
+          "rows": [
+            {
+              "label": "Federal Tax Collected on $40M Excess Gain",
+              "before_text": "$9.52M federal tax paid (23.8% on $40M)",
+              "after_text": "$0 federal tax paid across 5 taxpayers",
+              "closed_text": "$9.52M collected via shared $10M donor pool",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "0%-Taxed QSBS Exit Proceeds Retained",
+              "before_text": "$10M tax-free ($40.48M total after federal tax)",
+              "after_text": "$50M tax-free (5 x $10M § 1202 caps)",
+              "closed_text": "Capped at single $10M / 10x-basis issuer limit",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 100,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "26 U.S.C. § 1202(b)(1), (h)(1)-(2); subject to 26 U.S.C. § 643(f) and 26 C.F.R. § 1.643(f)-1.",
+          "source_refs": [
+            "usc-26-1202",
+            "cfr-26-1-643f-1"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1993-08-10"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2010-09-27"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2015"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2019-02-08"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Policed via IRS examination under IRC § 643(f) and assignment-of-income doctrine when gifts occur too close to binding M&A letters"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Statutory text of § 1202(b) and § 1202(h) contains no per-founder attribution cap across distinct non-grantor donees"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Mirror identical-beneficiary trusts curtailed by Treas. Reg. § 1.643(f)-1 (T.D. 9847, 2019); distinct-beneficiary non-grantor trust stacking remains open in IRC § 1202"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2010-09-27"
+          },
+          "description": "Small Business Jobs Act of 2010 (made permanent by the 2015 PATH Act) raised the IRC § 1202 QSBS gain exclusion to 100% (0% regular, AMT, and 3.8% NIIT tax).",
+          "source_refs": [
+            "usc-26-1202"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-02-08"
+          },
+          "description": "Treasury promulgated final Treas. Reg. § 1.643(f)-1 (T.D. 9847, 84 FR 3014, applicable to tax years ending after Aug. 16, 2018), aggregating multiple non-grantor trusts sharing substantially identical grantors and primary beneficiaries with a principal tax-avoidance purpose.",
+          "source_refs": [
+            "cfr-26-1-643f-1",
+            "usc-26-643"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Federal and conforming-state income-tax base capped by Congress at one $10M exclusion per taxpayer",
+      "moving_party": "Startup founder or early C-corp investor gifting pre-exit QSBS across multiple distinct-beneficiary non-grantor trusts",
+      "protection_summary": "IRC § 1202(b)(1) caps tax-free QSBS capital gains at $10 million (or 10x basis) per taxpayer per issuer so nine-figure tech exits pay capital-gains tax above the first $10 million.",
+      "protection_basis": "26 U.S.C. §§ 1202(b)(1), 643(f) and 26 C.F.R. § 1.643(f)-1.",
+      "holder_exposure": "Section 1202(b)(3) splits the $10M cap for married individuals filing separately ($5M each), yet omits any aggregation rule forcing gifted shares under § 1202(h) to share the original founder's single $10M cap.",
+      "mover_optionality": "Well before signing a binding M&A sale agreement (avoiding assignment-of-income pitfalls), gift low-valuation founder C-corp shares to separate irrevocable non-grantor trusts for each child or distinct family branch, giving each trust its own $10M+ federal § 1202 exclusion.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Founder executes completed irrevocable gifts to independent non-grantor trustees ahead of exit.",
+        "source_refs": [
+          "usc-26-1202"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires five-year tacked holding period, completed gift prior to binding M&A deal (assignment of income), and distinct primary beneficiaries under IRC § 643(f).",
+        "source_refs": [
+          "usc-26-1202",
+          "usc-26-643",
+          "cfr-26-1-643f-1"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Interaction of § 1202(h) gift original-issue tacking + § 1202(b)(1) 'the taxpayer' wording + Subchapter J separate trust personhood.",
+        "source_refs": [
+          "usc-26-1202"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Reported via Form 709 gift-tax return and separate Form 1041 trust tax returns at sale.",
+        "source_refs": [
+          "usc-26-1202"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Identical-beneficiary clone trusts collapsed under Treas. Reg. § 1.643(f)-1; distinct-beneficiary stacking requires congressional amendment to § 1202(b).",
+        "source_refs": [
+          "usc-26-1202",
+          "cfr-26-1-643f-1"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Multiplies a single $10M 0%-tax exclusion into $40M to $100M+ of tax-free M&A capital gains.",
+        "source_refs": [
+          "usc-26-1202"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Because IRC § 1202(h) preserves original-issuance QSBS status on gifted stock without forcing donees to share the donor's § 1202(b)(1) $10 million ceiling, gifting founder shares across multiple irrevocable non-grantor trusts with distinct primary beneficiaries (clearing Treas. Reg. § 1.643(f)-1) multiplies the $10 million 0%-tax exclusion across every trust."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "usc-26-1202",
+      "locator": "26 U.S.C. § 1202(h)(1)-(2) ('Certain Tax-Free and Other Transfers')",
+      "text": "In the case of a transfer described in paragraph (2) [a transfer by gift, or at death], the transferee shall be treated as (A) having acquired such stock in the same manner as the transferor, and (B) having held such stock during any continuous period immediately preceding the transfer during which it was held (or treated as held under this subsection) by the transferor.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "a transfer by gift",
+        "acquired such stock in the same manner as the transferor"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Congress expressly limited married separate filers to $5M each in § 1202(b)(3)(A) while writing zero cap-sharing rule into § 1202(h) for donee individuals or independent non-grantor trusts; under settled statutory construction, each separate Subchapter J non-grantor trust with distinct primary beneficiaries is its own 'taxpayer' entitled to its own § 1202(b)(1) cap.",
+    "strongest_counterargument": "Under IRC § 643(f) and Treas. Reg. § 1.643(f)-1, creating multiple clone trusts for the exact same beneficiary (or reciprocal spousal trusts) collapses them into a single taxpayer, and gifting shares after an M&A deal is practically locked in triggers anticipatory assignment-of-income taxation back to the founder.",
+    "response": "Founders who execute early completed gifts across genuinely distinct non-grantor trusts (one per child, grandchild line, or independent beneficiary) satisfy both § 643(f) and assignment-of-income doctrine unless Congress enacts a per-founder donor-attribution cap.",
+    "outcome": "upheld",
+    "source_refs": [
+      "usc-26-1202",
+      "usc-26-643",
+      "cfr-26-1-643f-1"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "United States Federal Income & Trust Tax Law (26 U.S.C. §§ 1202, 643(f); Note: California does not conform to IRC § 1202 and taxes resident/CA-trust gains regardless).",
+    "reviewed_sources": [
+      {
+        "id": "usc-26-1202",
+        "kind": "statute",
+        "title": "Internal Revenue Code § 1202 (Partial and 100% Exclusion for Gain From Certain Small Business Stock)",
+        "publisher": "United States Code",
+        "citation": "26 U.S.C. § 1202(b)(1), (b)(3) & (h)(1)-(2)",
+        "pin_cite": "Per-Taxpayer $10M / 10x Basis Ceiling and Gift-Transfer Tacking of Original-Issuance Status",
+        "url": "https://www.law.cornell.edu/uscode/text/26/1202",
+        "retrieved_date": "2026-12-28",
+        "version": "26 U.S.C. § 1202",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-26-643",
+        "kind": "statute",
+        "title": "Internal Revenue Code § 643(f) (Treatment of Multiple Trusts)",
+        "publisher": "United States Code",
+        "citation": "26 U.S.C. § 643(f)",
+        "pin_cite": "Aggregating Two or More Trusts Sharing Substantially the Same Grantors and Primary Beneficiaries With Principal Tax-Avoidance Purpose",
+        "url": "https://www.law.cornell.edu/uscode/text/26/643",
+        "retrieved_date": "2026-12-28",
+        "version": "26 U.S.C. § 643(f)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cfr-26-1-643f-1",
+        "kind": "regulation",
+        "title": "Treasury Regulation § 1.643(f)-1 (Treatment of Multiple Trusts, T.D. 9847)",
+        "publisher": "U.S. Department of the Treasury / IRS",
+        "citation": "26 C.F.R. § 1.643(f)-1 (T.D. 9847, Feb. 8, 2019; 84 FR 3014)",
+        "pin_cite": "Anti-Abuse Aggregation Rule Against Mirror Non-Grantor Trusts Created for Identical Primary Beneficiaries",
+        "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.643(f)-1",
+        "retrieved_date": "2026-12-28",
+        "version": "26 C.F.R. § 1.643(f)-1",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Incomplete-gift non-grantor trusts (DINGs/NINGs) for the founder's own benefit face § 643(f), gift-tax, and state throw-back rules (e.g., NY Tax Law § 612(b)(41)), and California denies § 1202 exclusion entirely at the state level."
+    ]
+  },
+  "detection_prompt": "In pre-M&A founder QSBS reviews, check (1) whether multiple trusts share overlapping primary beneficiaries vulnerable to IRC § 643(f) collapse, (2) whether gifts occurred before binding M&A deal lock-in, and (3) state-tax non-conformity (such as California or NY DING/NING throwback rules).",
+  "related_advisories": [
+    "LVE-2026-0032",
+    "LVE-2026-0098",
+    "LVE-2026-0100"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

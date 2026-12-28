@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0101",
+  "revision": 1,
+  "pin": "LVE-2026-0101@1",
+  "state": "published",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0101",
+  "json_url": "https://lve.litil.ai/LVE-2026-0101.json",
+  "legacy_aliases": [],
+  "title": "The Newly-Formed-LLC APA Clock Reset Under Corner Post + Loper Bright",
+  "historical_tag": "(Corner Post v. Federal Reserve & Loper Bright, U.S. 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1042@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "United States Administrative Procedure Act & 28 U.S.C. § 2401(a)",
+  "affected_instrument": "28 U.S.C. § 2401(a) ('Within Six Years After the Right of Action First Accrues') Paired With 5 U.S.C. § 706 De Novo Statutory Review (Overruling Chevron)",
+  "proposition": "For decades, six circuits treated federal regulations older than six years as immune from facial pre-enforcement APA lawsuits under 28 U.S.C. § 2401(a), while Chevron deference shielded agency interpretations of ambiguous statutes; in a 72-hour one-two punch in June-July 2024, the U.S. Supreme Court first eliminated Chevron deference in Loper Bright (603 U.S. 369) and then held 6-3 in Corner Post (603 U.S. 799) that § 2401(a)'s six-year clock does not start until this specific plaintiff is first injured, meaning any trade group or challenger can incorporate a brand-new operating LLC that processes its first regulated transaction today and bring a fresh facial APA suit seeking nationwide vacatur of a 15-to-40-year-old federal regulation under zero-deference Loper Bright review.",
+  "mechanics": [
+    "The Federal Reserve promulgated Regulation II (capping debit-card interchange swipe fees at $0.21 + 0.05%) in 2011; under the six-year general federal statute of limitations in 28 U.S.C. § 2401(a), any facial APA challenge by existing retailers expired in 2017. Corner Post, Inc., a North Dakota truck-stop convenience store, was incorporated in 2017 and opened for business processing its first Visa/Mastercard debit swipe in March 2018; in 2021, retail trade associations added Corner Post as co-plaintiff to mount a facial APA challenge to the 2011 Fed rule.",
+    "On June 28, 2024, Loper Bright Enterprises v. Raimondo (603 U.S. 369) overruled Chevron U.S.A. Inc. v. NRDC (1984), holding 5 U.S.C. § 706 requires federal courts to exercise independent de novo judgment on the single 'best reading' of every federal statute rather than deferring to reasonable agency rules (while stating prior Chevron judicial holdings remain subject to statutory stare decisis).",
+    "Three days later, on July 1, 2024, Justice Barrett and a 6-3 majority held in Corner Post, Inc. v. Board of Governors of the Federal Reserve System (603 U.S. 799) that unlike repose statutes keyed to rule promulgation (such as the 60-day Hobbs Act, 28 U.S.C. § 2344), § 2401(a)'s accrual wording ('after the right of action first accrues') runs plaintiff-by-plaintiff from initial 5 U.S.C. § 702 injury, unlocking Justice Jackson's dissenting warning that combining Corner Post with Loper Bright allows newly formed operating entities across banking, tax, FDA, labor, and environmental markets to reopen and vacate decades-old regulations lacking a Hobbs-style finality statute."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "corner-post-loper-bright-apa-clock-reset",
+        "mode": "authority",
+        "authority_label": "Hobbs-Style Statutory Publication Repose Amendment",
+        "original_law_label": "Pre-2024 6-Yr Publication Finality + Chevron Deference",
+        "revised_law_label": "Corner Post Plaintiff-Injury Accrual + Loper Bright De Novo Review",
+        "authority_source_refs": [
+          "corner-post-scotus-2024",
+          "loper-bright-scotus-2024",
+          "usc-28-2401"
+        ],
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "2018-opened business restarts expired 2017 § 2401(a) clock to attack 2011 Fed rule under de novo review",
+        "premise": "A 2011 Federal Reserve interchange regulation passed its 6-year publication anniversary in 2017; a convenience store incorporated in 2017 that processed its first debit swipe in 2018 files a 2021 facial APA vacatur suit.",
+        "source_refs": [
+          "corner-post-scotus-2024",
+          "loper-bright-scotus-2024",
+          "usc-28-2401"
+        ],
+        "record_outcome": "U.S. Supreme Court reversed dismissal 6-3 (603 U.S. 799), remanding for de novo statutory review stripped of Chevron deference (603 U.S. 369).",
+        "steps": [
+          {
+            "id": "identify-legacy-rule-under-2401a-without-repose",
+            "actor": "Regulated Industry Challenger",
+            "clause_gate": "28 U.S.C. § 2401(a) vs. Hobbs Act Repose Check",
+            "move": "Identifies a decades-old federal rule governed by § 2401(a)'s general 6-year accrual text rather than an explicit 60-day promulgation repose statute.",
+            "effect": "Confirms no statutory repose bar extinguishes newly accruing claims.",
+            "source_refs": [
+              "corner-post-scotus-2024",
+              "usc-28-2401"
+            ]
+          },
+          {
+            "id": "file-apa-suit-via-newly-operating-entity",
+            "actor": "Newly Formed Operating Business (Corner Post, Inc.)",
+            "clause_gate": "5 U.S.C. § 702 First Regulated Injury",
+            "move": "Opens a bona fide operating business that suffers its first regulated compliance/fee injury today, starting a fresh 6-year § 2401(a) clock.",
+            "effect": "Bypasses the expired 6-year window binding incumbent competitors.",
+            "source_refs": [
+              "corner-post-scotus-2024"
+            ]
+          },
+          {
+            "id": "litigate-universal-vacatur-under-loper-bright",
+            "actor": "Federal Court Under 5 U.S.C. § 706",
+            "clause_gate": "Loper Bright De Novo Statutory Interpretation (603 U.S. 369)",
+            "move": "Evaluates the legacy agency rule with zero Chevron deference to determine whether it matches the single best reading of the statute.",
+            "effect": "Exposes decades-old federal regulations to fresh facial APA vacatur.",
+            "source_refs": [
+              "loper-bright-scotus-2024",
+              "corner-post-scotus-2024"
+            ],
+            "interception": {
+              "stops_at": "statutory-only",
+              "how_stopped": "Only Congress can restore time-bounded finality against newly formed challengers by amending 28 U.S.C. § 2401(a) (or organic statutes) to key facial rulemaking challenges to Federal Register publication while preserving as-applied enforcement defenses.",
+              "source_refs": [
+                "corner-post-scotus-2024",
+                "usc-28-2401"
+              ]
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Finality & Standard of Review on 10-to-40-Year-Old Federal Rules",
+          "before_label": "Pre-2024 Majority Circuit Rule",
+          "after_label": "Post-Corner Post + Loper Bright",
+          "closed_label": "Hobbs-Style 60-Day Publication Repose",
+          "rows": [
+            {
+              "label": "Legacy Regulation Immunity From Facial APA Suit",
+              "before_text": "Time-barred 6 yrs after publication + Chevron shield",
+              "after_text": "Perpetually open via new entrant + 0 deference",
+              "closed_text": "Facial bar after window; enforcement defense kept",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 10,
+              "closed_weight": 85
+            },
+            {
+              "label": "Challenger Ability to Reopen Old Agency Rules",
+              "before_text": "Blocked once 6 years elapsed from Federal Register",
+              "after_text": "Fresh 6-yr clock per new entrant + de novo review",
+              "closed_text": "Requires 5 U.S.C. § 553(e) rulemaking petition",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "Corner Post, Inc. v. Bd. of Governors, 603 U.S. 799 (July 1, 2024); Loper Bright Enters. v. Raimondo, 603 U.S. 369 (June 28, 2024).",
+          "source_refs": [
+            "corner-post-scotus-2024",
+            "loper-bright-scotus-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1948-06-25"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-06-28"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2021-04"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-07-01"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2021-04"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-07-01"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open across every federal regulatory regime governed by 28 U.S.C. § 2401(a) rather than a specific promulgation-keyed statute of repose"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-06-28"
+          },
+          "description": "In Loper Bright Enterprises v. Raimondo (603 U.S. 369), the U.S. Supreme Court overruled Chevron deference (6-3/6-2), mandating independent judicial statutory interpretation under 5 U.S.C. § 706.",
+          "source_refs": [
+            "loper-bright-scotus-2024"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-07-01"
+          },
+          "description": "In Corner Post, Inc. v. Board of Governors of the Federal Reserve System (603 U.S. 799), the U.S. Supreme Court held 6-3 that 28 U.S.C. § 2401(a)'s six-year APA limitations clock starts only when the specific plaintiff is first injured.",
+          "source_refs": [
+            "corner-post-scotus-2024",
+            "usc-28-2401"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Federal agencies and regulated incumbents relying on decades-old final rules previously assumed time-barred from facial APA challenge",
+      "moving_party": "Newly formed operating business (or trade coalition including a newly opened member) filing a fresh facial APA vacatur suit under de novo Loper Bright review",
+      "protection_summary": "After six years from Federal Register publication, regulated markets historically treated agency regulations as settled against facial pre-enforcement APA attacks.",
+      "protection_basis": "28 U.S.C. § 2401(a) six-year limitations bar and prior Chevron statutory deference.",
+      "holder_exposure": "Unless Congress wrote an explicit publication-keyed statute of repose (like the 60-day Hobbs Act or Clean Air Act § 307(b)) into the organic statute, no regulation governed by 28 U.S.C. § 2401(a) ever becomes permanently immune from facial APA attack whenever a new business enters the market.",
+      "mover_optionality": "Identify an agency rule from the 1980s-2010s lacking a specific statutory repose clock and resting on stretched statutory text, join a bona fide newly operating business injured within the last six years as plaintiff, and seek APA § 706 vacatur under Loper Bright's zero-deference 'best reading' standard.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Any bona fide newly formed operating entity suffering its first regulated transaction or compliance injury within six years.",
+        "source_refs": [
+          "corner-post-scotus-2024"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires (1) governing statute lacks an explicit promulgation-keyed repose bar, (2) real Article III operating injury (not a sham shell with zero business), and (3) absence of controlling Supreme Court/circuit statutory stare decisis directly upholding the rule.",
+        "source_refs": [
+          "corner-post-scotus-2024",
+          "loper-bright-scotus-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Combines § 2401(a) plaintiff-specific accrual ('first accrues' upon § 702 injury) with § 706 de novo judicial review.",
+        "source_refs": [
+          "corner-post-scotus-2024",
+          "loper-bright-scotus-2024",
+          "usc-28-2401"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Federal district court APA complaint under 5 U.S.C. §§ 702, 706.",
+        "source_refs": [
+          "corner-post-scotus-2024"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Closable only if Congress amends 28 U.S.C. § 2401(a) or organic statutes to start facial-challenge clocks at Federal Register publication.",
+        "source_refs": [
+          "corner-post-scotus-2024",
+          "usc-28-2401"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Eliminates the 6-year finality shield and Chevron deference buffer around thousands of legacy federal rules (Treasury, Fed, FDA, DOL).",
+        "source_refs": [
+          "corner-post-scotus-2024",
+          "loper-bright-scotus-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Combining Corner Post (603 U.S. 799 (2024)) with Loper Bright (603 U.S. 369 (2024)) allows any bona fide business formed and first injured within the past six years to bring a timely facial APA lawsuit seeking zero-deference vacatur of decades-old federal regulations governed by 28 U.S.C. § 2401(a)."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "corner-post-scotus-2024",
+      "locator": "603 U.S. at 809-821 & Justice Jackson Dissent at 843 (July 1, 2024)",
+      "text": "An APA plaintiff does not have a complete and present cause of action until she suffers an injury from final agency action, so the statute of limitations does not begin to run until she is injured... [Dissent:] It also allows well-heeled litigants to game the system by creating new entities or finding new plaintiffs whenever they blow past the statutory deadline.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "statute of limitations does not begin to run until she is injured",
+        "creating new entities or finding new plaintiffs"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Congress knew how to write agency-focused statutes of repose starting at 'entry' or 'promulgation' of a final order (citing 28 U.S.C. § 2344), yet in 28 U.S.C. § 2401(a) used classic plaintiff-centric accrual text ('after the right of action first accrues'), which cannot expire before a plaintiff even exists.",
+    "strongest_counterargument": "Justice Jackson's dissent warned that because APA § 706 vacatur operates universally rather than merely exempting the new store, letting any newly formed LLC restart the 6-year facial clock turns Loper Bright's overruling of Chevron into a 'tsunami of lawsuits' destabilizing 40 years of settled regulatory reliance.",
+    "response": "Unless Congress amends § 2401(a) to add a publication repose bar on facial challenges, regulatory diligence in M&A, banking, healthcare, and tax can no longer assume pre-2018 agency rules are sheltered by age.",
+    "outcome": "upheld",
+    "source_refs": [
+      "corner-post-scotus-2024",
+      "loper-bright-scotus-2024",
+      "usc-28-2401"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "United States Federal Administrative Law (603 U.S. 369 & 603 U.S. 799, June-July 2024).",
+    "reviewed_sources": [
+      {
+        "id": "corner-post-scotus-2024",
+        "kind": "opinion",
+        "title": "Corner Post, Inc. v. Board of Governors of the Federal Reserve System",
+        "publisher": "Supreme Court of the United States",
+        "citation": "603 U.S. 799, 144 S. Ct. 2440 (July 1, 2024)",
+        "pin_cite": "6-3 Opinion Holding 28 U.S.C. § 2401(a) Six-Year APA Limitations Period Accrues Only When Specific Plaintiff First Suffers Injury",
+        "url": "https://www.supremecourt.gov/opinions/23pdf/22-1008_1b82.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Slip Opinion (July 1, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "loper-bright-scotus-2024",
+        "kind": "opinion",
+        "title": "Loper Bright Enterprises v. Raimondo",
+        "publisher": "Supreme Court of the United States",
+        "citation": "603 U.S. 369, 144 S. Ct. 2244 (June 28, 2024)",
+        "pin_cite": "Overruling Chevron Deference and Mandating Independent Judicial Statutory Construction Under 5 U.S.C. § 706",
+        "url": "https://www.supremecourt.gov/opinions/23pdf/22-451_7m58.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Slip Opinion (June 28, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-28-2401",
+        "kind": "statute",
+        "title": "28 U.S.C. § 2401(a) (Time for Commencing Action Against United States)",
+        "publisher": "United States Code",
+        "citation": "28 U.S.C. § 2401(a)",
+        "pin_cite": "Default Six-Year Civil Limitations Statute Keyed to Accrual of Plaintiff's Right of Action",
+        "url": "https://www.law.cornell.edu/uscode/text/28/2401",
+        "retrieved_date": "2026-12-28",
+        "version": "Title 28 § 2401(a)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Statutes containing an explicit promulgation-keyed statute of repose (such as the 60-day Hobbs Act, 28 U.S.C. § 2344, or Clean Air Act, 42 U.S.C. § 7607(b)(1)) are unaffected by Corner Post, and prior judicial holdings upholding specific regulations retain statutory stare decisis weight under Loper Bright."
+    ]
+  },
+  "detection_prompt": "When evaluating regulatory moats or compliance risks resting on federal rules older than six years, check (1) whether the organic statute relies on 28 U.S.C. § 2401(a) versus a Hobbs-style publication repose bar, and (2) whether the rule survives Loper Bright's single 'best statutory reading' test without Chevron.",
+  "related_advisories": [
+    "LVE-2026-0095",
+    "LVE-2026-0102",
+    "LVE-2026-0068"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

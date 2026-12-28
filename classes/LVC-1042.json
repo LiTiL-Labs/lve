@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1042",
+  "revision": 1,
+  "pin": "LVC-1042@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1042@1",
+  "title": "Newly-formed-entity APA limitations resets and statutory affiliate-exemption expansion",
+  "domains": [
+    "Public Law & Preemption",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1036@1",
+    "LVC-1032@1"
+  ],
+  "mechanism": "Litigants and large operating institutions unlock closed or narrow statutory exemptions through literal textual hooks: forming a brand-new entity injured today to restart the six-year 28 U.S.C. § 2401(a) facial APA challenge clock against decades-old federal rules under de novo Loper Bright review, qualifying multi-billion-dollar secularly operated hospital systems as exempt ERISA 'church plans' maintained by an affiliated 'principal-purpose organization,' or qualifying LBO targets as their own 'financial institutions' via bank Paying Agent contracts under 11 U.S.C. § 101(22)(A).",
+  "detection_focus": "Check federal agency rules older than six years lacking an explicit statute-specific finality repose bar (like the Hobbs Act), hospital and nonprofit pension plans claiming 29 U.S.C. § 1002(33)(C)(i) church-plan exemption without PBGC insurance, and leveraged buyouts relying on 11 U.S.C. §§ 101(22)(A) and 546(e).",
+  "defeating_conditions": [
+    "Enacting publication-keyed 60-to-90-day statutory repose windows (modeled on the Hobbs Act, 28 U.S.C. § 2344) so newly incorporated entities cannot bring facial APA vacatur suits decades after promulgation.",
+    "Conditioning ERISA church-plan funding exemptions on actual church establishment or minimum PBGC-equivalent funding notices, and narrowing Bankruptcy Code § 101(22)(A) customer-as-bank status strictly to cleared market transactions."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Publication-keyed statutory repose on facial rule challenges and clear pension-protection disclosures",
+      "requirement": "Key facial pre-enforcement APA rule challenges to a fixed window running from Federal Register promulgation (while preserving individualized enforcement defenses), and require exempt church-affiliated pension plans to deliver annual funding-shortfall and non-PBGC-insurance notices.",
+      "criteria": [
+        "Runs the 28 U.S.C. § 2401(a) six-year limitations clock for facial APA challenges from final agency rule publication rather than date of plaintiff incorporation.",
+        "Mandates conspicuous annual written notice to all hospital and affiliate employees stating that the pension plan is exempt from ERISA minimum-funding rules and lacks PBGC termination insurance."
+      ],
+      "rider": "Facial challenges seeking universal vacatur of a final rule accrue upon Federal Register publication (preserving as-applied defenses in enforcement actions), and any plan invoking 29 U.S.C. § 1002(33)(C)(i) must furnish annual actuarial funded-ratio and non-PBGC notices to participants.",
+      "residual_risk": "Underfunded hospital pension plans can still terminate without PBGC backstops, and LBO targets using bank paying agents in public-leg redemptions still invoke § 546(e) in the Second Circuit."
+    },
+    "L2": {
+      "title": "Minimum actuarial funding floors on large commercial-revenue church plans and contract-specific § 546(e) limits",
+      "requirement": "Require commercial healthcare systems exceeding $100M in patient revenue that invoke § 1002(33)(C)(i) either to maintain an 80% actuarial funding floor or guarantee vested benefits at the parent system level, and bar applying § 101(22)(A) across non-agented transfer legs.",
+      "criteria": [
+        "Runs the 28 U.S.C. § 2401(a) six-year limitations clock for facial APA challenges from final agency rule publication rather than date of plaintiff incorporation.",
+        "Mandates conspicuous annual written notice to all hospital and affiliate employees stating that the pension plan is exempt from ERISA minimum-funding rules and lacks PBGC termination insurance.",
+        "Conditions ongoing § 1002(33)(C)(i) principal-purpose-organization exemption for large commercial hospital systems on maintaining at least an 80% funded ratio or binding parent-system benefit guaranty.",
+        "Applies Nine West transfer-by-transfer review to strip § 546(e) immunity from private officer/director and non-agented LBO cash-outs."
+      ],
+      "rider": "Facial challenges seeking universal vacatur of a final rule accrue upon Federal Register publication (preserving as-applied defenses in enforcement actions), and any plan invoking 29 U.S.C. § 1002(33)(C)(i) must furnish annual actuarial funded-ratio and non-PBGC notices to participants. Large healthcare systems invoking Section 1002(33)(C)(i) shall maintain an 80% minimum actuarial funded ratio or execute a binding parent-system benefit guaranty, and Section 101(22)(A) financial-institution agency applies solely to individual transfer contracts executed by the bank as agent.",
+      "residual_risk": "Entities defending enforcement proceedings or petitioning for rulemaking denial under 5 U.S.C. § 553(e) can still trigger fresh de novo statutory review under Loper Bright."
+    },
+    "L3": {
+      "title": "Express congressional delegation clauses and confinement of § 546(e) to systemic clearing intermediaries",
+      "requirement": "Draft explicit statutory delegation bounds where technical agency gap-filling is intended after Loper Bright, align non-house-of-worship hospital pensions with PBGC coverage, and confine § 546(e) immunity strictly to financial intermediaries rather than ultimate LBO equity sellers.",
+      "criteria": [
+        "Runs the 28 U.S.C. § 2401(a) six-year limitations clock for facial APA challenges from final agency rule publication rather than date of plaintiff incorporation.",
+        "Mandates conspicuous annual written notice to all hospital and affiliate employees stating that the pension plan is exempt from ERISA minimum-funding rules and lacks PBGC termination insurance.",
+        "Conditions ongoing § 1002(33)(C)(i) principal-purpose-organization exemption for large commercial hospital systems on maintaining at least an 80% funded ratio or binding parent-system benefit guaranty.",
+        "Applies Nine West transfer-by-transfer review to strip § 546(e) immunity from private officer/director and non-agented LBO cash-outs.",
+        "Specifies express statutory authority boundaries ('as determined by the Agency within [defined range]') reviewed for reasoned boundary compliance under Loper Bright.",
+        "Amends 11 U.S.C. § 546(e) to protect securities clearinghouses and custodial banks without immunizing beneficial LBO selling shareholders of an insolvent company."
+      ],
+      "rider": "Facial challenges seeking universal vacatur of a final rule accrue upon Federal Register publication (preserving as-applied defenses in enforcement actions), and any plan invoking 29 U.S.C. § 1002(33)(C)(i) must furnish annual actuarial funded-ratio and non-PBGC notices to participants. Large healthcare systems invoking Section 1002(33)(C)(i) shall maintain an 80% minimum actuarial funded ratio or execute a binding parent-system benefit guaranty, and Section 101(22)(A) financial-institution agency applies solely to individual transfer contracts executed by the bank as agent. Statutory delegations state explicit quantitative and definitional bounds for agency implementation, non-worship hospital pension plans carry PBGC termination protection, and Section 546(e) protects financial intermediaries without shielding beneficial LBO selling shareholders.",
+      "residual_risk": "Constitutional non-delegation and Major Questions Doctrine limits continue to govern agency rules claiming unenumerated economic authority."
+    }
+  }
+}

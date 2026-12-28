@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0091",
+  "revision": 1,
+  "pin": "LVE-2026-0091@1",
+  "state": "published",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0091",
+  "json_url": "https://lve.litil.ai/LVE-2026-0091.json",
+  "legacy_aliases": [],
+  "title": "The Unilateral Terms-of-Service Rewrite & Version-Pin Deletion",
+  "historical_tag": "(Zappos, 2012 / Berman, 9th Cir. 2022 / Unity Runtime Fee, 2023)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "California / Nevada / Ninth Circuit Contract Formation Law",
+  "affected_instrument": "Online Browsewrap / Sign-In-Wrap Terms of Service ('We Reserve the Right to Change These Terms at Any Time Without Notice') & Software Engine Version-Pin Clauses",
+  "proposition": "Software platforms routinely pair tiny gray-on-white 'sign-in-wrap' hyperlinks with unilateral modification clauses claiming the right to rewrite fees or arbitration rules 'at any time in our sole discretion'; courts strike down unilateral-change clauses as rendering the entire contract illusory (In re Zappos.com, 893 F. Supp. 2d 1058) and invalidate inconspicuous gray hyperlinks for lack of mutual assent (Berman v. Freedom Financial, 30 F.4th 849), a collision dramatized commercially in 2023 when Unity deleted its public GitHub ToS repository containing its version-pinning promise ('stay on the terms for that version') to impose retroactive per-install fees on already-shipped games before developer revolt forced full repeal.",
+  "mechanics": [
+    "Two distinct contract failures plague unilateral online Terms of Service. First, under In re Zappos.com, Inc. Customer Data Security Breach Litigation (893 F. Supp. 2d 1058 (D. Nev. 2012)), reserving the unilateral right to amend online terms at any time without notice or bilateral assent renders arbitration and fee promises 'illusory' because one party can rewrite its obligations at will, voiding the entire clause at formation.",
+    "Second, in Berman v. Freedom Financial Network, LLC (30 F.4th 849 (9th Cir. Apr. 5, 2022)), the Ninth Circuit held that burying 'I understand and agree to the Terms & Conditions' in tiny gray font above a giant green 'Continue' button without an affirmative checkbox fails basic inquiry-notice contract formation as a matter of law.",
+    "Third, in September 2023, game-engine vendor Unity Technologies attempted the enterprise equivalent: in 2019 (after an earlier dispute), Unity had published its Terms of Service on a public GitHub repo to guarantee transparency and added Section 2.4 promising developers that so long as they did not upgrade to a new major Unity version, they could keep shipping under that version's published terms; ahead of announcing a retroactive $0.20 per-install 'Unity Runtime Fee' hitting already-released games on January 1, 2024, Unity deleted the GitHub tracking repo and stripped the version-pinning clause, triggering studio boycotts, legal challenges over illusory/irrevocable version licenses, a CEO resignation, and Unity's September 2024 complete cancellation of the Runtime Fee."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "unilateral-tos-illusory-and-berman-void",
+        "mode": "contract",
+        "class_pin": "LVC-1039@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Gray sign-in-wrap link + 'change at any time' clause voids online contract and blocks retroactive rewrites",
+        "premise": "A software platform presents gray sign-in-wrap text with no checkbox and reserves the right to change Terms or fees 'at any time without notice,' later attempting to enforce an updated clause or retroactive runtime fee.",
+        "source_refs": [
+          "berman-9cir-2022",
+          "zappos-dnev-2012"
+        ],
+        "record_outcome": "Courts void formation under Berman (30 F.4th 849) and invalidate unilateral-change clauses as illusory under Zappos (893 F. Supp. 2d 1058).",
+        "steps": [
+          {
+            "id": "deploy-gray-wrap-and-unilateral-change-clause",
+            "actor": "Platform Product & Legal Team",
+            "clause_gate": "Sign-In-Wrap UI + 'Change at Any Time' Clause",
+            "move": "Omits an affirmative checkbox on signup and inserts boilerplate allowing unilateral notice-free amendments to fees and dispute terms.",
+            "effect": "Leaves initial assent defective and renders bilateral promises legally illusory at inception.",
+            "source_refs": [
+              "berman-9cir-2022",
+              "zappos-dnev-2012"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 mandates an unchecked clickwrap checkbox at signup, 30-day direct notice with prospective-only re-click assent for updates, and irrevocable version-pinning for shipped software versions."
+            }
+          },
+          {
+            "id": "push-silent-retroactive-fee-or-adr-rewrite",
+            "actor": "Software / E-Commerce Platform",
+            "clause_gate": "Webpage Terms Edit / Version-Pin Deletion",
+            "move": "Updates the Terms webpage to impose retroactive per-install fees or new litigation bars on existing users and shipped builds.",
+            "effect": "Attempts to alter unit economics or forum rights after counterparty reliance.",
+            "source_refs": [
+              "zappos-dnev-2012"
+            ]
+          },
+          {
+            "id": "court-voids-formation-and-illusory-terms",
+            "actor": "Federal Appellate & District Courts",
+            "clause_gate": "Berman Inquiry-Notice & Zappos Illusory-Contract Rules",
+            "move": "Strikes down the entire online clause for lack of conspicuous assent and illusory unilateral modification power.",
+            "effect": "Platform loses its arbitration shield, liability cap, or retroactive fee schedule.",
+            "source_refs": [
+              "berman-9cir-2022",
+              "zappos-dnev-2012"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Enforceability of Online Terms & Shipped-Version Fee Stability",
+          "before_label": "Expected Platform Flexibility",
+          "after_label": "Gray Wrap + 'Change Anytime' Clause",
+          "closed_label": "Clickwrap + Prospective 30-Day Version Pin (L1)",
+          "rows": [
+            {
+              "label": "Platform Contract Enforceability in Court",
+              "before_text": "Assumed binding across all users",
+              "after_text": "0% (voided under Berman & Zappos)",
+              "closed_text": "100% enforceable prospective clickwrap",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Counterparty Escape From Unclicked / Retroactive Terms",
+              "before_text": "Bound by buried webpage edits",
+              "after_text": "Defeats clause on Day-1 threshold motion",
+              "closed_text": "Protected on shipped versions; clear opt-in on new",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 100,
+              "closed_weight": 85
+            }
+          ],
+          "footnote": "Berman v. Freedom Fin. Network, LLC, 30 F.4th 849 (9th Cir. 2022); In re Zappos.com, Inc., 893 F. Supp. 2d 1058 (D. Nev. 2012).",
+          "source_refs": [
+            "berman-9cir-2022",
+            "zappos-dnev-2012"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2009"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2009"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2012-09-27"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2012-09-27"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2012"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2022-04-05"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Low-contrast sign-in-wrap flows and unilateral 'change at any time without notice' clauses remain widespread across SaaS and consumer web apps"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2012-09-27"
+          },
+          "description": "In In re Zappos.com, Inc. (893 F. Supp. 2d 1058), D. Nev. held Zappos's browsewrap and unilateral-amendment clause rendered its arbitration contract unenforceable and illusory.",
+          "source_refs": [
+            "zappos-dnev-2012"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-04-05"
+          },
+          "description": "In Berman v. Freedom Financial Network, LLC (30 F.4th 849), the Ninth Circuit affirmed 3-0 that small gray sign-in-wrap text lacking an affirmative clickwrap checkbox fails to form an enforceable online contract.",
+          "source_refs": [
+            "berman-9cir-2022"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-09-12"
+          },
+          "description": "Unity announced a retroactive per-install Runtime Fee after deleting its public GitHub ToS repo containing its 2019 version-pinning guarantee, triggering widespread developer pushback and eventual full fee repeal in Sept. 2024.",
+          "source_refs": [
+            "zappos-dnev-2012",
+            "berman-9cir-2022"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Software developers building multi-year products on version-pinned SDKs (and platform counsel whose illusory/gray-link ToS gets thrown out in court)",
+      "moving_party": "Platform invoking unilateral 'change at any time' clauses or low-contrast sign-in-wrap hyperlinks",
+      "protection_summary": "Online contracts require conspicuous notice and affirmative mutual assent, and one party cannot reserve an unfettered right to rewrite accrued or version-pinned terms retroactively.",
+      "protection_basis": "Common-law mutual assent, illusory-promise doctrine (Zappos), and Ninth Circuit clickwrap formation standards (Berman).",
+      "holder_exposure": "Platforms relying on gray sign-in-wrap links + unilateral 'amend at any time without notice' clauses discover in litigation that they have zero enforceable contract at all, while developers without irrevocable version-pinning riders face mid-lifecycle royalty holdups.",
+      "mover_optionality": "Litigants defeat online fee, liability-cap, and arbitration clauses entirely on Day 1 by pointing to (a) unclicked gray sign-in-wrap typography under Berman or (b) unfettered unilateral-amendment reservations under Zappos.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Platform posts silent webpage Terms edits; counterparty moves to void contract formation or modification.",
+        "source_refs": [
+          "zappos-dnev-2012",
+          "berman-9cir-2022"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Triggered whenever a website omits an unchecked clickwrap checkbox or reserves notice-free retroactive amendment power.",
+        "source_refs": [
+          "zappos-dnev-2012",
+          "berman-9cir-2022"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express 'change these Terms at any time in our sole discretion' language turns bilateral promises illusory.",
+        "source_refs": [
+          "zappos-dnev-2012"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "No email notice or re-click modal delivered upon modification.",
+        "source_refs": [
+          "zappos-dnev-2012",
+          "berman-9cir-2022"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Courts void the entire disputed online agreement for lack of mutual assent or illusory consideration.",
+        "source_refs": [
+          "zappos-dnev-2012",
+          "berman-9cir-2022"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Strips platforms of liability caps and arbitration shields, or threatens studios' shipped software unit economics.",
+        "source_refs": [
+          "zappos-dnev-2012",
+          "berman-9cir-2022"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under Berman v. Freedom Financial (30 F.4th 849 (9th Cir. 2022)) and In re Zappos.com (893 F. Supp. 2d 1058), pairing gray sign-in-wrap text with a clause reserving the right to amend Terms 'at any time without notice' voids online contract formation and renders unilateral retroactive fee or ADR rewrites unenforceable."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "zappos-dnev-2012",
+      "locator": "893 F. Supp. 2d at 1065-1066 (Invalidating Unilateral Notice-Free Online Modification Clause)",
+      "text": "We reserve the right to change this Site and these terms and conditions at any time... In effect, the agreement allows Zappos to hold its customers and users to the promise to arbitrate while reserving its own escape hatch. Because the Terms of Use binds consumers to arbitration while leaving Zappos free to litigate or arbitrate wherever it sees fit, there exists no mutuality of obligation.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "reserve the right to change this Site and these terms and conditions at any time",
+        "there exists no mutuality of obligation"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Platforms draft broad unilateral-modification and minimal-friction sign-in-wrap screens to maximize conversion rates and preserve pricing/ADR flexibility; in litigation, that exact flexibility destroys mutuality of obligation and inquiry notice.",
+    "strongest_counterargument": "Web platforms argue modern internet users understand clicking 'Continue' accepts linked Terms and that ongoing SaaS platforms cannot negotiate individual amendments with millions of users.",
+    "response": "Berman requires an unmistakable visual hyperlink (underlined/contrasting color) plus explicit action-coupled assent (or an unchecked clickwrap box), while Zappos requires advance notice and prospective-only effect so promises are never illusory.",
+    "outcome": "rejected",
+    "source_refs": [
+      "berman-9cir-2022",
+      "zappos-dnev-2012"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "California, Nevada, and Ninth Circuit common-law online contract formation (2012 Zappos; 2022 Berman; 2023-2024 enterprise SDK/engine Terms disputes).",
+    "reviewed_sources": [
+      {
+        "id": "berman-9cir-2022",
+        "kind": "opinion",
+        "title": "Berman v. Freedom Financial Network, LLC",
+        "publisher": "U.S. Court of Appeals for the Ninth Circuit",
+        "citation": "30 F.4th 849 (9th Cir. Apr. 5, 2022)",
+        "pin_cite": "Establishing Strict Visual Conspicuousness and Unambiguous Affirmative-Assent Standards for Online Sign-In-Wrap Contracts",
+        "url": "https://www.courtlistener.com/opinion/6458861/daniel-berman-v-freedom-financial-network-llc/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Apr. 5, 2022)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "zappos-dnev-2012",
+        "kind": "opinion",
+        "title": "In re Zappos.com, Inc., Customer Data Security Breach Litigation",
+        "publisher": "U.S. District Court for the District of Nevada",
+        "citation": "893 F. Supp. 2d 1058 (D. Nev. Sept. 27, 2012)",
+        "pin_cite": "Holding Unilateral Reservation to Modify Online Terms at Any Time Without Notice Renders Contract Promise Illusory",
+        "url": "https://www.courtlistener.com/opinion/8719140/in-re-zapposcom-inc/",
+        "retrieved_date": "2026-12-28",
+        "version": "Order (Sept. 27, 2012)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Prospective modifications delivered via direct email/in-app modal requiring affirmative clickwrap assent, and carving out already-accrued disputes and shipped pinned SDK versions, are routinely enforced."
+    ]
+  },
+  "detection_prompt": "Audit SaaS signup screens and Terms of Service for (1) absence of an unchecked clickwrap checkbox, (2) gray un-underlined Terms links (Berman failure), (3) 'amend at any time without notice' illusory-promise language (Zappos failure), and (4) missing version-pinning protection for embedded SDKs.",
+  "related_advisories": [
+    "LVE-2026-0086",
+    "LVE-2026-0090",
+    "LVE-2026-0092"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

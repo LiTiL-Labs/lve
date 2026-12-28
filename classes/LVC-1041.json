@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1041",
+  "revision": 1,
+  "pin": "LVC-1041@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1041@1",
+  "title": "Executive base-amount stuffing, non-grantor trust exemption stacking, and monetized installment-sale deferrals",
+  "domains": [
+    "Mergers & Acquisitions",
+    "Public Law & Preemption",
+    "Securities & Derivatives"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1016@1",
+    "LVC-1030@1"
+  ],
+  "mechanism": "Taxpayers reshape statutory measurement windows and realization rules by exercising options and accelerating bonuses in December ahead of a Q1 merger closing to inflate their five-year IRC § 280G 'base amount' and dodge the 20% golden-parachute cliff, gifting pre-exit startup shares across multiple irrevocable non-grantor trusts so each trust claims its own $10M IRC § 1202 QSBS gain exclusion, or pairing a 30-year installment note with a 95% non-recourse third-party escrow loan to take tax-deferred cash out on Day 1.",
+  "detection_focus": "Check M&A interim-operating covenants permitting year-end bonus/equity acceleration ahead of January closings under IRC § 280G, multi-trust gift deeds for identical beneficiaries under Treas. Reg. § 1.643(f)-1, and intermediary installment notes coupled with monetization loans under IRC §§ 453(f)(4), 453A(d), and Prop. Treas. Reg. § 1.6011-13.",
+  "defeating_conditions": [
+    "Excluding extraordinary pre-closing compensation accelerations within 12 months of a change in control from the IRC § 280G five-year base-amount average or capping lost buyer tax deductions in the merger price.",
+    "Aggregating multiple non-grantor trusts sharing substantially identical grantors and primary beneficiaries under one § 1202 $10M cap and treating intermediary-monetized installment cash loans as immediate § 453 realization."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Merger-agreement deduction-loss caps on year-end § 280G accelerations and § 453A pledge-as-payment enforcement",
+      "requirement": "Require buyer consent and deduction-preserving limits on year-end executive bonus or option accelerations under M&A interim covenants, and treat direct or indirect pledges or escrow-backed monetization loans of installment notes as immediate constructive cash payment.",
+      "criteria": [
+        "Bars target year-end compensation accelerations outside ordinary historical timing without buyer approval and bars § 280G tax gross-ups.",
+        "Triggers immediate capital-gain recognition under IRC § 453A(d) and Listed-Transaction reporting whenever installment proceeds secure or fund a contemporaneous cash loan."
+      ],
+      "rider": "Target shall not accelerate year-end bonuses, RSUs, or option exercises ahead of historical payment dates without Buyer's written consent (with zero § 4999 excise-tax gross-ups), and any contemporaneous loan funded or backed by an intermediary installment obligation constitutes immediate payment received.",
+      "residual_risk": "Uncompensated December exercises of vested non-qualified stock options still legally expand the executive's 5-year W-2 base average under current IRC § 280G(b)(3), and distinct-beneficiary non-grantor trusts still multiply $10M § 1202 exclusions."
+    },
+    "L2": {
+      "title": "Lookback normalization of § 280G W-2 base averages and § 643(f) anti-multiple-trust aggregation on § 1202 gifts",
+      "requirement": "Normalize the § 280G base period by disregarding anomalous compensation spikes executed after merger term-sheet signing, and aggregate non-grantor trusts formed with a principal tax-avoidance purpose for substantially similar family beneficiaries under Treas. Reg. § 1.643(f)-1.",
+      "criteria": [
+        "Bars target year-end compensation accelerations outside ordinary historical timing without buyer approval and bars § 280G tax gross-ups.",
+        "Triggers immediate capital-gain recognition under IRC § 453A(d) and Listed-Transaction reporting whenever installment proceeds secure or fund a contemporaneous cash loan.",
+        "Excludes option exercises and early bonus payouts occurring after deal exclusivity from the 5-year § 280G(b)(3) base-amount denominator.",
+        "Applies IRC § 643(f) aggregation to collapse parallel incomplete-gift or mirror non-grantor trusts claiming separate $10M § 1202(b)(1) caps."
+      ],
+      "rider": "Target shall not accelerate year-end bonuses, RSUs, or option exercises ahead of historical payment dates without Buyer's written consent (with zero § 4999 excise-tax gross-ups), and any contemporaneous loan funded or backed by an intermediary installment obligation constitutes immediate payment received. Extraordinary compensation accelerated following execution of a transaction letter of intent is excluded from the five-year base-amount average, and multiple non-grantor trusts funded by the same grantor for overlapping family beneficiaries share a single aggregate Section 1202 per-issuer dollar limitation.",
+      "residual_risk": "Separate adult children's trusts with genuinely independent distribution standards and direct >$5M installment notes below § 453A's interest charge threshold retain statutory tax benefits."
+    },
+    "L3": {
+      "title": "Per-issuer grantor-level § 1202 attribution cap and elimination of § 280G 3.00x cliff discontinuity",
+      "requirement": "Attribute gifted QSBS shares back to the original founder's single $10M (or 10x basis) per-issuer cap across all gratuitous transferees, and replace § 280G's 3.00x cliff with a smooth marginal disallowance above 1.00x.",
+      "criteria": [
+        "Bars target year-end compensation accelerations outside ordinary historical timing without buyer approval and bars § 280G tax gross-ups.",
+        "Triggers immediate capital-gain recognition under IRC § 453A(d) and Listed-Transaction reporting whenever installment proceeds secure or fund a contemporaneous cash loan.",
+        "Excludes option exercises and early bonus payouts occurring after deal exclusivity from the 5-year § 280G(b)(3) base-amount denominator.",
+        "Applies IRC § 643(f) aggregation to collapse parallel incomplete-gift or mirror non-grantor trusts claiming separate $10M § 1202(b)(1) caps.",
+        "Allocates a single lifetime per-issuer § 1202 gain-exclusion pool across the original shareholder and all donee trusts or individuals receiving gifted stock under § 1202(h).",
+        "Applies § 280G deduction disallowance strictly to parachute amounts exceeding the normalized base threshold without a $1 cliff jump back to 1.0x."
+      ],
+      "rider": "Target shall not accelerate year-end bonuses, RSUs, or option exercises ahead of historical payment dates without Buyer's written consent (with zero § 4999 excise-tax gross-ups), and any contemporaneous loan funded or backed by an intermediary installment obligation constitutes immediate payment received. Extraordinary compensation accelerated following execution of a transaction letter of intent is excluded from the five-year base-amount average, and multiple non-grantor trusts funded by the same grantor for overlapping family beneficiaries share a single aggregate Section 1202 per-issuer dollar limitation. All gratuitous transferees under Section 1202(h) share pro rata in the original transferor's single per-issuer gain-exclusion ceiling, and change-in-control deduction limits apply smoothly above a deal-neutral trailing compensation baseline.",
+      "residual_risk": "Direct original issuance of QSBS for fair-value cash purchased independently by pre-existing family trusts at incorporation remains distinct from post-appreciation § 1202(h) gifting."
+    }
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0082",
+  "revision": 1,
+  "pin": "LVE-2026-0082@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0082",
+  "json_url": "https://lve.litil.ai/LVE-2026-0082.json",
+  "legacy_aliases": [],
+  "title": "The Lease Force Majeure 'Lack of Money' vs. 'Government Order' Ordering Trap",
+  "historical_tag": "(In re Hitz Restaurant Group, Bankr. N.D. Ill. 2020)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1037@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "Illinois",
+  "affected_instrument": "Chicago Commercial Restaurant Lease Force Majeure Article ('Governmental Action or Order' Followed by 'Lack of Money Shall Not Be Grounds for Force Majeure')",
+  "proposition": "Most commercial leases exclude rent from force majeure ('nothing herein excuses Tenant's obligation to pay Rent when due'), leaving shut-down tenants owing 100% rent; in In re Hitz Restaurant Group (616 B.R. 374), however, the landlord wrote only that 'lack of money shall not be grounds for Force Majeure' right after excusing obligations hindered by 'laws and orders of government,' letting a bankrupt restaurant win an immediate 75% rent reduction corresponding to its dining-room square footage barred by Illinois's dine-in shutdown order.",
+  "mechanics": [
+    "Standard institutional commercial leases expressly state inside the Force Majeure clause that 'Force Majeure shall never excuse the timely payment of Base Rent or Additional Rent.' Hitz Restaurant Group's Chicago lease omitted that payment carve-out: its first sentence excused rent and obligations prevented or hindered by 'governmental action or inaction, laws and orders of government,' and its second sentence added only that 'Lack of money shall not be grounds for Force Majeure.'",
+    "When Illinois Governor Pritzker's March 16, 2020 Executive Order 2020-7 prohibited on-premises restaurant dining while allowing takeout and delivery, Hitz filed Chapter 11 and refused to pay post-petition rent under 11 U.S.C. § 365(d)(3); the landlord moved to compel 100% rent or eviction, arguing paying money electronically was physically possible and nonpayment was merely 'lack of money.'",
+    "On June 3, 2020 (616 B.R. 374), Bankruptcy Judge Donald Cassling held that where a specific clause ('orders of government') conflicts with a general clause ('lack of money'), the specific government-order trigger controls: because Executive Order 2020-7 legally barred use of 75% of the premises (the dining room) while leaving 25% (the kitchen for takeout/delivery) usable, Hitz's statutory post-petition rent obligation dropped by 75%, triggering a nationwide split against leases carrying explicit 'shall not excuse payment of Rent' carve-outs."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "hitz-force-majeure-75pct-abatement",
+        "mode": "contract",
+        "class_pin": "LVC-1037@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "'Lack of money' phrasing without an explicit Rent carve-out cuts § 365(d)(3) rent by 75%",
+        "premise": "A restaurant lease excuses obligations 'hindered by orders of government' and adds 'Lack of money shall not be grounds for Force Majeure' without carving out Rent; a state order closes the 75% dining room while leaving the 25% kitchen open for takeout.",
+        "source_refs": [
+          "hitz-bankr-ndill-2020",
+          "usc-11-365"
+        ],
+        "record_outcome": "Bankruptcy Court cut mandatory post-petition § 365(d)(3) rent by 75% during the dine-in ban (616 B.R. 374).",
+        "steps": [
+          {
+            "id": "omit-explicit-rent-carveout",
+            "actor": "Lease Drafter",
+            "clause_gate": "Force Majeure Clause ('Lack of Money' vs. 'Payment of Rent')",
+            "move": "Writes 'Lack of money shall not be grounds for Force Majeure' rather than expressly carving 'payment of Base Rent' out of excused obligations.",
+            "effect": "Leaves rent payments eligible for proportional abatement whenever a listed non-financial trigger hinders use.",
+            "source_refs": [
+              "hitz-bankr-ndill-2020"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses CMBS solvency triggers and cure-period injunctions rather than force majeure rent allocation."
+              },
+              "how_stopped": "L2 replaces ambiguous 'lack of money' phrasing with an explicit government-closure rent-allocation schedule (e.g., 50% deferral or base-rent cap) rather than an accidental 0%-vs-100% cliff."
+            }
+          },
+          {
+            "id": "government-order-closes-75pct-dining-area",
+            "actor": "State Executive Order & Chapter 11 Tenant",
+            "clause_gate": "Executive Order 2020-7 + 11 U.S.C. § 365(d)(3)",
+            "move": "State bars on-premises dining (75% of floor area) while allowing kitchen takeout (25%); debtor withholds post-petition rent.",
+            "effect": "Frames nonpayment around government capacity restriction rather than cash illiquidity.",
+            "source_refs": [
+              "hitz-bankr-ndill-2020",
+              "usc-11-365"
+            ]
+          },
+          {
+            "id": "enter-75pct-proportional-abatement",
+            "actor": "N.D. Ill. Bankruptcy Court",
+            "clause_gate": "Specific-Over-General Canon (616 B.R. 374)",
+            "move": "Holds specific 'orders of government' controls over 'lack of money' and slashes § 365(d)(3) rent to 25% matching kitchen square footage.",
+            "effect": "Cuts landlord priority Chapter 11 rent by 75% throughout the dine-in restriction.",
+            "source_refs": [
+              "hitz-bankr-ndill-2020",
+              "usc-11-365"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Post-Petition § 365(d)(3) Monthly Lease Rent During Dine-In Ban",
+          "before_label": "Standard 'Rent Not Excused' Clause",
+          "after_label": "Hitz 'Lack of Money' Phrasing",
+          "closed_label": "Explicit Closure Allocation Rider (L2)",
+          "rows": [
+            {
+              "label": "Landlord Post-Petition Rent Collection",
+              "before_text": "100% Base Rent owed notwithstanding closure",
+              "after_text": "25% owed (75% dining-room share abated)",
+              "closed_text": "Explicit pre-agreed % abatement/deferral schedule",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 25,
+              "closed_weight": 60
+            },
+            {
+              "label": "Tenant Relief From Government Capacity Ban",
+              "before_text": "0% relief (full rent owed on closed room)",
+              "after_text": "75% immediate rent abatement in Chapter 11",
+              "closed_text": "Predictable bilateral closure sharing",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 75,
+              "closed_weight": 50
+            }
+          ],
+          "footnote": "In re Hitz Restaurant Group, 616 B.R. 374, 377-379 (Bankr. N.D. Ill. 2020).",
+          "source_refs": [
+            "hitz-bankr-ndill-2020"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2012"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2012"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2020-03-16"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2020-06-03"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2020-04"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2020-06-03"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Divergent outcomes persist solely based on whether a lease's Force Majeure clause uses 'lack of money' versus an explicit 'shall not excuse payment of Rent' bar"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-03-16"
+          },
+          "description": "Illinois Executive Order 2020-7 suspended on-premises restaurant dining while permitting carry-out and delivery.",
+          "source_refs": [
+            "hitz-bankr-ndill-2020"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-06-03"
+          },
+          "description": "In In re Hitz Restaurant Group (616 B.R. 374), Judge Cassling cut post-petition § 365(d)(3) rent by 75% under the lease's government-order force majeure clause, holding it overrode the 'lack of money' sentence.",
+          "source_refs": [
+            "hitz-bankr-ndill-2020",
+            "usc-11-365"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Commercial landlord expecting uninterrupted post-petition rent under 11 U.S.C. § 365(d)(3) (or tenant facing 100% rent under a payment carve-out)",
+      "moving_party": "Commercial tenant invoking 'orders of government' force majeure text lacking an explicit 'obligation to pay Rent' exclusion",
+      "protection_summary": "11 U.S.C. § 365(d)(3) requires a Chapter 11 retail debtor to timely perform 100% of post-petition lease rent obligations pending assumption or rejection.",
+      "protection_basis": "11 U.S.C. § 365(d)(3) and commercial lease Force Majeure financial-inability disclaimer.",
+      "holder_exposure": "Writing 'lack of money shall not be grounds for Force Majeure' instead of 'nothing herein excuses payment of Rent' allows proportional square-footage rent abatement during partial government use restrictions.",
+      "mover_optionality": "Map restricted dining/retail square footage (75%) versus open kitchen/takeout square footage (25%) under a government health order to slash mandatory § 365(d)(3) Chapter 11 rent by 75%.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Tenant invokes government-order clause in defense to § 365(d)(3) post-petition rent motion.",
+        "source_refs": [
+          "hitz-bankr-ndill-2020"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires 'orders of government' in force majeure text without an overriding 'shall not excuse payment of Rent' sentence.",
+        "source_refs": [
+          "hitz-bankr-ndill-2020"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Specific 'orders of government' trigger held to prevail over general 'lack of money' sentence.",
+        "source_refs": [
+          "hitz-bankr-ndill-2020"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Raised in Chapter 11 § 365(d)(3) opposition brief.",
+        "source_refs": [
+          "hitz-bankr-ndill-2020"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "75% post-petition rent reduction entered directly on the § 365(d)(3) schedule.",
+        "source_refs": [
+          "hitz-bankr-ndill-2020",
+          "usc-11-365"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Eliminates 75% of landlord's priority post-petition Chapter 11 rent collections during government capacity limits.",
+        "source_refs": [
+          "hitz-bankr-ndill-2020"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Under In re Hitz Restaurant Group (616 B.R. 374 (Bankr. N.D. Ill. 2020)), writing 'lack of money shall not be grounds for Force Majeure' instead of an explicit 'shall not excuse payment of Rent' carve-out lets a partially restricted tenant cut post-petition Chapter 11 rent by 75% in proportion to closed dining-room square footage."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "hitz-bankr-ndill-2020",
+      "locator": "616 B.R. at 377 (Quoting Commercial Lease Force Majeure Clause)",
+      "text": "Landlord and Tenant shall each be excused from performing its obligations or undertakings provided in this Lease, in the event, but only so long as the performance of any of its obligations are prevented or delayed, retarded or hindered by... laws, governmental action or inaction, orders of government... Lack of money shall not be grounds for Force Majeure.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "orders of government",
+        "Lack of money shall not be grounds for Force Majeure"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Because the lease did not carve 'Rent' out of 'its obligations' and merely stated that 'lack of money' is not a Force Majeure trigger, a government order barring dine-in service was the proximate legal trigger excusing 75% of rent in proportion to unusable dining-room floor area.",
+    "strongest_counterargument": "Government dine-in orders barred serving seated customers rather than wiring rent dollars, and permitting takeout/delivery meant the tenant was not prevented from occupying the premises.",
+    "response": "Judge Cassling emphasized the word 'hindered' alongside 'prevented' and applied the canon that specific 'orders of government' language controls over general 'lack of money' text, highlighting how six words of payment-carve-out phrasing flip commercial lease risk 180 degrees.",
+    "outcome": "upheld",
+    "source_refs": [
+      "hitz-bankr-ndill-2020",
+      "usc-11-365"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Illinois contract law and U.S. Bankruptcy Code § 365(d)(3) (Bankr. N.D. Ill. June 3, 2020).",
+    "reviewed_sources": [
+      {
+        "id": "hitz-bankr-ndill-2020",
+        "kind": "opinion",
+        "title": "In re Hitz Restaurant Group",
+        "publisher": "U.S. Bankruptcy Court for the Northern District of Illinois",
+        "citation": "616 B.R. 374 (Bankr. N.D. Ill. June 3, 2020)",
+        "pin_cite": "Memorandum Opinion Ordering 75% Proportional Rent Abatement Under Lease Force Majeure Government-Order Clause",
+        "url": "https://www.courtlistener.com/opinion/9991000/hitz-restaurant-group/",
+        "retrieved_date": "2026-12-28",
+        "version": "Memorandum Opinion (June 3, 2020)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-365",
+        "kind": "statute",
+        "title": "11 U.S.C. § 365(d)(3) (Timely Performance of Commercial Real Property Lease Obligations)",
+        "publisher": "United States Code",
+        "citation": "11 U.S.C. § 365(d)(3)",
+        "pin_cite": "Mandatory Post-Petition Commercial Lease Rent Compliance Subject to Underlying Lease Terms",
+        "url": "https://www.law.cornell.edu/uscode/text/11/365",
+        "retrieved_date": "2026-12-28",
+        "version": "Title 11 § 365(d)(3)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Where a commercial lease explicitly states that Force Majeure 'shall not excuse or delay Tenant's obligation to pay Rent,' courts routinely enforce 100% rent liability notwithstanding pandemic closure orders."
+    ]
+  },
+  "detection_prompt": "Inspect the Force Majeure clause of every commercial lease to see whether it carves out 'the payment of Rent' expressly, disclaims only 'lack of money,' or specifies an explicit percentage rent-sharing schedule during mandatory government public-health closures.",
+  "related_advisories": [
+    "LVE-2026-0081",
+    "LVE-2026-0084",
+    "LVE-2026-0011"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

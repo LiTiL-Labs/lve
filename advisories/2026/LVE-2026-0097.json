@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0097",
+  "revision": 1,
+  "pin": "LVE-2026-0097@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0097",
+  "json_url": "https://lve.litil.ai/LVE-2026-0097.json",
+  "legacy_aliases": [],
+  "title": "The SPAC Empty-Vote Redemption & 20% Sponsor-Promote Cliff",
+  "historical_tag": "(In re MultiPlan Corp. S'holders Litig., Del. Ch. 2022)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1040@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware Fiduciary Law",
+  "affected_instrument": "Churchill Capital Corp. III SPAC Charter (Decoupled $10.00 Trust Redemption Right + Yes Vote + Keep Free Warrants) & $25,000 Founder Class B 20% Promote",
+  "proposition": "Modern SPAC charters fixed two structural glitches in a way that manufactured a double conflict: (1) early IPO hedge funds ('SPAC Mafia') were allowed to vote 'Yes' to approve any de-SPAC merger while redeeming 100% of their Class A shares for $10.00 trust cash plus interest and keeping free upside warrants (an empty vote rendering the stockholder vote cleansing worthless under Corwin), and (2) the sponsor paid $25,000 for Class B 'founder shares' worth $0 if no deal closed within 24 months vs. $156 million+ even if the merged company dropped 50% after closing, prompting Vice Chancellor Will in In re MultiPlan (268 A.3d 784) to strip business-judgment deference and subject conflicted de-SPAC disclosures to entire fairness review ($33.75M settlement).",
+  "mechanics": [
+    "First-generation SPACs barred anyone voting against a merger from redeeming or aborted deals above 20%-to-40% redemptions, enabling greenmail holdouts. Post-2010 SPAC charters inverted that rule by decoupling voting from redemption: any IPO unit buyer can redeem 100% of its common shares for $10.00 cash from the Treasury trust account regardless of how it votes, while keeping the unit's detached fractional warrants, giving arbitrage hedge funds a risk-free incentive to vote 'Yes' on value-destroying mergers so their retained warrants stay alive rather than expiring at $0 in a liquidation.",
+    "Simultaneously, SPAC sponsor Michael Klein's entity paid $25,000 for a 20% Class B 'promote' (plus private warrants) in $1.1 billion SPAC Churchill Capital Corp. III facing a two-year liquidation cliff: if Churchill liquidated and returned $10.04/share to public holders, the sponsor's promote dropped to $0, whereas closing any merger, even one worth just $5/share, turned the $25,000 promote into hundreds of millions of dollars.",
+    "When Churchill merged with healthcare-analytics target MultiPlan in October 2020 without disclosing in the proxy that MultiPlan's single largest customer (UnitedHealth, 35% of revenue) was building an in-house competitor to leave by 2022, non-redeeming public stockholders watched shares plunge toward $5 and sued. On January 3, 2022 (268 A.3d 784), Vice Chancellor Lori Will denied dismissal in a landmark precedent (later followed in Delman v. GigAcquisitions3 and settling for $33.75M): claims over impaired $10.04 redemption choices are direct, the sponsor's all-or-nothing 20% promote cliff triggers entire fairness review over an unconflicted-sounding board paid in founder shares, and a decoupled empty 'Yes' vote by redeeming arbitrageurs cannot cleanse the deal under Corwin."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "multiplan-spac-promote-and-empty-vote",
+        "mode": "contract",
+        "class_pin": "LVC-1040@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Decoupled $10 redemption + warrant retention produces empty 'Yes' vote protecting $25K to $150M+ promote",
+        "premise": "A $1.1B SPAC gives its sponsor a $25,000 20% Class B promote expiring at $0 at Month 24 and lets IPO arbitrage funds redeem 100% of shares for $10.04 cash while voting 'Yes' and keeping free warrants.",
+        "source_refs": [
+          "multiplan-chancery-2022"
+        ],
+        "record_outcome": "Delaware Court of Chancery rejected Corwin and business-judgment defenses, applying entire fairness (268 A.3d 784; $33.75M settlement).",
+        "steps": [
+          {
+            "id": "grant-25k-promote-and-decouple-redemption-vote",
+            "actor": "SPAC Sponsor & IPO Charter Drafters",
+            "clause_gate": "Class B 20% Promote + Decoupled Class A Redemption/Warrant Structure",
+            "move": "Issues 20% founder equity for $25,000 ($0 on liquidation) and allows Class A holders to redeem for $10.04 cash while still casting 'Yes' merger votes and retaining warrants.",
+            "effect": "Aligns redeeming arbitrageurs and the sponsor to close any deal regardless of post-closing value below $10.",
+            "source_refs": [
+              "multiplan-chancery-2022"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses portfolio monitoring fees and D&O bump-up exclusions rather than de-SPAC promote/redemption alignment."
+              },
+              "how_stopped": "L2 scales sponsor promote vesting inversely with public redemptions, subjects promote shares to $12-$15 post-closing price earnouts, and pays independent directors fixed cash."
+            }
+          },
+          {
+            "id": "close-despac-with-omitted-customer-loss",
+            "actor": "Conflicted SPAC Board & Sponsor",
+            "clause_gate": "De-SPAC Proxy & Redemption Deadline",
+            "move": "Wins merger approval while omitting from the proxy that MultiPlan's 35%-revenue top customer is building an internal replacement; non-redeeming holders keep $10.04/sh in the deal.",
+            "effect": "Converts the $25,000 promote into nine-figure equity while post-closing shares drop roughly 50%.",
+            "source_refs": [
+              "multiplan-chancery-2022"
+            ]
+          },
+          {
+            "id": "chancery-applies-entire-fairness-and-rejects-corwin",
+            "actor": "Delaware Court of Chancery (VC Will)",
+            "clause_gate": "Direct Redemption-Impairment Entire Fairness Rule (268 A.3d 784)",
+            "move": "Holds redeeming arbitrageurs' empty votes cannot cleanse the conflict under Corwin and subjects sponsor and directors to entire fairness.",
+            "effect": "Produces $33.75M MultiPlan settlement and reshapes de-SPAC litigation nationwide.",
+            "source_refs": [
+              "multiplan-chancery-2022"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Payoff on $5.00/Share Value-Destroying De-SPAC vs. $10.04 Liquidation",
+          "before_label": "24-Month Trust Liquidation ($10.04)",
+          "after_label": "Closed $5.00/Sh De-SPAC Merger",
+          "closed_label": "Redemption Ratchet + $12.50 Earnout (L2/L3)",
+          "rows": [
+            {
+              "label": "Non-Redeeming Public Class A Stockholder",
+              "before_text": "$10.04 cash/share returned from trust",
+              "after_text": "~$5.00/share (~50% capital loss)",
+              "closed_text": "Protected by cash floor, candor & earnout lock",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 45,
+              "closed_weight": 85
+            },
+            {
+              "label": "SPAC Sponsor ($25K Promote) & Redeeming Arb",
+              "before_text": "$0 sponsor promote · $0 warrant value",
+              "after_text": "$150M+ promote · Arb gets $10.04 + free warrants",
+              "closed_text": "Promote unvested until stock clears $12.50+",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 100,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "In re MultiPlan Corp. S'holders Litig., 268 A.3d 784 (Del. Ch. Jan. 3, 2022).",
+          "source_refs": [
+            "multiplan-chancery-2022"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "month",
+        "value": "2020-02"
+      },
+      "effective_date": {
+        "precision": "month",
+        "value": "2020-02"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2020-10"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2020-11"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2021-03"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2022-01-03"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Established entire-fairness fiduciary baseline across Delaware de-SPAC mergers (and Cayman SPAC challenges) plus 2024 SEC SPAC Subpart 1600 rules"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2020-10"
+          },
+          "description": "Churchill Capital Corp. III closed its $11B de-SPAC merger with MultiPlan under a proxy omitting primary customer UnitedHealth's planned departure, converting the sponsor's $25,000 promote into $300M+ paper equity.",
+          "source_refs": [
+            "multiplan-chancery-2022"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-01-03"
+          },
+          "description": "In In re MultiPlan Corp. Stockholders Litigation (268 A.3d 784), Vice Chancellor Will held de-SPAC redemption-impairment claims are direct and governed by entire fairness due to the 20% promote liquidation cliff and empty-vote structure.",
+          "source_refs": [
+            "multiplan-chancery-2022"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Non-redeeming retail and public SPAC Class A stockholders leaving $10.00/share cash in trust to own the merged company",
+      "moving_party": "SPAC sponsor holding a $25,000 20% Class B promote (paired with redeeming IPO arbitrageurs voting 'Yes' to keep free warrants)",
+      "protection_summary": "Corporate mergers approved by directors and a majority stockholder vote normally enjoy business-judgment deference because fiduciaries and voters share pro-rata equity incentives.",
+      "protection_basis": "Delaware fiduciary duty of loyalty/candor and Corwin stockholder-ratification prerequisites.",
+      "holder_exposure": "Because redeeming IPO funds vote 'Yes' while taking their $10.00 cash back (to keep free warrants alive) and the sponsor's $25,000 promote wins nine figures on a bad deal vs. $0 in liquidation, both the board and the stockholder vote are structurally misaligned against non-redeeming holders.",
+      "mover_optionality": "Pay directors in Class B founder shares, secure 'Yes' votes from redeeming IPO arbitrage funds who exit risk-free at $10.00, and close the de-SPAC before the 24-month cliff, subject to entire-fairness damages if material target risks are omitted.",
+      "who": {
+        "value": "coalition",
+        "detail": "SPAC sponsor, founder-share-compensated directors, and redeeming warrant-retaining IPO voters.",
+        "source_refs": [
+          "multiplan-chancery-2022"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Standard SPAC charters allow 90%+ redemptions while counting redeeming shares' 'Yes' ballots toward merger approval.",
+        "source_refs": [
+          "multiplan-chancery-2022"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Combines $25,000 Class B 20% promote 24-month forfeiture cliff with decoupled Class A redemption + warrant retention.",
+        "source_refs": [
+          "multiplan-chancery-2022"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "De-SPAC Form S-4 / DEFM14A Proxy & Redemption Election Notice.",
+        "source_refs": [
+          "multiplan-chancery-2022"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Delaware Court of Chancery strips business-judgment and Corwin defenses, applying entire fairness (268 A.3d 784; $33.75M settlement).",
+        "source_refs": [
+          "multiplan-chancery-2022"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Hollows out the de-SPAC stockholder vote with empty redeeming 'Yes' ballots and dilutes non-redeeming holders via a zero-cost 20% promote.",
+        "source_refs": [
+          "multiplan-chancery-2022"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under In re MultiPlan Corp. Stockholders Litigation (268 A.3d 784 (Del. Ch. 2022)), decoupling a SPAC's $10.00 cash redemption right from merger 'Yes' votes while giving the sponsor a $25,000 20% promote worth $0 upon liquidation creates a structural conflict triggering entire-fairness scrutiny over any disclosure lapse impairing the redemption choice."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "multiplan-chancery-2022",
+      "locator": "268 A.3d at 810-816 (Analyzing Sponsor Promote Cliff & Decoupled Empty-Vote Structure)",
+      "text": "Because the Sponsor's founder shares would become worthless upon liquidation while retaining substantial value even in a value-decreasing merger for Class A stockholders paying $10.04 in foregone redemption cash, the Sponsor and founder-share-compensated directors faced a unique competing benefit triggering entire fairness review when misleading disclosures impaired stockholders' redemption decision.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "SPAC defendants argued the 20% founder promote was openly disclosed in the IPO S-1 and that an overwhelming majority of Class A stockholders voted 'Yes' to approve the MultiPlan merger, invoking Corwin cleansing.",
+    "strongest_counterargument": "Stockholders who redeem their shares for $10.04 cash while voting 'Yes' solely to keep free warrants alive suffer zero downside if the merged company collapses to $2, making a redeeming 'Yes' vote a textbook empty vote incapable of ratifying fiduciary conduct for non-redeeming investors.",
+    "response": "Chancery denied dismissal across the board (leading to a $33.75M cash settlement in MultiPlan, rapid migration of new SPACs to the Cayman Islands, and 2024 SEC Subpart 1600 rules stripping PSLRA forward-looking projection safe harbors from de-SPACs).",
+    "outcome": "rejected",
+    "source_refs": [
+      "multiplan-chancery-2022"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Delaware corporate fiduciary law (Del. Ch. Jan. 3, 2022; followed in Delman v. GigAcquisitions3, 288 A.3d 692 (Del. Ch. 2023); SEC SPAC Final Rules Jan. 2024).",
+    "reviewed_sources": [
+      {
+        "id": "multiplan-chancery-2022",
+        "kind": "opinion",
+        "title": "In re MultiPlan Corp. Stockholders Litigation",
+        "publisher": "Court of Chancery of the State of Delaware",
+        "citation": "268 A.3d 784, C.A. No. 2021-0300-LWW (Del. Ch. Jan. 3, 2022)",
+        "pin_cite": "Applying Entire Fairness Review to De-SPAC Redemption Impairment Driven by 20% Sponsor Promote Cliff and Decoupled Empty Voting",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=328120",
+        "retrieved_date": "2026-12-28",
+        "version": "Memorandum Opinion (Jan. 3, 2022)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Vice Chancellor Will emphasized entire fairness was triggered specifically where conflicted fiduciaries impaired public stockholders' informed exercise of their $10.04 redemption right."
+    ]
+  },
+  "detection_prompt": "In SPAC charters and de-SPAC merger agreements, check (1) whether directors are compensated in cash rather than contingent Class B founder shares, (2) whether sponsor promote shares forfeit/earnout proportionally with >50% redemptions and post-closing share prices ($12-$15 hurdles), and (3) whether minimum unredeemed trust cash is distinguished from sponsor PIPE backstops.",
+  "related_advisories": [
+    "LVE-2026-0060",
+    "LVE-2026-0054",
+    "LVE-2026-0095"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

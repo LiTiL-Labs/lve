@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0100",
+  "revision": 1,
+  "pin": "LVE-2026-0100@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0100",
+  "json_url": "https://lve.litil.ai/LVE-2026-0100.json",
+  "legacy_aliases": [],
+  "title": "The Monetized Installment-Sale 30-Year Cash-Out vs. IRC § 453A Pledge Rule",
+  "historical_tag": "(IRC § 453A(d) & Prop. Treas. Reg. § 1.6011-13 Listed Transaction, 2023)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1041@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "United States Internal Revenue Code §§ 453, 453A(c)-(d) & 6011",
+  "affected_instrument": "30-Year Interest-Only Intermediary Installment Note (§ 453) Paired With 93%-to-95% Non-Recourse Third-Party Monetization Loan (Dissected in IRS CCA 202118016 & 88 FR 51756)",
+  "proposition": "Under IRC § 453A(d), directly pledging an installment note over $150,000 as collateral for a bank loan immediately triggers 100% capital-gains tax as constructive cash payment; extrapolating from a two-page 2012 IRS farmland memo (FAA 20123401F, exempted under § 453A(b)(3)(B)'s farm carve-out), promoters marketed 'Monetized Installment Sales' where a business seller inserts a dealer 'intermediary' who takes the real buyer's 100% cash, hands the seller an unsecured 30-year installment note, and arranges an 'unsecured' 95% cash loan to the seller funded through an escrow mirroring the intermediary's cash, a sham conduit dismantled by IRS Chief Counsel Advice 202118016 and targeted as a Listed Transaction in Prop. Treas. Reg. § 1.6011-13 (88 FR 51756).",
+  "mechanics": [
+    "IRC § 453 taxes installment sales only as principal payments arrive, subject to two major Congress-enacted anti-deferral locks in IRC § 453A (for sales >$150,000): (1) § 453A(c) charges annual interest to the IRS on deferred tax liabilities once aggregate year-end installment notes exceed $5,000,000 per taxpayer, and (2) § 453A(d) ('Pledges, etc., of installment obligations') treats the net proceeds of any loan directly secured by an installment note as an immediate taxable cash payment, with an express statutory carve-out in § 453A(b)(3)(B) exempting farm property from § 453A.",
+    "Misreading a 2012 IRS Field Attorney Advice involving farm property (where § 453A(d)'s pledge rule was statutorily inapplicable), promoters pitched 'Monetized Installment Sales' to non-farm business, real-estate, and dental/medical practice sellers wanting 100% cash from an all-cash buyer with 30-year tax deferral: the seller transfers the asset to a promoter 'Intermediary,' who immediately resells it for 100% cash to the real Buyer; the Intermediary gives the Seller a 30-year balloon installment note, deposits the Buyer's cash into a third-party lender/escrow conduit, and the third-party lender wires 93% to 95% of the price to the Seller as a 'non-recourse, unsecured loan' whose interest payments auto-net against the Intermediary's note interest for 30 years.",
+    "In Chief Counsel Advice CCA 202118016 (May 7, 2021) and Proposed Regulations REG-109348-22 (88 FR 51756, Aug. 4, 2023, proposing Prop. Treas. Reg. § 1.6011-13 designating Monetized Installment Sales as Listed Transactions alongside the IRS 'Dirty Dozen' enforcement sweep), Treasury and the IRS exposed every failure point: the promoter Intermediary is a mere conduit lacking genuine resale equity risk (Wrenn v. Commissioner, 67 T.C. 576), escrow-backed cash arrangements violate § 453(f)(4)/§ 453A(d) indirect-security rules, and non-farm sellers face immediate 100% gain recognition plus 20%-to-40% accuracy/reportable-transaction penalties."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Disallowed under IRS Chief Counsel Advice CCA 202118016 and targeted as a Listed Transaction under Prop. Treas. Reg. § 1.6011-13 (88 FR 51756, Aug. 4, 2023) enforcing IRC §§ 453(f)(4) and 453A(d).",
+      "source_refs": [
+        "treas-mis-88fr51756",
+        "usc-26-453a"
+      ]
+    },
+    "paths": [
+      {
+        "id": "monetized-installment-sale-453a-collapse",
+        "mode": "contract",
+        "class_pin": "LVC-1041@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "30-year intermediary note + 95% escrow-funded cash loan collapses into immediate Day-1 taxable gain",
+        "premise": "On a $20M all-cash business sale, the seller inserts a promoter Intermediary who collects the buyer's $20M cash, issues a 30-year installment note, and routes $19M back to the seller on Day 1 via a 'non-recourse unsecured' lender escrow.",
+        "source_refs": [
+          "usc-26-453a",
+          "treas-mis-88fr51756"
+        ],
+        "record_outcome": "IRS disregards the Intermediary conduit and treats the cash-backed loan as immediate Year-1 payment under §§ 453/453A(d), designating the scheme a Listed Transaction (88 FR 51756).",
+        "steps": [
+          {
+            "id": "interpose-promoter-intermediary-on-all-cash-sale",
+            "actor": "Seller & Promoter Intermediary",
+            "clause_gate": "Back-to-Back Deed Assignment + 30-Yr Balloon Note",
+            "move": "Assigns the asset to a promoter Intermediary minutes before closing with the real cash Buyer in exchange for a 30-year interest-only installment note.",
+            "effect": "Attempts to disguise a 100% cash Buyer payoff as an unpaid § 453 installment receivable.",
+            "source_refs": [
+              "treas-mis-88fr51756"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 enforces IRC §§ 453(f)(4) and 453A(d)(4) ('any underlying arrangements') and Form 8886 Listed-Transaction reporting to treat contemporaneous monetization loans and cash escrows as Day-1 cash payment."
+            }
+          },
+          {
+            "id": "wire-95pct-day1-cash-via-matching-lender-escrow",
+            "actor": "Intermediary & Captive Monetization Lender",
+            "clause_gate": "Escrow-Backed 'Unsecured' Loan Netting",
+            "move": "Deposits Buyer's $20M cash into an account backing a third-party lender that wires $19M (95%, net of 5% promoter fee) to Seller with auto-netting 30-year interest.",
+            "effect": "Puts 95% unrestricted cash in Seller's pocket on Day 1 while reporting $0 Year-1 capital gain.",
+            "source_refs": [
+              "treas-mis-88fr51756",
+              "usc-26-453a"
+            ]
+          },
+          {
+            "id": "irs-collapses-conduit-and-imposes-listed-penalties",
+            "actor": "IRS & Treasury (CCA 202118016 / 88 FR 51756)",
+            "clause_gate": "Conduit Step-Transaction + § 453A(d) + Prop. Reg. § 1.6011-13",
+            "move": "Pierces the zero-risk Intermediary, taxes 100% of the $20M sale in Year 1, and triggers Listed-Transaction disclosure and accuracy penalties.",
+            "effect": "Seller owes full Year-1 capital-gains tax plus penalties after losing 5% to promoter fees.",
+            "source_refs": [
+              "treas-mis-88fr51756",
+              "usc-26-453a"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Year-1 Tax & Net Cash Outcome on $20M All-Cash Business Sale",
+          "before_label": "Clean All-Cash Closing",
+          "after_label": "Promoted Monetized Installment",
+          "closed_label": "Bona Fide <=$5M Unmonetized Buyer Note",
+          "rows": [
+            {
+              "label": "Treasury Year-1 Tax Collection / Audit Outcome",
+              "before_text": "$4.76M tax paid cleanly in Year 1",
+              "after_text": "$0 reported; $4.76M + penalties on audit",
+              "closed_text": "True pro-rata tax paid only as Buyer pays cash",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 95
+            },
+            {
+              "label": "Seller Net After-Tax & Penalty Position",
+              "before_text": "$15.24M clean net cash with zero audit risk",
+              "after_text": "Loses $1M promoter fee + owes full tax & penalties",
+              "closed_text": "Valid § 453 deferral on unpledged seller note",
+              "polarity": "mover-gain",
+              "before_weight": 75,
+              "after_weight": 0,
+              "closed_weight": 85
+            }
+          ],
+          "footnote": "26 U.S.C. § 453A(d); Prop. Treas. Reg. § 1.6011-13, 88 FR 51756 (Aug. 4, 2023).",
+          "source_refs": [
+            "usc-26-453a",
+            "treas-mis-88fr51756"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1987-12-22"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "1988-11-10"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2013"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2021-05-07"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2021"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2023-08-04"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2023-08-04"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "1987-12-22"
+          },
+          "description": "Congress enacted IRC § 453A(c) ($5M deferred-tax interest charge) and § 453A(d) (pledge-as-payment rule, exempting only farm property under § 453A(b)(3)(B)).",
+          "source_refs": [
+            "usc-26-453a"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-08-04"
+          },
+          "description": "Treasury and the IRS published Prop. Treas. Reg. § 1.6011-13 (88 FR 51756, REG-109348-22) identifying Monetized Installment Sale transactions and substantially similar intermediary-loan structures as Listed Transactions.",
+          "source_refs": [
+            "treas-mis-88fr51756",
+            "usc-26-453a"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Federal Treasury under IRC § 453A(d) (and M&A sellers pitched promoted 30-year monetization loans carrying 40% IRS penalty exposure)",
+      "moving_party": "Tax promoter interposing a cash-conduit 'Intermediary' and matching 95% escrow-funded 'unsecured' loan to dodge § 453A(d)",
+      "protection_summary": "A seller who walks away from an all-cash closing with 95% unrestricted cash in hand on Day 1 must pay current capital-gains tax rather than deferring tax for 30 years.",
+      "protection_basis": "26 U.S.C. §§ 453(f)(3)-(4), 453A(d) pledge-as-payment rule, and economic-substance / step-transaction doctrines.",
+      "holder_exposure": "Sellers lured by misquoted farm-exception memos (FAA 20123401F) into paying 5%-to-7% promoter fees end up owing 100% Day-1 capital-gains tax, statutory interest, and Listed-Transaction/economic-substance penalties (while legitimate <$5M direct buyer installment notes without monetization loans remain completely legal).",
+      "mover_optionality": "Legitimate M&A sellers wanting partial deferral take a bona fide direct buyer installment note <=$5M per taxpayer ($10M across married spouses) with zero monetization loan or cash escrow, avoiding both § 453A(c) interest and § 453A(d) pledge acceleration.",
+      "who": {
+        "value": "coalition",
+        "detail": "Seller, promoter Intermediary conduit, and captive third-party monetization lender.",
+        "source_refs": [
+          "treas-mis-88fr51756"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Claimed exemption depended on avoiding a formal UCC security lien on the note while routing cash through a third-party lender escrow.",
+        "source_refs": [
+          "treas-mis-88fr51756",
+          "usc-26-453a"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Misapplied § 453A(b)(3)(B) farm-property exception to non-farm sales by hiding direct note pledges behind an intermediary escrow.",
+        "source_refs": [
+          "treas-mis-88fr51756",
+          "usc-26-453a"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Subject to Form 8886 Reportable/Listed Transaction disclosure mandates upon finalization of Prop. Treas. Reg. § 1.6011-13.",
+        "source_refs": [
+          "treas-mis-88fr51756"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Collapsed by IRS under § 453A(d), § 453(f)(4), Wrenn conduit precedent, and 88 FR 51756 Listed Transaction rules.",
+        "source_refs": [
+          "treas-mis-88fr51756",
+          "usc-26-453a"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Attempted 30-year deferral fails on audit, triggering 100% Year-1 tax + forfeited 6% promoter cut + IRS penalties.",
+        "source_refs": [
+          "treas-mis-88fr51756"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under IRC § 453A(d) and Prop. Treas. Reg. § 1.6011-13 (88 FR 51756), routing an all-cash business sale through a promoter 'intermediary' to pair a 30-year installment note with a 95% cash monetization loan fails as a conduit sham and triggers immediate Day-1 capital-gains tax plus Listed-Transaction scrutiny."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "usc-26-453a",
+      "locator": "26 U.S.C. § 453A(d)(1) & (d)(4) ('Pledges, Etc., of Installment Obligations Treated as Payments')",
+      "text": "For purposes of section 453, if any indebtedness (hereinafter in this subsection referred to as 'secured indebtedness') is secured by an installment obligation to which this section applies, the net proceeds of the secured indebtedness shall be treated as a payment received on such installment obligation... For purposes of this subsection indebtedness is secured by an installment obligation to the extent that payment of principal or interest on such indebtedness is directly secured (under the terms of the indebtedness or any underlying arrangements) by any interest in such installment obligation.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "net proceeds of the secured indebtedness shall be treated as a payment received",
+        "or any underlying arrangements"
+      ],
+      "highlight_role": "patch"
+    }
+  ],
+  "interpretation": {
+    "position": "Promoters claimed that because the Seller's 95% cash loan did not grant a formal UCC-1 lien over the 30-year Intermediary note (relying instead on back-to-back escrow cash deposits by the Intermediary), § 453A(d)'s word 'directly secured' never fired.",
+    "strongest_counterargument": "Section 453A(d)(4) explicitly reaches 'any underlying arrangements,' Treas. Reg. § 15a.453-1(b)(3)(iii) treats cash-escrow-backed obligations as immediate payment in Year 1, and an Intermediary who flips the asset simultaneously to an already-waiting cash buyer is disregarded under Court Holding and Wrenn.",
+    "response": "CCA 202118016 and 88 FR 51756 closed the door emphatically, classifying Monetized Installment Sales among abusive Listed Transactions.",
+    "outcome": "rejected",
+    "source_refs": [
+      "treas-mis-88fr51756",
+      "usc-26-453a"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "United States Federal Income Tax Law (26 U.S.C. §§ 453, 453A; IRS CCA 202118016; 88 FR 51756, Aug. 4, 2023).",
+    "reviewed_sources": [
+      {
+        "id": "usc-26-453a",
+        "kind": "statute",
+        "title": "Internal Revenue Code § 453A (Special Rules for Nondealers: $5M Interest Charge & Pledge-as-Payment Rule)",
+        "publisher": "United States Code",
+        "citation": "26 U.S.C. § 453A(b)(3)(B), (c) & (d)",
+        "pin_cite": "Treating Net Proceeds of Any Loan Secured by an Installment Obligation as Immediate Constructive Payment Received",
+        "url": "https://www.law.cornell.edu/uscode/text/26/453A",
+        "retrieved_date": "2026-12-28",
+        "version": "26 U.S.C. § 453A",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "treas-mis-88fr51756",
+        "kind": "regulation",
+        "title": "Identification of Monetized Installment Sale Transactions as Listed Transactions (REG-109348-22)",
+        "publisher": "Department of the Treasury / Internal Revenue Service",
+        "citation": "88 FR 51756, Prop. Treas. Reg. § 1.6011-13 (Aug. 4, 2023)",
+        "pin_cite": "Designating Intermediary-Routed Monetized Installment Sales and Cash-Escrow Backed Loans as Listed Tax-Avoidance Transactions",
+        "url": "https://www.federalregister.gov/documents/2023/08/04/2023-16650/identification-of-monetized-installment-sale-transactions-as-listed-transactions",
+        "retrieved_date": "2026-12-28",
+        "version": "88 FR 51756 (Aug. 4, 2023)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Bona fide direct buyer-to-seller installment notes lacking any cash escrow, third-party guarantee backed by cash equivalents, or monetization loan remain fully valid under IRC § 453 (subject to § 453A(c) interest above $5M)."
+    ]
+  },
+  "detection_prompt": "In M&A sale closings where a seller asks to assign the Purchase Agreement at the eleventh hour to an 'Installment Intermediary' or 'Deferred Sales Trust' coupled with a contemporaneous 90%-to-95% third-party loan, flag immediate Listed-Transaction Form 8886 and § 453A(d) exposure for all deal participants and material advisors.",
+  "related_advisories": [
+    "LVE-2026-0098",
+    "LVE-2026-0099",
+    "LVE-2026-0072"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

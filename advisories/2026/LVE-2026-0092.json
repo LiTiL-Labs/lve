@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0092",
+  "revision": 1,
+  "pin": "LVE-2026-0092@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0092",
+  "json_url": "https://lve.litil.ai/LVE-2026-0092.json",
+  "legacy_aliases": [],
+  "title": "The Post-Sale 'Single-Use' & Foreign-Sale Patent Exhaustion Wipeout",
+  "historical_tag": "(Impression Products v. Lexmark, U.S. 2017)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "United States Patent Act (35 U.S.C. § 271(a))",
+  "affected_instrument": "Lexmark 'Return Program' Toner Cartridge Shrinkwrap Patent Restriction ('Single-Use Only: Not Licensed for Resale or Refill') & Overseas Tiered-Pricing Sales",
+  "proposition": "For twenty-five years under Federal Circuit precedent (Mallinckrodt, 1992; Jazz Photo, 2001), hardware, medical-device, and pharma manufacturers used printed 'single-use only' patent labels and foreign geographic boundaries to bring 35 U.S.C. § 271 patent-infringement suits against third-party refillers and gray-market parallel importers; in Impression Products, Inc. v. Lexmark International, Inc. (581 U.S. 360), the U.S. Supreme Court overturned both rules (8-0 on domestic labels, 7-1 on worldwide sales), holding that the moment a patentee sells an item anywhere on Earth, 100% of its U.S. patent rights in that physical item vanish forever regardless of express written restrictions.",
+  "mechanics": [
+    "Lexmark sold laser-printer toner cartridges under two pricing tiers: full-price 'Regular' cartridges and 20%-discounted 'Return Program' cartridges carrying an explicit box contract and microchip agreeing to use the cartridge only once and return it solely to Lexmark; Lexmark also sold cartridges abroad at lower foreign prices.",
+    "Third-party remanufacturer Impression Products bought empty Return Program shells and empty foreign-sold shells from collectors (who were not themselves signatories or who breached the single-use restriction), replaced the microchips, refilled them with toner, and imported/sold them in the United States. Relying on en banc Federal Circuit precedent upholding express post-sale patent restrictions and excluding foreign sales from U.S. patent exhaustion, Lexmark sued Impression Products for patent infringement under 35 U.S.C. § 271.",
+    "On May 30, 2017 (581 U.S. 360), Chief Justice Roberts reversed the Federal Circuit across the board: grounded in the 300-year common-law rule against restraints on the alienation of chattels, an authorized sale transfers the physical item outside the patent monopoly entirely (8-0), even if the sale occurs in a foreign country at a fraction of the U.S. price (7-1 over Justice Ginsburg's dissent), leaving manufacturers solely with breach-of-contract claims against the original first buyer (worth pennies) and zero patent-infringement remedies against downstream resellers or importers."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "lexmark-worldwide-patent-exhaustion",
+        "mode": "contract",
+        "class_pin": "LVC-1039@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Authorized discounted or foreign sale extinguishes 100% of U.S. patent claims against downstream refillers",
+        "premise": "Lexmark sells 20%-off cartridges labeled 'Single-Use Only' and sells cheaper cartridges abroad; Impression Products buys empty shells from third-party collectors, refills them, and imports/sells them in the U.S.",
+        "source_refs": [
+          "lexmark-scotus-2017",
+          "usc-35-271"
+        ],
+        "record_outcome": "U.S. Supreme Court dismissed Lexmark's patent claims (8-0 domestic, 7-1 foreign, 581 U.S. 360), holding all U.S. patent rights exhausted at first sale.",
+        "steps": [
+          {
+            "id": "sell-units-with-single-use-or-foreign-label",
+            "actor": "Patent-Holding Hardware Manufacturer",
+            "clause_gate": "Title-Passing Sale + 'Single-Use' Shrinkwrap Notice",
+            "move": "Transfers title to physical units at discounted single-use or foreign prices while printing express post-sale patent restrictions on the box.",
+            "effect": "Unknowingly triggers irreversible worldwide U.S. patent exhaustion at the moment title passes.",
+            "source_refs": [
+              "lexmark-scotus-2017"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 clickwrap checkboxes bind only the immediate first buyer in contract, giving zero patent or contract claim against non-signatory downstream collectors.",
+                "L2": "L2 addresses network open-source software hosting rather than physical patent chattels."
+              },
+              "how_stopped": "L3 replaces title-passing sales with bona fide retained-title chattel service leases (or licenses an independent manufacturer with strict scope-of-sale limits before any authorized sale occurs)."
+            }
+          },
+          {
+            "id": "collect-refill-and-import-into-us",
+            "actor": "Downstream Remanufacturer / Parallel Importer",
+            "clause_gate": "Secondary Acquisition Outside Contractual Privity",
+            "move": "Buys spent domestic and foreign shells from third-party collectors, swaps microchips, refills toner, and sells in the U.S.",
+            "effect": "Undercuts U.S. OEM list pricing without signing any contract with the manufacturer.",
+            "source_refs": [
+              "lexmark-scotus-2017"
+            ]
+          },
+          {
+            "id": "scotus-bars-35-usc-271-infringement",
+            "actor": "U.S. Supreme Court (8-0 / 7-1)",
+            "clause_gate": "Worldwide Patent Exhaustion Rule (581 U.S. 360)",
+            "move": "Overrules Mallinckrodt and Jazz Photo, holding post-sale labels and foreign locations cannot preserve § 271 patent monopolies after a sale.",
+            "effect": "Eliminates injunctive and treble-damage patent suits against secondary resellers and parallel importers.",
+            "source_refs": [
+              "lexmark-scotus-2017",
+              "usc-35-271"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "OEM Patent-Infringement Remedy Against Secondary Refillers & Importers",
+          "before_label": "Pre-2017 Federal Circuit Rule",
+          "after_label": "Post-Lexmark Title-Passing Sale",
+          "closed_label": "Bona Fide Retained-Title Lease (L3)",
+          "rows": [
+            {
+              "label": "35 U.S.C. § 271 Patent Remedy Against Reseller",
+              "before_text": "Full patent injunction & damages enforced",
+              "after_text": "0% (exhausted worldwide upon first sale)",
+              "closed_text": "Preserved only where title never passes",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 75
+            },
+            {
+              "label": "Refiller & Parallel-Importer Arbitrage Freedom",
+              "before_text": "Blocked by box labels & border patent suits",
+              "after_text": "100% immune from U.S. patent infringement",
+              "closed_text": "Constrained on leased retained-title fleets",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "Impression Products, Inc. v. Lexmark Int'l, Inc., 581 U.S. 360 (May 30, 2017).",
+          "source_refs": [
+            "lexmark-scotus-2017"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "1997"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "1997"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2010"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2016-02-12"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2010"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2017-05-30"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Permanent Supreme Court patent-exhaustion doctrine; manufacturers shifted to retained-title chattel leases and DMCA/software-subscription locks"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2016-02-12"
+          },
+          "description": "An en banc Federal Circuit (816 F.3d 721) reaffirmed Mallinckrodt and Jazz Photo, allowing patentees to enforce single-use box labels and block foreign gray-market imports via patent suits.",
+          "source_refs": [
+            "lexmark-scotus-2017"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-05-30"
+          },
+          "description": "In Impression Products, Inc. v. Lexmark International, Inc. (581 U.S. 360), the U.S. Supreme Court reversed (8-0 domestic, 7-1 international), holding any authorized sale anywhere on Earth exhausts all U.S. patent rights in that item.",
+          "source_refs": [
+            "lexmark-scotus-2017",
+            "usc-35-271"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Patent-holding hardware, medical-device, or pharmaceutical manufacturer using tiered 'single-use' or foreign pricing",
+      "moving_party": "Third-party remanufacturer or parallel gray-market importer acquiring sold units downstream and reselling in the U.S.",
+      "protection_summary": "Express written 'single-use only' conditions and territorial U.S. patent boundaries were relied upon for 25 years under Federal Circuit precedent to block downstream refilling and foreign gray-market arbitrage.",
+      "protection_basis": "35 U.S.C. § 271(a) right to exclude making, using, selling, or importing patented inventions.",
+      "holder_exposure": "Once title to a physical unit passes anywhere in the world, even under an explicit 'single-use, no-import' discount contract, 35 U.S.C. § 271 patent enforcement against downstream collectors, refillers, and U.S. importers drops to zero.",
+      "mover_optionality": "Acquire discounted 'single-use' shells or low-priced overseas inventory from secondary collectors free of privity with the manufacturer, refurbish (short of reconstructing a new article), and resell in the U.S. immune from patent-infringement injunctions.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Downstream reseller/importer buys previously sold physical units on the secondary market.",
+        "source_refs": [
+          "lexmark-scotus-2017"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Requires only that the initial first sale anywhere in the world was authorized by the patentee (or a licensee acting within license scope).",
+        "source_refs": [
+          "lexmark-scotus-2017"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Common-law patent exhaustion embedded in the Patent Act overrides express written post-sale patent conditions.",
+        "source_refs": [
+          "lexmark-scotus-2017",
+          "usc-35-271"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Operates by law even when the downstream reseller has full actual knowledge of the 'single-use' box restriction.",
+        "source_refs": [
+          "lexmark-scotus-2017"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Supreme Court barred all 35 U.S.C. § 271 patent claims on sold items; only in personam contract claims against the original first buyer survive.",
+        "source_refs": [
+          "lexmark-scotus-2017"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Eliminates patent-infringement remedies against secondary remanufacturers and international parallel-import arbitrageurs.",
+        "source_refs": [
+          "lexmark-scotus-2017"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under Impression Products v. Lexmark (581 U.S. 360 (2017)), an authorized sale of a patented product anywhere in the world permanently exhausts all U.S. patent rights in that item regardless of express 'single-use' or 'no-export' box restrictions, leaving the manufacturer zero patent remedies against downstream refillers or parallel importers."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "lexmark-scotus-2017",
+      "locator": "581 U.S. at 370-379 (Chief Justice Roberts Holding All Authorized Domestic and Foreign Sales Exhaust Patent Rights)",
+      "text": "A patentee's decision to sell a product exhausts all of its patent rights in that item, regardless of any restrictions the patentee purports to impose or the location of the sale... An authorized sale outside the United States, just as one within the United States, exhausts all rights under the Patent Act.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "exhausts all of its patent rights in that item, regardless of any restrictions",
+        "An authorized sale outside the United States"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Once a patentee chooses to sell a physical chattel rather than retaining title, the Patent Act's monopoly purpose is fulfilled; allowing post-sale patent suits to follow goods through commerce would clog ordinary retail and secondary markets with hidden equitable servitudes on chattels.",
+    "strongest_counterargument": "Justice Ginsburg dissented on international exhaustion, noting U.S. patents are strictly territorial and foreign price controls (especially on life-saving medicines in developing nations) make U.S. exhaustion on foreign sales a deterrent to discounted overseas access.",
+    "response": "The 7-1 majority equated international patent exhaustion with Kirtsaeng v. John Wiley & Sons (2013) international copyright first-sale exhaustion, forcing hardware and med-tech companies to pivot from title-passing 'single-use sales' to genuine retained-title equipment leases or licensed-manufacture boundaries.",
+    "outcome": "upheld",
+    "source_refs": [
+      "lexmark-scotus-2017",
+      "usc-35-271"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "United States Patent Law (581 U.S. 360, May 30, 2017; overruling Mallinckrodt, Inc. v. Medipart, Inc., 976 F.2d 700, and Jazz Photo Corp. v. ITC, 264 F.3d 1094).",
+    "reviewed_sources": [
+      {
+        "id": "lexmark-scotus-2017",
+        "kind": "opinion",
+        "title": "Impression Products, Inc. v. Lexmark International, Inc.",
+        "publisher": "Supreme Court of the United States",
+        "citation": "581 U.S. 360, 137 S. Ct. 1523 (May 30, 2017)",
+        "pin_cite": "Reversing En Banc Federal Circuit and Holding Domestic Single-Use and Foreign Authorized Sales Exhaust All U.S. Patent Rights",
+        "url": "https://www.courtlistener.com/opinion/4395244/impression-products-inc-v-lexmark-intl-inc/",
+        "retrieved_date": "2026-12-28",
+        "version": "Opinion of the Court (May 30, 2017)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-35-271",
+        "kind": "statute",
+        "title": "35 U.S.C. § 271(a) (Infringement of Patent)",
+        "publisher": "United States Code",
+        "citation": "35 U.S.C. § 271(a)",
+        "pin_cite": "Statutory Exclusive Right to Make, Use, Offer to Sell, Sell, or Import Patented Inventions Prior to Exhaustion",
+        "url": "https://www.law.cornell.edu/uscode/text/35/271",
+        "retrieved_date": "2026-12-28",
+        "version": "Title 35 § 271",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Patent exhaustion permits permissible 'repair' and resale of the existing sold article, not full 'reconstruction' of a brand-new article after the original is spent, nor does it exhaust separate copyright licenses on non-owned software where title is genuinely retained."
+    ]
+  },
+  "detection_prompt": "Review hardware, medical-device, and international distribution contracts for reliance on 'single-use only' or 'for sale outside the U.S. only' box/invoice clauses intended to support 35 U.S.C. § 271 patent suits after title passes.",
+  "related_advisories": [
+    "LVE-2026-0093",
+    "LVE-2026-0090",
+    "LVE-2026-0074"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

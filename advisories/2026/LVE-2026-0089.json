@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0089",
+  "revision": 1,
+  "pin": "LVE-2026-0089@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0089",
+  "json_url": "https://lve.litil.ai/LVE-2026-0089.json",
+  "legacy_aliases": [],
+  "title": "The Chancery Forum Bylaw Catch-22 Extinguishing Federal Derivative § 14(a) Suits",
+  "historical_tag": "(Lee v. Fisher, 9th Cir. En Banc 2023 vs. Seafarers, 7th Cir. 2022)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1038@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Securities & Derivatives",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "Delaware (8 Del. C. § 115) / Securities Exchange Act §§ 14(a), 27(a) & 29(a)",
+  "affected_instrument": "The Gap, Inc. & Boeing Co. Corporate Bylaws ('Delaware Court of Chancery Shall Be the Sole and Exclusive Forum for Any Derivative Action Brought on Behalf of the Corporation')",
+  "proposition": "Exchange Act Section 27(a) (15 U.S.C. § 78aa) vests federal courts with exclusive jurisdiction over all federal proxy-fraud (§ 14(a)) suits, meaning the Delaware Court of Chancery legally cannot hear a § 14(a) claim; yet by adopting a board-enacted bylaw routing 'any derivative action' exclusively to Delaware Chancery, The Gap created a jurisdictional Catch-22 upheld 6-5 by the en banc Ninth Circuit in Lee v. Fisher (70 F.4th 1129), dismissing derivative § 14(a) suits from federal court while Chancery lacks power to hear them, effectively extinguishing derivative federal proxy claims altogether (in flat conflict with the Seventh Circuit's Boeing ruling in Seafarers, 23 F.4th 714).",
+  "mechanics": [
+    "Under 15 U.S.C. § 78aa(a) (Exchange Act § 27(a)), federal district courts hold exclusive subject-matter jurisdiction over all suits brought to enforce any duty under the Securities Exchange Act of 1934, including Section 14(a) proxy-misstatement claims; state courts, including the Delaware Court of Chancery, must dismiss any § 14(a) count for lack of subject-matter jurisdiction, while Exchange Act § 29(a) (15 U.S.C. § 78cc(a)) voids any provision waiving compliance with the Act.",
+    "Unilaterally without a shareholder vote, the boards of Boeing and The Gap adopted bylaws making the Delaware Court of Chancery the 'sole and exclusive forum for any derivative action or proceeding brought on behalf of the Corporation.' When stockholders filed federal derivative § 14(a) proxy suits, both companies moved to dismiss under forum non conveniens, knowing Chancery could never adjudicate the federal § 14(a) claim once refiled there.",
+    "In Seafarers Pension Plan v. Bradway (23 F.4th 714, Jan. 7, 2022), Judge Diane Wood and the Seventh Circuit struck down Boeing's bylaw application under both Exchange Act § 29(a) and DGCL § 115 (which authorizes internal-affairs forum bylaws 'consistent with applicable jurisdictional requirements'); sixteen months later, on June 1, 2023, an en banc Ninth Circuit split 6-5 the exact opposite way in Lee v. Fisher (70 F.4th 1129), enforcing Gap's bylaw to extinguish derivative § 14(a) claims completely because stockholders could still theoretically bring a direct (non-derivative) § 14(a) suit."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "lee-fisher-chancery-bylaw-14a-catch22",
+        "mode": "contract",
+        "class_pin": "LVC-1038@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Chancery-only derivative bylaw + exclusive federal § 27(a) jurisdiction leaves zero forum for § 14(a) suit",
+        "premise": "A board adopts a bylaw making Delaware Chancery the sole forum for 'any derivative action'; Congress in 15 U.S.C. § 78aa forbids state courts from hearing Exchange Act § 14(a) claims.",
+        "source_refs": [
+          "lee-fisher-9cir-2023",
+          "seafarers-7cir-2022",
+          "usc-15-78aa"
+        ],
+        "record_outcome": "Enforced 6-5 en banc by the Ninth Circuit in Lee v. Fisher (70 F.4th 1129), extinguishing the derivative § 14(a) claim (splitting with the Seventh Circuit in Seafarers, 23 F.4th 714).",
+        "steps": [
+          {
+            "id": "adopt-uncarved-chancery-derivative-bylaw",
+            "actor": "Corporate Board of Directors",
+            "clause_gate": "Unilateral Bylaw Amendment ('Any Derivative Action')",
+            "move": "Designates the Delaware Court of Chancery as sole forum for any derivative action without carving out exclusive-federal Exchange Act claims.",
+            "effect": "Sets up a collision with 15 U.S.C. § 78aa's grant of exclusive federal jurisdiction.",
+            "source_refs": [
+              "lee-fisher-9cir-2023"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 restricts the Chancery forum bylaw to claims within Chancery's subject-matter jurisdiction and designates the U.S. District Court for the District of Delaware for derivative Exchange Act claims."
+            }
+          },
+          {
+            "id": "move-to-dismiss-federal-derivative-14a-suit",
+            "actor": "Corporate Defendants in Ninth Circuit",
+            "clause_gate": "Forum Non Conveniens Motion Under Bylaw",
+            "move": "Moves to dismiss a stockholder's federal derivative § 14(a) proxy suit because it was not filed in Delaware Chancery.",
+            "effect": "Exploits the fact that if refiled in Chancery, Chancery must also dismiss under 15 U.S.C. § 78aa.",
+            "source_refs": [
+              "lee-fisher-9cir-2023",
+              "usc-15-78aa"
+            ]
+          },
+          {
+            "id": "extinguish-claim-in-9th-cir-split-with-7th",
+            "actor": "Ninth Circuit En Banc (6-5) vs. Seventh Circuit",
+            "clause_gate": "70 F.4th 1129 (Upheld) vs. 23 F.4th 714 (Struck Down)",
+            "move": "Ninth Circuit affirms dismissal 6-5, leaving zero forum for derivative § 14(a) claims across West Coast federal courts.",
+            "effect": "Creates a major geographic circuit split over board-eliminated federal derivative remedies.",
+            "source_refs": [
+              "lee-fisher-9cir-2023",
+              "seafarers-7cir-2022"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Stockholder Forum for Derivative Exchange Act § 14(a) Proxy Claims",
+          "before_label": "7th Cir. Rule (Seafarers, 23 F.4th 714)",
+          "after_label": "9th Cir. En Banc Rule (Lee, 70 F.4th 1129)",
+          "closed_label": "DGCL § 115 Federal-Court Fallback Rider (L1)",
+          "rows": [
+            {
+              "label": "Available Judicial Forum for Derivative § 14(a)",
+              "before_text": "Federal district court preserved (§ 29(a) / § 115)",
+              "after_text": "Zero forum (barred in federal & barred in Chancery)",
+              "closed_text": "Routed cleanly to D. Del. federal court",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 95
+            },
+            {
+              "label": "Board Immunity From Derivative § 14(a) Suits",
+              "before_text": "Must defend on merits in federal court",
+              "after_text": "100% dismissed pre-merits in 9th Circuit",
+              "closed_text": "Single-forum Delaware federal consolidation",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 100,
+              "closed_weight": 60
+            }
+          ],
+          "footnote": "Compare Lee v. Fisher, 70 F.4th 1129 (9th Cir. 2023) (en banc), with Seafarers Pension Plan v. Bradway, 23 F.4th 714 (7th Cir. 2022).",
+          "source_refs": [
+            "lee-fisher-9cir-2023",
+            "seafarers-7cir-2022"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2022-01-07"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2023-06-01"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Squarely entrenched circuit split between the Ninth Circuit en banc (70 F.4th 1129, enforcing the Catch-22) and the Seventh Circuit (23 F.4th 714, rejecting it)"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-01-07"
+          },
+          "description": "In Seafarers Pension Plan v. Bradway (23 F.4th 714), the Seventh Circuit reversed dismissal of a derivative § 14(a) suit against Boeing, holding a Chancery-only forum bylaw violates DGCL § 115 and Exchange Act § 29(a).",
+          "source_refs": [
+            "seafarers-7cir-2022",
+            "usc-15-78aa"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-06-01"
+          },
+          "description": "In Lee v. Fisher (70 F.4th 1129), the en banc Ninth Circuit split 6-5 to enforce The Gap's Chancery-only forum bylaw, dismissing derivative § 14(a) claims despite Chancery lacking jurisdiction to hear them.",
+          "source_refs": [
+            "lee-fisher-9cir-2023",
+            "usc-15-78aa"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public-company stockholders asserting derivative Exchange Act § 14(a) proxy-fraud claims under J.I. Case v. Borak",
+      "moving_party": "Board of directors adopting a unilateral Chancery-only derivative forum bylaw without an Exchange Act federal-court carve-out",
+      "protection_summary": "Under J.I. Case Co. v. Borak (377 U.S. 426) and Exchange Act §§ 27(a) and 29(a), stockholders have a non-waivable federal right to bring derivative § 14(a) proxy suits in federal court.",
+      "protection_basis": "15 U.S.C. §§ 78n(a), 78aa(a) (exclusive federal jurisdiction), 78cc(a) (anti-waiver), and 8 Del. C. § 115.",
+      "holder_exposure": "Across the entire Ninth Circuit (covering Silicon Valley and West Coast issuers), a board-enacted Chancery derivative bylaw dismisses federal derivative § 14(a) suits into a state court forbidden by Congress from hearing them, killing the claim completely.",
+      "mover_optionality": "Omit any federal-jurisdiction carve-out from the corporation's Chancery derivative-action bylaw and move to dismiss Ninth Circuit derivative § 14(a) complaints on forum non conveniens.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Adopted unilaterally by the board of directors under charter bylaw-amendment authority.",
+        "source_refs": [
+          "lee-fisher-9cir-2023"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Requires zero stockholder vote; enforced across all courts in the Ninth Circuit.",
+        "source_refs": [
+          "lee-fisher-9cir-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Interaction between Chancery-only 'any derivative action' bylaw and 15 U.S.C. § 78aa exclusive federal jurisdiction creates a zero-forum Catch-22.",
+        "source_refs": [
+          "lee-fisher-9cir-2023",
+          "usc-15-78aa"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Filed as Form 8-K / 10-K bylaw exhibit.",
+        "source_refs": [
+          "lee-fisher-9cir-2023"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Rejected in the Seventh Circuit (Seafarers, 23 F.4th 714) but upheld 6-5 en banc in the Ninth Circuit (Lee v. Fisher, 70 F.4th 1129).",
+        "source_refs": [
+          "lee-fisher-9cir-2023",
+          "seafarers-7cir-2022"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Leaves derivative Exchange Act § 14(a) claims with zero judicial forum anywhere in the United States.",
+        "source_refs": [
+          "lee-fisher-9cir-2023",
+          "seafarers-7cir-2022"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "In the Ninth Circuit under Lee v. Fisher (70 F.4th 1129 (9th Cir. 2023) (en banc)), an uncarved bylaw routing 'any derivative action' exclusively to the Delaware Court of Chancery legally extinguishes derivative Exchange Act § 14(a) proxy claims because federal courts dismiss under the bylaw while Chancery lacks jurisdiction under 15 U.S.C. § 78aa."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "lee-fisher-9cir-2023",
+      "locator": "70 F.4th at 1135 (Quoting The Gap, Inc. Exclusive Chancery Derivative Bylaw)",
+      "text": "Unless the Corporation consents in writing to the selection of an alternative forum, the Court of Chancery of the State of Delaware shall be the sole and exclusive forum for (i) any derivative action or proceeding brought on behalf of the Corporation...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Court of Chancery of the State of Delaware shall be the sole and exclusive forum",
+        "any derivative action"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "The 6-judge Ninth Circuit majority reasoned that Exchange Act § 29(a) bars waiving substantive duties (like truthful proxy statements, still enforceable via direct § 14(a) suits) rather than state-law derivative standing procedures, and read Salzberg to mean DGCL § 115 did not implicitly forbid non-internal-affairs forum bylaws.",
+    "strongest_counterargument": "Judge Sidney Thomas's 5-judge dissent (contrasting with Judge Sandra Ikuta's 6-judge majority) and Judge Diane Wood's Seventh Circuit opinion (Seafarers) pointed out that under J.I. Case Co. v. Borak (377 U.S. 426) derivative § 14(a) relief is a federal statutory right, and routing an exclusive-federal-jurisdiction suit to a state court powerless to hear it is a backdoor complete waiver violating both § 29(a) and DGCL § 115's 'consistent with applicable jurisdictional requirements' text.",
+    "response": "Until the U.S. Supreme Court or Delaware Supreme Court resolves the split, Ninth Circuit defendants can extinguish derivative § 14(a) claims via an uncarved Chancery bylaw, whereas DGCL § 115-compliant bylaws add an express D. Del. federal fallback.",
+    "outcome": "mixed",
+    "source_refs": [
+      "lee-fisher-9cir-2023",
+      "seafarers-7cir-2022",
+      "usc-15-78aa"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Federal Circuit Split (9th Cir. en banc 2023 vs. 7th Cir. 2022) over Delaware DGCL § 115 and Exchange Act §§ 14(a), 27(a), and 29(a).",
+    "reviewed_sources": [
+      {
+        "id": "lee-fisher-9cir-2023",
+        "kind": "opinion",
+        "title": "Lee v. Fisher (En Banc)",
+        "publisher": "U.S. Court of Appeals for the Ninth Circuit",
+        "citation": "70 F.4th 1129 (9th Cir. June 1, 2023) (en banc)",
+        "pin_cite": "6-5 En Banc Opinion Enforcing Chancery-Only Derivative Forum Bylaw to Dismiss Federal Derivative § 14(a) Action",
+        "url": "https://www.courtlistener.com/opinion/9403522/noelle-lee-v-robert-fisher/",
+        "retrieved_date": "2026-12-28",
+        "version": "En Banc Opinion (June 1, 2023)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "seafarers-7cir-2022",
+        "kind": "opinion",
+        "title": "Seafarers Pension Plan v. Bradway",
+        "publisher": "U.S. Court of Appeals for the Seventh Circuit",
+        "citation": "23 F.4th 714 (7th Cir. Jan. 7, 2022)",
+        "pin_cite": "Holding Chancery-Only Forum Bylaw Unenforceable Against Exclusive-Federal-Jurisdiction Derivative § 14(a) Claims Under DGCL § 115 & Exchange Act § 29(a)",
+        "url": "https://www.courtlistener.com/opinion/5449815/seafarers-pension-plan-v-robert-bradway/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Jan. 7, 2022)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-15-78aa",
+        "kind": "statute",
+        "title": "Securities Exchange Act of 1934 § 27(a) (15 U.S.C. § 78aa: Exclusive Federal Jurisdiction)",
+        "publisher": "United States Code",
+        "citation": "15 U.S.C. § 78aa(a)",
+        "pin_cite": "Vesting Exclusive Jurisdiction Over Exchange Act Suits in Federal District Courts",
+        "url": "https://www.law.cornell.edu/uscode/text/15/78aa",
+        "retrieved_date": "2026-12-28",
+        "version": "15 U.S.C. § 78aa",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Direct (non-derivative) stockholder Exchange Act § 14(a) claims are unaffected by derivative-action Chancery bylaws, and Seventh Circuit courts refuse to enforce Chancery-only bylaws against derivative § 14(a) claims under Seafarers."
+    ]
+  },
+  "detection_prompt": "Inspect corporate exclusive-forum bylaws for 'any derivative action' routed to the Delaware Court of Chancery without a savings clause routing exclusive-federal-jurisdiction claims to the U.S. District Court for the District of Delaware.",
+  "related_advisories": [
+    "LVE-2026-0088",
+    "LVE-2026-0014",
+    "LVE-2026-0049"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

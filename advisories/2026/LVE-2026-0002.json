@@ -265,8 +265,5 @@
   "related_advisories": [
     "LVE-2026-0001"
   ],
-  "receipt_ids": [
-    "LVX-2026-0002"
-  ],
   "reviewed_by": "Litil Labs Registry Review"
 }

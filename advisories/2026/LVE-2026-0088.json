@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0088",
+  "revision": 1,
+  "pin": "LVE-2026-0088@1",
+  "state": "published",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0088",
+  "json_url": "https://lve.litil.ai/LVE-2026-0088.json",
+  "legacy_aliases": [],
+  "title": "The Securities Act Federal-Forum Charter Clause Defeating Cyan State Suits",
+  "historical_tag": "(Salzberg v. Sciabacucchi, Del. 2020)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1038@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware (8 Del. C. § 102(b)(1)) / Federal Securities Act of 1933",
+  "affected_instrument": "Blue Apron, Roku, and Stitch Fix Pre-IPO Certificates of Incorporation ('Federal District Courts of the United States Shall Be the Exclusive Forum for Any Complaint Under the Securities Act of 1933')",
+  "proposition": "The Securities Act of 1933 (15 U.S.C. § 77v(a)) explicitly grants IPO investors concurrent state-court jurisdiction and bars removal to federal court, a statutory right the U.S. Supreme Court unanimously affirmed in Cyan, Inc. v. Beaver County (2018); two years later, however, the Delaware Supreme Court ruled 5-0 in Salzberg v. Sciabacucchi (227 A.3d 102) that Delaware corporate charters may eliminate state-court Securities Act suits entirely via a 'Federal Forum Provision' under DGCL § 102(b)(1)'s outer 'intra-corporate' perimeter, slashing state-court § 11 IPO filings nationwide and dropping D&O IPO insurance premiums.",
+  "mechanics": [
+    "Under Section 22(a) of the Securities Act of 1933 (15 U.S.C. § 77v(a)), Congress gave IPO investors the right to file strict-liability Section 11 prospectus suits in state court and forbade defendants from removing those suits to federal court, allowing plaintiffs after Cyan, Inc. v. Beaver County Employees Retirement Fund (583 U.S. 416 (2018)) to escape the PSLRA's federal discovery stay and litigate parallel state and federal IPO class actions simultaneously.",
+    "Ahead of their 2017 IPOs, Blue Apron, Roku, and Stitch Fix inserted a 'Federal Forum Provision' (FFP) into their Delaware Certificates of Incorporation mandating that federal district courts serve as the exclusive forum for any cause of action arising under the Securities Act of 1933. Vice Chancellor Laster struck the FFPs down in 2018, holding corporate charters can regulate only Delaware 'internal affairs' rather than external federal tort/statutory claims by stock buyers.",
+    "On March 18, 2020 (227 A.3d 102), the Delaware Supreme Court reversed 5-0: Justice Valihura held that DGCL § 102(b)(1) ('any provision for the management of the business and for the conduct of the affairs of the corporation') encompasses an 'intra-corporate' outer ring broader than strict internal affairs, validating FFPs facially; California, New York, and other state appellate courts (e.g., Wong v. Restoration Robotics, 78 Cal. App. 5th 48 (2022)) subsequently enforced Delaware FFPs to dismiss state-court § 11 IPO suits nationwide."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "salzberg-charter-ffp-blocks-cyan",
+        "mode": "contract",
+        "class_pin": "LVC-1038@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Pre-IPO charter Federal Forum Provision shuts down non-removable state-court § 11 suits",
+        "premise": "After SCOTUS affirms in Cyan (2018) that IPO investors can file non-removable 1933 Act § 11 suits in state court, Delaware issuers insert a charter Federal Forum Provision under DGCL § 102(b)(1).",
+        "source_refs": [
+          "sciabacucchi-del-2020",
+          "dgcl-102-statute"
+        ],
+        "record_outcome": "Delaware Supreme Court upheld FFPs 5-0 (227 A.3d 102), leading state courts nationwide to dismiss parallel state § 11 IPO suits.",
+        "steps": [
+          {
+            "id": "insert-ffp-in-pre-ipo-charter",
+            "actor": "Pre-IPO Board & Underwriters' Counsel",
+            "clause_gate": "8 Del. C. § 102(b)(1) Charter Forum Article",
+            "move": "Designates U.S. federal district courts as the exclusive forum for any complaint asserting a cause of action under the Securities Act of 1933.",
+            "effect": "Binds every subsequent IPO share buyer automatically via the corporate charter.",
+            "source_refs": [
+              "sciabacucchi-del-2020",
+              "dgcl-102-statute"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 carves exclusive-federal Exchange Act claims out of state-court Chancery bylaws rather than governing 1933 Act charter FFPs."
+              },
+              "how_stopped": "L2 pairs charter federal-forum provisions with prominent S-1 disclosure and an explicit fallback savings clause whenever federal subject-matter jurisdiction is absent."
+            }
+          },
+          {
+            "id": "validate-intra-corporate-zone-5-0",
+            "actor": "Delaware Supreme Court",
+            "clause_gate": "Salzberg v. Sciabacucchi (227 A.3d 102)",
+            "move": "Reverses Chancery 5-0 by defining an 'intra-corporate' § 102(b)(1) zone broader than strict internal affairs.",
+            "effect": "Establishes facial validity of 1933 Act charter forum locks under Delaware law.",
+            "source_refs": [
+              "sciabacucchi-del-2020"
+            ]
+          },
+          {
+            "id": "dismiss-state-cyan-suits-nationwide",
+            "actor": "Issuer Defendants in CA & NY State Courts",
+            "clause_gate": "Motion to Dismiss Based on Charter FFP",
+            "move": "Obtains dismissal of non-removable state-court § 11 IPO class actions, forcing plaintiffs into federal court under the PSLRA discovery stay.",
+            "effect": "Eliminates multi-forum Cyan state litigation without amending 15 U.S.C. § 77v(a).",
+            "source_refs": [
+              "sciabacucchi-del-2020"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "IPO Investor Access to State-Court § 11 Venue After Cyan",
+          "before_label": "Default 15 U.S.C. § 77v(a) (Cyan)",
+          "after_label": "With Salzberg Charter FFP",
+          "closed_label": "Disclosed FFP + Jurisdiction Fallback (L2)",
+          "rows": [
+            {
+              "label": "Concurrent State-Court § 11 Forum Option",
+              "before_text": "100% preserved & non-removable to federal court",
+              "after_text": "0% (state suits dismissed · federal PSLRA only)",
+              "closed_text": "Federal forum with fallback if jurisdiction fails",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 40
+            },
+            {
+              "label": "Issuer Single-Forum Consolidation & PSLRA Stay",
+              "before_text": "Exposed to dual state + federal § 11 discovery",
+              "after_text": "100% consolidated in federal PSLRA court",
+              "closed_text": "Consolidated with explicit jurisdictional savings",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 100,
+              "closed_weight": 85
+            }
+          ],
+          "footnote": "Salzberg v. Sciabacucchi, 227 A.3d 102 (Del. Mar. 18, 2020).",
+          "source_refs": [
+            "sciabacucchi-del-2020"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2017"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2017"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2017"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-12-19"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2017"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2020-03-18"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Adopted in >90% of post-2020 Delaware IPO charters and enforced by state appellate courts in California, New York, and beyond"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-03-20"
+          },
+          "description": "U.S. Supreme Court unanimously held in Cyan, Inc. v. Beaver County (583 U.S. 416) that SLUSA left state courts' concurrent, non-removable 1933 Act § 11 jurisdiction intact.",
+          "source_refs": [
+            "sciabacucchi-del-2020"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-03-18"
+          },
+          "description": "In Salzberg v. Sciabacucchi (227 A.3d 102), the Delaware Supreme Court reversed Chancery 5-0 and held charter Federal Forum Provisions facially valid under 8 Del. C. § 102(b)(1).",
+          "source_refs": [
+            "sciabacucchi-del-2020",
+            "dgcl-102-statute"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "IPO retail and institutional investors relying on 15 U.S.C. § 77v(a)'s non-removable state-court venue right affirmed in Cyan",
+      "moving_party": "Pre-IPO Delaware issuer adopting a Certificate of Incorporation Federal Forum Provision",
+      "protection_summary": "Section 22(a) of the Securities Act of 1933 guarantees investors concurrent state-court jurisdiction and bars defendants from removing § 11 suits to federal court.",
+      "protection_basis": "15 U.S.C. § 77v(a) (non-removable state jurisdiction) and 15 U.S.C. § 77n (§ 14 anti-waiver clause).",
+      "holder_exposure": "A single pre-IPO charter sentence shuts down state-court § 11 filings nationwide, forcing all IPO prospectus claims into federal court under the PSLRA automatic discovery stay and lead-plaintiff rules.",
+      "mover_optionality": "Insert a Salzberg Federal Forum Provision into the pre-IPO charter (or adopt via board/shareholder amendment) to eliminate multi-forum Cyan state-court litigation and lower D&O insurance retentions.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Adopted by pre-IPO board and pre-public insiders in the IPO Certificate of Incorporation.",
+        "source_refs": [
+          "sciabacucchi-del-2020"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Valid facially under 8 Del. C. § 102(b)(1) with zero post-IPO public stockholder vote required when placed in the IPO charter.",
+        "source_refs": [
+          "sciabacucchi-del-2020",
+          "dgcl-102-statute"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expands DGCL § 102(b)(1) beyond 'internal affairs' to a wider 'intra-corporate' zone covering 1933 Act prospectus claims.",
+        "source_refs": [
+          "sciabacucchi-del-2020",
+          "dgcl-102-statute"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in S-1 Registration Statement and filed Delaware charter.",
+        "source_refs": [
+          "sciabacucchi-del-2020"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Upheld 5-0 by Delaware Supreme Court and enforced via comity dismissals in California and New York state courts.",
+        "source_refs": [
+          "sciabacucchi-del-2020"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Extinguishes plaintiffs' statutory Cyan option to litigate 1933 Act § 11 claims in state court free of the federal PSLRA discovery stay.",
+        "source_refs": [
+          "sciabacucchi-del-2020"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under Salzberg v. Sciabacucchi (227 A.3d 102 (Del. 2020)), a one-sentence Federal Forum Provision in a Delaware IPO charter neutralizes Cyan v. Beaver County by forcing all Securities Act of 1933 claims exclusively into federal court despite 15 U.S.C. § 77v(a)'s statutory removal bar."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sciabacucchi-del-2020",
+      "locator": "227 A.3d at 111 (Quoting Roku / Stitch Fix Charter Federal Forum Provision)",
+      "text": "Unless the Company consents in writing to the selection of an alternative forum, the federal district courts of the United States of America shall be the exclusive forum for the resolution of any complaint asserting a cause of action arising under the Securities Act of 1933.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "federal district courts of the United States of America shall be the exclusive forum",
+        "Securities Act of 1933"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "DGCL § 102(b)(1)'s authorization of charter terms regulating 'the conduct of the affairs of the corporation' spans all 'intra-corporate' claims against directors and officers arising from share offerings, and steering § 11 claims to federal court satisfies Rodriguez de Quijas because investors retain their full substantive federal remedy.",
+    "strongest_counterargument": "Vice Chancellor Laster reasoned below that buying shares off a misleading IPO prospectus is an external market tort before the buyer is even a stockholder, and Congress expressly barred forcing 1933 Act state plaintiffs into federal court under 15 U.S.C. § 77v(a).",
+    "response": "The Delaware Supreme Court drew a novel 'three concentric circles' map (internal affairs, outer intra-corporate affairs, external commercial contracts) to reverse Chancery 5-0, and sister-state courts enforced the ruling under comity.",
+    "outcome": "upheld",
+    "source_refs": [
+      "sciabacucchi-del-2020",
+      "dgcl-102-statute"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Delaware corporate law (8 Del. C. § 102(b)(1); Mar. 18, 2020 Delaware Supreme Court opinion) and Securities Act of 1933 §§ 14 & 22(a).",
+    "reviewed_sources": [
+      {
+        "id": "sciabacucchi-del-2020",
+        "kind": "opinion",
+        "title": "Salzberg v. Sciabacucchi",
+        "publisher": "Supreme Court of the State of Delaware",
+        "citation": "227 A.3d 102 (Del. Mar. 18, 2020)",
+        "pin_cite": "Unanimous Reversal Holding Charter Securities Act Federal-Forum Provisions Facially Valid Under 8 Del. C. § 102(b)(1)",
+        "url": "https://www.courtlistener.com/opinion/4736988/salzberg-v-sciabacucchi/",
+        "retrieved_date": "2026-12-28",
+        "version": "En Banc Opinion (Mar. 18, 2020)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dgcl-102-statute",
+        "kind": "statute",
+        "title": "Delaware General Corporation Law § 102(b)(1) (Contents of Certificate of Incorporation)",
+        "publisher": "State of Delaware",
+        "citation": "8 Del. C. § 102(b)(1)",
+        "pin_cite": "Broad Charter Authority Over Management of Business and Conduct of Corporate Affairs",
+        "url": "https://delcode.delaware.gov/title8/c001/sc01/index.html#102",
+        "retrieved_date": "2026-12-28",
+        "version": "8 Del. C. § 102(b)(1)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Salzberg routes 1933 Act claims into federal district courts rather than extinguishing substantive § 11 liability; contrast Lee v. Fisher (LVE-2026-0089), where a Chancery forum bylaw extinguishes derivative Exchange Act § 14(a) claims completely."
+    ]
+  },
+  "detection_prompt": "Check the Forum Selection article of Delaware Certificates of Incorporation and Bylaws to verify whether a Salzberg Federal Forum Provision covers 1933 Act claims and includes a subject-matter-jurisdiction savings clause.",
+  "related_advisories": [
+    "LVE-2026-0089",
+    "LVE-2026-0014",
+    "LVE-2026-0050"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

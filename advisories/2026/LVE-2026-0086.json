@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0086",
+  "revision": 1,
+  "pin": "LVE-2026-0086@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0086",
+  "json_url": "https://lve.litil.ai/LVE-2026-0086.json",
+  "legacy_aliases": [],
+  "title": "The Live Nation / New Era Asymmetric Mass-Arbitration Bellwether Backfire",
+  "historical_tag": "(Heckman v. Live Nation, 9th Cir. 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1038@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "California / Federal Arbitration Act (9 U.S.C. § 2)",
+  "affected_instrument": "Ticketmaster / Live Nation Terms of Use & New Era ADR Mass Arbitration Rules (Three-Bellwether Precedent Binding Non-Parties + Asymmetric Injunction Appeal)",
+  "proposition": "Attempting to neutralize DoorDash-style mass-arbitration fee exposure, Ticketmaster and Live Nation switched to bespoke forum New Era ADR whose rules froze thousands of ticket-buyer antitrust claims behind just three 'bellwether' arbitrations, bound later claimants who had zero voice in picking the arbitrator to that arbitrator's precedent without access to the bellwether record, capped complaints at 10 pages with zero discovery, and allowed appeals only when injunctions were granted (favoring defendants) rather than denied, causing the Ninth Circuit (120 F.4th 670) to invalidate the entire arbitration agreement and return Ticketmaster directly to a nationwide federal antitrust class action.",
+  "mechanics": [
+    "After Abernathy/DoorDash mass-arbitration waves, Live Nation worked with startup provider New Era ADR and updated Ticketmaster's browsewrap/sign-in-wrap Terms of Use (purportedly retroactively) to route all consumer ticket disputes into New Era's 'Expedited/Mass Arbitration' protocol.",
+    "Under New Era's rules, whenever five or more consumers raised 'similar issues,' all claims were batched behind three initial 'bellwether' cases decided on 10-page briefs, 5-page evidence packets, and zero right to discovery; critically, the single arbitrator's legal and mixed factual holdings became binding 'precedent' applied to thousands of non-party claimants who never participated in picking that arbitrator and were barred by confidentiality from seeing the bellwether record, while an appellate panel was available if an injunction was granted against Live Nation, with zero appeal if injunctive relief was denied.",
+    "On October 28, 2024 (120 F.4th 670, cert. denied Oct. 2025), a unanimous Ninth Circuit panel affirmed denying arbitration completely: Judge William Fletcher held New Era's binding non-party bellwether precedent, discovery ban, asymmetric injunction-appeal rule, and retroactive browsewrap modification pervaded the contract with unconscionability, and further held that FAA preemption under Concepcion does not protect mass-arbitration schemes designed to make both class litigation and individual arbitration unworkable."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "live-nation-asymmetric-bellwether-backfire",
+        "mode": "contract",
+        "class_pin": "LVC-1038@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Asymmetric three-bellwether ADR rewrite voids entire arbitration clause and restores class action",
+        "premise": "To dodge DoorDash-style mass-filing fees, Ticketmaster updates online Terms to force mass claims into New Era ADR: three secret bellwethers with zero discovery bind all later claimants, and only injunction grants (not denials) can be appealed.",
+        "source_refs": [
+          "heckman-9cir-2024",
+          "usc-9-2"
+        ],
+        "record_outcome": "Ninth Circuit struck down the entire arbitration agreement and class-action waiver 3-0 (120 F.4th 670), sending Ticketmaster into federal antitrust class litigation.",
+        "steps": [
+          {
+            "id": "swap-aaa-for-asymmetric-bellwether-rules",
+            "actor": "Platform Counsel & Bespoke ADR Forum",
+            "clause_gate": "Retroactive Terms Update + New Era Bellwether Protocol",
+            "move": "Replaces bilateral AAA rules via website Terms update with a protocol binding thousands of claimants to three zero-discovery bellwethers and one-way injunction appeals.",
+            "effect": "Attempts to eliminate both Rule 23 class exposure and DoorDash mass-arbitration fee bills simultaneously.",
+            "source_refs": [
+              "heckman-9cir-2024"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 uses symmetric tolled batch mediation where non-settling claimants retain independent arbitrators, proportional discovery, and symmetric appeal rights."
+            }
+          },
+          {
+            "id": "consumers-sue-directly-in-federal-class-action",
+            "actor": "Antitrust Consumer Class Plaintiffs",
+            "clause_gate": "9 U.S.C. § 2 Unconscionability Challenge",
+            "move": "Files a nationwide Sherman Act class action in federal court and opposes Live Nation's motion to compel arbitration.",
+            "effect": "Exposes the lack of non-party notice, confidential bellwether records, and one-sided appeal trigger.",
+            "source_refs": [
+              "heckman-9cir-2024",
+              "usc-9-2"
+            ]
+          },
+          {
+            "id": "void-entire-clause-without-severance",
+            "actor": "Ninth Circuit Court of Appeals",
+            "clause_gate": "Pervasive Unconscionability & Non-Severability (120 F.4th 670)",
+            "move": "Holds FAA preemption inapplicable to representative batching traps, refuses severance, and affirms denial of arbitration 3-0.",
+            "effect": "Backfires completely: platform loses both its ADR forum and its class-action waiver.",
+            "source_refs": [
+              "heckman-9cir-2024",
+              "usc-9-2"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Corporate Class-Action Shield & Consumer Procedural Rights",
+          "before_label": "Standard Bilateral Arbitration",
+          "after_label": "Over-Engineered Bellwether Trap",
+          "closed_label": "Symmetric Batch Protocol + Clickwrap (L1/L3)",
+          "rows": [
+            {
+              "label": "Enforceability of Platform Class-Action Waiver",
+              "before_text": "Enforced (subject to per-case mass fees)",
+              "after_text": "0% (entire clause voided · full class action)",
+              "closed_text": "Preserved via neutral non-precedential batches",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 0,
+              "closed_weight": 90
+            },
+            {
+              "label": "Consumer Nationwide Class-Action Access",
+              "before_text": "Barred by Concepcion bilateral waiver",
+              "after_text": "100% restored in federal district court",
+              "closed_text": "Fair individual hearing or tolled mediation",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 55
+            }
+          ],
+          "footnote": "Heckman v. Live Nation Entertainment, Inc., 120 F.4th 670 (9th Cir. Oct. 28, 2024).",
+          "source_refs": [
+            "heckman-9cir-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "month",
+        "value": "2021-07"
+      },
+      "effective_date": {
+        "precision": "month",
+        "value": "2021-07"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2022-01"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2023-08"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2022-01"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-10-28"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Over-engineered corporate mass-arbitration bellwether clauses across consumer Terms of Use remain exposed to complete class-waiver invalidation under Heckman"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "month",
+            "value": "2021-07"
+          },
+          "description": "Live Nation and Ticketmaster amended their online Terms of Use to mandate arbitration under New Era ADR's mass-arbitration bellwether rules.",
+          "source_refs": [
+            "heckman-9cir-2024"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-10-28"
+          },
+          "description": "In Heckman v. Live Nation Entertainment, Inc. (120 F.4th 670), the Ninth Circuit affirmed 3-0 striking down the entire arbitration clause and class waiver, keeping Ticketmaster in federal antitrust class litigation.",
+          "source_refs": [
+            "heckman-9cir-2024",
+            "usc-9-2"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Consumers whose claims are bound by secret bellwethers (and corporate drafters whose overreaching ADR rules destroy their own class-action waiver)",
+      "moving_party": "Platform adopting asymmetric bellwether precedent, zero-discovery caps, and one-sided appeal gates to suppress mass arbitration",
+      "protection_summary": "Due process and California unconscionability law forbid binding absent claimants to confidential arbitration rulings in which they had neither notice, record access, nor arbitrator-selection rights.",
+      "protection_basis": "9 U.S.C. § 2 savings clause and California procedural/substantive unconscionability doctrine.",
+      "holder_exposure": "Over-engineering a mass-arbitration defense with non-party bellwether precedent and one-sided appeal triggers invalidates the entire arbitration clause and exposes the company to nationwide federal class actions.",
+      "mover_optionality": "Consumers challenge overreaching bellwether batching clauses under 9 U.S.C. § 2's unconscionability savings clause, defeat severability because defects pervade the ADR forum rules, and proceed directly as a Rule 23 class action.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Platform unilaterally swaps AAA for bespoke bellwether ADR via website Terms update.",
+        "source_refs": [
+          "heckman-9cir-2024"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Triggered whenever >=5 claimants present 'similar issues' as determined by the ADR administrator.",
+        "source_refs": [
+          "heckman-9cir-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Combined retroactive Terms modification, non-party bellwether precedent, discovery ban, and one-way injunction appeal.",
+        "source_refs": [
+          "heckman-9cir-2024"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Posted in online Terms of Use without direct email notice or affirmative checkbox assent.",
+        "source_refs": [
+          "heckman-9cir-2024"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Struck down 3-0 by the Ninth Circuit without severance (120 F.4th 670), restoring nationwide antitrust class litigation.",
+        "source_refs": [
+          "heckman-9cir-2024",
+          "usc-9-2"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Deprived claimants of individual hearings and record access, backfiring by voiding Ticketmaster's class-action shield entirely.",
+        "source_refs": [
+          "heckman-9cir-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "In Heckman v. Live Nation Entertainment (120 F.4th 670 (9th Cir. 2024)), binding later mass-arbitration claimants to three secret bellwethers with zero discovery and one-way injunction appeals voided the entire arbitration agreement and stripped the company of its class-action waiver."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "heckman-9cir-2024",
+      "locator": "120 F.4th at 683-689 (Invalidating Binding Non-Party Bellwether Precedent & Asymmetric Appeal Rights)",
+      "text": "Applying 'precedent' from three bellwether arbitrations to bind non-party claimants who had no notice of the bellwethers, no voice in selecting the arbitrator, and no access to the confidential bellwether record violates basic California unconscionability principles, and FAA preemption does not protect mass-arbitration rules worse than classic bilateral arbitration.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "Live Nation argued FAA preemption under AT&T Mobility v. Concepcion forbids state courts from demanding court-like discovery or barring streamlined mass-batching procedures in arbitration.",
+    "strongest_counterargument": "Concepcion protected traditional bilateral one-on-one arbitration; New Era's batching protocol was itself an aggregated representative proceeding stripped of every Rule 23 safeguard (no adequacy review, no opt-out, secret records, and one-sided injunction appeals).",
+    "response": "The Ninth Circuit agreed 3-0 (and Judge VanDyke concurred separately that Congress in 1925 never envisioned New Era's scheme as 'arbitration' at all), refusing severance and keeping Live Nation in federal antitrust class court.",
+    "outcome": "rejected",
+    "source_refs": [
+      "heckman-9cir-2024",
+      "usc-9-2"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "California contract law and Federal Arbitration Act § 2 (9th Cir. Oct. 28, 2024; U.S. Supreme Court cert. denied Oct. 2025).",
+    "reviewed_sources": [
+      {
+        "id": "heckman-9cir-2024",
+        "kind": "opinion",
+        "title": "Heckman v. Live Nation Entertainment, Inc.",
+        "publisher": "U.S. Court of Appeals for the Ninth Circuit",
+        "citation": "120 F.4th 670 (9th Cir. Oct. 28, 2024)",
+        "pin_cite": "Affirming Unconscionability of New Era ADR Mass-Arbitration Bellwether Precedent and Asymmetric Appeal Rules",
+        "url": "https://www.courtlistener.com/opinion/10162317/skot-heckman-v-live-nation-entertainment-inc/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Oct. 28, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-9-2",
+        "kind": "statute",
+        "title": "Federal Arbitration Act § 2 (9 U.S.C. § 2: Validity, Irrevocability, and Enforcement of Agreements to Arbitrate)",
+        "publisher": "United States Code",
+        "citation": "9 U.S.C. § 2",
+        "pin_cite": "Savings Clause Permitting Invalidation of Arbitration Agreements Upon General Contract Defenses Such as Unconscionability",
+        "url": "https://www.law.cornell.edu/uscode/text/9/2",
+        "retrieved_date": "2026-12-28",
+        "version": "9 U.S.C. § 2",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Voluntary non-binding bellwether mediations that toll statutes of limitations without imposing binding precedent on non-participating claimants or barring discovery remain distinguishable from New Era's 2021 protocol."
+    ]
+  },
+  "detection_prompt": "Audit mass-arbitration batching clauses for four fatal Heckman triggers: (1) bellwether rulings binding non-party claimants as precedent, (2) asymmetric appeal rights (e.g., appealing grants but not denials of injunctions), (3) rigid discovery bans/page caps, and (4) retroactive application via browsewrap updates.",
+  "related_advisories": [
+    "LVE-2026-0085",
+    "LVE-2026-0091",
+    "LVE-2026-0088"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

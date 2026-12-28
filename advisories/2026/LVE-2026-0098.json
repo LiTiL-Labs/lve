@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0098",
+  "revision": 1,
+  "pin": "LVE-2026-0098@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0098",
+  "json_url": "https://lve.litil.ai/LVE-2026-0098.json",
+  "legacy_aliases": [],
+  "title": "The December IRC § 280G Golden-Parachute 'Base-Amount' Stuffing",
+  "historical_tag": "(IRC §§ 280G & 4999 Year-End M&A Closing Playbook)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1041@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "United States Internal Revenue Code §§ 280G & 4999 (26 C.F.R. § 1.280G-1)",
+  "affected_instrument": "IRC § 280G(b)(3) ('Five-Year Preceding Base Period' Average W-2 Box 1 Compensation) + Public M&A Merger Agreement Interim Operating Covenant Carve-Out",
+  "proposition": "IRC §§ 280G and 4999 impose a punitive 20% non-deductible excise tax cliff, wiping out corporate deductions back to 1.0x, the instant an executive's change-in-control parachute payments equal or exceed 3.0x their 'base amount' (defined strictly as average annual W-2 taxable compensation across the five calendar years preceding the calendar year of closing); whenever a public M&A deal is signed in Q3/Q4 to close in January or Q1 of the next year, target boards insert an interim-covenant rider letting the CEO exercise vested non-qualified stock options, vest RSUs, and pull Q1 bonuses into late December, making December 31 Year 5 of the lookback window to spike the 5-year base average and legally shelter tens of millions in golden-parachute payouts below the 2.99x cliff.",
+  "mechanics": [
+    "Under IRC § 280G(b)(1)-(3) and § 4999, if change-in-control contingent payments to a 'disqualified individual' (officers/top-paid 1%) equal even $1 over 2.99x the executive's 'base amount,' a steep cliff fires: every dollar above 1.00x (rather than only dollars above 3.00x) loses corporate tax deductibility for the buyer and suffers a 20% personal excise tax on the executive.",
+    "Crucially, Treas. Reg. § 1.280G-1, Q&A-34 and Q&A-35 define the 'base period' mechanically as the five calendar years immediately preceding the calendar year in which the change in control closes, counting whatever lands in W-2 Box 1 taxable income during those five calendar years (including ordinary-income spread upon exercising already-vested non-qualified stock options or early payout of earned annual bonuses/RSUs).",
+    "In hundreds of public-company M&A deals scheduled to close in Q1/Q2 of Year T+1, the target negotiates a specific schedule carve-out to the Merger Agreement's Section 5.01 interim-operating covenants ('§ 280G Mitigation Actions') permitting December accelerations in Year T: by exercising vested NQSOs and paying annual bonuses and December/January RSUs on December 28 instead of after January 1, Year T immediately enters the 5-year denominator, raising the executive's Base Amount by $2M to $10M+, expanding the 2.99x safe harbor by 3x that jump ($6M to $30M+), and reducing contingent parachute value simultaneously, completely avoiding the 20% § 4999 excise tax and saving the buyer tens of millions in lost § 280G corporate deductions (provided accelerations comply with IRC § 409A)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "irc-280g-december-base-amount-stuffing",
+        "mode": "contract",
+        "class_pin": "LVC-1041@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Pulling vested NQSO exercises & Q1 RSUs into Dec. 28 jumps 5-yr base average and clears 2.99x § 280G cliff",
+        "premise": "A CEO with a $2.0M trailing 5-year W-2 average ($5.98M 2.99x ceiling) faces an $8.5M parachute package on a merger closing in January; in late December, the CEO exercises $10M of vested NQSO spread and accelerates $2.5M of Q1 bonus/RSUs.",
+        "source_refs": [
+          "usc-26-280g",
+          "usc-26-4999",
+          "cfr-26-1-280g-1"
+        ],
+        "record_outcome": "Adding $12.5M to December W-2 jumps the 5-year Base Amount from $2.0M to $4.5M (raising the 2.99x safe harbor to $13.45M) while shrinking contingent closing payouts, eliminating 100% of § 4999 excise tax and preserving buyer § 162 deductions.",
+        "steps": [
+          {
+            "id": "schedule-closing-past-january-1-and-carve-501",
+            "actor": "Target & Buyer M&A Tax Counsel",
+            "clause_gate": "Merger Agreement § 5.01 Interim Covenant Schedule",
+            "move": "Sets merger closing in Q1 of Year T+1 and authorizes specific December Year T § 280G mitigation actions (exempt from § 409A) subject to executive clawback if the deal fails.",
+            "effect": "Ensures calendar Year T sits inside the 5-year preceding Base Period under IRC § 280G(d)(2).",
+            "source_refs": [
+              "usc-26-280g",
+              "cfr-26-1-280g-1"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 gives the Buyer veto control and bans § 4999 tax gross-ups (actually aligning Buyer and Target to execute deduction-saving December stuffing together)."
+              },
+              "how_stopped": "L2 (statutory/regulatory normalization) excludes anomalous post-LOI compensation accelerations and option exercises from the 5-year § 280G(b)(3) base-amount denominator."
+            }
+          },
+          {
+            "id": "exercise-nqso-and-pay-q1-bonus-in-december",
+            "actor": "Target CEO & Payroll",
+            "clause_gate": "Treas. Reg. § 1.280G-1 Q&A-34 W-2 Box 1 Inclusion",
+            "move": "Exercises $10M of vested NQSO spread and pays $2.5M of earned bonus/Q1 RSUs on December 28, landing $12.5M on Year T's Form W-2.",
+            "effect": "Raises the 5-year average Base Amount by +$2.5M/yr ($12.5M / 5), lifting the 2.99x cliff by +$7.47M while trimming remaining contingent parachute dollars.",
+            "source_refs": [
+              "cfr-26-1-280g-1",
+              "usc-26-280g"
+            ]
+          },
+          {
+            "id": "close-in-january-below-2-99x-safe-harbor",
+            "actor": "Merged Company & Executive",
+            "clause_gate": "IRC §§ 280G(b)(2) & 4999 Safe-Harbor Clearance",
+            "move": "Closes the merger in January with total contingent parachute payments now comfortably below 2.99x the expanded $4.5M Base Amount.",
+            "effect": "Executive pays $0 § 4999 20% excise tax and Buyer preserves 100% of corporate compensation deductions.",
+            "source_refs": [
+              "usc-26-280g",
+              "usc-26-4999"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Tax Treatment of $8.5M Parachute Package ($2.0M Pre-Stuffing Base)",
+          "before_label": "Jan. Close Without Dec. Stuffing",
+          "after_label": "With Dec. 28 W-2 Base Stuffing",
+          "closed_label": "Normalized Post-LOI Lookback (L2/L3)",
+          "rows": [
+            {
+              "label": "§ 4999 Excise Tax & Disallowed Buyer Deduction",
+              "before_text": "$6.5M disallowed + $1.3M (20%) excise tax",
+              "after_text": "$0 disallowed · $0 excise tax (<2.99x $4.5M base)",
+              "closed_text": "Measured against deal-neutral trailing pay",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 85
+            },
+            {
+              "label": "Executive Net After-Tax Payout & Buyer Tax Shield",
+              "before_text": "Hit by punitive 3.00x cliff back to 1.00x",
+              "after_text": "100% shielded below expanded $13.45M ceiling",
+              "closed_text": "Smooth marginal cap without year-end gaming",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 100,
+              "closed_weight": 55
+            }
+          ],
+          "footnote": "Mechanics under 26 U.S.C. §§ 280G, 4999 and 26 C.F.R. § 1.280G-1, Q&A-34 & Q&A-35.",
+          "source_refs": [
+            "usc-26-280g",
+            "cfr-26-1-280g-1"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1984-07-18"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2003-08-04"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2004"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2003-08-04"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Expressly follows literal calendar-year W-2 inclusion rules of Treas. Reg. § 1.280G-1, Q&A-34/35"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Standard public M&A closing schedule disclosed across SEC Form DEFM14A / 8-K merger filings"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active across nearly every public M&A deal crossing December 31 into a Q1/Q2 closing"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "1984-07-18"
+          },
+          "description": "Congress enacted IRC §§ 280G and 4999 in the Deficit Reduction Act of 1984, keying the 3.0x golden-parachute cliff to the preceding five-taxable-year average compensation.",
+          "source_refs": [
+            "usc-26-280g",
+            "usc-26-4999"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2003-08-04"
+          },
+          "description": "Treasury promulgated final Treas. Reg. § 1.280G-1 (T.D. 9083), confirming base-period inclusion of W-2 taxable option exercises and compensation paid in calendar years prior to the closing year.",
+          "source_refs": [
+            "cfr-26-1-280g-1"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Federal Treasury collecting § 4999 golden-parachute taxes (and M&A buyers exposed to surprise year-end target accelerations or § 280G gross-ups if uncapped)",
+      "moving_party": "Target M&A executives and deal tax counsel accelerating option exercises, RSUs, and bonuses into late December ahead of a Q1 closing",
+      "protection_summary": "IRC §§ 280G and 4999 were enacted to deter outsized change-in-control management payouts via a 20% excise tax and corporate deduction disallowance above 3x trailing average pay.",
+      "protection_basis": "26 U.S.C. §§ 280G, 4999 and 26 C.F.R. § 1.280G-1.",
+      "holder_exposure": "A bright-line December 31 calendar boundary combined with a 3x multiplier means every $5M of already-vested option spread or December RSU vesting pulled ahead by four days from January 2 to December 29 expands the tax-free parachute ceiling by $3M ($1M base average increase x 3.0).",
+      "mover_optionality": "Schedule a Q4-signed public merger to close in January, carve 'December § 280G Mitigation' out of the Merger Agreement's interim-conduct covenants (with clawback agreements if the deal fails), and pull W-2 income into December 28.",
+      "who": {
+        "value": "coalition",
+        "detail": "Target compensation committee and executives acting with buyer interim-covenant consent.",
+        "source_refs": [
+          "usc-26-280g",
+          "cfr-26-1-280g-1"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires closing in the next calendar year (Jan. 1 or later), Merger Agreement § 5.01 consent, and compliance with IRC § 409A deferred-comp anti-acceleration limits.",
+        "source_refs": [
+          "cfr-26-1-280g-1"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Literal five-preceding-calendar-years W-2 Box 1 formula in IRC § 280G(b)(3) and Treas. Reg. § 1.280G-1, Q&A-34/35.",
+        "source_refs": [
+          "usc-26-280g",
+          "cfr-26-1-280g-1"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in Form 8-K Item 5.02 / DEFM14A Golden Parachute Compensation footnotes.",
+        "source_refs": [
+          "cfr-26-1-280g-1"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Fully effective under current Treasury regulations unless Congress normalizes post-signing compensation spikes.",
+        "source_refs": [
+          "usc-26-280g",
+          "cfr-26-1-280g-1"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Eliminates 20% § 4999 excise tax and preserves corporate § 162 deductions on large change-in-control packages.",
+        "source_refs": [
+          "usc-26-280g",
+          "usc-26-4999"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Because IRC § 280G(b)(3) and Treas. Reg. § 1.280G-1 Q&A-34 measure an executive's base amount across the five calendar years preceding the year of closing, pulling vested NQSO exercises, Q1 RSUs, and annual bonuses into late December ahead of a January M&A close legally inflates the 2.99x golden-parachute safe harbor and avoids both the 20% § 4999 excise tax and corporate deduction disallowance."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "usc-26-280g",
+      "locator": "26 U.S.C. § 280G(b)(3)(A) & (d)(2) ('Base Amount' & 'Base Period')",
+      "text": "The term 'base amount' means the individual's annualized includible compensation for the base period... The term 'base period' means the period consisting of the most recent 5 taxable years ending before the date on which the change in ownership or control described in paragraph (2)(A) of subsection (b) occurs...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "annualized includible compensation for the base period",
+        "most recent 5 taxable years ending before the date"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Treas. Reg. § 1.280G-1 Q&A-34 explicitly keys 'includible compensation' to amounts actually includible in gross income for the five taxable years ending before the closing year; bona fide December option exercises and short-term-deferral payouts paid in December are W-2 income of that preceding year.",
+    "strongest_counterargument": "If an unvested RSU or bonus acceleration is conditioned on closing (or lacks real pre-closing economic finality), Q&A-22/24 treats the acceleration itself as a contingent parachute payment rather than clean base-period pay, and buyers without interim-covenant caps risk paying early bonuses if the merger later fails to close.",
+    "response": "Public M&A practice pairs buyer-approved December vesting schedules with executive clawback/repayment undertakings if employment terminates prior to original Q1 vesting dates, satisfying both buyer protection and literal § 280G W-2 inclusion.",
+    "outcome": "upheld",
+    "source_refs": [
+      "usc-26-280g",
+      "usc-26-4999",
+      "cfr-26-1-280g-1"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "United States Federal Income Tax Law (26 U.S.C. §§ 280G, 4999; 26 C.F.R. § 1.280G-1).",
+    "reviewed_sources": [
+      {
+        "id": "usc-26-280g",
+        "kind": "statute",
+        "title": "Internal Revenue Code § 280G (Golden Parachute Payments)",
+        "publisher": "United States Code",
+        "citation": "26 U.S.C. § 280G(b)(1)-(3), (d)(1)-(2)",
+        "pin_cite": "3.0x Base-Amount Cliff and Five-Preceding-Taxable-Years Base-Period Definition",
+        "url": "https://www.law.cornell.edu/uscode/text/26/280G",
+        "retrieved_date": "2026-12-28",
+        "version": "26 U.S.C. § 280G",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-26-4999",
+        "kind": "statute",
+        "title": "Internal Revenue Code § 4999 (Golden Parachute Payments: 20% Excise Tax)",
+        "publisher": "United States Code",
+        "citation": "26 U.S.C. § 4999(a)",
+        "pin_cite": "20% Nondeductible Excise Tax on Excess Parachute Payments Above 1.0x Base Amount Once 3.0x Cliff Crossed",
+        "url": "https://www.law.cornell.edu/uscode/text/26/4999",
+        "retrieved_date": "2026-12-28",
+        "version": "26 U.S.C. § 4999",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cfr-26-1-280g-1",
+        "kind": "regulation",
+        "title": "Treasury Regulation § 1.280G-1 (Golden Parachute Payments: Q&A-24, Q&A-34 & Q&A-35)",
+        "publisher": "U.S. Department of the Treasury / IRS",
+        "citation": "26 C.F.R. § 1.280G-1 (T.D. 9083)",
+        "pin_cite": "Inclusion of Includible W-2 Gross Income (Including NQSO Exercises) Received in the Five Calendar Years Preceding the Change-in-Control Year",
+        "url": "https://www.ecfr.gov/current/title-26/chapter-I/subchapter-A/part-1/section-1.280G-1",
+        "retrieved_date": "2026-12-28",
+        "version": "26 C.F.R. § 1.280G-1",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Non-qualified deferred compensation governed by IRC § 409A cannot be accelerated into December without triggering separate 20% § 409A penalties; year-end § 280G stuffing relies on already-vested NQSO exercises, short-term-deferral annual bonuses, and Q1 time-vested RSUs exempt from § 409A."
+    ]
+  },
+  "detection_prompt": "In M&A deals expected to straddle December 31, check Seller Disclosure Schedule § 5.01 for unilateral target permission to accelerate bonuses/equity or grant § 4999 tax gross-ups without Buyer written approval and repayment clawbacks if the deal terminates.",
+  "related_advisories": [
+    "LVE-2026-0099",
+    "LVE-2026-0100",
+    "LVE-2026-0053"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

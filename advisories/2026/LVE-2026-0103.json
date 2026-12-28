@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0103",
+  "revision": 1,
+  "pin": "LVE-2026-0103@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0103",
+  "json_url": "https://lve.litil.ai/LVE-2026-0103.json",
+  "legacy_aliases": [],
+  "title": "The Bankruptcy § 546(e) 'Customer IS the Financial Institution' LBO Clawback Shield",
+  "historical_tag": "(Merit Mgmt., 2018; Tribune, 2019; Nine West, 2023)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1036@1",
+    "LVC-1042@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Mergers & Acquisitions",
+    "Credit & Indentures"
+  ],
+  "governing_law": "United States Bankruptcy Code §§ 546(e) & 101(22)(A) (11 U.S.C. §§ 546(e), 101(22)(A))",
+  "affected_instrument": "LBO Paying-Agent / Depositary Trust Agreement + 11 U.S.C. § 101(22)(A) ('Financial Institution' Defined to Include a Bank's 'Customer' When the Bank Acts as Agent or Custodian)",
+  "proposition": "In Merit Management v. FTI Consulting (583 U.S. 366 (2018)), a unanimous 9-0 U.S. Supreme Court shut down thirty years of Wall Street LBO safe-harbor practice, holding that routing insolvent LBO buyout wires through a bank conduit does not shield cashed-out shareholders from fraudulent-transfer clawbacks under 11 U.S.C. § 546(e); yet a single footnote (583 U.S. at 373 n.2) noted neither party had invoked 11 U.S.C. § 101(22)(A), which defines 'financial institution' to include the bank's own customer whenever the bank acts as 'agent or custodian', allowing Tribune's LBO shareholders to turn bankrupt Tribune itself into a 'financial institution' via its Computershare/bank Paying Agent contract and defeat $8.3 billion in creditor clawbacks in the Second Circuit (946 F.3d 66), before In re Nine West (87 F.4th 130) narrowed the escape transfer-by-transfer.",
+  "mechanics": [
+    "Section 546(e) of the Bankruptcy Code bars trustees and creditors from avoiding constructively fraudulent transfers (11 U.S.C. §§ 544, 548(a)(1)(B)) that are 'settlement payments' or transfers 'in connection with a securities contract' made by or to (or for the benefit of) a 'financial institution.' In Merit Management Group, LP v. FTI Consulting, Inc. (583 U.S. 366, Feb. 27, 2018), Justice Sotomayor held 9-0 that courts must look exclusively to the overarching A-to-D transfer (Debtor Target to Selling Shareholder) and ignore intermediate B- and C-bank wire conduits, seemingly reopening billions in LBO clawback liability when debt-loaded buyouts collapse.",
+    "Within months, defendants in the $8.3 billion 2007 Sam Zell / Tribune Co. LBO uncovered Footnote 2's textual trapdoor in 11 U.S.C. § 101(22)(A): the Code defines 'financial institution' to cover commercial banks and trust companies, 'and, when any such Federal reserve bank, receiver, liquidating agent, conservator or entity is acting as agent or custodian for a customer... in connection with a securities contract... such customer.'",
+    "In In re Tribune Co. Fraudulent Conveyance Litigation (946 F.3d 66, Dec. 19, 2019, cert. denied 2021), the Second Circuit affirmed dismissing $8.3 billion of creditor fraudulent-transfer suits: because newspaper publisher Tribune hired Computershare Trust Co. (a trust company/bank) as 'Depositary / Paying Agent' to receive shares and disburse cash to public stockholders, Tribune was Computershare's 'customer' under an agency relationship, converting newspaper company Tribune itself into a statutory 'financial institution' on the A-to-D transfer. Four years later, in In re Nine West LBO Securities Litigation (87 F.4th 130, Nov. 27, 2023), a divided Second Circuit partially reined in Tribune: while bank-agented public share payouts stayed shielded (~$1.1B), Nine West disbursed roughly $78M of separate officer and director payouts through its payroll processor outside Wells Fargo's agency role, reviving clawback claims on non-agented transfer legs."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "tribune-nine-west-101-22a-customer-as-bank",
+        "mode": "contract",
+        "class_pin": "LVC-1036@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Merit Management Footnote 2 + § 101(22)(A) turns newspaper LBO debtor into its own 'financial institution'",
+        "premise": "After SCOTUS rules 9-0 in Merit Management (2018) that bank wire conduits do not trigger § 546(e) LBO immunity, defendants invoke § 101(22)(A) ('such customer') based on Tribune and Nine West hiring bank/trust-company Paying Agents.",
+        "source_refs": [
+          "merit-scotus-2018",
+          "tribune-2cir-2019",
+          "nine-west-2cir-2023",
+          "usc-11-546"
+        ],
+        "record_outcome": "Second Circuit dismissed $8.3B of Tribune clawback claims (946 F.3d 66) and $1.1B of Nine West public-share claims while reviving ~$78M of unagented Nine West payroll payouts (87 F.4th 130).",
+        "steps": [
+          {
+            "id": "merit-management-bars-mere-bank-conduits",
+            "actor": "U.S. Supreme Court (9-0 in Merit Management)",
+            "clause_gate": "11 U.S.C. § 546(e) Overarching A-to-D Transfer Test",
+            "move": "Holds intermediate bank wire conduits (A to Bank B to Bank C to Shareholder D) cannot shield an insolvent LBO equity payout unless A or D itself is a covered financial institution.",
+            "effect": "Appears to reopen constructive fraudulent-transfer clawbacks across insolvent LBOs, save for Footnote 2's reference to § 101(22)(A).",
+            "source_refs": [
+              "merit-scotus-2018",
+              "usc-11-546"
+            ]
+          },
+          {
+            "id": "invoke-101-22a-paying-agent-customer-clause",
+            "actor": "LBO Defendants (Tribune & Nine West Public Leg)",
+            "clause_gate": "11 U.S.C. § 101(22)(A) + Trust-Company Paying Agent Contract",
+            "move": "Establishes that hiring a bank or trust company as formal common-law Paying Agent to cancel shares and disburse cash makes the LBO target ('such customer') a statutory 'financial institution.'",
+            "effect": "Dismisses $8.3B in Tribune and $1.1B in Nine West public constructive-fraud clawbacks.",
+            "source_refs": [
+              "tribune-2cir-2019",
+              "nine-west-2cir-2023"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses ISDA Section 2(a)(iii) freezes and quarter-end repo accounting rather than § 101(22)(A) LBO paying-agent shields."
+              },
+              "how_stopped": "L2 applies Nine West's transfer-by-transfer limit (stripping § 546(e) from unagented insider payroll payouts), while L3 confines § 546(e) statutorily to financial clearing intermediaries rather than beneficial LBO sellers."
+            }
+          },
+          {
+            "id": "nine-west-splits-agented-vs-unagented-insider-legs",
+            "actor": "Second Circuit in Nine West (87 F.4th 130)",
+            "clause_gate": "Transfer-by-Transfer Agency Test",
+            "move": "Rejects blanket deal-wide immunity and revives ~$78M of clawback claims against officers and directors paid through Nine West's payroll processor outside Wells Fargo's agency.",
+            "effect": "Forces LBO planners to wrap every insider and public share leg inside an express bank agency contract.",
+            "source_refs": [
+              "nine-west-2cir-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Creditor Constructive Fraudulent-Transfer Clawback on Collapsed LBO",
+          "before_label": "Expected Post-Merit 9-0 Rule",
+          "after_label": "Tribune / Nine West Bank-Agent Leg",
+          "closed_label": "Unagented Leg / Statutory Intermediary Cap (L3)",
+          "rows": [
+            {
+              "label": "Estate Clawback Recovery for Unpaid Creditors",
+              "before_text": "Full §§ 544/548(a)(1)(B) merits trial",
+              "after_text": "$0 on bank-agented legs ($8.3B Tribune dismissed)",
+              "closed_text": "Preserved on non-agented & beneficial LBO sellers",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 90
+            },
+            {
+              "label": "Cashed-Out LBO Shareholder Safe-Harbor Shield",
+              "before_text": "Stripped of bank-conduit defense by SCOTUS 9-0",
+              "after_text": "100% restored via Paying Agent § 101(22)(A) hook",
+              "closed_text": "Limited to actual securities market intermediaries",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Merit Mgmt., 583 U.S. 366 (2018); In re Tribune Co., 946 F.3d 66 (2d Cir. 2019); In re Nine West, 87 F.4th 130 (2d Cir. 2023).",
+          "source_refs": [
+            "merit-scotus-2018",
+            "tribune-2cir-2019",
+            "nine-west-2cir-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2007"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2018-02-27"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2018-04"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2019-12-19"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2018-04"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2023-11-27"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active across Second Circuit LBO closings whenever a commercial bank or trust company signs an express Paying Agent contract covering each share-redemption leg"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-02-27"
+          },
+          "description": "In Merit Management Group, LP v. FTI Consulting, Inc. (583 U.S. 366), the U.S. Supreme Court unanimously rejected bank-conduit § 546(e) immunity while flagging § 101(22)(A) customer-agency in Footnote 2.",
+          "source_refs": [
+            "merit-scotus-2018",
+            "usc-11-546"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-12-19"
+          },
+          "description": "In In re Tribune Co. Fraudulent Conveyance Litigation (946 F.3d 66), the Second Circuit held newspaper publisher Tribune was itself a 'financial institution' under § 101(22)(A) via its trust-company Paying Agent, dismissing $8.3B of LBO clawback claims.",
+          "source_refs": [
+            "tribune-2cir-2019",
+            "usc-11-546"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-11-27"
+          },
+          "description": "In In re Nine West LBO Securities Litigation (87 F.4th 130), the Second Circuit enforced a transfer-by-transfer agency test, immunizing bank-agented public LBO share payouts while reviving clawbacks against non-agented insider payroll redemptions.",
+          "source_refs": [
+            "nine-west-2cir-2023",
+            "tribune-2cir-2019"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Unsecured trade creditors and legacy bondholders wiped out when a debt-heavy LBO files Chapter 11",
+      "moving_party": "LBO sponsor and cashed-out selling shareholders routing every share-redemption leg through an express bank Paying-Agent agreement",
+      "protection_summary": "Under Merit Management (583 U.S. 366), merely wiring insolvent LBO buyout money through a bank conduit does not block creditors from clawing back constructively fraudulent payouts to cashed-out equity.",
+      "protection_basis": "11 U.S.C. §§ 544, 548(a)(1)(B) fraudulent-transfer avoidance and Merit Management's overarching-transfer test.",
+      "holder_exposure": "Appointing a commercial bank or trust company under an express 'Paying Agent' agreement conferring common-law agency authority over share cancellation and cash disbursement turns any widget maker, retailer, or newspaper into a statutory 'financial institution' under § 101(22)(A), resurrecting complete § 546(e) constructive-fraud immunity.",
+      "mover_optionality": "After Nine West, LBO deal structures route every equity payout leg (including rollover management, options, and private insider shares alongside DTC public shares) through a commercial bank acting under an explicit common-law agency Paying Agent Agreement.",
+      "who": {
+        "value": "coalition",
+        "detail": "LBO acquiror, target company, and commercial bank/trust company Paying Agent.",
+        "source_refs": [
+          "tribune-2cir-2019",
+          "nine-west-2cir-2023"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Under Nine West (87 F.4th 130), requires a true common-law principal-agent relationship with a qualifying bank/trust company on the specific transfer leg being challenged.",
+        "source_refs": [
+          "nine-west-2cir-2023",
+          "tribune-2cir-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "11 U.S.C. § 101(22)(A) literally defines 'financial institution' to include 'such customer' when a bank or trust company acts as agent in connection with a securities contract.",
+        "source_refs": [
+          "tribune-2cir-2019",
+          "usc-11-546"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Executed via LBO Merger Paying Agent Agreement at closing.",
+        "source_refs": [
+          "tribune-2cir-2019",
+          "nine-west-2cir-2023"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Constructive fraudulent-transfer claims (§§ 544/548(a)(1)(B)) barred completely on agented legs; only intentional actual-fraud claims under § 548(a)(1)(A) escape § 546(e).",
+        "source_refs": [
+          "tribune-2cir-2019",
+          "nine-west-2cir-2023",
+          "usc-11-546"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Immunizes billions in debt-funded LBO shareholder cash-outs from constructive fraudulent-transfer recovery when the debtor later collapses.",
+        "source_refs": [
+          "tribune-2cir-2019",
+          "nine-west-2cir-2023"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under In re Tribune Co. (946 F.3d 66 (2d Cir. 2019)) and In re Nine West (87 F.4th 130 (2d Cir. 2023)), hiring a bank or trust company under an express common-law Paying Agent contract converts an ordinary non-financial LBO target into a statutory 'financial institution' under 11 U.S.C. § 101(22)(A), immunizing bank-agented shareholder buyout legs from constructive fraudulent-transfer clawbacks notwithstanding Merit Management."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "tribune-2cir-2019",
+      "locator": "11 U.S.C. § 101(22)(A), applied in 946 F.3d at 77-80",
+      "text": "The term 'financial institution' means (A) a Federal reserve bank, or an entity that is a commercial or savings bank, industrial savings bank, savings and loan association, trust company, federally-insured credit union, or receiver, liquidating agent, or conservator for such entity and, when any such Federal reserve bank, receiver, liquidating agent, conservator or entity is acting as agent or custodian for a customer (whether or not a 'customer', as defined in section 741) in connection with a securities contract (as defined in section 741) such customer;",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "acting as agent or custodian for a customer",
+        "in connection with a securities contract (as defined in section 741) such customer"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Merit Management told courts to look at the A-to-D parties (Tribune to Stockholders); under § 101(22)(A)'s plain words, because trust company Computershare acted as Tribune's common-law Paying Agent redeeming shares under a securities contract, A (Tribune) was a 'financial institution,' satisfying Merit Management literally.",
+    "strongest_counterargument": "Bankruptcy scholars and creditor trustees argue that turning any non-financial LBO target that hires a bank paying agent into a 'financial institution' resurrects the bank-conduit shield a unanimous Supreme Court rejected in Merit Management (while Judge Richard Sullivan's partial dissent in Nine West went the opposite direction, advocating a broader 'contract-by-contract' reading that would have immunized the payroll transfers too).",
+    "response": "Nine West drew the line via a transfer-by-transfer agency test (reviving ~$78M of insider payroll claims processed outside Wells Fargo's agency while shielding ~$1.1B of bank-agented public payouts), prompting LBO deal counsel to route all insider and public redemptions through formal bank Paying-Agent contracts.",
+    "outcome": "mixed",
+    "source_refs": [
+      "merit-scotus-2018",
+      "tribune-2cir-2019",
+      "nine-west-2cir-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "United States Bankruptcy Code §§ 101(22)(A) & 546(e) (U.S. Supreme Court 2018; Second Circuit 2019 & 2023; note Seventh/Ninth/lower-court debates on § 101(22)(A) scope).",
+    "reviewed_sources": [
+      {
+        "id": "merit-scotus-2018",
+        "kind": "opinion",
+        "title": "Merit Management Group, LP v. FTI Consulting, Inc.",
+        "publisher": "Supreme Court of the United States",
+        "citation": "583 U.S. 366, 138 S. Ct. 883 (Feb. 27, 2018)",
+        "pin_cite": "9-0 Opinion Rejecting Conduit-Bank § 546(e) Immunity While Reserving § 101(22)(A) Customer-as-Financial-Institution Question in Footnote 2",
+        "url": "https://www.courtlistener.com/opinion/4471244/merit-management-group-lp-v-fti-consulting-inc/",
+        "retrieved_date": "2026-12-28",
+        "version": "Opinion of the Court (Feb. 27, 2018)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "tribune-2cir-2019",
+        "kind": "opinion",
+        "title": "In re Tribune Company Fraudulent Conveyance Litigation",
+        "publisher": "U.S. Court of Appeals for the Second Circuit",
+        "citation": "946 F.3d 66 (2d Cir. Dec. 19, 2019)",
+        "pin_cite": "Holding Non-Financial LBO Target Qualified as a 'Financial Institution' Under 11 U.S.C. § 101(22)(A) as Customer of Its Trust-Company Paying Agent",
+        "url": "https://www.courtlistener.com/opinion/3189464/in-re-tribune-company-fraudulent-conveyance-litigation/",
+        "retrieved_date": "2026-12-28",
+        "version": "Amended Opinion (Dec. 19, 2019)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "nine-west-2cir-2023",
+        "kind": "opinion",
+        "title": "In re Nine West LBO Securities Litigation",
+        "publisher": "U.S. Court of Appeals for the Second Circuit",
+        "citation": "87 F.4th 130 (2d Cir. Nov. 27, 2023)",
+        "pin_cite": "Adopting Transfer-by-Transfer § 101(22)(A) Bank-Agency Analysis: Shielding Public Agented Shares While Reviving Clawbacks on Unagented Payroll Payouts",
+        "url": "https://www.courtlistener.com/opinion/9445885/in-re-nine-west-lbo-sec-litig/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Nov. 27, 2023)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-546",
+        "kind": "statute",
+        "title": "11 U.S.C. § 546(e) (Limitations on Avoiding Powers: Securities Safe Harbor)",
+        "publisher": "United States Code",
+        "citation": "11 U.S.C. § 546(e)",
+        "pin_cite": "Statutory Bar on Constructive Fraudulent-Transfer Avoidance of Transfers by or to a Financial Institution in Connection With a Securities Contract",
+        "url": "https://www.law.cornell.edu/uscode/text/11/546",
+        "retrieved_date": "2026-12-28",
+        "version": "Title 11 § 546(e)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Section 546(e) explicitly carves out intentional actual-fraud claims under 11 U.S.C. § 548(a)(1)(A) (requiring pleaded badges of actual intent to hinder, delay, or defraud creditors) and does not preempt certain non-trustee claims unless preempted under Tribune."
+    ]
+  },
+  "detection_prompt": "In LBO closing checklists (and Chapter 11 LBO litigation audits), inspect the Paying Agent Agreement under Nine West's transfer-by-transfer test: (1) is the Paying Agent a qualifying § 101(22)(A) commercial bank or trust company (not a non-bank transfer agent LLC), (2) does the debtor retain control creating common-law agency, and (3) were insider options/shares paid directly through company payroll outside the bank agency?",
+  "related_advisories": [
+    "LVE-2026-0077",
+    "LVE-2026-0067",
+    "LVE-2026-0066"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

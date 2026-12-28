@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1039",
+  "revision": 1,
+  "pin": "LVC-1039@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1039@1",
+  "title": "Hosted-cloud open-source distribution gaps, unilateral Terms-of-Service rewrites, and post-sale IP exhaustion boundaries",
+  "domains": [
+    "Public Law & Preemption",
+    "Mergers & Acquisitions"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1031@1",
+    "LVC-1035@1"
+  ],
+  "mechanism": "Software and hardware ecosystems exploit the GPL v2 'distribution' gap by offering modified open-source code as a hosted cloud service without releasing patches, bury unilateral modification clauses in low-contrast browsewrap or delete version-pinned Terms of Service to impose retroactive fees, attach 'single-use' post-sale patent labels invalidated by exhaustion doctrine, or reimplement software API declaring headers under fair use.",
+  "detection_focus": "Examine open-source license triggers (GPL v2 distribution vs. AGPL v3 network interaction vs. SSPL management-stack open-sourcing), SaaS and game-engine version-pinning covenants, clickwrap formation under Berman and Zappos, post-sale patent restrictions under Lexmark, and clean-room API reimplementation boundaries.",
+  "defeating_conditions": [
+    "Explicit network-interaction copyleft or time-delayed source-available terms stated upfront rather than retroactive deletion of version-pinned license commitments.",
+    "Conspicuous affirmative clickwrap assent with prospective-only notice for Terms-of-Service updates and subscription lease structures where ongoing hardware control is intended."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Affirmative clickwrap assent and irrevocable version-pinned license protection for shipped software",
+      "requirement": "Require unambiguous clickwrap checkboxes for online terms and lock shipped engine or SDK major versions irrevocably to the license fees and terms active at version release.",
+      "criteria": [
+        "Replaces low-contrast browsewrap links and unilateral 'change at any time without notice' clauses with affirmative checkbox clickwrap and 30-day advance email notice.",
+        "Locks each released major software version irrevocably to its published license schedule so pricing changes apply only when developers upgrade to a newer major version."
+      ],
+      "rider": "Online terms require affirmative checkbox assent, modifications take effect only prospectively thirty (30) days after direct written notice, and users of any released Major Version may continue shipping under that version's published fee and license terms for the life of their project.",
+      "residual_risk": "Permissive and GPL v2 open-source maintainers remain exposed to third-party cloud providers monetizing managed SaaS wrappers without contributing code back."
+    },
+    "L2": {
+      "title": "Explicit network-service copyleft triggers and upfront trademark/managed-hosting boundaries",
+      "requirement": "Select AGPL v3 or an upfront commercial dual-license schedule at project inception where remote network hosting should trigger source-disclosure duties, rather than midstream ecosystem relicensing.",
+      "criteria": [
+        "Replaces low-contrast browsewrap links and unilateral 'change at any time without notice' clauses with affirmative checkbox clickwrap and 30-day advance email notice.",
+        "Locks each released major software version irrevocably to its published license schedule so pricing changes apply only when developers upgrade to a newer major version.",
+        "Triggers source-code availability upon remote network interaction with modified software (AGPL v3 § 13) without requiring release of unrelated host orchestration code.",
+        "Separates trademark rights for 'Managed [Project]' cloud branding from the underlying open-source code license."
+      ],
+      "rider": "Online terms require affirmative checkbox assent, modifications take effect only prospectively thirty (30) days after direct written notice, and users of any released Major Version may continue shipping under that version's published fee and license terms for the life of their project. Remote network interaction with a modified version triggers source availability for that modified program under AGPL v3 Section 13, while project trademarks for commercial managed-cloud offerings require a separate trademark license.",
+      "residual_risk": "Physical device sales still exhaust all U.S. and foreign patent rights upon first authorized transfer under Impression Products v. Lexmark regardless of printed box notices."
+    },
+    "L3": {
+      "title": "Clear commercial demarcation between title-passing product sales, chattel leases, and API contracts",
+      "requirement": "Distinguish outright hardware sales (where patent rights exhaust completely) from genuine retained-title equipment leases and pair proprietary SDK access with explicit contractual non-compete terms where lawful.",
+      "criteria": [
+        "Replaces low-contrast browsewrap links and unilateral 'change at any time without notice' clauses with affirmative checkbox clickwrap and 30-day advance email notice.",
+        "Locks each released major software version irrevocably to its published license schedule so pricing changes apply only when developers upgrade to a newer major version.",
+        "Triggers source-code availability upon remote network interaction with modified software (AGPL v3 § 13) without requiring release of unrelated host orchestration code.",
+        "Separates trademark rights for 'Managed [Project]' cloud branding from the underlying open-source code license.",
+        "Eliminates unenforceable post-sale patent 'single-use' box restrictions on sold goods and uses bona fide retained-title service leases where return and refurbishment are essential.",
+        "Separates clean-room public API interoperability from proprietary SDK clickwrap agreements containing express redistribution covenants."
+      ],
+      "rider": "Online terms require affirmative checkbox assent, modifications take effect only prospectively thirty (30) days after direct written notice, and users of any released Major Version may continue shipping under that version's published fee and license terms for the life of their project. Remote network interaction with a modified version triggers source availability for that modified program under AGPL v3 Section 13, while project trademarks for commercial managed-cloud offerings require a separate trademark license. Outright unit sales pass title free of post-sale patent conditions, whereas leased hardware remains Vendor property returnable at term end, and SDK access agreements state express scope limits on proprietary runtime redistribution.",
+      "residual_risk": "Clean-room third-party reimplementation of functional API declaring code by non-signatories remains protected fair use under Google v. Oracle (593 U.S. 1)."
+    }
+  }
+}

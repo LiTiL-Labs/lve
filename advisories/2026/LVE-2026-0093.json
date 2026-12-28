@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0093",
+  "revision": 1,
+  "pin": "LVE-2026-0093@1",
+  "state": "published",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0093",
+  "json_url": "https://lve.litil.ai/LVE-2026-0093.json",
+  "legacy_aliases": [],
+  "title": "The API Declaring-Code Clean-Room Reimplementation Shield",
+  "historical_tag": "(Google LLC v. Oracle America, Inc., U.S. 2021)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "United States Copyright Act § 107 (17 U.S.C. § 107)",
+  "affected_instrument": "Java SE Platform 37 API Packages (11,500 Lines of Declaring Code Headers vs. Clean-Room Implementing Code) Under 17 U.S.C. § 107 Fair Use",
+  "proposition": "After commercial licensing talks with Sun Microsystems broke down, Google wrote millions of lines of clean-room Android implementing code from scratch while copying verbatim 11,500 lines of Java API 'declaring code' (method names, package hierarchies, and call signatures across 37 packages) so millions of Java developers could port apps straight onto Android without paying Oracle a cent; reversing an $8.8 billion Federal Circuit copyright case 6-2 in Google LLC v. Oracle America, Inc. (593 U.S. 1), the U.S. Supreme Court held that copying functional API declaring headers to enable developer interoperability in a new platform is protected fair use as a matter of law.",
+  "mechanics": [
+    "Software APIs separate 'declaring code' (the exact naming taxonomy and method call headers, such as java.lang.Math.max(int x, int y), that programmers memorize to invoke functions) from 'implementing code' (the underlying instructions that actually perform the calculation).",
+    "To recruit millions of existing Java programmers to Android smartphones without accepting Sun's cross-compatibility GPL/commercial license constraints, Google engineers independently wrote 100% clean-room implementing code while copying verbatim 11,500 lines of declaring code across 37 Java SE API packages (0.4% of Java's 2.86 million lines). After buying Sun, Oracle sued for $8.8 billion, twice winning Federal Circuit rulings that API declaring packages are copyrightable and non-fair-use.",
+    "On April 5, 2021 (593 U.S. 1), Justice Breyer and a 6-2 Supreme Court majority assumed copyrightability arguendo solely to rule that Google's verbatim copying of the 11,500 declaring lines was fair use as a matter of law under 17 U.S.C. § 107: because declaring code's value derives from third-party programmers' own investment in learning the call syntax (unlike creative implementing code), locking interfaces behind copyright would turn functional command menus into monopolies throttling compatible cloud, S3-compatible storage, CUDA-translation, and LLM-API drop-in replacements."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "google-oracle-api-declaring-fair-use",
+        "mode": "authority",
+        "authority_label": "U.S. Supreme Court Fair-Use Ruling (593 U.S. 1)",
+        "original_law_label": "Federal Circuit Copyright Lock on API Packages ($8.8B Claim)",
+        "revised_law_label": "17 U.S.C. § 107 Fair-Use Shield for Clean-Room API Declaring Code",
+        "authority_source_refs": [
+          "oracle-scotus-2021",
+          "usc-17-107"
+        ],
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Clean-room implementing code + verbatim 11,500 API declaring lines defeats $8.8B copyright claim",
+        "premise": "A challenger exits proprietary license talks, writes 100% original implementing code in a clean room, and copies 11,500 lines of API declaring headers verbatim so developers can port apps without rewriting calls.",
+        "source_refs": [
+          "oracle-scotus-2021",
+          "usc-17-107"
+        ],
+        "record_outcome": "U.S. Supreme Court reversed the Federal Circuit 6-2 (593 U.S. 1), entering judgment for Google under 17 U.S.C. § 107 fair use.",
+        "steps": [
+          {
+            "id": "separate-declaring-headers-from-implementing-code",
+            "actor": "Clean-Room Platform Engineering Team",
+            "clause_gate": "Declaring Code vs. Implementing Code Boundary",
+            "move": "Writes 100% original implementing code from scratch while copying only the 11,500 functional API method headers (0.4% of total lines) familiar to developers.",
+            "effect": "Enables zero-friction developer porting without taking proprietary algorithmic implementation.",
+            "source_refs": [
+              "oracle-scotus-2021"
+            ]
+          },
+          {
+            "id": "incumbent-sues-for-8-8b-copyright-infringement",
+            "actor": "API Copyright Owner (Oracle)",
+            "clause_gate": "17 U.S.C. §§ 102 & 106 Literary-Work Claim",
+            "move": "Wins two Federal Circuit rulings holding API taxonomy creative, copyrightable, and non-fair-use, seeking $8.8B in damages.",
+            "effect": "Threatens drop-in API interoperability across mobile, cloud, and AI software.",
+            "source_refs": [
+              "oracle-scotus-2021"
+            ]
+          },
+          {
+            "id": "scotus-upholds-api-reimplementation-as-fair-use",
+            "actor": "U.S. Supreme Court (6-2)",
+            "clause_gate": "17 U.S.C. § 107 Fair Use as a Matter of Law (593 U.S. 1)",
+            "move": "Holds declaring code bound up with third-party developer skill investments and enters fair-use judgment wiping out the $8.8B claim.",
+            "effect": "Cements clean-room drop-in API compatibility nationwide absent bilateral SDK contract waivers.",
+            "source_refs": [
+              "oracle-scotus-2021",
+              "usc-17-107"
+            ],
+            "interception": {
+              "stops_at": "statutory-only",
+              "how_stopped": "Because § 107 fair use shields non-signatory clean-room API headers by federal statute, incumbents can restrict drop-in runtime cloning only via valid utility patents or express bilateral SDK contracts signed prior to access.",
+              "source_refs": [
+                "oracle-scotus-2021",
+                "usc-17-107"
+              ]
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Copyright Exclusivity Over Functional API Call Vocabularies",
+          "before_label": "Federal Circuit Rule ($8.8B Exposure)",
+          "after_label": "Post-Google v. Oracle Clean-Room Rule",
+          "closed_label": "Bilateral SDK Contract / Patent Layer",
+          "rows": [
+            {
+              "label": "Incumbent Copyright Lock-In Over API Headers",
+              "before_text": "100% copyright monopoly over 37 API packages",
+              "after_text": "$0 recovery (fair use as a matter of law)",
+              "closed_text": "Enforceable only against SDK contract signatories",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 45
+            },
+            {
+              "label": "Clean-Room Challenger Drop-In Compatibility",
+              "before_text": "Barred without proprietary license",
+              "after_text": "100% protected when implementation is original",
+              "closed_text": "Requires clean room untainted by SDK EULA",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 70
+            }
+          ],
+          "footnote": "Google LLC v. Oracle America, Inc., 593 U.S. 1 (Apr. 5, 2021).",
+          "source_refs": [
+            "oracle-scotus-2021"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "1996"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2007"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2007-11"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2010-08-12"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2010-08-12"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2021-04-05"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Settled U.S. Supreme Court fair-use shield for clean-room API interface compatibility (underpinning S3-compatible storage and OpenAI-compatible LLM endpoints)"
+      },
+      "history": [
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2010-08-12"
+          },
+          "description": "Oracle sued Google over Android's verbatim inclusion of 37 Java SE API declaring-code packages ($8.8B damages claim).",
+          "source_refs": [
+            "oracle-scotus-2021"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-04-05"
+          },
+          "description": "In Google LLC v. Oracle America, Inc. (593 U.S. 1), the U.S. Supreme Court held 6-2 that verbatim copying of 11,500 lines of API declaring code paired with clean-room implementing code is fair use as a matter of law under 17 U.S.C. § 107.",
+          "source_refs": [
+            "oracle-scotus-2021",
+            "usc-17-107"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Platform incumbent relying on copyright over API call hierarchies to block drop-in compatible competitors",
+      "moving_party": "Clean-room challenger copying exact API declaring headers while writing 100% independent implementing code",
+      "protection_summary": "Software source code is protected as a literary work under the Copyright Act, leading platform owners to assume competitors could not copy 11,500 lines of API package declarations verbatim without a license.",
+      "protection_basis": "17 U.S.C. §§ 102(a), 106 vs. 17 U.S.C. § 107 statutory fair use.",
+      "holder_exposure": "Without an enforceable bilateral SDK contract barring clean-room clone development by signatories, any non-signatory competitor can copy functional API call signatures verbatim (e.g., AWS S3 APIs, OpenAI chat/completions schemas) so customers switch with a one-line base-URL edit.",
+      "mover_optionality": "Isolate engineers in a clean room free of the incumbent's SDK clickwrap contract, write 100% original implementing code, and copy the incumbent's exact API method names and JSON/header call structure to offer zero-friction drop-in switching.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Clean-room engineering team not bound by proprietary SDK anti-cloning covenants.",
+        "source_refs": [
+          "oracle-scotus-2021"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires 100% original implementing code, copying strictly the declaring lines needed for developer task invocation, and non-violation of bilateral SDK contracts.",
+        "source_refs": [
+          "oracle-scotus-2021",
+          "usc-17-107"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "17 U.S.C. § 107 Factor 2 ('nature of the copyrighted work') treats declaring code as bound up with uncopyrightable user-interface methods of operation.",
+        "source_refs": [
+          "oracle-scotus-2021",
+          "usc-17-107"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Public launch of API-compatible platform or endpoint.",
+        "source_refs": [
+          "oracle-scotus-2021"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "6-2 U.S. Supreme Court judgment wiped out Oracle's $8.8B claim as a matter of law.",
+        "source_refs": [
+          "oracle-scotus-2021"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Eliminates copyright lock-in over developer command vocabularies and API endpoint schemas.",
+        "source_refs": [
+          "oracle-scotus-2021"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under Google LLC v. Oracle America, Inc. (593 U.S. 1 (2021)), a non-signatory competitor that writes 100% clean-room implementing code can copy thousands of lines of functional API declaring headers verbatim under 17 U.S.C. § 107 fair use so developers can switch platforms without rewriting application calls."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "oracle-scotus-2021",
+      "locator": "593 U.S. at 28-40 (Distinguishing Declaring Code From Implementing Code Under § 107 Fair Use)",
+      "text": "[T]he declaring code is, if copyrightable at all, further than are most computer programs (such as the implementing code) from the core of copyright... Google copied those lines not because of their creativity, their beauty, or even (in a sense) because of their purpose. It copied them because programmers had already learned to work with the Sun Java API's system...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "further than are most computer programs (such as the implementing code) from the core of copyright",
+        "programmers had already learned to work with the Sun Java API's system"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Because declaring code's market lock-in comes from third-party developers' sunk effort memorizing call syntax rather than the API author's creative expression, reimplementing only the declaring headers needed to let programmers apply existing skills in a new runtime satisfies all four § 107 fair-use factors.",
+    "strongest_counterargument": "Justice Thomas's dissent (joined by Justice Alito) argued Congress expressly made all software code copyrightable without carving out declaring code, and Android destroyed Sun/Oracle's multi-billion-dollar mobile licensing market.",
+    "response": "The 6-2 majority permanently shielded clean-room API compatibility under copyright law, shifting proprietary platform defense toward utility patents, hosted server secrets, and bilateral SDK Terms prohibiting signatory reverse-cloning.",
+    "outcome": "upheld",
+    "source_refs": [
+      "oracle-scotus-2021",
+      "usc-17-107"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "United States Copyright Act § 107 (593 U.S. 1, Apr. 5, 2021).",
+    "reviewed_sources": [
+      {
+        "id": "oracle-scotus-2021",
+        "kind": "opinion",
+        "title": "Google LLC v. Oracle America, Inc.",
+        "publisher": "Supreme Court of the United States",
+        "citation": "593 U.S. 1, 141 S. Ct. 1183 (Apr. 5, 2021)",
+        "pin_cite": "6-2 Opinion Holding Verbatim Reimplementation of 37 Java API Declaring-Code Packages Protected Fair Use Under 17 U.S.C. § 107",
+        "url": "https://www.supremecourt.gov/opinions/20pdf/18-956_d18f.pdf",
+        "retrieved_date": "2026-12-28",
+        "version": "Slip Opinion (Apr. 5, 2021)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-17-107",
+        "kind": "statute",
+        "title": "17 U.S.C. § 107 (Limitations on Exclusive Rights: Fair Use)",
+        "publisher": "United States Code",
+        "citation": "17 U.S.C. § 107",
+        "pin_cite": "Four-Factor Statutory Fair-Use Defense Applied to Functional Software Declaring Interfaces",
+        "url": "https://www.law.cornell.edu/uscode/text/17/107",
+        "retrieved_date": "2026-12-28",
+        "version": "Title 17 § 107",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Copying underlying implementing code is not protected by Google v. Oracle, nor does § 107 copyright fair use excuse breaching an express bilateral SDK license agreement signed by the developer (compare SAS Institute v. World Programming) or infringing valid utility patents."
+    ]
+  },
+  "detection_prompt": "In software IP diligence, separate (1) clean-room public API compatibility by non-signatories (protected under Google v. Oracle) from (2) developers who clicked proprietary SDK/EULA anti-cloning covenants before building a competing runtime.",
+  "related_advisories": [
+    "LVE-2026-0090",
+    "LVE-2026-0092",
+    "LVE-2026-0063"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

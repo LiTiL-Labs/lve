@@ -1,0 +1,285 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0096",
+  "revision": 1,
+  "pin": "LVE-2026-0096@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0096",
+  "json_url": "https://lve.litil.ai/LVE-2026-0096.json",
+  "legacy_aliases": [],
+  "title": "The D&O Policy 'Bump-Up' Exclusion Stripping Target Merger-Settlement Coverage",
+  "historical_tag": "(Towers Watson v. National Union, 4th Cir. 2023)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1040@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance"
+  ],
+  "governing_law": "Virginia (Compare Delaware Superior / Supreme Court D&O Precedent)",
+  "affected_instrument": "Public-Company Directors & Officers (D&O) Liability Policy 'Bump-Up' Loss Exclusion ('Inadequate Consideration for the Acquisition of All or Substantially All Ownership Interests of an Entity')",
+  "proposition": "D&O 'bump-up' exclusions were originally created so an acquiring company could not deliberately underpay for a target, settle the target shareholders' lawsuit by topping up the price, and bill its D&O insurer for the acquisition price; because standard AIG/National Union policies omitted five words ('where the Insured is the acquiror') and excluded any claim seeking an increase in consideration paid for 'the acquisition of... an entity,' the Fourth Circuit held in Towers Watson v. National Union (67 F.4th 648) that a sold target's own directors lost $90 million of D&O coverage for settling proxy-fraud claims brought by their own former stockholders.",
+  "mechanics": [
+    "Public boards buy $50M to $200M+ D&O insurance towers primarily to cover stockholder M&A class-action settlements when selling the company. Inside the definition of covered 'Loss,' standard D&O forms carve out 'any amount representing the amount by which the price or consideration paid or proposed to be paid for the acquisition or completion of the acquisition of all or substantially all the ownership interest in or assets of an entity is effectively increased.'",
+    "After Towers Watson & Co. merged with Willis Group in a 2016 reverse triangular merger of equals (following CEO compensation talks with activist ValueAct), former Towers Watson stockholders sued Towers Watson's directors under Exchange Act § 14(a) (E.D. Va.) and Delaware fiduciary law (Del. Ch.) for negotiating a below-market exchange ratio, settling for $90 million ($75M federal + $15M Chancery). Towers Watson's D&O insurers denied every dollar of indemnity coverage under the bump-up exclusion, arguing the reverse triangular merger constituted 'an acquisition of an entity' (Towers Watson) even though Towers Watson was the target being acquired rather than the buyer.",
+    "After the E.D. Va. initially ruled for Towers Watson (finding 'an acquisition' ambiguous in a merger of equals), the Fourth Circuit reversed on May 9, 2023 (67 F.4th 648) and on remand the insurer won full forfeiture of the $90M settlement indemnity: under Virginia contract law, a reverse triangular merger where Willis acquired 100% of Towers Watson shares was literally 'the acquisition of... an entity,' wiping out target-side M&A settlement coverage unless the policy expressly restricts the bump-up exclusion to buyer-side claims (creating a sharp Virginia vs. Delaware D&O coverage split across Viacom and Harman)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "towers-watson-do-bump-up-target-denial",
+        "mode": "contract",
+        "class_pin": "LVC-1040@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Uncarved 'an entity' D&O bump-up clause wipes out $90M target merger-settlement coverage",
+        "premise": "Target Towers Watson carries a D&O tower excluding settlements increasing consideration for 'the acquisition of... an entity'; after a stock merger with Willis, Towers Watson settles target-stockholder § 14(a) suits for $90M.",
+        "source_refs": [
+          "towers-watson-4cir-2023"
+        ],
+        "record_outcome": "Fourth Circuit reversed pro-insured summary judgment (67 F.4th 648), leading to complete denial of the $90M settlement indemnity under the bump-up exclusion.",
+        "steps": [
+          {
+            "id": "bind-do-policy-with-an-entity-bump-up-text",
+            "actor": "D&O Underwriter & Public Target Company",
+            "clause_gate": "D&O Policy Definition of 'Loss' (Bump-Up Carve-Out)",
+            "move": "Writes the bump-up exclusion across 'the acquisition of... an entity' instead of limiting it to acquisitions where the Insured is the buyer.",
+            "effect": "Sweeps sell-side target M&A settlements into a clause designed for buyer overpayment moral hazard.",
+            "source_refs": [
+              "towers-watson-4cir-2023"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 restricts the D&O policy bump-up exclusion expressly to claims where the Named Insured acts as the Acquiring Entity paying consideration, preserving 100% target-side settlement coverage."
+            }
+          },
+          {
+            "id": "close-reverse-triangular-merger-and-settle-14a-suit",
+            "actor": "Target Board & Former Target Stockholders",
+            "clause_gate": "Reverse Triangular Merger + $90M Stockholder Settlement",
+            "move": "Willis merger sub merges into Towers Watson; former Towers Watson stockholders sue over conflicted CEO negotiations and settle for $90M.",
+            "effect": "Triggers a $90M Side B/C indemnity demand against Towers Watson's D&O insurance tower.",
+            "source_refs": [
+              "towers-watson-4cir-2023"
+            ]
+          },
+          {
+            "id": "fourth-circuit-enforces-an-entity-exclusion",
+            "actor": "D&O Carriers & Fourth Circuit Court of Appeals",
+            "clause_gate": "Literal Virginia Contract Reading (67 F.4th 648)",
+            "move": "Holds reverse triangular merger was literally 'the acquisition of... an entity' (Towers Watson) and denies all $90M of settlement coverage.",
+            "effect": "Leaves the merged company absorbing 100% of the $90M stockholder settlement out of pocket.",
+            "source_refs": [
+              "towers-watson-4cir-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "D&O Tower Reimbursement on $90M Target M&A Stockholder Settlement",
+          "before_label": "Expected Target M&A D&O Coverage",
+          "after_label": "Uncarved 'An Entity' Clause (67 F.4th 648)",
+          "closed_label": "Buyer-Side-Only Bump-Up Endorsement (L1)",
+          "rows": [
+            {
+              "label": "Target D&O Settlement Indemnity Paid",
+              "before_text": "$90M covered above retention",
+              "after_text": "$0 settlement indemnity (excluded as bump-up)",
+              "closed_text": "100% target-side M&A settlement covered",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "D&O Carrier Escape From Sell-Side M&A Loss",
+              "before_text": "Excluded only on buyer-side underpayment",
+              "after_text": "100% escape on target reverse-triangular deals",
+              "closed_text": "Confined strictly to buyer-side moral hazard",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 100,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Towers Watson & Co. v. Nat'l Union Fire Ins. Co., 67 F.4th 648 (4th Cir. May 9, 2023).",
+          "source_refs": [
+            "towers-watson-4cir-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2015"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2015"
+      },
+      "first_exercised_date": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-05-09"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2020"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2023-05-09"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Uncarved 'an entity' bump-up exclusions remain standard in legacy and mid-market D&O policies, triggering buyer-vs-target coverage denials on nine-figure M&A settlements"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "year",
+            "value": "2020"
+          },
+          "description": "National Union and excess D&O carriers invoked the policy's bump-up exclusion to deny $90M of M&A stockholder-settlement indemnity to target Towers Watson.",
+          "source_refs": [
+            "towers-watson-4cir-2023"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-05-09"
+          },
+          "description": "In Towers Watson & Co. v. National Union Fire Insurance Co. of Pittsburgh, Pa. (67 F.4th 648), the Fourth Circuit held a reverse triangular merger of equals constituted 'the acquisition of... an entity' within the bump-up exclusion (leading to full denial of the $90M settlement on remand, affirmed 2025).",
+          "source_refs": [
+            "towers-watson-4cir-2023"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Target-company board of directors and surviving company relying on a $100M+ D&O tower to cover sell-side M&A stockholder settlements",
+      "moving_party": "D&O insurance tower carriers invoking an uncarved 'acquisition of an entity' bump-up exclusion against a sold target",
+      "protection_summary": "Target-side D&O insurance is purchased specifically to cover stockholder suits alleging the target board sold the company too cheaply or issued defective merger proxy disclosures.",
+      "protection_basis": "D&O Policy Side B/C Securities Claim coverage and contra proferentem insurance construction.",
+      "holder_exposure": "Omitting an explicit 'Buyer-Side Only' restriction ('an acquisition by the Insured Entity') lets D&O carriers reclassify almost any sell-side M&A price/proxy settlement as an excluded 'bump-up' of merger consideration.",
+      "mover_optionality": "Advance defense costs during the M&A lawsuit, then refuse to fund the $50M to $100M+ stockholder settlement at mediation by pointing to 'the acquisition of... an entity' in the Loss definition.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Primary and excess D&O insurers issue reservation-of-rights and deny settlement indemnity.",
+        "source_refs": [
+          "towers-watson-4cir-2023"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Fires in any cash-out or reverse-triangular stock merger where target stockholders allege inadequate merger price.",
+        "source_refs": [
+          "towers-watson-4cir-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Broad 'an entity' wording lacks any limitation restricting the exclusion to deals where the Insured is the buyer.",
+        "source_refs": [
+          "towers-watson-4cir-2023"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Coverage denial asserted when stockholder M&A suit approaches mediation/settlement.",
+        "source_refs": [
+          "towers-watson-4cir-2023"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Enforced in the Fourth Circuit (Virginia law, 67 F.4th 648), while Delaware courts (Viacom in Del. Super. Ct. and Harman affirmed by the Delaware Supreme Court) have construed bump-up clauses more favorably to target insureds.",
+        "source_refs": [
+          "towers-watson-4cir-2023"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Wipes out $90M of paid-for D&O M&A settlement indemnity at the exact moment the company is sold.",
+        "source_refs": [
+          "towers-watson-4cir-2023"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under Towers Watson & Co. v. National Union (67 F.4th 648 (4th Cir. 2023)), a D&O policy bump-up exclusion referencing 'the acquisition of... an entity' without a buyer-side-only carve-out strips target companies of tens of millions in M&A stockholder-settlement coverage even in a stock-for-stock merger of equals."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "towers-watson-4cir-2023",
+      "locator": "67 F.4th at 651-653 (Quoting AIG / National Union D&O Policy Bump-Up Exclusion)",
+      "text": "In the event of a Claim alleging that the price or consideration paid or proposed to be paid for the acquisition or completion of the acquisition of all or substantially all the ownership interest in or assets of an entity is inadequate, Loss with respect to such Claim shall not include any amount of any judgment or settlement representing the amount by which such price or consideration is effectively increased...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "acquisition of all or substantially all the ownership interest in or assets of an entity",
+        "Loss with respect to such Claim shall not include any amount"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "Because the policy excluded price increases in the acquisition of 'an entity' (rather than 'an entity by the Company') and Willis acquired 100% of Towers Watson's shares via reverse triangular merger, ordinary dictionary meaning encompasses target-side M&A settlements.",
+    "strongest_counterargument": "Moral-hazard rationale applies only to a buyer (who otherwise gets a $500M asset for $400M and makes its insurer pay the extra $100M); a sold target never receives the acquired asset, so applying the bump-up exclusion to targets strips the primary reason public boards buy Side B/C M&A D&O insurance.",
+    "response": "Because the Fourth Circuit enforced literal 'an entity' text under Virginia law, public-company D&O brokers now demand explicit 'Buyer-Side Only' bump-up endorsements plus Delaware choice-of-law/venue endorsements before signing M&A run-off tail policies.",
+    "outcome": "upheld",
+    "source_refs": [
+      "towers-watson-4cir-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Virginia insurance-contract law (4th Cir. May 9, 2023; remand summary judgment for insurers 2024, affirmed 4th Cir. 2025) vs. Delaware D&O coverage forum disputes.",
+    "reviewed_sources": [
+      {
+        "id": "towers-watson-4cir-2023",
+        "kind": "opinion",
+        "title": "Towers Watson & Co. v. National Union Fire Insurance Company of Pittsburgh, PA",
+        "publisher": "U.S. Court of Appeals for the Fourth Circuit",
+        "citation": "67 F.4th 648 (4th Cir. May 9, 2023)",
+        "pin_cite": "Reversing Coverage Grant and Holding Reverse Triangular Merger Constitutes 'An Acquisition of an Entity' Under D&O Bump-Up Exclusion",
+        "url": "https://www.courtlistener.com/opinion/9398242/towers-watson-co-v-national-union-fire-insurance-company/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (May 9, 2023)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Bump-up exclusions typically carve out Side A non-indemnifiable individual director loss and defense costs, denying entity-level Side B/C settlement reimbursement ($90M in Towers Watson) rather than defense legal fees."
+    ]
+  },
+  "detection_prompt": "Before signing a public M&A merger agreement or binding a 6-year D&O run-off tail policy, inspect the definition of 'Loss' for the Bump-Up Exclusion and verify it applies solely 'where the Insured Organization is the acquiring entity' (plus Side A carve-outs and Delaware governing law).",
+  "related_advisories": [
+    "LVE-2026-0097",
+    "LVE-2026-0010",
+    "LVE-2026-0089"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

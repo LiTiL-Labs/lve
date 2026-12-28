@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0077",
+  "revision": 1,
+  "pin": "LVE-2026-0077@1",
+  "state": "published",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0077",
+  "json_url": "https://lve.litil.ai/LVE-2026-0077.json",
+  "legacy_aliases": [],
+  "title": "The Lehman Dante Synthetic CDO Swap-Priority Flip Clause",
+  "historical_tag": "(Perpetual v. BNY / Lehman v. BofA, 2010-2020)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1036@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Bankruptcy & Civil Procedure",
+    "Credit & Indentures"
+  ],
+  "governing_law": "England & Wales / New York (Chapter 11)",
+  "affected_instrument": "Dante Multi-Issuer Synthetic CDO Programme Supplemental Trust Deed & Swap Confirmation ('Swap Counterparty Priority' vs. 'Noteholder Priority')",
+  "proposition": "Synthetic CDO waterfalls routinely placed the swap dealer first ('Swap Counterparty Priority') unless the dealer defaulted, upon which priority flipped behind investors ('Noteholder Priority'); when Lehman collapsed, S.D.N.Y. struck the flip down as an unlawful ipso facto forfeiture (422 B.R. 407, 2010) while the UK Supreme Court upheld the exact same clause ([2011] UKSC 38), before the Second Circuit reversed course a decade later in 2020 (970 F.3d 91) by holding integrated flip waterfalls protected under the 11 U.S.C. § 560 swap safe harbor.",
+  "mechanics": [
+    "Under synthetic CDO SPVs such as the Dante Programme (and dozens of similar credit-linked note conduits), investor cash sat in collateral held by BNY Corporate Trustee Services under a dual waterfall: normally, swap counterparty Lehman Brothers Special Financing Inc. (LBSF) held senior priority over collateral proceeds, but if an Event of Default (including bankruptcy) occurred with respect to LBSF, collateral priority flipped to 'Noteholder Priority,' subordinating LBSF's in-the-money swap termination claim behind noteholders.",
+    "In January 2010 (422 B.R. 407), S.D.N.Y. Bankruptcy Judge Peck held the Dante flip clause unenforceable in Chapter 11 as an ipso facto modification under 11 U.S.C. §§ 365(e)(1) and 541(c)(1)(B) and outside Section 560 because the priority waterfall sat inside the Trust Deed rather than the ISDA Schedule; eighteen months later, on July 27, 2011 ([2011] UKSC 38), the UK Supreme Court unanimously upheld the exact same Dante flip clause under English anti-deprivation law, forcing a settlement across conflicting cross-border orders.",
+    "In follow-on litigation across 44 other synthetic CDOs totaling roughly $1 billion of collateral, Judge Shelley Chapman and a unanimous Second Circuit panel (Lehman Bros. Special Fin. Inc. v. Bank of America N.A., 970 F.3d 91, Aug. 11, 2020) held that even assuming a flip clause is ipso facto, priority distribution upon early termination forms part of 'liquidating' the swap under 11 U.S.C. § 560 whenever the swap confirmation incorporates the indenture waterfall, rendering integrated flip clauses fully enforceable in U.S. bankruptcy."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "dante-cdo-priority-flip-560",
+        "mode": "contract",
+        "class_pin": "LVC-1036@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Swap-integrated CDO waterfall flips dealer from 1st-lien priority to subordinated zero recovery",
+        "premise": "Synthetic CDO SPVs hold $1B of collateral backing credit-linked notes and an in-the-money swap with LBSF; swap confirmations incorporate the indenture's default-triggered flip from Swap Counterparty Priority to Noteholder Priority.",
+        "source_refs": [
+          "dante-sdny-2010",
+          "belmont-uksc-2011",
+          "lehman-bofa-2cir-2020",
+          "usc-11-560"
+        ],
+        "record_outcome": "After S.D.N.Y. struck down a non-integrated flip in 2010 (422 B.R. 407) and UKSC upheld it in 2011 ([2011] UKSC 38), the Second Circuit upheld integrated flip distributions 3-0 in 2020 (970 F.3d 91) covering ~$1B across 44 CDOs.",
+        "steps": [
+          {
+            "id": "incorporate-flip-waterfall-into-swap",
+            "actor": "CDO Arranger & Swap Counterparty",
+            "clause_gate": "ISDA Schedule + Indenture Priority Waterfall",
+            "move": "Incorporates the CDO Indenture's dual waterfall ('Swap Counterparty Priority' flipping to 'Noteholder Priority' upon Swap Default) directly into the Swap Confirmation.",
+            "effect": "Pulls collateral-distribution ranking inside the statutory definition of a 'swap agreement' under 11 U.S.C. § 101(53B).",
+            "source_refs": [
+              "lehman-bofa-2cir-2020",
+              "usc-11-560"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1's 90-day Section 2(a)(iii) sunset forces close-out termination rather than preventing priority subordination upon termination."
+              },
+              "how_stopped": "L2 aligns cross-document governing law and explicitly prices or caps default-subordination haircuts across both U.S. and UK insolvency regimes."
+            }
+          },
+          {
+            "id": "terminate-and-flip-upon-bankruptcy",
+            "actor": "CDO Indenture Trustees",
+            "clause_gate": "ISDA § 6(a) Termination + Noteholder Priority Flip",
+            "move": "Terminates the swaps upon Lehman's Chapter 11 filing and distributes ~$1B of SPV collateral to CDO noteholders first.",
+            "effect": "Wipes out LBSF's in-the-money senior swap termination recovery on limited-recourse SPV collateral.",
+            "source_refs": [
+              "belmont-uksc-2011",
+              "lehman-bofa-2cir-2020"
+            ]
+          },
+          {
+            "id": "invoke-section-560-safe-harbor",
+            "actor": "CDO Trustees & Noteholders in Second Circuit",
+            "clause_gate": "11 U.S.C. § 560 ('Liquidation' of a Swap Agreement)",
+            "move": "Defeats the Lehman estate's ipso facto clawback suit by establishing that waterfall distribution is part of swap 'liquidation.'",
+            "effect": "Second Circuit affirms dismissal 3-0 (970 F.3d 91), cementing $1B distribution to noteholders.",
+            "source_refs": [
+              "lehman-bofa-2cir-2020",
+              "usc-11-560"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "$1B Synthetic CDO Collateral Distribution (44 CDOs)",
+          "before_label": "Pre-Bankruptcy Swap Priority",
+          "after_label": "Integrated § 560 Flip Executed",
+          "closed_label": "Explicitly Priced Two-Way Parity",
+          "rows": [
+            {
+              "label": "Insolvent Swap Dealer Estate Recovery",
+              "before_text": "1st-lien priority (~$1B mark-to-market)",
+              "after_text": "$0 (subordinated behind CDO notes)",
+              "closed_text": "Pari passu or agreed two-way close-out share",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 80
+            },
+            {
+              "label": "Synthetic CDO Noteholder Collateral Share",
+              "before_text": "Junior to dealer swap close-out claim",
+              "after_text": "100% (~$1B distributed under § 560)",
+              "closed_text": "Explicit cross-border waterfall parity",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 100,
+              "closed_weight": 50
+            }
+          ],
+          "footnote": "Compare Dante, 422 B.R. 407 (2010), Belmont Park, [2011] UKSC 38, and LBSF v. BofA, 970 F.3d 91 (2d Cir. 2020).",
+          "source_refs": [
+            "lehman-bofa-2cir-2020",
+            "belmont-uksc-2011"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2004"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2004"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2008-10"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2009-05"
+      },
+      "first_litigated_date": {
+        "precision": "month",
+        "value": "2009-05"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2020-08-11"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Enforceable in both UK (Belmont Park, 2011) and U.S. Second Circuit under 11 U.S.C. § 560 when integrated into the swap agreement (970 F.3d 91, 2020)"
+      },
+      "history": [
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2010-01-25"
+          },
+          "description": "Judge Peck ruled in LBSF v. BNY Corporate Trustee Services (422 B.R. 407) that the Dante flip clause was an unenforceable ipso facto clause outside Section 560.",
+          "source_refs": [
+            "dante-sdny-2010"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2011-07-27"
+          },
+          "description": "The UK Supreme Court unanimously upheld the same Dante flip clause in Belmont Park Investments v. BNY ([2011] UKSC 38) under English anti-deprivation rules.",
+          "source_refs": [
+            "belmont-uksc-2011"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-08-11"
+          },
+          "description": "In LBSF v. Bank of America N.A. (970 F.3d 91), the Second Circuit held 3-0 that waterfall flip clauses integrated into swap confirmations are immunized by 11 U.S.C. § 560.",
+          "source_refs": [
+            "lehman-bofa-2cir-2020",
+            "usc-11-560"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Bankrupt swap dealer's Chapter 11 estate holding an in-the-money swap termination claim",
+      "moving_party": "Synthetic CDO noteholders and indenture trustees flipping collateral priority upon dealer bankruptcy",
+      "protection_summary": "Bankruptcy Code §§ 365(e)(1) and 541(c)(1)(B) void contract clauses that forfeit or subordinate a debtor's property rights solely because it filed Chapter 11.",
+      "protection_basis": "11 U.S.C. §§ 365(e)(1), 541(c)(1)(B) anti-ipso-facto protections vs. 11 U.S.C. § 560 swap safe harbor.",
+      "holder_exposure": "Incorporating the CDO indenture's priority-flip waterfall into the ISDA confirmation brings the subordination inside Section 560's swap-'liquidation' shield, wiping out $1B+ of estate swap recoveries.",
+      "mover_optionality": "Trigger Early Termination upon the swap dealer's parent or direct Chapter 11 filing and distribute 100% of SPV collateral to CDO noteholders ahead of the bankrupt dealer.",
+      "who": {
+        "value": "unilateral",
+        "detail": "CDO trustee terminates swaps upon dealer Event of Default and distributes collateral under Noteholder Priority.",
+        "source_refs": [
+          "lehman-bofa-2cir-2020"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires the waterfall priority flip to be incorporated into or constitute part of the Swap Agreement under 11 U.S.C. § 560.",
+        "source_refs": [
+          "lehman-bofa-2cir-2020",
+          "dante-sdny-2010"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express switch from 'Swap Counterparty Priority' to 'Noteholder Priority' upon Swap Counterparty Event of Default.",
+        "source_refs": [
+          "belmont-uksc-2011",
+          "lehman-bofa-2cir-2020"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Early Termination notice served under ISDA Section 6(a) following bankruptcy filing.",
+        "source_refs": [
+          "lehman-bofa-2cir-2020"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Collateral distributed to noteholders is immunized from Chapter 11 ipso facto clawback under 970 F.3d 91.",
+        "source_refs": [
+          "lehman-bofa-2cir-2020"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Demotes senior secured swap-termination claim behind CDO noteholders, reducing dealer recovery on SPV collateral to zero.",
+        "source_refs": [
+          "lehman-bofa-2cir-2020",
+          "dante-sdny-2010"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under Lehman Brothers Special Financing v. Bank of America (970 F.3d 91 (2d Cir. 2020)) and Belmont Park ([2011] UKSC 38), incorporating an indenture's bankruptcy-triggered 'flip clause' into the swap confirmation immunizes complete subordination of an insolvent swap dealer's senior collateral claim under 11 U.S.C. § 560."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "usc-11-560",
+      "locator": "11 U.S.C. § 560 (applied in 970 F.3d at 100-104)",
+      "text": "The exercise of any contractual right of any swap participant or financial participant to cause the liquidation, termination, or acceleration of one or more swap agreements because of a condition of the kind specified in section 365(e)(1) of this title... shall not be stayed, avoided, or otherwise limited by operation of any provision of this title.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "cause the liquidation, termination, or acceleration of one or more swap agreements",
+        "shall not be stayed, avoided, or otherwise limited"
+      ],
+      "highlight_role": "vulnerability"
+    }
+  ],
+  "interpretation": {
+    "position": "When a swap confirmation incorporates the CDO indenture's priority-of-payments waterfall, distributing collateral under 'Noteholder Priority' upon swap-dealer bankruptcy is an integral part of 'liquidating' the swap immunized from ipso facto invalidation by 11 U.S.C. § 560.",
+    "strongest_counterargument": "In Dante (422 B.R. 407), Judge Peck reasoned that 'liquidation' under Section 560 covers calculating the net close-out dollar amount rather than stripping a bankrupt estate's senior lien rank on $1 billion of SPV collateral solely because of a bankruptcy filing.",
+    "response": "In 2020 (970 F.3d 91), the Second Circuit rejected that narrow reading of 'liquidation,' harmonizing U.S. structured-finance outcomes with the UK Supreme Court's Belmont Park decision whenever the waterfall is integrated into the swap contract.",
+    "outcome": "upheld",
+    "source_refs": [
+      "lehman-bofa-2cir-2020",
+      "belmont-uksc-2011",
+      "dante-sdny-2010"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "U.S. Bankruptcy Code (S.D.N.Y. 2010; Second Circuit 2020) and English Insolvency Law (UKSC 2011).",
+    "reviewed_sources": [
+      {
+        "id": "dante-sdny-2010",
+        "kind": "opinion",
+        "title": "Lehman Brothers Special Financing Inc. v. BNY Corporate Trustee Services Ltd. (Dante)",
+        "publisher": "U.S. Bankruptcy Court for the Southern District of New York",
+        "citation": "422 B.R. 407 (Bankr. S.D.N.Y. Jan. 25, 2010)",
+        "pin_cite": "Initial Chapter 11 Ruling Striking Down Non-Integrated Dante Flip Clause Under §§ 365(e)(1) & 541(c)(1)(B)",
+        "url": "https://www.courtlistener.com/opinion/1981201/lehman-bros-special-financing-inc-v-bny-corporate-trustee-services-ltd/",
+        "retrieved_date": "2026-12-28",
+        "version": "Memorandum Decision (Jan. 25, 2010)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "belmont-uksc-2011",
+        "kind": "opinion",
+        "title": "Belmont Park Investments PTY Ltd v. BNY Corporate Trustee Services Ltd and Lehman Brothers Special Financing Inc",
+        "publisher": "Supreme Court of the United Kingdom",
+        "citation": "[2011] UKSC 38 (July 27, 2011)",
+        "pin_cite": "Unanimous Judgment Upholding Dante Flip Clause Under English Anti-Deprivation Rule",
+        "url": "https://www.bailii.org/uk/cases/UKSC/2011/38.html",
+        "retrieved_date": "2026-12-28",
+        "version": "UKSC Judgment (July 27, 2011)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lehman-bofa-2cir-2020",
+        "kind": "opinion",
+        "title": "Lehman Brothers Special Financing Inc. v. Bank of America National Association",
+        "publisher": "U.S. Court of Appeals for the Second Circuit",
+        "citation": "970 F.3d 91 (2d Cir. Aug. 11, 2020)",
+        "pin_cite": "Holding Swap-Integrated Priority Flip Distributions Protected as Swap 'Liquidation' Under 11 U.S.C. § 560",
+        "url": "https://www.courtlistener.com/opinion/4774214/lehman-brothers-special-financing-inc-v-bank-of-america-na/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Aug. 11, 2020)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-560",
+        "kind": "statute",
+        "title": "11 U.S.C. § 560 (Swap Agreement Safe Harbor)",
+        "publisher": "United States Code",
+        "citation": "11 U.S.C. § 560",
+        "pin_cite": "Safe Harbor Immunizing Exercise of Any Contractual Right to Cause the Liquidation of a Swap Agreement",
+        "url": "https://www.law.cornell.edu/uscode/text/11/560",
+        "retrieved_date": "2026-12-28",
+        "version": "Title 11 § 560",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Flip clauses contained solely in standalone non-swap agreements that are neither part of nor incorporated into a Swap Agreement remain vulnerable to 11 U.S.C. § 365(e)(1) ipso facto challenges."
+    ]
+  },
+  "detection_prompt": "Check whether structured-finance swap confirmations explicitly incorporate the indenture's priority-of-payments waterfall as a term of the Swap Agreement (triggering 11 U.S.C. § 560 safe-harbor protection) or leave priority switches isolated in a separate deed.",
+  "related_advisories": [
+    "LVE-2026-0076",
+    "LVE-2026-0078",
+    "LVE-2026-0103"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

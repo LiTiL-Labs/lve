@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1036",
+  "revision": 1,
+  "pin": "LVC-1036@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1036@1",
+  "title": "Derivatives condition-precedent freezes, ipso facto priority flips, and repo or safe-harbor conduit shields",
+  "domains": [
+    "Securities & Derivatives",
+    "Bankruptcy & Civil Procedure",
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1010@1",
+    "LVC-1030@1"
+  ],
+  "mechanism": "Standardized swap, repo, and structured-finance contracts rely on open-ended Section 2(a)(iii) payment conditions precedent, bankruptcy-triggered waterfall priority flips, haircut-driven off-balance-sheet repo sales, and Bankruptcy Code Sections 546(e) and 560 safe harbors to freeze estate cash flows or immunize leveraged buyout transfers routed through custodial banks.",
+  "detection_focus": "Inspect ISDA Master Agreement Section 2(a)(iii) Schedules, CDO indenture swap-subordination waterfalls, quarter-end repurchase-agreement collateral haircuts, and Bankruptcy Code Section 101(22)(A) bank-agency Paying Agent agreements.",
+  "defeating_conditions": [
+    "Capping ISDA Section 2(a)(iii) payment suspensions at 90 calendar days following notice of an Event of Default before mandatory close-out valuation applies.",
+    "Harmonizing governing-law and safe-harbor waterfall triggers across transaction documents and eliminating quarter-end balance-sheet derecognition on fixed-repurchase financings."
+  ],
+  "closure": {
+    "L1": {
+      "title": "90-day sunset on Section 2(a)(iii) payment suspension and removal of collateral-haircut sale accounting",
+      "requirement": "Adopt the 2014 ISDA Section 2(a)(iii) time-limit amendment (commonly set at 90 days) so non-defaulting counterparties must either waive default or designate an Early Termination Date, and account for fixed-price repos as secured borrowings regardless of collateral haircuts.",
+      "criteria": [
+        "Expires Section 2(a)(iii) condition-precedent payment suspension 90 days after written notice from the defaulting party or bankruptcy representative.",
+        "Eliminates collateral-margin tests allowing fixed-repurchase borrowings to be derecognized as sales at quarter-end."
+      ],
+      "rider": "Condition precedent relief under Section 2(a)(iii) shall expire ninety (90) calendar days after receipt of written notice of a continuing Event of Default unless the Non-Defaulting Party designates an Early Termination Date within such period.",
+      "residual_risk": "Cross-border structured-note indentures can still trigger split U.S. versus English ipso facto rulings unless swap liquidation mechanics fall squarely within 11 U.S.C. § 560."
+    },
+    "L2": {
+      "title": "Unified Section 560 swap-liquidation integration and transfer-by-transfer LBO agency limits",
+      "requirement": "Integrate swap-priority subordination clauses directly into the swap confirmation and indenture as a single Section 560 liquidation right, and test Section 546(e) bank-customer agency separately on each transfer leg.",
+      "criteria": [
+        "Expires Section 2(a)(iii) condition-precedent payment suspension 90 days after written notice from the defaulting party or bankruptcy representative.",
+        "Eliminates collateral-margin tests allowing fixed-repurchase borrowings to be derecognized as sales at quarter-end.",
+        "Incorporates waterfall priority adjustments directly into the Swap Agreement schedule and confirmation as an integrated termination liquidation mechanic.",
+        "Restricts Section 546(e) safe-harbor protection strictly to specific transfer contracts where a financial institution acts as principal or formal statutory agent."
+      ],
+      "rider": "Condition precedent relief under Section 2(a)(iii) shall expire ninety (90) calendar days after receipt of written notice of a continuing Event of Default unless the Non-Defaulting Party designates an Early Termination Date within such period. All waterfall priority adjustments upon Swap Counterparty default form an integral liquidation term of the Swap Agreement, and no Paying Agent role on public shares shall extend agency status to separate non-agented insider share redemptions.",
+      "residual_risk": "Rolling short-term repo lines and pre-bankruptcy solvency representations can still conceal quarter-end leverage swings absent continuous average-balance reporting."
+    },
+    "L3": {
+      "title": "Continuous daily-average repo leverage disclosure and statutory alignment on conduit safe harbors",
+      "requirement": "Mandate quarterly disclosure of daily-average versus period-end repurchase obligations and limit bankruptcy safe harbors strictly to systemic market-clearing risk rather than private LBO equity cash-outs.",
+      "criteria": [
+        "Expires Section 2(a)(iii) condition-precedent payment suspension 90 days after written notice from the defaulting party or bankruptcy representative.",
+        "Eliminates collateral-margin tests allowing fixed-repurchase borrowings to be derecognized as sales at quarter-end.",
+        "Incorporates waterfall priority adjustments directly into the Swap Agreement schedule and confirmation as an integrated termination liquidation mechanic.",
+        "Restricts Section 546(e) safe-harbor protection strictly to specific transfer contracts where a financial institution acts as principal or formal statutory agent.",
+        "Discloses daily-average short-term repo borrowings alongside quarter-end balances to flag window-dressing drops exceeding 10%.",
+        "Confines Section 546(e) avoidance immunity to public securities clearing exposure rather than beneficial selling shareholders in insolvent buyouts."
+      ],
+      "rider": "Condition precedent relief under Section 2(a)(iii) shall expire ninety (90) calendar days after receipt of written notice of a continuing Event of Default unless the Non-Defaulting Party designates an Early Termination Date within such period. All waterfall priority adjustments upon Swap Counterparty default form an integral liquidation term of the Swap Agreement, and no Paying Agent role on public shares shall extend agency status to separate non-agented insider share redemptions. Each periodic financial report shall disclose daily-average and maximum intra-quarter repurchase liabilities alongside period-end balances, and safe-harbor settlement shields shall not immunize beneficial equity redemptions by an insolvent debtor.",
+      "residual_risk": "Cross-border insolvency recognition under Chapter 15 can still produce divergent forum remedies when collateral sits outside the United States."
+    }
+  }
+}

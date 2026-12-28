@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0081",
+  "revision": 1,
+  "pin": "LVE-2026-0081@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0081",
+  "json_url": "https://lve.litil.ai/LVE-2026-0081.json",
+  "legacy_aliases": [],
+  "title": "The Retail Co-Tenancy $0-Rent Cliff vs. Unenforceable Penalty",
+  "historical_tag": "(Grand Prospect v. Ross Dress for Less, Cal. App. 2015)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1037@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "California",
+  "affected_instrument": "Porterville Shopping Center Commercial Lease §§ 1.7 & 6.1(b) (Opening Anchor Co-Tenancy Abatement Reducing Rent to $0 While Occupying Premises)",
+  "proposition": "National retail chains routinely negotiate opening and ongoing 'co-tenancy' clauses cutting their base rent to $0 (or 2% of sales) whenever an anchor department store vacates; when Mervyn's filed bankruptcy and closed before Ross opened in Porterville, Ross took possession without opening or operating and paid $0 rent for a year, prompting the California Court of Appeal (232 Cal. App. 4th 1332) to strike down the $0-rent cliff as an unlawful $39,500/month penalty under Cal. Civ. Code § 1671 while upholding Ross's separate lease-termination right.",
+  "mechanics": [
+    "Under Ross Dress for Less's 10-year Porterville shopping-center lease (at $39,500/month base rent), Section 6.1(b) conditioned Ross's duty to open and pay rent on department store Mervyn's operating in 76,000 sq. ft. on neighboring space neither owned nor controlled by the landlord; if Mervyn's failed to operate, Ross could take full possession, sell merchandise if it chose, pay $0 base rent for up to 12 months, and then terminate.",
+    "After Mervyn's filed Chapter 11 and liquidated in 2008, the landlord spent $2.3 million building out Ross's store; Ross accepted delivery of the space, refused to pay a cent of the $39,500/month rent (even though Ross's own pre-lease projections estimated zero adverse sales impact from Mervyn's absence), and terminated after 12 months of free occupancy.",
+    "On January 12, 2015 (232 Cal. App. 4th 1332), the California Court of Appeal distinguished condition-precedent termination rights from rent-forfeiture remedies: it upheld Ross's option to terminate at Month 12, but struck down the $0-rent abatement as an unenforceable penalty under Cal. Civ. Code § 1671 because forfeiting $39,500/month bore no proportional relationship to the $0 anticipated harm from Mervyn's closure, awarding the landlord $672,100 in unpaid rent."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "ross-cotenancy-zero-rent-cliff",
+        "mode": "contract",
+        "class_pin": "LVC-1037@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Third-party anchor bankruptcy triggers $0-rent occupancy until struck down under § 1671",
+        "premise": "Ross's lease cuts $39,500/month rent to $0 if neighboring Mervyn's (on a parcel the landlord does not own) fails to open; Mervyn's liquidates in Chapter 11, and Ross holds possession for 12 months at $0 rent.",
+        "source_refs": [
+          "ross-calapp-2015"
+        ],
+        "record_outcome": "California Court of Appeal awarded the landlord $672,100 in unpaid rent (striking the $0-rent cliff as an unlawful penalty) while upholding Ross's Month-12 termination (232 Cal. App. 4th 1332).",
+        "steps": [
+          {
+            "id": "tie-rent-to-non-owned-anchor",
+            "actor": "National Retailer & Shopping-Center Landlord",
+            "clause_gate": "Lease § 6.1(b) Opening Co-Tenancy ($0 Rent Cliff)",
+            "move": "Conditions $39,500/month rent on Mervyn's operating on an unowned adjacent parcel, with $0 rent during possession if Mervyn's closes.",
+            "effect": "Shifts 100% of third-party department-store bankruptcy risk onto the landlord's rent roll.",
+            "source_refs": [
+              "ross-calapp-2015"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses CMBS solvency triggers and cure injunctions rather than retail co-tenancy rent cliffs."
+              },
+              "how_stopped": "L2 requires demonstrated sales-drop thresholds, flexible replacement-anchor cure rights, and an 18-month sunset forcing full base-rent resumption or termination."
+            }
+          },
+          {
+            "id": "hold-possession-for-12-months-at-zero-rent",
+            "actor": "Retail Tenant (Ross)",
+            "clause_gate": "Mervyn's Chapter 11 Closure + § 6.1(b) Election",
+            "move": "Accepts delivery of the $2.3M built-out store, withholds 100% of rent for 12 months despite projecting $0 sales harm, and terminates at Month 12.",
+            "effect": "Deprives the landlord of $672,100 in base rent and CAM charges while tying up the premises.",
+            "source_refs": [
+              "ross-calapp-2015"
+            ]
+          },
+          {
+            "id": "invalidate-zero-rent-penalty-uphold-exit",
+            "actor": "California Court of Appeal",
+            "clause_gate": "Cal. Civ. Code § 1671 Proportionality Rule",
+            "move": "Holds $0 rent for 12 months disproportionate to $0 expected sales harm ($672,100 awarded), while enforcing Month-12 termination.",
+            "effect": "Splits co-tenancy drafting nationwide into calibrated sales-drop tiers versus termination options.",
+            "source_refs": [
+              "ross-calapp-2015"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "12-Month Rent Outcome After Neighboring Anchor Bankruptcy",
+          "before_label": "Full Contract Base Rent",
+          "after_label": "Uncapped $0 Co-Tenancy Cliff",
+          "closed_label": "Calibrated Sales-Drop + 18-Mo Sunset (L2)",
+          "rows": [
+            {
+              "label": "Landlord Rental Recovery During Possession",
+              "before_text": "$672,100 base rent & charges",
+              "after_text": "$0 paid (restored by CA court under § 1671)",
+              "closed_text": "Proportional substitute rent + 18-mo sunset",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 75
+            },
+            {
+              "label": "Tenant Rent-Free Occupancy Leverage",
+              "before_text": "Must pay full $39,500/mo base rent",
+              "after_text": "12 months exclusive possession at $0",
+              "closed_text": "Abatement tied strictly to verified sales drop",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 100,
+              "closed_weight": 45
+            }
+          ],
+          "footnote": "Grand Prospect Partners, L.P. v. Ross Dress for Less, Inc., 232 Cal. App. 4th 1332 (2015).",
+          "source_refs": [
+            "ross-calapp-2015"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "month",
+        "value": "2008-04"
+      },
+      "effective_date": {
+        "precision": "month",
+        "value": "2008-04"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2009-02"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2015-01-12"
+      },
+      "first_litigated_date": {
+        "precision": "year",
+        "value": "2010"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2015-01-12"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Enforced across many non-California jurisdictions where courts treat co-tenancy substitute rent as an agreed dual rent structure rather than liquidated damages"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2009-02"
+          },
+          "description": "Following Mervyn's 2008 bankruptcy closure on an adjacent parcel, Ross took possession of its newly built Porterville store and paid $0 rent for 12 months under Lease § 6.1(b).",
+          "source_refs": [
+            "ross-calapp-2015"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-01-12"
+          },
+          "description": "In Grand Prospect Partners, L.P. v. Ross Dress for Less, Inc. (232 Cal. App. 4th 1332), the California Court of Appeal invalidated the $0-rent abatement as an unlawful § 1671 penalty ($672,100 awarded) while upholding Ross's Month-12 termination.",
+          "source_refs": [
+            "ross-calapp-2015"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Shopping-center landlord and mortgage lender when a third-party anchor store files bankruptcy",
+      "moving_party": "National inline retail tenant occupying space at $0 or token percentage rent under an anchor co-tenancy cliff",
+      "protection_summary": "Tenants taking exclusive possession of newly built retail space owe base rent unless proportionally harmed by a landlord breach.",
+      "protection_basis": "Commercial lease rent covenant and Cal. Civ. Code § 1671 rule against disproportionate penalties.",
+      "holder_exposure": "Outside California's § 1671 proportionality scrutiny (and whenever percentage-of-sales substitute rent clears minimal reasonableness), anchor bankruptcy triggers domino co-tenancy rent drops across an entire center while tenants stay open.",
+      "mover_optionality": "Draft co-tenancy rent reductions as a 'dual-tier conditional rent schedule' tied to estimated foot-traffic loss (e.g., 50% base rent or 3%-to-4% of gross sales) rather than $0 rent, or trigger center-wide rent cuts when one anchor closes.",
+      "who": {
+        "value": "unilateral",
+        "detail": "National tenant unilaterally switches to $0 or substitute co-tenancy rent upon anchor vacancy.",
+        "source_refs": [
+          "ross-calapp-2015"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered when named anchor (or stated % of GLA) ceases operating, even on a parcel the landlord does not own.",
+        "source_refs": [
+          "ross-calapp-2015"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express Section 6.1(b) co-tenancy rent abatement; tested under Cal. Civ. Code § 1671 proportionality.",
+        "source_refs": [
+          "ross-calapp-2015"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Written co-tenancy failure notice withholding base rent.",
+        "source_refs": [
+          "ross-calapp-2015"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Struck down in California when $0 rent bears zero relation to sales impact ($672,100 rent restored), whereas modest percentage-rent tiers and termination rights survive.",
+        "source_refs": [
+          "ross-calapp-2015"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Slashes landlord rental cash flow to $0 during 12-month occupancy and triggers mortgage debt-service default.",
+        "source_refs": [
+          "ross-calapp-2015"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Under Grand Prospect Partners v. Ross Dress for Less (232 Cal. App. 4th 1332 (2015)), a $0-rent retail co-tenancy cliff triggered by a non-owned anchor's bankruptcy fails as an unenforceable Cal. Civ. Code § 1671 penalty when uncalibrated to actual sales harm, though proportional substitute-rent tiers and termination rights remain enforceable."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ross-calapp-2015",
+      "locator": "232 Cal. App. 4th at 1361-1365 (Holding $39,500/Month Rent Forfeiture an Unreasonable Penalty)",
+      "text": "Because Ross did not anticipate any loss of sales or profits from Mervyn's failure to operate on the neighboring parcel, relieving Ross of $39,500 per month in rent while Ross held exclusive possession of the store bore no reasonable relationship to anticipated harm and constituted an unenforceable penalty under Civil Code section 1671.",
+      "treatment": "summary"
+    }
+  ],
+  "interpretation": {
+    "position": "From the tenant's perspective, reduced or $0 rent during an anchor vacancy is simply a conditional dual-rent schedule reflecting a smaller shopping center rather than damages for breach; from the landlord's perspective under California law, forfeiting 100% of rent over an uncontrollable third-party bankruptcy with $0 projected sales loss is an illegal penalty.",
+    "strongest_counterargument": "Both parties were sophisticated commercial real-estate negotiators represented by counsel under Cal. Civ. Code § 1671(b)'s presumption of validity, and Ross never forced the landlord to sign a co-tenancy tied to Mervyn's.",
+    "response": "The Fifth District drew a sharp line between termination and rent forfeiture: a conditional termination option does not forfeit rent while occupying space (upheld), whereas occupying a $2.3M newly built store for $0 rent with zero projected traffic loss fails § 1671 proportionality ($672,100 rent restored).",
+    "outcome": "mixed",
+    "source_refs": [
+      "ross-calapp-2015"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "California commercial lease law (Cal. Civ. Code § 1671; Jan. 12, 2015 Court of Appeal opinion, review denied Apr. 15, 2015).",
+    "reviewed_sources": [
+      {
+        "id": "ross-calapp-2015",
+        "kind": "opinion",
+        "title": "Grand Prospect Partners, L.P. v. Ross Dress for Less, Inc.",
+        "publisher": "California Court of Appeal, Fifth Appellate District",
+        "citation": "232 Cal. App. 4th 1332, 182 Cal. Rptr. 3d 235 (Cal. Ct. App. Jan. 12, 2015)",
+        "pin_cite": "Invalidating $0-Rent Co-Tenancy Abatement as Unenforceable Penalty While Upholding Lease Termination Option",
+        "url": "https://www.courtlistener.com/opinion/2769062/grand-prospect-partners-v-ross-dress-for-less-inc/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Jan. 12, 2015)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "Courts in several non-California jurisdictions enforce co-tenancy substitute-rent formulas between sophisticated landlords and national retailers as an agreed alternative rent schedule without applying liquidated-damages scrutiny."
+    ]
+  },
+  "detection_prompt": "Check retail lease co-tenancy clauses for (1) anchors located on separately owned parcels outside landlord control, (2) $0 or deep abatement tiers uncalibrated to demonstrated gross-sales drops, and (3) absence of an 18-month sunset forcing the tenant to resume full base rent or terminate.",
+  "related_advisories": [
+    "LVE-2026-0082",
+    "LVE-2026-0083",
+    "LVE-2026-0084"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}

@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0087",
+  "revision": 1,
+  "pin": "LVE-2026-0087@1",
+  "state": "published",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0087",
+  "json_url": "https://lve.litil.ai/LVE-2026-0087.json",
+  "legacy_aliases": [],
+  "title": "The Out-of-State Non-Compete Choice-of-Law Race vs. California § 16600.5",
+  "historical_tag": "(DraftKings v. Hermalyn, 1st Cir. 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1038@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Corporate Governance"
+  ],
+  "governing_law": "Massachusetts / California (Conflict of Laws)",
+  "affected_instrument": "DraftKings Equity Incentive Non-Compete Agreement (Massachusetts Choice-of-Law & Forum Clause) vs. Cal. Bus. & Prof. Code §§ 16600 & 16600.5",
+  "proposition": "Effective January 1, 2024, California enacted Bus. & Prof. Code § 16600.5 declaring out-of-state non-competes void 'regardless of where and when the contract was signed'; yet just weeks later, when a senior executive moved to Los Angeles, established California residency, and jumped to Fanatics while filing a first-to-file California declaratory suit, DraftKings sued in Boston under a Massachusetts choice-of-law clause and won a nationwide preliminary injunction affirmed 3-0 by the First Circuit (118 F.4th 416), proving home-state forum and choice-of-law clauses still enforce non-competes against departing executives outside California state courts.",
+  "mechanics": [
+    "California AB 1076 and SB 699 (codified at Cal. Bus. & Prof. Code §§ 16600 and 16600.5, eff. Jan. 1, 2024) expanded California's century-old non-compete ban extra-territorially, making any non-compete unenforceable in California 'regardless of where and when the contract was signed' and creating an employee private right of action for injunctive relief and attorney's fees.",
+    "In late January 2024, ahead of Super Bowl LVIII, DraftKings SVP of Growth Michael Hermalyn (who lived in New Jersey and worked primarily out of New York and New Jersey while traveling to DraftKings' Boston headquarters, and had signed equity awards containing a one-year non-compete governed by Massachusetts law) flew to Los Angeles, leased an apartment, got a California driver's license, resigned to lead Fanatics VIP in LA, and immediately sued DraftKings in Los Angeles Superior Court under § 16600.5.",
+    "DraftKings sued days later in the U.S. District Court for the District of Massachusetts, where Hermalyn's contract conformed to the 2018 Massachusetts Noncompetition Agreement Act (Mass. Gen. Laws ch. 149, § 24L); on September 26, 2024 (118 F.4th 416), the First Circuit affirmed a nationwide preliminary injunction barring Hermalyn from competing at Fanatics even inside California, holding under Massachusetts conflict-of-laws rules (Restatement (Second) § 187) that California lacked a 'materially greater interest' than Massachusetts in a Boston company's contract with a NJ-based executive who moved to California days before resigning."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "draftkings-massachusetts-forum-beats-ca-16600-5",
+        "mode": "contract",
+        "class_pin": "LVC-1038@1",
+        "profile_index": 0,
+        "basis": "documented",
+        "scenario_title": "Boston choice-of-law and federal injunction defeat executive's move to California under § 16600.5",
+        "premise": "A NJ-based executive of Boston-headquartered DraftKings signs a 1-year equity non-compete governed by Massachusetts law, moves to Los Angeles in Jan. 2024, joins Fanatics, and sues first in LA under new Cal. Bus. & Prof. Code § 16600.5.",
+        "source_refs": [
+          "draftkings-1cir-2024",
+          "cal-bpc-16600-5"
+        ],
+        "record_outcome": "First Circuit affirmed 3-0 a nationwide preliminary injunction barring competitive work at Fanatics even inside California (118 F.4th 416).",
+        "steps": [
+          {
+            "id": "anchor-equity-noncompete-in-hq-state",
+            "actor": "Boston Employer (DraftKings)",
+            "clause_gate": "MNAA-Compliant Equity Award + Mass. Choice of Law",
+            "move": "Drafts the 1-year executive non-compete to comply with the Massachusetts Noncompetition Agreement Act under Massachusetts governing law and forum.",
+            "effect": "Establishes a strong headquarters nexus under Restatement (Second) of Conflict of Laws § 187.",
+            "source_refs": [
+              "draftkings-1cir-2024"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses mass-arbitration batching and Exchange Act corporate bylaws rather than interstate employee non-compete conflicts."
+              },
+              "how_stopped": "L2 ties post-employment restrictive covenants to the jurisdiction where the employee primarily worked over the trailing 12 months (protecting genuine California workers under Cal. Lab. Code § 925 while preventing eve-of-exit state-hopping surprises)."
+            }
+          },
+          {
+            "id": "relocate-to-la-and-file-first-under-16600-5",
+            "actor": "Departing Executive & New California Employer",
+            "clause_gate": "Cal. Bus. & Prof. Code § 16600.5 First-to-File Suit",
+            "move": "Leases an LA apartment, obtains a CA license, resigns, and files first in LA Superior Court invoking § 16600.5's 'regardless of where signed' ban.",
+            "effect": "Attempts to void the Boston non-compete overnight via residency change.",
+            "source_refs": [
+              "draftkings-1cir-2024",
+              "cal-bpc-16600-5"
+            ]
+          },
+          {
+            "id": "win-nationwide-injunction-in-d-mass",
+            "actor": "D. Mass. & First Circuit Court of Appeals",
+            "clause_gate": "Klaxon / Restatement § 187(2)(b) Rule 65 Injunction",
+            "move": "Applies Massachusetts choice-of-law rules, holds California lacks a materially greater interest, and enjoins competitive work nationwide.",
+            "effect": "Enforces the 1-year non-compete inside California despite § 16600.5 (affirmed 3-0 at 118 F.4th 416).",
+            "source_refs": [
+              "draftkings-1cir-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "1-Year Non-Compete Enforceability After Executive Relocates to CA",
+          "before_label": "Expected CA § 16600.5 Immunity",
+          "after_label": "Home-Forum Federal Injunction (DraftKings)",
+          "closed_label": "Trailing 12-Mo Primary Work-State Rule (L2)",
+          "rows": [
+            {
+              "label": "Relocating Executive Freedom to Compete in CA",
+              "before_text": "Assumed 100% exempt under SB 699 / § 16600.5",
+              "after_text": "Enjoined nationwide for full 12-month term",
+              "closed_text": "Governed clearly by trailing 12-mo work state",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 60
+            },
+            {
+              "label": "Out-of-State HQ Employer Restraint Enforcement",
+              "before_text": "Threatened by eve-of-departure flight to CA",
+              "after_text": "100% enforced via D. Mass. Rule 65 order",
+              "closed_text": "Predictable work-state nexus without forum race",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 100,
+              "closed_weight": 75
+            }
+          ],
+          "footnote": "DraftKings Inc. v. Hermalyn, 118 F.4th 416 (1st Cir. Sept. 26, 2024).",
+          "source_refs": [
+            "draftkings-1cir-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2023"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-01-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-02-01"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-02-08"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2024-02-01"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-09-26"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Inter-state courthouse races between Cal. Bus. & Prof. Code § 16600.5 and Delaware/Massachusetts forum-and-choice-of-law equity awards remain active nationwide"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-01-01"
+          },
+          "description": "California SB 699 (Bus. & Prof. Code § 16600.5) took effect, declaring non-competes unenforceable in California regardless of where and when signed.",
+          "source_refs": [
+            "cal-bpc-16600-5"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-02-01"
+          },
+          "description": "Executive Hermalyn relocated to California, joined Fanatics, and filed a California § 16600.5 suit; DraftKings counter-sued in D. Mass. and won a TRO/preliminary injunction.",
+          "source_refs": [
+            "draftkings-1cir-2024"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-09-26"
+          },
+          "description": "In DraftKings Inc. v. Hermalyn (118 F.4th 416), the First Circuit affirmed 3-0 enforcing Massachusetts choice-of-law and upholding a nationwide non-compete injunction covering work in California.",
+          "source_refs": [
+            "draftkings-1cir-2024",
+            "cal-bpc-16600-5"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-28",
+      "published_date": "2026-12-28",
+      "last_modified_date": "2026-12-28"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "California employer and relocating executive relying on Cal. Bus. & Prof. Code § 16600.5's 'regardless of where signed' immunity",
+      "moving_party": "Out-of-state headquarters employer enforcing an equity-linked non-compete in its home federal court under home-state choice of law",
+      "protection_summary": "Cal. Bus. & Prof. Code § 16600.5 declares any non-compete void for California workers regardless of where or when the contract was executed.",
+      "protection_basis": "Cal. Bus. & Prof. Code §§ 16600, 16600.5 and California Labor Code § 925.",
+      "holder_exposure": "A federal court sitting in the former employer's headquarters state applies that forum's Restatement § 187 choice-of-law rules rather than California § 16600.5, issuing a personal nationwide injunction that binds the executive even while sitting in Los Angeles.",
+      "mover_optionality": "Pair MNAA-compliant equity non-competes with an exclusive headquarters-state forum and choice-of-law clause, then move immediately for a federal Rule 65 preliminary injunction in the headquarters district before any California judgment reaches finality.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Former employer files immediate federal preliminary-injunction motion in contractual home forum.",
+        "source_refs": [
+          "draftkings-1cir-2024"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires real headquarters nexus and prior non-California employment history so California lacks a 'materially greater interest' under Restatement § 187(2)(b).",
+        "source_refs": [
+          "draftkings-1cir-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Forum-state conflict-of-laws rules (D. Mass. applying Mass. Restatement § 187) override California's unilateral extraterritorial statute (§ 16600.5).",
+        "source_refs": [
+          "draftkings-1cir-2024",
+          "cal-bpc-16600-5"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Parallel cross-country TRO and preliminary-injunction filings within days of resignation.",
+        "source_refs": [
+          "draftkings-1cir-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "One-year non-compete clock runs to completion under federal appellate injunction.",
+        "source_refs": [
+          "draftkings-1cir-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Neutralizes California § 16600.5 protection via an in personam out-of-state federal injunction binding the executive nationwide.",
+        "source_refs": [
+          "draftkings-1cir-2024",
+          "cal-bpc-16600-5"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Under DraftKings Inc. v. Hermalyn (118 F.4th 416 (1st Cir. 2024)), moving to California and filing first under Cal. Bus. & Prof. Code § 16600.5 does not stop a non-California employer from winning an enforceable nationwide non-compete injunction in its own home-state federal court under a home-state choice-of-law clause."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cal-bpc-16600-5",
+      "locator": "Cal. Bus. & Prof. Code § 16600.5(a)-(b)",
+      "text": "Any contract that is void under this chapter is unenforceable regardless of where and when the contract was signed. An employer or former employer shall not attempt to enforce a contract that is void under this chapter regardless of whether the contract was signed and the employment was maintained outside of California.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "regardless of where and when the contract was signed",
+        "employment was maintained outside of California"
+      ],
+      "highlight_role": "patch"
+    }
+  ],
+  "interpretation": {
+    "position": "A federal diversity court sitting in Massachusetts applies Massachusetts conflict-of-laws rules (Klaxon Co. v. Stentor); under Restatement (Second) § 187(2), California cannot manufacture a 'materially greater interest' over a Boston employer's contract with a New Jersey executive simply by declaring its own statute extraterritorial when the executive moved to LA days before quitting.",
+    "strongest_counterargument": "Hermalyn became a bona fide California resident employed by a California-operating employer (Fanatics), and enforcing a one-year restraint inside California directly frustrates § 16600.5's sovereign labor-mobility policy.",
+    "response": "The First Circuit affirmed 3-0 that one state's legislature cannot unilaterally dictate another forum's Restatement balancing test, keeping parallel-forum non-compete injunctions fully potent for out-of-state headquarters employers.",
+    "outcome": "upheld",
+    "source_refs": [
+      "draftkings-1cir-2024",
+      "cal-bpc-16600-5"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-28",
+    "jurisdiction_and_vintage": "Massachusetts conflict-of-laws and Mass. Noncompetition Agreement Act vs. California Bus. & Prof. Code § 16600.5 (1st Cir. Sept. 26, 2024).",
+    "reviewed_sources": [
+      {
+        "id": "draftkings-1cir-2024",
+        "kind": "opinion",
+        "title": "DraftKings Inc. v. Hermalyn",
+        "publisher": "U.S. Court of Appeals for the First Circuit",
+        "citation": "118 F.4th 416 (1st Cir. Sept. 26, 2024)",
+        "pin_cite": "Affirming Massachusetts Choice of Law and Nationwide Non-Compete Preliminary Injunction Notwithstanding Cal. Bus. & Prof. Code § 16600.5",
+        "url": "https://www.courtlistener.com/opinion/10125471/draftkings-inc-v-hermalyn/",
+        "retrieved_date": "2026-12-28",
+        "version": "Published Opinion (Sept. 26, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cal-bpc-16600-5",
+        "kind": "statute",
+        "title": "California Business and Professions Code § 16600.5 (SB 699: Extraterritorial Non-Compete Voidness)",
+        "publisher": "California State Legislature",
+        "citation": "Cal. Bus. & Prof. Code § 16600.5 (eff. Jan. 1, 2024)",
+        "pin_cite": "Declaring Non-Compete Agreements Unenforceable Regardless of Where and When Signed",
+        "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=16600.5.",
+        "retrieved_date": "2026-12-28",
+        "version": "Stats. 2023, ch. 157 (SB 699)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [],
+    "documents_not_reviewed": [],
+    "non_claims": [
+      "For employees who actually lived and worked primarily in California while employed by the former employer, California Labor Code § 925 voids out-of-state forum and choice-of-law clauses and establishes California's materially greater interest."
+    ]
+  },
+  "detection_prompt": "Check executive equity and employment restrictive covenants for forum-selection and choice-of-law clauses tied to Massachusetts or Delaware (including Delaware LP/LLC incentive-unit agreements) and compare where the executive primarily worked during the trailing 12 months.",
+  "related_advisories": [
+    "LVE-2026-0088",
+    "LVE-2026-0089",
+    "LVE-2026-0068"
+  ],
+  "reviewed_by": "Litil Labs Registry Review"
+}
