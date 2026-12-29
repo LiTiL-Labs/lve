@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0111",
+  "revision": 1,
+  "pin": "LVE-2026-0111@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0111",
+  "json_url": "https://lve.litil.ai/LVE-2026-0111.json",
+  "legacy_aliases": [],
+  "title": "The Confluent / IBM Intervening-Event Force-the-Vote & 35% Dual-Class Residual Lock",
+  "historical_tag": "(Confluent / IBM, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1044@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Confluent, Inc. / International Business Machines Corp. Agreement and Plan of Merger §§ 4.02(d), 5.01(c) & 7.01(f) (EX-2.1) paired with Dual-Class Voting Agreement §§ 1(b) & 3(d) (EX-10.1, Form 8-K filed Dec. 8, 2025)",
+  "proposition": "In IBM's $11.0 billion acquisition of Confluent, the Merger Agreement allowed Confluent's Board to make an Adverse Recommendation Change for an Intervening Event while denying any Company termination right and forcing the stockholder vote, and the sibling Class B Voting Agreement stepped down from 62% only to 35% of all outstanding voting power ('Reduced Covered Shares'), binding nearly half of typical turnout votes FOR the merger against the Board's own reversed recommendation.",
+  "mechanics": [
+    "Merger Agreement Section 4.02(d) lets Confluent's Board change its recommendation upon a major Intervening Event, yet Section 7.01(f) restricts Company termination strictly to Superior Proposals and Section 5.01(c) compels Confluent to hold the stockholder vote (and adjourn up to 60 days at IBM's request to gather votes).",
+    "Dual-class Voting Agreement Section 1(b) (EX-10.1, initially locking ~62% of total voting power via 10-vote Class B shares) omits Adverse Recommendation Change from the definition of 'Voting Agreement Termination Date.'",
+    "Instead, Section 3(d) reduces the lockup only to '35% of the total voting power of the outstanding Shares entitled to vote,' requiring unaffiliated Class A public stockholders to vote roughly 4-to-1 against IBM at typical 75%-80% turnout just to follow their own Board's recommendation."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cflt-35pct-force-vote",
+        "mode": "contract",
+        "class_pin": "LVC-1044@1",
+        "scenario_title": "Intervening Event recommendation flip vs. 35% forced-yes dual-class bloc",
+        "premise": "Major post-signing AI earnings surge triggers a § 4.02(d) Intervening Event; Confluent's Board flips its recommendation to AGAINST.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "cflt-merger-2025",
+          "cflt-voting-2025"
+        ],
+        "record_outcome": "Acquisition closed March 17, 2026; 62%-to-35% ratchet and Superior-Proposal-only termination verified verbatim in Form 8-K exhibits.",
+        "steps": [
+          {
+            "id": "board-rec-flip",
+            "actor": "Confluent Board",
+            "clause_gate": "Merger Agmt §§ 4.02(d) & 7.01(f)",
+            "move": "Issues Adverse Recommendation Change for Intervening Event; § 7.01(f) allows termination only for a Superior Proposal.",
+            "effect": "Confluent cannot pay the $453.6M break fee to exit and must convene the stockholder vote under § 5.01(c).",
+            "source_refs": [
+              "cflt-merger-2025"
+            ]
+          },
+          {
+            "id": "dual-class-ratchet",
+            "actor": "Class B Insiders / IBM",
+            "clause_gate": "Voting Agmt §§ 1(b) & 3(d)",
+            "move": "Lockup steps down from 62% to 35% of total outstanding voting power ('Reduced Covered Shares') still bound to vote YES.",
+            "effect": "IBM starts the contested vote with 35.0% of the 50.01% statutory threshold already banked.",
+            "source_refs": [
+              "cflt-voting-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Co-terminous post-termination release under L1 never fires because the Company has no right to terminate the Merger Agreement on an Intervening Event."
+              },
+              "how_stopped": "L2 releases or reduces insider lockups to <=15% (or proportional to public Class A votes) upon any compliant Adverse Recommendation Change."
+            }
+          },
+          {
+            "id": "turnout-squeeze",
+            "actor": "Public Class A Holders",
+            "clause_gate": "DGCL § 251 (>50% Outstanding Vote)",
+            "move": "At 80% turnout of the unlocked 65% pool (52% voting), IBM needs only 15.01% YES out of 52% cast.",
+            "effect": "Merger passes even if 71% of voting unlocked shares follow the Board and vote NO.",
+            "source_refs": [
+              "cflt-merger-2025",
+              "cflt-voting-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Unlocked NO-vote share required to uphold Board's recommendation flip (at 80% unlocked turnout)",
+          "before_label": "Unencumbered Vote",
+          "after_label": "With 35% Forced-Yes Lock",
+          "closed_label": "Under L2 <=15% Step-Down",
+          "rows": [
+            {
+              "label": "Public stockholder franchise weight",
+              "before_text": "Simple >50% NO blocks merger",
+              "after_text": ">71% of voting unlocked pool must vote NO",
+              "closed_text": "Standard majority tracks Board recommendation",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 30,
+              "closed_weight": 85
+            },
+            {
+              "label": "Buyer deal-certainty lock after Board flip",
+              "before_text": "Must win uncoerced majority",
+              "after_text": "35% banked + 60-day adjournment right",
+              "closed_text": "Capped at <=15% post-flip support",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 85,
+              "closed_weight": 30
+            }
+          ],
+          "footnote": "Turnout math: 35% locked YES + 15.01% of total voting power = 50.01%; 36.99% / 52% unlocked cast = 71.1% NO required.",
+          "source_refs": [
+            "cflt-merger-2025",
+            "cflt-voting-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-12-07"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-03-17"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Merger closed March 17, 2026 without an Adverse Recommendation Change"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-12-08"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public SEC filing discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2026-03-17"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-12-07"
+          },
+          "description": "Confluent and IBM executed the $11.0B Merger Agreement and 62%-to-35% dual-class Voting Agreement (filed Dec. 8, 2025).",
+          "source_refs": [
+            "cflt-merger-2025",
+            "cflt-voting-2025"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-17"
+          },
+          "description": "Acquisition closed on March 17, 2026.",
+          "source_refs": [
+            "cflt-merger-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "One-vote Class A public stockholders relying on the Board's Intervening-Event fiduciary recommendation flip (§ 4.02(d))",
+      "moving_party": "Strategic acquirer (IBM) backed by 10-vote Class B insider signatories",
+      "protection_summary": "Meaningful stockholder rejection power when the Board advises that an Intervening Event made the $31.00 deal price inadequate.",
+      "protection_basis": "Merger Agreement § 4.02(d) and Delaware Omnicare / dual-class voting principles.",
+      "holder_exposure": "Because 35% of total outstanding voting power remains contractually forced to vote YES after a Board recommendation flip (leaving only 15.01% of total voting power needed from the remaining 65% pool), IBM wins the vote even if ~77% of unlocked voting power votes NO.",
+      "mover_optionality": "Acquirer complies nominally with post-Omnicare ~35% step-down conventions while pairing dual-class 10x super-voting stock with a non-terminable Intervening-Event force-the-vote clause.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed between IBM and Confluent's dual-class Class B insider holders.",
+        "source_refs": [
+          "cflt-voting-2025"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Operates upon any pre-vote Intervening Event triggering an Adverse Recommendation Change under § 4.02(d).",
+        "source_refs": [
+          "cflt-merger-2025",
+          "cflt-voting-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Merger Agmt §§ 4.02(d), 5.01(c), and 7.01(f) force a stockholder vote where Voting Agmt § 3(d) keeps 35% of all voting power locked YES against the Board.",
+        "source_refs": [
+          "cflt-merger-2025",
+          "cflt-voting-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Filed concurrently as Form 8-K Exhibits 2.1 and 10.1 on December 8, 2025.",
+        "source_refs": [
+          "cflt-merger-2025",
+          "cflt-voting-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Company has zero right to pay the $453.6M break fee to terminate for an Intervening Event; only a supermajority public NO vote can stop closing.",
+        "source_refs": [
+          "cflt-merger-2025",
+          "cflt-voting-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Effectiveness of the Intervening-Event fiduciary out across an $11.0B public buyout.",
+        "source_refs": [
+          "cflt-merger-2025",
+          "cflt-voting-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "If an unexpected windfall led Confluent's board to tell stockholders to reject IBM's $11 billion buyout, Confluent could not cancel the deal and its dual-class insiders remained contractually forced to cast 35% of all company voting power in favor of IBM against their own board."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cflt-voting-2025",
+      "locator": "Voting Agreement, Section 3(d) (35% Reduced Covered Shares Ratchet)",
+      "text": "Notwithstanding anything in this Agreement to the contrary, in the event of an Adverse Recommendation Change made in compliance with the Merger Agreement (i) the obligations of each Stockholder set forth in this Section 3 with respect to the Covered Shares held by such Stockholder under this Agreement shall be modified such that such obligations shall only bind such Stockholder with respect to a number of Covered Shares held by such Stockholder equal to ... 35% of the total voting power of the outstanding Shares entitled to vote on the adoption of the Merger Agreement",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "in the event of an Adverse Recommendation Change",
+        "35% of the total voting power of the outstanding Shares entitled to vote"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 3(d) retains a mandatory 35% affirmative vote bloc even after the Board reverses its recommendation."
+    }
+  ],
+  "interpretation": {
+    "position": "When 62% of voting power sits in 10-vote Class B stock and the Company has zero termination right for an Intervening Event, stepping the lockup down only to 35% of all outstanding voting power leaves public one-vote Class A holders needing an overwhelming supermajority against the deal.",
+    "strongest_counterargument": "Delaware courts have declined to strike down ~33%-35% lockup ratchets where rejection remains mathematically possible and insiders themselves wish to lock in liquidity.",
+    "response": "In a single-class company with a Superior-Proposal termination out, the Board can pay the break fee and cancel the vote; in an Intervening Event with no termination right, the 35% forced-yes bloc directly opposes both the Board and unaffiliated Class A holders at a mandatory meeting.",
+    "outcome": "untested",
+    "source_refs": [
+      "cflt-merger-2025",
+      "cflt-voting-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware dual-class public M&A stack filed December 8, 2025 on SEC Form 8-K.",
+    "reviewed_sources": [
+      {
+        "id": "cflt-merger-2025",
+        "kind": "agreement",
+        "title": "Confluent, Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with IBM)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001699838, Acc. No. 0001104659-25-119081, EX-2.1",
+        "pin_cite": "§§ 4.02(d), 5.01(c), 7.01(f)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1699838/000110465925119081/tm2532777d2_ex2-1.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Dec. 8, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cflt-voting-2025",
+        "kind": "agreement",
+        "title": "Confluent, Inc. Form 8-K Exhibit 10.1 (Voting Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001699838, Acc. No. 0001104659-25-119081, EX-10.1",
+        "pin_cite": "§§ 1(b), 3(d)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1699838/000110465925119081/tm2532777d2_ex10-1.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Dec. 8, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates statutory DGCL § 251 majority-of-outstanding-voting-power math after a § 4.02(d) Adverse Recommendation Change."
+    ],
+    "documents_not_reviewed": [
+      "Individual Class B holder share conversion notices prior to record date."
+    ],
+    "non_claims": [
+      "Post-Omnicare Delaware practice frequently tolerates ~33%-35% lockup step-downs on Superior Proposals; this record documents the interaction between a 35% dual-class super-voting floor and an un-terminable Intervening Event force-the-vote clause."
+    ]
+  },
+  "detection_prompt": "In dual-class mergers, check whether the Company can terminate upon an Intervening Event Adverse Recommendation Change and compute the exact fraction of unlocked one-vote Class A shares required to defeat the merger when the Voting Agreement steps down to 35% of total voting power.",
+  "related_advisories": [
+    "LVE-2026-0110",
+    "LVE-2026-0030",
+    "LVE-2026-0051"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

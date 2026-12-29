@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0134",
+  "revision": 1,
+  "pin": "LVE-2026-0134@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0134",
+  "json_url": "https://lve.litil.ai/LVE-2026-0134.json",
+  "legacy_aliases": [],
+  "title": "The Topgolf Topco Circular Drag-Along & Minority-Veto Cross-Reference Loop",
+  "historical_tag": "(Topgolf Topco LLC, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1047@1",
+    "LVC-1029@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Topgolf Topco, LLC Amended and Restated LLC Operating Agreement §§ 6.9(g)(iii)(A) & 7.2(a) (Form 8-K EX-10.1, Acc. No. 0000837465-26-000003, 2026)",
+  "proposition": "Cross-reference audit of Topgolf Topco, LLC's 2026 Operating Agreement uncovered a circular deadlock on any company sale above $50 million while Callaway holds >=45% of its initial units: Section 6.9(g)(iii)(A) grants Callaway a sole-discretion veto over any Sale of the Company 'other than (1) pursuant to Section 7.2,' while Section 7.2(a) authorizes the Board to approve a Drag-Along Sale '(subject to any approval rights under Section 6.9(g)).'",
+  "mechanics": [
+    "Section 6.9(g)(iii)(A) states that without Callaway's prior sole-discretion consent (while holding >=45% of Initial Common Units), Topgolf shall not enter into any merger or Sale of the Company 'other than (1) pursuant to Section 7.2 or (2) for an amount less than or equal to $50,000,000.'",
+    "Turn to Section 7.2(a) ('Drag-Along Rights'): it opens with 'In the event that the Board (subject to any approval rights under Section 6.9(g)) approves a Sale of the Company (an \"Approved Sale\")...'",
+    "Evaluating a $51M+ Board-approved Drag-Along Sale without Callaway's consent produces a direct circular cross-reference deadlock: Majority Board counsel reads § 6.9(g)(iii)(A)(1)'s 'other than (1) pursuant to Section 7.2' to exempt a § 7.2 Approved Sale from Callaway's veto (limiting § 7.2(a)'s parenthetical to other Fundamental Matters in § 6.9(g)(i)-(ii)), whereas Callaway counsel reads § 7.2(a)'s '(subject to any approval rights under Section 6.9(g))' to prevent the sale from ever becoming an 'Approved Sale' under § 7.2 without Callaway's § 6.9(g)(iii)(A) consent."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "topgolf-circular-drag",
+        "mode": "contract",
+        "class_pin": "LVC-1047@1",
+        "scenario_title": ">$50M Drag-Along sale hits §§ 6.9(g)(iii)(A)(1) <-> 7.2(a) circular deadlock",
+        "premise": "While Callaway holds >=45% of its Initial Common Units, the majority-controlled Board approves a $500M third-party Sale of the Company without Callaway's consent.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "topgolf-llc-2026"
+        ],
+        "record_outcome": "Audited directly against verbatim 2026 Form 8-K Exhibit 10.1 Sections 6.9(g)(iii)(A)(1) and 7.2(a).",
+        "steps": [
+          {
+            "id": "board-drag-notice",
+            "actor": "Majority Board",
+            "clause_gate": "Section 6.9(g)(iii)(A)(1) ('other than pursuant to § 7.2')",
+            "move": "Votes to approve a >$50M Sale of the Company and issues a Drag-Along Notice invoking § 6.9(g)(iii)(A)(1)'s § 7.2 carve-out.",
+            "effect": "Claims Callaway's non-fundamental sale veto is expressly inapplicable to a § 7.2 Drag-Along.",
+            "source_refs": [
+              "topgolf-llc-2026"
+            ]
+          },
+          {
+            "id": "callaway-backref-veto",
+            "actor": "Minority Rollover Member (Callaway)",
+            "clause_gate": "Section 7.2(a) ('subject to any approval rights under § 6.9(g)')",
+            "move": "Blocks the Drag-Along Notice, pointing out that Board approval under § 7.2(a) is expressly subject to § 6.9(g) approval rights.",
+            "effect": "Circular loop: sale is under § 7.2 iff exempt from § 6.9(g)(iii)(A), yet valid under § 7.2(a) iff compliant with § 6.9(g).",
+            "source_refs": [
+              "topgolf-llc-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 states one acyclic precedence rule: either § 7.2(a) says 'subject only to Section 6.9(g)(i)-(ii) (and expressly excluding Section 6.9(g)(iii)(A))' OR deletes clause (1) from § 6.9(g)(iii)(A)."
+            }
+          },
+          {
+            "id": "chancery-extrinsic-stall",
+            "actor": "Prospective Buyer / Chancery Court",
+            "clause_gate": "Motion-to-Dismiss Ambiguity Rule",
+            "move": "Both readings find textual support, forcing extrinsic redline discovery while buyer's debt commitment clock ticks.",
+            "effect": "Hands minority holder settlement holdout leverage regardless of ultimate merits.",
+            "source_refs": [
+              "topgolf-llc-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Exit governance clarity on >$50M company sale",
+          "before_label": "Acyclic Precedence Rule",
+          "after_label": "Mutual §§ 6.9(g) <-> 7.2 Loop",
+          "closed_label": "Under L1 Explicit Subclause Pin",
+          "rows": [
+            {
+              "label": "Transaction closing certainty without injunction",
+              "before_text": "Unambiguous single controlling rule",
+              "after_text": "Deadlocked mutual cross-reference loop",
+              "closed_text": "Pinned specifically to § 6.9(g)(i)-(ii) without cycle",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 100
+            },
+            {
+              "label": "Opportunistic holdout injunction leverage",
+              "before_text": "Zero ambiguity lever",
+              "after_text": "Survives pleading stage from either chair",
+              "closed_text": "Eliminated by acyclic hierarchy",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 85,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Mutual back-references between § 6.9(g)(iii)(A)(1) and § 7.2(a) leave both sides with textually plausible competing readings on any >$50M non-consensual exit.",
+          "source_refs": [
+            "topgolf-llc-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2026"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2026"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated cross-reference loop documented from 2026 SEC filing"
+      },
+      "first_public_date": {
+        "precision": "year",
+        "value": "2026"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live LLC Operating Agreement on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "year",
+            "value": "2026"
+          },
+          "description": "Topgolf Topco, LLC A&R Operating Agreement filed on SEC EDGAR (Acc. No. 0000837465-26-000003) with mutual §§ 6.9(g)(iii)(A)(1) and 7.2(a) back-references.",
+          "source_refs": [
+            "topgolf-llc-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Significant minority rollover member (Callaway, holding >=45% of Initial Common Units) OR majority Board sponsor expecting a clean Drag-Along exit",
+      "moving_party": "Counterparty invoking its favorable half of the circular cross-reference loop during a contested >$50M company sale",
+      "protection_summary": "Unambiguous allocation of exit control (either Callaway holds a veto over >$50M sales, or the Board can drag Callaway without consent).",
+      "protection_basis": "Topgolf Topco, LLC Operating Agreement §§ 6.9(g)(iii)(A) and 7.2(a) (2026).",
+      "holder_exposure": "Any non-consensual >$50M exit faces immediate Chancery injunction litigation over whether the Board can drag Callaway under § 6.9(g)(iii)(A)(1) or Callaway can veto the Board under § 7.2(a).",
+      "mover_optionality": "Majority sponsor claims an un-vetoable § 7.2 drag-along exit; Callaway claims an absolute § 7.2(a) blocking injunction to extract exit concessions.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Either the Board (issuing a Drag-Along Notice) or Callaway (enjoining the sale) can trigger the circular clash.",
+        "source_refs": [
+          "topgolf-llc-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Active while Callaway holds >=45% of Initial Common Units on any Sale of the Company > $50,000,000.",
+        "source_refs": [
+          "topgolf-llc-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Mutual circular subordination: § 6.9(g)(iii)(A) carves out § 7.2, while § 7.2(a) subordinates itself to § 6.9(g).",
+        "source_refs": [
+          "topgolf-llc-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Triggered upon delivery of a written Drag-Along Notice under Section 7.2(a).",
+        "source_refs": [
+          "topgolf-llc-2026"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Circular ambiguity defeats motion-to-dismiss / summary-judgment certainty, forcing extrinsic drafting-history discovery mid-deal.",
+        "source_refs": [
+          "topgolf-llc-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Exit veto vs. drag-along compulsion on any >$50M Sale of the Company.",
+        "source_refs": [
+          "topgolf-llc-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Topgolf's 2026 LLC agreement gave Callaway a veto over any company sale above $50 million 'other than pursuant to Section 7.2,' while Section 7.2 let the board force a drag-along sale 'subject to any approval rights under Section 6.9(g),' trapping both sides in an infinite cross-reference loop."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "topgolf-llc-2026",
+      "locator": "A&R LLC Operating Agreement, Section 6.9(g)(iii)(A) & Section 7.2(a)",
+      "text": "without the prior consent of Callaway (determined in its sole discretion), the Company shall not ... take any of the following actions: (A)any merger, consolidation, share exchange, restructuring, recapitalization, reorganization, acquisition, Sale of the Company ... other than (1) pursuant to Section 7.2 or (2) for an amount less than or equal to $50,000,000 ... Section 7.2Drag-Along Rights. (a)In the event that the Board (subject to any approval rights under Section 6.9(g)) approves a Sale of the Company (an “Approved Sale”)",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "acquisition, Sale of the Company",
+        "other than (1) pursuant to Section 7.2",
+        "(subject to any approval rights under Section 6.9(g))"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 6.9(g)(iii)(A) defers to Section 7.2 while Section 7.2(a) defers right back to Section 6.9(g)."
+    }
+  ],
+  "interpretation": {
+    "position": "Circular 'other than Section B' / 'subject to Section A' cross-references arise when each side's associate inserts a protective parenthetical into their own section during final turn-of-drafts without checking the directed dependency graph.",
+    "strongest_counterargument": "A court applying the anti-surplusage canon would likely read § 7.2(a)'s '(subject to any approval rights under Section 6.9(g))' as preserving Fundamental Matters vetoes (like affiliate sales or disproportionate treatment under § 6.9(g)(i)-(ii)) so that § 6.9(g)(iii)(A)(1)'s explicit 'other than (1) pursuant to Section 7.2' is not rendered a nullity.",
+    "response": "Callaway's counter-reading also avoids surplusage (reading § 6.9(g)(iii)(A)(1) as excusing a second redundant consent once Callaway already consented to the Board's Approved Sale under § 7.2(a)), which is why both readings survive a motion to dismiss and stall an active M&A closing.",
+    "outcome": "untested",
+    "source_refs": [
+      "topgolf-llc-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware LLC Operating Agreement filed in 2026 on SEC EDGAR (CIK 0000837465, Acc. No. 0000837465-26-000003).",
+    "reviewed_sources": [
+      {
+        "id": "topgolf-llc-2026",
+        "kind": "agreement",
+        "title": "Topgolf Callaway / Topgolf Topco, LLC Form 8-K Exhibit 10.1 (A&R LLC Operating Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000837465, Acc. No. 0000837465-26-000003, EX-10.1",
+        "pin_cite": "§§ 6.9(g)(i)-(iii)(A), 7.2(a)",
+        "url": "https://www.sec.gov/Archives/edgar/data/837465/000083746526000003/",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluated on any company sale exceeding $50,000,000 initiated by the Board under Section 7.2 without Callaway's consent while Callaway holds at least 45% of its Initial Common Units."
+    ],
+    "documents_not_reviewed": [
+      "Extrinsic term sheets or redline negotiation emails between majority sponsor counsel and Callaway counsel."
+    ],
+    "non_claims": [
+      "Where Callaway supports the sale price or drops below 45% of its Initial Common Units, both sections align cleanly."
+    ]
+  },
+  "detection_prompt": "Map every 'subject to Section X,' 'notwithstanding Section Y,' and 'other than pursuant to Section Z' modifier across governance, veto, and drag-along articles to identify circular back-references.",
+  "related_advisories": [
+    "LVE-2026-0055",
+    "LVE-2026-0132",
+    "LVE-2026-0014"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

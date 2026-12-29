@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0133",
+  "revision": 1,
+  "pin": "LVE-2026-0133@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0133",
+  "json_url": "https://lve.litil.ai/LVE-2026-0133.json",
+  "legacy_aliases": [],
+  "title": "The ERock Up-C Total-Dollar vs. Per-Unit Tax Bug & Shortfall Managing-Member Sweep",
+  "historical_tag": "(ERock / Enchanted Rock Holdings LLC, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1047@1",
+    "LVC-1029@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Delaware / Federal Partnership Tax",
+  "affected_instrument": "Enchanted Rock Holdings, LLC (ERock, Inc. Up-C Operating LLC) Amended & Restated LLC Agreement §§ 2.1(c)(iii) & 3.2(a), (d)-(e) (Form 8-K EX-10.1, filed June 15, 2026)",
+  "proposition": "Algebraic audit of ERock, Inc.'s June 2026 Up-C LLC Agreement (EX-10.1) uncovered a formula error in Section 3.2(a): pro-rata per-unit Tax Distributions stop as soon as 'the Designated Member with the highest Assumed Tax Liability' (highest TOTAL dollar tax bill, rather than highest PER-UNIT tax liability) is covered, leaving any smaller unit holder with a higher per-unit tax rate stuck with uncovered phantom tax, compounded by Section 3.2(d) giving the Managing Member (PubCo) 100% first-dollar priority during cash shortfalls and Section 2.1(c)(iii) allocating full taxable Net Profits to unvested Class M units while locking non-tax distributions in a forfeitable reserve.",
+  "mechanics": [
+    "To cover every partner's tax bill while paying equal dollars per unit, an Up-C tax formula must multiply total units by `max_i(Tax_i / Units_i)` (highest *per-unit* Assumed Tax Liability). ERock Section 3.2(a) instead pays pro rata 'until the Designated Member with the highest Assumed Tax Liability has received ... that Designated Member's Assumed Tax Liability' (`max_i(Tax_i)`).",
+    "Illustrative arithmetic: Large Member holds 1,000,000 units with $5.0M tax ($5.00/unit); Smaller Member holds 200,000 units with $2.0M tax ($10.00/unit due to § 704(c) lower tax basis). Because $5.0M > $2.0M, Large Member has 'the highest Assumed Tax Liability,' so distributions stop at $5.00/unit, paying Smaller Member only $1.0M against a $2.0M IRS bill ($1.0M uncovered phantom tax).",
+    "When Available Cash falls short, Section 3.2(d)(i)-(ii) pays '(i) First, to the Managing Member [PubCo]' 100% of its Alternative-Rate Tax Distribution before non-Managing Members receive a single dollar, while Section 2.1(c)(iii) treats unvested Class M management units 'as if they were vested' for Net Profit tax allocations while trapping operating payouts in a forfeitable Reserve and Section 3.2(e) bars Tax Distributions on liquidation or Exchange."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "eroc-per-unit-tax-bug",
+        "mode": "contract",
+        "class_pin": "LVC-1047@1",
+        "scenario_title": "Missing 'per Unit' words leave 200k-unit founder short $1.0M on IRS bill + shortfall squeeze",
+        "premise": "1M-unit Designated Member owes $5.0M tax ($5/unit); 200k-unit low-basis Designated Member owes $2.0M tax ($10/unit).",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "eroc-llc-2026"
+        ],
+        "record_outcome": "Audited directly against verbatim Form 8-K EX-10.1 Sections 2.1(c)(iii) and 3.2(a), (d), (e) (filed June 15, 2026).",
+        "steps": [
+          {
+            "id": "max-total-pick",
+            "actor": "Section 3.2(a) Formula",
+            "clause_gate": "§ 3.2(a) ('highest Assumed Tax Liability')",
+            "move": "Compares total tax bills ($5.0M vs. $2.0M), selects 1M-unit Member ($5.00/unit), and stops pro-rata distributions at $5.00/unit.",
+            "effect": "200k-unit Member receives only $1.0M against a $2.0M tax bill ($1.0M uncovered out-of-pocket phantom tax).",
+            "source_refs": [
+              "eroc-llc-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 sizes pro-rata Tax Distributions per Unit at the highest per-Unit Assumed Tax Liability (`max_i(T_i / U_i) = $10/unit`), covering 100% of every Member's tax bill."
+            }
+          },
+          {
+            "id": "shortfall-pubco-first",
+            "actor": "Managing Member (PubCo)",
+            "clause_gate": "Section 3.2(d)(i)-(ii)",
+            "move": "In a $10M Available Cash shortfall quarter, PubCo takes 100% of its $10M Alternative-Rate Tax Distribution 'First.'",
+            "effect": "All non-Managing Members receive $0 toward quarterly estimated taxes (fixed at L2 via ratable tax-liability sharing).",
+            "source_refs": [
+              "eroc-llc-2026"
+            ]
+          },
+          {
+            "id": "unvested-class-m",
+            "actor": "Unvested Class M Holders",
+            "clause_gate": "Sections 2.1(c)(iii) & 3.2(e)",
+            "move": "Allocated full Net Profits as if vested while operating cash stays in a forfeitable Reserve and § 3.2(e) bars liquidation/Exchange tax payouts.",
+            "effect": "Compounds phantom-tax asymmetry across management and legacy holders (fixed at L3).",
+            "source_refs": [
+              "eroc-llc-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "200k-unit low-basis Member tax coverage ($2.0M IRS bill) & shortfall share",
+          "before_label": "Intended Per-Unit Formula",
+          "after_label": "Actual § 3.2(a) & (d) Text",
+          "closed_label": "Under L1/L2 Per-Unit + Ratable Shortfall",
+          "rows": [
+            {
+              "label": "Minority Member cash tax-bill coverage",
+              "before_text": "$2.0M covered (100% at $10/unit); ratable in shortfall",
+              "after_text": "$1.0M paid ($1.0M uncovered); $0 in $10M shortfall",
+              "closed_text": "$2.0M covered (100%) + ratable shortfall sharing",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 25,
+              "closed_weight": 100
+            },
+            {
+              "label": "PubCo cash retention & first-priority tax sweep",
+              "before_text": "Shares cash ratably by tax owed",
+              "after_text": "Caps rate at $5/unit + sweeps 100% of $10M shortfall",
+              "closed_text": "Aligned with per-unit tax coverage & advance offsets",
+              "polarity": "mover-gain",
+              "before_weight": 35,
+              "after_weight": 95,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "At $5.00/unit (1M units / $5.0M tax), a 200k-unit holder owing $2.0M ($10.00/unit) receives only $1.0M pro rata.",
+          "source_refs": [
+            "eroc-llc-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-06-15"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-06-15"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Audited on live June 15, 2026 Form 8-K EX-10.1"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-06-15"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live 2026 SEC Up-C discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live Up-C operating agreement on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-15"
+          },
+          "description": "ERock, Inc. filed Enchanted Rock Holdings, LLC's A&R Up-C LLC Agreement as Form 8-K Exhibit 10.1.",
+          "source_refs": [
+            "eroc-llc-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Minority Up-C Class B Designated Members with low § 704(c) basis, non-Managing Members in a tight cash quarter, and unvested Class M management holders",
+      "moving_party": "Public Managing Member (ERock, Inc.) conserving OpCo cash and taking 1st-priority cash-shortfall tax sweeps",
+      "protection_summary": "Full cash coverage of flow-through partnership income-tax liabilities across all LLC Members.",
+      "protection_basis": "Enchanted Rock Holdings, LLC Agreement §§ 2.1(c)(iii) & 3.2(a), (d), (e) (Form 8-K EX-10.1, June 15, 2026).",
+      "holder_exposure": "Smaller legacy holders with steeper per-unit § 704(c) tax bills receive only the largest holder's lower per-unit rate under § 3.2(a), get $0 behind PubCo during any § 3.2(d) cash shortfall, and receive $0 tax distribution upon an Exchange or liquidation under § 3.2(e).",
+      "mover_optionality": "PubCo satisfies its own corporate tax / TRA liquidity first under § 3.2(d)(i) and caps total OpCo pro-rata tax outflows at the largest blockholder's lower per-unit rate.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Administered quarterly by Managing Member (ERock, Inc.) applying §§ 3.2(a) and 3.2(d).",
+        "source_refs": [
+          "eroc-llc-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Fires automatically whenever a smaller Designated Member has higher per-unit taxable income than the largest unit holder, or whenever Available Cash is constrained.",
+        "source_refs": [
+          "eroc-llc-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 3.2(a) omits 'per Unit' ('the Designated Member with the highest Assumed Tax Liability'), and Section 3.2(d)(i) puts Managing Member 'First.'",
+        "source_refs": [
+          "eroc-llc-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Filed publicly on SEC Form 8-K Exhibit 10.1 on June 15, 2026.",
+        "source_refs": [
+          "eroc-llc-2026"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Uncovered flow-through K-1 tax bills must be paid out of pocket by minority members to the IRS each April/quarter.",
+        "source_refs": [
+          "eroc-llc-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Out-of-pocket phantom-tax exposure ($1.0M uncovered on a $2.0M tax bill in the 200k-vs-1M-unit example; 100% shortfall wipeout under § 3.2(d)).",
+        "source_refs": [
+          "eroc-llc-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Dropping the two words 'per Unit' in ERock's June 2026 Up-C tax clause stopped pro-rata tax distributions as soon as the member with the biggest total dollar tax bill was covered, leaving smaller founders with higher per-unit tax rates short millions for the IRS while giving the public parent 100% first dibs whenever cash ran tight."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "eroc-llc-2026",
+      "locator": "Enchanted Rock Holdings, LLC Agreement (EX-10.1), Sections 3.2(a) & 3.2(d)(i)-(ii)",
+      "text": "all Tax Distributions shall be made pro rata in accordance with Units until the Designated Member with the highest Assumed Tax Liability has received aggregate distributions pursuant to Section 3.1(a) and this Section 3.2(a) in an amount that is not less than that Designated Member’s Assumed Tax Liability on account of that Designated Member’s Class B Units. ... (i) First , to the Managing Member in an amount equal to the full amount of its Tax Distribution, but calculated using the Alternative Assumed Tax Rate; (ii) Second , to the Members other than the Managing Member",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "until the Designated Member with the highest Assumed Tax Liability has received",
+        "(i) First , to the Managing Member in an amount equal to the full amount of its Tax Distribution",
+        "(ii) Second , to the Members other than the Managing Member"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 3.2(a) omits 'per Unit' when picking the reference Designated Member, and Section 3.2(d) gives Managing Member 100% first priority in a cash shortfall."
+    }
+  ],
+  "interpretation": {
+    "position": "Omitting 'per Unit' after 'highest Assumed Tax Liability' is a textbook algebraic bug that human reviewers glide right past because the sentence reads fluently in English while computing `max(T_i)` instead of `max(T_i / U_i)`.",
+    "strongest_counterargument": "A sympathetic Managing Member could voluntarily distribute extra pro-rata operating cash under Section 3.1(a) if Available Cash permits.",
+    "response": "Managing Member ERock, Inc.'s fiduciary duty runs to its public C-corp stockholders rather than minority Class B LLC holders, and when cash is tight, Section 3.2(d) mandates paying PubCo 100% first while minority holders get $0.",
+    "outcome": "untested",
+    "source_refs": [
+      "eroc-llc-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware Up-C LLC Operating Agreement filed June 15, 2026 on SEC Form 8-K EX-10.1.",
+    "reviewed_sources": [
+      {
+        "id": "eroc-llc-2026",
+        "kind": "agreement",
+        "title": "ERock, Inc. Form 8-K Exhibit 10.1 (Enchanted Rock Holdings, LLC Amended and Restated LLC Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002110029, Acc. No. 0001193125-26-269880, EX-10.1",
+        "pin_cite": "§§ 2.1(c)(iii), 3.1(b), 3.2(a), 3.2(d)(i)-(ii), 3.2(e)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2110029/000119312526269880/",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed June 15, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Uncovered phantom tax arises whenever a smaller Designated Member holds fewer units than a larger Designated Member while carrying a higher per-unit Assumed Tax Liability."
+    ],
+    "documents_not_reviewed": [
+      "Individual member Schedule K-1 § 704(c) basis schedules."
+    ],
+    "non_claims": [
+      "If all Designated Members happen to hold identical per-unit § 704(c) tax basis in a given year, per-unit and total maxima coincide; the bug fires whenever basis per unit diverges across Designated Members."
+    ]
+  },
+  "detection_prompt": "Translate every LLC/partnership tax-distribution sentence into explicit algebra: verify it maximizes `Assumed Tax Liability PER UNIT` (not total Assumed Tax Liability), check cash-shortfall priority between Managing Member and minority Members, and check whether unvested incentive units are allocated taxable profits without vested liquidity.",
+  "related_advisories": [
+    "LVE-2026-0132",
+    "LVE-2026-0057",
+    "LVE-2026-0134"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

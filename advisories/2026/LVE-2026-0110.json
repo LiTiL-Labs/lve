@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0110",
+  "revision": 1,
+  "pin": "LVE-2026-0110@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0110",
+  "json_url": "https://lve.litil.ai/LVE-2026-0110.json",
+  "legacy_aliases": [],
+  "title": "The Synchronoss Force-the-Vote & 6-Month Post-Termination Voting Tail Lockup",
+  "historical_tag": "(Synchronoss / Lumine Group, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1044@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Synchronoss Technologies, Inc. / Lumine Group Inc. Agreement and Plan of Merger §§ 6.2(b)(ii), 6.2(f) & 8.1(d) (EX-2.1) paired with Voting and Support Agreement §§ 1, 2 & 3.1(c)(ii) (EX-10.1, Form 8-K filed Dec. 4, 2025)",
+  "proposition": "In the $258.4 million Synchronoss buyout, the Merger Agreement denied Synchronoss any right to terminate for a Superior Proposal and forced the Board to hold the stockholder vote even after changing its recommendation, while the sibling Support Agreement kept more than 21% of Synchronoss's voting power locked under a transfer-agent stop order and legally obligated to vote AGAINST any rival acquisition for six full months AFTER the Merger Agreement terminated.",
+  "mechanics": [
+    "Merger Agreement Sections 6.2(b)(ii), 6.2(f), and 8.1 grant Synchronoss's Board a fiduciary recommendation-change right on a Superior Proposal while omitting any Company Superior-Proposal termination right and requiring the Company to convene the stockholder vote regardless.",
+    "Support Agreement Section 1 ('Expiration Time,' EX-10.1) carves out terminations following a Change in Recommendation (§ 8.1(d)) or a stockholder no-vote amid a competing proposal (§ 8.1(b)(iii)), extending the Support Agreement for 'six (6) months following such date as the Merger Agreement shall be validly terminated.'",
+    "Throughout that six-month post-termination tail, Support Agreement Sections 2 and 3.1(c)(ii) impose a transfer-agent stop-transfer order and compel the >21% insider block to vote against any rival Acquisition Proposal even after Lumine's deal is dead."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "sncr-post-term-tail",
+        "mode": "contract",
+        "class_pin": "LVC-1044@1",
+        "scenario_title": "Superior Proposal blocked by force-the-vote + 6-month post-termination lockup",
+        "premise": "A rival bidder offers a Superior Proposal; the Board flips its recommendation and stockholders vote down the initial merger.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "sncr-merger-2025",
+          "sncr-voting-2025"
+        ],
+        "record_outcome": "Merger closed February 13, 2026; 6-month post-termination tail verified verbatim in Form 8-K EX-10.1.",
+        "steps": [
+          {
+            "id": "force-vote",
+            "actor": "Target Board",
+            "clause_gate": "Merger Agmt §§ 6.2(b)(ii), 6.2(f) & 8.1",
+            "move": "Receives Superior Proposal and changes recommendation, yet lacks any right to terminate EX-2.1.",
+            "effect": "Target must hold the stockholder vote or wait for Parent termination under § 8.1(d).",
+            "source_refs": [
+              "sncr-merger-2025"
+            ]
+          },
+          {
+            "id": "tail-springs",
+            "actor": "Initial Acquirer (Lumine)",
+            "clause_gate": "Support Agmt § 1(c)-(d)",
+            "move": "Merger Agmt terminates via § 8.1(d) or § 8.1(b)(iii) no-vote; Support Agmt carves both out of immediate expiration.",
+            "effect": ">21% insider block stays locked for 6 full months after Merger Agmt termination.",
+            "source_refs": [
+              "sncr-voting-2025"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 terminates every Voting and Support Agreement (and any stop-transfer order) automatically upon valid termination of the Merger Agreement."
+            }
+          },
+          {
+            "id": "rival-blocked",
+            "actor": "Locked >21% Insiders",
+            "clause_gate": "Support Agmt §§ 2 & 3.1(c)(ii)",
+            "move": "Compelled to vote AGAINST the rival Superior Proposal and barred by transfer agent from tendering for 6 months.",
+            "effect": "Rival bidder faces a >21% deadweight no-vote and tender freeze for half a year.",
+            "source_refs": [
+              "sncr-voting-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Post-termination target share freedom to accept rival Superior Proposal",
+          "before_label": "Normal Support Agmt",
+          "after_label": "6-Month Post-Term Tail",
+          "closed_label": "Under L1 Co-Terminous Rider",
+          "rows": [
+            {
+              "label": "Free voting float after deal termination",
+              "before_text": "100% free upon Merger Agmt termination",
+              "after_text": ">21% forced NO + stop-transfer for 6 months",
+              "closed_text": "100% free immediately upon termination",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 45,
+              "closed_weight": 100
+            },
+            {
+              "label": "First-bidder topping-bid deterrence",
+              "before_text": "Termination fee only after no-vote",
+              "after_text": "Fee + 6-month >21% post-death block",
+              "closed_text": "Standard termination fee without post-death tail",
+              "polarity": "mover-gain",
+              "before_weight": 30,
+              "after_weight": 85,
+              "closed_weight": 30
+            }
+          ],
+          "footnote": "Weights compare EX-2.1 and EX-10.1 (filed Dec. 4, 2025); merger closed February 13, 2026.",
+          "source_refs": [
+            "sncr-merger-2025",
+            "sncr-voting-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-12-03"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-02-13"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Transaction closed February 13, 2026 without a topping bid"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-12-04"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public SEC filing discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2026-02-13"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-12-03"
+          },
+          "description": "Synchronoss and Lumine Group executed the Merger Agreement and 6-month post-termination tail Support Agreement (filed Dec. 4, 2025).",
+          "source_refs": [
+            "sncr-merger-2025",
+            "sncr-voting-2025"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-13"
+          },
+          "description": "Merger closed on February 13, 2026 with zero topping bids.",
+          "source_refs": [
+            "sncr-merger-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public target stockholders seeking an uncoerced fiduciary market check and ability to accept a Superior Proposal",
+      "moving_party": "Initial acquirer (Lumine Group Inc.) locking up >21% of voting power beyond deal termination",
+      "protection_summary": "Board fiduciary recommendation-change right on a Superior Proposal (§ 6.2(b)(ii)) and Delaware Omnicare / Unocal deal-protection limits.",
+      "protection_basis": "Merger Agreement § 6.2(b)(ii) and Delaware fiduciary deal-protection doctrine.",
+      "holder_exposure": "Even if public stockholders vote down the initial deal to take a higher rival bid, >21% of the company's shares remain prohibited from tendering and forced to vote NO against the rival bid for six more months.",
+      "mover_optionality": "Deters rival topping bidders before they bid by encumbering >21% of target voting power for half a year after termination.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed between the acquirer and supporting target insiders holding >21% of total voting power.",
+        "source_refs": [
+          "sncr-voting-2025"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Springs whenever a rival Superior Proposal or competing Acquisition Proposal appears prior to the stockholder vote.",
+        "source_refs": [
+          "sncr-merger-2025",
+          "sncr-voting-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Support Agreement §§ 1, 2, and 3.1(c)(ii) survive Merger Agreement termination for 6 months to block the exact Superior Proposal triggering § 6.2(b)(ii).",
+        "source_refs": [
+          "sncr-merger-2025",
+          "sncr-voting-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Filed concurrently as Form 8-K Exhibits 2.1 and 10.1 on December 4, 2025.",
+        "source_refs": [
+          "sncr-merger-2025",
+          "sncr-voting-2025"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Requires a Chancery fiduciary injunction challenging the combined force-the-vote plus 6-month post-termination tail under Unocal / Omnicare.",
+        "source_refs": [
+          "sncr-merger-2025",
+          "sncr-voting-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Stockholder franchise and competing-bid viability across >21% of voting shares for 6 months post-termination.",
+        "source_refs": [
+          "sncr-voting-2025"
+        ]
+      },
+      "extent": "limited",
+      "lawyer_sentence": "Synchronoss could not terminate its merger agreement to take a higher bid, and even if stockholders voted the deal down, a sibling voting agreement locked over 21% of the company's shares into voting against any rival buyer for six full months after termination."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sncr-voting-2025",
+      "locator": "Voting and Support Agreement, Section 1 (Expiration Time Carve-Out)",
+      "text": "“ Expiration Time ” shall mean the earliest to occur of (a) the time that the Requisite Company Vote has been obtained, (b) Effective Time, (c) such date and time as the Merger Agreement shall be validly terminated pursuant to Article 8 thereof (other than in the case of a termination pursuant to Sections 8.1(d) or 8.1(b)(iii) of the Merger Agreement, but only to the extent the Company has received a Superior Proposal prior to the Company Stockholder Meeting or another Acquisition Proposal has been publicly made prior to the Company Stockholder Meeting)",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "other than in the case of a termination pursuant to Sections 8.1(d) or 8.1(b)(iii) of the Merger Agreement",
+        "received a Superior Proposal prior to the Company Stockholder Meeting"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 1 carves Superior-Proposal recommendation flips and no-votes out of termination, triggering a 6-month post-termination lockup."
+    }
+  ],
+  "interpretation": {
+    "position": "Pairing a force-the-vote Merger Agreement (zero Company Superior-Proposal termination right) with a 6-month post-termination lockup and stop-transfer order on >21% of the shares penalizes stockholders even after they reject the initial deal.",
+    "strongest_counterargument": "Unlike Omnicare, Inc. v. NCS Healthcare, Inc., 818 A.2d 914 (Del. 2003), locking 21% does not make defeat of a rival bid mathematically 100% preordained.",
+    "response": "Surviving for six full months after the Merger Agreement is terminated and compelling votes against post-termination bids extends deal protection beyond the life of the contract itself, chilling topping bids unless terminated upon deal end.",
+    "outcome": "untested",
+    "source_refs": [
+      "sncr-merger-2025",
+      "sncr-voting-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware public M&A Merger Agreement and Support Agreement filed December 4, 2025 on SEC Form 8-K.",
+    "reviewed_sources": [
+      {
+        "id": "sncr-merger-2025",
+        "kind": "agreement",
+        "title": "Synchronoss Technologies, Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001131554, Acc. No. 0001628280-25-055229, EX-2.1",
+        "pin_cite": "§§ 6.2(b)(ii), 6.2(f), 8.1(d)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1131554/000162828025055229/ex21projectskyfall-agreeme.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Dec. 4, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sncr-voting-2025",
+        "kind": "agreement",
+        "title": "Synchronoss Technologies, Inc. Form 8-K Exhibit 10.1 (Form of Voting and Support Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001131554, Acc. No. 0001628280-25-055229, EX-10.1",
+        "pin_cite": "§§ 1, 2, 3.1(c)(ii)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1131554/000162828025055229/exh101projectskyfall-formo.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Dec. 4, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the combined voting math had a topping bidder emerged before the February 13, 2026 closing."
+    ],
+    "documents_not_reviewed": [
+      "Proxy solicitation background-of-the-merger negotiation minutes."
+    ],
+    "non_claims": [
+      "Note that 21% alone is not a mathematical 50% veto as in Omnicare (where >50% was locked), though at 70%-75% turnout a 21% mandatory no-vote plus stop-transfer order raises the required public-float supermajority sharply; deal closed Feb. 13, 2026."
+    ]
+  },
+  "detection_prompt": "Check whether the Merger Agreement omits a Superior-Proposal termination right (force-the-vote) and inspect the Support Agreement's 'Expiration Time' definition for carve-outs extending voting and transfer restrictions for months after Merger Agreement termination.",
+  "related_advisories": [
+    "LVE-2026-0111",
+    "LVE-2026-0014"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

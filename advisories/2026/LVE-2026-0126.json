@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0126",
+  "revision": 1,
+  "pin": "LVE-2026-0126@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0126",
+  "json_url": "https://lve.litil.ai/LVE-2026-0126.json",
+  "legacy_aliases": [],
+  "title": "The Rackspace 'Permitted Loan Purchase' Super-Priority FLFO Uptier & Collateral Strip",
+  "historical_tag": "(Rackspace Technology, 2024)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1002.2@1",
+    "LVC-1003@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Rackspace Technology Global, Inc. First Lien Credit Agreement §§ 1.01, 9.04(i) & 9.08(b) (EX-10.1, Feb. 9, 2021) & 3.50% First-Priority Senior Secured Notes due 2028 Indenture § 9.02 (EX-4.1, Feb. 9, 2021; restructured Mar. 2024)",
+  "proposition": "In March 2024, Apollo-backed Rackspace Technology and an ad hoc majority of 1L term lenders and 3.50% 1L bondholders used Section 9.04(i)'s unanchored inline 'Permitted Loan Purchase' clause ('may purchase by way of assignment ... at any time' without requiring cash or secondary-market trading) and a >66.67% bond exit consent to execute a two-tier super-priority First-Lien First-Out (FLFO) / First-Lien Second-Out (FLSO) uptier, subordinating non-steering lenders despite post-Serta litigation risk.",
+  "mechanics": [
+    "Unlike Serta's contested 'open market purchases' phrase, Rackspace's February 2021 First Lien Credit Agreement (mirroring Mitel's Searchlight/Paul Weiss form) defined 'Permitted Loan Purchase' inline in Section 9.04(i) to let Holdings, Borrower, or Subsidiaries 'purchase by way of assignment and become an Assignee with respect to Term Loans at any time' with zero 'open market' or cash-only restriction.",
+    "Because Section 9.08(b)'s sacred rights omitted indirect lien subordination via new super-priority debt and left 'all or substantially all' collateral undefined while the sibling 3.50% 1L Notes Indenture (§ 9.02) allowed a 66.67% supermajority to release collateral, a majority lender/noteholder group amended both instruments in March 2024 to strip legacy protections and authorize super-priority FLFO new-money and FLSO exchange tranches.",
+    "Holdings/Borrower acquired participating lenders' existing 1L loans via non-cash 'Permitted Loan Purchases' in exchange for super-priority FLFO/FLSO debt (providing $275M of new liquidity and capturing ~$360M+ of debt discount, while offering non-steering lenders inferior exchange economics without steering backstop premiums)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "rxt-flfo-uptier",
+        "mode": "contract",
+        "class_pin": "LVC-1002.2@1",
+        "scenario_title": "Multi-tranche § 9.04(i) 'Permitted Loan Purchase' FLFO/FLSO uptier + 66.7% bond lien strip",
+        "premise": "Borrower and a >50% 1L Loan / >66.7% 1L Bond steering coalition restructure ~$2.8B+ of first-lien debt out of court.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "rxt-ca-2021",
+          "rxt-notes-2021"
+        ],
+        "record_outcome": "Executed March-April 2024 ($275M new-money FLFO + super-priority FLSO exchange; identical § 9.04(i) clause upheld by NY 1st Dept in Mitel Dec. 2024).",
+        "steps": [
+          {
+            "id": "dual-majority-strip",
+            "actor": "Steering >50% Lenders & >66.7% Noteholders",
+            "clause_gate": "Credit Agmt § 9.08(b) & Notes § 9.02",
+            "move": "Amend Credit Agreement to permit super-priority FLFO/FLSO liens and vote >66.67% of 3.50% Notes to release legacy bond collateral/covenants.",
+            "effect": "Non-participating loans and notes are stripped of 1L parity without tripping textual sacred rights.",
+            "source_refs": [
+              "rxt-ca-2021",
+              "rxt-notes-2021"
+            ]
+          },
+          {
+            "id": "permitted-loan-purchase",
+            "actor": "Borrower & Participating Lenders",
+            "clause_gate": "Credit Agmt §§ 2.18(c) & 9.04(i)",
+            "move": "Assign existing 1L Term Loans to Borrower as non-cash 'Permitted Loan Purchases' in exchange for super-priority FLFO/FLSO tranches.",
+            "effect": "Bypasses § 2.18 ratable sharing with zero reliance on 'open market purchase' terminology.",
+            "source_refs": [
+              "rxt-ca-2021"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Requiring cash secondary trades in § 9.04(i) alone can still be amended out by 50.1% Required Lenders unless entrenched.",
+                "L2": "Blocking direct loan buyback swaps under L2 still leaves >66.7% bond collateral strips and non-buyback senior-lien amendments open unless sacred-right entrenchment applies."
+              },
+              "how_stopped": "L3 restricts all borrower/affiliate debt acquisitions to cash pro-rata offers, requires equal economics (including backstop fees) on any priming tranche, and entrenches lien/payment priority as an affected-holder sacred right."
+            }
+          },
+          {
+            "id": "tiered-waterfall",
+            "actor": "Post-Exchange Capital Stack",
+            "clause_gate": "FLFO / FLSO / 3rd-Out Waterfall",
+            "move": "Steering coalition sits in FLFO + preferred FLSO economics; latecomers get discounted FLSO; holdouts sit 3rd-out / stripped.",
+            "effect": "Captures ~$360M+ debt reduction and $275M liquidity while immune to Serta's Fifth Circuit rationale.",
+            "source_refs": [
+              "rxt-ca-2021",
+              "rxt-notes-2021"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "First-lien priority & economic parity across 1L Loans and 3.50% Notes",
+          "before_label": "Pari Passu 1L Stack",
+          "after_label": "Post-Mar. 2024 FLFO/FLSO Stack",
+          "closed_label": "Under L3 Cash-Pro-Rata + Priority Lock",
+          "rows": [
+            {
+              "label": "Non-steering / holdout 1L creditor recovery rank",
+              "before_text": "Equal 1st-lien rank across collateral",
+              "after_text": "Demoted behind FLFO + FLSO (or discounted roll)",
+              "closed_text": "Equal 1st-lien rank + equal fee sharing locked",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 100
+            },
+            {
+              "label": "Steering coalition + sponsor priming capture",
+              "before_text": "Bound by § 2.18 ratable sharing",
+              "after_text": "FLFO/FLSO super-priority + backstop fees",
+              "closed_text": "Requires each affected creditor's consent",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Compare identical § 9.04(i) 'Permitted Loan Purchase' clause adjudicated in Mitel (LVE-2026-0008).",
+          "source_refs": [
+            "rxt-ca-2021",
+            "rxt-notes-2021"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2021-02-09"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2021-02-09"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2024-03"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2024-03"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Reinforced by Dec. 31, 2024 NY First Dept ruling upholding identical § 9.04(i) language in Mitel"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Identical § 9.04(i) 'Permitted Loan Purchase' clause upheld in Ocean Trails v. MLN Topco (Mitel), 1st Dept Dec. 31, 2024"
+      },
+      "closed_date": {
+        "precision": "month",
+        "value": "2024-04"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-02-09"
+          },
+          "description": "Rackspace executed its 2021 First Lien Credit Agreement (§ 9.04(i) Permitted Loan Purchase) and 3.50% 1L Secured Notes Indenture.",
+          "source_refs": [
+            "rxt-ca-2021",
+            "rxt-notes-2021"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2024-03"
+          },
+          "description": "Rackspace, Apollo, and majority 1L creditors closed a $275M new-money FLFO + multi-billion FLSO super-priority uptier and >66.67% bond collateral strip.",
+          "source_refs": [
+            "rxt-ca-2021",
+            "rxt-notes-2021"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Non-steering / non-participating 1L Term Lenders and minority 3.50% 1L Secured Noteholders",
+      "moving_party": "Sponsor-backed borrower (Rackspace / Apollo) and steering 1L Term Loan & Bond supermajority",
+      "protection_summary": "First-lien pro-rata payment sharing (§ 2.18) and first-priority collateral liens across loans and 3.50% notes.",
+      "protection_basis": "2021 First Lien Credit Agreement (EX-10.1) and 3.50% First-Priority Notes Indenture (EX-4.1).",
+      "holder_exposure": "Because Section 9.04(i) omits the words 'open market purchase' altogether, the Fifth Circuit's December 2024 Serta decision offers zero protection, while New York's First Department upheld identical 'purchase by way of assignment' wording in Mitel.",
+      "mover_optionality": "Steering creditors capture FLFO super-priority and backstop economics while non-participating holdouts are stripped of 1L bond collateral (>66.67%) and subordinated behind FLFO and FLSO tiers.",
+      "who": {
+        "value": "coalition",
+        "detail": "Required >50% Required Lenders under the Credit Agreement and >66.67% supermajority under the 3.50% 1L Notes Indenture.",
+        "source_refs": [
+          "rxt-ca-2021",
+          "rxt-notes-2021"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Section 9.04(i) permits Permitted Loan Purchases 'at any time and from time to time' without cash-only or pro-rata gates.",
+        "source_refs": [
+          "rxt-ca-2021"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express inline 'Permitted Loan Purchase' assignment carve-out from pro-rata sharing plus 66.67% indenture collateral-release threshold.",
+        "source_refs": [
+          "rxt-ca-2021",
+          "rxt-notes-2021"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Announced as a locked-up majority Transaction Support Agreement followed by a tiered follow-on exchange window.",
+        "source_refs": [
+          "rxt-ca-2021"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Directly insulated under New York law by Ocean Trails CLO VII v. MLN Topco Ltd. (N.Y. App. Div. 1st Dep't Dec. 31, 2024).",
+        "source_refs": [
+          "rxt-ca-2021"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "First-lien rank across ~$2.3B+ of term loans and ~$550M of 3.50% 1L notes subordinated behind new FLFO/FLSO tiers.",
+        "source_refs": [
+          "rxt-ca-2021",
+          "rxt-notes-2021"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Rackspace's 2021 credit agreement skipped the words 'open market purchase' and let the borrower 'purchase by way of assignment' loans 'at any time,' allowing Apollo and a lender majority to run a two-tier super-priority uptier immune to the Fifth Circuit's Serta ruling."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "rxt-ca-2021",
+      "locator": "First Lien Credit Agreement, Section 9.04(i) ('Permitted Loan Purchase')",
+      "text": "any of Holdings or its Subsidiaries, including the Borrower, may purchase by way of assignment and become an Assignee with respect to Term Loans at any time and from time to time from Lenders in accordance with Section 9.04(b) hereof (each, a \"Permitted Loan Purchase\")",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "may purchase by way of assignment and become an Assignee with respect to Term Loans at any time",
+        "Permitted Loan Purchase"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 9.04(i) authorizes non-pro-rata borrower loan acquisitions 'at any time' without using the words 'open market purchase' or requiring cash."
+    }
+  ],
+  "interpretation": {
+    "position": "Rackspace and Mitel share the exact same Section 9.04(i) 'Permitted Loan Purchase' architecture, proving that screening credit agreements solely for the phrase 'open market purchases' misses an entire family of New York-upheld uptier forms.",
+    "strongest_counterargument": "Offering follow-on participation (even at worse exchange ratios than the steering group) mitigated litigation risk compared to total exclusion.",
+    "response": "Tiered two-price uptiers transfer hundreds of millions in exchange-ratio and backstop value from non-steering funds to the 50.1%/66.7% steering coalition using the exact same non-consensual subordination threat.",
+    "outcome": "upheld",
+    "source_refs": [
+      "rxt-ca-2021",
+      "rxt-notes-2021"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York 1L Credit Agreement and 1L Secured Notes Indenture (Feb. 9, 2021; restructured Mar.-Apr. 2024).",
+    "reviewed_sources": [
+      {
+        "id": "rxt-ca-2021",
+        "kind": "agreement",
+        "title": "Rackspace Technology Global, Inc. Form 8-K Exhibit 10.1 (First Lien Credit Agreement, Feb. 9, 2021)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001810019, Acc. No. 0001193125-21-034506, EX-10.1",
+        "pin_cite": "§§ 1.01 ('Permitted Loan Purchase'), 2.18(c), 9.04(i), 9.08(b)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1810019/000119312521034506/d29348dex101.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Feb. 9, 2021",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "rxt-notes-2021",
+        "kind": "agreement",
+        "title": "Rackspace Technology Global, Inc. Form 8-K Exhibit 4.1 (3.50% First-Priority Senior Secured Notes due 2028 Indenture)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001810019, Acc. No. 0001193125-21-034506, EX-4.1",
+        "pin_cite": "§ 9.02 (66.67% Collateral Release)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1810019/000119312521034506/",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Feb. 9, 2021",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the pre-restructuring Feb. 2021 EDGAR exhibits used to execute the March 2024 FLFO/FLSO uptier."
+    ],
+    "documents_not_reviewed": [
+      "Confidential steering-group fee letters in the March 2024 Transaction Support Agreement."
+    ],
+    "non_claims": [
+      "Rackspace offered non-steering creditors a secondary window to join the FLSO exchange at lower exchange ratios/without steering fees rather than a 0% lockout, using complete subordination of non-tendering stubs as the inducement."
+    ]
+  },
+  "detection_prompt": "Search Section 9.04 / 10.06 assignment provisions not only for 'open market purchases,' but also for 'Permitted Loan Purchase' or 'purchase by way of assignment ... at any time' carved out of pro-rata sharing without cash-only pro-rata auction rules.",
+  "related_advisories": [
+    "LVE-2026-0008",
+    "LVE-2026-0007",
+    "LVE-2026-0009",
+    "LVE-2026-0117"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

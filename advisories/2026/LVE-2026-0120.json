@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0120",
+  "revision": 1,
+  "pin": "LVE-2026-0120@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0120",
+  "json_url": "https://lve.litil.ai/LVE-2026-0120.json",
+  "legacy_aliases": [],
+  "title": "The Insulet LCT Post-Signing Default-Deeming Waiver & $1.44B Ratio-Blind Debt Stack",
+  "historical_tag": "(Insulet Corp., 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1046@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Insulet Corp. Ninth Amendment Credit Agreement §§ 1.01, 1.10(b)-(c), 1.13 & 6.10(a) (Form 8-K EX-10.1, filed Sept. 21, 2026)",
+  "proposition": "In Insulet's September 2026 $1.225 billion credit agreement, Limited Condition Transaction Section 1.10(c) declares that if ANY Default, Event of Default, or even a Specified Event of Default (payment or bankruptcy default) occurs after signing an LCT agreement and before closing, it 'shall be deemed to not have occurred or be continuing,' while Section 1.13 lets Insulet incur its max($690M, 150% EBITDA) Fixed Incremental basket and $750M Revolving draws simultaneously with unlimited 4.50x First Lien Ratio debt while disregarding all $1.44B+ of Fixed and Revolver debt from the 4.50x ratio calculation.",
+  "mechanics": [
+    "Standard market LCT clauses freeze covenant defaults at signing while preserving a hard closing-date block against 'Specified Events of Default' (payment defaults and borrower/guarantor bankruptcy). Insulet Section 1.10(c) sweeps 'Specified Event of Default' directly into the signing-date freeze, deeming post-signing Specified Events of Default 'to not have occurred or be continuing' for LCT actions (including debt, liens, investments, and Unrestricted Subsidiary designations).",
+    "Section 1.10(b) adds a one-way pro-borrower ratchet: post-signing EBITDA drops are ignored, whereas post-signing ratio improvements can be harvested at closing.",
+    "Section 1.13 ('Certain Calculations and Tests') then disregards both the Fixed Incremental Amount (greater of $690M and 150% EBITDA) and all concurrent $750M Revolving Credit Facility draws when calculating the 4.50x First Lien Leverage Ratio for concurrent Ratio Incremental debt, while Section 6.10(a) delays target guarantor/collateral joinder for 60+ days post-closing."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "podd-lct-triple-stack",
+        "mode": "contract",
+        "class_pin": "LVC-1046@1",
+        "scenario_title": "Signing-date LCT lock + triple-tranche ratio-blind stack across intervening downturn",
+        "premise": "Borrower elects LCT at acquisition signing, stacks Ratio + $690M Fixed + Revolver debt, and experiences an intervening EBITDA drop and Specified EoD before closing.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "podd-ca-2026"
+        ],
+        "record_outcome": "Verified verbatim in Form 8-K EX-10.1 (filed Sept. 21, 2026); unexercised.",
+        "steps": [
+          {
+            "id": "lct-ratio-stack",
+            "actor": "Borrower",
+            "clause_gate": "Sections 1.10(b) & 1.13",
+            "move": "Locks 4.50x 1L Ratio debt at signing while stacking max($690M, 150% EBITDA) Fixed + $750M Revolver draws outside the 4.50x ratio.",
+            "effect": "True committed 1L leverage exceeds 6.0x to 7.0x while passing the 4.50x test on paper.",
+            "source_refs": [
+              "podd-ca-2026"
+            ]
+          },
+          {
+            "id": "intervening-spec-eod",
+            "actor": "Borrower / LCT Election",
+            "clause_gate": "Section 1.10(c) Specified-EoD Waiver",
+            "move": "Earnings drop and a Specified Event of Default occurs before LCT closing; § 1.10(c) deems it 'to not have occurred.'",
+            "effect": "Existing non-participating lenders cannot invoke covenant default gates to block LCT debt, liens, or UnSub designations.",
+            "source_refs": [
+              "podd-ca-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Restoring the closing-date Specified-EoD floor under L1 still permits $1.44B+ of concurrent Fixed + Revolver draws to bypass the 4.50x ratio test."
+              },
+              "how_stopped": "L2 preserves the consummation-date Specified-EoD block across all Loan Parties AND counts concurrent acquisition Revolver draws inside pro forma Leverage Ratio tests."
+            }
+          },
+          {
+            "id": "joinder-delay",
+            "actor": "Acquired Subsidiaries",
+            "clause_gate": "Section 6.10(a) (60-Day Grace)",
+            "move": "Close LCT financing while target guarantees and collateral pledges wait 60+ days (extendable by Agent).",
+            "effect": "Existing 1L collateral is diluted on Day 1 while acquired assets sit temporarily unpledged.",
+            "source_refs": [
+              "podd-ca-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Effective 1L leverage cap & default protection ($1.225B stack)",
+          "before_label": "Headline 4.50x + EoD Gate",
+          "after_label": "With §§ 1.10(c) & 1.13",
+          "closed_label": "Under L2 Specified-EoD + RCF Count Rider",
+          "rows": [
+            {
+              "label": "Existing 1L lender leverage & default discipline",
+              "before_text": "4.50x hard cap; Specified EoD blocks closing",
+              "after_text": "6.5x+ true stack; post-sign Specified EoD waived",
+              "closed_text": "Specified EoD blocks funding; RCF counted in ratio",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 20,
+              "closed_weight": 85
+            },
+            {
+              "label": "Borrower LCT closing & debt-stacking headroom",
+              "before_text": "Subject to 4.50x all-in & Specified EoD",
+              "after_text": "+$1.44B ratio-blind stack + Specified-EoD immunity",
+              "closed_text": "Signing lock capped at 180d with Specified-EoD floor",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 95,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "Weights model verbatim §§ 1.10(c) and 1.13 mechanics in Insulet Ninth Amendment EX-10.1.",
+          "source_refs": [
+            "podd-ca-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-09-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-09-21"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Unexercised live 2026 SEC credit amendment discovery"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-09-21"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live credit agreement on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-09-21"
+          },
+          "description": "Insulet filed its Ninth Amendment Credit Agreement ($475M Term B + $750M Revolver) containing §§ 1.10(c) and 1.13.",
+          "source_refs": [
+            "podd-ca-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Existing Term B and Revolving lenders ($1.225B senior secured stack)",
+      "moving_party": "Borrower executing a leveraged acquisition or LCT designation across a deteriorating interim period",
+      "protection_summary": "4.50x First Lien Leverage ceiling on incremental priming/pari debt and Specified Event of Default stop-funding protection.",
+      "protection_basis": "Credit Agreement §§ 1.10(b)-(c) and 1.13 (Form 8-K EX-10.1, Sept. 21, 2026).",
+      "holder_exposure": "Actual closing-date First Lien leverage can exceed 6.5x+ (4.50x Ratio debt stacked simultaneously with 1.50x Fixed Incremental and $750M Revolver draws ignored by the ratio), and post-signing Specified Events of Default are contractually deemed non-existent for LCT permissions.",
+      "mover_optionality": "Locks maximum acquisition debt, lien, and Unrestricted-Sub designation headroom at signing with immunity from intervening payment/specified defaults and triple-stacked Day-1 leverage.",
+      "who": {
+        "value": "unilateral",
+        "detail": "LCT Election under Section 1.10 is exercised unilaterally 'at the option of the Company.'",
+        "source_refs": [
+          "podd-ca-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires no Default/Specified EoD on the LCT Test Date (signing date) and an executed LCT agreement or notice.",
+        "source_refs": [
+          "podd-ca-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly codified in § 1.10(c) ('any such Default, Event of Default or specified Event of Default shall be deemed to not have occurred') and § 1.13.",
+        "source_refs": [
+          "podd-ca-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "LCT Election requires no lender vote or pre-clearance.",
+        "source_refs": [
+          "podd-ca-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once incremental pari-passu first-lien debt funds at LCT closing, existing lenders cannot unwind the shared collateral dilution.",
+        "source_refs": [
+          "podd-ca-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Pari-passu 1L collateral dilution well past the headline 4.50x cap plus 60-day unpledged target collateral window.",
+        "source_refs": [
+          "podd-ca-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Insulet's 2026 credit agreement let it lock in a 4.50x debt test when signing an acquisition, pile another $690 million fixed basket and $750 million revolver draw on top without counting either in the 4.50x math, and deem even a post-signing payment or bankruptcy Specified Event of Default 'to not have occurred.'"
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "podd-ca-2026",
+      "locator": "Credit Agreement, Section 1.10(c) & Section 1.13",
+      "text": "if the Company has exercised its option under this Section 1.10 , and any Default, Event of Default or Specified Event of Default occurs following the LCT Test Date and prior to the consummation of such Limited Condition Transaction, any such Default, Event of Default or specified Event of Default shall be deemed to not have occurred or be continuing for purposes of determining whether any action being taken in connection with such Limited Condition Transaction is permitted hereunder. ... the Fixed Amounts and any substantially concurrent borrowings under the Revolving Credit Facility (and any cash proceeds thereof) shall be disregarded in the calculation of the financial ratio or test applicable to the Incurrence Based Amounts",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "any Default, Event of Default or Specified Event of Default occurs following the LCT Test Date",
+        "shall be deemed to not have occurred or be continuing",
+        "the Fixed Amounts and any substantially concurrent borrowings under the Revolving Credit Facility (and any cash proceeds thereof) shall be disregarded"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 1.10(c) waives intervening Specified Events of Default while Section 1.13 disregards $690M+ Fixed and $750M Revolver debt from simultaneous ratio tests."
+    }
+  ],
+  "interpretation": {
+    "position": "Sweeping 'Specified Event of Default' into the signing-date LCT waiver erases the foundational lender safety valve (no payment or bankruptcy default at actual funding) that made LCT clauses acceptable to credit committees.",
+    "strongest_counterargument": "New incremental lenders under Section 2.14(e) would refuse to wire new cash into an active bankruptcy unless conducting a defensive priming or rescue transaction.",
+    "response": "A rescue/priming coalition is precisely the scenario where existing minority lenders rely on the Specified-EoD covenant block; waiving Specified EoDs in § 1.10(c) lets consenting Additional Lenders and the borrower close an LCT debt/UnSub package over existing lenders' objection.",
+    "outcome": "untested",
+    "source_refs": [
+      "podd-ca-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York-governed $1.225B Ninth Amendment Credit Agreement filed September 21, 2026 on SEC Form 8-K.",
+    "reviewed_sources": [
+      {
+        "id": "podd-ca-2026",
+        "kind": "agreement",
+        "title": "Insulet Corp. Form 8-K Exhibit 10.1 (Ninth Amendment Conformed Credit Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001145197, Acc. No. 0001193125-26-396779, EX-10.1",
+        "pin_cite": "§§ 1.01, 1.10(b)-(c), 1.13, 2.14(e), 6.10(a)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1145197/000119312526396779/d71204dex101.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Sept. 21, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Additional Lenders providing an Incremental Facility may separately negotiate their own funding conditions under § 2.14(e), whereas existing non-participating lenders cannot block covenant clearance."
+    ],
+    "documents_not_reviewed": [
+      "Future incremental commitment joinder agreements."
+    ],
+    "non_claims": [
+      "Documents live 2026 public covenant capacity in an investment-grade-trajectory medtech borrower; no LCT default has occurred."
+    ]
+  },
+  "detection_prompt": "In Section 1.10/1.07 LCT clauses, verify that 'no Payment or Bankruptcy Event of Default (Specified Event of Default)' remains a hard consummation-date requirement rather than being swept into the signing-date deeming waiver, and calculate total actual Day-1 leverage when Fixed Incremental + Revolver draws stack outside Ratio debt.",
+  "related_advisories": [
+    "LVE-2026-0121",
+    "LVE-2026-0038"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

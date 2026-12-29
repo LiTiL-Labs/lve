@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0117",
+  "revision": 1,
+  "pin": "LVE-2026-0117@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0117",
+  "json_url": "https://lve.litil.ai/LVE-2026-0117.json",
+  "legacy_aliases": [],
+  "title": "The Allegro MicroSystems License-Back IP Hatch & Contractual Serta Override",
+  "historical_tag": "(Allegro MicroSystems, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1045@1",
+    "LVC-1002.1@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Allegro MicroSystems, Inc. Amendment No. 4 Credit Agreement §§ 1.02(xi), 6.14, 7.02, 7.05 & 10.01(b) (Form 8-K EX-10.1, filed Jan. 21, 2026)",
+  "proposition": "Executed thirteen months after the Fifth Circuit struck down Serta's 'open market purchase' uptier, Allegro MicroSystems' January 2026 $541 million credit agreement inserted Rule of Construction Section 1.02(xi) expressly defining 'open market purchases' to include 'any privately negotiated purchase at any price agreed among the parties thereto (including for cash and/or other consideration),' while framing its Material IP blockers in Sections 6.14, 7.02, and 7.05 to trigger only if Loan Parties 'cease to have use' of the IP, preserving J.Crew's exact transfer-and-license-back blueprint.",
+  "mechanics": [
+    "Sections 6.14, 7.02, and 7.05 prohibit transferring Material Intellectual Property to an Unrestricted Subsidiary ONLY 'if, following such [Investment/Disposition/designation] the Loan Parties cease to have use of such Material Intellectual Property or such [action] is reasonably likely to result in a Material Adverse Effect.'",
+    "Because J.Crew's classic 2016 drop-down transfers legal title and collateral value of IP to an Unrestricted Subsidiary while granting the operating Loan Parties a non-exclusive license-back so they never 'cease to have use,' all three blockers permit title and priming-lien migration.",
+    "Separately, Section 1.02(xi) contractually overrides In re Serta Simmons Bedding, 125 F.4th 555 (5th Cir. 2024), by stipulating that every reference to 'open market purchases' includes privately negotiated purchases for non-cash debt consideration."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "algm-license-back-and-omp",
+        "mode": "contract",
+        "class_pin": "LVC-1045@1",
+        "scenario_title": "Transfer-and-license-back IP drop-down paired with § 1.02(xi) private debt swap",
+        "premise": "Borrower moves title to core sensor patents into an Unrestricted Subsidiary to back new priming notes swapped privately with select lenders.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "algm-ca-2026"
+        ],
+        "record_outcome": "Verified verbatim in Form 8-K EX-10.1 (filed Jan. 21, 2026); unexercised.",
+        "steps": [
+          {
+            "id": "title-plus-licenseback",
+            "actor": "Borrower",
+            "clause_gate": "Sections 6.14, 7.02 & 7.05 ('cease to have use')",
+            "move": "Transfers patent title to an Unrestricted Subsidiary while granting Loan Parties an immediate operational license-back.",
+            "effect": "Loan Parties never 'cease to have use,' so none of the three Material IP blockers trigger.",
+            "source_refs": [
+              "algm-ca-2026"
+            ]
+          },
+          {
+            "id": "private-omp-swap",
+            "actor": "Borrower & Select Lenders",
+            "clause_gate": "Sections 1.02(xi) & 10.07",
+            "move": "Execute privately negotiated non-pro-rata swap of Term Loans for new IP-backed notes ('cash and/or other consideration').",
+            "effect": "Section 1.02(xi) forecloses any Fifth Circuit Serta challenge to the 'open market purchase' label.",
+            "source_refs": [
+              "algm-ca-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Fixing the Material IP blocker alone still leaves Non-Guarantor Restricted Subsidiaries and § 1.02(xi) private debt-for-debt swaps open."
+              },
+              "how_stopped": "L2 bars title or exclusive-license transfers of Material IP to any Non-Loan-Party regardless of license-back and restricts non-pro-rata buybacks strictly to cash broker trades."
+            }
+          },
+          {
+            "id": "collateral-leak",
+            "actor": "Unrestricted Subsidiary",
+            "clause_gate": "Automatic Lien Release",
+            "move": "Pledges unencumbered patent title to the newly swapped notes.",
+            "effect": "Remaining Term Lenders hold an operational license-back rather than collateral title over core patents.",
+            "source_refs": [
+              "algm-ca-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Patent collateral title & Serta plain-meaning protection ($541M stack)",
+          "before_label": "Post-Serta 5th Cir. Baseline",
+          "after_label": "With §§ 1.02(xi) & 7.02 Carve-Outs",
+          "closed_label": "Under L2 Title + Cash-Only Rider",
+          "rows": [
+            {
+              "label": "Lender protection over IP title & cash-only buybacks",
+              "before_text": "5th Cir. bars private swaps; J.Crew blocked",
+              "after_text": "Title exits via license-back; private swaps blessed",
+              "closed_text": "Title locked in Loan Parties; cash-only buybacks",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 15,
+              "closed_weight": 95
+            },
+            {
+              "label": "Sponsor post-Serta workaround flexibility",
+              "before_text": "Constrained by Serta & IP blocker",
+              "after_text": "Express textual override of both barriers",
+              "closed_text": "Blocked across title, license, and non-cash swaps",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Weights reflect verbatim text of Allegro MicroSystems Amendment No. 4 (EX-10.1, Jan. 21, 2026).",
+          "source_refs": [
+            "algm-ca-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-01-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-01-21"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Unexercised live 2026 SEC credit amendment discovery"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-01-21"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live credit agreement on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-12-31"
+          },
+          "description": "Fifth Circuit held in Serta (125 F.4th 555) that undefined 'open market purchases' exclude privately negotiated debt-for-debt uptier swaps.",
+          "source_refs": [
+            "algm-ca-2026"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-01-21"
+          },
+          "description": "Allegro MicroSystems filed Amendment No. 4 ($285M Term Loans + $256M Revolver) adding § 1.02(xi) private-swap language and retained-use IP provisos.",
+          "source_refs": [
+            "algm-ca-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Minority senior secured lenders within the $541M Term and Revolving facilities",
+      "moving_party": "Borrower and participating majority lenders",
+      "protection_summary": "Post-J.Crew Material IP blockers (§§ 6.14, 7.02, 7.05) and Fifth Circuit Serta precedent restricting 'open market' debt swaps.",
+      "protection_basis": "Credit Agreement §§ 1.02(xi), 7.02, and 10.01(b) (Form 8-K EX-10.1, Jan. 21, 2026).",
+      "holder_exposure": "Title to core semiconductor sensor patents can exit the collateral pool into an Unrestricted Subsidiary so long as Loan Parties keep a license-back to use them, and Serta's Fifth Circuit 'open market' defense is contractually drafted away in Section 1.02(xi).",
+      "mover_optionality": "Can execute a J.Crew transfer-and-license-back IP financing without breaching § 7.02, and can execute non-pro-rata privately negotiated debt-for-debt swaps under § 1.02(xi).",
+      "who": {
+        "value": "unilateral",
+        "detail": "IP transfer-and-license-back operates unilaterally within basket caps; debt exchanges operate with willing lenders or 50.1% pro-rata offer under § 10.01(b).",
+        "source_refs": [
+          "algm-ca-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires available investment basket capacity for IP drop-down and non-MAE operational continuity via license-back.",
+        "source_refs": [
+          "algm-ca-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly codified in § 7.02 ('if, following such Investment the Loan Parties cease to have use') and § 1.02(xi).",
+        "source_refs": [
+          "algm-ca-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Zero advance lender notice required for a basket-compliant transfer-and-license-back.",
+        "source_refs": [
+          "algm-ca-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Defeats both plain-meaning 'open market' litigation and J.Crew blocker breach claims on the face of the text.",
+        "source_refs": [
+          "algm-ca-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Collateral title over semiconductor IP and secondary-market cash-only buyback discipline across $541M of debt.",
+        "source_refs": [
+          "algm-ca-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Allegro's 2026 credit agreement directly answered the Fifth Circuit's Serta ruling by redefining 'open market purchases' to include private non-cash debt swaps, while writing its J.Crew blocker to fire only if the borrower 'ceased to have use' of transferred patents, leaving transfer-and-license-back drop-downs wide open."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "algm-ca-2026",
+      "locator": "Credit Agreement, Section 7.02 & Section 1.02(xi)",
+      "text": "Notwithstanding the foregoing, in no event shall any Loan Party be permitted to make Investments constituting Material Intellectual Property to any Unrestricted Subsidiary if, following such Investment the Loan Parties cease to have use of such Material Intellectual Property or such Investment is reasonably likely to result in a Material Adverse Effect. ... (xi) any reference to “open market purchases” (or words of similar effect) shall, for the avoidance of doubt, include any privately negotiated purchase at any price agreed among the parties thereto (including for cash and/or other consideration)",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "if, following such Investment the Loan Parties cease to have use of such Material Intellectual Property",
+        "include any privately negotiated purchase at any price agreed among the parties thereto (including for cash and/or other consideration)"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 7.02 blesses IP drop-downs paired with a retained-use license-back while Section 1.02(xi) contractually overrides Serta."
+    }
+  ],
+  "interpretation": {
+    "position": "Allegro's January 2026 filing captures the next turn of the LME drafting arms race: instead of leaving 'open market purchases' undefined (which lost at the Fifth Circuit in Serta), sponsor counsel redefined 'open market purchases' in Section 1.02(xi) to cover private non-cash swaps.",
+    "strongest_counterargument": "Section 10.01(b) still requires offering affected lenders a pro-rata opportunity to fund any formal lien-subordinating 'Subject Indebtedness' amendment.",
+    "response": "Combined with retained-use IP drop-downs into Unrestricted Subsidiaries (which require zero lien-subordination amendment at all) and zero minimum offer period or fee sharing on § 10.01(b) cramdowns, both priming vectors remain structurally active.",
+    "outcome": "untested",
+    "source_refs": [
+      "algm-ca-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York-governed $541M Amendment No. 4 Credit Agreement filed January 21, 2026 on SEC Form 8-K.",
+    "reviewed_sources": [
+      {
+        "id": "algm-ca-2026",
+        "kind": "agreement",
+        "title": "Allegro MicroSystems, Inc. Form 8-K Exhibit 10.1 (Amendment No. 4 Credit Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000866291, Acc. No. 0001193125-26-018091, EX-10.1",
+        "pin_cite": "§§ 1.02(xi), 6.14, 7.02, 7.05, 10.01(b), 10.07",
+        "url": "https://www.sec.gov/Archives/edgar/data/866291/000119312526018091/algm-ex10_1.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Jan. 21, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates verbatim 2026 post-Serta market drafting responses in Article I and Article VII."
+    ],
+    "documents_not_reviewed": [
+      "Patent security filings with the USPTO."
+    ],
+    "non_claims": [
+      "Note that § 10.01(b) requires a pro-rata participation offer to subordinate liens via amendment, whereas § 1.02(xi) governs non-pro-rata 'open market' buybacks and exchanges; unexercised."
+    ]
+  },
+  "detection_prompt": "Inspect Section 1.02 Rules of Construction for clauses redefining 'open market purchases' to include privately negotiated non-cash exchanges, and check Material IP blockers for 'cease to have use' conditions that permit transfer-and-license-back drop-downs.",
+  "related_advisories": [
+    "LVE-2026-0007",
+    "LVE-2026-0006",
+    "LVE-2026-0115",
+    "LVE-2026-0118"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

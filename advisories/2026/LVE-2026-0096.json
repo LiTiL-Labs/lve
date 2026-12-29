@@ -5,6 +5,7 @@
   "revision": 1,
   "pin": "LVE-2026-0096@1",
   "state": "published",
+  "discovery_source": "public-precedent",
   "kind": "instrument",
   "canonical_url": "https://lve.litil.ai/LVE-2026-0096",
   "json_url": "https://lve.litil.ai/LVE-2026-0096.json",

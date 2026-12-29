@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0115",
+  "revision": 1,
+  "pin": "LVE-2026-0115@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0115",
+  "json_url": "https://lve.litil.ai/LVE-2026-0115.json",
+  "legacy_aliases": [],
+  "title": "The Quaker Houghton J.Crew Blocker Omitting Company-Owned Patents & Formulas",
+  "historical_tag": "(Quaker Houghton, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1045@1",
+    "LVC-1001@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Quaker Chemical Corp. (d/b/a Quaker Houghton) $1.60B Credit Agreement §§ 1.01, 2.14(a) & 7.03(n) (Form 8-K EX-10.1, filed Apr. 14, 2026)",
+  "proposition": "In Quaker Houghton's April 2026 $1.60 billion senior secured credit agreement, Sections 2.14(a) and 7.03(n) include formal J.Crew blockers barring transfers of 'Material Intellectual Property' to Unrestricted Subsidiaries, yet Section 1.01 defines 'Material Intellectual Property' strictly as 'exclusive licenses to any intellectual property,' omitting 100% of company-owned industrial patents, trade secrets, and chemical formulas from the blocker while leaving Non-Guarantor Restricted Subsidiaries uncovered.",
+  "mechanics": [
+    "Sections 2.14(a) and 7.03(n) prohibit designating any Restricted Subsidiary holding Material Intellectual Property as an Unrestricted Subsidiary or disposing/investing Material Intellectual Property into an Unrestricted Subsidiary.",
+    "Section 1.01 defines 'Material Intellectual Property' verbatim as 'exclusive licenses to any intellectual property that is material to the operation of the business of the Company and its Subsidiaries, taken as a whole,' omitting the words 'owned by, or exclusively licensed to' found in standard market forms.",
+    "Because company-owned patents, chemical formulations, and trademarks are not 'exclusive licenses,' owned IP sits outside the literal Section 1.01 definition for Unrestricted Subsidiary drop-downs, and neither Section 2.14(a) nor Section 7.03(n) restricts transfers of owned or licensed IP to Non-Guarantor Restricted Subsidiaries."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "kwr-owned-ip-gap",
+        "mode": "contract",
+        "class_pin": "LVC-1045@1",
+        "scenario_title": "Owned patents bypass 'exclusive licenses' Material IP blocker",
+        "premise": "Borrower seeks to move company-owned industrial patents into an Unrestricted Subsidiary or Non-Guarantor Restricted Subsidiary.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "kwr-ca-2026"
+        ],
+        "record_outcome": "Verified verbatim in public SEC Form 8-K EX-10.1 (filed Apr. 14, 2026); unexercised.",
+        "steps": [
+          {
+            "id": "def-unroll",
+            "actor": "Borrower Counsel",
+            "clause_gate": "Section 1.01 ('Material Intellectual Property')",
+            "move": "Tests company-owned patents and chemical formulas against § 1.01 ('exclusive licenses to any intellectual property').",
+            "effect": "Owned patents are not 'exclusive licenses' and therefore do not constitute Material Intellectual Property.",
+            "source_refs": [
+              "kwr-ca-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 defines Material Intellectual Property objectively across all owned, co-owned, and licensed IP without omission."
+            }
+          },
+          {
+            "id": "unsub-transfer",
+            "actor": "Loan Party",
+            "clause_gate": "Sections 2.14(a) & 7.03(n)",
+            "move": "Contributes owned patents to an Unrestricted Subsidiary (or any IP to a Non-Guarantor Restricted Subsidiary) under general investment baskets.",
+            "effect": "Neither § 2.14(a) nor § 7.03(n) fires on non-Material-IP owned assets or Non-Guarantor Restricted recipients.",
+            "source_refs": [
+              "kwr-ca-2026"
+            ]
+          },
+          {
+            "id": "structural-priming",
+            "actor": "Outside Subsidiary",
+            "clause_gate": "Automatic Lien Release",
+            "move": "Holds core owned patents outside the $1.60B Loan Party collateral perimeter.",
+            "effect": "Enables structural priming debt backed by owned IP unless L2 also closes Non-Guarantor Restricted Subsidiaries.",
+            "source_refs": [
+              "kwr-ca-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "IP collateral perimeter protection ($1.60B credit stack)",
+          "before_label": "Apparent § 7.03(n) Blocker",
+          "after_label": "Unrolled § 1.01 Definition",
+          "closed_label": "Under L1/L2 Owned+Non-Guarantor Rider",
+          "rows": [
+            {
+              "label": "Lender protection over company-owned IP",
+              "before_text": "Assumed blocked from UnSub transfer",
+              "after_text": "0% Material IP coverage on owned patents",
+              "closed_text": "Owned + licensed IP locked inside Loan Parties",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 10,
+              "closed_weight": 95
+            },
+            {
+              "label": "Borrower IP drop-down optionality",
+              "before_text": "Blocked on face of § 7.03(n)",
+              "after_text": "Open via § 1.01 owned-IP omission + Non-Guarantors",
+              "closed_text": "Closed across all Non-Loan-Party tiers",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 90,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Weights compare apparent § 7.03(n) coverage against the verbatim § 1.01 definition in Quaker Houghton EX-10.1.",
+          "source_refs": [
+            "kwr-ca-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-04-14"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-04-14"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Unexercised live 2026 SEC credit facility discovery"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-04-14"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live credit agreement on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-14"
+          },
+          "description": "Quaker Chemical Corp. filed its $1.60B Credit Agreement ($550M U.S. TL, $250M Euro TL, $800M Revolver) on Form 8-K EX-10.1.",
+          "source_refs": [
+            "kwr-ca-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Senior secured lenders ($1.60B Term Loan and Revolving Credit Facilities)",
+      "moving_party": "Borrower and Restricted Subsidiaries holding proprietary owned industrial fluid patents and formulas",
+      "protection_summary": "J.Crew Material IP blocker in Sections 2.14(a) and 7.03(n) keeping core intellectual property inside the collateral pool.",
+      "protection_basis": "Credit Agreement §§ 1.01, 2.14(a), and 7.03(n) (Form 8-K EX-10.1, Apr. 14, 2026).",
+      "holder_exposure": "Relying on Sections 2.14(a) and 7.03(n) without unrolling Section 1.01 misses that company-owned IP is omitted from 'Material Intellectual Property' and Non-Guarantor Restricted Subsidiaries are omitted from recipient restrictions.",
+      "mover_optionality": "Can transfer owned IP into an Unrestricted Subsidiary under general investment baskets without tripping the literal Material IP definition, or route any IP into a foreign/non-guarantor Restricted Subsidiary.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executable by borrower corporate transfer within available Section 7.03 investment baskets without lender vote.",
+        "source_refs": [
+          "kwr-ca-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Subject to available general/builder investment basket capacity and absence of a specified default.",
+        "source_refs": [
+          "kwr-ca-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 1.01 expressly limits 'Material Intellectual Property' to 'exclusive licenses to any intellectual property.'",
+        "source_refs": [
+          "kwr-ca-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "No prior lender notice is required before an investment or designation within basket limits.",
+        "source_refs": [
+          "kwr-ca-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once transferred into an Unrestricted Subsidiary and pledged to new financing, automatic collateral-release mechanics fire.",
+        "source_refs": [
+          "kwr-ca-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Collateral coverage over company-owned patents, formulas, and trademarks backing $1.60B in senior credit facilities.",
+        "source_refs": [
+          "kwr-ca-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Quaker Houghton's $1.6 billion credit agreement included a headline J.Crew blocker barring transfers of 'Material Intellectual Property,' yet the definitions section defined Material Intellectual Property strictly as 'exclusive licenses,' leaving every patent and formula the company actually owns outside the blocker."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "kwr-ca-2026",
+      "locator": "Credit Agreement, Section 1.01 & Section 7.03(n)",
+      "text": "“ Material Intellectual Property ” means exclusive licenses to any intellectual property that is material to the operation of the business of the Company and its Subsidiaries, taken as a whole. ... (n) Notwithstanding anything to the contrary, in no event shall any Loan Party or any Restricted Subsidiary (i) Dispose of any Material Intellectual Property to any Unrestricted Subsidiary or (ii) contribute or otherwise Invest any Material Intellectual Property to or in any Unrestricted Subsidiary.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "means exclusive licenses to any intellectual property",
+        "to any Unrestricted Subsidiary"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 1.01 omits company-owned IP ('owned by, or exclusively licensed to') while Section 7.03(n) covers Unrestricted Subsidiaries only."
+    }
+  ],
+  "interpretation": {
+    "position": "Dropping 'owned by, or' during Article I drafting hollows out Sections 2.14(a) and 7.03(n) for an industrial manufacturer whose core intangible value sits in owned patents and proprietary formulas rather than inbound third-party exclusive licenses.",
+    "strongest_counterargument": "A lender contesting an owned-IP drop-down would argue 'exclusive licenses to' was a scrivener's omission intended to supplement owned IP, or that transferring core formulas breaches general asset-sale covenants.",
+    "response": "New York courts enforcing syndicated credit agreements (from Revlon to Mitel and Incora) apply the unambiguous literal words of Article I definitions rather than rewriting defined terms for sophisticated bank syndicates.",
+    "outcome": "untested",
+    "source_refs": [
+      "kwr-ca-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York-governed $1.60B syndicated Credit Agreement filed April 14, 2026 on SEC Form 8-K.",
+    "reviewed_sources": [
+      {
+        "id": "kwr-ca-2026",
+        "kind": "agreement",
+        "title": "Quaker Chemical Corp. Form 8-K Exhibit 10.1 ($1.60B Credit Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000081362, Acc. No. 0001628280-26-025084, EX-10.1",
+        "pin_cite": "§§ 1.01 ('Material Intellectual Property'), 2.14(a), 7.03(n)",
+        "url": "https://www.sec.gov/Archives/edgar/data/81362/000162828026025084/a101creditagreement.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Apr. 14, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Reads the verbatim Section 1.01 definition under New York's strict four-corners plain-text interpretation of syndicated credit agreements."
+    ],
+    "documents_not_reviewed": [
+      "Separate Security Agreement patent and trademark schedules."
+    ],
+    "non_claims": [
+      "Documents an unexercised textual gap in a healthy corporate credit facility; no drop-down transaction has been proposed or executed by Quaker Houghton."
+    ]
+  },
+  "detection_prompt": "Never stop at Section 7.02/7.03 when checking for a J.Crew blocker: unroll the exact Article I definition of 'Material Intellectual Property' to confirm it covers both owned AND licensed IP without subjective qualifiers, and check whether Non-Guarantor Restricted Subsidiaries are also blocked.",
+  "related_advisories": [
+    "LVE-2026-0006",
+    "LVE-2026-0024",
+    "LVE-2026-0117",
+    "LVE-2026-0118"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

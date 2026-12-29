@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1047",
+  "revision": 1,
+  "pin": "LVC-1047@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1047@1",
+  "title": "Venture preferred-charter conversion resets, down-round auto-conversion cliffs, and Up-C LLC tax or priority inversions",
+  "domains": [
+    "Corporate Governance",
+    "Public Law & Preemption"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1028@1",
+    "LVC-1029@1",
+    "LVC-1022@1"
+  ],
+  "mechanism": "Multi-series venture charters and Up-C LLC operating agreements contain interacting algebraic mismatches across distant articles: buried conversion-price resets multiply conversion shares while mismatched class-vote valuation vetoes create deadlock bands; 10:1 pay-to-play cramdowns trigger on single-share shortfalls while locking voluntary conversion and measuring vetoes against authorized rather than outstanding shares; down-round IPO auto-conversion triggers force higher-priced senior series into instant losses; circular drag-along cross-references deadlock minority vetoes; and Up-C LLC waterfalls rank preferred equity ahead of member debt, drain 2.5x actual taxes via non-advance Section 704(c) pro-rata distributions, or size pro-rata tax payouts by highest total dollar tax rather than highest per-unit tax rate.",
+  "detection_focus": "Jointly solve Charter Article IV share counts, Original Issue Prices, Conversion Prices, participating caps, IPO auto-conversion floors, pay-to-play multipliers, and class-vote denominators alongside Up-C LLC tax-distribution formulas (per-unit vs. total tax, advance treatment, Section 704(c)/743(b) basis) and Section 18-804 liquidation ordering.",
+  "defeating_conditions": [
+    "Sizing Up-C pro-rata tax distributions to the highest per-unit Assumed Tax Liability, treating excess pro-rata tax distributions as advances against future non-tax/liquidation payouts, and paying all creditor debt (including Member debt) ahead of equity units per 6 Del. C. § 18-804(a)(1).",
+    "Keying IPO auto-conversion floors and sale vetoes consistently across senior preferred series, applying pay-to-play penalties proportionally to unfunded shortfall percentages rather than 1-share binary cliffs, and breaking circular drag-along cross-references."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Per-unit Up-C tax-distribution sizing, statutory creditor-over-equity liquidation order, and acyclic drag-along hierarchy",
+      "requirement": "Size pro-rata LLC tax distributions by highest per-unit tax rate, rank all third-party and Member creditor debt ahead of equity units upon dissolution, and state explicitly whether drag-along sales override or require minority consent.",
+      "criteria": [
+        "Calculates pro-rata LLC Tax Distributions at the highest per-unit Assumed Tax Liability across Units so every Member's tax bill is covered, and pays Member creditor debt prior to any Preferred or Common equity distribution.",
+        "Eliminates circular cross-references between minority sale vetoes and drag-along sections by stating one unambiguous precedence rule."
+      ],
+      "rider": "Pro-rata Tax Distributions per Unit shall equal the highest per-Unit Assumed Tax Liability of any Member; upon dissolution all liabilities owed to creditors (including Members who are creditors under 6 Del. C. § 18-804(a)(1)) shall be satisfied prior to any equity distribution; and Drag-Along rights under Section 7.2 shall operate strictly subject to (or expressly exempt from, without back-reference) Section 6.9 consent thresholds.",
+      "residual_risk": "Non-advance Section 704(c)/743(b) tax windfalls, cash-shortfall Managing-Member sweeps, binary 10:1 pay-to-play cliffs, and down-round IPO forced losses still distort payouts."
+    },
+    "L2": {
+      "title": "Advance-offset treatment for Up-C tax distributions, proportional pay-to-play, and series-aligned IPO auto-conversion",
+      "requirement": "Treat all Up-C tax distributions as advances credited against future operating and liquidation distributions (with pro-rata cash-shortfall sharing), make pay-to-play conversion adjustments proportional to the unfunded pro-rata fraction, and align Qualified IPO price floors or ratchets across senior preferred series.",
+      "criteria": [
+        "Calculates pro-rata LLC Tax Distributions at the highest per-unit Assumed Tax Liability across Units so every Member's tax bill is covered, and pays Member creditor debt prior to any Preferred or Common equity distribution.",
+        "Eliminates circular cross-references between minority sale vetoes and drag-along sections by stating one unambiguous precedence rule.",
+        "Credits cumulative Tax Distributions as advances against each Member's future distributions and allocates cash-shortfall tax payouts ratably by actual tax liability rather than giving PubCo 100% first priority.",
+        "Applies pay-to-play conversion only to the non-participating pro-rata share fraction (with a 5-business-day cure notice) and protects higher-OIP preferred series via Qualified IPO floors or make-whole conversion ratchets."
+      ],
+      "rider": "Pro-rata Tax Distributions per Unit shall equal the highest per-Unit Assumed Tax Liability of any Member; upon dissolution all liabilities owed to creditors (including Members who are creditors under 6 Del. C. § 18-804(a)(1)) shall be satisfied prior to any equity distribution; and Drag-Along rights under Section 7.2 shall operate strictly subject to (or expressly exempt from, without back-reference) Section 6.9 consent thresholds. All Tax Distributions shall constitute advances offset against future distributions and shall share ratably in proportion to Assumed Tax Liability during any cash shortfall; pay-to-play conversion shall apply solely to the unfunded fraction of a holder's Pro Rata Share after five (5) Business Days' cure notice; and Qualified IPO auto-conversion shall either clear the highest senior Original Issue Price or apply an IPO make-whole conversion adjustment.",
+      "residual_risk": "Authorized-share veto denominators, unvested profits-interest phantom tax, and mismatched inter-series M&A multiple vetoes can still disenfranchise classes."
+    },
+    "L3": {
+      "title": "Issued-share veto denominators, harmonized M&A veto multiples, and unvested-unit tax matching",
+      "requirement": "Measure class-veto survival against initial issued shares (not authorized headroom), harmonize inter-series M&A return-multiple vetoes across the valuation curve, and limit unvested profits-interest allocations to vested or tax-distributed amounts.",
+      "criteria": [
+        "Calculates pro-rata LLC Tax Distributions at the highest per-unit Assumed Tax Liability across Units so every Member's tax bill is covered, and pays Member creditor debt prior to any Preferred or Common equity distribution.",
+        "Eliminates circular cross-references between minority sale vetoes and drag-along sections by stating one unambiguous precedence rule.",
+        "Credits cumulative Tax Distributions as advances against each Member's future distributions and allocates cash-shortfall tax payouts ratably by actual tax liability rather than giving PubCo 100% first priority.",
+        "Applies pay-to-play conversion only to the non-participating pro-rata share fraction (with a 5-business-day cure notice) and protects higher-OIP preferred series via Qualified IPO floors or make-whole conversion ratchets.",
+        "Anchors series protective-veto thresholds to shares actually issued at final closing and aligns multi-series M&A veto multiples so no dead-zone deadlock band arises.",
+        "Matches unvested unit taxable profit allocations with cash tax distributions and releases reserved distributions upon vesting or exchange."
+      ],
+      "rider": "Pro-rata Tax Distributions per Unit shall equal the highest per-Unit Assumed Tax Liability of any Member; upon dissolution all liabilities owed to creditors (including Members who are creditors under 6 Del. C. § 18-804(a)(1)) shall be satisfied prior to any equity distribution; and Drag-Along rights under Section 7.2 shall operate strictly subject to (or expressly exempt from, without back-reference) Section 6.9 consent thresholds. All Tax Distributions shall constitute advances offset against future distributions and shall share ratably in proportion to Assumed Tax Liability during any cash shortfall; pay-to-play conversion shall apply solely to the unfunded fraction of a holder's Pro Rata Share after five (5) Business Days' cure notice; and Qualified IPO auto-conversion shall either clear the highest senior Original Issue Price or apply an IPO make-whole conversion adjustment. Protective voting thresholds shall be measured against shares actually issued as of final Series closing; series M&A return-multiple vetoes shall be jointly calibrated across all as-converted valuation bands; and unvested incentive units shall not be allocated net taxable income without concurrent full-rate cash Tax Distributions.",
+      "residual_risk": "Future down-round financings approved by requisite preferred majorities can still amend charter waterfalls prospectively under Delaware law."
+    }
+  }
+}

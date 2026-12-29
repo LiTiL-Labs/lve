@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0136",
+  "revision": 1,
+  "pin": "LVE-2026-0136@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0136",
+  "json_url": "https://lve.litil.ai/LVE-2026-0136.json",
+  "legacy_aliases": [],
+  "title": "The Anthropic Consumer Terms Class-Waiver Omission, Safety-Flag Opt-Out Override & Modification Refund Gap",
+  "historical_tag": "(Anthropic Consumer Terms §§ 4, 5, 6, 12 & 13, 2025 to 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1048@1",
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Corporate Governance"
+  ],
+  "governing_law": "California",
+  "affected_instrument": "Anthropic, PBC Consumer Terms of Service Preamble & §§ 4, 5, 6, 12 & 13 (eff. Oct. 8, 2025) paired with Acceptable Use Policy (eff. Dec. 8, 2026) and Expanding Safeguards Disclosure (Dec. 18, 2026)",
+  "proposition": "Cross-document audit of Anthropic's governing terms revealed three interlocking structural asymmetries across paid Claude.ai, Pro, Max, and Ultra subscriptions: (1) unlike Commercial Terms § J.2 (JAMS arbitration + class waiver), Consumer Terms Preamble and § 13 cover both individuals AND entities on Claude.ai/Pro with ZERO arbitration clause and ZERO class-action waiver while mandating California law and San Francisco courts nationwide (waiving non-California statutes); (2) § 4 overrides a user's model-training opt-out whenever inputs are 'flagged for safety review to ... advance our safety research' while § 5 converts an entire conversation into unrestricted 'Feedback' if a user clicks thumbs-down to report a false-positive block as instructed by the Usage Policy; and (3) § 12 grants pro-rata refunds only upon Anthropic 'termination,' withholding refunds on mid-term feature 'modifications' while § 6 cuts off cancellation 24 hours before the last day of each term.",
+  "mechanics": [
+    "Consumer Terms Preamble excludes 'Claude.ai or Claude Pro use for individuals or entities' from the Commercial Terms, routing paid Pro/Max/Ultra individual and business users into Consumer Terms § 13, which contains no arbitration agreement and no class-action waiver, applies California substantive law without conflict-of-laws rules, mandates exclusive San Francisco state/federal venue, and requires non-Californians to waive non-California statutory claims (creating a single-law nationwide Rule 23 California UCL/FAL/CLRA class posture).",
+    "Under Consumer Terms § 4 ('Our use of Materials'), 'Even if you opt out, we will use Materials for model training when: (1) you provide Feedback ... or (2) your Materials are flagged for safety review to ... advance our safety research.' When a benign prompt hits an admitted false-positive safety classifier and the user follows Usage Policy instructions to click the thumbs-down icon to report the false block, § 5 ('Feedback') stores 'the related conversation as part of your Feedback' usable 'however we choose.'",
+    "Under § 12, Anthropic promises a pro-rata refund of prepaid annual/monthly fees only if Anthropic exercises its right to 'terminate the Subscription,' whereas mid-term capability removals or silent model caps operate under 'modify ... without notice' with zero refund, paired with § 6's requirement to cancel 'at least 24 hours before the last day' of the term (an effective 48-hour renewal cutoff)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "anth-optout-and-forum",
+        "mode": "contract",
+        "class_pin": "LVC-1048@1",
+        "scenario_title": "False-positive block + thumbs-down strips training opt-out inside un-arbitrated SF forum",
+        "premise": "Opted-out paid annual Claude Pro / Max subscriber hits a false-positive safety block on benign research, clicks thumbs-down per Usage Policy, and faces mid-term capability caps without refund.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "anth-consumer-2025",
+          "anth-aup-2026"
+        ],
+        "record_outcome": "Verified verbatim across Anthropic Consumer Terms (eff. Oct. 8, 2025) and Usage Policy (eff. Dec. 8, 2026).",
+        "steps": [
+          {
+            "id": "flag-and-thumbsdown",
+            "actor": "Automated Classifier & Opted-Out User",
+            "clause_gate": "Consumer Terms §§ 4 & 5 + Usage Policy",
+            "move": "Classifier flags benign prompt; user clicks thumbs-down icon as instructed to report the false-positive block.",
+            "effect": "Both § 4(2) ('advance our safety research') and § 5 ('Feedback') override the user's model-training opt-out across the entire conversation.",
+            "source_refs": [
+              "anth-consumer-2025",
+              "anth-aup-2026"
+            ]
+          },
+          {
+            "id": "modification-no-refund",
+            "actor": "Platform Provider",
+            "clause_gate": "Consumer Terms §§ 6 & 12",
+            "move": "Modifies or caps paid tier model capabilities mid-annual-term without triggering § 12's 'termination' pro-rata refund.",
+            "effect": "Prepaid annual/monthly fees remain non-refundable unless cancelled 24 hours before the last day of the term.",
+            "source_refs": [
+              "anth-consumer-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "API zero-output billing and Enterprise ZDR locks under L1 do not decouple consumer thumbs-down block appeals from § 5 training licenses or add mid-term modification refunds."
+              },
+              "how_stopped": "L2 confines flagged opted-out prompts strictly to compliance verification (zero generative training), separates block appeals from Feedback licenses, and grants a 30-day pro-rata refund option on material mid-term capability cuts."
+            }
+          },
+          {
+            "id": "sf-class-posture",
+            "actor": "Putative Subscriber Class",
+            "clause_gate": "Consumer Terms Preamble & § 13",
+            "move": "Files nationwide California UCL/CLRA/ARL action in N.D. Cal. / SF Superior Court invoking § 13's California-law mandate and zero arbitration / zero class waiver.",
+            "effect": "Bypasses FAA arbitration compulsion and out-of-state choice-of-law fragmentation.",
+            "source_refs": [
+              "anth-consumer-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Training opt-out & prepaid refund protection vs. class-litigation exposure",
+          "before_label": "Expected Opt-Out & Pro-Rata Refund",
+          "after_label": "Actual §§ 4, 5, 12 & 13 Stack",
+          "closed_label": "Under L2/L3 Opt-Out + Refund Rider",
+          "rows": [
+            {
+              "label": "Subscriber training opt-out & mid-term refund protection",
+              "before_text": "Opt-out honored; pro-rata refund on major cuts",
+              "after_text": "Overridden by flag/thumbs-down; $0 refund on modify",
+              "closed_text": "Flagged opt-out barred from training + 30d pro-rata exit",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 20,
+              "closed_weight": 95
+            },
+            {
+              "label": "Nationwide SF Rule 23 class-action exposure (§ 13)",
+              "before_text": "Low when opt-out & pro-rata refunds align",
+              "after_text": "High (0 arb, 0 class waiver, nationwide CA law)",
+              "closed_text": "Substantive UCL/CLRA/ARL grievance eliminated",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 85,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Reflects verbatim text of Consumer Terms §§ 4, 5, 6, 12, and 13 (effective Oct. 8, 2025).",
+          "source_refs": [
+            "anth-consumer-2025",
+            "anth-aup-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-10-08"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-10-08"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-12-18"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-10-08"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "First-party Litil Labs multi-document audit completed Dec. 20, 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live Consumer Terms of Service"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-10-08"
+          },
+          "description": "Anthropic Consumer Terms of Service took effect with § 4 safety-flag training override, § 5 thumbs-down Feedback capture, § 12 refund split, and § 13 SF court venue.",
+          "source_refs": [
+            "anth-consumer-2025"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-08"
+          },
+          "description": "Updated Usage Policy (Dec. 8, 2026) and Expanding Safeguards post (Dec. 18, 2026) acknowledged false-positive classifier blocks and prior undisclosed response/training changes.",
+          "source_refs": [
+            "anth-aup-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Opted-out paid Claude Pro/Max/Ultra subscribers (data-training & prepaid-refund exposure) AND platform issuer Anthropic (nationwide SF Rule 23 class-action exposure under § 13)",
+      "moving_party": "Counterparty enforcing the asymmetric text (Platform capturing flagged/thumbs-down opted-out prompts & retaining prepaid fees; Subscriber class suing in N.D. Cal. free of arbitration)",
+      "protection_summary": "Account-level model-training opt-out (§ 4), pro-rata refund fairness on prepaid subscriptions (§ 12), and platform class-action insulation.",
+      "protection_basis": "Anthropic Consumer Terms of Service Preamble & §§ 4, 5, 6, 11, 12, and 13 (eff. Oct. 8, 2025).",
+      "holder_exposure": "Opted-out researchers lose training exclusion whenever an automated classifier flags a prompt or they click thumbs-down to report an erroneous block; conversely, Anthropic faces nationwide Rule 23 California statutory class exposure in SF court because § 13 omitted both arbitration and a class waiver while mandating California law for all users.",
+      "mover_optionality": "Subscribers hold direct N.D. Cal. / SF Superior class standing under Cal. Civ. Code §§ 1668 & 1751 (which bar $100 liability caps against statutory consumer-fraud/CLRA claims); Platform retains broad unilateral modification and safety-research training rights.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Classifier flags and mid-term feature modifications fire unilaterally; subscriber Rule 23 suits file directly in San Francisco court under § 13.",
+        "source_refs": [
+          "anth-consumer-2025",
+          "anth-aup-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Active across all live Claude.ai, Claude Pro, Max, and Ultra consumer and entity subscriptions.",
+        "source_refs": [
+          "anth-consumer-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Usage Policy false-block thumbs-down instruction triggers § 5 Feedback training override of § 4 opt-out; § 13 omits Commercial Terms § J.2's arbitration/class waiver.",
+        "source_refs": [
+          "anth-consumer-2025",
+          "anth-aup-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Section 12 reserves the right to modify capabilities 'at any time without notice,' and classifier safety-review flags carry no training-override prompt.",
+        "source_refs": [
+          "anth-consumer-2025"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Once conversations enter model-training weights or annual fees renew past the 48-hour cutoff, relief shifts to restitution or injunctive litigation.",
+        "source_refs": [
+          "anth-consumer-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Model-training opt-out integrity, prepaid subscription pro-rata refunds, and platform arbitration/choice-of-law defense.",
+        "source_refs": [
+          "anth-consumer-2025",
+          "anth-aup-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Anthropic's Consumer Terms put every paid Claude Pro, Max, and Ultra user (including businesses) under California law in San Francisco court with zero arbitration clause and zero class-action waiver, while overriding model-training opt-outs whenever a prompt is flagged for safety review or a user clicks thumbs-down to report a false-positive block."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "anth-consumer-2025",
+      "locator": "Consumer Terms of Service, Sections 4, 5 & 13",
+      "text": "Even if you opt out, we will use Materials for model training when: (1) you provide Feedback to us regarding any Materials, or (2) your Materials are flagged for safety review to improve our ability to detect harmful content, enforce our policies, or advance our safety research. ... If you rate an Output in response to an Input, for example, by using the thumbs up/thumbs down icon, we will store the related conversation as part of your Feedback. ... You and Anthropic agree that any disputes arising out of or relating to these Terms will be resolved exclusively in the state or federal courts located in San Francisco, California",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Even if you opt out, we will use Materials for model training",
+        "advance our safety research",
+        "we will store the related conversation as part of your Feedback",
+        "resolved exclusively in the state or federal courts located in San Francisco, California"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Sections 4 and 5 override training opt-outs on safety flags and thumbs-down ratings while Section 13 puts all disputes in SF court under California law with zero class waiver."
+    }
+  ],
+  "interpretation": {
+    "position": "Telling users in the Usage Policy that a block is not proof of an AUP violation and instructing them to click thumbs-down (when clicking thumbs-down silently converts the whole opted-out conversation into unrestricted training 'Feedback' under §§ 4-5) creates a classic cross-document consent trap, while § 13's nationwide California choice-of-law + out-of-state statutory waiver hands plaintiffs nationwide Rule 23 commonality (compare Mazza v. American Honda).",
+    "strongest_counterargument": "Many post-DoorDash technology platforms deliberately drop consumer arbitration in favor of exclusive home-court venue to avoid $50M+ mass-arbitration filing-fee ambushes, and § 4 discloses the safety-review exception in plain text.",
+    "response": "Dropping arbitration works defensively only if paired with clean opt-out and refund boundaries: keeping 'advance our safety research' training on false-positive blocks and withholding § 12 pro-rata refunds on mid-term annual-plan downgrades hands an un-arbitrated SF class concrete UCL/CLRA hooks.",
+    "outcome": "untested",
+    "source_refs": [
+      "anth-consumer-2025",
+      "anth-aup-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "California consumer/SaaS contract law (Cal. Civ. Code §§ 1668, 1751, 1770; Bus. & Prof. Code §§ 17200, 17602) as of Dec. 2026.",
+    "reviewed_sources": [
+      {
+        "id": "anth-consumer-2025",
+        "kind": "agreement",
+        "title": "Anthropic, PBC Consumer Terms of Service (Effective Oct. 8, 2025)",
+        "publisher": "Anthropic Legal Center",
+        "citation": "Consumer Terms of Service (Oct. 8, 2025)",
+        "pin_cite": "Preamble & §§ 4, 5, 6, 11, 12, 13",
+        "url": "https://www.anthropic.com/legal/consumer-terms",
+        "retrieved_date": "2026-12-29",
+        "version": "Effective Oct. 8, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "anth-aup-2026",
+        "kind": "agreement",
+        "title": "Anthropic Acceptable Use Policy (Dec. 8, 2026) & Safeguards Disclosures (Dec. 18, 2026)",
+        "publisher": "Anthropic Legal Center",
+        "citation": "Usage Policy (Dec. 8, 2026)",
+        "pin_cite": "False-positive block appeal & thumbs-down reporting guidance",
+        "url": "https://www.anthropic.com/legal/aup",
+        "retrieved_date": "2026-12-29",
+        "version": "Effective Dec. 8, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Audits the verbatim public Oct. 8, 2025 Consumer Terms of Service and Dec. 2026 policy texts side by side."
+    ],
+    "documents_not_reviewed": [
+      "Internal Anthropic trust-and-safety classifier filtering pipelines filtering benign from policy-violating flagged prompts prior to training runs."
+    ],
+    "non_claims": [
+      "Documents both chairs at the table neutrally: omitting mandatory consumer arbitration avoids mass-arbitration fee traps (compare DoorDash LVE-2026-0085 and Live Nation LVE-2026-0086) at the cost of direct nationwide California Rule 23 class exposure."
+    ]
+  },
+  "detection_prompt": "Cross-read SaaS/AI Consumer Terms, Commercial Terms, Usage Policies, and Privacy Policies for (1) entity/prosumer routing into non-arbitrated nationwide California-law forum clauses, (2) automated safety-flag or thumbs-down bug-report overrides of user training opt-outs, and (3) 'termination' vs. 'modification' pro-rata refund splits.",
+  "related_advisories": [
+    "LVE-2026-0137",
+    "LVE-2026-0091",
+    "LVE-2026-0085",
+    "LVE-2026-0086"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

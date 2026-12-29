@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0119",
+  "revision": 1,
+  "pin": "LVE-2026-0119@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0119",
+  "json_url": "https://lve.litil.ai/LVE-2026-0119.json",
+  "legacy_aliases": [],
+  "title": "The Suja Life Inverted 3-Prong Conjunctive 'And' Chewy Guarantor-Release Blocker",
+  "historical_tag": "(Suja Life, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1045@1",
+    "LVC-1017@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Suja Life, LLC / Suja Life, Inc. $215M Amended and Restated Credit Agreement §§ 1.1 ('Excluded Subsidiary'), 5.12 & 9.10(a)(iii) (Form 8-K EX-10.1, filed Aug. 20, 2026)",
+  "proposition": "In Suja Life's August 2026 $215 million credit agreement, the Chewy anti-release proviso inside the Section 1.1 definition of 'Excluded Subsidiary' blocks automatic guarantor release ONLY when a partial equity transfer satisfies three conditions joined by a conjunctive 'and': (x) sole release purpose, (y) zero other bona fide business rationale, AND (z) insufficient Section 6.3 Investment capacity for 100% of the subsidiary's equity, meaning falsifying ANY single prong (such as holding sufficient Investment capacity or adding any secondary business rationale) defeats the entire blocker and releases the Guarantor.",
+  "mechanics": [
+    "Section 9.10(a)(iii) automatically releases any Guarantor and its Collateral upon becoming an 'Excluded Subsidiary,' which Section 1.1 clause (a)(i) defines to include any non-wholly-owned Domestic Subsidiary (and separately clause (a)(ii) 'any Joint Venture').",
+    "Clause (a)(i)'s anti-Chewy proviso states that non-wholly-owned exclusion 'shall not apply' only to a transaction '(x) whose sole purpose was to cause such Subsidiary to become an Excluded Subsidiary, (y) has no other bona fide business rationale and (z) that was consummated at a time when the Borrowers and their Restricted Subsidiaries did not have sufficient capacity under Section 6.3 to make an Investment in an amount equal to the Fair Market Value of 100% of the Equity Interests of such Subsidiary.'",
+    "Joining (x), (y), and (z) with 'and' inside a 'shall not apply' exception reverses the safeguard: whenever Borrowers have Section 6.3 Investment capacity (negating z) OR state any secondary commercial rationale such as a 1% management or JV co-investment (negating x and y), the proviso fails and the Guarantor is released, while Section 5.12 restricts Material IP only at Unrestricted Subsidiaries."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "suja-conjunctive-chewy",
+        "mode": "contract",
+        "class_pin": "LVC-1045@1",
+        "scenario_title": "Conjunctive 'AND' proviso defeats Chewy blocker and releases brand Guarantor",
+        "premise": "Borrower sells a 5% stake in a brand-holding Subsidiary Guarantor to a distribution partner or JV with a secondary commercial rationale.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "suja-ca-2026"
+        ],
+        "record_outcome": "Verified verbatim in Form 8-K EX-10.1 (filed Aug. 20, 2026); unexercised.",
+        "steps": [
+          {
+            "id": "minority-equity-drop",
+            "actor": "Borrower",
+            "clause_gate": "Section 1.1 ('Excluded Subsidiary' (a)(i)-(ii))",
+            "move": "Issues/sells 5% of Guarantor equity with a co-marketing rationale (or sufficient § 6.3 basket capacity).",
+            "effect": "Prongs (x) 'sole purpose' and (y) 'no other rationale' (or prong z) fail, deactivating the entire three-prong proviso.",
+            "source_refs": [
+              "suja-ca-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 rewrites the Chewy blocker disjunctively ('OR') and bars automatic release unless 100% of equity is sold to a non-Affiliate (or independent basket + predominant-purpose gates are all met)."
+            }
+          },
+          {
+            "id": "auto-release",
+            "actor": "Collateral Agent",
+            "clause_gate": "Section 9.10(a)(iii)",
+            "move": "Guarantor qualifies as an Excluded Subsidiary, triggering automatic release of its Guaranty and Collateral liens.",
+            "effect": "100% of the Guarantor's operating assets exit the Loan Party collateral package on a 5% equity drop.",
+            "source_refs": [
+              "suja-ca-2026"
+            ]
+          },
+          {
+            "id": "unsub-blocker-miss",
+            "actor": "Released Restricted Sub",
+            "clause_gate": "Section 5.12 (Unrestricted-Sub-Only IP Bar)",
+            "move": "Retains Material IP inside the released non-wholly-owned Restricted Subsidiary / Joint Venture.",
+            "effect": "Section 5.12 never fires because the entity was never designated an Unrestricted Subsidiary.",
+            "source_refs": [
+              "suja-ca-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Guarantor & brand-IP retention on partial equity transfer ($215M stack)",
+          "before_label": "Disjunctive ('OR') Blocker",
+          "after_label": "Conjunctive ('AND') Text",
+          "closed_label": "Under L1/L3 100%-Sale Release Lock",
+          "rows": [
+            {
+              "label": "Lender protection against 5% equity guarantee strip",
+              "before_text": "Release blocked unless all safeguards met",
+              "after_text": "Defeated if any 1 of 3 prongs is negated",
+              "closed_text": "Guarantor retained until 100% arm's-length sale",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 15,
+              "closed_weight": 100
+            },
+            {
+              "label": "Borrower non-UnSub guarantee-strip optionality",
+              "before_text": "Blocked by Chewy clause",
+              "after_text": "Open via secondary rationale, § 6.3 cap, or JV",
+              "closed_text": "Closed across Excluded Sub & Non-Guarantor IP",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 85,
+              "closed_weight": 5
+            }
+          ],
+          "footnote": "Because (x), (y), and (z) are joined by 'and' inside 'shall not apply,' negating any one prong deactivates the proviso in Suja Life EX-10.1 § 1.1.",
+          "source_refs": [
+            "suja-ca-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-08-20"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-08-20"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Unexercised live 2026 SEC credit filing discovery"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-08-20"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live credit agreement on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-20"
+          },
+          "description": "Suja Life filed its post-IPO $215M A&R Credit Agreement ($165M Term Loan + $50M Revolver) with the conjunctive 3-prong Excluded Subsidiary proviso.",
+          "source_refs": [
+            "suja-ca-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Senior secured lenders ($165M Term Loan and $50M Revolving Credit Facility)",
+      "moving_party": "Borrowers transferring a minority equity sliver of a brand-holding Subsidiary Guarantor",
+      "protection_summary": "Chewy anti-release proviso inside Section 1.1 ('Excluded Subsidiary') preventing automatic guarantee stripping on minor equity transfers.",
+      "protection_basis": "Credit Agreement §§ 1.1, 5.12, and 9.10(a)(iii) (Form 8-K EX-10.1, Aug. 20, 2026).",
+      "holder_exposure": "Because all three prongs (x), (y), and (z) must hold simultaneously to block release, either having 100%-FMV Section 6.3 Investment basket headroom OR citing any secondary business rationale (or using clause (a)(ii) Joint Venture) strips the Guarantee and leaves brand IP in a released Restricted Subsidiary.",
+      "mover_optionality": "Can release an operating Guarantor and its beverage brand IP via a small minority equity issuance/sale without designating an Unrestricted Subsidiary.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Automatic release under Section 9.10(a)(iii) upon becoming an Excluded Subsidiary without lender vote.",
+        "source_refs": [
+          "suja-ca-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires either Section 6.3 Investment capacity for the retained stake OR any secondary bona fide commercial rationale.",
+        "source_refs": [
+          "suja-ca-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Conjunctive '(x) ... (y) ... and (z)' wording in Section 1.1 clause (a)(i) plus unguarded clause (a)(ii) 'any Joint Venture.'",
+        "source_refs": [
+          "suja-ca-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "No advance lender consent or notice required prior to a permitted minority equity transaction.",
+        "source_refs": [
+          "suja-ca-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Guaranty and Collateral liens release automatically upon Excluded Subsidiary status under § 9.10(a)(iii).",
+        "source_refs": [
+          "suja-ca-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Guarantees and collateral pledges of brand-holding operating subsidiaries backing $215M of senior debt.",
+        "source_refs": [
+          "suja-ca-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Suja Life's credit agreement included a three-part Chewy blocker meant to stop guarantee stripping, yet joining all three anti-abuse tests with 'and' inverted the logic: having investment basket headroom OR stating any secondary business reason defeated the blocker and auto-released the guarantor."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "suja-ca-2026",
+      "locator": "Credit Agreement, Section 1.1 ('Excluded Subsidiary' Clause (a)(i)-(ii))",
+      "text": "“Excluded Subsidiary” means unless otherwise elected by the Borrowers (pursuant to the terms of Section 5.8) (a)(i) any Subsidiary that is not a wholly-owned Domestic Subsidiary of the Borrowers or any Obligor; provided, that this clause (i) shall not apply to any Subsidiary that becomes a non-Wholly-Owned Subsidiary as a result of a transaction (x) whose sole purpose was to cause such Subsidiary to become an Excluded Subsidiary, (y) has no other bona fide business rationale and (z) that was consummated at a time when the Borrowers and their Restricted Subsidiaries did not have sufficient capacity under Section 6.3 to make an Investment in an amount equal to the Fair Market Value of 100% of the Equity Interests of such Subsidiary, (ii) any Joint Venture,",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "sole purpose was to cause such Subsidiary to become an Excluded Subsidiary",
+        "and (z) that was consummated at a time when the Borrowers and their Restricted Subsidiaries did not have sufficient capacity under Section 6.3",
+        "(ii) any Joint Venture"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Joining (x), (y), and (z) with 'and' means falsifying any single prong defeats the anti-release proviso."
+    }
+  ],
+  "interpretation": {
+    "position": "In a 'this release shall NOT apply to a transaction that is X, Y, and Z' clause, every extra 'and' helps the borrower rather than the lender; lenders need 'or' (release blocked if affiliate transfer OR non-bona-fide OR lacking deemed-investment basket capacity).",
+    "strongest_counterargument": "Sponsor counsel intentionally negotiate deemed-investment Chewy rules allowing a partial-sale guarantor release whenever the borrower could have formed a brand-new non-guarantor JV using 100%-FMV Section 6.3 Investment basket headroom.",
+    "response": "Even when deemed-investment basket capacity is absent (prong z true), prongs (x) 'sole purpose' and (y) 'no other bona fide business rationale' still let any minor distribution or co-invest rationale defeat the blocker with zero Section 6.3 basket charge.",
+    "outcome": "untested",
+    "source_refs": [
+      "suja-ca-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York-governed $215M Amended and Restated Credit Agreement filed August 20, 2026 on SEC Form 8-K.",
+    "reviewed_sources": [
+      {
+        "id": "suja-ca-2026",
+        "kind": "agreement",
+        "title": "Suja Life, Inc. Form 8-K Exhibit 10.1 (Amended and Restated Credit Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001934114, Acc. No. 0001628280-26-058249, EX-10.1",
+        "pin_cite": "§§ 1.1 ('Excluded Subsidiary'), 5.12, 9.10(a)(iii)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1934114/000162828026058249/suja-arcreditagreement20.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Aug. 20, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the verbatim conjunctive '(x) ... (y) ... and (z)' proviso inside Section 1.1."
+    ],
+    "documents_not_reviewed": [
+      "Subsidiary schedule valuations at August 2026 closing."
+    ],
+    "non_claims": [
+      "Documents an unexercised conjunctive-drafting defect in a post-IPO corporate facility; no guarantor release has been attempted."
+    ]
+  },
+  "detection_prompt": "Check every Chewy guarantor-release proviso for conjunctive 'and' inversions: verify whether 'affiliate recipient,' 'lack of bona fide business purpose,' and 'lack of 100%-FMV deemed Investment capacity' are joined by 'OR' (blocking release if any defect exists) rather than 'AND.'",
+  "related_advisories": [
+    "LVE-2026-0022",
+    "LVE-2026-0024",
+    "LVE-2026-0115"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

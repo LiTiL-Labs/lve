@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0105",
+  "revision": 1,
+  "pin": "LVE-2026-0105@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0105",
+  "json_url": "https://lve.litil.ai/LVE-2026-0105.json",
+  "legacy_aliases": [],
+  "title": "The Walgreens / Sycamore Shell-Parent Guaranty & Zero-Cure Written-Assertion Clawback",
+  "historical_tag": "(Walgreens Boots Alliance / Sycamore, 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1043@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Walgreens Boots Alliance, Inc. / Blazing Star Parent, LLC Agreement and Plan of Merger §§ 8.2 & 8.3(c) (EX-2.1, Mar. 6, 2025) paired with Schedule 13E-3 Sycamore Partners Limited Guaranty §§ 5 & 6 (EX-99.(D)(6), filed Apr. 14, 2025)",
+  "proposition": "In the up-to-$23.7 billion Walgreens Boots Alliance buyout, Merger Agreement Section 8.3(c) required Parent to pay a $560 million Parent Termination Fee within two business days of a qualifying termination, while Limited Guaranty Sections 5 and 6 expressly confirmed Parent may hold less than $1,000 in cash, imposed a 60-day litigation expiration cliff, and terminated Sycamore's $590 million guaranty ab initio with zero cure window (plus clawback of prior payments) if Walgreens or any authorized officer asserted a non-Retained theory 'formally in writing.'",
+  "mechanics": [
+    "Merger Agreement Sections 8.2 and 8.3(c) preserve pre-termination Willful Breach liability and require the Parent Entities to pay a $560 million Parent Termination Fee (plus up to $30 million in expense obligations) upon financing or closing failure.",
+    "Sibling Limited Guaranty Section 6 (EX-99.(D)(6)) contains an express acknowledgment by Walgreens that the sole asset of Parent and the other Parent Entities may be 'cash in a de minimis amount (less than $1,000),' concentrating 100% of solvent recourse inside Sycamore's Limited Guaranty.",
+    "Limited Guaranty Section 5(d) extinguishes Sycamore's $590 million obligation automatically 60 days after Merger Agreement termination absent filed litigation, and the trailing paragraph of Section 5 voids the Limited Guaranty ab initio with zero cure period (and entitles Sycamore to recover and retain any payments previously made) if Walgreens or any authorized officer or director asserts any non-Retained theory of liability 'formally in writing.'"
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "wba-written-forfeiture",
+        "mode": "contract",
+        "class_pin": "LVC-1043@1",
+        "scenario_title": "Pre-suit demand letter tripping zero-cure guaranty forfeiture",
+        "premise": "After a hypothetical financing collapse, Target seeks the $560M Parent Termination Fee from shell Parent (<$1,000 cash) and Guarantor.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "wba-merger-2025",
+          "wba-lg-2025"
+        ],
+        "record_outcome": "Transaction closed August 28, 2025; shell admission and zero-cure written-assertion forfeiture verified verbatim in Schedule 13E-3 EX-99.(D)(6).",
+        "steps": [
+          {
+            "id": "shell-stip",
+            "actor": "Buyout Shell Parent",
+            "clause_gate": "Merger Agmt § 8.3(c) & LG § 6",
+            "move": "Fails to pay $560M fee within 2 business days; LG § 6 stipulates Parent holds less than $1,000.",
+            "effect": "100% of solvent recovery rests on Sycamore's $590M Limited Guaranty and its 60-day litigation clock.",
+            "source_refs": [
+              "wba-merger-2025",
+              "wba-lg-2025"
+            ]
+          },
+          {
+            "id": "written-demand",
+            "actor": "Target Officer / Counsel",
+            "clause_gate": "Limited Guaranty § 5(C)",
+            "move": "Sends a formal written demand asserting an extra-contractual or affiliate theory outside Retained Claims.",
+            "effect": "With zero withdrawal cure period in § 5, the written assertion immediately arms ab initio termination.",
+            "source_refs": [
+              "wba-lg-2025"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 confines the remedy for asserting non-Retained Claims to dismissal and fee-shifting on the unauthorized claim rather than voiding the agreed Cap ab initio."
+            }
+          },
+          {
+            "id": "clawback-void",
+            "actor": "Sponsor Guarantors",
+            "clause_gate": "Limited Guaranty § 5(i)-(iii)",
+            "move": "Invokes ab initio voidance of the $590M guaranty and demands clawback of any prior interim payments.",
+            "effect": "Target's solvent $590M backstop vanishes and prior partial reimbursements become refundable.",
+            "source_refs": [
+              "wba-lg-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Solvent reverse-termination-fee backstop ($590M cap)",
+          "before_label": "Headline Merger Agmt",
+          "after_label": "Zero-Cure LG § 5 Triggered",
+          "closed_label": "Under L1 Dismissal-Only Rider",
+          "rows": [
+            {
+              "label": "Walgreens enforceable sponsor backstop",
+              "before_text": "$560M fee + $30M expenses",
+              "after_text": "$0 (void ab initio + prior payments clawed back)",
+              "closed_text": "$590M Cap preserved; unauthorized claim dismissed",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Sponsor release from reverse break fee",
+              "before_text": "Liable up to $590M Cap",
+              "after_text": "100% discharged + clawback right",
+              "closed_text": "Protected strictly above $590M Cap",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 100,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Weights model textual operation of EX-99.(D)(6) §§ 5-6; acquisition closed August 28, 2025.",
+          "source_refs": [
+            "wba-merger-2025",
+            "wba-lg-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-03-06"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-08-28"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Transaction closed August 28, 2025 without termination litigation"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-03-10"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public SEC filing discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2025-08-28"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-06"
+          },
+          "description": "Walgreens Boots Alliance and Sycamore's Blazing Star Parent executed the Merger Agreement (filed Mar. 10, 2025 on Form 8-K EX-2.1).",
+          "source_refs": [
+            "wba-merger-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-04-14"
+          },
+          "description": "Schedule 13E-3 publicly filed Sycamore's Limited Guaranty (EX-99.(D)(6)) disclosing the <$1,000 shell admission and zero-cure written-assertion forfeiture clause.",
+          "source_refs": [
+            "wba-lg-2025"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-08-28"
+          },
+          "description": "Buyout closed on August 28, 2025 without post-termination guaranty litigation.",
+          "source_refs": [
+            "wba-merger-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public target corporation (Walgreens Boots Alliance) relying on a $560M reverse termination fee and $30M expense backstop",
+      "moving_party": "Private-equity sponsor guarantors (Sycamore Partners) and buyout shell Blazing Star Parent, LLC",
+      "protection_summary": "Merger Agreement Sections 8.2 and 8.3(c) promising a $560M Parent Termination Fee payable within two business days.",
+      "protection_basis": "Agreement and Plan of Merger (Form 8-K EX-2.1, Mar. 10, 2025).",
+      "holder_exposure": "Parent holds less than $1,000 in cash by express stipulation, and any pre-suit demand letter from an authorized target officer asserting a non-Retained theory triggers immediate zero-cure ab initio voidance and clawback of Sycamore's $590M Limited Guaranty.",
+      "mover_optionality": "Sponsor confines recourse strictly to Retained Claims within a 60-day litigation window and deters aggressive pre-suit demand letters via an instant ab initio forfeiture and refund trigger.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Operates automatically under Limited Guaranty Section 5 upon expiration of Day 60 or receipt of a prohibited written assertion.",
+        "source_refs": [
+          "wba-lg-2025"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Active during any post-termination fee collection or pre-suit demand negotiation.",
+        "source_refs": [
+          "wba-merger-2025",
+          "wba-lg-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Limited Guaranty §§ 5 and 6 condition the solvent backstop behind Merger Agreement §§ 8.2 and 8.3(c) on a 60-day suit cliff and zero-cure written-assertion bar.",
+        "source_refs": [
+          "wba-merger-2025",
+          "wba-lg-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Limited Guaranty disclosed five weeks after the Form 8-K Merger Agreement inside the April 14, 2025 Schedule 13E-3.",
+        "source_refs": [
+          "wba-merger-2025",
+          "wba-lg-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Unlike agreements granting a 10-business-day withdrawal cure, Section 5 voids the guaranty ab initio immediately upon a formal written assertion.",
+        "source_refs": [
+          "wba-lg-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Up to $590M ($560M Parent Termination Fee plus $30M expense reimbursement cap).",
+        "source_refs": [
+          "wba-merger-2025",
+          "wba-lg-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Walgreens' merger agreement promised a $560 million reverse break fee, yet the sponsor guaranty admitted the buyer shell held under $1,000 and voided the entire $590 million backstop from inception, with zero cure window and full clawback, if any authorized Walgreens officer asserted an extra-contractual claim 'formally in writing.'"
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "wba-lg-2025",
+      "locator": "Sycamore Partners Limited Guaranty, Sections 5 & 6",
+      "text": "Notwithstanding the foregoing, in the event that the Guaranteed Party or any of its Affiliates or any of its or their respective directors, managers, general partners or officers, duly authorized to act on Guaranteed Party’s or its Affiliates’ behalf, asserts ... (C) formally in writing any theory of liability against any Non-Recourse Party (as defined in Section 6 hereof) ... other than Retained Claims ... then: (i) the obligations of the Guarantors under or in connection with this Limited Guaranty shall terminate ab initio and be null and void; (ii) if any Guarantor has previously made any payments under or in connection with this Limited Guaranty, such Guarantor shall be entitled to recover and retain such payments",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "formally in writing any theory of liability against any Non-Recourse Party",
+        "terminate ab initio and be null and void",
+        "entitled to recover and retain such payments"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 5 zero-cure ab initio forfeiture and payment-recovery clause triggered by formal written assertions outside Retained Claims."
+    }
+  ],
+  "interpretation": {
+    "position": "Triggering ab initio forfeiture and payment clawback upon a pre-litigation formal written assertion with zero withdrawal cure period converts a demand-letter misstep into a $590 million wipeout.",
+    "strongest_counterargument": "Sophisticated seller counsel can draft post-termination notices strictly reciting Retained Claims against the named Guarantors within the Cap, and Delaware courts scrutinize disproportionate forfeitures.",
+    "response": "In fast-moving failed-LBO standoffs involving multi-entity financing collapses, an uncured hair-trigger tied to any authorized officer's written correspondence creates severe asymmetric settlement risk that L1 dismissal-only clauses eliminate cleanly.",
+    "outcome": "untested",
+    "source_refs": [
+      "wba-merger-2025",
+      "wba-lg-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware public M&A buyout stack executed March 6, 2025 and filed on SEC Form 8-K and Schedule 13E-3.",
+    "reviewed_sources": [
+      {
+        "id": "wba-merger-2025",
+        "kind": "agreement",
+        "title": "Walgreens Boots Alliance, Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001618921, Acc. No. 0001193125-25-050096, EX-2.1",
+        "pin_cite": "§§ 8.2, 8.3(c)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1618921/000119312525050096/d935649dex21.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Mar. 6, 2025 (filed Mar. 10, 2025)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "wba-lg-2025",
+        "kind": "agreement",
+        "title": "Walgreens Boots Alliance Schedule 13E-3 Exhibit 99.(D)(6) (Sycamore Partners Limited Guaranty)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001618921, Acc. No. 0001193125-25-079623, EX-99.(D)(6)",
+        "pin_cite": "§§ 5, 6",
+        "url": "https://www.sec.gov/Archives/edgar/data/1618921/000119312525079623/d946494dex99d6.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Apr. 14, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Analyzes the post-termination enforcement mechanics of EX-2.1 and EX-99.(D)(6) had closing failed prior to August 28, 2025."
+    ],
+    "documents_not_reviewed": [
+      "Divested Asset Proceed Rights (DAP) administration records post-closing."
+    ],
+    "non_claims": [
+      "Documents verbatim contract architecture in public SEC exhibits; the Walgreens acquisition closed on August 28, 2025 without termination litigation."
+    ]
+  },
+  "detection_prompt": "Check Limited Guaranties backing shell acquisition vehicles for de minimis Parent cash acknowledgments (<$1,000), 60-day post-termination litigation cliffs, and ab initio forfeiture/clawback triggers that fire upon assertions made 'formally in writing' with zero withdrawal cure window.",
+  "related_advisories": [
+    "LVE-2026-0104",
+    "LVE-2026-0027",
+    "LVE-2026-0045",
+    "LVE-2026-0106"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

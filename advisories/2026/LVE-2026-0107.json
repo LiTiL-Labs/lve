@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0107",
+  "revision": 1,
+  "pin": "LVE-2026-0107@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0107",
+  "json_url": "https://lve.litil.ai/LVE-2026-0107.json",
+  "legacy_aliases": [],
+  "title": "The Skyworks / Qorvo Foreign-Antitrust Bridge Cliff & Non-MAE Item 4.02 Walk-Away",
+  "historical_tag": "(Skyworks / Qorvo, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1021@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware / New York (Bridge DCL)",
+  "affected_instrument": "Skyworks Solutions, Inc. / Qorvo, Inc. Agreement and Plan of Merger §§ 8.1(c), 9.1(b) & 10.6 (EX-2.1) paired with Goldman Sachs $3.05B Bridge Commitment Letter § 12, Ex. B & Ex. C Conds. 3-4 (EX-10.1, Form 8-K filed Oct. 28, 2025)",
+  "proposition": "In the $22.0 billion Skyworks / Qorvo semiconductor merger, Merger Agreement Section 8.1(c) conditioned closing on both U.S. and foreign antitrust approvals while Section 9.1(b) restricted automatic Outside-Date extensions strictly to pending U.S. government antitrust litigation, and Goldman Sachs's $3.05 billion Bridge Commitment Letter explicitly deleted the parties' mutual written Outside-Date extension clause while adding an independent Form 8-K Item 4.02 accounting-restatement walk-away regardless of whether an MAE occurred.",
+  "mechanics": [
+    "Merger Agreement Section 8.1(c) requires clearance under both U.S. HSR and foreign Antitrust and Investment Screening Laws on Schedule 8.1(c), while Section 9.1(b) triggers automatic three-month Outside-Date extensions past April 27, 2027 'only in the event there is pending litigation brought by the United States Department of Justice, Federal Trade Commission, or any other Governmental Body in the United States.'",
+    "If non-U.S. antitrust review (such as China SAMR or EU review) extends past April 27, 2027 without a U.S. lawsuit, Skyworks and Qorvo must use Section 9.1(b)'s mutual written extension ('or such other date agreed in writing by Skyworks and Qorvo'), yet Goldman Sachs's $3.05 billion Bridge Commitment Letter (EX-10.1 § 12 & Ex. B) incorporates the Outside Date 'without giving effect to the text \", or such other date agreed in writing by Skyworks and Qorvo.\"'",
+    "Bridge Commitment Letter Exhibit C Conditions 3 and 4(c) further allow the bridge lender to refuse funding if either Skyworks or Qorvo files an SEC Form 8-K Item 4.02 non-reliance notice (even where the accounting error falls far short of a Merger Agreement Material Adverse Effect) and add a post-merger consolidated solvency certificate absent from the Merger Agreement."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "swks-foreign-cliff",
+        "mode": "contract",
+        "class_pin": "LVC-1021@1",
+        "scenario_title": "Foreign antitrust delay past initial Outside Date strips $3.05B bridge",
+        "premise": "U.S. HSR clears without DOJ/FTC litigation, while a Schedule 8.1(c) foreign semiconductor regulator extends review past April 27, 2027.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "swks-merger-2025",
+          "swks-dcl-2025"
+        ],
+        "record_outcome": "Merger closed October 5, 2026; U.S.-only automatic extension and DCL excision verified verbatim in Form 8-K EX-2.1 and EX-10.1.",
+        "steps": [
+          {
+            "id": "foreign-hold",
+            "actor": "Foreign Antitrust Regulator",
+            "clause_gate": "Merger Agmt §§ 8.1(c) & 9.1(b)",
+            "move": "Holds closing past Apr. 27, 2027 with zero U.S. DOJ/FTC lawsuit pending.",
+            "effect": "Automatic extensions to July/Oct. 2027 fail to trigger; parties sign a mutual written extension under § 9.1(b).",
+            "source_refs": [
+              "swks-merger-2025"
+            ]
+          },
+          {
+            "id": "bridge-excise",
+            "actor": "Bridge Lender (Goldman Sachs)",
+            "clause_gate": "Bridge DCL § 12 & Ex. B",
+            "move": "Enforces DCL Outside Date excising 'or such other date agreed in writing by Skyworks and Qorvo.'",
+            "effect": "$3.05B bridge loan commitment terminates 5 business days after Apr. 27, 2027 despite the extended Merger Agreement.",
+            "source_refs": [
+              "swks-dcl-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Matching the DCL date to automatic extensions alone still leaves foreign antitrust delays uncovered if § 9.1(b) triggers only on U.S. lawsuits and leaves Ex. C Cond. 4(c) Item 4.02 open."
+              },
+              "how_stopped": "L2 triggers automatic Outside-Date extensions on any unsatisfied Schedule 8.1(c) regulatory condition and conforms DCL financial/accounting conditions strictly to Merger Agreement MAE."
+            }
+          },
+          {
+            "id": "specific-perf-squeeze",
+            "actor": "Target / Acquirer",
+            "clause_gate": "Merger Agmt § 10.6 & DCL Ex. C Cond. 4(c)",
+            "move": "Foreign approval clears in May 2027 (or minor Item 4.02 revision is filed); Qorvo demands closing under § 10.6.",
+            "effect": "Skyworks remains legally obligated to close the $22B merger without its $3.05B committed bridge.",
+            "source_refs": [
+              "swks-merger-2025",
+              "swks-dcl-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Committed bridge financing coverage ($3.05B)",
+          "before_label": "Expected SunGard Parity",
+          "after_label": "Foreign Delay / Item 4.02",
+          "closed_label": "Under L2 Coextensive Rider",
+          "rows": [
+            {
+              "label": "Buyer committed cash-bridge protection",
+              "before_text": "$3.05B aligned with all § 8.1(c) approvals",
+              "after_text": "$0 after Apr. 27, 2027 or non-MAE Item 4.02",
+              "closed_text": "$3.05B coextensive through Oct. 2027 + MAE-only",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Bridge lender early-exit optionality",
+              "before_text": "Bound to Merger Agmt conditions",
+              "after_text": "2 independent non-MAE / foreign-delay exits",
+              "closed_text": "Strict SunGard parity with Merger Agmt",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 90,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Weights compare EX-2.1 §§ 8.1(c), 9.1(b), 10.6 against EX-10.1 § 12 and Ex. C; merger closed October 5, 2026.",
+          "source_refs": [
+            "swks-merger-2025",
+            "swks-dcl-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-10-27"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-10-05"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Merger closed October 5, 2026 prior to the April 27, 2027 initial Outside Date"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-10-28"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public SEC filing discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2026-10-05"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-10-27"
+          },
+          "description": "Skyworks and Qorvo executed the $22.0B Merger Agreement alongside Goldman Sachs's $3.05B Bridge Commitment Letter (filed Oct. 28, 2025).",
+          "source_refs": [
+            "swks-merger-2025",
+            "swks-dcl-2025"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-05"
+          },
+          "description": "Merger closed on October 5, 2026 ahead of the April 27, 2027 Outside Date.",
+          "source_refs": [
+            "swks-merger-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Strategic acquirer (Skyworks, bound by specific performance with zero financing out) and target (Qorvo)",
+      "moving_party": "Bridge lender (Goldman Sachs Bank USA) under the $3.05B Bridge Commitment Letter",
+      "protection_summary": "Committed $3.05B cash-consideration bridge financing coextensive with required antitrust clearances and SunGard certainty-of-funds standards.",
+      "protection_basis": "Merger Agreement §§ 8.1(c), 9.1(b), 10.6 and Bridge Commitment Letter (Form 8-K EX-2.1 & EX-10.1, Oct. 28, 2025).",
+      "holder_exposure": "A foreign-only antitrust review past April 27, 2027 or an immaterial Form 8-K Item 4.02 accounting revision strips Skyworks of $3.05B in committed bridge funding while leaving Skyworks bound to close under Merger Agreement § 10.6.",
+      "mover_optionality": "Bridge lender exits commitment obligations five business days after April 27, 2027 despite a mutual merger extension for foreign regulatory clearance, or exits immediately upon any Item 4.02 restatement filing.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Bridge lender exercises commitment termination or Condition 4(c) funding refusal independently of the merging parties.",
+        "source_refs": [
+          "swks-dcl-2025"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered by non-U.S. antitrust delay past April 27, 2027 or any pre-closing Form 8-K Item 4.02 filing.",
+        "source_refs": [
+          "swks-merger-2025",
+          "swks-dcl-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Bridge Letter § 12 excises the mutual-extension clause from Merger Agreement § 9.1(b) and Ex. C Cond. 4(c) adds a non-MAE Item 4.02 condition.",
+        "source_refs": [
+          "swks-merger-2025",
+          "swks-dcl-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Both EX-2.1 and EX-10.1 were filed concurrently on Form 8-K on October 28, 2025.",
+        "source_refs": [
+          "swks-merger-2025",
+          "swks-dcl-2025"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Buyer must secure replacement financing in tight markets or face specific performance / willful-breach damages.",
+        "source_refs": [
+          "swks-merger-2025",
+          "swks-dcl-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "$3.05B bridge loan backing the cash portion of the $22.0B merger consideration.",
+        "source_refs": [
+          "swks-dcl-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Skyworks committed to buy Qorvo for $22 billion with no financing out, yet its $3.05 billion bridge loan refused to extend past April 2027 for foreign antitrust delays (covering U.S. agency lawsuits only) and let the bank walk on any Form 8-K Item 4.02 accounting revision even without a Material Adverse Effect."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "swks-merger-2025",
+      "locator": "Merger Agreement, Section 9.1(b) (U.S.-Litigation-Only Automatic Outside-Date Extension)",
+      "text": "if the Mergers shall have not been consummated on or prior to 11:59 p.m., Pacific Time, on April 27, 2027, or such other date agreed in writing by Skyworks and Qorvo (in any such case, the “ Outside Date ”); provided , however , that (i) if, on April 27, 2027, any of the conditions set forth in Section 8.1(c) or Section 8.1(d) has not been satisfied or waived, and only in the event there is pending litigation brought by the United States Department of Justice, Federal Trade Commission, or any other Governmental Body in the United States under the Antitrust Laws, then the Outside Date shall be automatically extended",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "or such other date agreed in writing by Skyworks and Qorvo",
+        "only in the event there is pending litigation brought by the United States Department of Justice, Federal Trade Commission, or any other Governmental Body in the United States"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Automatic Outside-Date extensions fire solely on U.S. antitrust lawsuits while Goldman's Bridge Letter excises the mutual written extension clause."
+    }
+  ],
+  "interpretation": {
+    "position": "In cross-border semiconductor mergers where China SAMR, UK CMA, or EU Phase II reviews frequently run 18+ months without U.S. litigation, tying automatic extensions strictly to U.S. suits while excising mutual extensions from the bridge loan breaks SunGard alignment.",
+    "strongest_counterargument": "Buyers typically refinance 364-day bridge commitments in the investment-grade bond market months before the initial Outside Date arrives, as occurred prior to the October 2026 closing.",
+    "response": "Bridge commitments exist precisely for scenarios where credit markets freeze or regulatory reviews drag past 18 months; excluding foreign Schedule 8.1(c) clearances and adding non-MAE Item 4.02 outs shifts financing risk onto the acquirer.",
+    "outcome": "untested",
+    "source_refs": [
+      "swks-merger-2025",
+      "swks-dcl-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware M&A agreement and New York bridge commitment filed October 28, 2025 on SEC Form 8-K.",
+    "reviewed_sources": [
+      {
+        "id": "swks-merger-2025",
+        "kind": "agreement",
+        "title": "Skyworks Solutions, Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with Qorvo, Inc.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000004127, Acc. No. 0001104659-25-102806, EX-2.1",
+        "pin_cite": "§§ 8.1(c), 9.1(b), 9.3(e), 10.6",
+        "url": "https://www.sec.gov/Archives/edgar/data/4127/000110465925102806/tm2529220d2_ex2-1.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Oct. 28, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "swks-dcl-2025",
+        "kind": "agreement",
+        "title": "Skyworks Solutions, Inc. Form 8-K Exhibit 10.1 (Goldman Sachs $3.05B Bridge Commitment Letter)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000004127, Acc. No. 0001104659-25-102806, EX-10.1",
+        "pin_cite": "§ 12, Ex. B & Ex. C Conds. 3, 4(c)",
+        "url": "https://www.sec.gov/Archives/edgar/data/4127/000110465925102806/tm2529220d2_ex10-1.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Oct. 28, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the commitment-to-merger gap had foreign semiconductor regulatory review extended past April 27, 2027 or an Item 4.02 notice been filed."
+    ],
+    "documents_not_reviewed": [
+      "Confidential bridge fee letter and permanent senior notes takeout indenture."
+    ],
+    "non_claims": [
+      "Documents public SunGard conditionality gaps between EX-2.1 and EX-10.1; the merger closed October 5, 2026."
+    ]
+  },
+  "detection_prompt": "Cross-check every Schedule 8.1(c) foreign antitrust closing condition against the automatic Outside-Date extension triggers in the Merger Agreement and verify whether the Bridge/Debt Commitment Letter excises mutual written Outside-Date extensions or adds non-MAE Item 4.02 restatement or consolidated solvency conditions.",
+  "related_advisories": [
+    "LVE-2026-0029",
+    "LVE-2026-0028",
+    "LVE-2026-0047",
+    "LVE-2026-0106"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

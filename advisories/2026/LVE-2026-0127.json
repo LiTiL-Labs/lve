@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0127",
+  "revision": 1,
+  "pin": "LVE-2026-0127@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0127",
+  "json_url": "https://lve.litil.ai/LVE-2026-0127.json",
+  "legacy_aliases": [],
+  "title": "The iHeartMedia $1-Revenue Uncapped EBITDA Add-Back & Excluded-Asset 'Unsecured' Debt",
+  "historical_tag": "(iHeartCommunications, 2019 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1046@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "iHeartCommunications, Inc. Term Loan Credit Agreement §§ 1.01 ('Consolidated EBITDA' clause (p), 'Excluded Subsidiary') & 7.05 (EX-10.1, May 2, 2019) & Nov. 6, 2024 Exchange Amendment (EX-10.2) / Q3 2026 Form 10-Q",
+  "proposition": "In iHeartCommunications' ~$5.02 billion debt stack (~8.5x leverage), Consolidated EBITDA clause (p) caps management-certified projected 'New Contracts' revenue and cost-saving add-backs at 5% of Consolidated EBITDA ONLY for contracts 'in respect of which no revenues have been received during such period,' uncapping projected run-rate EBITDA upon receipt of $1 of initial revenue, while debt secured by real-estate or cost-benefit Excluded Assets counts as 'Permitted Unsecured Ratio Debt' under a 2.00x coverage prong and <=$50M equity transfers fall below Section 7.05's 'Disposition' floor.",
+  "mechanics": [
+    "Consolidated EBITDA clause (p) lets Holdings add back projected net cash flow from 'New Contracts' certified in good faith by management to be realized within 12 months, subject to a trailing 5% EBITDA cap restricted strictly to 'New Contracts in respect of which no revenues have been received during such period.' Once a new advertising or podcast contract generates $1 of initial revenue during the four-quarter test period, the 5% cap ceases to apply.",
+    "Separately, Indebtedness secured solely by Excluded Assets (such as non-mortgaged real property or assets excluded under cost-benefit determinations) is classified outside Secured Leverage tests as Permitted Unsecured Ratio Debt issuable whenever the 2.00x fixed-charge coverage prong is cleared (even at ~8.5x total leverage).",
+    "In addition, an equity transfer or issuance of <= $50.0 million falls beneath Section 7.05's threshold definition of 'Disposition,' enabling non-wholly-owned Excluded Subsidiary status without triggering asset-sale sweep covenants (subject to coattail guarantee rules across pari tranches)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "ihrt-ebitda-uncap",
+        "mode": "contract",
+        "class_pin": "LVC-1046@1",
+        "scenario_title": "$1 initial contract revenue uncaps clause (p) EBITDA add-backs + Excluded-Asset secured debt",
+        "premise": "Highly levered (~8.5x) borrower seeks extra ratio/grower debt capacity backed by unpledged real estate and new commercial contracts.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "ihrt-ca-2019",
+          "ihrt-10q-2026"
+        ],
+        "record_outcome": "Verified verbatim in iHeartCommunications Credit Agreement § 1.01 and Q3 2026 Form 10-Q ($5.02B stack).",
+        "steps": [
+          {
+            "id": "first-dollar-revenue",
+            "actor": "Borrower (Holdings Management)",
+            "clause_gate": "Consolidated EBITDA Clause (p)",
+            "move": "Collects initial revenue (> $0) on newly signed multi-year contracts and certifies 12-month full run-rate net cash flow enhancements.",
+            "effect": "The 5% EBITDA cap ('in respect of which no revenues have been received') drops away completely.",
+            "source_refs": [
+              "ihrt-ca-2019"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "LCT and RP default-gate fixes under L1 do not cap management-certified New Contract revenue add-backs."
+              },
+              "how_stopped": "L2 subjects ALL projected cost-saving, synergy, and New Contract adjustments (regardless of initial revenue) to one hard 15%-20% aggregate EBITDA cap (or excludes revenue projections altogether)."
+            }
+          },
+          {
+            "id": "excluded-asset-debt",
+            "actor": "Borrower",
+            "clause_gate": "Permitted Unsecured Ratio Debt & Excluded Assets",
+            "move": "Issues new debt secured by Excluded Assets (real estate / cost-benefit excluded assets) classified outside Secured Leverage tests.",
+            "effect": "Raises asset-collateralized debt despite ~8.5x total leverage using expanded EBITDA coverage.",
+            "source_refs": [
+              "ihrt-ca-2019",
+              "ihrt-10q-2026"
+            ]
+          },
+          {
+            "id": "sub-50m-disposition",
+            "actor": "Borrower",
+            "clause_gate": "Section 7.05 ($50M 'Disposition' Floor)",
+            "move": "Executes <= $50M minority equity sale below the 'Disposition' definition floor.",
+            "effect": "Avoids asset-sale prepayment sweeps while testing non-wholly-owned Excluded Subsidiary boundaries.",
+            "source_refs": [
+              "ihrt-ca-2019"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Integrity of Consolidated EBITDA & Secured Leverage caps ($5.02B stack)",
+          "before_label": "Assumed 5% Add-Back Cap",
+          "after_label": "After $1 Revenue + Excluded-Asset Lien",
+          "closed_label": "Under L2 All-Period Aggregate Cap",
+          "rows": [
+            {
+              "label": "Lender protection against speculative revenue EBITDA",
+              "before_text": "Capped at 5% of Consolidated EBITDA",
+              "after_text": "Uncapped once >$0 revenue received",
+              "closed_text": "Hard aggregate cap across all projected adjustments",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 20,
+              "closed_weight": 90
+            },
+            {
+              "label": "Borrower covenant-headroom expansion at 8.5x leverage",
+              "before_text": "Constrained by actual trailing cash EBITDA",
+              "after_text": "Uncapped run-rate contracts + Excluded-Asset debt",
+              "closed_text": "Strictly bounded by realized EBITDA + hard cap",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 85,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Weights reflect verbatim Consolidated EBITDA clause (p) in iHeartCommunications EX-10.1.",
+          "source_refs": [
+            "ihrt-ca-2019",
+            "ihrt-10q-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2019-05-02"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2019-05-02"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-11-06"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2019-05-02"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live SEC covenant discovery verified through Q3 2026 Form 10-Q"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live ~$5.02B broadcast debt stack"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-05-02"
+          },
+          "description": "iHeartCommunications executed its post-emergence Term Loan Credit Agreement containing Consolidated EBITDA clause (p) and § 7.05.",
+          "source_refs": [
+            "ihrt-ca-2019"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-11-06"
+          },
+          "description": "iHeart closed its Nov.-Dec. 2024 comprehensive priming exchange and covenant-strip amendment; ~$5.02B debt active in Q3 2026 Form 10-Q.",
+          "source_refs": [
+            "ihrt-10q-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Senior secured lenders and noteholders across iHeart's $5.02B debt stack (~8.5x leverage)",
+      "moving_party": "Distressed borrower (iHeartCommunications) sizing ratio, coverage, and grower baskets",
+      "protection_summary": "5% Consolidated EBITDA cap on speculative 'New Contracts' revenue projections and secured-leverage incurrence limits.",
+      "protection_basis": "Term Loan Credit Agreement § 1.01 ('Consolidated EBITDA' clause (p)) & § 7.05.",
+      "holder_exposure": "Because the 5% EBITDA cap applies solely where 'no revenues have been received,' billing a single initial dollar removes the cap on management-certified 12-month projected contract cash flows, inflating every EBITDA-denominated grower and ratio test.",
+      "mover_optionality": "Expands Covenant EBITDA and grower baskets via management-certified run-rate contract projections and issues Excluded-Asset-collateralized debt under unsecured coverage prongs.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Subject solely to good-faith certification by Holdings management with zero third-party QofE audit or lender consent.",
+        "source_refs": [
+          "ihrt-ca-2019"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires >= $1 of received contract revenue during the period and actions taken/to be taken within 12 months.",
+        "source_refs": [
+          "ihrt-ca-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Proviso caps only 'New Contracts in respect of which no revenues have been received during such period.'",
+        "source_refs": [
+          "ihrt-ca-2019"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Reflected inside private quarterly Compliance Certificate EBITDA schedules without public line-item breakdown.",
+        "source_refs": [
+          "ihrt-ca-2019",
+          "ihrt-10q-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Incurrence-date debt and liens sized off inflated pro forma EBITDA remain valid even if projected 12-month contract revenues never materialize.",
+        "source_refs": [
+          "ihrt-ca-2019"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Ratio-debt, grower-basket, and Excluded-Asset collateral dilution across $5.02B of broadcast debt.",
+        "source_refs": [
+          "ihrt-ca-2019",
+          "ihrt-10q-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "iHeartMedia's credit agreement appeared to cap projected 'New Contracts' EBITDA add-backs at 5%, yet the cap applied only to contracts 'in respect of which no revenues have been received,' meaning $1 of initial revenue uncapped management's 12-month projections completely."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ihrt-ca-2019",
+      "locator": "Term Loan Credit Agreement, Section 1.01 ('Consolidated EBITDA' Clause (p))",
+      "text": "(p) the amount of net cost savings and net cash flow effect of revenue enhancements related to New Contracts projected by Holdings in good faith to be realized as a result of specified actions taken or to be taken prior to or during such period (which cost savings or revenue enhancements shall be subject only to certification by management of Holdings and shall be calculated on a Pro Forma Basis as though such cost savings or revenue enhancements had been realized on the first day of such period) ... provided that the aggregate amount of add backs made relating to New Contracts in respect of which no revenues have been received during such period pursuant to this clause (p) shall not exceed an amount equal to 5% of Consolidated EBITDA",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "net cash flow effect of revenue enhancements related to New Contracts projected by Holdings in good faith",
+        "subject only to certification by management of Holdings",
+        "in respect of which no revenues have been received during such period pursuant to this clause (p) shall not exceed an amount equal to 5% of Consolidated EBITDA"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Clause (p)'s 5% Consolidated EBITDA cap applies strictly to New Contracts with $0 received revenue during the period."
+    }
+  ],
+  "interpretation": {
+    "position": "Most leveraged credit committees reject 'revenue enhancement' add-backs altogether (limiting add-backs to cost cuts); permitting management-certified revenue add-backs and dropping the 5% cap the moment $1 of revenue arrives turns Covenant EBITDA into a forward sales forecast.",
+    "strongest_counterargument": "Clause (p)(A)-(B) still requires projected enhancements to be 'reasonably identifiable and factually supportable' from signed contracts with actions taken within 12 months.",
+    "response": "Because clause (p) expressly states those projections 'shall be subject only to certification by management of Holdings,' lenders have zero pre-incurrence audit or veto right before new debt or liens close off the inflated denominator.",
+    "outcome": "untested",
+    "source_refs": [
+      "ihrt-ca-2019",
+      "ihrt-10q-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York Term Loan Credit Agreement (May 2, 2019; amended Nov. 6, 2024) and Q3 2026 Form 10-Q (Nov. 9, 2026).",
+    "reviewed_sources": [
+      {
+        "id": "ihrt-ca-2019",
+        "kind": "agreement",
+        "title": "iHeartCommunications, Inc. Form 8-K Exhibit 10.1 (Term Loan Credit Agreement, May 2, 2019)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001400891, Acc. No. 0001193125-19-135182, EX-10.1",
+        "pin_cite": "§ 1.01 ('Consolidated EBITDA' clause (p), 'Disposition', 'Excluded Assets') & § 7.05",
+        "url": "https://www.sec.gov/Archives/edgar/data/1400891/000119312519135182/",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed May 2, 2019",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ihrt-10q-2026",
+        "kind": "filing",
+        "title": "iHeartMedia, Inc. Q3 2026 Form 10-Q & Nov. 6, 2024 Exchange Amendment (EX-10.2)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001400891, Acc. No. 0001628280-26-072149 & 0001193125-24-252612",
+        "pin_cite": "Long-Term Debt Note ($5,024.3M stack)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1400891/000162828026072149/ihrt-20260930.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Nov. 9, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Verifies verbatim Consolidated EBITDA clause (p) text from the 2019 Credit Agreement and public Q3 2026 debt stack disclosures."
+    ],
+    "documents_not_reviewed": [
+      "Private quarterly Compliance Certificate EBITDA add-back schedules and unfiled Nov. 2024 intercreditor side letters."
+    ],
+    "non_claims": [
+      "Makes no claim regarding the dollar amount of clause (p) add-backs actually elected on non-public compliance certificates."
+    ]
+  },
+  "detection_prompt": "Read every 'Consolidated EBITDA' add-back cap proviso word for word to check whether the percentage cap covers ALL synergies/cost-savings/New Contracts in aggregate or silently carves out contracts that have received >= $1 of initial revenue, and check whether debt secured by Excluded Assets bypasses Secured Leverage tests.",
+  "related_advisories": [
+    "LVE-2026-0121",
+    "LVE-2026-0009",
+    "LVE-2026-0128"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

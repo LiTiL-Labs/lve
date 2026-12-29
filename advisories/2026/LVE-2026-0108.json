@@ -1,0 +1,311 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0108",
+  "revision": 1,
+  "pin": "LVE-2026-0108@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0108",
+  "json_url": "https://lve.litil.ai/LVE-2026-0108.json",
+  "legacy_aliases": [],
+  "title": "The Regulus / Novartis $900M CVR Fraud Disclaimer & 45% Non-Transferable Suit Lockout",
+  "historical_tag": "(Regulus Therapeutics / Novartis, 2025)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1044@1",
+    "LVC-1008@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Regulus Therapeutics Inc. / Novartis AG Agreement and Plan of Merger § 9.2 (EX-2.1, Apr. 30, 2025) paired with Executed Contingent Value Rights Agreement §§ 1.1, 2.2, 4.4(a) & 6.4 (EX-2.2, Form 8-K filed June 25, 2025)",
+  "proposition": "In Novartis's up-to-$1.7 billion acquisition of Regulus Therapeutics, 50% of the per-share headline price ($7.00 per share, ~$900 million through December 31, 2034) was paid in non-transferable Contingent Value Rights whose executed CVR Agreement expressly disclaimed all extra-contractual and fraud claims regarding the milestone, measured diligence by Novartis's own changing return-on-investment priorities, and barred any lawsuit unless holders of at least 45% of all unlisted CVRs act together.",
+  "mechanics": [
+    "Merger Agreement Recitals and Section 9.2 market a $14.00 headline value ($7.00 cash plus one $7.00 CVR tied to farabursen FDA approval) while preserving pre-termination fraud and stockholder economic-benefit damages.",
+    "Upon closing on June 25, 2025, Executed CVR Agreement Section 4.4(a) (EX-2.2) expressly disclaims 'any extra-contractual covenants, obligations or undertakings with respect to the Milestone or any Milestone Payment Amount (including, for the avoidance of doubt, any claims of fraud),' while Section 1.1 lets Novartis adjust Commercially Reasonable Efforts for 'changing scientific, legal and regulatory, business and marketing and/or return on investment considerations.'",
+    "Sections 1.1, 2.2, and 6.4 make the CVRs strictly non-transferable and unlisted yet vest the 'sole right' to institute any Legal Proceeding in 'Acting Holders' owning at least 45% of all outstanding CVRs, blocking individual stockholders and normal institutional coalitions from suing."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "rgls-cvr-lockout",
+        "mode": "contract",
+        "class_pin": "LVC-1044@1",
+        "scenario_title": "45% non-transferable Acting Holders bar blocking $900M CVR enforcement",
+        "premise": "Acquirer deprioritizes the acquired drug candidate on internal ROI grounds; holders owning 30% of CVRs seek to sue for breach or fraud.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "rgls-merger-2025",
+          "rgls-cvr-2025"
+        ],
+        "record_outcome": "Live executed CVR Agreement active June 25, 2025 through December 31, 2034.",
+        "steps": [
+          {
+            "id": "roi-downgrade",
+            "actor": "Acquirer (Novartis)",
+            "clause_gate": "CVR § 1.1 (CRE ROI Factor) & § 4.4(a)",
+            "move": "Revises development resources citing changing return-on-investment considerations; disclaims fraud claims under § 4.4(a).",
+            "effect": "Milestone probability drops across the pre-2034 clinical window.",
+            "source_refs": [
+              "rgls-cvr-2025"
+            ]
+          },
+          {
+            "id": "transfer-ban",
+            "actor": "Institutional CVR Holders (30% Bloc)",
+            "clause_gate": "CVR § 2.2 (Nontransferable)",
+            "move": "Attempt to purchase additional CVRs from dispersed retail holders to reach the 45% suit threshold.",
+            "effect": "Blocked: CVRs cannot be sold, assigned, or transferred on any secondary market.",
+            "source_refs": [
+              "rgls-cvr-2025"
+            ]
+          },
+          {
+            "id": "suit-standing-bar",
+            "actor": "30% Holder Coalition",
+            "clause_gate": "CVR §§ 1.1 & 6.4 (45% Acting Holders)",
+            "move": "Files Chancery enforcement suit representing 30% of outstanding CVRs.",
+            "effect": "Dismissed for lack of standing below the 45% Acting Holders threshold.",
+            "source_refs": [
+              "rgls-cvr-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Preserving fraud claims alone under L1 leaves contract-efforts enforcement blocked behind the 45% non-transferable Acting Holders wall."
+              },
+              "how_stopped": "L2 caps Acting Holders at <=20% (or permits secondary transfers / representative enforcement) and strips subjective buyer ROI downgrades."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Enforceability of ~$900M contingent merger payout",
+          "before_label": "Headline $14/sh Offer",
+          "after_label": "Executed CVR §§ 4.4 & 6.4",
+          "closed_label": "Under L2 <=20% + Fraud Carve-Out",
+          "rows": [
+            {
+              "label": "CVR holder judicial enforcement access",
+              "before_text": "50% of deal value ($7/sh) with § 9.2 fraud right",
+              "after_text": "Locked behind 45% unlisted bloc + fraud waiver",
+              "closed_text": "<=20% standing + fraud preserved + objective CRE",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 15,
+              "closed_weight": 85
+            },
+            {
+              "label": "Buyer clinical reprioritization discretion",
+              "before_text": "Objective milestone efforts duty",
+              "after_text": "ROI-flexible CRE + 45% suit shield",
+              "closed_text": "Accountable to objective standalone CRE",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 90,
+              "closed_weight": 30
+            }
+          ],
+          "footnote": "Weights reflect live executed provisions of Regulus EX-2.2 (filed June 25, 2025).",
+          "source_refs": [
+            "rgls-merger-2025",
+            "rgls-cvr-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-04-29"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-06-25"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2025-06-25"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-04-30"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Active CVR through December 31, 2034; unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live CVR contract running through December 31, 2034"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-04-29"
+          },
+          "description": "Regulus and Novartis signed the $1.7B Merger Agreement ($7.00 cash + $7.00 CVR, filed Apr. 30, 2025).",
+          "source_refs": [
+            "rgls-merger-2025"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-06-25"
+          },
+          "description": "Merger closed and Executed CVR Agreement (EX-2.2) took effect through Dec. 31, 2034.",
+          "source_refs": [
+            "rgls-cvr-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Former Regulus public stockholders holding ~$900M ($7.00/share, 50% of deal value) in non-transferable CVRs",
+      "moving_party": "Pharmaceutical acquirer (Novartis AG) controlling post-closing clinical development through 2034",
+      "protection_summary": "Enforceable Commercially Reasonable Efforts covenant and fraud remedies protecting half of the $1.7B headline merger price.",
+      "protection_basis": "Merger Agreement Recitals & § 9.2 and Executed CVR Agreement (Form 8-K EX-2.1 & EX-2.2, 2025).",
+      "holder_exposure": "Dispersed former public stockholders cannot buy CVRs to build a litigation bloc because Section 2.2 bans transfers, cannot sue below a 45% collective threshold under Section 6.4, and face an express fraud disclaimer in Section 4.4(a) plus an ROI-adjusted diligence definition.",
+      "mover_optionality": "Acquirer can reprioritize or shelve farabursen based on internal return-on-investment shifts with near-total insulation from minority holder litigation or fraud claims.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Post-closing development pacing and ROI assessments sit unilaterally with Parent under CVR § 1.1.",
+        "source_refs": [
+          "rgls-cvr-2025"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Operates continuously from the June 25, 2025 closing through the December 31, 2034 milestone expiration date.",
+        "source_refs": [
+          "rgls-cvr-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly codified in CVR Agreement § 4.4(a) (fraud disclaimer) and §§ 1.1, 2.2, 6.4 (45% non-transferable suit bar).",
+        "source_refs": [
+          "rgls-cvr-2025"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "No ongoing public clinical reporting duty or individual holder audit right exists prior to milestone expiration.",
+        "source_refs": [
+          "rgls-cvr-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Post-merger stockholders surrendered their shares at closing and cannot transfer CVRs to aggregate a 45% litigation bloc.",
+        "source_refs": [
+          "rgls-cvr-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "~$900M contingent milestone payout ($7.00 per share, representing ~53% of total $1.7B headline deal value).",
+        "source_refs": [
+          "rgls-merger-2025",
+          "rgls-cvr-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Half of Regulus's $14-per-share buyout price sat in a $900 million CVR, yet the executed CVR agreement disclaimed all fraud claims, let Novartis downgrade effort based on internal return on investment, banned CVR trading, and barred any lawsuit unless 45% of all dispersed former stockholders sued together."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "rgls-cvr-2025",
+      "locator": "Executed CVR Agreement, Sections 1.1 & 6.4 (45% Acting Holders Suit Bar)",
+      "text": "“ Acting Holders ” means, at the time of determination, Holders of not less than forty-five percent (45%) of the outstanding CVRs as set forth in the CVR Register. ... Except for the rights of the Rights Agent set forth herein, the Acting Holders shall have the sole right, on behalf of all Holders, by virtue of or under any provision of this Agreement, to institute any Legal Proceeding with respect to this Agreement, and no individual Holder or other group of Holders shall be entitled to exercise such rights.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Holders of not less than forty-five percent (45%) of the outstanding CVRs",
+        "the Acting Holders shall have the sole right, on behalf of all Holders",
+        "no individual Holder or other group of Holders shall be entitled to exercise such rights"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Sections 1.1 and 6.4 lock all CVR enforcement behind a 45% threshold of non-transferable, uncertificated units."
+    }
+  ],
+  "interpretation": {
+    "position": "Pairing non-transferability (§ 2.2) with a 45% Acting Holders threshold (§ 6.4) and an express fraud disclaimer (§ 4.4(a)) prevents event-driven funds from aggregating a litigation bloc while preventing retail and institutional holders from coordinating.",
+    "strongest_counterargument": "Under Delaware public policy (ABRY Partners V, L.P. v. F & W Acquisition LLC, 891 A.2d 1032), contractual clauses cannot immunize intentional fraud inside the contract itself, and large pre-closing biotech funds may still hold concentrated stakes.",
+    "response": "ABRY protects against deliberate contractual lies, whereas Section 4.4(a) targets extra-contractual milestone assurances, and even concentrated pre-merger funds rarely clear 45% of total diluted shares once arbitrageurs tender and exit.",
+    "outcome": "untested",
+    "source_refs": [
+      "rgls-merger-2025",
+      "rgls-cvr-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware Executed Contingent Value Rights Agreement active June 25, 2025 through December 31, 2034.",
+    "reviewed_sources": [
+      {
+        "id": "rgls-merger-2025",
+        "kind": "agreement",
+        "title": "Regulus Therapeutics Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with Novartis)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001505512, Acc. No. 0001193125-25-105845, EX-2.1",
+        "pin_cite": "Recitals & § 9.2",
+        "url": "https://www.sec.gov/Archives/edgar/data/1505512/000119312525105845/d873263dex21.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Apr. 30, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "rgls-cvr-2025",
+        "kind": "agreement",
+        "title": "Regulus Therapeutics Inc. Closing Form 8-K Exhibit 2.2 (Executed Contingent Value Rights Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001505512, Acc. No. 0001104659-25-062408, EX-2.2",
+        "pin_cite": "§§ 1.1, 2.2, 4.4(a), 6.4",
+        "url": "https://www.sec.gov/Archives/edgar/data/1505512/000110465925062408/tm2518614d30_ex2-2.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed June 25, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the live executed CVR text governing farabursen milestone rights through December 31, 2034."
+    ],
+    "documents_not_reviewed": [
+      "Post-closing internal Novartis Phase 3 clinical trial protocols for farabursen."
+    ],
+    "non_claims": [
+      "Makes no claim that Novartis has slowed farabursen development; documents the executed enforcement barriers in EX-2.2."
+    ]
+  },
+  "detection_prompt": "In any M&A deal with a Contingent Value Right, inspect the executed CVR Agreement for extra-contractual fraud disclaimers, non-transferability clauses paired with Acting Holders enforcement thresholds above 20%-25%, and subjective ROI reductions inside Commercially Reasonable Efforts.",
+  "related_advisories": [
+    "LVE-2026-0013",
+    "LVE-2026-0109",
+    "LVE-2026-0104"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

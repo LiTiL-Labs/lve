@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0132",
+  "revision": 1,
+  "pin": "LVE-2026-0132@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0132",
+  "json_url": "https://lve.litil.ai/LVE-2026-0132.json",
+  "legacy_aliases": [],
+  "title": "The Forward Air / Clue OpCo Equity-Over-Debt Waterfall Inversion & 2.5x Tax Drain",
+  "historical_tag": "(Forward Air / Clue OpCo LLC, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1047@1",
+    "LVC-1029@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Delaware (6 Del. C. § 18-804(a)(1) & IRC §§ 704(c), 743(b))",
+  "affected_instrument": "Clue OpCo LLC (Forward Air Corp. Up-C Operating Subsidiary) Amended & Restated LLC Agreement §§ 4.01(c)(i)-(ii) & 14.02(b)(ii)-(iv) (Form 10-Q EX-10.1, filed Nov. 9, 2026)",
+  "proposition": "Primary-source audit of Forward Air's November 2026 Up-C LLC Agreement (Clue OpCo LLC, EX-10.1) uncovered two structural defects: (1) Liquidation Waterfall Section 14.02(b)(iii)-(iv) pays Series C Preferred EQUITY ('third') strictly ahead of all Member creditor DEBT ('fourth'), directly inverting mandatory Delaware LLC Act § 18-804(a)(1) creditor priority; and (2) Tax Distribution Section 4.01(c)(i) includes partner-specific IRC §§ 704(c) and 743(b) tax allocations inside pro-rata distributions while declaring that 'Tax Distributions shall not be treated as advances,' forcing OpCo to drain $100 million in cash (2.50x actual taxes) to cover a $40 million legacy-holder tax bill and handing public parent Forward Air a permanent $60 million non-advance cash windfall.",
+  "mechanics": [
+    "Delaware LLC Act 6 Del. C. § 18-804(a)(1) mandates (without an 'except as provided in a limited liability company agreement' override) that upon winding up, assets 'shall be distributed as follows: (1) To creditors, including members and managers who are creditors, to the extent otherwise permitted by law, in satisfaction of liabilities ...' before any equity distribution to members.",
+    "Clue OpCo LLC Agreement Section 14.02(b) pays non-member third-party debt second, then pays '(iii) third, to each Member that holds Series C Preferred Units' their full equity liquidation preference BEFORE paying '(iv) fourth, all of the other debts and liabilities owed to the Members,' wiping out 100% of intercompany/member creditor loans whenever post-third-party proceeds do not exceed the Series C equity preference.",
+    "During ongoing operations, Section 4.01(c)(i) sizes pro-rata per-unit Tax Distributions taking into account partner-specific IRC §§ 704(c), 734, and 743(b) allocations and expressly stipulates that 'Tax Distributions shall not be treated as advances of any amounts that each holder of Units is entitled to receive,' permanently shifting non-offset cash to low-tax-per-unit holders (such as 60% PubCo on a 40% legacy § 704(c) gain: $40M tax -> $100M cash drain -> $60M permanent PubCo windfall), while Section 4.01(c)(ii) caps pre-closing Omni tax distributions to non-Parent holders at $12.5M."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "fwrd-priority-and-tax-drain",
+        "mode": "contract",
+        "class_pin": "LVC-1047@1",
+        "scenario_title": "Non-advance § 704(c) 2.5x tax drain + Series C equity priming Member debt",
+        "premise": "60% PubCo / 40% Legacy Up-C OpCo realizes § 704(c) built-in gain generating a $40M legacy tax bill ($0 PubCo tax), then later winds up with $200M net proceeds after third-party bank debt.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "fwrd-llc-2026",
+          "dllca-18-804"
+        ],
+        "record_outcome": "Audited directly against verbatim Q3 2026 Form 10-Q EX-10.1 (filed Nov. 9, 2026) and 6 Del. C. § 18-804(a)(1).",
+        "steps": [
+          {
+            "id": "non-advance-grossup",
+            "actor": "OpCo Tax Waterfall",
+            "clause_gate": "Section 4.01(c)(i) (§ 704(c) + Non-Advance)",
+            "move": "Distributes $100M pro rata ($40M to 40% Legacy to cover $40M § 704(c) tax; $60M to 60% PubCo with $0 tax) as permanent non-advances.",
+            "effect": "Drains 2.50x actual taxes from OpCo and hands PubCo a permanent $60M non-offset windfall.",
+            "source_refs": [
+              "fwrd-llc-2026"
+            ]
+          },
+          {
+            "id": "omni-cap",
+            "actor": "Section 4.01(c)(ii) Cap",
+            "clause_gate": "Section 4.01(c)(ii) ($12.5M Omni Cap)",
+            "move": "Caps pre-closing Omni tax distributions to non-Parent holders at $12.5M aggregate.",
+            "effect": "Exposes minority legacy holders to uncovered phantom tax above $12.5M.",
+            "source_refs": [
+              "fwrd-llc-2026"
+            ]
+          },
+          {
+            "id": "equity-primes-member-debt",
+            "actor": "Liquidation Waterfall",
+            "clause_gate": "Section 14.02(b)(iii)-(iv) vs. 6 Del. C. § 18-804(a)(1)",
+            "move": "On $200M net winding-up proceeds, pays $200M ('third') to Series C Preferred equity and $0 ('fourth') to Member creditor debt.",
+            "effect": "Inverts mandatory statutory creditor-before-equity priority.",
+            "source_refs": [
+              "fwrd-llc-2026",
+              "dllca-18-804"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Restoring Member creditor debt ahead of Series C equity under L1 fixes § 14.02(b) without stopping the permanent non-advance § 704(c) cash windfall."
+              },
+              "how_stopped": "L2 pairs statutory creditor-first liquidation ordering with advance-offset accounting on all pro-rata Tax Distributions."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Member creditor recovery ($200M example) & OpCo cash retained on $40M tax",
+          "before_label": "Statutory Debt-1st + Advance Tax",
+          "after_label": "EX-10.1 §§ 4.01(c) & 14.02(b)",
+          "closed_label": "Under L2 Debt-1st + Advance Offset",
+          "rows": [
+            {
+              "label": "Member creditor priority & OpCo liquidity preservation",
+              "before_text": "Member debt paid 1st; $40M tax offset as advance",
+              "after_text": "$0 Member debt behind Series C; $100M permanent drain",
+              "closed_text": "Member debt ahead of equity; $60M credited as advance",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 100
+            },
+            {
+              "label": "Series C equity priming & PubCo non-advance windfall",
+              "before_text": "Junior to debt; windfall credited against future payout",
+              "after_text": "Primes Member debt + keeps $60M free of advance offset",
+              "closed_text": "Conforms to 6 Del. C. § 18-804(a)(1) & advance parity",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "On a 60% PubCo / 40% Legacy ownership split, paying a $40M partner-specific § 704(c) tax bill pro rata requires $40M / 0.40 = $100M in non-advance cash distributions.",
+          "source_refs": [
+            "fwrd-llc-2026",
+            "dllca-18-804"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-11-09"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-11-09"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live executed Up-C LLC Agreement filed Nov. 9, 2026 on Form 10-Q EX-10.1"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-11-09"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live 2026 SEC Up-C discovery (following earlier Omni merger governance litigation)"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated on §§ 4.01(c) & 14.02(b) as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live Up-C operating agreement on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-09"
+          },
+          "description": "Forward Air Corp. filed Clue OpCo LLC's A&R LLC Agreement as Q3 2026 Form 10-Q Exhibit 10.1.",
+          "source_refs": [
+            "fwrd-llc-2026",
+            "dllca-18-804"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Members extending creditor loans/advances to Clue OpCo LLC (subordinated behind Series C equity) and OpCo liquidity / capped pre-closing Omni holders",
+      "moving_party": "Series C Preferred Unit holders (priming Member debt) and non-704(c) unit holders receiving permanent non-advance pro-rata tax windfalls",
+      "protection_summary": "Mandatory statutory creditor-over-equity priority under 6 Del. C. § 18-804(a)(1) and advance-offset cash conservation on Up-C tax distributions.",
+      "protection_basis": "6 Del. C. § 18-804(a)(1) and Clue OpCo LLC Agreement §§ 4.01(c)(i)-(ii), 14.02(b)(iii)-(iv).",
+      "holder_exposure": "Any intercompany loan or payable owed by OpCo to a Member is contractually subordinated behind Series C Preferred equity in liquidation (colliding with § 18-804(a)(1)), while partner-specific § 704(c) gains force multi-x permanent cash drains out of OpCo without offsetting future distributions.",
+      "mover_optionality": "Series C Preferred claims first-dollar equity priority ahead of Member loans on the face of § 14.02(b)(iii), and non-704(c) holders pocket permanent non-advance pro-rata cash windfalls whenever another partner triggers § 704(c) built-in gain.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Operates automatically under the waterfall and tax-distribution formulas of EX-10.1.",
+        "source_refs": [
+          "fwrd-llc-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Section 4.01(c) operates every quarterly tax-distribution period; Section 14.02(b) operates upon dissolution/liquidation.",
+        "source_refs": [
+          "fwrd-llc-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Section 14.02(b)(iii)-(iv) conflicts directly with 6 Del. C. § 18-804(a)(1), and Section 4.01(c)(i) combines § 704(c) gross-up with non-advance permanent payouts.",
+        "source_refs": [
+          "fwrd-llc-2026",
+          "dllca-18-804"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Publicly filed on SEC Form 10-Q Exhibit 10.1 on November 9, 2026.",
+        "source_refs": [
+          "fwrd-llc-2026"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Non-advance tax distributions paid out permanently distort capital economics unless amended; § 14.02(b)(iii) faces mandatory statutory override in Chancery under § 18-804(a)(1).",
+        "source_refs": [
+          "fwrd-llc-2026",
+          "dllca-18-804"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "100% subordination of Member creditor debt up to the Series C equity preference + 2.50x OpCo tax cash drain example.",
+        "source_refs": [
+          "fwrd-llc-2026",
+          "dllca-18-804"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Forward Air's November 2026 Up-C operating agreement ranked Series C preferred equity ahead of member creditor debt in liquidation (inverting mandatory Delaware LLC Act Section 18-804(a)(1)) and barred treating pro-rata Section 704(c) tax distributions as advances, forcing OpCo to pay out $100 million permanently just to cover a $40 million legacy tax bill."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "fwrd-llc-2026",
+      "locator": "Clue OpCo LLC Agreement (EX-10.1), Sections 14.02(b)(iii)-(iv) & 4.01(c)(i)",
+      "text": "(iii) third, to each Member that holds Series C Preferred Units, the aggregate amount payable in respect of each such Unit payable upon liquidation pursuant to Section 3 ... (iv) fourth, all of the other debts and liabilities owed to the Members ... taking into account the effect of any allocations under Sections 704(c), 734 and 743(b) of the Code ... Tax Distributions shall not be treated as advances of any amounts that each holder of Units is entitled to receive with respect to its Units.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "(iii) third, to each Member that holds Series C Preferred Units",
+        "(iv) fourth, all of the other debts and liabilities owed to the Members",
+        "Tax Distributions shall not be treated as advances"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 14.02(b) pays Series C equity before Member creditor debt while Section 4.01(c)(i) makes pro-rata § 704(c) tax gross-ups permanent non-advances."
+    }
+  ],
+  "interpretation": {
+    "position": "Including partner-specific § 704(c) built-in gains in pro-rata (equal per-unit) Up-C tax distributions only preserves economic deals if those distributions are treated as *advances* offset against future operating/liquidation payouts; explicitly declaring them *not* advances permanently transfers cash from high-704(c) partners / OpCo to PubCo.",
+    "strongest_counterargument": "Treating tax distributions as non-advances keeps per-unit common fungibility simple for 1:1 PubCo share exchanges without tracking unequal per-unit advance ledgers.",
+    "response": "Preserving 1:1 exchange fungibility while including § 704(c) without advance-offset forces OpCo to bleed 1/(1 - PubCo%) times every legacy § 704(c) tax bill out of operating cash permanently, and ranking equity ahead of Member debt directly collides with 6 Del. C. § 18-804(a)(1).",
+    "outcome": "untested",
+    "source_refs": [
+      "fwrd-llc-2026",
+      "dllca-18-804"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware Up-C LLC Agreement filed November 9, 2026 on SEC Form 10-Q EX-10.1 vs. 6 Del. C. § 18-804(a)(1).",
+    "reviewed_sources": [
+      {
+        "id": "fwrd-llc-2026",
+        "kind": "agreement",
+        "title": "Forward Air Corp. Q3 2026 Form 10-Q Exhibit 10.1 (Clue OpCo LLC Amended and Restated LLC Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000912728, Acc. No. 0001628280-26-072131, EX-10.1",
+        "pin_cite": "§§ 4.01(c)(i)-(ii), 14.02(b)(ii)-(iv)",
+        "url": "https://www.sec.gov/Archives/edgar/data/912728/000162828026072131/",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Nov. 9, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dllca-18-804",
+        "kind": "statute",
+        "title": "Delaware Limited Liability Company Act § 18-804(a)(1) (Distribution of Assets Upon Winding Up)",
+        "publisher": "State of Delaware",
+        "citation": "6 Del. C. § 18-804(a)(1)",
+        "pin_cite": "Subsec. (a)(1)",
+        "url": "https://delcode.delaware.gov/title6/c018/sc08/index.html",
+        "retrieved_date": "2026-12-29",
+        "version": "Current through 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Exact waterfall arithmetic verified against Exhibit 10.1: Member debt receives $0 whenever post-third-party proceeds do not exceed the Series C equity liquidation preference, and pro-rata § 704(c) tax payouts equal `T / Legacy%`."
+    ],
+    "documents_not_reviewed": [
+      "Separate Tax Receivable Agreement (TRA) payment schedules."
+    ],
+    "non_claims": [
+      "If a Member creditor explicitly agreed in a separate subordination contract ('to the extent otherwise permitted by law' under § 18-804(a)(1)) to subordinate a specific loan to equity, Chancery would analyze whether § 14.02(b) itself suffices as a blanket creditor subordination agreement."
+    ]
+  },
+  "detection_prompt": "In Up-C and JV LLC operating agreements, check (1) whether the dissolution waterfall pays every creditor (including Member creditors per 6 Del. C. § 18-804(a)(1)) BEFORE any Preferred or Common equity tier, and (2) whether pro-rata Tax Distributions that include IRC § 704(c)/743(b) items are credited as advances against future distributions.",
+  "related_advisories": [
+    "LVE-2026-0133",
+    "LVE-2026-0057",
+    "LVE-2026-0134"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

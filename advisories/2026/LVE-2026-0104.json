@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0104",
+  "revision": 1,
+  "pin": "LVE-2026-0104@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0104",
+  "json_url": "https://lve.litil.ai/LVE-2026-0104.json",
+  "legacy_aliases": [],
+  "title": "The Clearwater Analytics Sponsor Fee-Funding Cliff & Written-Demand Forfeiture Pill",
+  "historical_tag": "(Clearwater Analytics / GT Silver BidCo, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1043@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Clearwater Analytics Holdings, Inc. / GT Silver BidCo, Inc. Agreement and Plan of Merger §§ 7.02, 7.03(d) & 8.08 (EX-2.1, Dec. 20, 2025) paired with Schedule 13E-3 Sponsor Fee Funding Agreement §§ 1 & 8 (EX-99.(B)(V)) and Equity Commitment Letter § 2 (EX-99.(B)(I), filed Feb. 24, 2026)",
+  "proposition": "In the $8.4 billion take-private of Clearwater Analytics, the Merger Agreement promised up to $533.63 million in Parent Termination Fee and cost recovery against acquisition shell GT Silver BidCo, Inc., while the sibling Schedule 13E-3 Sponsor Fee Funding Agreements and Equity Commitment Letters layered a 30-day hard litigation expiration cliff, a four-sponsor simultaneous-suit lock with a most-favored-nation settlement haircut, an out-of-court written-demand ab initio forfeiture and refund clause, and a dual-lock equity funding gate.",
+  "mechanics": [
+    "Merger Agreement Sections 7.02 and 7.03(d) appoint Clearwater sole stockholder enforcement agent under DGCL § 261(a) and preserve knowing-and-intentional-breach and Fraud liability up to the $521.13 million Parent Termination Fee plus $12.5 million cost cap ($533.63 million aggregate cap) against shell buyer GT Silver BidCo, Inc.",
+    "Sponsor Fee Funding Agreement Section 8 (EX-99.(B)(V)) automatically extinguishes the entire $533.63 million four-sponsor backstop 30 calendar days after Merger Agreement termination unless Clearwater has already commenced formal litigation, while Section 1 bars enforcing any sponsor's guaranty unless all four sponsors (Permira, Warburg Pincus, Francisco Partners, and Temasek) are sued simultaneously and cuts every non-settling sponsor's cap to match any settlement discount (explicitly illustrating a 95% cap haircut across all funds if one settles at 95%).",
+    "Fee Funding Agreement Section 8 further provides that if Clearwater or its representatives assert even in an out-of-court written demand any non-Retained Claim or challenge the cap or simultaneous-suit lock (and do not withdraw within 10 business days), all sponsor obligations terminate ab initio as null and void and prior payments must be refunded; sibling Equity Commitment Letter Section 2(a)(iii) and (v) separately conditions each sponsor's equity funding on simultaneous funding by both the Debt Lenders and every other co-investor."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cwan-ffa-cliff",
+        "mode": "contract",
+        "class_pin": "LVC-1043@1",
+        "scenario_title": "Post-termination sponsor fee-funding collection squeeze",
+        "premise": "Target seeks to collect the $533.63M reverse termination fee and cost cap from the four PE sponsors after a hypothetical financing failure by shell Parent.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "cwan-merger-2025",
+          "cwan-ffa-2026",
+          "cwan-ecl-2026"
+        ],
+        "record_outcome": "Deal closed June 25, 2026; cross-document remedy restrictions verified verbatim in public Form 8-K and Schedule 13E-3 exhibits.",
+        "steps": [
+          {
+            "id": "shell-parent",
+            "actor": "Target Board",
+            "clause_gate": "Merger Agmt §§ 7.02 & 7.03(d)",
+            "move": "Terminates after closing failure and demands $533.63M break fee and costs from GT Silver BidCo.",
+            "effect": "Parent is a newly formed buyout shell; collection shifts entirely to the four sponsor Fee Funding Agreements.",
+            "source_refs": [
+              "cwan-merger-2025"
+            ]
+          },
+          {
+            "id": "cliff-and-mfn",
+            "actor": "Sponsor Consortium",
+            "clause_gate": "FFA §§ 1 & 8",
+            "move": "Enforces the 30-day suit cliff, 4-fund simultaneous joinder rule, and 95% MFN settlement cap haircut.",
+            "effect": "Target cannot settle with one fund at a discount without cutting all other funds' caps, and loses 100% on Day 31 without a 4-sponsor lawsuit.",
+            "source_refs": [
+              "cwan-ffa-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Removing written-demand forfeiture alone still leaves the 30-day suit cliff and four-sponsor MFN settlement lock intact."
+              },
+              "how_stopped": "L2 extends guaranty survival to 120 days and permits independent several enforcement and settlement per sponsor without MFN cap reductions."
+            }
+          },
+          {
+            "id": "demand-forfeiture",
+            "actor": "Sponsor Consortium",
+            "clause_gate": "FFA § 8 Poison Pill",
+            "move": "Triggers ab initio termination and payment refund if Target's demand challenges the cap or simultaneous-suit rule past 10 business days.",
+            "effect": "Overbroad demand letter risks voiding the entire $533.63M sponsor backstop from inception.",
+            "source_refs": [
+              "cwan-ffa-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Effective sponsor break-fee collectibility",
+          "before_label": "Headline Merger Agmt",
+          "after_label": "With FFA §§ 1 & 8 Gates",
+          "closed_label": "Under L2 Several Rider",
+          "rows": [
+            {
+              "label": "Target break-fee enforcement leverage",
+              "before_text": "$533.63M capped corporate claim",
+              "after_text": "30-day cliff + MFN haircut + forfeiture risk",
+              "closed_text": "120-day window + independent several caps",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 25,
+              "closed_weight": 95
+            },
+            {
+              "label": "Consortium settlement discount leverage",
+              "before_text": "Pro-rata payment up to $533.63M",
+              "after_text": "30-day expiry + cross-fund MFN haircut",
+              "closed_text": "Several liability up to agreed Cap",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 85,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Weights compare contractual enforcement posture across EX-2.1 and EX-99.(B)(V); transaction closed June 25, 2026.",
+          "source_refs": [
+            "cwan-merger-2025",
+            "cwan-ffa-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-12-20"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-06-25"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Transaction closed June 25, 2026 without termination litigation"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-12-22"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public SEC filing discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2026-06-25"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-12-20"
+          },
+          "description": "Clearwater Analytics and GT Silver BidCo executed the $8.4B Merger Agreement (filed Dec. 22, 2025 on Form 8-K EX-2.1).",
+          "source_refs": [
+            "cwan-merger-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-24"
+          },
+          "description": "Schedule 13E-3 publicly disclosed the sibling Sponsor Fee Funding Agreements (EX-99.(B)(V)) and Equity Commitment Letters (EX-99.(B)(I)).",
+          "source_refs": [
+            "cwan-ffa-2026",
+            "cwan-ecl-2026"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-25"
+          },
+          "description": "Take-private transaction closed on June 25, 2026 without triggering post-termination guaranty litigation.",
+          "source_refs": [
+            "cwan-merger-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public target corporation (Clearwater Analytics) and selling stockholders relying on a $533.63M sponsor break-fee backstop",
+      "moving_party": "Four-sponsor private-equity consortium (Permira, Warburg Pincus, Francisco Partners, and Temasek) and buyout shell Parent",
+      "protection_summary": "Merger Agreement Sections 7.02, 7.03(d), and 8.08 promising a $521.13M Parent Termination Fee, $12.5M expense reimbursement, and specific enforcement.",
+      "protection_basis": "Agreement and Plan of Merger (Form 8-K EX-2.1, Dec. 22, 2025).",
+      "holder_exposure": "Because GT Silver BidCo is an assetless buyout shell, post-termination recovery depends entirely on sibling Fee Funding Agreements that expire in 30 days, penalize partial settlements across all four funds, and void the entire $533.63M backstop ab initio if an overbroad written demand is not withdrawn in 10 business days.",
+      "mover_optionality": "Sponsors confine worst-case termination exposure behind a 30-day suit clock, force four-front simultaneous litigation, capture automatic MFN cap reductions from any single fund's discount settlement, and condition equity funding on unanimous co-investor funding.",
+      "who": {
+        "value": "coalition",
+        "detail": "Drafted across the four-sponsor buyout consortium's separate Fee Funding Agreements and Equity Commitment Letters.",
+        "source_refs": [
+          "cwan-ffa-2026",
+          "cwan-ecl-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered during a post-termination fee dispute, a 30-day post-termination filing window, or a co-investor closing standoff.",
+        "source_refs": [
+          "cwan-ffa-2026",
+          "cwan-ecl-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Sibling Schedule 13E-3 Fee Funding Agreement §§ 1 and 8 and ECL § 2 narrow the headline remedies in Merger Agreement §§ 7.02, 7.03(d), and 8.08.",
+        "source_refs": [
+          "cwan-merger-2025",
+          "cwan-ffa-2026",
+          "cwan-ecl-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Merger Agreement filed Dec. 22, 2025 on Form 8-K; sibling Fee Funding Agreements and ECLs filed two months later on Feb. 24, 2026 in Schedule 13E-3.",
+        "source_refs": [
+          "cwan-merger-2025",
+          "cwan-ffa-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Missing the 30-day suit cliff or leaving a non-Retained demand unwithdrawn past 10 business days extinguishes the $533.63M backstop permanently.",
+        "source_refs": [
+          "cwan-ffa-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Enforceability and collectibility of up to $533.63M in reverse termination fees and cost caps plus specific-performance closing leverage.",
+        "source_refs": [
+          "cwan-merger-2025",
+          "cwan-ffa-2026",
+          "cwan-ecl-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Clearwater's merger agreement promised a $533.63 million break-fee backstop, yet the sponsors' sibling fee-funding agreements expired 30 days after termination unless all four funds were sued at once, cut every fund's cap to match any single discount settlement, and voided the entire guaranty from day one if an overbroad written demand went unwithdrawn for 10 business days."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cwan-ffa-2026",
+      "locator": "Permira Fee Funding Agreement, Section 8 (30-Day Cliff & Ab Initio Forfeiture)",
+      "text": "Notwithstanding the foregoing, the obligations of each Funding Party under this Agreement, (including the obligation of each Funding Party to fund its Funding Percentage of the Obligations pursuant to Section 1 (subject to the Cap)), shall terminate ... automatically and immediately upon the earliest to occur of (i) the Closing pursuant to the terms of the Merger Agreement and (ii) thirty (30) days following the termination of the Merger Agreement if the Company has not commenced litigation ... then (and, solely if, the Company does not withdraw or dismiss such claim within ten (10) Business Days thereafter) (a) the obligations of each Funding Party under this Agreement shall terminate ab initio and shall thereupon be null and void, (b) if any Funding Party has previously made any payments under this Agreement, it shall be entitled to have such payments refunded by the Company",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "thirty (30) days following the termination of the Merger Agreement if the Company has not commenced litigation",
+        "the obligations of each Funding Party under this Agreement shall terminate ab initio and shall thereupon be null and void",
+        "entitled to have such payments refunded by the Company"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Sibling Fee Funding Agreement Section 8 pairing a 30-day post-termination filing cliff with ab initio forfeiture and refund."
+    }
+  ],
+  "interpretation": {
+    "position": "Filing the Merger Agreement alone on Form 8-K conceals four material collection gates housed in the sibling Fee Funding Agreements and Equity Commitment Letters disclosed later on Schedule 13E-3.",
+    "strongest_counterargument": "Private-equity consortiums routinely cap each fund's several liability, include a 10-business-day cure period before forfeiture triggers, and closed the Clearwater acquisition in full in June 2026.",
+    "response": "A 30-day post-termination suit deadline combined with four-sponsor mandatory joinder, automatic MFN settlement haircuts across non-settling funds, and ab initio forfeiture triggered by an out-of-court written demand materially compresses target settlement leverage whenever a leveraged buyout stumbles.",
+    "outcome": "untested",
+    "source_refs": [
+      "cwan-merger-2025",
+      "cwan-ffa-2026",
+      "cwan-ecl-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware public M&A contract stack executed Dec. 20, 2025 and filed on SEC Form 8-K and Schedule 13E-3 (2025-2026).",
+    "reviewed_sources": [
+      {
+        "id": "cwan-merger-2025",
+        "kind": "agreement",
+        "title": "Clearwater Analytics Holdings, Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001866368, Acc. No. 0000950157-25-001016, EX-2.1",
+        "pin_cite": "§§ 7.02, 7.03(d), 8.08",
+        "url": "https://www.sec.gov/Archives/edgar/data/1866368/000095015725001016/ex2-1.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Dec. 20, 2025 (filed Dec. 22, 2025)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cwan-ffa-2026",
+        "kind": "agreement",
+        "title": "Clearwater Analytics Schedule 13E-3 Exhibit 99.(B)(V) (Permira Fee Funding Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001866368, Acc. No. 0001193125-26-067535, EX-99.(B)(V)",
+        "pin_cite": "§§ 1, 8",
+        "url": "https://www.sec.gov/Archives/edgar/data/1866368/000119312526067535/d95008dex99bv.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Feb. 24, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cwan-ecl-2026",
+        "kind": "agreement",
+        "title": "Clearwater Analytics Schedule 13E-3 Exhibit 99.(B)(I) (Permira Equity Commitment Letter)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001866368, Acc. No. 0001193125-26-067535, EX-99.(B)(I)",
+        "pin_cite": "§ 2(a)(iii), (v)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1866368/000119312526067535/d95008dex99bi.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Feb. 24, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the operative cross-document enforcement mechanics had the transaction terminated in a contested break-fee dispute prior to its June 25, 2026 closing."
+    ],
+    "documents_not_reviewed": [
+      "Confidential debt commitment fee letters and sponsor co-investment interim investors agreement."
+    ],
+    "non_claims": [
+      "Documents public cross-exhibit remedy conditions in SEC filings; the Clearwater take-private closed on June 25, 2026 without breach or litigation."
+    ]
+  },
+  "detection_prompt": "Compare the Merger Agreement's Parent Termination Fee and specific-performance clauses against every Sponsor Limited Guaranty, Fee Funding Agreement, and Equity Commitment Letter for post-termination suit cliffs <= 60 days, mandatory multi-sponsor joinder, MFN settlement haircuts, written-demand ab initio forfeiture triggers, and co-investor cross-funding gates.",
+  "related_advisories": [
+    "LVE-2026-0027",
+    "LVE-2026-0010",
+    "LVE-2026-0105",
+    "LVE-2026-0106"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

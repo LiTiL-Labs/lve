@@ -1,0 +1,290 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0129",
+  "revision": 1,
+  "pin": "LVE-2026-0129@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0129",
+  "json_url": "https://lve.litil.ai/LVE-2026-0129.json",
+  "legacy_aliases": [],
+  "title": "The CG Oncology Buried Full-Ratchet Charter Reset & $130.7M Series E/F Veto Conflict Band",
+  "historical_tag": "(CG Oncology S-1/A Charter, 2024)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1047@1",
+    "LVC-1028@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "CG Oncology, Inc. Amended and Restated Certificate of Incorporation Art. IV.B.1, IV.B.2(b), IV.B.2(f) & IV.B.4(d) (Form S-1/A EX-3.1, filed Jan. 18, 2024)",
+  "proposition": "Cross-section audit of CG Oncology's pre-IPO Delaware charter (EX-3.1) uncovered three interacting waterfall anomalies invisible from the Liquidation section alone: a buried conversion-price reset in Article IV.B.4(d) resetting Series B ($0.83523) and Series A-1 ($0.70339) down to Series C's down-round price ($0.29892, multiplying their conversion shares by 2.794x and 2.353x), a $120.86 million Series A-1 3x participating-cap dead-zone, and a $130.67 million M&A veto conflict band ($830.15M to $960.82M at 50M common shares) where Series F's 2.0x kill veto has expired while junior Series E's 2.5x kill veto still blocks the sale.",
+  "mechanics": [
+    "Reading Article IV.B.1 and IV.B.2 (Liquidation) in isolation implies 1:1 initial conversion off Series B ($0.83523) and Series A-1 ($0.70339) purchase prices; twenty pages deeper, Article IV.B.4(d) resets both Series B and Series A-1 initial Conversion Prices down to the Series C Initial Purchase Price ($0.29892), multiplying their as-converted share counts by 2.794x and 2.353x and shifting every exit crossover by >$100 million.",
+    "Under Article IV.B.2(b), Series A-1 stops participating at 3x its Initial Purchase Price (while Series C, D, E, and F participate uncapped), trapping Series A-1 in a $120.86M-wide flat dead-zone ($546.76M to $667.62M at 50M common shares) where marginal exit value delivers $0 to Series A-1 until voluntary conversion.",
+    "Under Article IV.B.2(f), Series F ($1.2872 OIP) loses its separate M&A block veto once exit proceeds reach 2.0x ($830.15M), whereas Series E retains its separate block veto until reaching 2.5x ($960.82M), creating a $130.67M valuation band (holding across all positive common share counts) where the latest money (Series F) must accept a $850M-$950M buyout that an earlier round (Series E, sitting at ~2.21x) can unilaterally hold up."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "CG Oncology's pre-IPO preferred charter converted into common stock upon its January 2024 IPO; exact exit-band math remains a recurring multi-series Delaware venture charter pattern.",
+      "source_refs": [
+        "cgon-charter-2024"
+      ]
+    },
+    "paths": [
+      {
+        "id": "cgon-veto-band",
+        "mode": "contract",
+        "class_pin": "LVC-1047@1",
+        "scenario_title": "Buried 2.79x full-ratchet reset + $130.67M Series E vs. Series F M&A veto mismatch",
+        "premise": "Pre-IPO biotech receives an $880M cash acquisition offer (at 50M common shares; 416.28M total as-converted shares after Art. IV.B.4(d) resets).",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "cgon-charter-2024"
+        ],
+        "record_outcome": "Exact crossovers computed directly from CG Oncology Form S-1/A Exhibit 3.1 share counts and conversion prices.",
+        "steps": [
+          {
+            "id": "hidden-ratchet",
+            "actor": "Charter Art. IV.B.4(d)",
+            "clause_gate": "Art. IV.B.4(d) Initial Conversion Reset",
+            "move": "Resets Series B ($0.83523) and Series A-1 ($0.70339) Conversion Prices to Series C ($0.29892).",
+            "effect": "Multiplies Series B/A-1 conversion shares by 2.794x / 2.353x, expanding total as-converted shares to 416.28M and shifting crossovers >$100M.",
+            "source_refs": [
+              "cgon-charter-2024"
+            ]
+          },
+          {
+            "id": "series-f-clears",
+            "actor": "Series F Preferred",
+            "clause_gate": "Art. IV.B.2(f) (2.0x Series F Veto Cliff)",
+            "move": "At $880M exit (> $830.15M), Series F clears 2.0x OIP and loses its separate class M&A block veto.",
+            "effect": "Latest-round Series F investors are bound to accept the $880M sale.",
+            "source_refs": [
+              "cgon-charter-2024"
+            ]
+          },
+          {
+            "id": "series-e-holdout",
+            "actor": "Series E Preferred",
+            "clause_gate": "Art. IV.B.2(f) (2.5x Series E Veto Cliff)",
+            "move": "Series E's 2.5x veto stays live up to $960.82M; at $880M (~2.32x Series E), Series E retains a unilateral M&A kill veto.",
+            "effect": "Creates a $130.67M valuation holdout band ($830.15M to $960.82M) alongside Series A-1's $120.86M dead-zone.",
+            "source_refs": [
+              "cgon-charter-2024"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Up-C debt/tax fixes and acyclic drag-along rules under L1 do not recalibrate mismatched multi-series M&A return-multiple vetoes.",
+                "L2": "Proportional pay-to-play and IPO floor alignment under L2 still leave M&A multiple vetoes unharmonized across rounds."
+              },
+              "how_stopped": "L3 jointly calibrates all per-series M&A return-multiple vetoes across the post-ratchet as-converted valuation curve so senior/latest-round clearance extinguishes earlier-round vetoes at a single unified enterprise-value threshold."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "M&A exit approval alignment across $830.15M to $960.82M valuation band",
+          "before_label": "Naive 1:1 Waterfall Read",
+          "after_label": "Actual Art. IV.B.4(d) + 2(f)",
+          "closed_label": "Under L3 Unified Veto Calibration",
+          "rows": [
+            {
+              "label": "Board / Series F / Common M&A closing certainty at $880M",
+              "before_text": ">2.0x Series F clears all M&A vetoes",
+              "after_text": "Blocked by Series E 2.5x veto up to $960.82M",
+              "closed_text": "Unified enterprise-value sunset across series",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 20,
+              "closed_weight": 95
+            },
+            {
+              "label": "Series E unilateral holdout band above Series F sunset",
+              "before_text": "$0 mismatch band expected",
+              "after_text": "$130.67M wide unilateral veto band",
+              "closed_text": "$0 inter-series veto conflict band",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 85,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Series E's 2.5x veto expiry strictly exceeds Series F's 2.0x veto expiry across every non-negative Common share count.",
+          "source_refs": [
+            "cgon-charter-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-01-18"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-01-18"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Pre-IPO charter converted upon January 2024 IPO; documented from SEC S-1/A EX-3.1"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-01-18"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated public SEC S-1/A charter discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated"
+      },
+      "closed_date": {
+        "precision": "month",
+        "value": "2024-01"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-01-18"
+          },
+          "description": "CG Oncology filed its pre-IPO Restated Certificate of Incorporation as Form S-1/A Exhibit 3.1 prior to its January 2024 IPO.",
+          "source_refs": [
+            "cgon-charter-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Historical Only",
+  "profiles": [
+    {
+      "protected_party": "Common stockholders, Series F lead investors (above $830M), and Series A-1 holders (across the $121M cap dead-zone)",
+      "moving_party": "Series E preferred holders wielding an asymmetric 2.5x M&A veto up to $960.8M and full-ratchet Series B/A-1 holders",
+      "protection_summary": "Aligned preferred M&A exit thresholds and transparent 1:1 liquidation-to-conversion share math.",
+      "protection_basis": "Restated Certificate of Incorporation Art. IV.B.2(b), IV.B.2(f), and IV.B.4(d) (Form S-1/A EX-3.1).",
+      "holder_exposure": "Any M&A offer between $830.15M and $960.82M (at 50M common) clears Series F's 2.0x return threshold yet hands Series E unilateral holdout power to extract side carve-outs despite already earning >2.20x, while buried Art. IV.B.4(d) resets dilute common conversion share heavily.",
+      "mover_optionality": "Series E retains unilateral M&A blocking leverage across a $130.67M valuation band above Series F's veto sunset.",
+      "who": {
+        "value": "coalition",
+        "detail": "Exercisable by a Series E class majority inside the $830.15M-$960.82M M&A valuation band.",
+        "source_refs": [
+          "cgon-charter-2024"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered on any Deemed Liquidation / M&A sale priced inside the inter-series veto mismatch band.",
+        "source_refs": [
+          "cgon-charter-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Art. IV.B.4(d) overrides Art. IV.B.1 conversion denominators, shifting Art. IV.B.2(f)'s 2.0x Series F vs. 2.5x Series E veto expiry points $130.67M apart.",
+        "source_refs": [
+          "cgon-charter-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Filed publicly as Form S-1/A Exhibit 3.1 on SEC EDGAR.",
+        "source_refs": [
+          "cgon-charter-2024"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Pre-IPO preferred stack auto-converted into common stock upon CG Oncology's successful January 2024 IPO.",
+        "source_refs": [
+          "cgon-charter-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "M&A exit governance across a $130.67M valuation band and >$100M conversion-crossover shift.",
+        "source_refs": [
+          "cgon-charter-2024"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Hidden 20 pages past the liquidation waterfall, one sentence in CG Oncology's charter multiplied Series B and A-1 conversion shares by 2.79x and 2.35x, while mismatched 2.0x Series F and 2.5x Series E buyout vetoes left a $130.7 million exit band where Series F was forced along and earlier Series E could still kill the sale."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cgon-charter-2024",
+      "locator": "Restated Certificate of Incorporation, Article IV.B.4(d) & IV.B.2(f)",
+      "text": "the conversion price for the Series B Preferred Stock (the “ Series B Conversion Price ”) as of the Filing Date shall initially be the Series C Initial Purchase Price and the conversion price for the Series A-1 Preferred Stock (the “ Series A-1 Conversion Price ”) as of the Filing Date shall initially be the Series C Initial Purchase Price.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the conversion price for the Series B Preferred Stock",
+        "shall initially be the Series C Initial Purchase Price."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Buried Art. IV.B.4(d) conversion-price reset multiplying Series B shares by 2.794x and Series A-1 shares by 2.353x."
+    }
+  ],
+  "interpretation": {
+    "position": "Preferred waterfalls cannot be modeled from the Liquidation section alone: buried Conversion Price resets in Section 4 reshape the entire as-converted denominator and push class-by-class M&A return-multiple vetoes out of alignment.",
+    "strongest_counterargument": "Series E negotiated a 2.5x M&A veto during an earlier higher-risk clinical stage, while Series F accepted a 2.0x M&A veto at a higher $1.2872 valuation.",
+    "response": "Without recalibrating Series E's 2.5x veto ceiling when Series F priced and Art. IV.B.4(d) expanded the denominator, Series E's dollar exit veto ($960.8M) wound up $130.7M higher than the senior-most Series F round's veto ($830.2M).",
+    "outcome": "untested",
+    "source_refs": [
+      "cgon-charter-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware Venture Preferred Restated Certificate of Incorporation (Form S-1/A EX-3.1, Jan. 18, 2024).",
+    "reviewed_sources": [
+      {
+        "id": "cgon-charter-2024",
+        "kind": "filing",
+        "title": "CG Oncology, Inc. Form S-1/A Exhibit 3.1 (Amended and Restated Certificate of Incorporation)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001991792, Acc. No. 0001193125-24-009621, EX-3.1",
+        "pin_cite": "Art. IV.A, IV.B.1, IV.B.2(a)-(b), (f), IV.B.4(d)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1991792/000119312524009621/",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Jan. 18, 2024",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Exact share-conversion arithmetic computed from Exhibit 3.1 (50M common baseline; Series E's 2.5x veto threshold exceeds Series F's 2.0x veto threshold across every non-negative common share count)."
+    ],
+    "documents_not_reviewed": [
+      "Private voting / drag-along agreements outside EX-3.1."
+    ],
+    "non_claims": [
+      "Pre-IPO preferred shares converted upon CG Oncology's January 2024 IPO; documented as a verified charter-design benchmark."
+    ]
+  },
+  "detection_prompt": "Extract authorized/issued shares, Original Issue Prices, Section 4 initial Conversion Prices, participating caps, and Section 2/6 per-series M&A return-multiple vetoes jointly across the entire charter to solve for hidden conversion multipliers, flat payout dead-zones, and inter-series M&A veto conflict bands.",
+  "related_advisories": [
+    "LVE-2026-0054",
+    "LVE-2026-0130",
+    "LVE-2026-0131"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

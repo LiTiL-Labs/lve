@@ -1,0 +1,310 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0124",
+  "revision": 1,
+  "pin": "LVE-2026-0124@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0124",
+  "json_url": "https://lve.litil.ai/LVE-2026-0124.json",
+  "legacy_aliases": [],
+  "title": "The Beyond Meat Going-Concern Audit Carve-Out Section-Number Typo (§ 6.11 vs. § 6.10)",
+  "historical_tag": "(Beyond Meat, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1046@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Beyond Meat, Inc. / Unprocessed Foods, LLC 1L Delayed-Draw Term Loan and Security Agreement §§ 1.1(i), 5.3(a), 6.10 & 6.11 (Form 8-K EX-10.1, filed May 7, 2025) & Q3 2026 Form 10-Q Restatement (Nov. 10, 2026)",
+  "proposition": "In Beyond Meat's May 2025 1L Delayed-Draw Term Loan (carrying a 2.00x MOIC acceleration claim), Section 5.3(a) requires an unqualified annual 10-K audit opinion while carving out going-concern qualifications solely for '(x) any potential inability to satisfy the financial covenants in Section 6.11' and (y) impending debt maturity, yet Section 6.11 is the 2027 stub-note cash repayment cap whereas the Minimum Liquidity financial covenant actually sits in Section 6.10.",
+  "mechanics": [
+    "Section 5.3(a) mandates delivery of annual Form 10-K financial statements accompanied by an audit report free of any 'going concern' or like qualification, subject to a negotiated financial-covenant exception referencing 'the financial covenants in Section 6.11.'",
+    "Because an earlier section insertion/renumbering placed the Minimum Liquidity financial covenant in Section 6.10 while moving the 2027 Convertible Notes cash-payment restriction into Section 6.11, an auditor going-concern qualification triggered by projected failure to maintain Section 6.10 Minimum Liquidity falls outside the literal text of Section 5.3(a)(x).",
+    "Separately, Beyond Meat's November 10, 2026 Form 10-Q restated Q2 and Q3 2025 financial statements (inventory, $26.1M impairment, and $9.9M DDTL cost classification) without any 1L lender waiver disclosed in its November 11, 2026 Form 8-K, testing prior GAAP Compliance Certificates ahead of a 2.25% default rate and 2.00x MOIC acceleration formula (§ 1.1(i))."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "bynd-going-concern-typo",
+        "mode": "contract",
+        "class_pin": "LVC-1046@1",
+        "scenario_title": "Off-by-one section typo in § 5.3(a)(x) exposes liquidity going-concern note to 2.00x MOIC lever",
+        "premise": "Ahead of annual Form 10-K filing, auditors add a going-concern paragraph citing projected tightness on § 6.10 Minimum Liquidity.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "bynd-1l-2025",
+          "bynd-10q-2026"
+        ],
+        "record_outcome": "Verified verbatim in EX-10.1 (filed May 7, 2025) alongside Nov. 10, 2026 Form 10-Q restatement.",
+        "steps": [
+          {
+            "id": "renumber-drift",
+            "actor": "Drafting / Article VI Insertion",
+            "clause_gate": "EX-10.1 §§ 5.3(a)(x), 6.10 & 6.11",
+            "move": "Places Minimum Liquidity in § 6.10 and 2027 note cap in § 6.11 while leaving § 5.3(a)(x) pointing at 'Section 6.11.'",
+            "effect": "Literal going-concern safe harbor points at a negative debt-payment cap rather than the liquidity covenant.",
+            "source_refs": [
+              "bynd-1l-2025"
+            ]
+          },
+          {
+            "id": "audit-delivery",
+            "actor": "Independent 10-K Auditor",
+            "clause_gate": "Section 5.3(a) Unqualified Audit Covenant",
+            "move": "Delivers 10-K audit report with going-concern emphasis citing § 6.10 Minimum Liquidity (alongside Nov. 2026 prior-period restatement).",
+            "effect": "1L lender asserts literal non-compliance with § 5.3(a) and prior compliance-certificate reps.",
+            "source_refs": [
+              "bynd-1l-2025",
+              "bynd-10q-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "LCT and RP Default gates under L1 do not repair off-by-one section cross-references in affirmative audit covenants."
+              },
+              "how_stopped": "L2 anchors financial-covenant cross-references by both section number and defined covenant title ('any Financial Covenant, including Section 6.10 (Minimum Liquidity)')."
+            }
+          },
+          {
+            "id": "moic-leverage",
+            "actor": "1L Rescue Lender",
+            "clause_gate": "Sections 1.1(i) & 1.2(c) (2.00x MOIC + 2.25% Default Rate)",
+            "move": "Threatens 2.00x MOIC acceleration and 2.25% default interest to extract waiver economics ahead of March 2027 stub maturity.",
+            "effect": "Borrower must purchase a formal waiver or litigate scrivener's reformation under cross-default pressure.",
+            "source_refs": [
+              "bynd-1l-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Audit going-concern safe-harbor certainty on 1L 2.00x MOIC loan",
+          "before_label": "Intended Liquidity Carve-Out",
+          "after_label": "Mis-Numbered § 6.11 Text",
+          "closed_label": "Under L2 Title-Anchored Reference",
+          "rows": [
+            {
+              "label": "Borrower going-concern default protection",
+              "before_text": "Clear safe harbor on § 6.10 liquidity flag",
+              "after_text": "Exposed to literal § 6.11 mismatch + restatement claim",
+              "closed_text": "Anchored to 'Minimum Liquidity (§ 6.10)' unambiguously",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 25,
+              "closed_weight": 95
+            },
+            {
+              "label": "1L rescue lender technical-default leverage",
+              "before_text": "Blocked on prospective liquidity flag",
+              "after_text": "Technical default + 2.00x MOIC waiver lever",
+              "closed_text": "Confined to actual breached § 6.10 cash floor",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 80,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Weights reflect EX-10.1 §§ 1.1(i), 5.3(a), 6.10, and 6.11 (filed May 7, 2025).",
+          "source_refs": [
+            "bynd-1l-2025",
+            "bynd-10q-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-05-07"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-05-07"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-11-10"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-05-07"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Approaching FY2026 Form 10-K audit delivery & March 15, 2027 stub maturity"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live 1L Loan and Security Agreement on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-05-07"
+          },
+          "description": "Beyond Meat executed the Unprocessed Foods LLC 1L Delayed-Draw Term Loan (EX-10.1) citing § 6.11 inside § 5.3(a)'s going-concern carve-out.",
+          "source_refs": [
+            "bynd-1l-2025"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-10"
+          },
+          "description": "Q3 2026 Form 10-Q restated Q2/Q3 2025 financials ahead of FY2026 10-K audit opinion delivery and the March 15, 2027 $14.46M stub note maturity.",
+          "source_refs": [
+            "bynd-10q-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Distressed borrower (Beyond Meat) relying on a financial-covenant going-concern carve-out ahead of annual 10-K audit delivery",
+      "moving_party": "1L Rescue Lender (Unprocessed Foods LLC) holding a 2.00x MOIC acceleration claim (§ 1.1(i))",
+      "protection_summary": "Standard borrower going-concern safe harbor allowing auditors to flag prospective liquidity-covenant tightness without triggering an immediate 1L Event of Default.",
+      "protection_basis": "Loan and Security Agreement §§ 5.3(a), 6.10, and 6.11 (Form 8-K EX-10.1, May 7, 2025).",
+      "holder_exposure": "Under strict New York literalism, a Big Four going-concern paragraph citing projected inability to meet Section 6.10 Minimum Liquidity is not saved by Section 5.3(a)(x)'s reference to Section 6.11, risking an Event of Default and 2.00x MOIC claim.",
+      "mover_optionality": "1L lender gains technical default and 2.00x MOIC settlement leverage upon 10-K delivery or financial restatement unless privately waived.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Independent auditor issues the annual Form 10-K opinion; 1L lender enforces Section 5.3(a) and Section 1.1(i).",
+        "source_refs": [
+          "bynd-1l-2025"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Tested annually upon FY Form 10-K audit opinion delivery.",
+        "source_refs": [
+          "bynd-1l-2025",
+          "bynd-10q-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Section 5.3(a)(x) says 'the financial covenants in Section 6.11,' whereas Section 6.11 restricts 2027 note payments and Section 6.10 houses Minimum Liquidity.",
+        "source_refs": [
+          "bynd-1l-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Visible on the face of EX-10.1 filed May 7, 2025.",
+        "source_refs": [
+          "bynd-1l-2025"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Curable via bilateral 1L letter amendment or judicial scrivener's-error reformation ('the financial covenants in...').",
+        "source_refs": [
+          "bynd-1l-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Exposure to 2.25% Default Rate and 2.00x MOIC acceleration claim on 1L rescue debt.",
+        "source_refs": [
+          "bynd-1l-2025",
+          "bynd-10q-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Beyond Meat's rescue loan carried a 2.00x payout penalty on default and tried to shield the company from a going-concern default over its liquidity covenant, yet a section-renumbering typo pointed the shield at Section 6.11 (a bond-payment cap) instead of Section 6.10 (the actual minimum-liquidity test)."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "bynd-1l-2025",
+      "locator": "Loan and Security Agreement (EX-10.1), Section 5.3(a)(x)",
+      "text": "any potential inability to satisfy the financial covenants in Section 6.11",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the financial covenants in Section 6.11"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 5.3(a)(x) cross-references Section 6.11 (2027 stub-note cap) instead of Section 6.10 (Minimum Liquidity covenant)."
+    }
+  ],
+  "interpretation": {
+    "position": "Hard-coded bare section numbers break silently during late-night Article VI insertions when no automated cross-reference check verifies that the target section actually contains the covenant described.",
+    "strongest_counterargument": "New York courts correct obvious cross-reference typos where 'the financial covenants in Section 6.11' unmistakably points to the sole financial covenant one section above in Section 6.10.",
+    "response": "Litigating scrivener's reformation after a rescue lender sends a 2.00x MOIC acceleration notice triggers cross-defaults across $209.6M of 2L PIK Notes and freezes liquidity immediately; anchoring cross-references by both section number and defined heading ('Section 6.10 (Minimum Liquidity)') prevents the ambush.",
+    "outcome": "untested",
+    "source_refs": [
+      "bynd-1l-2025",
+      "bynd-10q-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York 1L Loan and Security Agreement (May 7, 2025) and Q3 2026 Form 10-Q (Nov. 10, 2026).",
+    "reviewed_sources": [
+      {
+        "id": "bynd-1l-2025",
+        "kind": "agreement",
+        "title": "Beyond Meat, Inc. Form 8-K Exhibit 10.1 (Loan and Security Agreement with Unprocessed Foods, LLC)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001655210, Acc. No. 0001193125-25-115042, EX-10.1",
+        "pin_cite": "§§ 1.1(i), 1.2(c), 4.3, 4.4, 5.3(a), 6.10, 6.11, 13.2",
+        "url": "https://www.sec.gov/Archives/edgar/data/1655210/000119312525115042/d917100dex101.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed May 7, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "bynd-10q-2026",
+        "kind": "filing",
+        "title": "Beyond Meat, Inc. Q3 2026 Form 10-Q (Restatement of Q2/Q3 2025 Financial Statements)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001655210, Acc. No. 0001655210-26-000079",
+        "pin_cite": "Restatement Note & Liquidity Disclosures",
+        "url": "https://www.sec.gov/Archives/edgar/data/1655210/000165521026000079/bynd-20260926.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Nov. 10, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates public EX-10.1 text as of December 2026 absent any unfiled private waiver."
+    ],
+    "documents_not_reviewed": [
+      "Any non-public bilateral letter waiver or amendment executed outside Form 8-K / 10-Q exhibit thresholds."
+    ],
+    "non_claims": [
+      "Because § 5.3(a)(x) uses the descriptive noun phrase 'the financial covenants in Section 6.11' and only § 6.10 is a financial maintenance covenant, Beyond Meat holds a strong mutual-mistake / scrivener's-error defense in court, though technical-default ambiguity itself chills auditor sign-off."
+    ]
+  },
+  "detection_prompt": "Resolve every numerical section cross-reference across Default, Going-Concern, Sacred-Right, and Basket provisos against the actual heading and body of the target section to catch off-by-one renumbering mismatches.",
+  "related_advisories": [
+    "LVE-2026-0042",
+    "LVE-2026-0122",
+    "LVE-2026-0128"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

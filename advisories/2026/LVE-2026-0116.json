@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0116",
+  "revision": 1,
+  "pin": "LVE-2026-0116@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0116",
+  "json_url": "https://lve.litil.ai/LVE-2026-0116.json",
+  "legacy_aliases": [],
+  "title": "The Ultra Clean Revolver-Only Serta Sacred Right Excluding $484.5M Term Loan B",
+  "historical_tag": "(Ultra Clean Holdings, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1045@1",
+    "LVC-1003@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Ultra Clean Holdings, Inc. Tenth Amendment Credit Agreement §§ 10.1(xi), 10.6(e) & 10.14(a) (Form 8-K EX-10.1, filed Apr. 24, 2026)",
+  "proposition": "In Ultra Clean Holdings' April 2026 $734.5 million amended credit agreement, Section 10.1(xi) adds an anti-subordination Serta sacred right prefaced with 'solely with respect to the Revolving Facility,' leaving $484.49 million of Term Loan B principal with zero sacred-right protection against a 50.1% Required-Lender lien or payment subordination amendment while Section 10.6(e) preserves non-pro-rata Term Loan 'open market purchases' notwithstanding any other provision.",
+  "mechanics": [
+    "Tenth Amendment Section 10.1(xi) requires affected-lender written consent to subordinate Liens or payment obligations, yet opens with the tranche limitation 'solely with respect to the Revolving Facility' ($250M RCF), excluding the $484.49 million Eighth Amendment Term B tranche completely.",
+    "Because Term Loan B lacks any anti-subordination sacred right in Section 10.1, 50.1% Required Lenders can amend the agreement to subordinate Term B liens and payment priority while leaving Revolving Lenders unharmed (or offering Revolving Lenders a ratable slice).",
+    "Section 10.6(e)(y) simultaneously authorizes Term Loan assignments to the Parent Borrower via 'notwithstanding any other provision in this Agreement, open market purchases on a non pro rata basis,' and Section 10.14(a) permits automatic non-wholly-owned Guarantor release upon affiliate equity transfers determined by the Parent Borrower in good faith to serve a bona fide business purpose."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "uctt-revolver-only-serta",
+        "mode": "contract",
+        "class_pin": "LVC-1045@1",
+        "scenario_title": "50.1% Required Lenders subordinate $484.5M Term B while keeping Revolver senior",
+        "premise": "Borrower and a 50.1% Required-Lender group seek to raise a new super-priority term tranche ahead of Term Loan B without unanimous Term B consent.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "uctt-ca-2026"
+        ],
+        "record_outcome": "Verified verbatim in Form 8-K EX-10.1 (filed Apr. 24, 2026); unexercised.",
+        "steps": [
+          {
+            "id": "check-sacred-right",
+            "actor": "50.1% Required Lenders",
+            "clause_gate": "Section 10.1(xi) Opening Qualifier",
+            "move": "Structure new super-priority tranche ranking pari/junior to the $250M Revolver and senior to the $484.49M Term Loan B.",
+            "effect": "Because § 10.1(xi) applies 'solely with respect to the Revolving Facility,' zero affected Term B consent is required.",
+            "source_refs": [
+              "uctt-ca-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 applies anti-subordination sacred-right protection symmetrically across every Term and Revolving Facility in the Credit Agreement."
+            }
+          },
+          {
+            "id": "majority-amendment",
+            "actor": "Borrower & Required Lenders",
+            "clause_gate": "Section 10.1 Majority Amendment",
+            "move": "Execute senior intercreditor agreement subordinating Term B Liens and payment priority via 50.1% vote.",
+            "effect": "Excluded minority Term B lenders are pushed to junior lien priority with zero notice.",
+            "source_refs": [
+              "uctt-ca-2026"
+            ]
+          },
+          {
+            "id": "omp-rollup",
+            "actor": "Participating Lenders",
+            "clause_gate": "Section 10.6(e)(y) ('notwithstanding any other provision')",
+            "move": "Optionally roll favored Term B holdings via non-pro-rata open-market or new-money tranches.",
+            "effect": "Minority Term B holdouts sit subordinated behind both the Revolver and the priming tranche.",
+            "source_refs": [
+              "uctt-ca-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Anti-subordination sacred-right coverage across $734.5M stack",
+          "before_label": "Apparent Serta Clause",
+          "after_label": "Actual Tranche Coverage",
+          "closed_label": "Under L1 All-Tranche Rider",
+          "rows": [
+            {
+              "label": "Term Loan B ($484.5M) sacred-right protection",
+              "before_text": "Assumed protected by § 10.1(xi)",
+              "after_text": "$0 protected (0% of Term B covered)",
+              "closed_text": "100% of Term B + Revolver protected",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "50.1% coalition Term B priming power",
+              "before_text": "Assumed blocked by Serta clause",
+              "after_text": "Unrestricted majority subordination of Term B",
+              "closed_text": "Requires each affected Term B Lender's consent",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Weights reflect tranche split ($250M Revolver protected vs. $484.49M Term B unprotected) in Ultra Clean EX-10.1.",
+          "source_refs": [
+            "uctt-ca-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-04-24"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-04-24"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Unexercised live 2026 SEC credit amendment discovery"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-04-24"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live credit agreement on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-24"
+          },
+          "description": "Ultra Clean Holdings executed its Tenth Amendment Credit Agreement ($250M Revolver + $484.49M Term B) restricting § 10.1(xi) to the Revolving Facility.",
+          "source_refs": [
+            "uctt-ca-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Minority Term Loan B lenders within the $484.49M Term B tranche",
+      "moving_party": "Borrower and a 50.1% Required-Lender coalition (or relationship Revolving Banks)",
+      "protection_summary": "Post-Serta sacred-right protection against non-consensual lien and payment subordination.",
+      "protection_basis": "Credit Agreement §§ 10.1(xi) & 10.6(e) (Form 8-K EX-10.1, Apr. 24, 2026).",
+      "holder_exposure": "Relationship banks refinancing the $250M Tenth Amendment Revolver negotiated a Serta sacred right solely for themselves, leaving institutional Term Loan B holders exposed to 50.1% majority subordination and non-pro-rata buybacks.",
+      "mover_optionality": "A 50.1% Required-Lender coalition can subordinate 100% of the $484.49M Term B liens without triggering Section 10.1(xi) so long as the $250M Revolver stays senior or unimpaired.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executable by Borrower and >50% Required Lenders under Section 10.1.",
+        "source_refs": [
+          "uctt-ca-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "No Event of Default or financial threshold restricts a Required-Lender amendment subordinating Term Loan B.",
+        "source_refs": [
+          "uctt-ca-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 10.1(xi) expressly opens with 'solely with respect to the Revolving Facility.'",
+        "source_refs": [
+          "uctt-ca-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Majority credit-agreement amendments require zero advance notice to excluded minority Term B lenders.",
+        "source_refs": [
+          "uctt-ca-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Subordination via majority amendment (without relying on 'open market purchase' exchanges alone) avoids the Fifth Circuit's Serta open-market defect.",
+        "source_refs": [
+          "uctt-ca-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "First-lien collateral and payment priority of $484.49M in Term Loan B debt (66% of the $734.5M credit stack).",
+        "source_refs": [
+          "uctt-ca-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Ultra Clean's 2026 credit agreement has a Serta anti-subordination clause on paper, yet the first seven words restrict it 'solely with respect to the Revolving Facility,' leaving $484.5 million of Term Loan B lenders with zero protection against a 50.1% priming vote."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "uctt-ca-2026",
+      "locator": "Credit Agreement, Section 10.1(xi) (Revolver-Only Subordination Sacred Right)",
+      "text": "or (xi) solely with respect to the Revolving Facility, (1) subordinate the Liens with respect to all or substantially all of the value of the Collateral securing such Facility to any Liens securing other third party Indebtedness for borrowed money in excess of the Threshold Amount or (2) subordinate all or substantially of the payment obligations in respect of such Facility in right of payment to any other third party Indebtedness for borrowed money in excess of the Threshold Amount without, in each case of (1) and (2), the written consent of each Revolving Lender directly and adversely affected thereby",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "solely with respect to the Revolving Facility",
+        "the written consent of each Revolving Lender directly and adversely affected thereby"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 10.1(xi) protects only the $250M Revolving Facility, leaving $484.49M of Term Loan B outside the anti-subordination sacred right."
+    }
+  ],
+  "interpretation": {
+    "position": "Revolver-only incremental amendments frequently add modern Serta sacred rights strictly for the consenting Revolver banks, causing keyword screeners to score the deal 'Serta-protected' while 66% of the debt stack (Term Loan B) sits unprotected.",
+    "strongest_counterargument": "If a non-pro-rata Term B exchange relies on Section 10.6(e)'s 'open market purchases' prong, excluded Term B lenders could still invoke the Fifth Circuit's Serta definition of open market.",
+    "response": "Unlike Serta (where the borrower needed § 9.05(g) open-market assignments to bypass ratable sharing), omitting Term B from § 10.1(xi) lets a 50.1% Required-Lender vote authorize a new senior-lien priming facility directly without buying back Term B loans at all.",
+    "outcome": "untested",
+    "source_refs": [
+      "uctt-ca-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York-governed $734.5M syndicated Credit Agreement (Tenth Amendment) filed April 24, 2026.",
+    "reviewed_sources": [
+      {
+        "id": "uctt-ca-2026",
+        "kind": "agreement",
+        "title": "Ultra Clean Holdings, Inc. Form 8-K Exhibit 10.1 (Tenth Amendment Conformed Credit Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001275014, Acc. No. 0000950103-26-006157, EX-10.1",
+        "pin_cite": "§§ 10.1(xi), 10.6(e), 10.14(a)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1275014/000095010326006157/dp245610_ex1001.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Apr. 24, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the tranche-asymmetric sacred right introduced when Revolving Lenders amended the facility in April 2026 without Term B repricing."
+    ],
+    "documents_not_reviewed": [
+      "Collateral Agency and Intercreditor schedules."
+    ],
+    "non_claims": [
+      "Documents an unexercised tranche asymmetry in a performing semiconductor-equipment supplier's credit facility; no uptier has been proposed."
+    ]
+  },
+  "detection_prompt": "When verifying a Serta anti-subordination sacred right in Section 10.01/9.02, check the opening qualifier of the clause to verify whether it applies to every Facility or 'solely with respect to the Revolving Facility' (or Initial Term Loans only).",
+  "related_advisories": [
+    "LVE-2026-0007",
+    "LVE-2026-0008",
+    "LVE-2026-0117",
+    "LVE-2026-0118"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0123",
+  "revision": 1,
+  "pin": "LVE-2026-0123@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0123",
+  "json_url": "https://lve.litil.ai/LVE-2026-0123.json",
+  "legacy_aliases": [],
+  "title": "The Bausch Health 126NumberCo $9.59B Non-Guarantor Priming & 24-Month Repose Bar",
+  "historical_tag": "(Bausch Health, 2022 to 2026)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1046@1",
+    "LVC-1019@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Bausch Health Companies Inc. 14.00% Second Lien Secured Notes due 2030 Indenture §§ 1.1, 4.8(b)(xiii) & 6.2 (EX-4.2, Sept. 30, 2022) paired with Q3 2026 Form 10-Q Non-Guarantor Financial Disclosures (p. 70, filed Oct. 29, 2026)",
+  "proposition": "Side-by-side GAAP subtraction across the two non-guarantor subsidiary tables on page 70 of Bausch Health's Q3 2026 Form 10-Q ($26,250M vs. $16,656M non-guarantor assets) publicly proves a $9,594 million perimeter split: Canadian Restricted Non-Guarantor 1261229 B.C. Ltd. ('126NumberCo,' holding ~87% of Bausch + Lomb) guarantees the April 2025 $6.00 billion 2032 1L Notes and $3.50 billion Credit Agreement while providing ZERO guarantee to the $352 million 14.00% 2030 2L Notes, whose challenge window expires permanently 24 months after disclosure under Section 6.2.",
+  "mechanics": [
+    "Under the Sept. 2022 14.00% 2L Indenture (EX-4.2), Excluded Security (v) strips Unrestricted Subsidiary (Bausch + Lomb) equity from 2L Collateral while Permitted Liens (18)(b) grants Restricted Non-Guarantors uncapped lien capacity on their own assets.",
+    "In March-April 2025, Bausch redesignated 126NumberCo (~87% owner of Bausch + Lomb) as a Restricted Subsidiary and raised $9.50 billion of new 2032 1L Notes ($6.0B) and bank debt ($3.5B); Q3 2026 Form 10-Q (p. 70) reports $26,250M of Non-Guarantor assets for Senior Unsecured and pre-2025 Senior Secured Notes (including the 14% 2030 2L Notes) versus only $16,656M of Non-Guarantor assets for the 2032 1L Notes, proving via an exact $9,594M delta that 126NumberCo guarantees the 2032 1L stack alone.",
+    "Meanwhile, Consolidated Net Income clause (6) excludes January 2026's $1,426M non-cash Salix goodwill impairment from the 5.50x Permitted Investments (15) test (keeping Section 4.8(b)(xiii) B+L distribution pathways open despite -$1,328M GAAP equity), and Section 6.2 bars any Notice of Default more than two years after public disclosure (~March/April 2027 cutoff)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "bhc-126numberco-priming",
+        "mode": "contract",
+        "class_pin": "LVC-1019@1",
+        "scenario_title": "Restricted Non-Guarantor 126NumberCo guarantees $9.5B 1L debt while 2-year repose ticks on 2L",
+        "premise": "Issuer redesignates Canadian holdco owning 87% of Bausch + Lomb as a Restricted Non-Guarantor under 2030 2L Notes while granting guarantees to $9.5B of new 2025 1L debt.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "bhc-2l-2022",
+          "bhc-10q-2026"
+        ],
+        "record_outcome": "Verified via $9,594M Q3 2026 Form 10-Q (p. 70) non-guarantor asset subtraction; 24-month § 6.2 repose window runs to ~March/April 2027.",
+        "steps": [
+          {
+            "id": "redesignate-non-guarantor",
+            "actor": "Issuer (Bausch Health)",
+            "clause_gate": "EX-4.2 Restricted Non-Guarantor & Permitted Liens (18)(b)",
+            "move": "Holds ~87% B+L stake in 126NumberCo inside the Restricted Group without making 126NumberCo a 2030 2L Guarantor.",
+            "effect": "Excluded Security (v) keeps Unrestricted B+L shares out of 2L Collateral while Non-Guarantor lien capacity stays uncapped.",
+            "source_refs": [
+              "bhc-2l-2022",
+              "bhc-10q-2026"
+            ]
+          },
+          {
+            "id": "selective-1l-guarantee",
+            "actor": "Issuer & 2025 1L Syndicate",
+            "clause_gate": "Missing All-Debt Coattail Guarantee Parity",
+            "move": "126NumberCo guarantees $6.0B 2032 1L Notes + $3.5B 2025 Credit Agreement (proven by $26.25B vs. $16.66B 10-Q asset split).",
+            "effect": "$9.50B of 1L claims sit structurally first on 87% of B+L ahead of $352M 2030 2L Notes.",
+            "source_refs": [
+              "bhc-10q-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Notice-of-Default repose extensions alone do not grant 2L holders a guarantee if the underlying covenant allowed selective non-guarantor 1L guarantees."
+              },
+              "how_stopped": "L2 pairs mandatory coattail guarantee parity (any Restricted Subsidiary guaranteeing any other funded debt must guarantee the Notes) with tolled repose during perimeter non-disclosure."
+            }
+          },
+          {
+            "id": "two-year-repose",
+            "actor": "Section 6.2 Time Bar",
+            "clause_gate": "EX-4.2 § 6.2 (24-Month Notice-of-Default Bar)",
+            "move": "Extinguishes any default challenge not noticed within 24 months of public disclosure (~March/April 2027).",
+            "effect": "Structural subordination locks in permanently once the 24-month repose clock expires.",
+            "source_refs": [
+              "bhc-2l-2022"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "2030 2L Noteholder claim on $9.59B 126NumberCo / B+L perimeter",
+          "before_label": "Assumed 1L/2L Guarantor Parity",
+          "after_label": "Selective 1L Guarantee + 2-Yr Bar",
+          "closed_label": "Under L2 Coattail Guarantee Parity",
+          "rows": [
+            {
+              "label": "2030 2L Notes structural recourse to B+L holdco",
+              "before_text": "Direct 2L guarantee behind 1L",
+              "after_text": "Unguaranteed ($9.5B 1L structurally ahead) + 2-yr bar",
+              "closed_text": "Automatic coattail 2L guarantee upon any 1L guarantee",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 15,
+              "closed_weight": 85
+            },
+            {
+              "label": "2025 1L syndicate exclusive holdco value capture",
+              "before_text": "Shared guarantor perimeter with 2L",
+              "after_text": "Exclusive $9.59B guarantor tier + repose shield",
+              "closed_text": "Senior by lien priority only, not exclusive entity",
+              "polarity": "mover-gain",
+              "before_weight": 50,
+              "after_weight": 95,
+              "closed_weight": 55
+            }
+          ],
+          "footnote": "Q3 2026 Form 10-Q p. 70 non-guarantor assets: $26,250M (unsecured & pre-2025 secured) minus $16,656M (2032 1L) = $9,594M.",
+          "source_refs": [
+            "bhc-2l-2022",
+            "bhc-10q-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2022-09-30"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-09-30"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2025-04"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-10-29"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Approaching March/April 2027 24-month Section 6.2 Notice-of-Default repose cutoff"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated on 126NumberCo 2L perimeter as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live debt stack on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-09-30"
+          },
+          "description": "Bausch Health issued its 14.00% Second Lien Secured Notes due 2030 under EX-4.2 with a 2-year § 6.2 default-notice repose clause.",
+          "source_refs": [
+            "bhc-2l-2022"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2025-04"
+          },
+          "description": "Bausch redesignated 126NumberCo and closed $6.0B of 10.00% 2032 1L Notes and a $3.5B Credit Agreement backed by 126NumberCo.",
+          "source_refs": [
+            "bhc-10q-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-29"
+          },
+          "description": "Q3 2026 Form 10-Q (p. 70) reported dual non-guarantor asset perimeters ($26,250M vs. $16,656M) establishing the $9,594M 126NumberCo guarantee split.",
+          "source_refs": [
+            "bhc-10q-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "14.00% Second Lien Secured Noteholders due 2030 ($352M principal) and $2.86B Senior Unsecured Noteholders",
+      "moving_party": "Issuer (Bausch Health) and $9.50B 2025 First-Lien Creditors taking exclusive guarantees at 126NumberCo",
+      "protection_summary": "Expected second-lien / guarantor parity behind 1L debt across Restricted Subsidiaries and default-enforcement remedies.",
+      "protection_basis": "2022 14.00% 2L Indenture EX-4.2 (§§ 1.1, 4.8, 6.2) and Q3 2026 Form 10-Q (p. 70).",
+      "holder_exposure": "126NumberCo sits as a Restricted Non-Guarantor as to the 2030 2L Notes while guaranteeing $9.50B of 2025 1L debt directly against ~87% of Bausch + Lomb equity, and any Notice of Default time-bars permanently 24 months after public disclosure under Section 6.2.",
+      "mover_optionality": "Places $9.50B of 2025 senior debt structurally ahead of 2030 2L Notes at the B+L holding company without tripping 2L collateral sharing, insulated after 24 months by anti-Windstream repose.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed by Bausch Health and its April 2025 $9.50B 1L bank and bond syndicate.",
+        "source_refs": [
+          "bhc-2l-2022",
+          "bhc-10q-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "24-month Section 6.2 Notice-of-Default repose clock runs from March/April 2025 disclosure to March/April 2027.",
+        "source_refs": [
+          "bhc-2l-2022",
+          "bhc-10q-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Restricted Non-Guarantor lien basket (Permitted Liens 18(b)), Excluded Security (v), impairment carve-out, and § 6.2 2-year bar.",
+        "source_refs": [
+          "bhc-2l-2022",
+          "bhc-10q-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed across 2025 8-K/10-Q filings; non-guarantor asset delta ($9,594M) appears in Q3 2026 Form 10-Q MD&A p. 70.",
+        "source_refs": [
+          "bhc-10q-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once Section 6.2's two-year repose window closes in March/April 2027, default notices targeting the 2025 redesignation/priming are contractually barred.",
+        "source_refs": [
+          "bhc-2l-2022"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Structural priority over ~87% of Bausch + Lomb equity ($9.59B asset perimeter) ahead of $352M 2L Notes and $2.86B Unsecureds.",
+        "source_refs": [
+          "bhc-2l-2022",
+          "bhc-10q-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Subtracting two tables on page 70 of Bausch Health's Q3 2026 10-Q ($26.25B vs. $16.66B in non-guarantor assets) proves that the holding company owning 87% of Bausch + Lomb guaranteed $9.5 billion of new 2025 first-lien debt while leaving the 2030 second-lien notes completely unguaranteed, with a two-year clock ticking to bar any default challenge."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "bhc-10q-2026",
+      "locator": "Q3 2026 Form 10-Q MD&A p. 70 & EX-4.2 §§ 1.1, 4.8(b)(xiii), 6.2 Summary",
+      "text": "Q3 2026 Form 10-Q (p. 70) reports $26,250M of Non-Guarantor assets for Senior Unsecured and pre-2025 Senior Secured Notes (including the $352M 14.00% 2030 2L Notes) versus $16,656M for the 2032 1L Notes, establishing a $9,594M perimeter wedge at 1261229 B.C. Ltd. ('126NumberCo') backing $9.50B of 2025 1L debt while EX-4.2 § 6.2 bars any Notice of Default more than two years after public disclosure.",
+      "treatment": "summary",
+      "caption": "Reviewed synthesis of Q3 2026 Form 10-Q p. 70 non-guarantor subtraction and 2022 14.00% 2L Indenture EX-4.2."
+    }
+  ],
+  "interpretation": {
+    "position": "Missing a guarantor coattail clause tying 2L guarantees to any Restricted Subsidiary (including foreign/Canadian holdcos) that guarantees future 1L bank or bond debt lets an issuer create a multi-billion-dollar structural-subordination tier inside the Restricted Group itself.",
+    "strongest_counterargument": "Cross-border Canadian tax and corporate rules routinely carve foreign holding companies out of legacy U.S./cross-border note guarantees unless specifically negotiated.",
+    "response": "Once that same Canadian holdco (126NumberCo) steps up to guarantee $9.50B of new 2032 1L Notes and Credit Agreement debt, any tax/impracticability excuse vanishes, proving why 2L indentures require automatic guarantee parity ('if any Restricted Subsidiary guarantees any Senior Indebtedness, it shall simultaneously guarantee the 2L Notes').",
+    "outcome": "untested",
+    "source_refs": [
+      "bhc-2l-2022",
+      "bhc-10q-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York 2L Indenture (Sept. 30, 2022) and SEC Form 10-Q MD&A Guarantor Summarized Financial Information (Oct. 29, 2026).",
+    "reviewed_sources": [
+      {
+        "id": "bhc-2l-2022",
+        "kind": "agreement",
+        "title": "Bausch Health Companies Inc. Form 8-K Exhibit 4.2 (14.00% Second Lien Secured Notes due 2030 Indenture)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000885590, Acc. No. 0001193125-22-257589, EX-4.2",
+        "pin_cite": "§§ 1.1 ('Excluded Security', 'Permitted Liens (18)(b)', 'Consolidated Net Income (6)'), 4.8(b)(xiii), 6.2",
+        "url": "https://www.sec.gov/Archives/edgar/data/885590/000119312522257589/d397743dex42.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Sept. 30, 2022",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "bhc-10q-2026",
+        "kind": "filing",
+        "title": "Bausch Health Companies Inc. Q3 2026 Form 10-Q (ended Sept. 30, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000885590, Acc. No. 0000885590-26-000123",
+        "pin_cite": "Note 10 & MD&A p. 70 (Summarized Non-Guarantor Financial Information)",
+        "url": "https://www.sec.gov/Archives/edgar/data/885590/000088559026000123/bhc-20260930.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Oct. 29, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "GAAP perimeter subtraction compares published Q3 2026 Form 10-Q (p. 70) SEC Regulation S-X Rule 13-01 non-guarantor disclosures."
+    ],
+    "documents_not_reviewed": [
+      "Unfiled April 8, 2025 First Lien Credit Agreement collateral schedules and 1L/2L Intercreditor Agreement."
+    ],
+    "non_claims": [
+      "Whether private negative covenants inside the unfiled 2025 1L Credit Agreement independently restrict a future Section 4.8(b)(xiii) B+L equity spin-out prior to 2032 1L repayment sits outside public filings."
+    ]
+  },
+  "detection_prompt": "Compare Regulation S-X Rule 13-01 Non-Guarantor asset/liability tables across bond series in the latest Form 10-Q to spot Restricted Non-Guarantors guaranteeing new 1L debt without guaranteeing legacy 2L/unsecured notes, and check Section 6.2 for 2-year anti-Windstream default-repose deadlines.",
+  "related_advisories": [
+    "LVE-2026-0025",
+    "LVE-2026-0024",
+    "LVE-2026-0067"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

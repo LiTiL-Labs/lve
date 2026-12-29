@@ -4,6 +4,7 @@ import {
   ACTIVE_LVE_ADVISORIES,
   buildRegistryIndex,
   getAdvisoriesForClass,
+  getDiscoverySource,
   LVC_CLASSES,
   LVE_LICENSE_SCOPE,
   toCatalogJson,
@@ -143,7 +144,9 @@ function buildReadme(): string {
           return `[\`${id}\`](classes/${id}.md)`;
         })
         .join(", ");
-      return `| [\`${adv.id}\`](advisories/${year}/${adv.id}.md) | **${adv.title}** ${adv.historicalTag} | ${areas} | ${classes} | ${adv.severity} | ${adv.statusLabel} |`;
+      const provenanceTag =
+        adv.discoverySource === "litil-discovery" ? " · `Litil Labs Discovery`" : "";
+      return `| [\`${adv.id}\`](advisories/${year}/${adv.id}.md) | **${adv.title}** ${adv.historicalTag}${provenanceTag} | ${areas} | ${classes} | ${adv.severity} | ${adv.statusLabel} |`;
     })
     .join("\n");
 
@@ -316,11 +319,17 @@ function buildAdvisoryMarkdown(adv: (typeof ACTIVE_LVE_ADVISORIES)[number]): str
     })
     .join("\n");
 
+  const provenanceLabel =
+    getDiscoverySource(adv) === "litil-discovery"
+      ? "**Litil Labs Discovery** (first-party primary-record finding)"
+      : "Public precedent";
+
   return `# ${adv.id}: ${brief.plainTitle}
 
 | Field | Value |
 | :--- | :--- |
 | **ID** | \`${adv.id}\` ${adv.historicalTag} |
+| **Provenance** | ${provenanceLabel} |
 | **Practice area** | ${areas} |
 | **Governing law** | ${deDashProse(adv.governingLaw)} |
 | **Severity** | **${brief.severity}**: ${deDashProse(brief.severityReason)} |

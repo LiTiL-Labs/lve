@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0135",
+  "revision": 1,
+  "pin": "LVE-2026-0135@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0135",
+  "json_url": "https://lve.litil.ai/LVE-2026-0135.json",
+  "legacy_aliases": [],
+  "title": "California's AB 130 Remainder-Parcel Vacancy Bypass, Adjacent 10-Lot Stacking & Ministerial Stall Damages",
+  "historical_tag": "(Cal. Gov. Code §§ 66499.41(a)(1)(B) & 815.6 / HCD & Shi, 2025 to 2026)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1010@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "California",
+  "affected_instrument": "Cal. Gov. Code §§ 66499.41(a)(1)(B) (as amended by AB 130, Stats. 2025, ch. 22) & 815.6; HCD Technical Assistance Letters to San Diego (Oct. 7, 2025) & Los Angeles (Nov. 17, 2025); Shi v. City of Palos Verdes Estates, Case No. B350195 (Cal. Ct. App. Oct. 23, 2026)",
+  "proposition": "Under AB 130's 2025 amendment to California Government Code § 66499.41(a)(1)(B) (confirmed by HCD's October 7 and November 17, 2025 enforcement letters), a builder on a single-family lot with an existing house can satisfy SB 1123's 'vacant lot' mandate WITHOUT demolishing the house by carving the existing home onto a Subdivision Map Act 'remainder parcel' (which does not count toward the 10-unit ministerial cap) and can file separate adjacent 10-unit applications without aggregation, while the California Court of Appeal's published October 23, 2026 decision in Shi v. City of Palos Verdes Estates opened municipal monetary-damages liability under Gov. Code § 815.6 when cities stall mandatory 60-day ministerial housing permits.",
+  "mechanics": [
+    "SB 1123 extended SB 684's 60-day, zero-hearing ministerial subdivision mandate to single-family-zoned lots only if the lot is 'vacant,' which cities initially treated as disqualifying any large single-family parcel containing an existing home unless demolished (which itself risked tenant/housing-stock bars).",
+    "Under AB 130 (Stats. 2025, ch. 22, § 66499.41(a)(1)(B)) and HCD's Oct. 7, 2025 Technical Assistance Letter to San Diego, designating the existing house on a 'remainder parcel' satisfies SB 1123 vacancy for the subdivided portion while excluding the existing house from the 10-new-parcel ceiling; HCD's Nov. 17, 2025 letter to Los Angeles further confirmed that ADUs do not count toward minimum density and the same developer may submit separate 10-unit ministerial maps on adjacent parcels without aggregation.",
+    "Adding financial teeth against local desk slow-walking, on October 23, 2026 the Second District Court of Appeal held in a published opinion (Shi v. City of Palos Verdes Estates, Case No. B350195) that stalling a mandatory 60-day ministerial housing permit states a claim for municipal monetary damages under Government Claims Act § 815.6 (mandatory statutory duty), moving beyond traditional writ-only remedies."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "ca-ab130-shi-leverage",
+        "mode": "municipal",
+        "class_pin": "LVC-1010@1",
+        "scenario_title": "Remainder-parcel vacancy split + 60-day ministerial clock backed by § 815.6 damages",
+        "premise": "Applicant files a 10-lot ministerial SB 1123 map on an occupied large single-family parcel by placing the existing home on a remainder parcel, while city counter checklist demands discretionary commission review.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "hcd-sd-2025",
+          "hcd-la-2025",
+          "shi-opinion-2026"
+        ],
+        "record_outcome": "Confirmed by HCD letters HAU-2350 (Oct. 7, 2025) and HAU-2061 (Nov. 17, 2025) alongside published appellate ruling in Shi (Oct. 23, 2026).",
+        "steps": [
+          {
+            "id": "remainder-split",
+            "actor": "Infill Applicant",
+            "clause_gate": "Gov. Code § 66499.41(a)(1)(B) (AB 130)",
+            "move": "Designates existing house on a remainder parcel and proposes 10 new ministerial starter-home lots on the vacant remainder of the site (plus adjacent parcel map).",
+            "effect": "Satisfies SB 1123 vacancy without demolition and excludes the existing home from the 10-parcel cap.",
+            "source_refs": [
+              "hcd-sd-2025",
+              "hcd-la-2025"
+            ]
+          },
+          {
+            "id": "counter-stall",
+            "actor": "Unpatched Municipal Counter",
+            "clause_gate": "Legacy Subdivision Hearing Checklist",
+            "move": "Rejects occupied lot or routes tentative map toward discretionary Planning Commission hearing past Day 60.",
+            "effect": "Violates § 66499.41(a) & (c) mandatory ministerial 60-day duty.",
+            "source_refs": [
+              "hcd-sd-2025",
+              "shi-opinion-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Adding a bare code cross-reference alone fails when public intake checklists still reject occupied remainder-parcel splits or charge hearing deposits.",
+                "L2": "Updating counter checklists without an automated 60-day completeness/decision shot-clock tracker still risks Day-61 deemed approval and § 815.6 delay claims."
+              },
+              "how_stopped": "L3 aligns municipal subdivision code, AB 130 remainder-parcel intake forms, and automated 60-day ministerial clock tracking."
+            }
+          },
+          {
+            "id": "deemed-plus-damages",
+            "actor": "State Law & Reviewing Court",
+            "clause_gate": "Gov. Code §§ 66499.41(c) & 815.6 (Shi)",
+            "move": "Map is deemed approved on Day 61 by operation of law while unlawful ministerial stall exposes city to § 815.6 damages claims.",
+            "effect": "Converts municipal code lag into dual writ-and-damages exposure.",
+            "source_refs": [
+              "hcd-sd-2025",
+              "shi-opinion-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Municipal exposure & applicant entitlement speed on occupied SF infill sites",
+          "before_label": "Pre-AB 130 / Writ-Only View",
+          "after_label": "AB 130 + HCD + Shi (§ 815.6)",
+          "closed_label": "Under L3 Aligned Ministerial Track",
+          "rows": [
+            {
+              "label": "City protection against deemed approval & stall damages",
+              "before_text": "Occupied lots excluded; writ-only delay risk",
+              "after_text": "Day-61 deemed approval + § 815.6 damages exposure",
+              "closed_text": "Lawful 60-day objective ministerial decision",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 20,
+              "closed_weight": 95
+            },
+            {
+              "label": "Applicant infill subdivision & anti-stall leverage",
+              "before_text": "Blocked by existing house & slow writ suits",
+              "after_text": "10 lots + remainder house + adjacent stack + § 815.6",
+              "closed_text": "Predictable 60-day hearing-free approval",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 90,
+              "closed_weight": 85
+            }
+          ],
+          "footnote": "Shi (Case No. B350195, Oct. 23, 2026) reversed demurrer dismissal under Gov. Code §§ 815.6 & 66317.",
+          "source_refs": [
+            "hcd-sd-2025",
+            "hcd-la-2025",
+            "shi-opinion-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-06-30"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-06-30"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2025-10-07"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-10-07"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2026-10-23"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2026-10-23"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active statewide California statutory housing entitlement & damages framework"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-06-30"
+          },
+          "description": "AB 130 (Stats. 2025, ch. 22) amended Gov. Code § 66499.41(a)(1)(B) codifying remainder-parcel treatment on single-family lots.",
+          "source_refs": [
+            "hcd-sd-2025"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-10-07"
+          },
+          "description": "HCD issued formal Technical Assistance Letters to San Diego (Oct. 7, 2025, remainder parcel) and Los Angeles (Nov. 17, 2025, adjacent 10-unit stacking).",
+          "source_refs": [
+            "hcd-sd-2025",
+            "hcd-la-2025"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-23"
+          },
+          "description": "California Court of Appeal published Shi v. City of Palos Verdes Estates (B350195), reversing demurrer dismissal on Gov. Code § 815.6 damages for stalling a 60-day ministerial ADU permit.",
+          "source_refs": [
+            "shi-opinion-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Infill housing applicants entitled to 60-day ministerial map approval (or municipalities expecting 'vacant lot' rules and sovereign writ-only immunity to block subdivisions)",
+      "moving_party": "Infill developers pairing AB 130 remainder parcels + adjacent 10-lot maps with Gov. Code § 815.6 stall-damages notices",
+      "protection_summary": "Municipal single-family 'vacant-only' intake screens, 10-unit project caps, and traditional immunity from money damages on permitting delays.",
+      "protection_basis": "Cal. Gov. Code §§ 66499.41(a)(1)(B), 66317, and 815.6; Shi v. City of Palos Verdes Estates (2026).",
+      "holder_exposure": "Cities enforcing outdated counter checklists that reject occupied single-family lots, aggregate adjacent 10-lot filings, or stall past 60 days face both automatic deemed approval AND potential Gov. Code § 815.6 monetary damages claims.",
+      "mover_optionality": "Carves existing single-family homes onto excluded remainder parcels to unlock 10 new ministerial homes per lot, stacks adjacent 10-lot maps, and cites Shi / § 815.6 against 60-day clock stalls.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Applicant configures tentative parcel/tract map boundaries at initial completeness submittal.",
+        "source_refs": [
+          "hcd-sd-2025",
+          "hcd-la-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Parcel must meet § 66499.41 acreage, urban-infill, non-hazard, and objective zoning/lot-size rules.",
+        "source_refs": [
+          "hcd-sd-2025",
+          "hcd-la-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Codified in Gov. Code § 66499.41(a)(1)(B) (AB 130) and Gov. Code § 815.6 mandatory-duty tort liability construed in Shi.",
+        "source_refs": [
+          "hcd-sd-2025",
+          "hcd-la-2025",
+          "shi-opinion-2026"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Triggered via ministerial subdivision map filing and Government Claims Act notice if stalled past Day 60.",
+        "source_refs": [
+          "hcd-sd-2025",
+          "shi-opinion-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Day-61 statutory deemed approval and accrued carrying-cost delay periods cannot be retroactively erased by later discretionary hearings.",
+        "source_refs": [
+          "hcd-sd-2025",
+          "shi-opinion-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Local discretionary hearing gates, 'occupied lot' rejections, anti-stacking denials, and zero-damages stall immunity.",
+        "source_refs": [
+          "hcd-sd-2025",
+          "hcd-la-2025",
+          "shi-opinion-2026"
+        ]
+      },
+      "extent": "limited",
+      "lawyer_sentence": "AB 130 and state HCD rulings let builders turn an occupied single-family lot into a 'vacant' SB 1123 site by drawing the existing house onto a 'remainder parcel' that doesn't count toward the 10-unit limit (and stack adjacent 10-unit maps side by side), while a published October 2026 appellate ruling opened cities to money damages for stalling mandatory 60-day ministerial housing permits."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "hcd-sd-2025",
+      "locator": "HCD San Diego Letter (Gov. Code § 66499.41(a)(1)(B)) & Shi (B350195) Summary",
+      "text": "Under AB 130 (Gov. Code § 66499.41(a)(1)(B)), designating an existing single-family residence as a remainder parcel satisfies SB 1123's vacancy requirement without counting toward the 10-parcel maximum; separate 10-unit applications on adjacent parcels by the same developer are permitted without aggregation (HAU-2061); and stalling a mandatory 60-day ministerial housing permit states a pleading-stage Gov. Code § 815.6 damages claim (Shi, Case No. B350195).",
+      "treatment": "summary",
+      "caption": "Reviewed synthesis of HCD Technical Assistance Letters HAU-2350 & HAU-2061 and Shi v. City of Palos Verdes Estates (Oct. 23, 2026)."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining AB 130's remainder-parcel carve-out with non-aggregated adjacent 10-unit maps and Shi's § 815.6 mandatory-duty damages exposure flips municipal code lag from a developer headache into active financial liability for non-compliant cities.",
+    "strongest_counterargument": "Cities retain Gov. Code § 818.4 licensing/permit immunity defenses where any discretionary judgment remains, and Shi arose under the ADU statute (§ 66317) rather than § 66499.41.",
+    "response": "Both § 66317 and § 66499.41 ('shall ministerially consider, without discretionary review or a hearing ... within 60 days') strip away the exact discretionary element on which § 818.4 immunity depends, making updated ministerial counter tracks urgent municipal risk management.",
+    "outcome": "upheld",
+    "source_refs": [
+      "hcd-sd-2025",
+      "hcd-la-2025",
+      "shi-opinion-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "California Starter Home Revitalization Act (SB 684 / SB 1123 / AB 130) and Cal. Ct. App. 2d Dist. (Oct. 23, 2026).",
+    "reviewed_sources": [
+      {
+        "id": "hcd-sd-2025",
+        "kind": "regulation",
+        "title": "California HCD Technical Assistance Letter to City of San Diego (AB 130 Remainder-Parcel Vacancy Rule)",
+        "publisher": "California Dept. of Housing and Community Development",
+        "citation": "HAU-2350-10072025 (Gov. Code § 66499.41(a)(1)(B))",
+        "pin_cite": "pp. 1-4",
+        "url": "https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/HAU/san-diego-city-ta-hau-2350-10072025.pdf",
+        "retrieved_date": "2026-12-29",
+        "version": "Issued Oct. 7, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hcd-la-2025",
+        "kind": "regulation",
+        "title": "California HCD Technical Assistance Letter to City of Los Angeles (Adjacent 10-Unit Maps & ADU Density)",
+        "publisher": "California Dept. of Housing and Community Development",
+        "citation": "HAU-2061-111725",
+        "pin_cite": "Questions 1-6",
+        "url": "https://www.hcd.ca.gov/sites/default/files/docs/planning-and-community/HAU/los-angeles-hau-2061-ta-111725.pdf",
+        "retrieved_date": "2026-12-29",
+        "version": "Issued Nov. 17, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "shi-opinion-2026",
+        "kind": "opinion",
+        "title": "Shi v. City of Palos Verdes Estates, Case No. B350195 (Cal. Ct. App. 2d Dist., Div. 4, Oct. 23, 2026)",
+        "publisher": "California Courts of Appeal",
+        "citation": "Case No. B350195 (Published Opinion)",
+        "pin_cite": "pp. 1-12 (Gov. Code §§ 815.6 & 66317)",
+        "url": "https://www.courts.ca.gov/opinions/documents/B350195.PDF",
+        "retrieved_date": "2026-12-29",
+        "version": "Published Oct. 23, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Frames Shi strictly at its procedural posture: a pleading-stage demurrer reversal under the 60-day ministerial ADU statute (§ 66317), operating as a statutory mandatory-duty analogy rather than adjudicated § 66499.41 precedent."
+    ],
+    "documents_not_reviewed": [
+      "Post-remand trial-court merits proceedings and discretionary immunity affirmative defenses in Shi."
+    ],
+    "non_claims": [
+      "Does not claim automatic strict liability for every 60-day miss; discretionary/immunities and causation still govern § 815.6 trials, and post-Eaton-Fire urgency bill SB 1090 (Stats. 2026, ch. 1006) pauses SHRA in Altadena ZIPs 91001/91003 through Jan. 1, 2030."
+    ]
+  },
+  "detection_prompt": "Audit municipal SB 684 / SB 1123 ordinances and intake checklists for unlawful bans on AB 130 remainder parcels, anti-stacking bans across adjacent separate parcels, and un-updated >60-day commission routing that exposes the city to both Day-61 deemed approval and Gov. Code § 815.6 mandatory-duty damages.",
+  "related_advisories": [
+    "LVE-2026-0001",
+    "LVE-2026-0002",
+    "LVE-2026-0033"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

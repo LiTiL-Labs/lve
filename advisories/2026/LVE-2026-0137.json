@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0137",
+  "revision": 1,
+  "pin": "LVE-2026-0137@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0137",
+  "json_url": "https://lve.litil.ai/LVE-2026-0137.json",
+  "legacy_aliases": [],
+  "title": "The Anthropic Enterprise 'Covered Models' ZDR Override & False-Positive Blocked-Call Billing",
+  "historical_tag": "(Anthropic Service Specific Terms § F & Credit Terms, 2024 to 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1048@1",
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Credit & Indentures"
+  ],
+  "governing_law": "California",
+  "affected_instrument": "Anthropic Service Specific Terms Preamble & §§ D, F (eff. Aug. 31, 2026) paired with Commercial Terms of Service §§ E, J.2 (eff. June 17, 2025), Supplemental Credit Terms § B (eff. Mar. 4, 2024), and Distillation Defenses Policy Disclosure (Oct. 12, 2026)",
+  "proposition": "In Anthropic's commercial enterprise contract stack, Service Specific Terms Section F ('Covered Models,' effective August 31, 2026) empowers Anthropic to designate models as 'Covered Models' for which prompt and output retention 'supersedes any modified retention commitments (e.g., ZDR)' and carves an explicit 'Subject to Section F.2 below' hole into AWS Bedrock and Google Vertex cloud-instance non-access (§ D), while API billing charges customers' non-refundable, one-year-expiring Usage Credits for pre-response classifier-blocked requests that return zero output despite an acknowledged '<0.1%' benign false-positive rate.",
+  "mechanics": [
+    "Regulated healthcare, legal, financial, and defense enterprises execute Zero Data Retention (ZDR) addenda or deploy via AWS Bedrock / Google Vertex under Service Specific Terms § D's assurance that Anthropic's technology 'does not give Anthropic access to any Customer instance within the applicable Cloud Platforms, including the Inputs or Outputs they contain.'",
+    "However, § D opens with the qualifier 'Subject to Section F.2 below,' and § F ('Covered Models') states that 'Anthropic may designate certain models available through the Services as \"Covered Models\"' for which 'Customer agrees that Anthropic may retain and perform safety reviews on Inputs, Outputs, and other data ... For clarity, this supersedes any modified retention commitments (e.g., ZDR) provided by Anthropic that may otherwise apply,' while the Preamble gives Service Specific Terms precedence over the Commercial Agreement and DPA.",
+    "On the API billing side, Anthropic's October 12, 2026 Distillation Defenses disclosure states that since September 24, 2026, 'our classifiers can (in fewer than 0.1% of cases) misidentify or block benign requests, and we now charge users for those blocked requests' before Claude responds, deducting from prepaid Usage Credits that Supplemental Credit Terms § B makes strictly non-refundable with a hard one-year expiration forfeiture."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "anth-zdr-override-and-billing",
+        "mode": "contract",
+        "class_pin": "LVC-1048@1",
+        "scenario_title": "Unilateral 'Covered Model' designation overrides Enterprise ZDR + zero-output block billing",
+        "premise": "Enterprise with an active ZDR addendum (or Bedrock/Vertex deployment) routes production traffic to a newly designated 'Covered Model' and experiences false-positive classifier blocks.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "anth-sst-2026",
+          "anth-distill-2026",
+          "anth-credits-2024"
+        ],
+        "record_outcome": "Verified verbatim in Service Specific Terms §§ D & F (eff. Aug. 31, 2026) and Distillation Defenses policy (Oct. 12, 2026).",
+        "steps": [
+          {
+            "id": "covered-model-switch",
+            "actor": "Provider / Enterprise Engineer",
+            "clause_gate": "Service Specific Terms Preamble & §§ D, F",
+            "move": "Provider designates frontier model as a 'Covered Model'; customer engineer calls model ID under existing ZDR / Cloud account.",
+            "effect": "Section F automatically 'supersedes any modified retention commitments (e.g., ZDR)' and carves out § D Cloud isolation.",
+            "source_refs": [
+              "anth-sst-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 fails closed on ZDR accounts (blocking Covered Model routing absent affirmative written compliance opt-in) and auto-credits pre-response classifier-blocked API calls."
+            }
+          },
+          {
+            "id": "false-positive-charge",
+            "actor": "Two-Stage Safety Classifier",
+            "clause_gate": "Sept. 24, 2026 Blocked-Request Billing Policy",
+            "move": "Misidentifies (<0.1% rate) and blocks benign complex prompt before Claude generates any response, yet bills full input tokens.",
+            "effect": "Customer pays out of prepaid Usage Credits for zero delivered output.",
+            "source_refs": [
+              "anth-distill-2026"
+            ]
+          },
+          {
+            "id": "credit-lock-arb",
+            "actor": "Supplemental Credit Terms § B & Commercial § J.2",
+            "clause_gate": "1-Year Non-Refundable Credit Expiry & JAMS Class Waiver",
+            "move": "Stranded prepaid Usage Credits remain non-refundable and expire at 12 months while § J.2 bars class litigation.",
+            "effect": "Confines disputes to individual SF JAMS arbitration or California public-injunction claims.",
+            "source_refs": [
+              "anth-credits-2024",
+              "anth-distill-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Enterprise ZDR data-isolation certainty & zero-output API billing fairness",
+          "before_label": "Assumed Hard ZDR + Output-Only Billing",
+          "after_label": "SST § F Override + Blocked-Call Billing",
+          "closed_label": "Under L1 Fail-Closed ZDR + Block Credit",
+          "rows": [
+            {
+              "label": "Enterprise ZDR & Cloud non-access guarantee",
+              "before_text": "100% zero retention across account",
+              "after_text": "Superseded unilaterally on any 'Covered Model'",
+              "closed_text": "Fail-closed ZDR lock absent bilateral opt-in",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 100
+            },
+            {
+              "label": "Provider unilateral retention & anti-probe cost shift",
+              "before_text": "Bound by ZDR; absorbs false-positive blocks",
+              "after_text": "Unilateral ZDR override + bills blocked calls",
+              "closed_text": "Requires explicit customer opt-in + block refund",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Reflects verbatim text of Service Specific Terms §§ D, F (Aug. 31, 2026) and Oct. 12, 2026 Distillation post.",
+          "source_refs": [
+            "anth-sst-2026",
+            "anth-distill-2026",
+            "anth-credits-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-08-31"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-08-31"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-09-24"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-08-31"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "First-party Litil Labs commercial terms audit completed Dec. 20, 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live Service Specific Terms and API billing policy"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-03-04"
+          },
+          "description": "Supplemental Credit Terms took effect making prepaid API Usage Credits non-refundable with 1-year expiration.",
+          "source_refs": [
+            "anth-credits-2024"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-31"
+          },
+          "description": "Service Specific Terms §§ D and F took effect introducing 'Covered Models' supersession over ZDR and Cloud Platform isolation.",
+          "source_refs": [
+            "anth-sst-2026"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-09-24"
+          },
+          "description": "Anthropic began billing API accounts for pre-response classifier-blocked requests (publicly detailed Oct. 12, 2026).",
+          "source_refs": [
+            "anth-distill-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Enterprise ZDR / AWS Bedrock / Google Vertex customers with strict regulated data-non-retention duties and API startups holding prepaid Usage Credits",
+      "moving_party": "AI model provider (Anthropic, PBC) designating 'Covered Models' and billing pre-response classifier blocks",
+      "protection_summary": "Zero Data Retention (ZDR) addenda, Cloud Platform zero-access isolation (§ D), and paying solely for delivered API completions.",
+      "protection_basis": "Commercial Terms § E, Custom ZDR Addenda, Service Specific Terms §§ D & F, and Supplemental Credit Terms.",
+      "holder_exposure": "Routing regulated HIPAA, privileged legal, or sovereign workloads to a newly launched frontier model designated as a 'Covered Model' automatically overrides the customer's ZDR addendum under § F, while API accounts pay for zero-output false-positive safety blocks out of non-refundable expiring credits.",
+      "mover_optionality": "Retains unilateral safety-monitoring data retention across frontier models without renegotiating custom ZDR addenda and shifts anti-distillation probing costs onto API callers.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Section F states 'Anthropic may designate certain models available through the Services as \"Covered Models\"' with precedence over the Agreement and DPA.",
+        "source_refs": [
+          "anth-sst-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Operates upon designation of any model as a Covered Model or any API prompt tripping the two-stage classifier.",
+        "source_refs": [
+          "anth-sst-2026",
+          "anth-distill-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Service Specific Terms Preamble + §§ D & F expressly supersede ZDR commitments and cloud non-access assurances.",
+        "source_refs": [
+          "anth-sst-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Posted via Service Specific Terms updates and Oct. 12, 2026 policy blog rather than bilateral ZDR addendum countersignature.",
+        "source_refs": [
+          "anth-sst-2026",
+          "anth-distill-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once privileged or regulated prompts are retained outside ZDR, downstream client/regulatory privilege or compliance breaches cannot be un-logged; Commercial Terms § J.2 mandates individual JAMS arbitration.",
+        "source_refs": [
+          "anth-sst-2026",
+          "anth-credits-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Zero Data Retention & AWS Bedrock / Google Vertex data isolation guarantees plus prepaid API credit balances.",
+        "source_refs": [
+          "anth-sst-2026",
+          "anth-distill-2026",
+          "anth-credits-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Law firms and enterprises rely on Zero Data Retention addenda and AWS Bedrock or Google Vertex isolation to keep client secrets off vendor servers, yet Section F of Anthropic's August 2026 Service Specific Terms lets Anthropic designate any 'Covered Model' and unilaterally override ZDR and cloud non-access, while billing API users' non-refundable credits even when benign requests are mistakenly blocked with zero output."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "anth-sst-2026",
+      "locator": "Service Specific Terms, Section D & Section F ('Covered Models')",
+      "text": "Subject to Section F.2 below, the technology provided by Anthropic to enable access to the Hosted Services does not give Anthropic access to any Customer instance within the applicable Cloud Platforms, including the Inputs or Outputs they contain. ... Anthropic may designate certain models available through the Services as “Covered Models” ... Customer agrees that Anthropic may retain and perform safety reviews on Inputs, Outputs, and other data regarding Customer’s use of the Covered Models. For clarity, this supersedes any modified retention commitments (e.g., ZDR) provided by Anthropic that may otherwise apply to Customer’s use of the Services.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Subject to Section F.2 below",
+        "Anthropic may designate certain models available through the Services as “Covered Models”",
+        "this supersedes any modified retention commitments (e.g., ZDR) provided by Anthropic"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section F unilaterally supersedes Enterprise Zero Data Retention (ZDR) and carves into Section D's AWS Bedrock / Google Vertex non-access clause."
+    }
+  ],
+  "interpretation": {
+    "position": "In enterprise SaaS procurement, burying an order-of-precedence override inside web-hosted Service Specific Terms ('supersedes any modified retention commitments (e.g., ZDR)') creates a silent compliance breach for regulated customers the moment an engineer switches a model string to a newly released 'Covered Model.'",
+    "strongest_counterargument": "Frontier CBRN and national-security risk mitigation may require classifier logging on the highest-capability models that cannot operate under blind ZDR.",
+    "response": "When a model cannot honor ZDR, the API/Cloud endpoint must fail closed for ZDR-flagged org IDs unless the customer's compliance officer executes an affirmative written opt-in, rather than silently superseding ZDR via web terms.",
+    "outcome": "untested",
+    "source_refs": [
+      "anth-sst-2026",
+      "anth-distill-2026",
+      "anth-credits-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "California commercial SaaS / cloud enterprise contract stack (2024-2026).",
+    "reviewed_sources": [
+      {
+        "id": "anth-sst-2026",
+        "kind": "agreement",
+        "title": "Anthropic Service Specific Terms (Effective Aug. 31, 2026)",
+        "publisher": "Anthropic Legal Center",
+        "citation": "Service Specific Terms (Aug. 31, 2026)",
+        "pin_cite": "Preamble, § D ('Content on Cloud Platforms'), § F ('Covered Models')",
+        "url": "https://www.anthropic.com/legal/service-specific-terms",
+        "retrieved_date": "2026-12-29",
+        "version": "Effective Aug. 31, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "anth-distill-2026",
+        "kind": "regulation",
+        "title": "Anthropic Safeguards Disclosure: Strengthening Our Defenses Against Distillation Attacks (Oct. 12, 2026)",
+        "publisher": "Anthropic",
+        "citation": "Safeguards Post (Oct. 12, 2026)",
+        "pin_cite": "False-positive (<0.1%) blocked-request billing policy since Sept. 24, 2026",
+        "url": "https://www.anthropic.com/news",
+        "retrieved_date": "2026-12-29",
+        "version": "Published Oct. 12, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "anth-credits-2024",
+        "kind": "agreement",
+        "title": "Anthropic Supplemental Credit Terms (Effective Mar. 4, 2024)",
+        "publisher": "Anthropic Legal Center",
+        "citation": "Supplemental Credit Terms (Mar. 4, 2024)",
+        "pin_cite": "§ B (Non-refundable 1-year expiring Usage Credits)",
+        "url": "https://www.anthropic.com/legal/supplemental-credit-terms",
+        "retrieved_date": "2026-12-29",
+        "version": "Effective Mar. 4, 2024",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies to standard online Commercial Terms + Service Specific Terms + ZDR addendum stacks unless an enterprise negotiated a bespoke signed MSA explicitly overriding Service Specific Terms § F."
+    ],
+    "documents_not_reviewed": [
+      "Bespoke Fortune-100 paper MSAs deleting the Service Specific Terms order-of-precedence clause."
+    ],
+    "non_claims": [
+      "Charging for classifier-blocked calls is expressly aimed at deterring industrial model-distillation attacks; the contractual seam arises where benign (<0.1%) false positives have zero credit-refund mechanism and where ZDR buyers assume ZDR covers every model endpoint automatically."
+    ]
+  },
+  "detection_prompt": "In enterprise AI / Cloud agreements, check the order-of-precedence hierarchy between signed ZDR / BAA / DPA addenda and web-linked Service Specific Terms: verify that no unilateral 'Covered Model' or web-terms update can supersede Zero Data Retention or VPC isolation without fail-closed API blocking and bilateral written opt-in.",
+  "related_advisories": [
+    "LVE-2026-0136",
+    "LVE-2026-0091",
+    "LVE-2026-0090"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0114",
+  "revision": 1,
+  "pin": "LVE-2026-0114@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0114",
+  "json_url": "https://lve.litil.ai/LVE-2026-0114.json",
+  "legacy_aliases": [],
+  "title": "The Marblegate Out-of-Court Foreclosure & Empty-Shell Parent-Guarantee Strip",
+  "historical_tag": "(Marblegate v. Education Mgmt., 2d Cir. 2017)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1014@1",
+    "LVC-1017@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York / Federal (Trust Indenture Act § 316(b))",
+  "affected_instrument": "Education Management LLC $217M Senior Unsecured Notes Indenture (backed by Education Management Corp. Parent Guarantee) & $1.305B Senior Secured Credit Agreement (restructured Oct. 2014 to Jan. 2015; adjudicated 846 F.3d 1, 2d Cir. Jan. 17, 2017)",
+  "proposition": "Unable to file Chapter 11 without losing federal Title IV student-aid eligibility, Education Management Corp. (EDMC) and its secured lenders executed a consensual out-of-court strict foreclosure transferring 100% of EDMC's operating assets into a new subsidiary and automatically releasing the parent guarantee on $217 million of TIA-qualified unsecured notes, leaving $14 million holdout Marblegate with a bare legal claim against an assetless shell that a divided Second Circuit held 2-1 did not violate Trust Indenture Act § 316(b).",
+  "mechanics": [
+    "Under the 2011 Indenture, parent Education Management Corp. guaranteed operating subsidiary Education Management LLC's $217 million unsecured notes, subject to an intercreditor/indenture clause automatically releasing the parent guarantee if secured lenders released their own parent guarantee during an enforcement or foreclosure.",
+    "When 90%+ of creditors agreed to a debt-for-equity restructuring but Marblegate Asset Management ($14 million unsecured notes) held out, secured lenders exercised an Article 9 consensual strict foreclosure on all operating assets, conveyed them into a newly formed subsidiary, and released the parent guarantee, stranding non-consenting noteholders at an empty shell.",
+    "Reversing the Southern District of New York (111 F. Supp. 3d 542), the Second Circuit held 2-1 in Marblegate Asset Management, LLC v. Education Management Finance Corp., 846 F.3d 1 (2d Cir. 2017) (Judge Lohier; Judge Straub dissenting), that 15 U.S.C. § 77ppp(b) (TIA § 316(b)) prohibits only non-consensual formal amendments to an indenture's core payment terms, not out-of-court asset foreclosures that destroy practical collectibility."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "marblegate-foreclosure-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1014@1",
+        "scenario_title": "Out-of-court strict foreclosure stripping operating assets and parent guarantee",
+        "premise": "For-profit college issuer cannot file Chapter 11 without losing Title IV federal funding; $14M unsecured bondholder refuses out-of-court debt-for-equity swap.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "marblegate-2dcir-2017",
+          "marblegate-sdny-2015"
+        ],
+        "record_outcome": "Upheld 2-1 by the Second Circuit (846 F.3d 1, Jan. 17, 2017), reversing SDNY.",
+        "steps": [
+          {
+            "id": "strict-foreclosure",
+            "actor": "Secured Lenders & EDMC",
+            "clause_gate": "UCC Art. 9 Strict Foreclosure",
+            "move": "Foreclose consensually on 100% of operating subsidiary assets and transfer them into a newly formed subsidiary.",
+            "effect": "Original issuer (Education Management LLC) becomes an empty corporate shell while formal note text stays untouched.",
+            "source_refs": [
+              "marblegate-2dcir-2017"
+            ]
+          },
+          {
+            "id": "coattail-release",
+            "actor": "Secured Agent / Parent",
+            "clause_gate": "Indenture Coattail Guarantee Release",
+            "move": "Secured lenders release Parent's bank guarantee, triggering automatic release of Parent's guarantee on the $217M notes.",
+            "effect": "Holdout unsecured bondholders lose all recourse to both the operating business and the public parent.",
+            "source_refs": [
+              "marblegate-2dcir-2017"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Relying on TIA § 316(b) core-payment protection fails because formal principal, interest, and maturity text on the empty shell was never amended.",
+                "L2": "Restricting simple-majority guarantee amendments alone fails when automatic coattail release fires mechanically upon a senior-lender release without an indenture amendment."
+              },
+              "how_stopped": "L3 deletes automatic coattail parent-guarantee releases on non-third-party/affiliate foreclosures and entrenches parent-guarantee retention and all-asset successor assumption as unanimous/90%+ sacred rights."
+            }
+          },
+          {
+            "id": "tia-dismissal",
+            "actor": "Second Circuit (2-1 Majority)",
+            "clause_gate": "15 U.S.C. § 77ppp(b) (TIA § 316(b))",
+            "move": "Holds TIA § 316(b) bars only formal amendments to core payment terms, not practical destruction of collectibility.",
+            "effect": "Out-of-court cramdown blueprint validated across the New York bond market.",
+            "source_refs": [
+              "marblegate-2dcir-2017"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Holdout unsecured bondholder recourse ($14M Marblegate stake)",
+          "before_label": "SDNY Broad § 316(b) Rule",
+          "after_label": "2d Cir. Formal-Amendment Rule",
+          "closed_label": "Under L3 Anti-Coattail Sacred Right",
+          "rows": [
+            {
+              "label": "Holdout bondholder practical recovery",
+              "before_text": "Protected against empty-shell asset strip",
+              "after_text": "$0 recovery on empty unguaranteed shell",
+              "closed_text": "Parent guarantee + successor assumption locked",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 95
+            },
+            {
+              "label": "Out-of-court majority cramdown power",
+              "before_text": "Blocked outside Chapter 11",
+              "after_text": "Full asset & guarantee strip upheld 2-1",
+              "closed_text": "Requires 90%+/unanimous bondholder consent",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Marblegate Asset Management, LLC v. Education Management Finance Corp., 846 F.3d 1 (2d Cir. 2017).",
+          "source_refs": [
+            "marblegate-2dcir-2017",
+            "marblegate-sdny-2015"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2011"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2011"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2015-01-05"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2014-10-01"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2014-10-28"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2017-01-17"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains foundational Second Circuit precedent empowering out-of-court LMEs"
+      },
+      "history": [
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2014-10-28"
+          },
+          "description": "Marblegate sued in SDNY to enjoin EDMC's intercompany foreclosure and parent-guarantee release under TIA § 316(b).",
+          "source_refs": [
+            "marblegate-sdny-2015"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-01-05"
+          },
+          "description": "EDMC closed the out-of-court foreclosure exchange while carving out Marblegate pending final TIA judgment.",
+          "source_refs": [
+            "marblegate-2dcir-2017"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-01-17"
+          },
+          "description": "Second Circuit reversed SDNY 2-1 (846 F.3d 1), holding TIA § 316(b) bars only formal amendments to core payment terms.",
+          "source_refs": [
+            "marblegate-2dcir-2017"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Holdout unsecured bondholders ($14M Marblegate position in $217M TIA-qualified notes)",
+      "moving_party": "Distressed issuer (EDMC) and consenting secured lender / ad hoc bondholder supermajority",
+      "protection_summary": "Trust Indenture Act § 316(b) ('right of any holder ... to receive payment of principal and interest ... shall not be impaired or affected without the consent of such holder') and Parent Guarantee.",
+      "protection_basis": "15 U.S.C. § 77ppp(b) and 2011 Senior Notes Indenture.",
+      "holder_exposure": "Because TIA § 316(b) protects only the formal legal text of the note rather than the obligor's assets or coattail guarantees, out-of-court foreclosure strips 100% of practical recovery while leaving an unamended note against an empty shell.",
+      "mover_optionality": "Issuer avoids a fatal Chapter 11 filing (preserving Title IV federal student-aid funding) and crams down unsecured holdouts out of court without formal note-term amendment.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed jointly by the borrower and ~99% consenting secured lenders (alongside 90% of unsecured noteholders) directing the collateral agent foreclosure.",
+        "source_refs": [
+          "marblegate-2dcir-2017"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires a valid secured-debt default/foreclosure trigger and coattail parent-guarantee release clause.",
+        "source_refs": [
+          "marblegate-2dcir-2017"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Indenture expressly linked parent-guarantee release to secured-lender guarantee release, and TIA § 316(b) left non-amendment asset transfers unrestricted.",
+        "source_refs": [
+          "marblegate-2dcir-2017"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in public exchange-offer memoranda soliciting noteholder participation under threat of zero-recovery shell isolation.",
+        "source_refs": [
+          "marblegate-2dcir-2017"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Upheld 2-1 by the Second Circuit, becoming the doctrinal bedrock for modern out-of-court exit-consent and drop-down restructurings.",
+        "source_refs": [
+          "marblegate-2dcir-2017"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "100% of operating-asset recourse and parent guarantee backing non-consenting unsecured notes.",
+        "source_refs": [
+          "marblegate-2dcir-2017"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "EDMC and its senior lenders foreclosed all company assets into a new subsidiary and auto-released the parent guarantee on $217 million of bonds, leaving holdouts with an unamended claim against an empty shell that the Second Circuit ruled 2-1 did not violate the Trust Indenture Act."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "marblegate-2dcir-2017",
+      "locator": "15 U.S.C. § 77ppp(b) & 846 F.3d at 17",
+      "text": "Absent changes to the Indenture's core payment terms, however, Marblegate cannot invoke Section 316(b) to retain an 'absolute and unconditional' right to payment of its notes.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Absent changes to the Indenture's core payment terms",
+        "cannot invoke Section 316(b)"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Second Circuit holding confining TIA § 316(b) strictly to formal textual amendments of core payment terms."
+    }
+  ],
+  "interpretation": {
+    "position": "Confining TIA § 316(b) to formal amendments of stated principal, interest, and maturity dates turned contract-specific sacred rights into the sole line of defense against out-of-court asset strips and exit consents.",
+    "strongest_counterargument": "Reading TIA § 316(b) to bar any distressed foreclosure impairing practical collectibility would grant tiny holdout hedge funds veto power over every out-of-court workout where bankruptcy is value-destructive.",
+    "response": "Because statutory § 316(b) no longer polices practical impairment, bondholders desiring protection against coattail guarantee releases and empty-shell foreclosures must negotiate explicit unanimous or supermajority indenture covenants.",
+    "outcome": "upheld",
+    "source_refs": [
+      "marblegate-2dcir-2017",
+      "marblegate-sdny-2015"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Federal Trust Indenture Act of 1939 § 316(b) (15 U.S.C. § 77ppp(b)) and New York indenture law (2d Cir. 2017).",
+    "reviewed_sources": [
+      {
+        "id": "marblegate-2dcir-2017",
+        "kind": "opinion",
+        "title": "Marblegate Asset Management, LLC v. Education Management Finance Corp., 846 F.3d 1 (2d Cir. 2017)",
+        "publisher": "U.S. Court of Appeals for the Second Circuit",
+        "citation": "846 F.3d 1",
+        "pin_cite": "pp. 3-17 (Lohier, J.); pp. 17-26 (Straub, J., dissenting)",
+        "url": "https://scholar.google.com/scholar_case?case=14318864112904731572",
+        "retrieved_date": "2026-12-29",
+        "version": "Decided Jan. 17, 2017",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "marblegate-sdny-2015",
+        "kind": "opinion",
+        "title": "Marblegate Asset Management, LLC v. Education Management Corp., 111 F. Supp. 3d 542 (S.D.N.Y. 2015)",
+        "publisher": "U.S. District Court for the Southern District of New York",
+        "citation": "111 F. Supp. 3d 542",
+        "pin_cite": "pp. 546-557",
+        "url": "https://scholar.google.com/scholar_case?case=7488585845921671033",
+        "retrieved_date": "2026-12-29",
+        "version": "Decided June 23, 2015",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Reflects controlling Second Circuit construction of 15 U.S.C. § 77ppp(b) (followed by the Delaware Supreme Court on indenture symmetry)."
+    ],
+    "documents_not_reviewed": [
+      "Post-2017 EDMC wind-down liquidating trust distributions."
+    ],
+    "non_claims": [
+      "State fraudulent-conveyance and UCC Article 9 commercial-reasonableness challenges remain distinct from TIA § 316(b) claims where foreclosed value exceeds senior debt."
+    ]
+  },
+  "detection_prompt": "Inspect bond indentures for coattail guarantee-release clauses tied to senior credit-facility releases and verify whether Section 9.02 unanimous sacred rights cover parent/subsidiary guarantee releases and all-asset affiliate foreclosures rather than relying on TIA § 316(b).",
+  "related_advisories": [
+    "LVE-2026-0026",
+    "LVE-2026-0009",
+    "LVE-2026-0125",
+    "LVE-2026-0138"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

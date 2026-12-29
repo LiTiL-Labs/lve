@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0118",
+  "revision": 1,
+  "pin": "LVE-2026-0118@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0118",
+  "json_url": "https://lve.litil.ai/LVE-2026-0118.json",
+  "legacy_aliases": [],
+  "title": "The StubHub Borrower-Conclusive IP Escape & Clause (z) Senior-Lien Cap Expansion",
+  "historical_tag": "(StubHub Holdco, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1045@1",
+    "LVC-1003@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "StubHub Holdco Sub, LLC (StubHub Holdings, Inc.) ~$1.89B Amended Credit Agreement §§ 1.01, 7.06 & 10.01(g)(z) (Form 8-K EX-10.1, filed Oct. 14, 2026)",
+  "proposition": "In StubHub's October 2026 ~$1.89 billion credit agreement, Section 7.06's J.Crew blocker permits moving or exclusively licensing Material Intellectual Property to an Unrestricted Subsidiary whenever non-interference and arm's-length pricing are 'determined by the Borrower, which determination shall be conclusive,' while Section 10.01(g)(z) expressly states that the Serta subordination sacred right does not 'restrict an amendment to increase the maximum permitted amount of Indebtedness that is secured by Liens on all or a portion of the Collateral on a senior basis.'",
+  "mechanics": [
+    "Both the Section 1.01 definition of 'Material Intellectual Property' and the final paragraph of Section 7.06 end with 'as determined by the Borrower, which determination shall be conclusive,' insulating the Borrower's unilateral certificate that an IP transfer or exclusive license to an Unrestricted Subsidiary does not materially interfere with the business from judicial second-guessing, while omitting Non-Guarantor Restricted Subsidiaries altogether.",
+    "Section 10.01(g) adds a post-Serta subordination sacred right, then carves out (1) 50.1% Required-Lender pro-rata offers excluding arrangement, commitment, structuring, and backstop fees with no minimum offer window, (2) 'first out' revolving facilities, and (3) clause (z).",
+    "Clause (z) explicitly allows a 50.1% Required-Lender amendment to 'increase the maximum permitted amount of Indebtedness that is secured by Liens on all or a portion of the Collateral on a senior basis to the Liens securing the Obligations,' allowing a simple majority to expand senior-priming debt capacity without affected-lender consent."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "stub-conclusive-and-clause-z",
+        "mode": "contract",
+        "class_pin": "LVC-1045@1",
+        "scenario_title": "Clause (z) 50.1% senior-lien cap expansion + conclusive Borrower IP certificate",
+        "premise": "Borrower and 50.1% Required Lenders seek to layer priming first-out debt and isolate marketplace IP without affected-lender consent.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "stub-ca-2026"
+        ],
+        "record_outcome": "Verified verbatim in Form 8-K EX-10.1 (filed Oct. 14, 2026); unexercised.",
+        "steps": [
+          {
+            "id": "conclusive-ip-cert",
+            "actor": "Borrower",
+            "clause_gate": "Sections 1.01 & 7.06 ('conclusive' determination)",
+            "move": "Determines 'conclusively' that licensing/investing ticketing IP to an Unrestricted Sub (or Non-Guarantor) is arm's-length and non-interfering.",
+            "effect": "Bypasses the § 7.06 J.Crew blocker on the strength of Borrower's conclusive self-certification.",
+            "source_refs": [
+              "stub-ca-2026"
+            ]
+          },
+          {
+            "id": "clause-z-expansion",
+            "actor": "50.1% Required Lenders",
+            "clause_gate": "Section 10.01(g)(y)-(z)",
+            "move": "Vote 50.1% to amend and expand the maximum permitted amount of senior-lien / first-out Indebtedness under clause (z).",
+            "effect": "Section 10.01(g) subordination sacred right expressly does not restrict senior-cap increase amendments.",
+            "source_refs": [
+              "stub-ca-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Removing 'conclusive' IP qualifiers alone under L1 still leaves Non-Guarantor Restricted Sub drop-downs and § 10.01(g)(z) senior-cap amendments open."
+              },
+              "how_stopped": "L2 extends the IP bar to all Non-Loan-Parties objectively and requires each affected Lender's consent for any amendment expanding senior-lien debt baskets."
+            }
+          },
+          {
+            "id": "fee-skewed-priming",
+            "actor": "Majority Coalition",
+            "clause_gate": "Section 10.01(g) Backstop-Fee Carve-Out",
+            "move": "Funds expanded senior-lien debt (or runs a pro-rata offer keeping lucratively priced backstop/structuring fees for the steering group).",
+            "effect": "Minority Term B holders are subordinated or economically diluted.",
+            "source_refs": [
+              "stub-ca-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Integrity of J.Crew & Serta protections (~$1.89B stack)",
+          "before_label": "Headline §§ 7.06 & 10.01(g)",
+          "after_label": "With Conclusive + Clause (z) Tails",
+          "closed_label": "Under L2/L3 Omni-Blocker Rider",
+          "rows": [
+            {
+              "label": "Minority Term B priority & IP collateral lock",
+              "before_text": "IP blocked; subordination needs affected consent",
+              "after_text": "Borrower-conclusive IP out + 50.1% senior-cap hike",
+              "closed_text": "Objective Non-Loan-Party lock + senior-cap vote lock",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 20,
+              "closed_weight": 95
+            },
+            {
+              "label": "Borrower + 50.1% steering-group optionality",
+              "before_text": "Constrained by dual blockers",
+              "after_text": "Unilateral IP cert + majority senior-basket expansion",
+              "closed_text": "Requires affected-lender consent + equal backstop fees",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 85,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Weights reflect verbatim text of StubHub EX-10.1 §§ 1.01, 7.06, and 10.01(g) (filed Oct. 14, 2026).",
+          "source_refs": [
+            "stub-ca-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-10-14"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-10-14"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Unexercised live 2026 SEC credit filing discovery"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-10-14"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live credit agreement on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-14"
+          },
+          "description": "StubHub filed its ~$1.89B amended Credit Agreement ($975M USD Term B, EUR 300M Term B, $565M Revolver) on Form 8-K EX-10.1.",
+          "source_refs": [
+            "stub-ca-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Minority Term Loan B lenders within the ~$1.89B StubHub credit stack",
+      "moving_party": "Borrower and a 50.1% Required-Lender coalition",
+      "protection_summary": "Section 7.06 Material IP blocker and Section 10.01(g) anti-subordination sacred right.",
+      "protection_basis": "Credit Agreement §§ 1.01, 7.06, and 10.01(g) (Form 8-K EX-10.1, Oct. 14, 2026).",
+      "holder_exposure": "Borrower can self-certify 'conclusively' that an IP drop-down does not materially interfere with the business, and 50.1% Required Lenders can use clause (z) to raise senior-lien priming debt caps (or exclude backstop fees in a zero-floor offer) without affected-lender consent.",
+      "mover_optionality": "Retains conclusive unilateral discretion over IP materiality/non-interference and 50.1% majority power to expand senior-lien priming baskets.",
+      "who": {
+        "value": "coalition",
+        "detail": "IP certificate is unilateral by Borrower; clause (z) senior-lien cap expansion requires 50.1% Required Lenders.",
+        "source_refs": [
+          "stub-ca-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Clause (z) senior-cap amendment requires only 50.1% Required-Lender consent; § 7.06 IP exception requires only a conclusive Borrower determination.",
+        "source_refs": [
+          "stub-ca-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Written verbatim into § 7.06 ('which determination shall be conclusive') and § 10.01(g)(z).",
+        "source_refs": [
+          "stub-ca-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "No advance minority-lender notice or minimum offer period is required.",
+        "source_refs": [
+          "stub-ca-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Under Delaware/New York contract doctrine (compare Dieckman v. Regency), 'conclusive' determination clauses sharply curtail judicial review absent bad faith or fraud.",
+        "source_refs": [
+          "stub-ca-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "First-lien priority over StubHub ticketing platform IP and senior collateral across ~$1.89B of debt.",
+        "source_refs": [
+          "stub-ca-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "StubHub's $1.89 billion credit agreement barred moving core IP unless StubHub itself decided 'conclusively' that the move wouldn't interfere with its business, and its Serta clause added a footnote letting a 50.1% lender majority vote to raise the cap on senior priming debt."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "stub-ca-2026",
+      "locator": "Credit Agreement, Section 7.06 & Section 10.01(g)(z)",
+      "text": "Notwithstanding anything in this Agreement to the contrary, neither the Borrower nor any Restricted Subsidiary shall make an investment or exclusive license consisting of Material Intellectual Property in any Unrestricted Subsidiary, unless such transaction (a) would not materially interfere with the business of the Borrower and its Restricted Subsidiaries, taken as a whole, and (b) is made on an arm’s length basis, in each case, as determined by the Borrower, which determination shall be conclusive. ... (it being understood that this clause (g) shall not ... (z) restrict an amendment to increase the maximum permitted amount of Indebtedness that is secured by Liens on all or a portion of the Collateral on a senior basis to the Liens securing the Obligations);",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "as determined by the Borrower, which determination shall be conclusive",
+        "restrict an amendment to increase the maximum permitted amount of Indebtedness that is secured by Liens on all or a portion of the Collateral on a senior basis"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Borrower-conclusive IP carve-out in § 7.06 paired with 50.1% senior-lien cap expansion in § 10.01(g)(z)."
+    }
+  ],
+  "interpretation": {
+    "position": "Carving out amendments that 'increase the maximum permitted amount' of senior-lien debt from the subordination sacred right (§ 10.01(g)(z)) recreates 50.1% uptier priming capacity through basket expansion rather than direct subordination text.",
+    "strongest_counterargument": "Clause (z) technically requires an existing senior-lien basket anchor in the agreement whose dollar cap is being raised rather than creating a brand-new subordination concept from scratch.",
+    "response": "Because clause (y) right next to it already recognizes asset-based, securitization, and 'first out' revolving facilities, raising a $100M or $565M first-out cap to $1.5B via a 50.1% vote achieves identical economic subordination of excluded Term B lenders.",
+    "outcome": "untested",
+    "source_refs": [
+      "stub-ca-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York-governed ~$1.89B Credit Agreement filed October 14, 2026 on SEC Form 8-K.",
+    "reviewed_sources": [
+      {
+        "id": "stub-ca-2026",
+        "kind": "agreement",
+        "title": "StubHub Holdings, Inc. Form 8-K Exhibit 10.1 (StubHub Holdco Sub, LLC Amended Credit Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001337634, Acc. No. 0001193125-26-421733, EX-10.1",
+        "pin_cite": "§§ 1.01, 7.06, 10.01(g)(w)-(z)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1337634/000119312526421733/d180521dex101.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Oct. 14, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the verbatim interaction between § 10.01(g)'s main subordination bar and subclauses (w)-(z)."
+    ],
+    "documents_not_reviewed": [
+      "Existing First-Out or ABL intercreditor schedules referenced in § 10.01(g)(w)/(y)."
+    ],
+    "non_claims": [
+      "Documents live public covenant architecture; no LME transaction has been proposed by StubHub."
+    ]
+  },
+  "detection_prompt": "Read every parenthetical '(it being understood that...)' at the tail of a Serta sacred right for clause (z) carve-outs permitting 50.1% amendments to increase senior-lien debt caps, and strip 'which determination shall be conclusive' from Material IP definitions and blockers.",
+  "related_advisories": [
+    "LVE-2026-0007",
+    "LVE-2026-0016",
+    "LVE-2026-0116",
+    "LVE-2026-0117"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

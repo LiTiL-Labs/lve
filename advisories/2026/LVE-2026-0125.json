@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0125",
+  "revision": 1,
+  "pin": "LVE-2026-0125@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0125",
+  "json_url": "https://lve.litil.ai/LVE-2026-0125.json",
+  "legacy_aliases": [],
+  "title": "The Carvana ADESA Unrestricted-Sub Silo & $5.5B Exit-Consent Priming Exchange",
+  "historical_tag": "(Carvana, 2022 to 2023)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1001@1",
+    "LVC-1014@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Carvana Co. 5.500% Senior Notes due 2027 & 4.875% Senior Notes due 2029 Indentures §§ 3.2(b)(1) & 9.02 (2021) paired with May 2022 ADESA Unrestricted Subsidiary Designation and July-Sept. 2023 $5.5B Secured Exchange Offer",
+  "proposition": "Carvana housed its $2.2 billion acquired ADESA physical auto-auction real estate inside Unrestricted Subsidiaries outside its $5.7 billion senior unsecured notes perimeter, then leveraged Credit Facility / Permitted Liens baskets (§ 3.2(b)(1)) and 50.1% exit-consent covenant strips to threaten non-participating bondholders with double structural and lien subordination, breaking an unprecedented ~90% Apollo-Pimco-Ares creditor cooperation pact into a $5.5 billion discount secured exchange in July-September 2023.",
+  "mechanics": [
+    "Under Carvana's 2021 Senior Unsecured Notes Indentures, newly acquired ADESA physical auction sites (~$2.2B acquisition) were designated and financed inside Unrestricted Subsidiaries, leaving legacy unsecured bondholders with zero guarantee or negative-pledge claim on Carvana's hardest real-estate collateral.",
+    "After Apollo, Pimco, Ares, and ~90% of bondholders signed a landmark Cooperation Agreement blocking non-pro-rata cherry-picking, Carvana launched a coercive public exchange offering 1L/secured priority on Carvana AND ADESA collateral plus >50% exit consents stripping protective covenants from any unexchanged stub notes, backed by Section 3.2(b)(1) Credit Facility debt/lien capacity that bypassed fixed-charge coverage barriers.",
+    "Faced with remaining unsecured behind priming liens on both Restricted Group assets and the ADESA Unrestricted-Sub real estate while controlling family holders retained voting control, the 90% creditor co-op negotiated a July-September 2023 global exchange cutting ~$1.3B+ of principal and converting ~$5.5B of unsecured bonds into PIK-toggle first-lien notes."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cvna-adesa-priming",
+        "mode": "contract",
+        "class_pin": "LVC-1001@1",
+        "scenario_title": "Unrestricted-Sub real-estate silo + Credit Facility priming basket forces $5.5B discount exchange",
+        "premise": "90% of unsecured bondholders sign a Co-Op blocking selective side deals; issuer holds $2.2B ADESA real estate in Unrestricted Subsidiaries.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "cvna-ind-2021",
+          "cvna-exch-2023"
+        ],
+        "record_outcome": "Closed Sept. 1, 2023 (>96% tender participation; ~$1.3B+ principal reduction into $5.5B secured PIK-toggle notes).",
+        "steps": [
+          {
+            "id": "adesa-unsub-silo",
+            "actor": "Issuer (Carvana)",
+            "clause_gate": "Unrestricted Subsidiary Designation",
+            "move": "Parks $2.2B ADESA physical auto-auction real estate inside Unrestricted Subsidiaries outside the $5.7B unsecured notes group.",
+            "effect": "Unsecured bondholders hold zero guarantee or negative-pledge claim over Carvana's core hard real estate.",
+            "source_refs": [
+              "cvna-ind-2021",
+              "cvna-exch-2023"
+            ]
+          },
+          {
+            "id": "priming-carrot-stick",
+            "actor": "Issuer",
+            "clause_gate": "Indenture §§ 3.2(b)(1), 5.7 & 9.02",
+            "move": "Offers ADESA + Restricted-Group 1L liens in a discount exchange while threatening holdouts with priming Credit Facility liens + >50% covenant strips.",
+            "effect": "Breaks standoff with the 90% Apollo/Pimco/Ares Co-Op despite unified creditor front.",
+            "source_refs": [
+              "cvna-ind-2021",
+              "cvna-exch-2023"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Blocking direct IP drop-downs to Unrestricted Subsidiaries under L1 misses newly acquired physical real-estate subsidiaries and § 3.2(b)(1) secured priming.",
+                "L2": "Extending asset-transfer bars to Non-Guarantors under L2 can still be stripped by a 50.1% exit consent unless sacred-right voting thresholds apply."
+              },
+              "how_stopped": "L3 caps all Non-Guarantor/Unrestricted asset silos, requires equal-and-ratable lien sharing above tight working-capital ABL limits, and locks negative-pledge and guarantee covenants at 75%-90%+ consent."
+            }
+          },
+          {
+            "id": "coop-discount-close",
+            "actor": "96%+ Tendering Bondholders",
+            "clause_gate": "Sept. 2023 Exchange & Exit Consents",
+            "move": "Swap ~$5.5B unsecured bonds at a >$1.3B haircut into new 1L PIK-toggle notes; remaining stub notes stripped.",
+            "effect": "Issuer captures >$1.3B debt forgiveness out of court while Co-Op preserves equal pro-rata rank among participants.",
+            "source_refs": [
+              "cvna-exch-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Unsecured bondholder par claim & priority ($5.7B stack)",
+          "before_label": "Pre-Exchange Par Unsecureds",
+          "after_label": "Sept. 2023 Priming Exchange",
+          "closed_label": "Under L3 Silo + Lien Cap Lock",
+          "rows": [
+            {
+              "label": "Holdout stub unsecured bond protection",
+              "before_text": "Pari unsecured claim with intact covenants",
+              "after_text": "Primed by $5.5B 1L notes + covenants stripped",
+              "closed_text": "ADESA inside guarantor group + 75%+ negative-pledge lock",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 15,
+              "closed_weight": 90
+            },
+            {
+              "label": "Issuer out-of-court deleveraging capture",
+              "before_text": "Blocked by 90% Co-Op without priming levers",
+              "after_text": ">$1.3B principal cut + PIK interest relief",
+              "closed_text": "Must negotiate par or consensual amendment at 75%+",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 85,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Reflects Carvana's July-September 2023 exchange across 2025-2030 unsecured note tranches.",
+          "source_refs": [
+            "cvna-ind-2021",
+            "cvna-exch-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2021-08-16"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2021-08-16"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2023-07-19"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2022-05-09"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Resolved commercially via negotiated Co-Op exchange in July-Sept. 2023 without trial"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Settled commercially via >96% participation exchange"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2023-09-01"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-08-16"
+          },
+          "description": "Carvana issued its 4.875% Senior Notes due 2029 (following 5.500% 2027 Notes) with broad Credit Facility lien baskets and Unrestricted Sub permissions.",
+          "source_refs": [
+            "cvna-ind-2021"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-05-09"
+          },
+          "description": "Carvana closed the $2.2B ADESA acquisition housing ADESA U.S. real estate inside Unrestricted Subsidiaries.",
+          "source_refs": [
+            "cvna-exch-2023"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-07-19"
+          },
+          "description": "Carvana and the Apollo/Pimco/Ares 90% Co-Op reached a $5.5B priming secured PIK-toggle exchange slashing >$1.3B of debt (closed Sept. 1, 2023).",
+          "source_refs": [
+            "cvna-exch-2023"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Senior unsecured noteholders ($5.7B across 2025-2030 series) even when organized into a ~90% creditor co-op",
+      "moving_party": "Controlled issuer (Carvana / Garcia family) deploying Unrestricted-Sub real estate + priming secured exchange",
+      "protection_summary": "Fixed-charge debt incurrence test (§ 3.2(a)), negative pledge, and 90% creditor cooperation agreement.",
+      "protection_basis": "2021 Senior Notes Indentures (EX-4.1) and 2023 Exchange Indentures.",
+      "holder_exposure": "Even a 90% creditor co-op faces severe discount pressure when the issuer holds $2B+ of real estate inside Unrestricted Subsidiaries and large ratio-exempt Credit Facility / Permitted Lien priming baskets inside the Restricted Group.",
+      "mover_optionality": "Uses isolated Unrestricted-Sub real estate as 'carrot' collateral and Restricted-Group lien priming + 50.1% exit-consent strips as 'stick' to capture >$1.3B of principal reduction and multi-year PIK interest relief without Chapter 11.",
+      "who": {
+        "value": "unilateral",
+        "detail": "ADESA Unrestricted-Sub designation and initial priming exchange launch required zero prior bondholder consent.",
+        "source_refs": [
+          "cvna-ind-2021",
+          "cvna-exch-2023"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Relied on Section 3.2(b)(1) Credit Facility debt/lien baskets and Unrestricted-Subsidiary investment capacity.",
+        "source_refs": [
+          "cvna-ind-2021"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express Credit Facility / Permitted Lien priming baskets plus Unrestricted-Sub acquisition permissions and 50.1% § 9.02 exit consents.",
+        "source_refs": [
+          "cvna-ind-2021",
+          "cvna-exch-2023"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed via SEC Form 8-K filings in May 2022 and July-September 2023.",
+        "source_refs": [
+          "cvna-exch-2023"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Over 96% of unsecured notes tendered into the September 1, 2023 priming secured PIK exchange, stripping remaining stub covenants.",
+        "source_refs": [
+          "cvna-exch-2023"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": ">$1.3B principal haircut + conversion to PIK interest across $5.5B of unsecured bonds; non-tendering stubs stripped and primed.",
+        "source_refs": [
+          "cvna-exch-2023"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Even though 90% of Carvana's bondholders signed a pact refusing to cut side deals, Carvana parked $2.2 billion of ADESA real estate in unrestricted subsidiaries and used ratio-exempt secured debt baskets to extract over $1.3 billion in principal forgiveness and years of PIK interest."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cvna-exch-2023",
+      "locator": "Carvana Notes Indenture, Section 5.7 & Exhibit A Paragraph 7",
+      "text": "The Issuer may, at any time and from time to time, purchase Notes in privately negotiated or open market transactions, by tender offer or otherwise (including pursuant to swaps or other derivatives).",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "purchase Notes in privately negotiated or open market transactions, by tender offer or otherwise"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Broad open-ended note repurchase and exchange authorization ('or otherwise') paired with Unrestricted-Sub collateral silos."
+    }
+  ],
+  "interpretation": {
+    "position": "Carvana proved both the power and the limit of creditor cooperation agreements: a 90% co-op stops majority-vs-minority bondholder backstabbing, yet cannot stop an issuer from capturing deep principal haircuts if the underlying indenture left Unrestricted-Sub acquisition silos and ratio-exempt secured debt baskets wide open.",
+    "strongest_counterargument": "Compared to Serta or Incora holdouts who were wiped out while insiders took par, Carvana's Co-Op forced an all-holder pro-rata secured deal whose PIK notes subsequently rallied above par as Carvana's equity recovered.",
+    "response": "Ex-post equity recovery saved the PIK notes, yet non-tendering holdout stubs were stripped of covenants and primed behind $5.5B of new liens, demonstrating that ex-ante indenture caps on Unrestricted-Sub asset acquisitions and priming Credit Facility baskets remain essential.",
+    "outcome": "mixed",
+    "source_refs": [
+      "cvna-ind-2021",
+      "cvna-exch-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York high-yield Senior Notes Indentures (2021-2023) on SEC EDGAR.",
+    "reviewed_sources": [
+      {
+        "id": "cvna-ind-2021",
+        "kind": "agreement",
+        "title": "Carvana Co. Form 8-K Exhibit 4.1 (4.875% Senior Notes due 2029 Indenture, Aug. 16, 2021)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001690820, Acc. No. 0001193125-21-247745, EX-4.1",
+        "pin_cite": "§§ 3.2(a), 3.2(b)(1), Permitted Liens, § 9.02",
+        "url": "https://www.sec.gov/Archives/edgar/data/1690820/000119312521247745/d216606dex41.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Aug. 16, 2021",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cvna-exch-2023",
+        "kind": "agreement",
+        "title": "Carvana Co. Form 8-K Senior Secured Notes Indenture (Sept. 1, 2023 Exchange)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001690820, Sept. 2023 Form 8-K EX-4",
+        "pin_cite": "§§ 3.2(b)(2)(z), 5.7 & Ex. A ¶ 7",
+        "url": "https://www.sec.gov/edgar/browse/?CIK=0001690820",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Sept. 1, 2023",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Reflects both the pre-exchange 2021 unsecured indenture architecture and the negotiated September 2023 Co-Op exchange indenture."
+    ],
+    "documents_not_reviewed": [
+      "Private Apollo-Pimco-Ares Cooperation Agreement text."
+    ],
+    "non_claims": [
+      "The 90% Co-Op prevented non-pro-rata intra-bondholder cannibalization (securing pro-rata access and collateral for all co-op members) while still conceding >$1.3B of principal discount to the issuer."
+    ]
+  },
+  "detection_prompt": "In unsecured high-yield indentures, measure the exact dollar/EBITDA ceiling of the ratio-exempt Section 3.2(b)(1) Credit Facility + Permitted Liens priming basket, check whether newly acquired operating/real-estate subsidiaries can be parked directly in Unrestricted Subsidiaries at closing, and check whether 50.1% exit consents can strip negative-pledge covenants.",
+  "related_advisories": [
+    "LVE-2026-0040",
+    "LVE-2026-0039",
+    "LVE-2026-0114",
+    "LVE-2026-0138"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

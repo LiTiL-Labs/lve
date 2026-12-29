@@ -1,0 +1,281 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0113",
+  "revision": 1,
+  "pin": "LVE-2026-0113@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0113",
+  "json_url": "https://lve.litil.ai/LVE-2026-0113.json",
+  "legacy_aliases": [],
+  "title": "The Boston Scientific / Penumbra Regulatory Break-Fee Early-Exit Zero-Out",
+  "historical_tag": "(Boston Scientific / Penumbra, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1020@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Boston Scientific Corp. / Penumbra, Inc. Agreement and Plan of Merger §§ 8.01(b), (c), (h) & 8.03(b)(iv) (EX-2.1, Form 8-K Acc. No. 0000947871-26-000037, 2026)",
+  "proposition": "In the 2026 Boston Scientific / Penumbra Merger Agreement, Section 8.03(b)(iv) conditioned payment of the regulatory Parent Termination Fee strictly on termination pursuant to Section 8.01(b) (Outside Date) or Section 8.01(c) (final non-appealable antitrust injunction), meaning that if Penumbra terminated early under Section 8.01(h) after an uncured 30-day breach of Parent's antitrust-efforts covenants before the January 14, 2027 Outside Date or a final injunction matured, the contractually triggered reverse termination fee dropped to $0.",
+  "mechanics": [
+    "Section 8.01(h) empowers the Company to terminate if Parent breaches its covenants (including regulatory efforts covenants) and fails to cure within 30 calendar days after written notice.",
+    "Section 8.03(b)(iv), however, triggers the regulatory Parent Termination Fee solely upon termination 'pursuant to Section 8.01(b) or Section 8.01(c)' (arrival of the Outside Date or a final permanent antitrust Order), without cross-referencing a Company termination under Section 8.01(h) for Parent's regulatory-covenant breach (unless a Section 8.01(b) or (c) termination right already independently exists at that moment).",
+    "Consequently, a target board that terminates promptly upon an uncured mid-review regulatory-efforts breach under Section 8.01(h) rather than waiting up to a year for the Outside Date forfeits the liquidated reverse break fee and must prove contested willful-breach causation in court."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "bsx-early-exit-zero",
+        "mode": "contract",
+        "class_pin": "LVC-1020@1",
+        "scenario_title": "Early § 8.01(h) regulatory-breach exit zeroes out liquidated reverse break fee",
+        "premise": "Eight months before the Jan. 14, 2027 Outside Date, Parent breaches an antitrust-efforts covenant and fails to cure within 30 days.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "bsx-pen-2026"
+        ],
+        "record_outcome": "Verified directly against verbatim 2026 Form 8-K Exhibit 2.1 Sections 8.01(b), (c), (h), and 8.03(b)(iv).",
+        "steps": [
+          {
+            "id": "uncured-breach",
+            "actor": "Acquirer",
+            "clause_gate": "Merger Agmt § 8.01(h)",
+            "move": "Fails to cure an antitrust-efforts covenant breach within 30 calendar days of written notice prior to Outside Date.",
+            "effect": "Target's § 8.01(h) termination right matures immediately while §§ 8.01(b) and (c) have not yet matured.",
+            "source_refs": [
+              "bsx-pen-2026"
+            ]
+          },
+          {
+            "id": "early-notice",
+            "actor": "Target Board",
+            "clause_gate": "Merger Agmt § 8.03(b)(iv)",
+            "move": "Delivers § 8.01(h) termination notice to halt pre-closing customer and employee attrition.",
+            "effect": "Because § 8.03(b)(iv) lists only §§ 8.01(b) and 8.01(c), liquidated Parent Termination Fee = $0.",
+            "source_refs": [
+              "bsx-pen-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Clarifying willful-breach survival alone still forces multi-year causation litigation with $0 immediate liquidated reverse fee."
+              },
+              "how_stopped": "L2 triggers the regulatory Parent Termination Fee as an immediate floor upon a Company termination under § 8.01(h) for an uncured regulatory-covenant breach, without waiving excess willful-breach damages."
+            }
+          },
+          {
+            "id": "litigation-burden",
+            "actor": "Target",
+            "clause_gate": "Willful-Breach Litigation Track",
+            "move": "Must prove in Chancery that clearance would have succeeded absent the breach instead of collecting the liquidated fee.",
+            "effect": "Loses automatic wire-within-2-business-days break-fee leverage.",
+            "source_refs": [
+              "bsx-pen-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Immediate liquidated reverse termination fee upon early § 8.01(h) exit",
+          "before_label": "Wait to Jan. 2027 Outside Date",
+          "after_label": "Early § 8.01(h) Exit",
+          "closed_label": "Under L2 Cross-Trigger Rider",
+          "rows": [
+            {
+              "label": "Target immediate liquidated fee entitlement",
+              "before_text": "100% Parent Termination Fee",
+              "after_text": "$0 liquidated fee (must litigate willful breach)",
+              "closed_text": "100% liquidated fee floor + excess damages right",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 100
+            },
+            {
+              "label": "Buyer holdout leverage during regulatory stall",
+              "before_text": "Owes fee at Outside Date",
+              "after_text": "Target trapped until Jan. 2027 or exits for $0 fee",
+              "closed_text": "Uncured regulatory breach triggers immediate fee floor",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 85,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Cross-reference structure mirrors the termination-section race litigated in Anthem / Cigna (LVE-2026-0048).",
+          "source_refs": [
+            "bsx-pen-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2026"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2026"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live 2026 SEC filing primary-source audit discovery"
+      },
+      "first_public_date": {
+        "precision": "year",
+        "value": "2026"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open in unaligned Section 8.01(h) / Section 8.03(b) termination matrices"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "year",
+            "value": "2026"
+          },
+          "description": "Boston Scientific / Penumbra Merger Agreement filed on Form 8-K (Acc. No. 0000947871-26-000037) with § 8.01(h) omitted from § 8.03(b)(iv)'s reverse-fee trigger.",
+          "source_refs": [
+            "bsx-pen-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Target corporation (Penumbra) enforcing buyer antitrust-efforts covenants ahead of a multi-quarter Outside Date",
+      "moving_party": "Strategic acquirer (Boston Scientific) in a contested antitrust clearance process",
+      "protection_summary": "Liquidated regulatory Parent Termination Fee compensating Target if antitrust clearance fails.",
+      "protection_basis": "Merger Agreement §§ 8.01(b), (c), (h) and 8.03(b)(iv) (Form 8-K EX-2.1, 2026).",
+      "holder_exposure": "Terminating under Section 8.01(h) after an uncured 30-day regulatory-efforts breach before January 14, 2027 (and before a final non-appealable court injunction) yields $0 under Section 8.03(b)(iv).",
+      "mover_optionality": "Forces Target either to stay locked in a deteriorating pre-closing limbo until the Outside Date to preserve the reverse break fee or to exit early with $0 liquidated fee.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Operates automatically from the section-number cross-reference list in Section 8.03(b)(iv) upon notice of termination.",
+        "source_refs": [
+          "bsx-pen-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Fires during the pre-Outside-Date interim period following an uncured 30-day Parent regulatory-covenant breach.",
+        "source_refs": [
+          "bsx-pen-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "Section 8.03(b)(iv) enumerates Sections 8.01(b) and 8.01(c) while omitting Section 8.01(h) antitrust-covenant breach terminations.",
+        "source_refs": [
+          "bsx-pen-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Termination notice under Section 8.01 must specify the exact subsection invoked.",
+        "source_refs": [
+          "bsx-pen-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "As demonstrated in Anthem v. Cigna, once a party delivers a termination notice under one subsection before another matures, the fee trigger freezes permanently.",
+        "source_refs": [
+          "bsx-pen-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Liquidated $900M regulatory Parent Termination Fee.",
+        "source_refs": [
+          "bsx-pen-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Penumbra's merger agreement let it terminate after 30 days if Boston Scientific breached its antitrust-efforts covenants, yet the reverse breakup fee triggered only at the Outside Date or a final court injunction, meaning an early breach termination forfeited the liquidated fee to zero."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "bsx-pen-2026",
+      "locator": "Merger Agreement, Section 8.03(b)(iv) (Parent Termination Fee Trigger)",
+      "text": "by Parent or the Company pursuant to Section 8.01(b) or Section 8.01(c) (but only if the Law or Order giving rise to such termination right relates to a Requisite Regulatory Approval or otherwise in connection with Antitrust Laws)",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "pursuant to Section 8.01(b) or Section 8.01(c)"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 8.03(b)(iv) triggers the liquidated regulatory reverse break fee only on § 8.01(b) or § 8.01(c) exits, omitting § 8.01(h) regulatory-covenant breach exits."
+    }
+  ],
+  "interpretation": {
+    "position": "Omitting Company termination for an uncured Parent regulatory-covenant breach (§ 8.01(h)) from the regulatory reverse-break-fee trigger forces the target to endure ongoing pre-closing business attrition until the Outside Date just to collect a liquidated fee.",
+    "strongest_counterargument": "Buyers resist paying a no-fault antitrust reverse termination fee before the Outside Date arrives because a covenant breach might not ultimately prevent regulatory clearance.",
+    "response": "Triggered only after an uncured 30-day material regulatory-efforts breach causing failure of a closing condition, including § 8.01(h) (as floor-protected while preserving excess willful-breach damages) deters foot-dragging without rewarding premature target exits.",
+    "outcome": "untested",
+    "source_refs": [
+      "bsx-pen-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware public Merger Agreement filed in 2026 on SEC Form 8-K (Acc. No. 0000947871-26-000037).",
+    "reviewed_sources": [
+      {
+        "id": "bsx-pen-2026",
+        "kind": "agreement",
+        "title": "Boston Scientific Corp. / Penumbra, Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000885725, Acc. No. 0000947871-26-000037, EX-2.1",
+        "pin_cite": "§§ 8.01(b), (c), (h), 8.03(b)(iv)",
+        "url": "https://www.sec.gov/Archives/edgar/data/885725/000094787126000037/",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Cross-checked section-by-section across Section 8.01 termination grounds and Section 8.03(b) fee triggers, confirming a $0 liquidated fee payout on a pre-Outside-Date § 8.01(h) exit."
+    ],
+    "documents_not_reviewed": [
+      "Post-signing FTC Second Request timing agreements."
+    ],
+    "non_claims": [
+      "Willful-breach damages claims survive termination if proven in litigation, whereas the automatic liquidated Parent Termination Fee does not fire on an early § 8.01(h) notice."
+    ]
+  },
+  "detection_prompt": "Map every termination subsection in Section 8.01 against every fee-payment prong in Section 8.03(b) to verify whether a target termination for Parent's uncured regulatory-efforts breach before the Outside Date triggers the regulatory Reverse Termination Fee.",
+  "related_advisories": [
+    "LVE-2026-0048",
+    "LVE-2026-0027",
+    "LVE-2026-0047"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

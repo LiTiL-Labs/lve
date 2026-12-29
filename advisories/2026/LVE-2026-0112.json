@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0112",
+  "revision": 1,
+  "pin": "LVE-2026-0112@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0112",
+  "json_url": "https://lve.litil.ai/LVE-2026-0112.json",
+  "legacy_aliases": [],
+  "title": "The Somnigroup / Leggett & Platt Cross-State Crispo & DGCL § 261(a)(1) Statutory Gap",
+  "historical_tag": "(Somnigroup / Leggett & Platt & Uncured Post-2024 Mergers, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1005@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware (Contract) / Missouri (Target Incorporation)",
+  "affected_instrument": "Somnigroup International Inc. / Leggett & Platt, Inc. Agreement and Plan of Merger §§ 8.02, 9.10(d) & 9.12 (EX-2.1, Apr. 13, 2026), alongside Fox Corp. Merger Agreement § 8.08(d) (EX-2.1, June 15, 2026) and XOMA / Turnstone Merger Agreement § 9.06 (EX-2.1, June 27, 2025)",
+  "proposition": "Across eight audited post-August-2024 public merger agreements executed after Delaware SB 313 enacted 8 Del. C. § 261(a)(1), half (4 of 8) failed to vest lost stockholder premium as direct corporate damages, and the April 2026 Somnigroup / Leggett & Platt merger created a novel cross-state statutory trap: target Leggett & Platt is a Missouri corporation ineligible for DGCL § 261(a)(1), yet Section 9.12 selected Delaware contract law, importing Crispo v. Musk's common-law ban on target lost-premium recovery without access to Delaware's corporate-statute cure.",
+  "mechanics": [
+    "Effective August 1, 2024, 8 Del. C. § 261(a)(1) overruled Crispo v. Musk, 304 A.3d 567 (Del. Ch. 2023), prospectively by empowering a Delaware constituent corporation to stipulate, enforce, and retain lost-stockholder-premium damages directly as corporate damages.",
+    "In Somnigroup / Leggett & Platt (filed April 13, 2026), Section 9.12 selects Delaware law to govern contract interpretation and remedies while Section 9.10(d) disclaims stockholder third-party-beneficiary standing and relies on pre-statute 'as agent for such holders' wording; because Leggett & Platt is incorporated in Missouri (Mo. Rev. Stat. Ch. 351), internal-affairs limits leave it outside 8 Del. C. § 261(a)(1)'s statutory grant to Delaware corporations while Section 9.12 subjects the contract to Delaware's Crispo common-law penalty/standing bar.",
+    "Even among purely Delaware targets signed 11 to 22 months after SB 313 took effect, three additional public mergers (Turnstone / XOMA, XOMA Aug. 2025, and Fox / Roku June 2026) copy-pasted pre-statute 'as agent' or 'on behalf of' Derivative Damages clauses while barring third-party beneficiaries and omitting Section 261(a)(1) corporate-damages vesting."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "somni-cross-state-crispo",
+        "mode": "contract",
+        "class_pin": "LVC-1005@1",
+        "scenario_title": "Missouri target selecting Delaware contract law falls between Crispo and DGCL § 261(a)(1)",
+        "premise": "Acquirer willfully breaches and walks away; Missouri-incorporated target sues under Delaware contract law (§ 9.12) for lost stockholder premium.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "somni-merger-2026",
+          "dgcl-261a1-2024"
+        ],
+        "record_outcome": "Verified across 168 SEC M&A agreements: 4 of 8 post-Aug-2024 public mergers omitted § 261(a)(1) vesting, including Somnigroup / Leggett & Platt (Apr. 13, 2026).",
+        "steps": [
+          {
+            "id": "del-contract-import",
+            "actor": "Defaulting Acquirer",
+            "clause_gate": "Merger Agmt §§ 9.10(d) & 9.12",
+            "move": "Invokes Delaware contract law (§ 9.12) and No-3PB bar (§ 9.10(d)) under Crispo v. Musk.",
+            "effect": "Stockholders lack standing and unilateral 'as agent' language fails at Delaware common law.",
+            "source_refs": [
+              "somni-merger-2026"
+            ]
+          },
+          {
+            "id": "missouri-gap",
+            "actor": "Missouri Target (Leggett & Platt)",
+            "clause_gate": "8 Del. C. § 261(a)(1) ('pursuant to this subchapter')",
+            "move": "Attempts to invoke Delaware's Aug. 2024 SB 313 statutory cure.",
+            "effect": "Target and Merger Sub are Missouri corporations governed by Mo. Rev. Stat. Ch. 351, outside Title 8 Chapter 1.",
+            "source_refs": [
+              "somni-merger-2026",
+              "dgcl-261a1-2024"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Pre-statute 'as agent' or deemed-damages language alone fails under Delaware common law when DGCL § 261(a)(1) does not apply.",
+                "L2": "Charter representative appointment under DGCL § 261(a)(2) applies to Delaware charters unless replicated via valid home-state charter amendment or express post-termination third-party standing."
+              },
+              "how_stopped": "L3 aligns governing contract law with home-state statutory authority (or vests an express post-termination third-party beneficiary claim enforced exclusively through a stockholder-ratified representative / liquidated corporate breakup fee)."
+            }
+          },
+          {
+            "id": "premium-zeroed",
+            "actor": "Reviewing Court",
+            "clause_gate": "Crispo Common-Law Rule",
+            "move": "Limits target damages strictly to out-of-pocket corporate deal expenses.",
+            "effect": "Lost stockholder merger premium falls into a cross-state statutory void.",
+            "source_refs": [
+              "somni-merger-2026",
+              "dgcl-261a1-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Collectible willful-breach lost-premium damages",
+          "before_label": "Assumed Post-2024 Cure",
+          "after_label": "MO Target + DE Contract Law",
+          "closed_label": "Under L3 Cross-State / § 261(a)(1) Fix",
+          "rows": [
+            {
+              "label": "Target lost-premium recovery standing",
+              "before_text": "100% corporate recovery assumed",
+              "after_text": "$0 premium (corporate expenses only)",
+              "closed_text": "Enforceable corporate or ratified 3PB recovery",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 95
+            },
+            {
+              "label": "Buyer walk-away damages shield",
+              "before_text": "Exposed to full lost premium",
+              "after_text": "Crispo imported without § 261(a)(1) cure",
+              "closed_text": "Liable for bargained-for premium damages",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 90,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Audit found 50% (4/8) of post-Aug-2024 public SEC mergers cured via § 261(a)(1) and 50% (4/8) uncured.",
+          "source_refs": [
+            "somni-merger-2026",
+            "fox-merger-2026",
+            "dgcl-261a1-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-04-13"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-04-13"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live 2025-2026 SEC public merger corpus discovery"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-04-13"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open in 50% (4 of 8) audited post-Aug-2024 public merger filings"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-08-01"
+          },
+          "description": "Delaware SB 313 enacted 8 Del. C. § 261(a)(1) empowering Delaware constituent corporations to recover and retain lost-premium damages.",
+          "source_refs": [
+            "dgcl-261a1-2024"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-06-27"
+          },
+          "description": "Turnstone / XOMA (June 2025), XOMA (Aug. 2025), and Fox (June 2026) public mergers filed without § 261(a)(1) corporate-damages vesting.",
+          "source_refs": [
+            "fox-merger-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-13"
+          },
+          "description": "Somnigroup / Leggett & Platt Merger Agreement paired a Missouri target outside DGCL § 261(a)(1) with Delaware contract law (§ 9.12) and pre-statute agency text (§ 9.10(d)).",
+          "source_refs": [
+            "somni-merger-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Non-Delaware target corporations selecting Delaware contract law (Leggett & Platt) and uncured post-2024 Delaware targets",
+      "moving_party": "Defaulting acquirer contesting post-termination lost-premium damages under Crispo v. Musk",
+      "protection_summary": "Post-termination willful-breach damages including lost stockholder merger premium.",
+      "protection_basis": "Merger Agreement §§ 8.02 & 9.10(d) and 8 Del. C. § 261(a)(1).",
+      "holder_exposure": "Under Delaware contract law (§ 9.12), stockholders have zero third-party standing under § 9.10(d), unilateral 'as agent' appointment fails under Crispo common law, and a Missouri target cannot invoke 8 Del. C. § 261(a)(1) because the DGCL empowers Delaware corporations only.",
+      "mover_optionality": "Acquirer walks from a busted merger facing only out-of-pocket target expenses rather than multi-hundred-million-dollar lost-premium liability.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Raised by a breaching acquirer as a legal defense to lost-premium damages after termination.",
+        "source_refs": [
+          "somni-merger-2026",
+          "dgcl-261a1-2024"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Fires upon Merger Agreement termination for buyer willful breach where specific performance is unavailable or waived.",
+        "source_refs": [
+          "somni-merger-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Delaware choice of contract law (§ 9.12) imports Crispo common law while Missouri corporate domicile falls outside 8 Del. C. § 261(a)(1).",
+        "source_refs": [
+          "somni-merger-2026",
+          "dgcl-261a1-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Visible on the face of public Form 8-K Exhibit 2.1 merger filings.",
+        "source_refs": [
+          "somni-merger-2026",
+          "fox-merger-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once terminated, target cannot retroactively amend the contract or reincorporate into Delaware to gain § 261(a)(1) authority.",
+        "source_refs": [
+          "somni-merger-2026",
+          "dgcl-261a1-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Entire stockholder merger premium in a willful-breach walk-away damages suit.",
+        "source_refs": [
+          "somni-merger-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Delaware passed Section 261(a)(1) in 2024 to fix the Crispo lost-premium loophole for Delaware targets, yet half of audited 2025-2026 public mergers missed the fix and Leggett & Platt walked into a cross-state trap: as a Missouri corporation it could not use Delaware's corporate statute, while choosing Delaware contract law imported Crispo's ban on collecting the premium."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "dgcl-261a1-2024",
+      "locator": "8 Del. C. § 261(a)(1) vs. Pre-Statute 'As Agent' Clause",
+      "text": "An agreement of merger or consolidation pursuant to this subchapter may provide: (1) That (i) a party to the agreement that fails to perform ... shall be subject, in addition to any other remedies available at law or in equity, to such penalties or consequences as are set forth in the agreement of merger or consolidation (which penalties or consequences may include an obligation to pay to the other party or parties to such agreement an amount representing, or based on the loss of, any premium or other economic entitlement the stockholders of such other party would be entitled to receive pursuant to the terms of such agreement if the merger or consolidation were consummated in accordance with the terms of such agreement) and (ii) if, pursuant to the terms of such agreement, a corporation is entitled to receive payment from another party to an agreement of merger or consolidation of any amount representing such a penalty or consequence (as specified in clause (i) of this paragraph (a)(1)), such corporation shall be entitled to enforce the other party's payment obligation and, upon receipt of any such payment, shall be entitled to retain the amount of such payment so received",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "pursuant to this subchapter",
+        "entitled to enforce the other party's payment obligation and, upon receipt of any such payment, shall be entitled to retain the amount of such payment so received"
+      ],
+      "highlight_role": "patch",
+      "caption": "DGCL § 261(a)(1) cures Crispo only for mergers pursuant to DGCL Chapter 1, Subchapter IX where lost premium is vested in and retained by the corporation."
+    }
+  ],
+  "interpretation": {
+    "position": "Non-Delaware targets governed by non-Delaware corporate statutes cannot rely on 8 Del. C. § 261(a)(1) when choosing Delaware contract law, and Delaware targets that copy pre-August-2024 'as agent' clauses without vesting corporate retention leave Crispo challenges alive.",
+    "strongest_counterargument": "If the buyer's parent is a Delaware corporation or if a court treats § 261(a)(1) as declaring general Delaware public policy against Crispo's penalty dicta, a court might enforce the clause by analogy.",
+    "response": "Section 261(a)(1) expressly applies to '[a]n agreement of merger or consolidation pursuant to this subchapter' (Title 8, Chapter 1, Subchapter IX) and operates by vesting corporate recovery and retention; an agreement saying only 'as agent' or 'on behalf of' stockholders neither invokes a non-Delaware target's home statute nor vests direct corporate ownership of the claim.",
+    "outcome": "untested",
+    "source_refs": [
+      "somni-merger-2026",
+      "fox-merger-2026",
+      "dgcl-261a1-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware contract law applied to a Missouri target corporation (Apr. 2026) and post-Aug-2024 Delaware public mergers (2025-2026).",
+    "reviewed_sources": [
+      {
+        "id": "somni-merger-2026",
+        "kind": "agreement",
+        "title": "Somnigroup International Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with Leggett & Platt, Inc.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001206264, Acc. No. 0001193125-26-148622, EX-2.1",
+        "pin_cite": "§§ 8.02, 9.10(d), 9.12",
+        "url": "https://www.sec.gov/Archives/edgar/data/1206264/000119312526148622/d88435dex21.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Apr. 13, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "fox-merger-2026",
+        "kind": "agreement",
+        "title": "Fox Corporation Form 8-K Exhibit 2.1 (Public Merger Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001754301, Form 8-K EX-2.1 (June 15, 2026)",
+        "pin_cite": "§§ 7.02, 8.08(d)",
+        "url": "https://www.sec.gov/edgar/browse/?CIK=0001754301",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed June 15, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dgcl-261a1-2024",
+        "kind": "statute",
+        "title": "Delaware General Corporation Law § 261(a)(1) (enacted by S.B. 313, 84 Del. Laws ch. 309, eff. Aug. 1, 2024)",
+        "publisher": "State of Delaware",
+        "citation": "8 Del. C. § 261(a)(1)",
+        "pin_cite": "Subsec. (a)(1)",
+        "url": "https://delcode.delaware.gov/title8/c001/sc09/index.html",
+        "retrieved_date": "2026-12-29",
+        "version": "Effective Aug. 1, 2024",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies Crispo v. Musk, 304 A.3d 567 (Del. Ch. 2023), and the statutory scope of 8 Del. C. § 261(a)(1) ('constituent corporation' under Subchapter IX / internal corporate powers)."
+    ],
+    "documents_not_reviewed": [
+      "Missouri corporate charter amendments or separate stockholder-approved representative appointments outside EX-2.1."
+    ],
+    "non_claims": [
+      "Note that if Somnigroup itself is a Delaware constituent corporation in a direct statutory merger under Subchapter IX, counsel could argue § 261(a)(1) reaches any constituent's agreement, though in a reverse triangular merger where both target and merger sub are Missouri corporations, zero Delaware constituent corporation exists."
+    ]
+  },
+  "detection_prompt": "Check (1) whether the target is incorporated outside Delaware while selecting Delaware contract law (cross-state Crispo trap), and (2) for Delaware targets, whether the remedies clause expressly vests lost-premium recovery and corporate retention directly in the Company under 8 Del. C. § 261(a)(1) rather than relying on 'as agent' or 'on behalf of' phrasing.",
+  "related_advisories": [
+    "LVE-2026-0010",
+    "LVE-2026-0046",
+    "LVE-2026-0104"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0109",
+  "revision": 1,
+  "pin": "LVE-2026-0109@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0109",
+  "json_url": "https://lve.litil.ai/LVE-2026-0109.json",
+  "legacy_aliases": [],
+  "title": "The Blueprint / Sanofi $400M CVR Competing-Portfolio Carve-Out & Ex-Director Info Wall",
+  "historical_tag": "(Blueprint Medicines / Sanofi, 2025)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1044@1",
+    "LVC-1008@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Blueprint Medicines Corp. / Sanofi Agreement and Plan of Merger (EX-2.1, June 2, 2025) paired with Executed Contingent Value Rights Agreement §§ 1.1, 2.2, 4.6 & 6.7 (EX-99.1, Form 8-K filed July 18, 2025)",
+  "proposition": "In Sanofi's up-to-$9.5 billion acquisition of Blueprint Medicines, the executed CVR Agreement governing ~$400 million ($6.00/share) in BLU-808 immunology milestones expressly allowed Sanofi to weigh 'Ultimate Parent's portfolio at the time of consideration' inside Diligent Efforts, capped parallel development at two indications, locked enforcement behind 35% of non-transferable CVRs, and restricted annual development updates solely to former Blueprint directors.",
+  "mechanics": [
+    "Executed CVR Agreement Section 1.1 defines 'Diligent Efforts' by reference to Sanofi's own internal practices while explicitly permitting Sanofi to take into account 'Ultimate Parent's portfolio at the time of consideration' and capping parallel work at no more than two indications.",
+    "Sections 1.1 and 4.6 restrict Sanofi's single annual written development report and single annual Q&A call exclusively to 'Specified Holders' (defined strictly as individuals who sat on Blueprint's Board immediately prior to closing, unless 35% of CVR holders vote to replace them), leaving ordinary public CVR holders with zero visibility into clinical slowdowns.",
+    "Sections 1.1, 2.2, and 6.7 bar CVR transfers and restrict litigation standing strictly to 'Acting Holders' owning at least 35% of outstanding CVRs against hard untolled cliffs on December 31, 2028 ($2.00 Milestone 1) and June 30, 2032 ($4.00 Milestone 2)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "bpmc-portfolio-carveout",
+        "mode": "contract",
+        "class_pin": "LVC-1044@1",
+        "scenario_title": "Internal portfolio balancing + ex-director information wall",
+        "premise": "Acquirer develops a wholly owned immunology drug overlapping with BLU-808 ahead of the Dec. 31, 2028 Milestone One cliff.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "bpmc-merger-2025",
+          "bpmc-cvr-2025"
+        ],
+        "record_outcome": "Live executed CVR Agreement active July 18, 2025 through June 30, 2032.",
+        "steps": [
+          {
+            "id": "portfolio-shift",
+            "actor": "Acquirer (Sanofi)",
+            "clause_gate": "CVR § 1.1 ('Ultimate Parent's portfolio')",
+            "move": "Paces BLU-808 trial enrollment after weighing competing immunology candidates in Ultimate Parent's portfolio.",
+            "effect": "Explicitly permitted inside the negotiated definition of Diligent Efforts.",
+            "source_refs": [
+              "bpmc-cvr-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Preserving fraud claims under L1 does not stop contractually authorized competing-portfolio balancing or public reporting blackouts."
+              },
+              "how_stopped": "L2 bars deducting for competing buyer programs inside Diligent Efforts, sends annual updates to all Holders, and lowers Acting Holders to <=20%."
+            }
+          },
+          {
+            "id": "info-blackout",
+            "actor": "Public CVR Holders",
+            "clause_gate": "CVR §§ 1.1 & 4.6 ('Specified Holders')",
+            "move": "Seek annual written clinical progress update on BLU-808 before the 2028 cliff.",
+            "effect": "Denied: annual updates go solely to former Blueprint directors, who hold no litigation mandate.",
+            "source_refs": [
+              "bpmc-cvr-2025"
+            ]
+          },
+          {
+            "id": "cliff-expiry",
+            "actor": "35% Acting Holders Gate",
+            "clause_gate": "CVR §§ 2.2 & 6.7",
+            "move": "Dec. 31, 2028 and June 30, 2032 untolled cliffs arrive while unlisted CVRs cannot be traded to build a 35% suit bloc.",
+            "effect": "$400M contingent payout expires with zero individual holder standing.",
+            "source_refs": [
+              "bpmc-cvr-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Anti-shelving protection on ~$400M BLU-808 CVR",
+          "before_label": "Standalone Drug Earnout",
+          "after_label": "Executed CVR EX-99.1",
+          "closed_label": "Under L2 Standalone + Holder Reporting",
+          "rows": [
+            {
+              "label": "CVR holder visibility & anti-cannibalization",
+              "before_text": "Standalone diligence + holder reporting",
+              "after_text": "Competing-portfolio carve-out + ex-director-only updates",
+              "closed_text": "No competing-drug offset + all-holder reporting + <=20% suit",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 20,
+              "closed_weight": 85
+            },
+            {
+              "label": "Acquirer pipeline reallocation freedom",
+              "before_text": "Must advance acquired drug independently",
+              "after_text": "Express portfolio offset + 35% non-tradable suit lock",
+              "closed_text": "Objective standalone diligence duty",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Weights reflect verbatim terms of Blueprint EX-99.1 (filed July 18, 2025).",
+          "source_refs": [
+            "bpmc-merger-2025",
+            "bpmc-cvr-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-06-02"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-07-18"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2025-07-18"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-06-02"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Active CVR through June 30, 2032; unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live CVR contract running through June 30, 2032"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-06-02"
+          },
+          "description": "Blueprint Medicines and Sanofi executed the $9.5B Merger Agreement ($129 cash + $6 CVR).",
+          "source_refs": [
+            "bpmc-merger-2025"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-07-18"
+          },
+          "description": "Merger closed and Executed CVR Agreement (EX-99.1) took effect through June 30, 2032.",
+          "source_refs": [
+            "bpmc-cvr-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Former Blueprint public stockholders holding ~$400M ($6.00/share) in non-transferable BLU-808 CVRs",
+      "moving_party": "Pharmaceutical acquirer (Sanofi) managing competing immunology assets through 2032",
+      "protection_summary": "Sustained clinical development and regulatory pursuit of BLU-808 toward 2028 and 2032 milestones.",
+      "protection_basis": "Merger Agreement Recitals and Executed CVR Agreement (Form 8-K EX-2.1 & EX-99.1, 2025).",
+      "holder_exposure": "Sanofi can lawfully prioritize competing internal immunology programs over BLU-808 under the literal 'Ultimate Parent's portfolio' factor while public CVR holders receive zero annual progress reports and cannot sue below a 35% non-transferable threshold.",
+      "mover_optionality": "Acquirer avoids cannibalizing higher-margin wholly owned immunology drugs without breaching Diligent Efforts and shares annual status updates only with former target directors.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Portfolio resource allocation across Sanofi's immunology pipeline sits unilaterally with Ultimate Parent.",
+        "source_refs": [
+          "bpmc-cvr-2025"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Active across the entire 2025-2032 milestone window.",
+        "source_refs": [
+          "bpmc-cvr-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly written into CVR § 1.1 ('Ultimate Parent's portfolio,' 'Specified Holders') and § 6.7 (35% Acting Holders).",
+        "source_refs": [
+          "bpmc-cvr-2025"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Public CVR holders are excluded from Section 4.6 annual progress reports and Q&A calls.",
+        "source_refs": [
+          "bpmc-cvr-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once December 31, 2028 or June 30, 2032 passes without milestone completion (zero FDA-hold tolling), the payout expires permanently.",
+        "source_refs": [
+          "bpmc-cvr-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "~$400M contingent milestone consideration ($2.00 + $4.00 per share).",
+        "source_refs": [
+          "bpmc-merger-2025",
+          "bpmc-cvr-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Blueprint's $400 million CVR let Sanofi weigh its own competing drug portfolio when deciding how hard to push Blueprint's drug, sent annual progress updates only to former Blueprint board members, and blocked any stockholder lawsuit below a 35% bloc of non-tradable units."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "bpmc-cvr-2025",
+      "locator": "Executed CVR Agreement, Section 1.1 (Specified Holders Information Gate)",
+      "text": "“ Specified Holders ” means, at the time of determination, the Holders of outstanding CVRs as set forth in the CVR Register who were members of the Company Board immediately prior to the Effective Time or such other Person (if any) that is subsequently approved by the Acting Holders, whether evidenced in writing or pursuant to a vote taken at a meeting of at least 35% of the outstanding CVRs as set forth in the CVR Register.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "who were members of the Company Board immediately prior to the Effective Time",
+        "at least 35% of the outstanding CVRs"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 1.1 restricts annual progress updates to former Blueprint directors unless 35% of non-transferable CVRs vote otherwise."
+    }
+  ],
+  "interpretation": {
+    "position": "Allowing a strategic pharma buyer to factor 'Ultimate Parent's portfolio' into Diligent Efforts while walling off annual progress updates from public holders neutralizes the core anti-shelving purpose of a biotech earnout.",
+    "strongest_counterargument": "Former Blueprint directors understand the clinical science best and can evaluate confidential updates without leaking competitive trial data to rivals.",
+    "response": "Former directors have no fiduciary duty, budget, or legal standing to sue on behalf of CVR holders once the board dissolves at closing, leaving the 35% public holder base blind until the 2028/2032 cliffs expire.",
+    "outcome": "untested",
+    "source_refs": [
+      "bpmc-cvr-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware Executed Contingent Value Rights Agreement active July 18, 2025 through June 30, 2032.",
+    "reviewed_sources": [
+      {
+        "id": "bpmc-merger-2025",
+        "kind": "agreement",
+        "title": "Blueprint Medicines Corp. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with Sanofi)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001597264, Acc. No. 0001104659-25-055143, EX-2.1",
+        "pin_cite": "Recitals",
+        "url": "https://www.sec.gov/Archives/edgar/data/1597264/000110465925055143/tm2516831d1_ex2-1.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed June 2, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "bpmc-cvr-2025",
+        "kind": "agreement",
+        "title": "Blueprint Medicines Corp. Closing Form 8-K Exhibit 99.1 (Executed Contingent Value Rights Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001597264, Acc. No. 0001193125-25-160804, EX-99.1",
+        "pin_cite": "§§ 1.1, 2.2, 4.6, 6.7",
+        "url": "https://www.sec.gov/Archives/edgar/data/1597264/000119312525160804/d909980dex991.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed July 18, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the live executed CVR text governing BLU-808 development through 2028 and 2032."
+    ],
+    "documents_not_reviewed": [
+      "Confidential clinical trial data and Specified Holder annual communications."
+    ],
+    "non_claims": [
+      "Makes no claim that Sanofi has deprioritized BLU-808; documents the verbatim contractual carve-outs in EX-99.1."
+    ]
+  },
+  "detection_prompt": "Inspect biotech CVR definitions of 'Diligent Efforts' or 'Commercially Reasonable Efforts' for clauses permitting the buyer to weigh its broader internal product portfolio, check whether progress reports go to all Holders or only 'Specified Holders,' and verify regulatory-hold tolling on milestone outside dates.",
+  "related_advisories": [
+    "LVE-2026-0013",
+    "LVE-2026-0108"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

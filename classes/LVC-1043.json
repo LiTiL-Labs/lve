@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1043",
+  "revision": 1,
+  "pin": "LVC-1043@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1043@1",
+  "title": "Sponsor guaranty and fee-funding cliffs, MFN settlement haircuts, and demand-triggered forfeiture poison pills",
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1020@1",
+    "LVC-1021@1",
+    "LVC-1005@1"
+  ],
+  "mechanism": "Public buyout merger agreements promise reverse termination fees, willful-breach damages, or specific performance against a newly formed acquisition shell while housing solvent sponsor backstops inside sibling Limited Guaranties, Fee Funding Agreements, and Equity Commitment Letters carrying 30-to-60-day suit cliffs, simultaneous multi-sponsor joinder locks, most-favored-nation settlement haircuts, written-assertion ab initio forfeiture and clawback triggers, and target third-party-beneficiary blackouts.",
+  "detection_focus": "Cross-read Merger Agreement termination, specific-performance, and DGCL Section 261 remedies against Schedule 13E-3 or Schedule TO Sponsor Limited Guaranties, Fee Funding Agreements, Equity Commitment Letters, and Debt Commitment Letter expiration timestamps.",
+  "defeating_conditions": [
+    "Eliminating pre-litigation written-assertion ab initio forfeiture clauses, granting at least a 120-to-180-day post-termination enforcement window, and allowing independent pro-rata suits against each sponsor without cross-sponsor settlement haircuts.",
+    "Expressly naming the Target as an intended third-party beneficiary of every Equity Commitment Letter and aligning Debt Commitment Letter expiration at least five business days past the final post-Outside-Date payment date."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Removal of written-demand forfeiture pills and alignment of commitment expiration buffers",
+      "requirement": "Confine guaranty non-recourse remedies to dismissal of unauthorized claims rather than ab initio voidance of the agreed cap, and extend Debt Commitment Letter expiration past the latest permissible post-Outside-Date settlement date.",
+      "criteria": [
+        "Replaces ab initio guaranty forfeiture and payment-refund triggers upon out-of-court written demands with claim-specific dismissal and fee-shifting on non-Retained Claims.",
+        "Extends Debt and Equity Commitment Letter termination timestamps at least five business days beyond the latest post-Outside-Date acceptance or payment window."
+      ],
+      "rider": "Assertion of any claim other than a Retained Claim shall entitle the Guarantors to immediate dismissal of such unauthorized claim, provided that no such assertion shall void or require refund of any Guarantor's obligation up to its Cap, and all Financing Commitments shall remain effective through five (5) Business Days following the latest post-Outside-Date payment date.",
+      "residual_risk": "Short 30-day suit cliffs, simultaneous multi-sponsor joinder rules, and Equity Commitment Letter third-party-beneficiary exclusions can still block collection or specific performance."
+    },
+    "L2": {
+      "title": "120-day post-termination suit window, independent several enforcement, and target ECL third-party standing",
+      "requirement": "Extend guaranty survival to at least 120 days post-termination, permit separate pro-rata enforcement and settlement per sponsor without MFN cap reductions, and grant Target direct third-party-beneficiary standing under each Equity Commitment Letter.",
+      "criteria": [
+        "Replaces ab initio guaranty forfeiture and payment-refund triggers upon out-of-court written demands with claim-specific dismissal and fee-shifting on non-Retained Claims.",
+        "Extends Debt and Equity Commitment Letter termination timestamps at least five business days beyond the latest post-Outside-Date acceptance or payment window.",
+        "Preserves Limited Guaranty and Fee Funding obligations for at least 120 calendar days after Merger Agreement termination and tolls the clock during mandatory pre-suit notice or mediation.",
+        "Permits the Company to enforce or settle each Guarantor's pro-rata Cap independently without reducing non-settling Guarantors' Caps, and names the Company an express third-party beneficiary of every Equity Commitment Letter."
+      ],
+      "rider": "Assertion of any claim other than a Retained Claim shall entitle the Guarantors to immediate dismissal of such unauthorized claim, provided that no such assertion shall void or require refund of any Guarantor's obligation up to its Cap, and all Financing Commitments shall remain effective through five (5) Business Days following the latest post-Outside-Date payment date. Each Guarantor's obligation up to its Cap shall survive for one hundred twenty (120) days following termination of the Merger Agreement, may be enforced or settled independently without reducing any other Guarantor's Cap, and the Company is an express intended third-party beneficiary entitled to compel funding under each Equity Commitment Letter.",
+      "residual_risk": "Co-investor cross-funding conditions in multi-sponsor Equity Commitment Letters can still create circular deadlock if one minority co-investor defaults."
+    },
+    "L3": {
+      "title": "Elimination of co-investor cross-default gates and escrow or standby-letter-of-credit backstop",
+      "requirement": "Remove cross-investor funding conditions or require remaining consortium leads to reallocate defaulted co-investor shares up to stated caps, or backstop the reverse termination fee via an unconditional letter of credit.",
+      "criteria": [
+        "Replaces ab initio guaranty forfeiture and payment-refund triggers upon out-of-court written demands with claim-specific dismissal and fee-shifting on non-Retained Claims.",
+        "Extends Debt and Equity Commitment Letter termination timestamps at least five business days beyond the latest post-Outside-Date acceptance or payment window.",
+        "Preserves Limited Guaranty and Fee Funding obligations for at least 120 calendar days after Merger Agreement termination and tolls the clock during mandatory pre-suit notice or mediation.",
+        "Permits the Company to enforce or settle each Guarantor's pro-rata Cap independently without reducing non-settling Guarantors' Caps, and names the Company an express third-party beneficiary of every Equity Commitment Letter.",
+        "Eliminates cross-conditions making one sponsor's equity funding contingent on every minority co-investor's prior funding, or provides lead-sponsor reallocation.",
+        "Secures the Parent Termination Fee through an irrevocable standby letter of credit or independent escrow free of non-Merger-Agreement conditions."
+      ],
+      "rider": "Assertion of any claim other than a Retained Claim shall entitle the Guarantors to immediate dismissal of such unauthorized claim, provided that no such assertion shall void or require refund of any Guarantor's obligation up to its Cap, and all Financing Commitments shall remain effective through five (5) Business Days following the latest post-Outside-Date payment date. Each Guarantor's obligation up to its Cap shall survive for one hundred twenty (120) days following termination of the Merger Agreement, may be enforced or settled independently without reducing any other Guarantor's Cap, and the Company is an express intended third-party beneficiary entitled to compel funding under each Equity Commitment Letter. No Investor's obligation to fund its Equity Commitment upon satisfaction of the Merger Agreement closing conditions shall be conditioned upon prior funding by other minority co-investors, and the Parent Termination Fee shall be backstopped by an unconditional standby letter of credit or survival-matched guaranty free of cross-document conditions.",
+      "residual_risk": "Solvency and regulatory injunctions barring the underlying merger remain governed by the Merger Agreement's primary closing conditions."
+    }
+  }
+}

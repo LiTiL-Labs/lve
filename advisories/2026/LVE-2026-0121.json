@@ -1,0 +1,278 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0121",
+  "revision": 1,
+  "pin": "LVE-2026-0121@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0121",
+  "json_url": "https://lve.litil.ai/LVE-2026-0121.json",
+  "legacy_aliases": [],
+  "title": "The GCI Liberty Dead-Deal LCT Phantom-EBITDA Grandfathering & 165-Day Mortgage Lag",
+  "historical_tag": "(Liberty Capital / GCI, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1046@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "GCI, LLC (Liberty Capital Corp.) $1.23B Ninth Amendment & Restated Credit Agreement §§ 1.6(c), 1.7 & 6.13(a)-(b) (Form 8-K EX-10.1, filed Oct. 28, 2026)",
+  "proposition": "In GCI, LLC's October 2026 $1.23 billion telecom credit agreement, Limited Condition Acquisition Section 1.7 tests interim unrelated debt and basket capacity on a Pro Forma Basis assuming a signed LCT acquisition has already closed (counting the unacquired target's cash flow when an EBITDA-accretive deal is signed with equity or low-leverage consideration) and permanently grandfathers interim debt or investments incurred during that window even if the LCT acquisition is later terminated or abandoned.",
+  "mechanics": [
+    "Section 1.7 requires subsequent ratio and grower-basket calculations between an LCT Test Date and LCT closing/termination to assume on a Pro Forma Basis that the LCT has been consummated.",
+    "If Borrower signs an EBITDA-accretive acquisition (for instance, funded largely with parent equity contribution or low-leverage debt), pro forma Adjusted Operating Cash Flow rises immediately on paper, expanding every grower basket and ratio-debt ceiling for interim unrelated transactions.",
+    "When the LCT acquisition is later terminated or expires unconsummated, Section 1.7's grandfathering proviso preserves the validity of interim debt and actions taken while the LCT was pending without requiring mandatory paydown or basket retesting, while Section 1.6(c) disregards $400M+ Fixed Incremental debt from concurrent Ratio tests and Section 6.13 delays real-estate mortgage perfection for 120 to 165+ days."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "gliba-phantom-ebitda",
+        "mode": "contract",
+        "class_pin": "LVC-1046@1",
+        "scenario_title": "Interim debt incurred on pending LCT target cash flow survives deal termination",
+        "premise": "Borrower signs an equity-accretive telecom acquisition subject to 12-month FCC review, borrows interim debt against expanded pro forma baskets, and the acquisition later terminates.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "gliba-ca-2026"
+        ],
+        "record_outcome": "Verified verbatim in Form 8-K EX-10.1 (filed Oct. 28, 2026); unexercised.",
+        "steps": [
+          {
+            "id": "sign-accretive-lct",
+            "actor": "Borrower (GCI)",
+            "clause_gate": "Section 1.7 LCT Election",
+            "move": "Signs equity-backed LCT acquisition; interim pro forma Adjusted Operating Cash Flow jumps immediately on paper.",
+            "effect": "Grower baskets (% of Cash Flow) and 4.00x/6.50x ratio debt capacity expand before the target closes.",
+            "source_refs": [
+              "gliba-ca-2026"
+            ]
+          },
+          {
+            "id": "interim-incurrence",
+            "actor": "Borrower",
+            "clause_gate": "Sections 1.6(c) & 1.7 Interim Pro Forma Test",
+            "move": "Incurs unrelated interim debt / investments utilizing the expanded pro forma headroom.",
+            "effect": "Passes incurrence test on the strength of the unclosed target's cash flow.",
+            "source_refs": [
+              "gliba-ca-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 requires interim unrelated transactions during a pending LCT to satisfy both standalone (non-consummated) and pro forma (consummated) ratio/basket tests."
+            }
+          },
+          {
+            "id": "deal-dies-grandfathered",
+            "actor": "Merging Parties / Regulator",
+            "clause_gate": "Section 1.7 Termination Grandfathering",
+            "move": "Target acquisition terminates 9 months later without closing.",
+            "effect": "Target cash flow never arrives, while the interim debt remains permanently grandfathered on GCI's standalone balance sheet.",
+            "source_refs": [
+              "gliba-ca-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Standalone debt-to-cash-flow discipline after failed M&A ($1.23B stack)",
+          "before_label": "Dual Standalone/Pro-Forma Test",
+          "after_label": "Single Pro-Forma + Grandfathering",
+          "closed_label": "Under L1 Dual-Basis Test Rider",
+          "rows": [
+            {
+              "label": "Lender protection against unclosed target EBITDA",
+              "before_text": "Unclosed target EBITDA cannot back unrelated debt",
+              "after_text": "Interim debt grandfathered after deal dies",
+              "closed_text": "Must pass standalone test without target EBITDA",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 30,
+              "closed_weight": 100
+            },
+            {
+              "label": "Borrower interim basket expansion during M&A sign-to-close",
+              "before_text": "Capped at actual standalone cash flow",
+              "after_text": "Harvests pending target EBITDA risk-free",
+              "closed_text": "Target EBITDA usable strictly at actual closing",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 85,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Dual-basis ('both assuming consummation and assuming non-consummation') is the standard lender fix for LCT phantom EBITDA.",
+          "source_refs": [
+            "gliba-ca-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-10-28"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-10-28"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Unexercised live 2026 SEC credit filing discovery"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-10-28"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live credit agreement on SEC EDGAR"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-28"
+          },
+          "description": "Liberty Capital Corp. (GCI, LLC) filed its $1.23B amended telecom Credit Agreement containing §§ 1.6(c), 1.7, and 6.13.",
+          "source_refs": [
+            "gliba-ca-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Senior secured lenders ($1.23B GCI telecom credit facilities)",
+      "moving_party": "Borrower signing an accretive LCT acquisition agreement and incurring interim debt prior to LCT termination",
+      "protection_summary": "4.00x First Lien / 4.50x Secured / 6.50x Total Leverage incurrence ceilings and Adjusted Operating Cash Flow grower caps.",
+      "protection_basis": "Credit Agreement §§ 1.6(c), 1.7, and 6.13 (Form 8-K EX-10.1, Oct. 28, 2026).",
+      "holder_exposure": "Interim debt or investments incurred using pro forma cash-flow headroom from a signed-then-abandoned LCT remain permanently grandfathered on the standalone borrower's smaller actual cash-flow base.",
+      "mover_optionality": "Can harvest interim pro forma cash-flow expansion upon signing an equity-funded LCT without facing retroactive default if regulatory rejection or mutual termination later kills the acquisition.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Borrower unilaterally elects LCT treatment under Section 1.7 and can revoke/reset LCT elections prior to consummation.",
+        "source_refs": [
+          "gliba-ca-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires a signed definitive LCT acquisition agreement that is net-accretive to pro forma ratios/grower baskets.",
+        "source_refs": [
+          "gliba-ca-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 1.7 mandates interim pro forma LCT-consummated calculations and grandfathers interim actions upon LCT termination.",
+        "source_refs": [
+          "gliba-ca-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "No lender consent is required for LCT election or interim basket incurrence.",
+        "source_refs": [
+          "gliba-ca-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Grandfathered interim incurrence is tested solely as of its incurrence date and does not become an Event of Default when the LCT terminates.",
+        "source_refs": [
+          "gliba-ca-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Leverage-ratio and grower-basket integrity across $1.23B of telecom senior debt.",
+        "source_refs": [
+          "gliba-ca-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "GCI's 2026 credit agreement calculated basket headroom between signing and closing an acquisition as if GCI already owned the target's cash flow, then permanently grandfathered extra interim debt borrowed against that phantom cash flow even if the acquisition later fell apart."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "gliba-ca-2026",
+      "locator": "Credit Agreement, Section 1.7 & Section 6.13(a)",
+      "text": "Section 1.7 Limited Condition Acquisitions. In connection with any action being taken for purposes of consummating a Limited Condition Transaction (including any contemplated incurrence or assumption of Indebtedness in connection therewith), for purposes of: (a) determining compliance with any provision of this Agreement (other than actual compliance with the Financial Covenant) that requires the calculation of the First Lien Leverage Ratio, the Secured Leverage Ratio, the Total Leverage Ratio or any other ratio incurrence test; (b) testing availability under baskets set forth in this Agreement (including baskets measured as a percentage of Adjusted Operating Cash Flow or Total Assets",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "determining compliance with any provision of this Agreement (other than actual compliance with the Financial Covenant)",
+        "baskets measured as a percentage of Adjusted Operating Cash Flow"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 1.7 projects signed LCT metrics across ratio and grower-basket tests prior to actual closing."
+    }
+  ],
+  "interpretation": {
+    "position": "Two-way interim LCT pro-forma rules were meant to stop borrowers from double-spending capacity while a leveraged LCT is pending, yet without a 'worse-of' filter (testing interim unrelated actions both WITH and WITHOUT the pending LCT), an equity-heavy pending LCT artificially inflates interim borrowing capacity before closing.",
+    "strongest_counterargument": "Section 7.11 maintenance financial covenants still test actual standalone cash flow at quarter-end once the acquisition terminates.",
+    "response": "Covenant-lite Term Loan B tranches carry zero maintenance financial covenant (or springing revolver-only tests), meaning incurrence-date grandfathering locks in permanent pari-passu debt on the smaller standalone asset base.",
+    "outcome": "untested",
+    "source_refs": [
+      "gliba-ca-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York-governed $1.23B Credit Agreement filed October 28, 2026 on SEC Form 8-K.",
+    "reviewed_sources": [
+      {
+        "id": "gliba-ca-2026",
+        "kind": "agreement",
+        "title": "Liberty Capital Corp. (GCI, LLC) Form 8-K Exhibit 10.1 (Amended Credit Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002057463, Acc. No. 0001104659-26-119664, EX-10.1",
+        "pin_cite": "§§ 1.6(c), 1.7, 6.13(a)-(b)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2057463/000110465926119664/tm2628376d1_ex10-1.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Oct. 28, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies to bona fide signed LCT agreements that are pro-forma ratio-accretive (e.g., equity-financed or low-multiple targets) and later fail to close."
+    ],
+    "documents_not_reviewed": [
+      "Private compliance certificates calculating Trailing Adjusted Operating Cash Flow."
+    ],
+    "non_claims": [
+      "Note that sham agreements signed without genuine intent to close would trigger Delaware/New York bad-faith challenges; § 1.7 operates on genuine signed M&A deals that later terminate (for example, during FCC/antitrust review)."
+    ]
+  },
+  "detection_prompt": "Check Section 1.07/1.10 LCT interim calculation rules: does the agreement require interim unrelated debt, liens, and Restricted Payments while an LCT is pending to pass BOTH on a pro forma LCT-consummated basis AND on a standalone non-consummated basis?",
+  "related_advisories": [
+    "LVE-2026-0120",
+    "LVE-2026-0127"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1046",
+  "revision": 1,
+  "pin": "LVC-1046@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1046@1",
+  "title": "LCT signing-date default waivers, dead-deal phantom-EBITDA grandfathering, and delayed collateral joinder windows",
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1001@1",
+    "LVC-1018@1",
+    "LVC-1019@1"
+  ],
+  "mechanism": "Temporal and definitional timing wedges decouple covenant compliance from economic reality: Limited Condition Transaction elections deem post-signing Events of Default non-existent, grandfather interim debt incurred against pro forma target EBITDA from acquisitions that later fail to close, and disregard giant Fixed Incremental and Revolver draws from simultaneous ratio tests while delaying target collateral joinder for 60 to 365+ days; related temporal/textual wedges leave Restricted Payment baskets open during 30-day coupon-default grace windows, uncap projected EBITDA add-backs upon $1 of initial revenue, or mis-cite financial-covenant section numbers in annual going-concern carve-outs.",
+  "detection_focus": "Inspect Section 1.07/1.10 LCT provisions (Specified EoD closing gates, interim pro-forma target EBITDA assumptions, dead-deal reclassification rules), Section 1.08/1.13 concurrent Fixed/Ratio disregard clauses, Section 6.10/9.11 post-closing collateral delays, Default-vs-Event-of-Default Restricted Payment gates, EBITDA run-rate caps, and audit-covenant section cross-references.",
+  "defeating_conditions": [
+    "Requiring absence of Payment and Bankruptcy Events of Default at actual LCT funding, testing interim unrelated transactions without unconsummated target EBITDA (or retesting upon LCT termination), and capping post-closing collateral joinder delays.",
+    "Gating large Restricted Payment baskets on 'no Default or Event of Default,' capping New Contract EBITDA add-backs across all periods, and auditing numerical section cross-references against defined covenant headings."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Hard Specified-EoD funding floor, no unclosed target EBITDA on unrelated debt, and Default-gated RP baskets",
+      "requirement": "Preserve Payment and Bankruptcy Event of Default blocks at actual LCT closing across all Loan Parties, exclude unclosed target EBITDA when testing unrelated interim debt or Restricted Payments, and block large RP baskets upon any payment Default.",
+      "criteria": [
+        "Bars LCT closing or incremental funding if a Payment or Bankruptcy Event of Default exists with respect to any Borrower or Material Guarantor on the consummation date.",
+        "Excludes unconsummated LCT target EBITDA from interim unrelated debt/RP tests (retesting if the LCT terminates) and gates general RP baskets on absence of any Default or Event of Default."
+      ],
+      "rider": "No LCT Election shall waive absence of a Payment or Bankruptcy Event of Default as to any Loan Party on the consummation date; pro forma EBITDA from an unconsummated LCT shall not expand basket capacity for unrelated transactions (and any interim reliance shall be retested upon LCT termination); and general Restricted Payment baskets shall require that no Default or Event of Default has occurred and is continuing.",
+      "residual_risk": "Simultaneous Fixed-plus-Ratio-plus-Revolver debt stacking and multi-quarter regulatory or annual-10-K collateral joinder lags still permit uncollateralized leverage spikes."
+    },
+    "L2": {
+      "title": "Inclusion of concurrent Revolver draws in ratio tests, 15%-20% aggregate EBITDA add-back cap, and cross-reference verification",
+      "requirement": "Include concurrent Revolving draws in pro forma leverage denominators, apply a single aggregate cap to all projected cost-saving and New Contract EBITDA add-backs regardless of initial revenue, and anchor going-concern carve-outs to both section numbers and defined covenant names.",
+      "criteria": [
+        "Bars LCT closing or incremental funding if a Payment or Bankruptcy Event of Default exists with respect to any Borrower or Material Guarantor on the consummation date.",
+        "Excludes unconsummated LCT target EBITDA from interim unrelated debt/RP tests (retesting if the LCT terminates) and gates general RP baskets on absence of any Default or Event of Default.",
+        "Counts concurrent Revolving Credit Facility borrowings (other than ordinary working-capital seasonal draws) inside simultaneous Ratio Incremental leverage calculations.",
+        "Subjects all projected cost-savings, synergy, and New Contract revenue add-backs to a single 15%-20% aggregate Consolidated EBITDA ceiling and pairs section cross-references with explicit defined-term titles."
+      ],
+      "rider": "No LCT Election shall waive absence of a Payment or Bankruptcy Event of Default as to any Loan Party on the consummation date; pro forma EBITDA from an unconsummated LCT shall not expand basket capacity for unrelated transactions (and any interim reliance shall be retested upon LCT termination); and general Restricted Payment baskets shall require that no Default or Event of Default has occurred and is continuing. Substantially concurrent Revolving borrowings funding acquisition consideration shall be included in pro forma Leverage Ratio tests; aggregate projected synergy, cost-saving, and New Contract adjustments (whether or not initial revenue has been received) shall not exceed twenty percent (20%) of Consolidated EBITDA; and financial-covenant cross-references in audit-opinion covenants shall apply by both section number and defined covenant title.",
+      "residual_risk": "Extended 120-to-365-day regulatory or real-property collateral perfection delays can still leave newly debt-financed targets unpledged during distress."
+    },
+    "L3": {
+      "title": "180-day LCT sunset and closing-date holding-company equity pledge during regulatory approval windows",
+      "requirement": "Cap LCT signing-date locks at 180 days, require immediate closing-date pledge of acquisition HoldCo equity or escrow of proceeds pending regulatory subsidiary joinder, and require actual attachment-date ratio clearance for postponed liens.",
+      "criteria": [
+        "Bars LCT closing or incremental funding if a Payment or Bankruptcy Event of Default exists with respect to any Borrower or Material Guarantor on the consummation date.",
+        "Excludes unconsummated LCT target EBITDA from interim unrelated debt/RP tests (retesting if the LCT terminates) and gates general RP baskets on absence of any Default or Event of Default.",
+        "Counts concurrent Revolving Credit Facility borrowings (other than ordinary working-capital seasonal draws) inside simultaneous Ratio Incremental leverage calculations.",
+        "Subjects all projected cost-savings, synergy, and New Contract revenue add-backs to a single 15%-20% aggregate Consolidated EBITDA ceiling and pairs section cross-references with explicit defined-term titles.",
+        "Sunsets LCT signing-date ratio locks 180 days after execution unless retested, and requires immediate Day-1 pledge of acquisition parent equity (or proceeds escrow) while subsidiary regulatory approvals are pending.",
+        "Requires current pro forma ratio and lien-basket compliance on the date any deferred or springing collateral lien actually attaches."
+      ],
+      "rider": "No LCT Election shall waive absence of a Payment or Bankruptcy Event of Default as to any Loan Party on the consummation date; pro forma EBITDA from an unconsummated LCT shall not expand basket capacity for unrelated transactions (and any interim reliance shall be retested upon LCT termination); and general Restricted Payment baskets shall require that no Default or Event of Default has occurred and is continuing. Substantially concurrent Revolving borrowings funding acquisition consideration shall be included in pro forma Leverage Ratio tests; aggregate projected synergy, cost-saving, and New Contract adjustments (whether or not initial revenue has been received) shall not exceed twenty percent (20%) of Consolidated EBITDA; and financial-covenant cross-references in audit-opinion covenants shall apply by both section number and defined covenant title. Every LCT Test Date lock shall expire one hundred eighty (180) days after signing unless retested; acquisition HoldCo equity (or proceeds pending regulatory approval) shall be pledged on the Closing Date with subsidiary guarantees delivered within thirty (30) days of regulatory clearance; and no deferred Lien shall attach without current pro forma covenant compliance.",
+      "residual_risk": "Statutory gaming, telecom, or defense national-security rules (such as DCSA FOCI mitigation plans) continue to govern direct asset foreclosure remedies."
+    }
+  }
+}

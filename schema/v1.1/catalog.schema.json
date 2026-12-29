@@ -153,6 +153,12 @@
         "withdrawn"
       ]
     },
+    "DiscoverySource": {
+      "enum": [
+        "litil-discovery",
+        "public-precedent"
+      ]
+    },
     "HistoricalDate": {
       "oneOf": [
         {
@@ -1997,6 +2003,7 @@
         "revision",
         "pin",
         "state",
+        "discovery_source",
         "kind",
         "canonical_url",
         "json_url",
@@ -2040,6 +2047,9 @@
         },
         "state": {
           "$ref": "#/$defs/RecordState"
+        },
+        "discovery_source": {
+          "$ref": "#/$defs/DiscoverySource"
         },
         "kind": {
           "enum": [

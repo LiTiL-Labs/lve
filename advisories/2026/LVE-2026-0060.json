@@ -5,6 +5,7 @@
   "revision": 1,
   "pin": "LVE-2026-0060@1",
   "state": "published",
+  "discovery_source": "public-precedent",
   "kind": "stack",
   "canonical_url": "https://lve.litil.ai/LVE-2026-0060",
   "json_url": "https://lve.litil.ai/LVE-2026-0060.json",

@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0128",
+  "revision": 1,
+  "pin": "LVE-2026-0128@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0128",
+  "json_url": "https://lve.litil.ai/LVE-2026-0128.json",
+  "legacy_aliases": [],
+  "title": "The Optimum / CSC Holdings 30-Day Coupon-Grace Restricted-Payment Window",
+  "historical_tag": "(Optimum / CSC Holdings, 2026)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1046@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "CSC Holdings, LLC (Optimum Communications, Inc.) 4.500% Senior Guaranteed Notes due 2031 Indenture §§ 4.04(f)(5), 4.05(b)(14), 4.05(b)(18) & 6.01 (EX-4.2, May 13, 2021) paired with Q3 2026 Form 10-Q Note 9 ($528.25M Optimum CSC LLC Preferred) & Nov. 16 / Dec. 1, 2026 Skipped-Coupon Form 8-Ks",
+  "proposition": "Four months after consolidated vehicle Optimum CSC LLC issued $512.5 million of Series A Redeemable Preferred Units (including $200 million to controlling shareholder Patrick Drahi's Next Partner, L.P. for 80 million Class A common shares) and spent $140.7 million of CSC Holdings cash on a common tender offer, CSC Holdings skipped $178.96 million of November 16 and December 1, 2026 bond coupons into 30-day grace periods during which only a 'Default' (not an 'Event of Default') existed, leaving Section 4.05(b)(18)'s max($1,245M, 30% EBITDA) basket (gated only on 'no Event of Default') and Section 4.05(b)(14)'s uncapped Unrestricted-Sub stock-distribution basket (carrying zero Default gate) open right up to Day 30.",
+  "mechanics": [
+    "Q3 2026 Form 10-Q Note 9 and MD&A (pp. 51-63) publicly disclose that Optimum CSC LLC (reported inside CSC Holdings' consolidated financing cash flows, with $0 Redeemable Preferred at UnSub Group) issued $300M Series A Preferred for cash, $200M Preferred to Drahi's Next Partner, L.P. for 80M Class A common shares, and $12.5M to officers/directors, then spent $140.7M of CSC cash on a July 2026 Class A common tender ($528.25M accreted Preferred balance at Sept. 30, 2026).",
+    "On November 16 and December 1, 2026 (Form 8-K Item 2.04), CSC Holdings skipped $102.5M and $76.46M ($178.96M total) of semi-annual interest payments across five note tranches, entering 30-day indenture grace periods.",
+    "Under EX-4.2, skipping an interest coupon creates an immediate 'Default' on Day 1 that matures into an 'Event of Default' only on Day 31; yet general Restricted Payment basket Section 4.05(b)(18) (greater of $1,245M and 30% L2QA EBITDA) requires only that no 'Event of Default' exist, and Section 4.05(b)(14) allows uncapped distributions of Unrestricted Subsidiary Capital Stock with zero Default gate and an express Section 4.09(b)(1) exemption from affiliate-fairness review."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "optu-grace-window-rp",
+        "mode": "contract",
+        "class_pin": "LVC-1046@1",
+        "scenario_title": "30-day skipped-coupon 'Default' window leaves EoD-only and zero-Default RP baskets open",
+        "premise": "Issuer skips $178.96M of semi-annual bond coupons, triggering a 30-day grace period ('Default' exists; 'Event of Default' has not matured).",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "optu-ind-2021",
+          "optu-10q-2026",
+          "optu-8k-2026"
+        ],
+        "record_outcome": "Publicly active Nov.-Dec. 2026 30-day grace restructuring following May-July 2026 $528.25M Optimum CSC LLC Preferred & tender transactions.",
+        "steps": [
+          {
+            "id": "skip-coupons",
+            "actor": "Issuer (CSC Holdings)",
+            "clause_gate": "EX-4.2 § 6.01 (30-Day Interest Grace)",
+            "move": "Skips $102.5M Nov. 16 and $76.46M Dec. 1, 2026 bond coupons.",
+            "effect": "Creates an immediate 'Default,' while 'Event of Default' is tolled for 30 calendar days.",
+            "source_refs": [
+              "optu-ind-2021",
+              "optu-8k-2026"
+            ]
+          },
+          {
+            "id": "grace-rp-open",
+            "actor": "Issuer / Restricted Group",
+            "clause_gate": "EX-4.2 §§ 4.05(b)(14), 4.05(b)(18) & 4.09(b)(1)",
+            "move": "Accesses § 4.05(b)(18) ($1,245M / 30% EBITDA, EoD-only gate) or § 4.05(b)(14) (uncapped UnSub stock spin, zero Default gate + affiliate-review exempt).",
+            "effect": "Massive Restricted Payment and UnSub distribution capacity stays contractually open while bond interest goes unpaid.",
+            "source_refs": [
+              "optu-ind-2021"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 gates all general Restricted Payment and Unrestricted-Subsidiary distribution baskets on absence of any 'Default or Event of Default.'"
+            }
+          },
+          {
+            "id": "day-31-standoff",
+            "actor": "Holdout Noteholders",
+            "clause_gate": "EX-4.2 §§ 6.01(a)(5)(B) & 6.04",
+            "move": "Must wait until Day 31 grace expiry to accelerate (25% series threshold) or block majority interest waivers under § 6.04.",
+            "effect": "Creditors lack indenture-level injunctive lock over pre-Day-31 grace-window leakage.",
+            "source_refs": [
+              "optu-ind-2021",
+              "optu-8k-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Restricted Payment leakage freeze after skipping $179M bond coupons",
+          "before_label": "'No Default or EoD' Standard",
+          "after_label": "EX-4.2 'No EoD' / Zero-Gate Text",
+          "closed_label": "Under L1 Payment-Default Freeze",
+          "rows": [
+            {
+              "label": "Noteholder cash/asset protection during coupon skip",
+              "before_text": "RP baskets freeze Day 1 of skipped coupon",
+              "after_text": "$1.245B + UnSub stock spin stay open for 30 days",
+              "closed_text": "Frozen immediately upon any payment Default",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 100
+            },
+            {
+              "label": "Issuer / controller grace-window restructuring leverage",
+              "before_text": "Must pay coupons to keep RP baskets open",
+              "after_text": "Withholds $179M cash while keeping RP levers live",
+              "closed_text": "RP leakage blocked until skipped coupons cured",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Compare Neiman Marcus Unrestricted-Sub stock spin under similar § 4.05(b) architecture (LVE-2026-0067).",
+          "source_refs": [
+            "optu-ind-2021",
+            "optu-10q-2026",
+            "optu-8k-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2021-05-13"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2021-05-13"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-11-16"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-11-16"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Live 30-day coupon grace restructuring negotiations in late 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active live ~$22B CSC Holdings debt restructuring"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-05-13"
+          },
+          "description": "CSC Holdings issued its $1.50B 4.500% Senior Guaranteed Notes due 2031 under EX-4.2 with EoD-only and zero-Default RP baskets.",
+          "source_refs": [
+            "optu-ind-2021"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-05-29"
+          },
+          "description": "Optimum CSC LLC executed the $512.5M Series A Redeemable Preferred issuance / Next Partner share swap and July $140.7M common tender (Q3 10-Q Note 9).",
+          "source_refs": [
+            "optu-10q-2026"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-16"
+          },
+          "description": "CSC Holdings skipped $102.5M of Nov. 16 bond coupons (and $76.46M on Dec. 1) entering 30-day Default grace windows (Form 8-K Item 2.04).",
+          "source_refs": [
+            "optu-8k-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Senior Guaranteed and Senior Unsecured Noteholders within the ~$22.0B CSC Holdings debt stack whose coupons were skipped",
+      "moving_party": "Controlled cable issuer (Optimum / CSC Holdings / controlling shareholder) operating inside a 30-day coupon-skip grace window",
+      "protection_summary": "Immediate freeze on Restricted Payments and Unrestricted-Subsidiary equity leakage once the issuer stops paying bond interest.",
+      "protection_basis": "2021 Senior Guaranteed Notes Indenture EX-4.2 (§§ 4.05(b)(14), 4.05(b)(18), 4.09(b)(1), 6.01, 6.04).",
+      "holder_exposure": "During the 30 days after skipping $178.96M in cash bond coupons, the issuer remains legally permitted under EX-4.2 to distribute Unrestricted-Sub stock uncapped (§ 4.05(b)(14)) and use up to max($1,245M, 30% EBITDA) of general RP capacity (§ 4.05(b)(18)) because no 'Event of Default' matures until Day 31.",
+      "mover_optionality": "Withholds $179M of bond interest to force ad-hoc restructuring talks while keeping $1.245B+ and Unrestricted-Sub equity distribution levers live across the entire 30-day grace period.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Skipping interest into the 30-day grace period and executing pre-EoD Restricted Payments require zero creditor consent.",
+        "source_refs": [
+          "optu-ind-2021",
+          "optu-8k-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Open throughout the 30-day interest-payment grace window between coupon due date (Default) and Day 31 (Event of Default).",
+        "source_refs": [
+          "optu-ind-2021",
+          "optu-8k-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 4.05(b)(18) tests only 'no Event of Default' (omitting 'Default'), while Section 4.05(b)(14) omits both Default and Event of Default gates.",
+        "source_refs": [
+          "optu-ind-2021"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Coupon skips disclosed via Form 8-K Item 2.04 on Nov. 16 and Dec. 1, 2026.",
+        "source_refs": [
+          "optu-8k-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Value distributed out of the Restricted Group during a valid pre-EoD grace window cannot be clawed back via indenture covenant acceleration alone.",
+        "source_refs": [
+          "optu-ind-2021"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Up to $1.245B+ general RP basket + uncapped Unrestricted-Sub equity distribution capacity while $178.96M of coupons sit unpaid.",
+        "source_refs": [
+          "optu-ind-2021",
+          "optu-10q-2026",
+          "optu-8k-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "After Optimum's consolidated vehicle issued $512.5 million of redeemable preferred units (including $200 million to controlling owner Patrick Drahi for common shares) and spent $140.7 million buying back common stock, CSC Holdings skipped $179 million of bond coupons into a 30-day grace window where its $1.245 billion Restricted Payment basket and uncapped Unrestricted-Sub spin-out basket stayed wide open because only an 'Event of Default' on Day 31, not a Day-1 'Default,' shut them off."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "optu-10q-2026",
+      "locator": "Q3 2026 Form 10-Q Note 9 & EX-4.2 §§ 4.05(b)(14), (18) Summary",
+      "text": "Optimum CSC LLC issued $300.0M liquidation preference Series A Preferred Units for cash, $200.0M Preferred Units to Next Partner, L.P. in exchange for 80.0M Optimum Class A shares, and $12.5M Preferred Units to directors and officers, and expended $140.7M on a Class A tender offer prior to CSC Holdings entering 30-day coupon grace windows on Nov. 16 and Dec. 1, 2026 while EX-4.2 §§ 4.05(b)(14) and (18) required no absence of Default.",
+      "treatment": "summary",
+      "caption": "Reviewed synthesis of Q3 2026 Form 10-Q Note 9, Nov./Dec. 2026 Form 8-Ks, and EX-4.2 §§ 4.05(b)(14), (18)."
+    }
+  ],
+  "interpretation": {
+    "position": "Replacing 'no Default or Event of Default' with 'no Event of Default' (or omitting both) on billion-dollar Restricted Payment and Unrestricted-Sub spin-out baskets lets an issuer skip bond coupons on Day 1 and drain value out of the Restricted Group through Day 30.",
+    "strongest_counterargument": "State fraudulent-transfer law (UVTA) still polices insolvent dividend strips executed on the eve of a bond payment default, and Section 6.04 bars majority waiver of unpaid interest after Day 30.",
+    "response": "Fraudulent-transfer litigation takes years in bankruptcy court and faces contested valuation battles, whereas adding the three words 'Default or' before 'Event of Default' in Section 4.05(b)(14) and (18) freezes leakage instantaneously the day a coupon is skipped.",
+    "outcome": "untested",
+    "source_refs": [
+      "optu-ind-2021",
+      "optu-10q-2026",
+      "optu-8k-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York high-yield Indenture (May 13, 2021) and Q3 2026 Form 10-Q / Nov.-Dec. 2026 Form 8-K SEC filings.",
+    "reviewed_sources": [
+      {
+        "id": "optu-ind-2021",
+        "kind": "agreement",
+        "title": "CSC Holdings, LLC Form 8-K Exhibit 4.2 (4.500% Senior Guaranteed Notes due Nov. 15, 2031 Indenture)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001702780, Acc. No. 0001628280-21-010169, EX-4.2",
+        "pin_cite": "§§ 2.17(b), 4.04(f)(5), 4.05(b)(14), 4.05(b)(18), 4.09(b)(1), 6.01, 6.04",
+        "url": "https://www.sec.gov/Archives/edgar/data/1702780/000162828021010169/cscholdingsllcseniorguaran.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed May 13, 2021",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "optu-10q-2026",
+        "kind": "filing",
+        "title": "Optimum Communications, Inc. Q3 2026 Form 10-Q (ended Sept. 30, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001702780, Acc. No. 0001702780-26-000074",
+        "pin_cite": "Note 9 & MD&A pp. 51-63 ($528.25M Series A Redeemable Preferred)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000074/optu-20260930.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Nov. 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "optu-8k-2026",
+        "kind": "filing",
+        "title": "Optimum Communications, Inc. Form 8-K Item 2.04 (Nov. 16 & Dec. 1, 2026 Interest Grace Elections)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001702780, Acc. Nos. 0001702780-26-000077 & 0001702780-26-000080",
+        "pin_cite": "Item 2.04 ($102.5M & $76.46M coupon grace periods)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1702780/000170278026000077/optu-20261116.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Nov. 16 & Dec. 1, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Separates verified public indenture/10-Q facts from unfiled Optimum CSC LLC Series A Preferred governance certificates."
+    ],
+    "documents_not_reviewed": [
+      "Unfiled Series A Redeemable Preferred Certificate of Designations / LLC Agreement and Restricted vs. Unrestricted designation certificate for Optimum CSC LLC."
+    ],
+    "non_claims": [
+      "Whether Optimum CSC LLC's Series A Preferred matures prior to Feb. 14, 2032 (91 days post-Nov. 15, 2031, testing Disqualified Stock under § 4.04(f)(5)) depends on unfiled private LLC documents."
+    ]
+  },
+  "detection_prompt": "Check every Restricted Payment and Permitted Investment basket (especially general grower baskets and Unrestricted-Subsidiary stock distribution clauses like Neiman Marcus / Altice § 4.05(b)(14)/(18)) to verify whether they require 'no Default or Event of Default' rather than 'no Event of Default' (or zero default blocker).",
+  "related_advisories": [
+    "LVE-2026-0067",
+    "LVE-2026-0026",
+    "LVE-2026-0123"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

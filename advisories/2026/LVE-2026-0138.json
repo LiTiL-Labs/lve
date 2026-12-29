@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0138",
+  "revision": 1,
+  "pin": "LVE-2026-0138@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0138",
+  "json_url": "https://lve.litil.ai/LVE-2026-0138.json",
+  "legacy_aliases": [],
+  "title": "The Lions Gate Starz Spin-Off 50.1% Exit-Consent Covenant & Studio-Separation Strip",
+  "historical_tag": "(Lions Gate Capital Holdings, 2024)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1014@1",
+    "LVC-1001@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Lions Gate Capital Holdings LLC 5.500% Senior Notes due 2029 Indenture § 9.02(a) (Form 8-K EX-4.1, Apr. 1, 2021; amended via May 2024 Private Exchange & Exit-Consent Supplemental Indenture)",
+  "proposition": "In May 2024, Lions Gate Entertainment negotiated a private agreement with a bare >50% majority of its $715 million 5.500% Senior Notes due 2029 under Section 9.02(a) ('including consents obtained in connection with a purchase of, or tender offer or exchange offer for, Notes') to strip restrictive asset-sale, merger, restricted-payment, and subsidiary-guarantee covenants, allowing Lions Gate to separate its flagship motion-picture and television studio business (Lionsgate Studios) away from non-participating bondholders left solely at the shrinking Starz streaming silo.",
+  "mechanics": [
+    "Under Lions Gate's April 2021 5.500% Senior Notes Indenture (EX-4.1), bondholders originally enjoyed guarantees and consolidated asset-transfer protections spanning both the crown-jewel Motion Picture / Television Studio library and the Starz cable/streaming network, while Section 9.02(a) allowed a simple >50% majority in principal amount to amend or waive almost all negative covenants and non-all-guarantor releases via exit consents.",
+    "Ahead of spinning Lionsgate Studios into a separate public company (via Screaming Eagle SPAC), Lions Gate struck a private bilateral exchange with institutional holders owning just over 50% of the 5.500% Notes: participating holders delivered exit consents stripping the restrictive covenants and studio-separation blocks in exchange for new notes that traveled with the healthy Lionsgate Studios entity (incorporating studio coupon/maturity adjustments) while excluding retail and minority institutional holders.",
+    "Excluded minority bondholders (~45.5% of the tranche, ~$325.1M) received zero invitation to the initial private majority exchange and woke up holding stripped unsecured paper left solely at the lower-multiple Starz business without studio library recourse."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "lgf-private-exit-split",
+        "mode": "contract",
+        "class_pin": "LVC-1014@1",
+        "scenario_title": "Private 54.5% exchange migrates majority to Studio SpinCo and leaves 45.5% at stripped Starz",
+        "premise": "Media parent separates crown-jewel Studio division from legacy streaming unit without redeeming $715M 5.500% Notes at par.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "lgf-ind-2021"
+        ],
+        "record_outcome": "Executed May 2024 (~54.5% / $389.9M privately exchanged into Studio notes with exit consents; ~45.5% / $325.1M left stripped at Starz).",
+        "steps": [
+          {
+            "id": "private-50pct-lock",
+            "actor": "Issuer & Select 54.5% Institutions",
+            "clause_gate": "Section 9.02(a) Private Exchange Exit Consents",
+            "move": "Privately solicit 54.5% ($389.9M) of 2029 Notes to exchange into new Lionsgate Studios notes while excluding the remaining 45.5% ($325.1M).",
+            "effect": "Assembles a bare majority exit-consent vote behind closed doors with zero all-holder offer.",
+            "source_refs": [
+              "lgf-ind-2021"
+            ]
+          },
+          {
+            "id": "covenant-and-studio-strip",
+            "actor": "50.1% Exit-Consent Supplemental Indenture",
+            "clause_gate": "Section 9.02(a) Majority Amendment",
+            "move": "Executes Supplemental Indenture stripping asset-sale, restricted-payment, merger, and Studio guarantee restrictions.",
+            "effect": "Separates Lionsgate Studios completely out of the legacy 2029 Notes credit group.",
+            "source_refs": [
+              "lgf-ind-2021"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Formal TIA § 316(b) core-payment protections under L1 do not fire because coupon and maturity on the Starz stub remain unchanged.",
+                "L2": "Requiring 66.7% consent for all-guarantor releases under L2 misses partial division guarantee strips and private 50.1% covenant deletions unless equal-offer rules apply."
+              },
+              "how_stopped": "L3 invalidates exit consents obtained in any exchange not offered pro rata on identical terms (including fees) to 100% of Holders and requires 75%-90% consent for division spin-offs or guarantee strips."
+            }
+          },
+          {
+            "id": "stranded-starz-stub",
+            "actor": "Excluded 45.5% Minority Noteholders",
+            "clause_gate": "Post-Marblegate Stub Note",
+            "move": "Left holding covenant-stripped unsecured notes backed solely by Starz while participating 54.5% peers hold Studio debt.",
+            "effect": "Splits secondary-market bond value sharply inside a formerly fungible CUSIP.",
+            "source_refs": [
+              "lgf-ind-2021"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Credit recourse & intra-series parity across $715M 5.500% Notes",
+          "before_label": "Combined Studio + Starz Credit",
+          "after_label": "Post-May 2024 Private Split",
+          "closed_label": "Under L3 All-Holder Pro-Rata Exit Lock",
+          "rows": [
+            {
+              "label": "Excluded 45.5% minority noteholder credit backing",
+              "before_text": "Full Studio library + Starz + intact covenants",
+              "after_text": "Left at Starz only with covenants stripped",
+              "closed_text": "Equal pro-rata Studio exchange right + 75%+ spin lock",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 30,
+              "closed_weight": 95
+            },
+            {
+              "label": "Issuer + 54.5% private coalition value capture",
+              "before_text": "Must redeem at par or offer to 100% of class",
+              "after_text": "Avoids par redemption; migrates 54.5% to Studio alone",
+              "closed_text": "Must open exchange on equal terms to all Holders",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Reflects Lions Gate's May 2024 private exchange under EX-4.1 § 9.02(a).",
+          "source_refs": [
+            "lgf-ind-2021"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2021-04-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2021-04-01"
+      },
+      "first_exercised_date": {
+        "precision": "month",
+        "value": "2024-05"
+      },
+      "first_public_date": {
+        "precision": "month",
+        "value": "2024-05"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Public market outcry among excluded institutional bondholders in May 2024"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated under post-Marblegate New York exit-consent doctrine"
+      },
+      "closed_date": {
+        "precision": "month",
+        "value": "2024-05"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-04-01"
+          },
+          "description": "Lions Gate Capital Holdings LLC issued its 5.500% Senior Notes due 2029 (EX-4.1) permitting >50% exit-consent covenant amendments under § 9.02(a).",
+          "source_refs": [
+            "lgf-ind-2021"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "month",
+            "value": "2024-05"
+          },
+          "description": "Lions Gate executed a private >50% majority note exchange and Supplemental Indenture stripping covenants to separate Lionsgate Studios from Starz.",
+          "source_refs": [
+            "lgf-ind-2021"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Excluded ~45.5% ($325.1M) minority 5.500% Senior Noteholders left at the Starz streaming silo",
+      "moving_party": "Issuer (Lions Gate) and privately solicited ~54.5% ($389.9M) majority bondholder coalition migrating to Lionsgate Studios",
+      "protection_summary": "All-business credit recourse across both Lionsgate Studios and Starz protected by asset-sale, restricted-payment, and 'substantially all' merger covenants.",
+      "protection_basis": "2021 5.500% Senior Notes due 2029 Indenture (Form 8-K EX-4.1, Apr. 1, 2021).",
+      "holder_exposure": "Because Section 9.02(a) explicitly validates simple-majority exit consents in private exchanges and post-Marblegate New York law permits stripping asset/guarantee covenants without formal coupon/principal edits, 50.1% of bondholders can migrate to the crown-jewel spin-co while leaving 49.9% stranded behind at the weaker stub.",
+      "mover_optionality": "Splits a single bond series down the middle: >50% insiders get clean Studio credit migration without paying a par Change-of-Control/make-whole redemption across the entire $715M tranche.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed privately between the issuer and institutional holders owning >50% of outstanding 2029 Notes.",
+        "source_refs": [
+          "lgf-ind-2021"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Section 9.02(a) requires only a bare majority in principal amount with zero pro-rata all-holder exchange offer duty.",
+        "source_refs": [
+          "lgf-ind-2021"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 9.02(a) expressly authorizes majority amendments via 'consents obtained in connection with a purchase of, or tender offer or exchange offer for, Notes.'",
+        "source_refs": [
+          "lgf-ind-2021"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Negotiated privately under NDAs with select institutional holders and announced fait accompli upon Supplemental Indenture execution.",
+        "source_refs": [
+          "lgf-ind-2021"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Protected under New York exit-consent precedent (Katz v. Oak Industries; Marblegate) where core payment dates and stated rates on the stub notes remain untouched.",
+        "source_refs": [
+          "lgf-ind-2021"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Loss of recourse to the core Motion Picture & TV Studio library across ~$325.1M (45.5%) of excluded stub notes.",
+        "source_refs": [
+          "lgf-ind-2021"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Instead of redeeming its $715 million bond tranche to spin off its flagship movie and TV studio, Lions Gate privately cut a deal with 54.5% ($389.9 million) of bondholders to move their bonds over to the studio (stepping up to 6.00% due 2030 upon separation) while using their exit votes to strip covenants and leave the excluded 45.5% ($325.1 million) behind at Starz."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "lgf-ind-2021",
+      "locator": "5.500% Senior Notes due 2029 Indenture (EX-4.1), Section 9.02(a)",
+      "text": "Except as provided below in this Section 9.02, the Issuer and the Trustee may amend or supplement this Indenture, the Notes or the Notes Guarantees with the consent of the Holders of a majority in principal amount of the Notes (including Additional Notes, if any) then outstanding voting as a single class (including, without limitation, consents obtained in connection with a purchase of, or tender offer or exchange offer for, Notes)",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "with the consent of the Holders of a majority in principal amount of the Notes",
+        "consents obtained in connection with a purchase of, or tender offer or exchange offer for, Notes"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 9.02(a) empowers a 50.1% privately solicited exchange group to strip covenants and split division guarantees against excluded minority holders."
+    }
+  ],
+  "interpretation": {
+    "position": "Lions Gate extended exit-consent mechanics from distressed bankruptcy-avoidance workouts into healthy corporate spin-off M&A: rather than offering an exchange to 100% of the bond series, an issuer can migrate 50.1% to SpinCo and strand 49.9% at RemainCo.",
+    "strongest_counterargument": "Standard high-yield indentures since Katz v. Oak Industries (Del. Ch. 1986) have permitted majority exit consents in exchange offers so issuers can reconfigure business lines without par make-whole holdups.",
+    "response": "Katz involved a public exchange offer open equally to 100% of bondholders; pairing 50.1% exit-consent covenant strips with a *private* selective exchange closed to the other 49.9% creates pure intra-class wealth transfer unless indentures mandate all-holder pro-rata exchange eligibility.",
+    "outcome": "untested",
+    "source_refs": [
+      "lgf-ind-2021"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York high-yield Senior Notes Indenture (Apr. 1, 2021; restructured May 2024).",
+    "reviewed_sources": [
+      {
+        "id": "lgf-ind-2021",
+        "kind": "agreement",
+        "title": "Lions Gate Capital Holdings LLC Form 8-K Exhibit 4.1 (5.500% Senior Notes due 2029 Indenture)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000929351, Acc. No. 0001193125-21-104181, EX-4.1",
+        "pin_cite": "§ 9.02(a) (Majority Exit Consents)",
+        "url": "https://www.sec.gov/Archives/edgar/data/929351/000119312521104181/d149794dex41.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Apr. 1, 2021",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the verbatim April 1, 2021 Section 9.02(a) exit-consent text powering the May 2024 Studio/Starz note split."
+    ],
+    "documents_not_reviewed": [
+      "Private May 2024 Exchange Agreements with participating >50% noteholders."
+    ],
+    "non_claims": [
+      "Documents a lawful majority exit-consent spin-off split under New York indenture boilerplate; no court invalidated the May 2024 Supplemental Indenture."
+    ]
+  },
+  "detection_prompt": "In high-yield indentures, check Section 9.02 to see whether exit consents can be collected in a *privately negotiated* non-pro-rata exchange closed to minority holders (rather than a tender/exchange offer open on equal terms to 100% of the series) and check supermajority thresholds (75%-90%) for division spin-offs and guarantee releases.",
+  "related_advisories": [
+    "LVE-2026-0114",
+    "LVE-2026-0125",
+    "LVE-2026-0022",
+    "LVE-2026-0067"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

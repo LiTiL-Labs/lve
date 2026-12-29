@@ -1,0 +1,289 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0130",
+  "revision": 1,
+  "pin": "LVE-2026-0130@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0130",
+  "json_url": "https://lve.litil.ai/LVE-2026-0130.json",
+  "legacy_aliases": [],
+  "title": "The Shoulder Innovations 10:1 Single-Share Pay-to-Play Cliff & Authorized-Share Veto Sunset",
+  "historical_tag": "(Shoulder Innovations S-1/A Charter, 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1047@1",
+    "LVC-1028@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Shoulder Innovations, Inc. Restated Certificate of Incorporation Art. IV.A Subsecs. 2(e), 3(a)-(g) & 4(n)(i)-(ii) (Form S-1/A EX-3.1, filed July 24, 2025)",
+  "proposition": "In Shoulder Innovations' July 2025 S-1/A charter, Subsection 4(n) imposes a binary 10-to-1 reverse-conversion pay-to-play cramdown across a holder's entire Series E stake (while freezing voluntary conversion until 10 business days after Tranche 2) so underfunding Tranche 2 by 1 single share ($0.6828) wipes out 98.13% of a 10M-share holder's payout at a $150M exit ($8.03M down to $0.15M), while Subsection 2(e) keys Series E's separate class veto to 20% of AUTHORIZED shares (58,774,332) rather than issued shares and Subsection 3 stacks six uncapped participating preferred tiers ($116.40M Common dead-zone).",
+  "mechanics": [
+    "Subsection 3(a)-(g) stacks six strictly senior liquidation preferences (Series E -> D -> C -> B -> A -> Seed) totaling $116.40M (leaving Common at $0 below $116.40M), after which all six preferred series participate uncapped forever alongside Common.",
+    "Subsection 4(n)(i)-(ii) freezes all Series E voluntary 1:1 conversion until 10 business days after the Second Tranche Closing and forcibly converts 'every ten (10) shares of the Series E Preferred to one (1) share of the Common Stock' if a holder fails to fund 100% of its Tranche 2 allocation; missing 1 share ($0.6828) strips both the senior liquidation preference and uncapped participation PLUS 90% of common shares (a $7.8843M / 98.13% instant loss on 10M shares at a $150M exit).",
+    "Subsection 2(e) terminates Series E's separate 60% protective veto unless 'at least twenty percent (20%) of the authorized shares of the Series E Preferred remains outstanding' (11,754,867 shares measured against the 58,774,332 authorized pool, even before Tranche 2 is issued) and never blocks amendments cutting the entire Preferred class uniformly."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Pre-IPO preferred charter structure filed on Form S-1/A EX-3.1 prior to IPO conversion; Delaware courts enforce explicit charter pay-to-play conversion formulas adopted under DGCL §§ 151 and 242.",
+      "source_refs": [
+        "si-charter-2025"
+      ]
+    },
+    "paths": [
+      {
+        "id": "si-pay-to-play-cliff",
+        "mode": "contract",
+        "class_pin": "LVC-1047@1",
+        "scenario_title": "1-share ($0.68) Tranche 2 shortfall triggers 98.13% ($7.88M) 10:1 pay-to-play wipeout",
+        "premise": "10M-share Series E holder faces Tranche 2 call (40M common baseline; $150M exit) while voluntary conversion is frozen under Subsec. 4(n)(ii).",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "si-charter-2025"
+        ],
+        "record_outcome": "Exact $8.0343M -> $0.1500M ($7.8843M / 98.13% loss) payout difference computed from Form S-1/A Exhibit 3.1.",
+        "steps": [
+          {
+            "id": "conversion-freeze",
+            "actor": "Charter Subsec. 4(n)(ii) & 2(e)",
+            "clause_gate": "Voluntary Conversion Freeze & 20% Authorized Veto",
+            "move": "Locks all voluntary 1:1 Common conversion until 10 business days post-Tranche-2; veto requires >11.75M shares (20% of 58.77M authorized).",
+            "effect": "Minority Series E holder cannot defensively convert 1:1 to Common ahead of Tranche 2.",
+            "source_refs": [
+              "si-charter-2025"
+            ]
+          },
+          {
+            "id": "one-share-shortfall",
+            "actor": "Minority Series E Holder",
+            "clause_gate": "Subsec. 4(n)(i) All-Shares Trigger",
+            "move": "Underfunds Tranche 2 pro-rata allocation by 1 share ($0.6828) (or declines partial participation).",
+            "effect": "Triggers mandatory 10:1 reverse conversion across ALL 10,000,000 held Series E shares -> 1,000,000 Common shares.",
+            "source_refs": [
+              "si-charter-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Up-C debt/tax ordering fixes under L1 do not alter binary all-shares charter pay-to-play formulas."
+              },
+              "how_stopped": "L2 applies pay-to-play conversion strictly in proportion to the unfunded pro-rata fraction after a 5-business-day written cure notice."
+            }
+          },
+          {
+            "id": "double-dip-wipeout",
+            "actor": "6-Tier Uncapped Participating Stack",
+            "clause_gate": "Subsecs. 3(a)-(g) ($116.40M Stacked Prefs)",
+            "move": "At a $150M exit, participating Series E-Seed take $116.40M off the top AND double-dip on the remaining $33.60M.",
+            "effect": "Crammed-down holder's 1M Common shares receive $0.15M instead of $8.0343M (-98.13%).",
+            "source_refs": [
+              "si-charter-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "10M-share Series E payout at $150M exit upon 1-share ($0.68) Tranche 2 shortfall",
+          "before_label": "Full Tranche 2 ($8.03M)",
+          "after_label": "Short 1 Share ($0.15M)",
+          "closed_label": "Under L2 Proportional + Cure Rider",
+          "rows": [
+            {
+              "label": "Minority Series E holder exit recovery",
+              "before_text": "$8.0343M (1x pref + uncapped participation)",
+              "after_text": "$0.1500M (-$7.8843M / -98.13% cliff wipeout)",
+              "closed_text": "$8.0343M after 5-day $0.68 cure (or proportional cut)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 2,
+              "closed_weight": 100
+            },
+            {
+              "label": "Participating syndicate accretion from forfeited stake",
+              "before_text": "Pro-rata share of waterfall",
+              "after_text": "Captures $7.88M wiped from non-participating holder",
+              "closed_text": "Accretes strictly on unfunded fractional shortfall",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 98,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Computed directly from verbatim Shoulder Innovations Form S-1/A EX-3.1 share counts and Original Issue Prices.",
+          "source_refs": [
+            "si-charter-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-07-24"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-07-24"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Audited on verbatim July 24, 2025 Form S-1/A EX-3.1"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-07-24"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated public SEC S-1/A charter discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated"
+      },
+      "closed_date": {
+        "precision": "month",
+        "value": "2025-08"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-07-24"
+          },
+          "description": "Shoulder Innovations filed its pre-IPO Restated Certificate of Incorporation on Form S-1/A EX-3.1.",
+          "source_refs": [
+            "si-charter-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Historical Only",
+  "profiles": [
+    {
+      "protected_party": "Minority Series E investors facing Tranche 2 capital calls and Common founders sitting behind $116.4M of 6-tier uncapped double-dipping preferred",
+      "moving_party": "Lead Tranche 2 syndicate / Board enforcing binary 10:1 pay-to-play cramdown and authorized-share veto thresholds",
+      "protection_summary": "Proportional pay-to-play dilution, voluntary 1:1 common-conversion escape right, and Series E protective class veto.",
+      "protection_basis": "Restated Certificate of Incorporation Art. IV.A Subsecs. 2(e), 3(a)-(g), and 4(n)(i)-(ii) (Form S-1/A EX-3.1).",
+      "holder_exposure": "Because Subsection 4(n)(ii) freezes voluntary 1:1 conversion before Tranche 2 and applies 10:1 cramdown across 100% of a holder's shares rather than the unfunded shortfall fraction, a $0.68 wire/rounding shortfall destroys 98.13% of economic value.",
+      "mover_optionality": "Coerces 100% Tranche 2 funding under threat of total preference + 90% share wipeout while keeping Series E's class veto dormant whenever Tranche 1 issued shares sit below 20% of total two-tranche authorized shares.",
+      "who": {
+        "value": "coalition",
+        "detail": "Structured by the lead Series E syndicate and Board calling Tranche 2.",
+        "source_refs": [
+          "si-charter-2025"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Fires at the Second Tranche Closing funding deadline.",
+        "source_refs": [
+          "si-charter-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly codified in Subsection 4(n) ('every ten (10) shares ... to one (1) share') and Subsection 2(e) ('authorized shares').",
+        "source_refs": [
+          "si-charter-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Tranche 2 closing notice governed by Series E purchase documents; charter filed publicly on Form S-1/A.",
+        "source_refs": [
+          "si-charter-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Automatic charter mandatory conversion executes immediately upon Tranche 2 shortfall with voluntary 1:1 conversion frozen.",
+        "source_refs": [
+          "si-charter-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "98.13% ($7.88M of $8.03M) wipeout on a 10M-share Series E position at a $150M exit, plus $116.4M Common dead-zone.",
+        "source_refs": [
+          "si-charter-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Shoulder Innovations' charter froze voluntary conversion into common stock and imposed an all-or-nothing 10-to-1 reverse split on any Series E investor who underfunded Tranche 2 by even one 68-cent share, wiping out 98.1% of their stake while measuring Series E's protective veto against unissued authorized shares."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "si-charter-2025",
+      "locator": "Restated Certificate of Incorporation, Art. IV.A Subsections 2(e) & 4(n)(i)",
+      "text": "For so long as at least twenty percent (20%) of the authorized shares of the Series E Preferred remains outstanding ... every ten (10) shares of the Series E Preferred to one (1) share of the Common Stock",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "twenty percent (20%) of the authorized shares of the Series E Preferred",
+        "every ten (10) shares of the Series E Preferred to one (1) share of the Common Stock"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Subsection 2(e) measures veto survival against total authorized shares while Subsection 4(n) imposes binary 10:1 cramdown."
+    }
+  ],
+  "interpretation": {
+    "position": "Standard NVCA pay-to-play converts only the *unfunded pro-rata fraction* 1:1 into Common (or Shadow Preferred); pairing a voluntary-conversion freeze with an all-shares 10:1 Common cramdown and an authorized-share veto denominator turns a 1-share error into near-total confiscation.",
+    "strongest_counterargument": "Tranched medtech venture financings rely on severe 10:1 punitive cliffs to guarantee Tranche 2 syndicate funding when clinical risk is high.",
+    "response": "Applying the 10:1 penalty strictly to the *unfunded fraction* after a 5-business-day cure notice preserves strong Tranche 2 deterrence while eliminating the $7.88M single-share cliff, and measuring vetoes against *issued* shares prevents accidental Tranche-1 disenfranchisement.",
+    "outcome": "untested",
+    "source_refs": [
+      "si-charter-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware Venture Preferred Restated Certificate of Incorporation (Form S-1/A EX-3.1, July 24, 2025).",
+    "reviewed_sources": [
+      {
+        "id": "si-charter-2025",
+        "kind": "filing",
+        "title": "Shoulder Innovations, Inc. Form S-1/A Exhibit 3.1 (Restated Certificate of Incorporation)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001699350, Acc. No. 0001628280-25-035833, EX-3.1",
+        "pin_cite": "Art. IV.A Subsecs. 1(a), 2(e), 3(a)-(g), 4(n)(i)-(ii)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1699350/000162828025035833/",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed July 24, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Exact waterfall arithmetic computed from Exhibit 3.1 ($116.40M 6-tier stacked liquidation preferences, 10:1 pay-to-play conversion cliff, and 11,754,867-share 20%-of-authorized veto threshold)."
+    ],
+    "documents_not_reviewed": [
+      "Series E Stock Purchase Agreement Tranche 2 milestone schedules."
+    ],
+    "non_claims": [
+      "Pre-IPO charter architecture analyzed prior to IPO conversion; Delaware DGCL § 151(c)/(e) generally enforces explicit charter mandatory-conversion formulas (compare WatchMark v. ARGO Global Capital)."
+    ]
+  },
+  "detection_prompt": "In tranched preferred charters, check (1) whether pay-to-play applies to 100% of held shares or only the unfunded pro-rata fraction, (2) whether voluntary 1:1 conversion is frozen before Tranche 2, and (3) whether protective class-veto thresholds divide by 'authorized shares' instead of 'initially issued shares.'",
+  "related_advisories": [
+    "LVE-2026-0054",
+    "LVE-2026-0129",
+    "LVE-2026-0131"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

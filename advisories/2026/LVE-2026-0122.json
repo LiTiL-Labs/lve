@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0122",
+  "revision": 1,
+  "pin": "LVE-2026-0122@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0122",
+  "json_url": "https://lve.litil.ai/LVE-2026-0122.json",
+  "legacy_aliases": [],
+  "title": "The Wolfspeed $1.5B DoW Loan vs. CHIPS-Grant Priming Wall & Pentagon FOCI Cap",
+  "historical_tag": "(Wolfspeed, 2025 to 2026)",
+  "historical_event": "firstPublicDate",
+  "class_pins": [
+    "LVC-1046@1",
+    "LVC-1003@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Corporate Governance"
+  ],
+  "governing_law": "New York / Federal (32 C.F.R. § 117.11(d))",
+  "affected_instrument": "Wolfspeed, Inc. 2L Convertible Notes Indenture §§ 1.01, 3.12(B)(xii) & Permitted Liens (J) (EX-4.3, Sept. 29, 2025) paired with Renesas Investor Rights Agreement §§ 2.2(a)(x) & 3.1 (EX-10.2, Sept. 29, 2025) and Oct. 7, 2026 $1.50B DoW/OSC Conditional Commitment",
+  "proposition": "When Wolfspeed signed a $1.50 billion U.S. Department of War / Office of Strategic Capital conditional loan commitment in October 2026, verbatim inspection of its September 2025 2L Indenture (EX-4.3 § 3.12(B)(xii)) revealed that its $1.50 billion Siler City government-priming basket is split strictly into $750 million of 'DOE Financing' (defined strictly as Department of Energy LPO debt) plus $750 million of obligations 'in respect of award disbursements received pursuant to governmental grants under the CHIPS Act,' blocking a $1.50 billion DoW loan without 1L/2L noteholder consent, while Investor Rights Agreement Section 3.1 subjects Japanese creditor Renesas's post-ESPP voting-cap release to overriding Pentagon DCSA FOCI limits.",
+  "mechanics": [
+    "Superficial summaries read EX-4.3 Section 3.12(B)(xii) and Permitted Liens (J) as a generic $1.50 billion federal-government priming basket; verbatim Section 3.12(B)(xii) actually bifurcates capacity into (1) up to $750M of 'DOE Financing' (strictly U.S. Department of Energy Loan Programs Office debt under Section 1.01) and (2) up to $750M owing to Commerce/CHIPS/other U.S. agencies strictly 'in respect of award disbursements received pursuant to governmental grants under the CHIPS Act' (grant clawbacks, not a $1.50B Department of War loan), while general 1L Credit Facilities under Section 3.12(B)(xviii) are capped at $1.385B (nearly filled by $1.259B 1L Notes).",
+    "Consequently, Wolfspeed cannot close a $1.50B DoW/OSC senior priming loan under existing EX-4.3 baskets without redeeming secured notes or buying formal 1L/2L noteholder consents.",
+    "Simultaneously, Investor Rights Agreement (EX-10.2) Section 2.2(a)(x) omitted an Employee Stock Purchase Plan carve-out (so Wolfspeed's Oct. 27, 2026 ESPP shareholder vote textually armed Renesas to terminate its 9.9% voting / 39.9% ownership standstill caps), yet two paragraphs later Section 3.1 ('FOCI Mitigation Plan Compliance') grants overriding supremacy to Wolfspeed's Pentagon Defense Counterintelligence and Security Agency (DCSA) FOCI Mitigation Plan (32 C.F.R. § 117.11(d))."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "wolf-dow-priming-wall",
+        "mode": "contract",
+        "class_pin": "LVC-1046@1",
+        "scenario_title": "$1.50B DoW/OSC loan collides with DOE-only / CHIPS-grant priming basket",
+        "premise": "Issuer signs a $1.50B Dept. of War / Office of Strategic Capital loan commitment while holding $61.3M cushion above its $350M cash floor.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "wolf-2l-2025",
+          "wolf-ira-2025",
+          "wolf-10q-2026"
+        ],
+        "record_outcome": "Active late-2026 public SEC capital-structure negotiation verified across EX-4.3, EX-10.2, and Q1 FY27 Form 10-Q.",
+        "steps": [
+          {
+            "id": "dow-commitment",
+            "actor": "Issuer (Wolfspeed)",
+            "clause_gate": "Oct. 7, 2026 $1.50B DoW/OSC Commitment",
+            "move": "Pivots federal fab financing to a $1.50B U.S. Dept. of War / OSC loan facility.",
+            "effect": "Seeks senior priming collateral over Siler City / fab assets under EX-4.3.",
+            "source_refs": [
+              "wolf-10q-2026"
+            ]
+          },
+          {
+            "id": "agency-grant-wall",
+            "actor": "1L / 2L Secured Noteholders",
+            "clause_gate": "EX-4.3 § 3.12(B)(xii) & Permitted Liens (J)",
+            "move": "Enforce literal split: $750M 'DOE Financing' (Energy Dept. only) + $750M 'governmental grants under the CHIPS Act.'",
+            "effect": "DoW/OSC is neither DOE LPO nor a CHIPS grant, and § 3.12(B)(xviii) 1L cap ($1.385B) is already ~$1.26B full.",
+            "source_refs": [
+              "wolf-2l-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Adding ESPP carve-outs to IRA § 2.2(a)(x) alone fixes the standstill typo without harmonizing federal agency debt/lien baskets."
+              },
+              "how_stopped": "L2 defines permitted federal fab-financing baskets functionally across U.S. federal credit agencies (DOE, DoW/OSC, Commerce) up to an explicit aggregate senior-debt dollar cap."
+            }
+          },
+          {
+            "id": "foci-and-consent",
+            "actor": "Noteholders & Pentagon DCSA",
+            "clause_gate": "Indenture Consent & IRA § 3.1 FOCI Supremacy",
+            "move": "1L/2L holders gain consent-amendment leverage while IRA § 3.1 caps Renesas's post-ESPP voting power at DCSA FOCI limits.",
+            "effect": "Both priming-loan closing and foreign holder control require formal bilateral clearances.",
+            "source_refs": [
+              "wolf-2l-2025",
+              "wolf-ira-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Unilateral $1.50B federal priming debt headroom under EX-4.3",
+          "before_label": "Assumed $1.5B Gov't Basket",
+          "after_label": "Actual § 3.12(B)(xii) Text",
+          "closed_label": "Under L2 Agency-Neutral Cap",
+          "rows": [
+            {
+              "label": "Issuer unilateral DoW loan priming capacity",
+              "before_text": "$1.50B government basket assumed",
+              "after_text": "$0 DoW loan under § 3.12(B)(xii) (~$126M left in xviii)",
+              "closed_text": "Explicit agency-neutral federal loan cap",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 90
+            },
+            {
+              "label": "1L/2L bondholder consent & holdout leverage",
+              "before_text": "Primed automatically up to $1.50B",
+              "after_text": "Hard veto / consent-fee gate on $1.50B DoW loan",
+              "closed_text": "Protected strictly above agreed dollar priming cap",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 95,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "Weights reflect verbatim EX-4.3 § 3.12(B)(xii) & (xviii) vs. Nov. 5, 2026 Form 10-Q.",
+          "source_refs": [
+            "wolf-2l-2025",
+            "wolf-10q-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-09-29"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-09-29"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-10-07"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-11-05"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Active live consent and definitive-loan negotiation as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open live capital-structure negotiation"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-09-29"
+          },
+          "description": "Wolfspeed executed its 2L Convertible Notes Indenture (EX-4.3) and Renesas Investor Rights Agreement (EX-10.2).",
+          "source_refs": [
+            "wolf-2l-2025",
+            "wolf-ira-2025"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-07"
+          },
+          "description": "Wolfspeed signed a $1.50B conditional loan commitment with the U.S. Dept. of War / Office of Strategic Capital; ESPP approved Oct. 27, 2026.",
+          "source_refs": [
+            "wolf-10q-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-05"
+          },
+          "description": "Q1 FY27 Form 10-Q reported unrestricted cash at $411.3M ($61.3M above the $350M minimum-cash floor) pending definitive DoW loan closing.",
+          "source_refs": [
+            "wolf-10q-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Issuer (Wolfspeed) seeking $1.50B DoW/OSC priming debt without consent fees, and foreign anchor creditor (Renesas) seeking post-ESPP voting freedom",
+      "moving_party": "1L and 2L Secured Noteholders ($757.1M 2L & $1.26B 1L) enforcing § 3.12(B)(xii)'s agency/grant wall, and DCSA enforcing § 3.1 FOCI limits",
+      "protection_summary": "Assumed $1.50B federal semiconductor financing basket in § 3.12(B)(xii) and ESPP-triggered voting-cap termination in IRA § 2.2(a)(x).",
+      "protection_basis": "2L Indenture EX-4.3 § 3.12(B)(xii) and Investor Rights Agreement EX-10.2 §§ 2.2(a)(x), 3.1.",
+      "holder_exposure": "Switching federal semiconductor funding from a DOE LPO loan + CHIPS Commerce grant to a $1.50B Department of War loan hits an exact agency-name and grant-vs-loan textual wall in EX-4.3, handing 1L/2L bondholders consent-fee holdout leverage.",
+      "mover_optionality": "2L and 1L noteholders can demand consent fees, par paydowns, or tightened covenants before allowing a $1.50B DoW senior lien on Siler City / Mohawk Valley assets.",
+      "who": {
+        "value": "coalition",
+        "detail": "Enforced by requisite 1L/2L noteholder consent majorities under EX-4.1 and EX-4.3.",
+        "source_refs": [
+          "wolf-2l-2025",
+          "wolf-10q-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered upon closing definitive documentation for the Oct. 7, 2026 $1.50B DoW/OSC loan commitment.",
+        "source_refs": [
+          "wolf-10q-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Agency-specific 'DOE Financing' and 'grants under the CHIPS Act' definitions collide with a DoW/OSC loan; IRA § 3.1 FOCI overrides § 2.2(a)(x).",
+        "source_refs": [
+          "wolf-2l-2025",
+          "wolf-ira-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Publicly verifiable across EX-4.3, EX-10.2, and the Nov. 5, 2026 Q1 FY27 Form 10-Q.",
+        "source_refs": [
+          "wolf-2l-2025",
+          "wolf-ira-2025",
+          "wolf-10q-2026"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Curable via a negotiated majority 1L/2L supplemental indenture consent or full refinancing takeout.",
+        "source_refs": [
+          "wolf-2l-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Unilateral priming capacity for a $1.50B federal defense-industrial loan and foreign creditor voting conversion.",
+        "source_refs": [
+          "wolf-2l-2025",
+          "wolf-ira-2025",
+          "wolf-10q-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Wolfspeed drafted a $1.5 billion government-financing basket expecting Energy Department loans and Commerce CHIPS grants, so when federal funding shifted to a $1.5 billion Department of War loan, the narrow agency and 'grants' wording handed existing bondholders a hard veto over priming liens."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "wolf-2l-2025",
+      "locator": "2L Convertible Notes Indenture (EX-4.3), Section 3.12(B)(xii) & Section 1.01",
+      "text": "in respect of award disbursements received pursuant to governmental grants under the CHIPS Act",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "award disbursements received pursuant to governmental grants under the CHIPS Act"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Prong (2) of § 3.12(B)(xii) covers CHIPS Act grant disbursements ($750M) alongside DOE LPO debt ($750M), omitting a $1.50B Department of War senior loan."
+    }
+  ],
+  "interpretation": {
+    "position": "Drafting industrial-policy priming baskets by hard-coding one federal cabinet agency ('United States Department of Energy Loan Programs Office') and one instrument form ('governmental grants under the CHIPS Act') creates an unintended noteholder holdout wall when Washington shifts industrial lending to the Department of War's Office of Strategic Capital.",
+    "strongest_counterargument": "Noteholders intentionally bargained for narrow DOE/CHIPS-grant wording so a $750M non-repayable Commerce grant could not secretly become $1.50B of priming interest-bearing senior debt ahead of their liens.",
+    "response": "That exact asymmetric bargain illustrates why reading full Article I and Section 3.12 text beats headline debt summaries: what looks like a $1.5B 'government basket' in 10-K summaries is actually a $750M loan cap restricted to a different federal department.",
+    "outcome": "untested",
+    "source_refs": [
+      "wolf-2l-2025",
+      "wolf-ira-2025",
+      "wolf-10q-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York 2L Indenture and Investor Rights Agreement (Sept. 29, 2025) vs. Oct.-Nov. 2026 SEC filings.",
+    "reviewed_sources": [
+      {
+        "id": "wolf-2l-2025",
+        "kind": "agreement",
+        "title": "Wolfspeed, Inc. Form 8-K Exhibit 4.3 (2L Convertible Notes Indenture due June 2031)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000895419, Acc. No. 0001193125-25-224251, EX-4.3",
+        "pin_cite": "§§ 1.01 ('DOE Financing', 'Excluded Subsidiary'), 3.12(B)(xii), 3.12(B)(xviii), Permitted Liens (J)",
+        "url": "https://www.sec.gov/Archives/edgar/data/895419/000119312525224251/d22768dex43.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Sept. 29, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "wolf-ira-2025",
+        "kind": "agreement",
+        "title": "Wolfspeed, Inc. Form 8-K Exhibit 10.2 (Investor Rights Agreement with Renesas)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000895419, Acc. No. 0001193125-25-224251, EX-10.2",
+        "pin_cite": "§§ 2.2(a)(x), 3.1 ('FOCI Mitigation Plan Compliance')",
+        "url": "https://www.sec.gov/Archives/edgar/data/895419/000119312525224251/d22768dex102.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Sept. 29, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "wolf-10q-2026",
+        "kind": "filing",
+        "title": "Wolfspeed, Inc. Q1 FY2027 Form 10-Q (ended Sept. 27, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000895419, Acc. No. 0000895419-26-000081",
+        "pin_cite": "Liquidity & Oct. 7, 2026 $1.50B DoW/OSC Conditional Commitment Note",
+        "url": "https://www.sec.gov/Archives/edgar/data/895419/000089541926000081/wolf-20260927.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Nov. 5, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates public EX-4.3 and EX-10.2 text prior to any subsequent negotiated 1L/2L consent solicitation."
+    ],
+    "documents_not_reviewed": [
+      "Unfiled classified/confidential Pentagon DCSA FOCI Mitigation Plan referenced in EX-10.2 § 3.1 and unfiled Oct. 7, 2026 DoW/OSC commitment letter."
+    ],
+    "non_claims": [
+      "Exact voting percentage cap on Renesas inside the unfiled DCSA FOCI Mitigation Plan and exact DoW/OSC collateral scope across Siler City vs. Mohawk Valley remain private-side variables."
+    ]
+  },
+  "detection_prompt": "Unroll agency definitions inside government-financing debt/lien baskets (DOE LPO vs. DoD/DoW OSC; loans vs. CHIPS grant clawbacks) and check Investor Rights Agreements for federal national-security supremacy clauses (CFIUS / DCSA FOCI plans) that override contractual standstill termination triggers.",
+  "related_advisories": [
+    "LVE-2026-0008",
+    "LVE-2026-0123",
+    "LVE-2026-0124"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

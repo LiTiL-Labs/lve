@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1048",
+  "revision": 1,
+  "pin": "LVC-1048@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1048@1",
+  "title": "AI platform dispute-clause tier splits, safety-flag opt-out and ZDR overrides, and false-positive zero-output billing",
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Corporate Governance",
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1038@1",
+    "LVC-1039@1"
+  ],
+  "mechanism": "Multi-document AI service contract stacks split consumer/prosumer subscriptions from API/Enterprise agreements while embedding cross-document overrides: Consumer Terms governing paid Pro/Max/Ultra entities and individuals omit arbitration and class-action waivers while mandating California law and San Francisco courts nationwide; safety-review flags and thumbs-down bug reports unilaterally override model-training opt-outs; mid-term feature removals withhold pro-rata refunds reserved strictly for provider 'termination'; Service Specific Terms allow unilateral 'Covered Models' designations to supersede Enterprise Zero Data Retention (ZDR) and cloud-instance isolation; and API billing charges non-refundable expiring credits for admitted false-positive safety blocks producing zero output.",
+  "detection_focus": "Cross-audit AI Consumer vs. Commercial Terms scope preambles, dispute-resolution sections (arbitration vs. court venue and nationwide choice-of-law waivers), training opt-out exceptions in Privacy/Terms/Feedback clauses, 'modification' vs. 'termination' refund triggers, Service Specific Terms ZDR supersession clauses, and classifier-blocked request billing rules.",
+  "defeating_conditions": [
+    "Requiring bilateral written customer opt-in before any 'Covered Model' designation can override a signed Enterprise ZDR or AWS Bedrock / Google Vertex non-access commitment, and crediting or not billing zero-output false-positive safety blocks.",
+    "Separating false-positive block appeals from unrestricted Feedback training licenses, honoring training opt-outs on benign flagged prompts, and extending pro-rata refund or penalty-free cancellation rights upon material mid-term capability removals."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Zero billing on classifier-blocked zero-output calls and bilateral opt-in lock on Enterprise ZDR",
+      "requirement": "Meter and bill API usage solely on delivered non-blocked model completions (or auto-credit classifier blocks) and prohibit unilateral Service Specific Terms updates from overriding signed Zero Data Retention addenda without express customer opt-in.",
+      "criteria": [
+        "Excludes pre-response classifier-blocked API calls from billable token charges or issues automatic usage-credit refunds upon block.",
+        "Requires affirmative customer opt-in before routing ZDR or cloud-isolated enterprise workloads to any 'Covered Model' subject to prompt retention."
+      ],
+      "rider": "Customer shall not be charged Fees or Usage Credits for API requests blocked prior to Output delivery by automated safety or anti-distillation classifiers, and no designation of a Covered Model under Service Specific Terms shall supersede an active Zero Data Retention addendum or Cloud Platform isolation commitment absent Customer's affirmative opt-in to use such Covered Model under modified retention terms.",
+      "residual_risk": "Consumer training opt-out overrides via safety flags/thumbs-down icons, mid-term prepaid subscription feature cuts without pro-rata refunds, and Consumer vs. Commercial forum asymmetries remain open."
+    },
+    "L2": {
+      "title": "Decoupling block appeals from Feedback training licenses and pro-rata refunds on material mid-term feature removals",
+      "requirement": "Keep opted-out conversations excluded from general model training even when flagged for false-positive safety review or submitted as a block appeal, and grant prepaid annual/monthly subscribers a pro-rata refund option upon material mid-term capability removals.",
+      "criteria": [
+        "Excludes pre-response classifier-blocked API calls from billable token charges or issues automatic usage-credit refunds upon block.",
+        "Requires affirmative customer opt-in before routing ZDR or cloud-isolated enterprise workloads to any 'Covered Model' subject to prompt retention.",
+        "Confines safety-flagged retention of opted-out Materials strictly to trust-and-safety abuse verification rather than general or safety-research model training, and separates block-appeal reporting from Feedback training grants.",
+        "Extends Section 12 pro-rata refund eligibility to prepaid subscribers who cancel within 30 days of a material mid-term removal or cap of paid tier capabilities."
+      ],
+      "rider": "Customer shall not be charged Fees or Usage Credits for API requests blocked prior to Output delivery by automated safety or anti-distillation classifiers, and no designation of a Covered Model under Service Specific Terms shall supersede an active Zero Data Retention addendum or Cloud Platform isolation commitment absent Customer's affirmative opt-in to use such Covered Model under modified retention terms. Opted-out Materials flagged by automated classifiers or submitted solely to appeal a block shall be reviewed only for policy compliance and shall not be used to train generative models, and if Provider materially removes or caps advertised paid Subscription capabilities mid-term, Subscriber may cancel within thirty (30) days for a pro-rata refund of prepaid unused fees.",
+      "residual_risk": "48-hour effective auto-renewal cancellation cutoffs ('24 hours before the last day'), 1-year non-refundable API credit forfeitures, and divergent Consumer vs. Commercial dispute forums still create statutory friction."
+    },
+    "L3": {
+      "title": "End-of-term cancellation alignment, refundable unused credits upon block/degradation, and transparent dispute symmetry",
+      "requirement": "Allow online subscription cancellation up to the renewal timestamp per California Automatic Renewal Law, refund stranded prepaid Usage Credits upon account block without proven AUP breach or material service changes, and align entity subscription dispute clauses transparently.",
+      "criteria": [
+        "Excludes pre-response classifier-blocked API calls from billable token charges or issues automatic usage-credit refunds upon block.",
+        "Requires affirmative customer opt-in before routing ZDR or cloud-isolated enterprise workloads to any 'Covered Model' subject to prompt retention.",
+        "Confines safety-flagged retention of opted-out Materials strictly to trust-and-safety abuse verification rather than general or safety-research model training, and separates block-appeal reporting from Feedback training grants.",
+        "Extends Section 12 pro-rata refund eligibility to prepaid subscribers who cancel within 30 days of a material mid-term removal or cap of paid tier capabilities.",
+        "Permits one-click cancellation at any time prior to the start of the next Renewal Term and discloses capability caps or reasoning-edit limits prior to purchase.",
+        "Refunds unused prepaid Usage Credits if Provider blocks access without adjudicated AUP breach or deprecates the contracted model capability during the credit term."
+      ],
+      "rider": "Customer shall not be charged Fees or Usage Credits for API requests blocked prior to Output delivery by automated safety or anti-distillation classifiers, and no designation of a Covered Model under Service Specific Terms shall supersede an active Zero Data Retention addendum or Cloud Platform isolation commitment absent Customer's affirmative opt-in to use such Covered Model under modified retention terms. Opted-out Materials flagged by automated classifiers or submitted solely to appeal a block shall be reviewed only for policy compliance and shall not be used to train generative models, and if Provider materially removes or caps advertised paid Subscription capabilities mid-term, Subscriber may cancel within thirty (30) days for a pro-rata refund of prepaid unused fees. Subscriptions may be cancelled online at any time prior to the Renewal Term timestamp; material model-capability caps or context-editing restrictions shall be disclosed on the pricing page prior to purchase; and unused prepaid Usage Credits shall be refunded pro rata if Provider restricts access without verified Acceptable Use Policy breach or discontinues the contracted model workflow.",
+      "residual_risk": "Mandatory statutory consumer protections under California Civil Code §§ 1668, 1751, and Bus. & Prof. Code §§ 17200, 17602 continue to govern non-waivable claims."
+    }
+  }
+}

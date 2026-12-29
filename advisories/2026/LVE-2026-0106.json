@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0106",
+  "revision": 1,
+  "pin": "LVE-2026-0106@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0106",
+  "json_url": "https://lve.litil.ai/LVE-2026-0106.json",
+  "legacy_aliases": [],
+  "title": "The Open Lending Outside-Date Debt Expiration Cliff & Dual-ECL Standing Blackout",
+  "historical_tag": "(Open Lending / Blackstone & AmTrust, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1043@1",
+    "LVC-1021@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Open Lending Corp. / ANV Group Holdings Ltd. Agreement and Plan of Merger §§ 1.1(e) & 7.6 (EX-2.1, June 15, 2026) paired with Schedule TO-T Blackstone $250M Debt Commitment Letter (EX-99.(B)(1)) and Blackstone / AmTrust Equity Commitment Letters §§ 4 & 5 (EX-99.(D)(3)-(4), filed June 29, 2026)",
+  "proposition": "In the $390.3 million Open Lending cash tender offer, Merger Agreement Section 1.1(e) permitted Merger Sub to accept tendered shares on the Outside Date and pay for them up to two business days later while Section 7.6 promised unconditional specific performance, yet Blackstone's $250 million Debt Commitment Letter expired at 11:59 p.m. on the Outside Date (before the two-day payment window opened), conditioned funding on absence of defaults under an unrelated private UK credit agreement, and both Equity Commitment Letters stripped Open Lending of all third-party-beneficiary standing.",
+  "mechanics": [
+    "Merger Agreement Section 1.1(e) authorizes tender-offer share acceptance on the Outside Date and allows payment up to two Business Days after the Acceptance Time, while Section 7.6 grants unconditional specific performance of the Merger Agreement and connected instruments with no financing condition.",
+    "Blackstone's $250 million Debt Commitment Letter (EX-99.(B)(1), providing over 64% of the $390.3 million equity price) terminates automatically at '11:59 p.m. New York City Time, on the Outside Date' with zero post-Outside-Date settlement buffer, and Exhibit C Condition 9 conditions funding on absence of Events of Default under buyer subsidiary Beacon DC Limited's private credit agreement.",
+    "Both the Blackstone Equity Commitment Letter (EX-99.(D)(4), §§ 4-5) and the AmTrust Equity Commitment Letter (EX-99.(D)(3), §§ 4-5), totaling $100 million, expressly exclude Open Lending as a third-party beneficiary and declare that each letter 'may be enforced only by Parent.'"
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "lpro-outside-cliff",
+        "mode": "contract",
+        "class_pin": "LVC-1043@1",
+        "scenario_title": "Outside-Date tender acceptance colliding with midnight DCL expiry",
+        "premise": "Regulatory review pushes tender acceptance to the Outside Date; Merger Sub accepts shares on the Outside Date with two business days to fund under § 1.1(e).",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "lpro-merger-2026",
+          "lpro-dcl-2026",
+          "lpro-ecl-2026"
+        ],
+        "record_outcome": "Tender offer closed July 30, 2026; zero-buffer DCL expiry and dual-ECL standing exclusion verified verbatim in Schedule TO-T exhibits.",
+        "steps": [
+          {
+            "id": "outside-accept",
+            "actor": "Merger Sub / Target",
+            "clause_gate": "Merger Agmt § 1.1(e)",
+            "move": "Reaches Outside Date; Merger Agmt grants up to 2 Business Days after Acceptance Time to wire payment.",
+            "effect": "Settlement funding is scheduled for Business Days +1 to +2 after the Outside Date.",
+            "source_refs": [
+              "lpro-merger-2026"
+            ]
+          },
+          {
+            "id": "dcl-midnight-drop",
+            "actor": "Debt Lender (Blackstone)",
+            "clause_gate": "DCL Expiration (11:59 p.m. Outside Date)",
+            "move": "$250M Debt Commitment expires automatically at 11:59 p.m. NYC time on the Outside Date.",
+            "effect": "64% of deal funding terminates before the 2-business-day payment window opens.",
+            "source_refs": [
+              "lpro-dcl-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Adding a 5-business-day DCL buffer alone still leaves Target stripped of direct third-party-beneficiary standing under both $100M ECLs."
+              },
+              "how_stopped": "L2 pairs the 5-business-day post-Outside-Date DCL settlement buffer with express Target third-party-beneficiary enforcement standing in every ECL."
+            }
+          },
+          {
+            "id": "ecl-standing-block",
+            "actor": "Target (Open Lending)",
+            "clause_gate": "ECL §§ 4 & 5",
+            "move": "Attempts to compel the $100M equity commitments directly under Merger Agmt § 7.6.",
+            "effect": "Blocked by ECL §§ 4-5 ('may be enforced only by Parent'; zero Target third-party beneficiary rights).",
+            "source_refs": [
+              "lpro-ecl-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Enforceable committed financing at Outside-Date settlement ($350M)",
+          "before_label": "Merger Agmt § 7.6 Promise",
+          "after_label": "Day +1 Post-Outside Date",
+          "closed_label": "Under L2 Buffer + 3PB Rider",
+          "rows": [
+            {
+              "label": "Target-enforceable deal funding",
+              "before_text": "$350M full specific performance",
+              "after_text": "$0 ($250M DCL expired; $100M ECL barred)",
+              "closed_text": "$350M live through Day +5 with Target 3PB right",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Sponsor / Lender walk-away optionality",
+              "before_text": "No financing out in Merger Agmt",
+              "after_text": "Automatic midnight DCL release + ECL shield",
+              "closed_text": "Bound through settlement window",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Weights compare EX-2.1 §§ 1.1(e), 7.6 against EX-99.(B)(1) and EX-99.(D)(3)-(4); deal closed July 30, 2026.",
+          "source_refs": [
+            "lpro-merger-2026",
+            "lpro-dcl-2026",
+            "lpro-ecl-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-06-15"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-07-30"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Tender offer closed July 30, 2026 ahead of the October 15, 2026 Outside Date"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-06-16"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public SEC filing discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2026-07-30"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-15"
+          },
+          "description": "Open Lending and ANV Group Holdings executed the $390.3M tender-offer Merger Agreement (filed June 16, 2026 on Form 8-K EX-2.1).",
+          "source_refs": [
+            "lpro-merger-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-29"
+          },
+          "description": "Schedule TO-T disclosed Blackstone's $250M Debt Commitment Letter and the Blackstone/AmTrust $100M Equity Commitment Letters.",
+          "source_refs": [
+            "lpro-dcl-2026",
+            "lpro-ecl-2026"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-07-30"
+          },
+          "description": "Tender offer closed on July 30, 2026 well prior to the Outside Date cliff.",
+          "source_refs": [
+            "lpro-merger-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Target corporation (Open Lending) and tendering public stockholders relying on specific performance without a financing out",
+      "moving_party": "Acquirer shell (ANV / Lakers Acquisition Sub) and debt/equity financing providers (Blackstone and AmTrust)",
+      "protection_summary": "Unconditional specific performance (§ 7.6) and Outside-Date tender acceptance with a two-business-day payment window (§ 1.1(e)).",
+      "protection_basis": "Agreement and Plan of Merger (Form 8-K EX-2.1, June 16, 2026).",
+      "holder_exposure": "If regulatory clearance pushes tender expiration to the Outside Date, the $250M debt commitment expires at midnight before the two-business-day share-payment window opens, and Open Lending lacks third-party standing to compel funding under either $50M/$50M Equity Commitment Letter.",
+      "mover_optionality": "Lenders and equity sponsors avoid post-Outside-Date funding exposure and insulate their $100M equity commitments from direct target specific-performance suits.",
+      "who": {
+        "value": "coalition",
+        "detail": "Structured across the acquirer's Debt Commitment Letter and two co-investor Equity Commitment Letters.",
+        "source_refs": [
+          "lpro-dcl-2026",
+          "lpro-ecl-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Fires if tender acceptance reaches the Outside Date, if Beacon DC's private UK loan defaults, or if Parent refuses to sue its own sponsors.",
+        "source_refs": [
+          "lpro-merger-2026",
+          "lpro-dcl-2026",
+          "lpro-ecl-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Merger Agreement § 1.1(e) and § 7.6 collide directly with DCL 11:59 p.m. Outside-Date expiration and ECL §§ 4-5 target standing exclusions.",
+        "source_refs": [
+          "lpro-merger-2026",
+          "lpro-dcl-2026",
+          "lpro-ecl-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Financing exhibits were publicly filed 13 days after the Merger Agreement inside the June 29, 2026 Schedule TO-T.",
+        "source_refs": [
+          "lpro-dcl-2026",
+          "lpro-ecl-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once the DCL expires at 11:59 p.m. on the Outside Date and target lacks ECL standing, equity and debt commitments cannot be judicially drawn by Target.",
+        "source_refs": [
+          "lpro-dcl-2026",
+          "lpro-ecl-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Specific-performance closing certainty across $350M (nearly 90%) of committed deal financing.",
+        "source_refs": [
+          "lpro-merger-2026",
+          "lpro-dcl-2026",
+          "lpro-ecl-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Open Lending's merger agreement promised unconditional specific performance and gave the buyer two business days after the Outside Date to pay for tendered shares, yet the $250 million debt commitment expired at 11:59 p.m. on the Outside Date and both equity commitment letters barred Open Lending from enforcing them."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "lpro-dcl-2026",
+      "locator": "Blackstone Debt Commitment Letter, Expiration Clause & ECL § 4",
+      "text": "we agree to hold our commitments to provide the Incremental Term Loan Facility and our other undertakings in connection therewith available for you until the earliest to occur of (i) 11:59 p.m. New York City Time, on the Outside Date (as defined in the Acquisition Agreement as in effect on the date of this Commitment Letter)",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "11:59 p.m. New York City Time, on the Outside Date"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Debt commitment terminates at 11:59 p.m. on the Outside Date, before Merger Agreement § 1.1(e)'s two-business-day post-Outside-Date payment period opens."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining a post-Outside-Date share-payment window in the Merger Agreement with a midnight Outside-Date DCL cutoff and zero Target third-party standing in the ECLs severs the specific-performance remedy at the deadline.",
+    "strongest_counterargument": "A Chancery Court ordering specific performance against Parent under Merger Agreement § 7.6 can direct Parent itself to enforce the ECLs against its sponsors before the Outside Date arrives.",
+    "response": "Compelling a conflicted shell Parent to sue its own controllers takes days or weeks that do not exist when the $250M Debt Commitment Letter expires at 11:59 p.m. on the Outside Date and DCL Condition 7 requires prior consummation of the Equity Financing.",
+    "outcome": "untested",
+    "source_refs": [
+      "lpro-merger-2026",
+      "lpro-dcl-2026",
+      "lpro-ecl-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware tender-offer M&A financing stack executed June 15, 2026 and filed on Form 8-K and Schedule TO-T.",
+    "reviewed_sources": [
+      {
+        "id": "lpro-merger-2026",
+        "kind": "agreement",
+        "title": "Open Lending Corp. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001806201, Acc. No. 0001193125-26-271902, EX-2.1",
+        "pin_cite": "§§ 1.1(e), 7.6",
+        "url": "https://www.sec.gov/Archives/edgar/data/1806201/000119312526271902/d147981dex21.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed June 16, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lpro-dcl-2026",
+        "kind": "agreement",
+        "title": "Open Lending Schedule TO-T Exhibit 99.(B)(1) (Blackstone $250M Debt Commitment Letter)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001806201, Acc. No. 0001104659-26-078510, EX-99.(B)(1)",
+        "pin_cite": "Expiration clause & Ex. C Conds. 7, 9",
+        "url": "https://www.sec.gov/Archives/edgar/data/1806201/000110465926078510/tm2617977d3_ex99-b1.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed June 29, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lpro-ecl-2026",
+        "kind": "agreement",
+        "title": "Open Lending Schedule TO-T Exhibits 99.(D)(3) & 99.(D)(4) (AmTrust & Blackstone Equity Commitment Letters)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001806201, Acc. No. 0001104659-26-078510, EX-99.(D)(3)-(4)",
+        "pin_cite": "§§ 4, 5",
+        "url": "https://www.sec.gov/Archives/edgar/data/1806201/000110465926078510/tm2617977d3_ex99-d4.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed June 29, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the Outside-Date settlement boundary and specific-performance chain had closing been delayed to the Outside Date."
+    ],
+    "documents_not_reviewed": [
+      "Private UK credit agreement of buyer affiliate Beacon DC Limited referenced in DCL Exhibit C Condition 9."
+    ],
+    "non_claims": [
+      "Documents verbatim financing-to-merger mismatches in public SEC filings; the tender offer closed early on July 30, 2026."
+    ]
+  },
+  "detection_prompt": "Compare the Merger Agreement's latest post-Outside-Date tender payment or closing window against the Debt Commitment Letter's exact expiration timestamp, inspect DCL conditions for cross-defaults on private buyer credit facilities, and verify whether Target is named an intended third-party beneficiary of every Equity Commitment Letter.",
+  "related_advisories": [
+    "LVE-2026-0029",
+    "LVE-2026-0027",
+    "LVE-2026-0104",
+    "LVE-2026-0107"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

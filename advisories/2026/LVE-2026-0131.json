@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0131",
+  "revision": 1,
+  "pin": "LVE-2026-0131@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0131",
+  "json_url": "https://lve.litil.ai/LVE-2026-0131.json",
+  "legacy_aliases": [],
+  "title": "The Electra Therapeutics Down-Round IPO Forced-Loss Auto-Conversion & Series A Vote Strip",
+  "historical_tag": "(Electra Therapeutics S-1/A Charter, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1047@1",
+    "LVC-1028@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Electra Therapeutics, Inc. Restated Certificate of Incorporation Art. IV.A §§ 1(a), 2(a), 4(b)(i) & 4A.1 (Form S-1/A EX-3.1, filed Sept. 14, 2026)",
+  "proposition": "After pricing Series C ($6.7688/share) 25.0% below Series B ($9.0251/share), Electra Therapeutics' September 2026 S-1/A charter keyed Qualified IPO mandatory auto-conversion (§ 4(b)(i)) to 1.0x Series C ('at least $6.7688 per share') with zero Series B make-whole ratchet, forcing all 9.31 million Series B shares into Common at an instant -$2.2563/share (-25.00%, -$21.01 million) haircut on a $6.7688 IPO, while Section 1(a) excluded Series A (38.23% of all preferred shares) from 'Requisite Holders' (0.0% vote) and Section 4A.1 imposed 10X conversion-price cramdowns with full Affiliate contagion.",
+  "mechanics": [
+    "Section 2(a) sets Original Issue Prices at $1.5375 for Series A (22.60M shares), $9.0251 for Series B (9.31M shares), and $6.7688 for down-round Series C (27.20M shares), creating an inverted conversion ladder where Series C converts at $488.83M while earlier higher-priced Series B sits trapped in a $320.86M-wide flat dead-zone ($302.90M to $623.76M at 10M common).",
+    "Section 4(b)(i) triggers automatic mandatory IPO conversion of ALL Preferred Stock into 1:1 Common Stock upon an IPO priced 'at a price of at least $6.7688 per share' (1.0x Series C) with no Series B anti-dilution IPO ratchet, locking in up to a -25.00% (-$21,005,006.80 exact arithmetic loss) impairment for Series B relative to its $84.02M liquidation preference.",
+    "Meanwhile, Section 1(a) defines 'Requisite Holders' strictly as 'at least seventy percent (70%) of the shares of Series B Preferred Stock and Series C Preferred Stock then outstanding,' stripping Series A of 100% of its Requisite Holders vote despite holding 38.23% of preferred shares, and Section 4A.1 multiplies non-participating holders' Conversion Price by 10X while sweeping in every Affiliate and sister fund."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "etra-downround-ipo-cut",
+        "mode": "contract",
+        "class_pin": "LVC-1047@1",
+        "scenario_title": "Down-round $6.7688 Qualified IPO floor forces -$21.01M (-25%) automatic Series B loss",
+        "premise": "Company completes a Qualified IPO priced at $6.7688/share (1.0x Series C, 25% below Series B's $9.0251 OIP).",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "etra-charter-2026"
+        ],
+        "record_outcome": "Exact -$21,005,006.80 Series B haircut and 74.5% Series C Requisite Holders control computed directly from Sept. 14, 2026 S-1/A EX-3.1.",
+        "steps": [
+          {
+            "id": "voting-capture",
+            "actor": "Series C Preferred (27.20M Shares)",
+            "clause_gate": "Art. IV.A § 1(a) ('Requisite Holders' = 70% of B+C)",
+            "move": "Series A (38.2% of preferred) gets 0% vote; Series C holds 27.20M / 36.51M = 74.50% of B+C.",
+            "effect": "Series C unilaterally controls the 70% Requisite Holders threshold over both Series A and Series B.",
+            "source_refs": [
+              "etra-charter-2026"
+            ]
+          },
+          {
+            "id": "downround-ipo-trigger",
+            "actor": "Qualified IPO Closing ($6.7688/sh)",
+            "clause_gate": "Art. IV.A § 4(b)(i) ('at least $6.7688 per share')",
+            "move": "Prices IPO at $6.7688/share, triggering mandatory 1:1 Common conversion across all Preferred series with zero Series B ratchet.",
+            "effect": "Series B ($9.0251 OIP) loses $2.2563/share (-25.00%, -$21.01M across 9.31M shares) automatically at IPO.",
+            "source_refs": [
+              "etra-charter-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Up-C liquidation/tax ordering and drag-along rules under L1 do not protect higher-OIP preferred series on a down-round Qualified IPO."
+              },
+              "how_stopped": "L2 either sets the Qualified IPO floor at the highest senior OIP ($9.0251) or applies an IPO make-whole conversion-price ratchet giving Series B ($9.0251 / IPO price) common shares."
+            }
+          },
+          {
+            "id": "affiliate-contagion",
+            "actor": "Section 4A.1 Pay-to-Play",
+            "clause_gate": "Art. IV.A § 4A.1 (10X Conversion Price)",
+            "move": "Enforces 10X Conversion Price penalty (90% share cut) extending via Affiliate contagion across sister funds.",
+            "effect": "Locks in down-round governance and economic reallocation prior to listing.",
+            "source_refs": [
+              "etra-charter-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Series B ($84.02M OIP) value delivered upon a $6.7688 Qualified IPO",
+          "before_label": "With IPO Make-Whole Ratchet",
+          "after_label": "Actual § 4(b)(i) 1:1 Conversion",
+          "closed_label": "Under L2 IPO Ratchet / $9.03 Floor",
+          "rows": [
+            {
+              "label": "Series B IPO stock value vs. $84.02M preference",
+              "before_text": "$84.02M (1.333x shares @ $6.7688)",
+              "after_text": "$63.01M (-$21.01M / -25.00% forced loss)",
+              "closed_text": "$84.02M protected via make-whole or separate vote",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 75,
+              "closed_weight": 100
+            },
+            {
+              "label": "Series C + Common share-count dilution avoided",
+              "before_text": "Absorbs 3.10M extra Series B make-whole shares",
+              "after_text": "Forces 1:1 Series B conversion via 74.5% B+C control",
+              "closed_text": "Must honor $9.0251 Series B OIP or obtain Series B vote",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Exact arithmetic: 9,309,492 shares * ($9.0251 minus $6.7688) = $21,005,006.80.",
+          "source_refs": [
+            "etra-charter-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-09-14"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-09-14"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Audited on live Sept. 14, 2026 Form S-1/A EX-3.1"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-09-14"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live 2026 SEC S-1/A charter discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Filed on Form S-1/A Sept. 14, 2026"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-09-14"
+          },
+          "description": "Electra Therapeutics filed its Restated Certificate of Incorporation as Form S-1/A Exhibit 3.1.",
+          "source_refs": [
+            "etra-charter-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Higher-priced Series B investors ($9.0251 OIP; $84.02M preference) and disenfranchised Series A investors (38.23% of preferred shares)",
+      "moving_party": "Down-round Series C lead syndicate ($6.7688 OIP) controlling Requisite Holders and the $6.7688 Qualified IPO trigger",
+      "protection_summary": "Preservation of $9.0251/share Series B liquidation value at IPO and proportional preferred voting representation.",
+      "protection_basis": "Restated Certificate of Incorporation Art. IV.A §§ 1(a), 2(a), 4(b)(i), and 4A.1 (Form S-1/A EX-3.1).",
+      "holder_exposure": "An IPO priced between $6.7688 and $9.0250 clears the Qualified IPO bar automatically, stripping Series B's $9.0251 liquidation preference without a Series B class vote and forcing up to a $21.01M (-25.00%) loss, while Series A holds 0% vote in Requisite Holders.",
+      "mover_optionality": "Series C ($6.7688) secures a clean 1.0x IPO exit threshold without paying Series B an IPO make-whole share ratchet or sharing Requisite Holders control with Series A.",
+      "who": {
+        "value": "coalition",
+        "detail": "Controlled by 70% of Series B + C combined (where Series C's 27.20M shares represent 74.5% of the B+C pool, exceeding 70% alone!).",
+        "source_refs": [
+          "etra-charter-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Fires automatically upon closing a Qualified IPO priced >= $6.7688/share (or by 70% B+C Requisite Holders vote, which Series C holds unilaterally at 74.5%!).",
+        "source_refs": [
+          "etra-charter-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly codified in § 4(b)(i) ('$6.7688 per share') and § 1(a) (70% of B+C combined, where 27.20M / (9.31M + 27.20M) = 74.50%!).",
+        "source_refs": [
+          "etra-charter-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Publicly filed on Form S-1/A Exhibit 3.1 on September 14, 2026.",
+        "source_refs": [
+          "etra-charter-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Mandatory IPO conversion extinguishes all preferred liquidation preferences permanently upon underwriting closing.",
+        "source_refs": [
+          "etra-charter-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Up to $21.01M (-25.00%) forced Series B IPO conversion haircut + 100% Series A and effective Series B vote loss inside Requisite Holders.",
+        "source_refs": [
+          "etra-charter-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Because Series C owned 74.5% of the combined Series B+C pool, Series C single-handedly cleared the 70% 'Requisite Holders' vote (while Series A's 38% stake got zero votes) and set the automatic IPO conversion floor at Series C's $6.77 down-round price, forcing $9.03 Series B holders into an automatic 25% ($21 million) IPO loss."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "etra-charter-2026",
+      "locator": "Restated Certificate of Incorporation, Art. IV.A Sections 1(a), 2(a) & 4(b)(i)",
+      "text": "at least seventy percent (70%) of the shares of Series B Preferred Stock and Series C Preferred Stock then outstanding ... $1.5375 per share for each share of the Series A Preferred Stock, $9.0251 per share for each share of Series B Preferred Stock and $6.7688 per share for each share of Series C Preferred Stock ... at a price of at least $6.7688 per share",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "seventy percent (70%) of the shares of Series B Preferred Stock and Series C Preferred Stock",
+        "$9.0251 per share for each share of Series B Preferred Stock and $6.7688 per share for each share of Series C Preferred Stock",
+        "at a price of at least $6.7688 per share"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Series C ($6.7688, 27.20M shares = 74.5% of B+C) controls the 70% Requisite Holders vote alone and sets auto-IPO conversion 25% below Series B ($9.0251)."
+    }
+  ],
+  "interpretation": {
+    "position": "Pooling down-round Series C (27.20M shares) with smaller up-round Series B (9.31M shares) inside a 70% 'Requisite Holders' vote hands Series C unilateral 74.5% control while resetting the Qualified IPO floor to $6.7688 without a Series B make-whole conversion ratchet.",
+    "strongest_counterargument": "Down-round lead investors frequently demand control over IPO timing and lower the Qualified IPO floor to 1.0x the latest round so an overhang from a 2021-era peak valuation cannot block going public.",
+    "response": "Market-balanced down-round charters pair a lower Qualified IPO price trigger with an IPO make-whole conversion ratchet (adjusting Series B's conversion price to the IPO price up to 1.0x OIP) so going public does not confiscate $21M from Series B in favor of junior classes.",
+    "outcome": "untested",
+    "source_refs": [
+      "etra-charter-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware Venture Preferred Restated Certificate of Incorporation (Form S-1/A EX-3.1, Sept. 14, 2026).",
+    "reviewed_sources": [
+      {
+        "id": "etra-charter-2026",
+        "kind": "filing",
+        "title": "Electra Therapeutics, Inc. Form S-1/A Exhibit 3.1 (Restated Certificate of Incorporation)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002088082, Acc. No. 0001193125-26-389755, EX-3.1",
+        "pin_cite": "Art. IV.A §§ 1(a), 2(a)-(c), 4(b)(i), 4A.1",
+        "url": "https://www.sec.gov/Archives/edgar/data/2088082/000119312526389755/",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Sept. 14, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Exact share and dollar arithmetic computed from Exhibit 3.1 (9,309,492 Series B shares * $2.2563/share price gap = $21,005,006.80)."
+    ],
+    "documents_not_reviewed": [
+      "Final IPO pricing underwriting agreement if priced above $9.0251/share."
+    ],
+    "non_claims": [
+      "If the IPO ultimately prices at or above $9.0251/share, Series B clears 1.0x OIP economically; the structural vulnerability covers any IPO priced in the $6.7688-$9.0250 band (or forced via 74.5% Series C Requisite Holders vote)."
+    ]
+  },
+  "detection_prompt": "Compare every preferred series' Original Issue Price against the Section 4(b) Qualified IPO auto-conversion price floor (checking for missing IPO make-whole ratchets on higher-OIP earlier rounds), and divide each series' share count into the pooled 'Requisite Holders' denominator to test whether one down-round series holds a unilateral supermajority.",
+  "related_advisories": [
+    "LVE-2026-0129",
+    "LVE-2026-0130",
+    "LVE-2026-0030"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

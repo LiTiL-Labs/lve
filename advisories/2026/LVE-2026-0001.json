@@ -5,6 +5,7 @@
   "revision": 1,
   "pin": "LVE-2026-0001@1",
   "state": "published",
+  "discovery_source": "litil-discovery",
   "kind": "enactment",
   "canonical_url": "https://lve.litil.ai/LVE-2026-0001",
   "json_url": "https://lve.litil.ai/LVE-2026-0001.json",
