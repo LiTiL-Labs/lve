@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0160",
+  "revision": 1,
+  "pin": "LVE-2026-0160@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0160",
+  "json_url": "https://lve.litil.ai/LVE-2026-0160.json",
+  "legacy_aliases": [],
+  "title": "The Super Micro $2.3B Capped-Call Dealer 'Announcement Event' Cap Haircut & Backdoor Volatility Disruption",
+  "historical_tag": "(Super Micro Computer, June 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1052@1"
+  ],
+  "domains": [
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Super Micro Computer, Inc. Form of Capped Call Confirmation (Form 8-K EX-10.1, June 27, 2025, hedging $2.3 Billion 0.00% Convertible Senior Notes due 2030), §§ 2-3 ('Consequences of Announcement Events', 'Announcement Event', 'Hedging Disruption', 'Hedging Party' & 'Determining Party')",
+  "proposition": "In Super Micro Computer's Capped Call Confirmations hedging its $2.3 billion 0.00% Convertible Senior Notes due 2030, each Dealer bank serves simultaneously as sole Calculation Agent, Hedging Party, and Determining Party with unilateral authority upon any 'Announcement Event' (defined to include a mere exploration of strategic alternatives, a third party's unconsummated intention to bid, or even the ABANDONMENT of such an intention) to adjust the Cap Price downward all the way to the Strike Price on one or more occasions using dealer-determined volatility and stock-loan inputs (with zero mandatory reversal upon abandonment), while simultaneously amending ISDA 'Hedging Disruption' to smuggle 'volatility risk' and 'commercially reasonable pricing terms' back in right above 'Increased Cost of Hedging: Not Applicable.'",
+  "mechanics": [
+    "Issuers buy Capped Calls alongside convertible notes for hundreds of millions of dollars in upfront premium specifically to offset equity dilution between the convertible Strike Price and the upper Cap Price when shares rally or an acquisition occurs.",
+    "Under 'Consequences of Announcement Events' (pp. 13-14 of EX-10.1), an 'Announcement Event' fires beyond signed deals whenever Super Micro announces 'an intention to solicit or enter into, or to explore strategic alternatives,' whenever any 'Valid Third-Party Entity' (determined by the Dealer) announces an intention to pursue a Merger Event, >20% Tender Offer, or >35%-of-market-cap Acquisition Transaction, AND again upon 'the announcement of a withdrawal from, or the abandonment or discontinuation of, such a transaction or intention.'",
+    "Upon any Announcement Event, the Dealer as Calculation Agent may adjust the Cap Price (bounded only by 'in no event shall the Cap Price be less than the Strike Price,' which wipes out 100% of the call spread!) on one or more occasions looking both 'prior to or after the Announcement Event' for changes in volatility, expected dividends, stock loan rate, or liquidity, with no Coinbase-style abandonment-restoration proviso; meanwhile, even though 'Increased Cost of Hedging' is marked 'Not Applicable,' the preceding 'Hedging Disruption' clause redefines equity price risk to include 'volatility risk' and requires hedge assets to be 'available on commercially reasonable pricing terms,' enabling partial or total early termination whenever hedging becomes expensive."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "smci-capped-call-haircut",
+        "mode": "contract",
+        "class_pin": "LVC-1052@1",
+        "scenario_title": "Unsolicited or abandoned M&A announcement + volatility spike slashes Cap Price toward Strike Price",
+        "premise": "Third-party suitor announces an exploratory takeover intention (later abandoned) or implied volatility spikes sharply on Super Micro shares.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "smci-capped-call-2025",
+          "smci-8k-2025",
+          "coin-capped-call-2025"
+        ],
+        "record_outcome": "Verified verbatim in Super Micro June 27, 2025 Form 8-K EX-10.1 pp. 13-16 ($2.3B 2030 Convertible Notes offering).",
+        "steps": [
+          {
+            "id": "exploratory-or-third-party-announcement",
+            "actor": "Issuer or Valid Third-Party Entity",
+            "clause_gate": "'Announcement Event' Clauses (i)-(iii)",
+            "move": "Publicly announces strategic-alternatives exploration or a third-party acquisition intention (>35% market cap), followed weeks later by withdrawal/abandonment.",
+            "effect": "Both the initial intention AND the subsequent abandonment constitute separate Extraordinary 'Announcement Events' as determined by Dealer.",
+            "source_refs": [
+              "smci-capped-call-2025"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 restricts Announcement Events to publicly filed binding Merger or Tender Offer agreements, mandates full symmetric Cap Price restoration upon abandonment, and strips pricing/volatility expansions out of Hedging Disruption."
+            }
+          },
+          {
+            "id": "dealer-cap-price-reduction",
+            "actor": "Dealer (as Sole Calculation Agent)",
+            "clause_gate": "'Consequences of Announcement Events' (Section 12.3(d) Modified)",
+            "move": "Adjusts the Cap Price downward (floored only at the Strike Price) using Dealer-selected volatility, stock-loan, and liquidity inputs prior to and after the announcement.",
+            "effect": "Slashes the issuer's upside anti-dilution call spread without any mandatory reversal when the bid is abandoned.",
+            "source_refs": [
+              "smci-capped-call-2025",
+              "coin-capped-call-2025"
+            ]
+          },
+          {
+            "id": "backdoor-volatility-hedging-disruption",
+            "actor": "Dealer (as Hedging Party & Determining Party)",
+            "clause_gate": "Amended 'Hedging Disruption' (§ 12.9(a)(v))",
+            "move": "Declares volatility hedges unavailable on 'commercially reasonable pricing terms' to terminate affected options early at Dealer-determined Cancellation Amount.",
+            "effect": "Bypasses 'Increased Cost of Hedging: Not Applicable' right during a short or volatility squeeze.",
+            "source_refs": [
+              "smci-capped-call-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Issuer Capped-Call Anti-Dilution Spread Above Strike Price",
+          "before_label": "Scheduled Capped Call Spread",
+          "after_label": "Post-Announcement / Volatility Haircut",
+          "closed_label": "Under L1-L3 Signed-Deal & 3-Dealer Quote Rider",
+          "rows": [
+            {
+              "label": "Remaining Call-Spread Ceiling Above Strike",
+              "before_text": "100% of contracted Cap-minus-Strike spread",
+              "after_text": "Compressible down to $0 (Cap = Strike floor)",
+              "closed_text": "100% preserved on rumors / restored on abandonment",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 100
+            },
+            {
+              "label": "Protection Against Expensive Volatility Hedging",
+              "before_text": "Increased Cost of Hedging: Not Applicable",
+              "after_text": "Bypassed via Hedging Disruption pricing proviso",
+              "closed_text": "Cost & volatility excluded; 3-dealer quote check",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 95
+            }
+          ],
+          "footnote": "Verified against Super Micro Computer, Inc. Form 8-K EX-10.1 (June 27, 2025) and Coinbase Global, Inc. Form 8-K EX-10.1 (Aug. 8, 2025).",
+          "source_refs": [
+            "smci-capped-call-2025",
+            "coin-capped-call-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-06-23"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-06-26"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Active 5-year Capped Call confirmations running through 2030 maturity"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-06-27"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live SEC derivative confirmation discovery as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open across Super Micro's 2030 Capped Call Confirmations"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-06-26"
+          },
+          "description": "Super Micro closed $2.3B of 0.00% Convertible Senior Notes due 2030 and entered bilateral Capped Call Confirmations containing the Announcement Event Cap-Price adjustment and Hedging Disruption volatility/pricing expansion.",
+          "source_refs": [
+            "smci-capped-call-2025",
+            "smci-8k-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Convertible issuer (Super Micro Computer, Inc.) and its common stockholders relying on the Capped Call anti-dilution hedge",
+      "moving_party": "Option Dealer bank acting simultaneously as Calculation Agent, Hedging Party, and Determining Party",
+      "protection_summary": "Purchased call-spread payout between Strike Price and Cap Price plus bargain for 'Increased Cost of Hedging: Not Applicable.'",
+      "protection_basis": "Form of Capped Call Confirmation (EX-10.1) § 2 ('Cap Price', 'Increased Cost of Hedging: Not Applicable').",
+      "holder_exposure": "A hostile rumor, strategic-alternatives press release, or abandoned third-party takeover approach lets the Dealer slash the Cap Price toward the Strike Price using opaque volatility/stock-loan inputs, or terminate for 'Hedging Disruption' when volatility hedging ceases to be available on 'commercially reasonable pricing terms.'",
+      "mover_optionality": "Compresses its upside call payout liability to the issuer during M&A rumors or volatility squeezes while keeping 100% of the upfront Capped Call premium paid at bond closing.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Dealer acts as sole Calculation Agent, Hedging Party, and Determining Party across Extraordinary and Additional Disruption Events.",
+        "source_refs": [
+          "smci-capped-call-2025"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered by any exploratory strategic-alternatives statement, third-party acquisition intention, withdrawal/abandonment announcement, or expensive volatility hedge.",
+        "source_refs": [
+          "smci-capped-call-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express replacement of Section 12.3(d) spread language with Cap Price reduction (floored at Strike Price) plus backdoor pricing/volatility insertion into Section 12.9(a)(v) Hedging Disruption.",
+        "source_refs": [
+          "smci-capped-call-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Post-determination written statement of adjustment without mandatory disclosure of proprietary dealer pricing models or binding third-party quote arbitration.",
+        "source_refs": [
+          "smci-capped-call-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Omits mandatory symmetric restoration upon deal abandonment (unlike Coinbase's Aug. 2025 confirmation) and permits repeated adjustments through Expiration.",
+        "source_refs": [
+          "smci-capped-call-2025",
+          "coin-capped-call-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Up to 100% compression of the Capped Call spread (Cap Price reduced to Strike Price) hedging $2.3B of convertible notes.",
+        "source_refs": [
+          "smci-capped-call-2025",
+          "smci-8k-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Super Micro marked 'Increased Cost of Hedging: Not Applicable' in its $2.3 billion capped-call confirmation, yet the very paragraph above redefined 'Hedging Disruption' to require volatility hedges 'on commercially reasonable pricing terms' while letting the dealer slash the Cap Price down to the Strike Price on a mere rumored or abandoned takeover bid."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "smci-capped-call-2025",
+      "locator": "Form of Capped Call Confirmation (EX-10.1), Section 2, 'Hedging Disruption' & 'Increased Cost of Hedging' (pp. 15-16)",
+      "text": "Hedging Disruption: Applicable; provided that: (i) Section 12.9(a)(v) of the Equity Definitions is hereby amended by inserting the following two phrases at the end of such Section: \"For the avoidance of doubt, the term \"equity price risk\" shall be deemed to include, but shall not be limited to, stock price and volatility risk. And, for the further avoidance of doubt, any such transactions or assets referred to in phrases (A) or (B) above must be available on commercially reasonable pricing terms.\"",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "shall be deemed to include, but shall not be limited to, stock price and volatility risk",
+        "must be available on commercially reasonable pricing terms"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Right above 'Increased Cost of Hedging: Not Applicable,' Hedging Disruption is amended to fold volatility risk and commercially reasonable pricing terms back into an early-termination trigger."
+    },
+    {
+      "source_ref": "smci-capped-call-2025",
+      "locator": "Form of Capped Call Confirmation (EX-10.1), Section 2, 'Consequences of Announcement Events' (p. 13)",
+      "text": "Consequences of Announcement Events: Modified Calculation Agent Adjustment as set forth in Section 12.3(d) of the Equity Definitions; provided that, in respect of an Announcement Event, (x) references to \"Tender Offer\" shall be replaced by references to \"Announcement Event\" and references to \"Tender Offer Date\" shall be replaced by references to \"date of such Announcement Event\", (y) the phrase \"exercise, settlement, payment or any other terms of the Transaction (including, without limitation, the spread)\" shall be replaced with the phrase \"Cap Price (provided that in no event shall the Cap Price be less than the Strike Price)\"",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Modified Calculation Agent Adjustment",
+        "replaced with the phrase \"Cap Price (provided that in no event shall the Cap Price be less than the Strike Price)\""
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Upon even an exploratory or abandoned M&A announcement, the Dealer as Calculation Agent can cut the Cap Price all the way down to the Strike Price."
+    }
+  ],
+  "interpretation": {
+    "position": "Giving the short-option dealer unilateral Calculation Agent authority to slash the Cap Price down to the Strike Price on unconsummated or abandoned M&A announcements while smuggling pricing cost back into 'Hedging Disruption' hollows out the equity-dilution hedge right when shares gap upward.",
+    "strongest_counterargument": "The Dealer must act in good faith and a commercially reasonable manner assuming a commercially reasonable Hedge Position under Section 1.40 of the ISDA Equity Definitions, and takeover announcements alter implied volatility on the dealer's vega hedge even if the deal later collapses.",
+    "response": "Without an express abandonment-restoration requirement (which Coinbase negotiated in its August 2025 confirmation) or binding three-dealer quote arbitration, 'commercially reasonable' leaves wide discretion over unobservable long-dated implied volatility inputs, and importing 'commercially reasonable pricing terms' into Hedging Disruption directly negates marking Increased Cost of Hedging 'Not Applicable.'",
+    "outcome": "untested",
+    "source_refs": [
+      "smci-capped-call-2025",
+      "coin-capped-call-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "New York ISDA 2002 Equity Derivatives Confirmation executed June 23-26, 2025 (contrasted with Coinbase Aug. 8, 2025 EX-10.1).",
+    "reviewed_sources": [
+      {
+        "id": "smci-capped-call-2025",
+        "kind": "agreement",
+        "title": "Super Micro Computer, Inc. Form 8-K Exhibit 10.1 (Form of Capped Call Confirmation, June 27, 2025)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001375365, Acc. No. 0001375365-25-000020, EX-10.1",
+        "pin_cite": "pp. 13-16 ('Consequences of Announcement Events', 'Announcement Event', 'Hedging Disruption', 'Hedging Party')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000020/ex101-sunflowerxformofca.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed June 27, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "smci-8k-2025",
+        "kind": "filing",
+        "title": "Super Micro Computer, Inc. Form 8-K ($2.3 Billion 0.00% Convertible Senior Notes due 2030 & Capped Call Transactions)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001375365, Acc. No. 0001375365-25-000020",
+        "pin_cite": "Item 1.01 (Indenture, Convertible Notes & Capped Call Transactions)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1375365/000137536525000020/smci-20250623.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed June 27, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "coin-capped-call-2025",
+        "kind": "agreement",
+        "title": "Coinbase Global, Inc. Form 8-K Exhibit 10.1 (Form of Capped Call Confirmation, Aug. 8, 2025)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001679788, Acc. No. 0001679788-25-000171, EX-10.1",
+        "pin_cite": "pp. 8-11 ('Consequences of Announcement Events' abandonment-adjustment proviso & 'Hedging Disruption')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000171/exhibit101formofcappedcall.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Aug. 8, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Analyzes the Form of Capped Call Confirmation filed as Exhibit 10.1 on Form 8-K."
+    ],
+    "documents_not_reviewed": [
+      "Confidential bilateral Strike Price, Cap Price, and upfront premium figures redacted from individual dealer confirmations."
+    ],
+    "non_claims": [
+      "Makes no claim that any Capped Call Dealer has declared an Announcement Event or Hedging Disruption against Super Micro as of December 30, 2026."
+    ]
+  },
+  "detection_prompt": "In every Capped Call Confirmation (Form 8-K EX-10.1), check whether 'Announcement Event' fires on mere intentions or abandoned bids without mandatory Cap Price restoration upon abandonment, whether the Cap Price floor drops all the way to the Strike Price, and whether 'Hedging Disruption' re-imports volatility risk and 'commercially reasonable pricing terms' despite 'Increased Cost of Hedging: Not Applicable.'",
+  "related_advisories": [
+    "LVE-2026-0076"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

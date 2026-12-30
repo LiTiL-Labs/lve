@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0159",
+  "revision": 1,
+  "pin": "LVE-2026-0159@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0159",
+  "json_url": "https://lve.litil.ai/LVE-2026-0159.json",
+  "legacy_aliases": [],
+  "title": "The MicroStrategy $3.0B Convertible Redemption-Notice Cutoff Mismatch & Make-Whole Ceiling Squeeze",
+  "historical_tag": "(MicroStrategy / Strategy, Nov. 2024)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1052@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "MicroStrategy Incorporated (d/b/a Strategy) $3.0 Billion 0% Convertible Senior Notes due 2029 Indenture (Form 8-K EX-4.1, Nov. 21, 2024) §§ 14.01(b)(v), 14.03(a), 14.03(c), 14.03(e)(ii), 16.01 & 16.02(c)(v)",
+  "proposition": "In MicroStrategy's $3.0 billion 0% Convertible Senior Notes due 2029 Indenture, Section 16.02(c)(v) mandates that every Optional Redemption Notice instruct bondholders they may surrender called Notes for conversion 'at any time prior to the close of business on the Scheduled Trading Day immediately preceding the Redemption Date,' even though Sections 14.01(b)(v) and 14.03(a) actually terminate both the conversion right and Make-Whole Additional Shares one full trading day earlier (at the close of business on the SECOND Scheduled Trading Day prior to the Redemption Date), while 130% Provisional Redemption on or after December 4, 2026 pairs forced early conversion with a Make-Whole table that decays rapidly to 0.0000 Additional Shares at high stock prices (and strictly zero above $4,500.00) and a single-increase rule in Section 14.03(c) that extinguishes any overlapping Make-Whole event.",
+  "mechanics": [
+    "Under Section 16.01, beginning December 4, 2026, MicroStrategy may call all or any part (subject to a $75M Partial Redemption Limitation under Section 16.02(d)) of its $3.0 billion 0% Notes for cash at $1,000 par whenever Class A stock trades at >=130% of the $672.40 Conversion Price ($874.12+) for 20 of 30 Trading Days, meaning any called Note carries at least ~$1,300 of intrinsic equity value.",
+    "Sections 14.01(b)(v) and 14.03(a) cut off both the Holder's conversion privilege and Make-Whole Additional Shares at the close of business on the SECOND Scheduled Trading Day prior to the Redemption Date ('After that time, the right to convert such Notes pursuant to this Section 14.01(b)(v) shall expire'), yet Section 16.02(c)(v) requires the Redemption Notice delivered to Holders to state that Holders may convert until the close of business on the FIRST Scheduled Trading Day immediately preceding the Redemption Date (a drafting defect Strategy silently corrected in Section 4.04(F)(v) of its February 21, 2025 0% Notes due 2030 Indenture while leaving $3.0B of 2029 Notes unamended).",
+    "Even for Holders who convert on time, Section 14.03(e) strips remaining 3-year option value during high-volatility rallies by dropping Make-Whole Additional Shares to 0.0000 at $4,000+ on Dec. 1, 2026 ($2,500+ by Dec. 1, 2028, and strictly zero above $4,500.00 under Section 14.03(e)(ii)), while Section 14.03(c) decrees that if an Optional Redemption overlaps with a corporate Make-Whole Fundamental Change, only the earlier event's single increase applies and 'the later event shall be deemed not to have occurred.'"
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "mstr-redemption-cutoff-and-cap",
+        "mode": "contract",
+        "class_pin": "LVC-1052@1",
+        "scenario_title": "130% Optional Redemption call triggers T-1 vs. T-2 conversion cutoff trap & Make-Whole table cap zero-out",
+        "premise": "On or after December 4, 2026, MicroStrategy Class A stock trades above 130% of the $672.40 Conversion Price ($874.12+) for 20 of 30 Trading Days.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "mstr-2029-indenture",
+          "mstr-2029-8k",
+          "mstr-2030-indenture"
+        ],
+        "record_outcome": "Verified verbatim in MicroStrategy Nov. 21, 2024 2029 Notes Indenture §§ 14.01(b)(v), 14.03(a), 14.03(e)(ii) & 16.02(c)(v); T-2 alignment patched only in Feb. 21, 2025 2030 Notes.",
+        "steps": [
+          {
+            "id": "issue-130pct-redemption-notice",
+            "actor": "Issuer (MicroStrategy)",
+            "clause_gate": "Sections 16.01 & 16.02(c)(v)",
+            "move": "Delivers an Optional Redemption Notice at $1,000 par once stock clears $874.12+, stating per Section 16.02(c)(v) that Holders may convert prior to close of business on T-1.",
+            "effect": "Forces deep-in-the-money Holders to convert early (forfeiting 0%-coupon time value) while broadcasting a T-1 surrender deadline.",
+            "source_refs": [
+              "mstr-2029-indenture",
+              "mstr-2029-8k"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 synchronizes Section 16.02(c)(v) verbatim with Article 14's cutoff and mandates full conversion plus Make-Whole shares for any surrender within a timestamp printed in an issuer Redemption Notice."
+            }
+          },
+          {
+            "id": "t2-conversion-and-makewhole-expiry",
+            "actor": "Conversion Agent / Indenture Cutoff",
+            "clause_gate": "Sections 14.01(b)(v) & 14.03(a)",
+            "move": "Terminates both the conversion right and Make-Whole Additional Shares eligibility at close of business on the SECOND Scheduled Trading Day (T-2) before Redemption.",
+            "effect": "Any Holder tendering on T-1 in reliance on Section 16.02(c)(v) is locked out of conversion and redeemed at $1,000 cash on >=$1,300+ equity value.",
+            "source_refs": [
+              "mstr-2029-indenture",
+              "mstr-2030-indenture"
+            ]
+          },
+          {
+            "id": "upper-table-ceiling-wipeout",
+            "actor": "Make-Whole Table Ceiling",
+            "clause_gate": "Section 14.03(e)(ii) & Section 14.03(c)",
+            "move": "Zeros out Additional Shares at $4,000+ on Dec. 1, 2026 ($4,500 hard cap) and extinguishes any later overlapping corporate Make-Whole event.",
+            "effect": "Even timely T-2 converters forfeit remaining 3-year option time value with zero Make-Whole compensation during extreme share spikes.",
+            "source_refs": [
+              "mstr-2029-indenture"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Noteholder Recovery on $1,000 Note Called at >=130% of Conversion Price",
+          "before_label": "Unredeemed / Synchronized Cutoff",
+          "after_label": "T-1 Surrender Under § 16.02(c)(v)",
+          "closed_label": "Under L1-L2 Synchronized & Uncapped Rider",
+          "rows": [
+            {
+              "label": "T-1 Converting Holder Value (at 130% Stock Trigger)",
+              "before_text": ">=$1,300 equity + Make-Whole shares",
+              "after_text": "$1,000 par cash redemption (>23% loss)",
+              "closed_text": "Full equity conversion + Make-Whole honored",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 55,
+              "closed_weight": 100
+            },
+            {
+              "label": "Extrinsic Time-Value Compensation Above Table Cap",
+              "before_text": "3 years remaining 0%-coupon call option",
+              "after_text": "0.0000 Additional Shares above table cap",
+              "closed_text": "Continuous volatility-curve Additional Shares",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 0,
+              "closed_weight": 85
+            }
+          ],
+          "footnote": "Verified against MicroStrategy Incorporated Nov. 21, 2024 0% Notes due 2029 Indenture (EX-4.1) §§ 14.01(b)(v), 14.03(a)-(e) & 16.02(c)(v).",
+          "source_refs": [
+            "mstr-2029-indenture",
+            "mstr-2030-indenture"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-11-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-11-21"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Optional Redemption window opens December 4, 2026"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-11-21"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live SEC indenture discovery as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open in $3.0B 2029 Notes Indenture; patched prospectively in Feb. 21, 2025 2030 Notes"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-11-21"
+          },
+          "description": "MicroStrategy issued $3.0B of 0% Convertible Senior Notes due 2029 under an Indenture containing the Section 16.02(c)(v) vs. Section 14.01(b)(v)/14.03(a) cutoff collision and $4,500 Make-Whole table ceiling.",
+          "source_refs": [
+            "mstr-2029-indenture",
+            "mstr-2029-8k"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-02-24"
+          },
+          "description": "Strategy issued $2.0B of 0% Convertible Senior Notes due 2030 whose Section 4.04(F)(v) aligned the Redemption Notice text to the second Business Day before Redemption, leaving the 2029 Notes unpatched.",
+          "source_refs": [
+            "mstr-2030-indenture"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Holders of MicroStrategy's $3.0B 0% Convertible Senior Notes due 2029",
+      "moving_party": "Issuer (MicroStrategy Incorporated d/b/a Strategy) calling Notes under Article 16 on or after Dec. 4, 2026",
+      "protection_summary": "Right to convert deep-in-the-money called Notes with Make-Whole Additional Shares rather than suffer $1,000 par cash redemption.",
+      "protection_basis": "Indenture §§ 14.01(b)(v), 14.03(a), 14.03(e) & 16.02(c)(v).",
+      "holder_exposure": "Relying on the T-1 Scheduled Trading Day deadline required to be printed in the Redemption Notice by Section 16.02(c)(v) causes conversion rights and Make-Whole shares to expire at T-2 under Sections 14.01(b)(v) and 14.03(a), forcing $1,000 cash redemption on Notes worth >=$1,300+, while timely converters above the table cap receive zero Additional Shares.",
+      "mover_optionality": "Calls Notes once Class A shares clear 130% of the $672.40 Conversion Price, extinguishing 3 years of zero-coupon volatility optionality with minimal or zero Make-Whole shares at elevated stock prices and cashing out T-1 late converters at par.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Company delivers an irrevocable Redemption Notice unilaterally once the 20-of-30-day 130% price trigger clears.",
+        "source_refs": [
+          "mstr-2029-indenture"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Gated on December 4, 2026 call-protection expiry and Class A stock >=130% of Conversion Price ($874.12) for 20/30 Trading Days.",
+        "source_refs": [
+          "mstr-2029-indenture",
+          "mstr-2029-8k"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Direct 1-trading-day textual contradiction between Section 16.02(c)(v) (T-1 notice text) and Sections 14.01(b)(v) & 14.03(a) (T-2 expiry), paired with express Section 14.03(e)(ii) zero-share cap.",
+        "source_refs": [
+          "mstr-2029-indenture"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "30-to-40 Scheduled Trading Days' Redemption Notice (or 30-to-45 calendar days under Physical Settlement) carrying the mismatched T-1 statement.",
+        "source_refs": [
+          "mstr-2029-indenture"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Section 14.01(b)(v) declares conversion rights expired after T-2 close of business unless the Company defaults on the Redemption Price.",
+        "source_refs": [
+          "mstr-2029-indenture"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Forfeiture of >=23% intrinsic conversion value (plus Make-Whole shares) on T-1 surrenders and 100% of Additional Shares above the table cap.",
+        "source_refs": [
+          "mstr-2029-indenture"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "MicroStrategy's $3.0 billion 2029 convertible indenture orders the Redemption Notice in Section 16.02(c)(v) to tell holders they can convert through the Scheduled Trading Day before redemption, even though Sections 14.01(b)(v) and 14.03(a) quietly kill their conversion and make-whole rights at 5:00 p.m. the day before."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "mstr-2029-indenture",
+      "locator": "Indenture, Section 14.01(b)(v) (p. 60) vs. Section 16.02(c)(v) (p. 89)",
+      "text": "(v) If the Company calls any or all of the Notes for redemption pursuant to Article 16 prior to the close of business on the Business Day immediately preceding June 1, 2029, then a Holder may surrender all or any part of such of its Notes as called for redemption for conversion at any time prior to the close of business on the second Scheduled Trading Day prior to the Redemption Date, even if the Notes are not otherwise convertible at such time. After that time, the right to convert such Notes pursuant to this Section 14.01(b)(v) shall expire",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "calls any or all of the Notes for redemption pursuant to Article 16",
+        "prior to the close of business on the second Scheduled Trading Day prior to the Redemption Date",
+        "After that time, the right to convert such Notes pursuant to this Section 14.01(b)(v) shall expire"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 14.01(b)(v) (and Section 14.03(a)) expires conversion and Make-Whole rights at close of business on T-2, contradicting Section 16.02(c)(v)'s mandatory T-1 notice text."
+    },
+    {
+      "source_ref": "mstr-2029-indenture",
+      "locator": "Indenture, Section 16.02(c)(v) (p. 89)",
+      "text": "(v) that Holders may surrender their Notes for conversion at any time prior to the close of business on the Scheduled Trading Day immediately preceding the Redemption Date; (vi) the procedures a converting Holder must follow to convert its Notes and the Settlement Method and Specified Dollar Amount, if applicable; (vii) the Conversion Rate and, if applicable, the number of Additional Shares added to the Conversion Rate in accordance with Section 14.03;",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "prior to the close of business on the Scheduled Trading Day immediately preceding the Redemption Date",
+        "number of Additional Shares added to the Conversion Rate in accordance with Section 14.03"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 16.02(c)(v) directs the Redemption Notice to state a T-1 conversion deadline one full trading day after Section 14.01(b)(v) and Section 14.03(a) have expired."
+    }
+  ],
+  "interpretation": {
+    "position": "A one-day discrepancy between the notice covenant in Section 16.02(c)(v) (T-1) and the substantive conversion grant in Sections 14.01(b)(v) and 14.03(a) (T-2) creates an acute operational trap on a >=130%-in-the-money redemption call, compounded by the Make-Whole table's rapid decay to zero Additional Shares during rallies.",
+    "strongest_counterargument": "MicroStrategy could cure the Section 16.02(c)(v) defect without holder consent under Section 10.01(a) as an ambiguity/defect fix or voluntarily print the stricter T-2 deadline in any actual Redemption Notice.",
+    "response": "Printing T-2 violates the express literal mandate of Section 16.02(c)(v) absent a formal supplemental indenture, while printing T-1 induces reliance that the Conversion Agent is barred from honoring under Sections 14.01(b)(v) and 14.03(a); Strategy's silent rewrite in Section 4.04(F)(v) of its February 2025 2030 Indenture confirms the defect.",
+    "outcome": "untested",
+    "source_refs": [
+      "mstr-2029-indenture",
+      "mstr-2030-indenture"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "New York Indenture dated November 21, 2024 (compared against February 21, 2025 2030 Notes Indenture).",
+    "reviewed_sources": [
+      {
+        "id": "mstr-2029-indenture",
+        "kind": "agreement",
+        "title": "MicroStrategy Incorporated Form 8-K Exhibit 4.1 (Indenture for $3.0B 0% Convertible Senior Notes due 2029, Nov. 21, 2024)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001050446, Acc. No. 0001193125-24-263404, EX-4.1",
+        "pin_cite": "§§ 14.01(b)(v), 14.03(a), 14.03(c), 14.03(e)(ii), 16.01 & 16.02(c)(v)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524263404/d905221dex41.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Executed Nov. 21, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "mstr-2029-8k",
+        "kind": "filing",
+        "title": "MicroStrategy Incorporated Form 8-K Reporting $3.0 Billion 0% Convertible Senior Notes due 2029 Offering",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001050446, Acc. No. 0001193125-24-263404",
+        "pin_cite": "Item 1.01 & Item 2.03",
+        "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312524263404/d905221d8k.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Nov. 21, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "mstr-2030-indenture",
+        "kind": "agreement",
+        "title": "MicroStrategy Incorporated d/b/a Strategy Form 8-K Exhibit 4.1 (Indenture for $2.0B 0% Convertible Senior Notes due 2030)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001050446, Acc. No. 0001193125-25-032800, EX-4.1",
+        "pin_cite": "§§ 4.04(B), 4.04(F)(v) & 5.07(A)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312525032800/d851880dex41.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Executed Feb. 21, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the executed November 21, 2024 Indenture as filed on Form 8-K without assuming any unfiled supplemental cure indenture under Section 10.01."
+    ],
+    "documents_not_reviewed": [
+      "DTC global book-entry operational cutoff bulletins for any future Optional Redemption notice."
+    ],
+    "non_claims": [
+      "Makes no claim that Strategy has issued an Optional Redemption Notice on the 2029 Notes prior to December 30, 2026."
+    ]
+  },
+  "detection_prompt": "Compare the conversion deadline required to be stated in a Redemption Notice under Article 16 word-for-word against both the substantive redemption-conversion privilege in Section 14.01(b)(v) and the Make-Whole window in Section 14.03(a), and inspect the Make-Whole table for upper-column zero-share cliffs.",
+  "related_advisories": [
+    "LVE-2026-0042",
+    "LVE-2026-0043"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

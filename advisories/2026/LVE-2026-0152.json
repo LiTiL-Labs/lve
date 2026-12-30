@@ -1,0 +1,312 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0152",
+  "revision": 1,
+  "pin": "LVE-2026-0152@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0152",
+  "json_url": "https://lve.litil.ai/LVE-2026-0152.json",
+  "legacy_aliases": [],
+  "title": "The Prospect Capital Double-Billed Gross-Assets & PIK Incentive Fee Plus Preferred Conversion Haircut",
+  "historical_tag": "(Prospect Capital Corp., 2025 to 2026)",
+  "historical_event": "firstPublicDate",
+  "class_pins": [
+    "LVC-1050@1",
+    "LVC-1051@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Corporate Governance"
+  ],
+  "governing_law": "Maryland / Federal (Investment Company Act of 1940 & Investment Advisers Act of 1940)",
+  "affected_instrument": "Prospect Capital Corporation Investment Advisory Agreement (as disclosed in FY2026 Form 10-K Item 1 & Item 1A, filed Aug. 20, 2026) paired with Series Preferred Stock Articles Supplementary & Holder Optional Conversion Program (Form 8-K EX-3.1, May 8, 2026 & FY2026 Form 10-K p. 60)",
+  "proposition": "Prospect Capital Corporation's external-adviser and retail-preferred stack layers double fee extraction on non-cash PIK accruals onto dilutive preferred-to-common conversions: uncollected PIK interest first triggers a 100% catch-up (7.00%-8.75% annualized) and 20% quarterly cash incentive fee without capital-loss offset and is simultaneously capitalized into 'gross assets' (alongside borrowed debt and $1.2B+ of preferred capital) to generate a perpetual 2.00% annual Base Management Fee, while retail preferred holders seeking liquidity face up to a 7.00%-9.00% Holder Optional Conversion Fee haircut settled in discounted common shares.",
+  "mechanics": [
+    "Under PSEC's Investment Advisory Agreement with Prospect Capital Management L.P. (FY2026 Form 10-K Item 1, pp. 6-7), PSEC pays a 2.00% annual Base Management Fee on average 'gross assets' (including all revolver/bond leverage and preferred stock proceeds) PLUS a 20.00% quarterly cash income incentive fee featuring a 100.00% catch-up between the 1.75% quarterly hurdle (7.00% annualized) and 2.1875% (8.75% annualized) on Pre-Incentive Fee NII, explicitly including 'accrued income that we have not yet received in cash' from PIK and OID loans while excluding all realized and unrealized capital losses.",
+    "PSEC's Form 10-K expressly confirms the double-billing loop: 'The net investment income used to calculate this part of the incentive fee is also included in the amount of the gross assets used to calculate the 2.00% base management fee,' meaning every dollar of uncollected PIK interest compounded onto a stressed loan balance pays up to 20% (or 100% in the catch-up band) in cash once, and then 2.00% per year in cash indefinitely until the Adviser writes the Level 3 loan down.",
+    "To finance that gross-asset base without immediate cash redemption exposure, PSEC issues $1.2 billion+ of non-traded/listed Series Preferred Stock (expanded by 16,000,000 additional Series A shares via May 8, 2026 Articles Supplementary, EX-3.1) where exiting retail holders who exercise Holder Optional Conversion suffer a Holder Optional Conversion Fee haircut (modeled at 7.00% of maximum public offering price across $1.2B in FY2026 Form 10-K p. 60, and up to 9.00% in early years) settled at PSEC's election in common shares even when common trades far below NAV."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "psec-double-pik-preferred-loop",
+        "mode": "contract",
+        "class_pin": "LVC-1050@1",
+        "scenario_title": "Double fee billing on capitalized PIK accruals paired with asset-preserving common-stock preferred conversions",
+        "premise": "BDC raises $1.2B+ in perpetual retail preferred stock to buy high-PIK subordinated/control loans while common stock trades at a steep discount to NAV.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "psec-10k-2026",
+          "psec-artsupp-2026"
+        ],
+        "record_outcome": "Verified verbatim in PSEC FY2026 Form 10-K (Aug. 20, 2026, pp. 6-7, 60) and May 8, 2026 Form 8-K EX-3.1.",
+        "steps": [
+          {
+            "id": "preferred-gross-asset-expansion",
+            "actor": "Board & Adviser",
+            "clause_gate": "MGCL § 2-208 Articles Supplementary & IAA",
+            "move": "Issue $1.2B+ of perpetual preferred stock (reclassifying 16M more shares in May 2026) and deploy proceeds into PIK-bearing Level 3 loans.",
+            "effect": "Preferred capital immediately expands 'gross assets' generating 2.00%/yr in cash Base Management Fees.",
+            "source_refs": [
+              "psec-10k-2026",
+              "psec-artsupp-2026"
+            ]
+          },
+          {
+            "id": "double-pik-fee",
+            "actor": "Prospect Capital Management",
+            "clause_gate": "IAA Base & Income Incentive Fee Clauses",
+            "move": "Charges 100% catch-up / 20% cash NII fee on uncollected PIK interest (ignoring capital losses) AND folds capitalized PIK into gross assets for ongoing 2.00% annual fees.",
+            "effect": "Every uncollected PIK dollar drains cash twice until the Level 3 loan is eventually written down.",
+            "source_refs": [
+              "psec-10k-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 defers cash payment of both Incentive Fees and Gross-Assets Base Management Fees attributable to non-cash PIK/OID accruals until cash collection and reverses uncollected accruals upon write-off."
+            }
+          },
+          {
+            "id": "common-share-conversion-lock",
+            "actor": "BDC Issuer Election",
+            "clause_gate": "Holder Optional Conversion Fee & Settlement Clause",
+            "move": "Deducts up to 7%-9% Holder Optional Conversion Fee on exiting preferred shares and settles redemptions in newly issued common stock rather than cash.",
+            "effect": "Zero cash leaves the BDC balance sheet (preserving gross assets for the 2.00% fee) while common stockholders absorb sub-NAV share dilution.",
+            "source_refs": [
+              "psec-10k-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Cash fee extraction & NAV preservation on PIK + preferred capital stack",
+          "before_label": "Cash-Only NII & Net-Asset Fee",
+          "after_label": "Under PSEC Gross-Asset + PIK Stack",
+          "closed_label": "Under L1 PIK Cash-Realization Rider",
+          "rows": [
+            {
+              "label": "Cash retained on uncollected PIK interest",
+              "before_text": "100% retained until borrower pays cash",
+              "after_text": "Drained by 20% NII fee + 2.0%/yr gross-asset fee",
+              "closed_text": "100% escrowed/deferred until cash collection",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 95
+            },
+            {
+              "label": "Adviser fee revenue on non-cash marks & preferred base",
+              "before_text": "Earned only on collected cash & net equity",
+              "after_text": "Double-billed on PIK + preserved via stock exits",
+              "closed_text": "Zero cash fee on uncollected PIK/OID accruals",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Derived from PSEC FY2026 Form 10-K Items 1 & 1A (Aug. 20, 2026) and Form 8-K EX-3.1 (May 8, 2026).",
+          "source_refs": [
+            "psec-10k-2026",
+            "psec-artsupp-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-05-08"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-05-08"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Continuous quarterly Gross-Assets + PIK fee billing and ongoing preferred-to-common conversions"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-08-20"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Operative under Maryland MGCL § 2-208 charter classifications and Investment Advisers Act of 1940 § 205(b)(3) (15 U.S.C. § 80b-5(b)(3))"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in PSEC's August 20, 2026 FY2026 Form 10-K"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-05-08"
+          },
+          "description": "PSEC Board filed Articles Supplementary (Form 8-K EX-3.1) reclassifying 16,000,000 common shares into additional 5.35% Series A Cumulative Perpetual Preferred Stock.",
+          "source_refs": [
+            "psec-artsupp-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-20"
+          },
+          "description": "PSEC FY2026 Form 10-K confirmed 2.00% gross-asset base fee double-counting NII/PIK accruals, 100% catch-up / 20% NII fee without loss lookback, and $1.2B preferred conversion fee mechanics.",
+          "source_refs": [
+            "psec-10k-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "BDC common stockholders diluted by sub-NAV preferred conversions and retail preferred holders subject to conversion-fee haircuts",
+      "moving_party": "External Investment Adviser (Prospect Capital Management L.P.)",
+      "protection_summary": "7.00% annualized NII hurdle rate and stated $25.00 preferred liquidation preference.",
+      "protection_basis": "PSEC Investment Advisory Agreement and Preferred Stock Articles Supplementary (FY2026 Form 10-K).",
+      "holder_exposure": "Retail preferred holders exiting via Holder Optional Conversion forfeit up to 7%-9% of par in conversion fees while common stockholders suffer sub-NAV share dilution when PSEC settles redemptions in common stock, all while 2.00% gross-asset fees and 20% cash NII fees double-bill uncollected Level 3 PIK accruals.",
+      "mover_optionality": "Raising perpetual preferred capital expands 'gross assets' for the 2.00% base fee without triggering 1940 Act senior-debt events of default, and settling exits in common stock preserves gross assets inside the fee base rather than shrinking assets via cash payouts.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Adviser and Board control Level 3 PIK loan valuations, additional preferred share classifications under MGCL § 2-208, and cash-vs-common conversion settlement.",
+        "source_refs": [
+          "psec-10k-2026",
+          "psec-artsupp-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "2.00% base fee accrues continuously on all gross assets (including capitalized PIK and preferred proceeds); issuer common-stock settlement option applies upon any holder conversion.",
+        "source_refs": [
+          "psec-10k-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Form 10-K Item 1 explicitly discloses both uncollected PIK inclusion in NII without capital-loss offset and inclusion of that NII inside the 2.00% gross-assets fee base.",
+        "source_refs": [
+          "psec-10k-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed across PSEC's Form 10-K, Prospectus Supplements, and Form 8-K Articles Supplementary.",
+        "source_refs": [
+          "psec-10k-2026",
+          "psec-artsupp-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Paid quarterly advisory fees carry zero realized-loss clawback, and common shares issued upon preferred conversion permanently dilute common NAV per share.",
+        "source_refs": [
+          "psec-10k-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Compounded 2.00% + 20.00% cash fee extraction on uncollected PIK balances plus 7%-9% retail preferred conversion haircut and common-share NAV dilution.",
+        "source_refs": [
+          "psec-10k-2026",
+          "psec-artsupp-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Prospect Capital charges a 20% cash incentive fee (with a 100% catch-up) on uncollected PIK interest, folds that same paper PIK balance into 'gross assets' to charge an extra 2.00% every year until written down, and settles retail preferred exits after a 7%-to-9% conversion fee in common shares rather than cash, preserving the Adviser's gross-asset fee base."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "psec-10k-2026",
+      "locator": "PSEC FY2026 Form 10-K, Item 1 (Investment Advisory Agreement Terms, pp. 6-7)",
+      "text": "Pre-incentive fee net investment income includes, in the case of investments with a deferred interest feature (such as original issue discount, debt instruments with payment-in-kind interest and zero coupon securities), accrued income that we have not yet received in cash. Pre-incentive fee net investment income does not include any realized capital gains, realized capital losses or unrealized capital gains or losses. ... The net investment income used to calculate this part of the incentive fee is also included in the amount of the gross assets used to calculate the 2.00% base management fee.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "debt instruments with payment-in-kind interest and zero coupon securities), accrued income that we have not yet received in cash",
+        "does not include any realized capital gains, realized capital losses or unrealized capital gains or losses",
+        "also included in the amount of the gross assets used to calculate the 2.00% base management fee"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "FY2026 Form 10-K confirming that uncollected PIK accruals trigger both the quarterly cash NII incentive fee (without loss offset) and ongoing 2.00% gross-asset base fees."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining a 2.00% gross-assets fee (with no exclusion for uncollected PIK accruals or preferred leverage), a 100%-catch-up / 20% NII cash fee ignoring capital losses, and common-stock settlement of preferred redemptions aligns every knob toward preserving gross assets inside the Adviser's fee denominator.",
+    "strongest_counterargument": "Gross-asset base fees compensate the Adviser for managing levered assets acquired with debt and preferred capital, and common-stock settlement protects BDC liquidity and 150%/200% statutory asset-coverage ratios during stressed markets.",
+    "response": "Charging both a 20% upfront cash incentive fee AND an ongoing 2.00% annual gross-assets fee on uncollected PIK interest compounds cash outflows on non-cash marks, while sub-NAV common-stock settlement of preferred exits dilutes common shareholders to insulate the Adviser's gross-asset base.",
+    "outcome": "untested",
+    "source_refs": [
+      "psec-10k-2026",
+      "psec-artsupp-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "Maryland BDC corporate charter / Articles Supplementary (MGCL § 2-208) and 1940 Act Investment Advisory Agreement (2026 SEC filings).",
+    "reviewed_sources": [
+      {
+        "id": "psec-10k-2026",
+        "kind": "filing",
+        "title": "Prospect Capital Corporation FY2026 Form 10-K (for fiscal year ended June 30, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001287032, Acc. No. 0001287032-26-000269",
+        "pin_cite": "Item 1, pp. 6-7 (2.00% Gross Assets + PIK 100% Catch-Up/20% Fee) & Item 1A, p. 60 ($1.2B Preferred Holder Optional Conversion Fee)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1287032/000128703226000269/psec-20260630.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Aug. 20, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "psec-artsupp-2026",
+        "kind": "agreement",
+        "title": "Prospect Capital Corporation Form 8-K Exhibit 3.1 (Articles Supplementary: 16,000,000 Additional 5.35% Series A Preferred Shares)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001287032, Acc. No. 0001287032-26-000174, EX-3.1",
+        "pin_cite": "Clauses 1-3 (Board Reclassification of Common Stock into Perpetual Preferred Stock under MGCL § 2-208)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1287032/000128703226000174/exhibit31-psecarticlessupp.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed May 8, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the combined balance-sheet effect of gross-asset fee billing on capitalized PIK accruals and common-share settlement of preferred conversions."
+    ],
+    "documents_not_reviewed": [
+      "Series-by-series dealer-manager selling agreements for individual non-traded preferred offerings."
+    ],
+    "non_claims": [
+      "All fee formulas and Holder Optional Conversion Fee schedules are expressly disclosed in PSEC's SEC filings and prospectus supplements."
+    ]
+  },
+  "detection_prompt": "Audit BDC Form 10-Ks and Advisory Agreements for (1) Base Management Fees >=1.75%-2.00% charged on 'gross assets' that double-count capitalized PIK accruals, (2) 100% NII catch-up fees on uncollected PIK without a total-return lookback, and (3) perpetual preferred stock convertible at the issuer's option into sub-NAV common stock minus 7%-9% Holder Optional Conversion Fees.",
+  "related_advisories": [
+    "LVE-2026-0151",
+    "LVE-2026-0150",
+    "LVE-2026-0094"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

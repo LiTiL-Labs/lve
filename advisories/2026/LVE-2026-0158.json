@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0158",
+  "revision": 1,
+  "pin": "LVE-2026-0158@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0158",
+  "json_url": "https://lve.litil.ai/LVE-2026-0158.json",
+  "legacy_aliases": [],
+  "title": "The SoftBank / WeWork $3B Tender-Offer ChinaCo Roll-Up Walk-Away & Competing-Committee Dismissal Bid",
+  "historical_tag": "(In re WeWork Litig., Del. Ch. 2020 to 2021)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1020@1",
+    "LVC-1009@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "The We Company / SoftBank Group Corp. / SoftBank Vision Fund Master Transaction Agreement §§ 2.01, 3.01 & 8.03 (dated Oct. 22, 2019, as amended Dec. 27, 2019) and Board Special Committee Resolutions (adjudicated In re WeWork Litigation, 2020 WL 6375438, Del. Ch. Oct. 30, 2020 & 250 A.3d 976, Del. Ch. Dec. 14, 2020; settled Feb. 25, 2021 per WeWork FY2021 Form 10-K Note 24)",
+  "proposition": "After binding itself in the October 2019 Master Transaction Agreement to use 'reasonable best efforts' to satisfy closing conditions and complete a $3.0 billion tender offer for minority and employee WeWork shares, controlling financing counterparty SoftBank Group Corp. pursued an alternative China joint-venture restructuring blocking the 'ChinaCo Roll-Up' closing condition to abandon the $3.0 billion tender offer on April 1, 2020, and when WeWork's original two-director Special Committee sued SoftBank in WeWork's name, the SoftBank-dominated board appointed two temporary directors onto a competing 'New Committee' that moved under Rule 41(a) to dismiss the Company's own breach-of-contract suit without even investigating the merits, a maneuver Chancellor Bouchard rejected under Zapata in 250 A.3d 976 before SoftBank paid ~$1.5 billion to settle.",
+  "mechanics": [
+    "Under the October 22, 2019 Master Transaction Agreement (MTA), SoftBank Group Corp. (SBG) received rescue control economics and penny warrants while promising to launch a $3.0 billion Tender Offer at $19.19 per share for WeWork minority stockholders and employees, conditioned inter alia on closing a share-exchange roll-up of WeWork's China subsidiary ('ChinaCo Roll-Up') as to which SBG and SoftBank Vision Fund covenanted to use 'reasonable best efforts.'",
+    "As COVID-19 hit commercial office valuations in early 2020, SBG negotiated an alternative direct-investment term sheet with ChinaCo investors rather than completing the MTA's ChinaCo Roll-Up (after Vision Fund withheld consent), invoked failure of the ChinaCo Roll-Up closing condition on April 1, 2020 to walk away from the entire $3.0 billion Tender Offer with $0 purchased (simultaneously terminating contingent senior notes financing), and argued minority stockholders lacked direct third-party-beneficiary or corporate lost-proceeds enforcement.",
+    "When WeWork's original two-director Special Committee (which had negotiated the MTA) sued SBG and Vision Fund in WeWork's name on April 7, 2020, SBG canvassed potential directors behind the scenes and the conflicted WeWork Board appointed two newly hired temporary directors (on two-month, $250,000 stipends) as a 'New Committee' to strip the Special Committee's litigation authority and dismiss WeWork's suit; Chancellor Bouchard first sustained the MTA 'reasonable best efforts' contract claim against dismissal (2020 WL 6375438, Oct. 30, 2020) and then denied the New Committee's Rule 41(a) dismissal motion under both prongs of Zapata Corp. v. Maldonado (250 A.3d 976, Dec. 14, 2020), forcing a February 25, 2021 settlement delivering ~$1.5 billion in cash ($921.6M new employee/minority tender offer + $578.4M We Holdings stock purchase + $105.6M settlement payment, per WeWork FY2021 Form 10-K Note 24)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "wework-chinaco-committee-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1020@1",
+        "scenario_title": "Affiliate roll-up condition walk-away paired with rival temporary committee motion to dismiss",
+        "premise": "Controlling investor agrees to a $3.0B secondary tender offer conditioned on an affiliate China JV roll-up, then seeks to exit when pandemic valuations plunge.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "wework-oct-2020",
+          "wework-dec-2020",
+          "wework-10k-2022"
+        ],
+        "record_outcome": "Chancery denied contract MTD (Oct. 30, 2020) and rejected New Committee Rule 41(a) dismissal under Zapata (250 A.3d 976, Dec. 14, 2020); settled Feb. 25, 2021 for ~$1.5B-$1.6B cash.",
+        "steps": [
+          {
+            "id": "chinaco-condition-stall",
+            "actor": "SoftBank Group & Vision Fund",
+            "clause_gate": "MTA ChinaCo Roll-Up Condition & Efforts Clause",
+            "move": "Vision Fund withholds roll-up consent while SBG signs alternative ChinaCo terms, invoking condition failure on April 1, 2020 to terminate the $3.0B Tender Offer.",
+            "effect": "Tendering minority/employee stockholders receive $0 on closing day and contingent debt financing terminates.",
+            "source_refs": [
+              "wework-oct-2020",
+              "wework-10k-2022"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Preserving pre-termination specific performance for the Company alone still lets a controller-majority board empanel a rival committee to dismiss the suit while denying direct third-party-beneficiary enforcement."
+              },
+              "how_stopped": "L2 grants express third-party-beneficiary specific-performance standing to compel funding and Closing notwithstanding affiliate-caused condition stalls, preventing a conflicted board from unilaterally extinguishing enforcement."
+            }
+          },
+          {
+            "id": "competing-committee-pack",
+            "actor": "SoftBank-Majority WeWork Board",
+            "clause_gate": "DGCL § 141(c) Resolution & Rule 41(a)",
+            "move": "Appoints two temporary directors on two-month terms as a 'New Committee' directing Rule 41(a) dismissal of the Special Committee's Chancery suit without investigating the merits.",
+            "effect": "Attempts to extinguish corporate breach-of-contract enforcement from inside the plaintiff corporation.",
+            "source_refs": [
+              "wework-dec-2020"
+            ]
+          },
+          {
+            "id": "zapata-rejection-settlement",
+            "actor": "Delaware Court of Chancery",
+            "clause_gate": "Zapata Two-Prong Review (250 A.3d at 1013-1018)",
+            "move": "Applies Zapata to deny the New Committee's dismissal motion for failure to investigate the merits of viable $3B contract claims.",
+            "effect": "Suit proceeds toward trial, forcing SoftBank to pay ~$1.5B-$1.6B in the February 2021 Settlement Agreement.",
+            "source_refs": [
+              "wework-dec-2020",
+              "wework-10k-2022"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Minority & employee tender-offer recovery ($3.0B MTA commitment)",
+          "before_label": "Committed $3.0B MTA Tender",
+          "after_label": "SoftBank Walk-Away + Dismissal Bid",
+          "closed_label": "Chancery Zapata Ruling / L2 Rider",
+          "rows": [
+            {
+              "label": "Stockholder tender-offer cash realization",
+              "before_text": "$3.0B tender at $19.19/share",
+              "after_text": "$0 upon Apr. 1 walk-away & Rule 41(a) bid",
+              "closed_text": "~$1.5B-$1.6B cash settlement (100% under L2 waiver)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 80
+            },
+            {
+              "label": "Controller ability to self-abort & kill corporate suit",
+              "before_text": "Bound by reasonable best efforts & Special Comm.",
+              "after_text": "Affiliate stall + temporary committee dismissal",
+              "closed_text": "Blocked under Zapata + L2 affiliate-condition waiver",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "In re WeWork Litigation, 250 A.3d 976 (Del. Ch. 2020); WeWork Inc. FY2021 Form 10-K Note 24 (pp. 208-209).",
+          "source_refs": [
+            "wework-oct-2020",
+            "wework-dec-2020",
+            "wework-10k-2022"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2019-10-22"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2019-10-30"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2020-04-01"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2020-04-02"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2020-04-07"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2020-12-14"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2021-02-25"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-10-22"
+          },
+          "description": "WeWork, SoftBank Group Corp., SoftBank Vision Fund, and We Holdings executed the Master Transaction Agreement mandating a $3.0B Tender Offer subject to the ChinaCo Roll-Up condition.",
+          "source_refs": [
+            "wework-oct-2020",
+            "wework-10k-2022"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-04-01"
+          },
+          "description": "SoftBank terminated the $3.0B Tender Offer without purchasing any shares, citing non-satisfaction of the ChinaCo Roll-Up closing condition, and later empaneled a two-member New Committee to dismiss the Special Committee's April 7 Chancery suit.",
+          "source_refs": [
+            "wework-oct-2020",
+            "wework-dec-2020",
+            "wework-10k-2022"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-12-14"
+          },
+          "description": "Following denial of SoftBank's contract dismissal motion (Oct. 30, 2020), Chancellor Bouchard rejected the New Committee's Rule 41(a) dismissal motion under Zapata (250 A.3d 976), leading to the Feb. 25, 2021 ~$1.5B Settlement Agreement.",
+          "source_refs": [
+            "wework-oct-2020",
+            "wework-dec-2020",
+            "wework-10k-2022"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Target corporation Special Committee and tendering employee/minority stockholders promised a $3.0B liquidity tender offer",
+      "moving_party": "Controlling financing counterparty (SoftBank Group Corp. & SoftBank Vision Fund) and conflicted controller-aligned Board majority",
+      "protection_summary": "Master Transaction Agreement 'reasonable best efforts' covenant to satisfy the ChinaCo Roll-Up tender condition and independent Special Committee enforcement authority.",
+      "protection_basis": "Master Transaction Agreement (Oct. 22, 2019) and DGCL § 141(c) Special Committee empowerment.",
+      "holder_exposure": "Conditioning a secondary tender offer on an affiliate JV roll-up requiring consent from the buyer's own related fund lets the buyer stall its own closing condition during a market downturn, while omitting an irrevocable charter/contract lock on the Special Committee's post-signing enforcement mandate invites a controller-packed board to empanel a temporary committee to kill the suit.",
+      "mover_optionality": "Controller attempts to keep rescue control economics while shedding a $3.0B above-market tender commitment ($0 paid on April 1, 2020; ultimately settled at ~$1.6B total cash, saving ~$1.4B off the $3.0B headline).",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed across SoftBank Group Corp., SoftBank Vision Fund (withholding roll-up consent), and the SoftBank-majority WeWork Board forming the New Committee.",
+        "source_refs": [
+          "wework-oct-2020",
+          "wework-dec-2020"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Exploited the affiliate-dependent ChinaCo Roll-Up closing condition and revocable DGCL § 141(c) board committee resolutions.",
+        "source_refs": [
+          "wework-oct-2020",
+          "wework-dec-2020"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "MTA 'reasonable best efforts' conflicted with Vision Fund's separate ChinaCo veto, and broad Special Committee resolutions lacked express protection against a rival board committee revoking litigation standing.",
+        "source_refs": [
+          "wework-oct-2020",
+          "wework-dec-2020"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "SoftBank terminated the Tender Offer on April 1, 2020 and the conflicted Board adopted New Committee resolutions on May 29, 2020.",
+        "source_refs": [
+          "wework-dec-2020",
+          "wework-10k-2022"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Court of Chancery blocked the New Committee's dismissal bid under Zapata and preserved breach-of-contract claims for trial, driving a ~$1.5B-$1.6B cash settlement (~50 cents on the dollar).",
+        "source_refs": [
+          "wework-oct-2020",
+          "wework-dec-2020",
+          "wework-10k-2022"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "$3.0B tender-offer closing certainty and Special Committee corporate standing to enforce controller contracts.",
+        "source_refs": [
+          "wework-oct-2020",
+          "wework-dec-2020",
+          "wework-10k-2022"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "SoftBank conditioned a $3 billion WeWork tender offer on a China JV roll-up requiring its own Vision Fund's sign-off, pursued an alternative China deal to walk away on closing day, and then had WeWork's conflicted board appoint two temporary directors on two-month terms to dismiss the Special Committee's lawsuit without even investigating whether SoftBank breached."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "wework-dec-2020",
+      "locator": "In re WeWork Litigation, 250 A.3d 976, 999 (Del. Ch. Dec. 14, 2020)",
+      "text": "Unlike a typical Zapata special litigation committee, the New Committee did not investigate the factual allegations of the Special Committee's Complaint and offers no opinion on the merits of the Company's claims against SBG and Vision Fund. Instead, the New Committee's Report is devoted to a narrow issue: “whether it is in the best interests of the Company and its stockholders for the Special Committee to pursue its claims as a lawsuit by the Company at the Company's expense.”",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the New Committee did not investigate the factual allegations of the Special Committee's Complaint",
+        "offers no opinion on the merits of the Company's claims against SBG and Vision Fund",
+        "for the Special Committee to pursue its claims as a lawsuit by the Company"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Chancellor Bouchard exposing the conflicted board's attempt to use a newly minted two-month committee to dismiss the original Special Committee's $3B tender-offer suit without investigating the merits."
+    }
+  ],
+  "interpretation": {
+    "position": "Conditioning a controller tender offer on an affiliate roll-up requiring sign-off from the controller's own related fund creates a built-in walk-away option, while revocable board resolutions invite post-breach committee-packing unless the Special Committee holds irrevocable enforcement standing and tendering holders have direct third-party-beneficiary rights.",
+    "strongest_counterargument": "Under DGCL § 141(a) and (c), a corporation's full board retains plenary authority to manage corporate litigation and assess whether suing its sole liquidity provider threatens corporate survival.",
+    "response": "When a majority of the full board is conflicted as to the controller defendant, Chancellor Bouchard held in 250 A.3d 976 that any newly formed committee seeking to terminate an independent Special Committee's contract action must satisfy Zapata's two-step independence, good-faith merits investigation, and judicial business-judgment review.",
+    "outcome": "rejected",
+    "source_refs": [
+      "wework-dec-2020",
+      "wework-oct-2020",
+      "wework-10k-2022"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "Delaware Court of Chancery M&A closing-condition, prevention-doctrine, and Zapata special-committee jurisprudence (2020-2021).",
+    "reviewed_sources": [
+      {
+        "id": "wework-dec-2020",
+        "kind": "opinion",
+        "title": "In re WeWork Litigation, 250 A.3d 976 (Del. Ch. Dec. 14, 2020)",
+        "publisher": "Delaware Court of Chancery",
+        "citation": "C.A. No. 2020-0258-AGB, 250 A.3d 976",
+        "pin_cite": "250 A.3d at 996-1018 (Bouchard, C., Applying Zapata to Reject New Committee Rule 41(a) Dismissal)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=314180",
+        "retrieved_date": "2026-12-30",
+        "version": "Decided Dec. 14, 2020",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "wework-oct-2020",
+        "kind": "opinion",
+        "title": "In re WeWork Litigation, C.A. No. 2020-0258-AGB, 2020 WL 6375438 (Del. Ch. Oct. 30, 2020)",
+        "publisher": "Delaware Court of Chancery",
+        "citation": "C.A. No. 2020-0258-AGB, 2020 WL 6375438",
+        "pin_cite": "Slip op. (Bouchard, C., Sustaining MTA Reasonable-Best-Efforts Claims on ChinaCo Roll-Up)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=314190",
+        "retrieved_date": "2026-12-30",
+        "version": "Decided Oct. 30, 2020",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "wework-10k-2022",
+        "kind": "filing",
+        "title": "WeWork Inc. FY2021 Form 10-K (Notes 20, 21 & 24: 2020 Tender Offer Termination & Feb. 25, 2021 Settlement Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001813756, Acc. No. 0001813756-22-000003",
+        "pin_cite": "Note 20 (p. 157), Note 21 (ChinaCo) & Note 24 (pp. 208-209: $921.6M 2021 Tender + $578.4M Stock Sale + $105.6M Payment)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1813756/000181375622000003/we-20211231.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Mar. 17, 2022",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Reflects Chancellor Bouchard's October 30 and December 14, 2020 rulings prior to the February 25, 2021 pre-trial settlement."
+    ],
+    "documents_not_reviewed": [
+      "Sealed discovery exhibits from the Sprint third-party email privilege-waiver dispute (2020 WL 7624636)."
+    ],
+    "non_claims": [
+      "Court of Chancery dismissed fiduciary-duty counts as duplicative of express MTA contract claims while sustaining contract claims for trial."
+    ]
+  },
+  "detection_prompt": "In controller rescue financings and secondary tender agreements, check whether (1) tender closing conditions depend on roll-ups or consents involving affiliates/funds managed by the buyer, (2) tendering minority stockholders hold direct third-party-beneficiary specific-performance standing independent of the company board, and (3) the negotiating Special Committee's post-signing enforcement authority and litigation budget are contractually locked against revocation by a controller-majority board.",
+  "related_advisories": [
+    "LVE-2026-0029",
+    "LVE-2026-0014",
+    "LVE-2026-0031",
+    "LVE-2026-0106"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

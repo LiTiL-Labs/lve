@@ -1,0 +1,363 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0167",
+  "revision": 1,
+  "pin": "LVE-2026-0167@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0167",
+  "json_url": "https://lve.litil.ai/LVE-2026-0167.json",
+  "legacy_aliases": [],
+  "title": "The Porsche / Volkswagen Cash-Settled Options Disclosure Gap & 74.1% Synthetic Float Squeeze",
+  "historical_tag": "(Porsche / Volkswagen, Oct. 2008)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1053@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Corporate Governance"
+  ],
+  "governing_law": "German Federal Securities Law (WpHG) / EU Transparency Directive",
+  "affected_instrument": "German Securities Trading Act (Wertpapierhandelsgesetz, WpHG) §§ 21 & 25 (2008 vintage, prior to WpHG § 25a / recodified § 38 and EU Directive 2013/50/EU amending Transparency Directive 2004/109/EC Art. 13)",
+  "proposition": "Because pre-2012 German WpHG § 21 mandated major-shareholding notifications only for physical voting shares (3%, 5%, 10%, 15%, 20%, 25%, 30%, 50%, 75%) and WpHG § 25 covered only financial instruments conferring a binding legal right to acquire physical voting shares, Porsche Automobil Holding SE secretly accumulated cash-settled call options referencing 31.5% of Volkswagen AG's ordinary shares fragmented across multiple dealer banks (knowing dealers would buy and hold physical VW hedge shares) alongside 42.6% direct ordinary shares; when Porsche revealed its 74.1% combined stake on Sunday, October 26, 2008, Lower Saxony's 20.0% block left just 5.9% theoretical free float (much of it locked in passive index funds) against ~12.8% short interest, triggering a €1,005/share short squeeze that briefly made VW the world's largest company by market cap and inflicted ~$38.1 billion in short-seller losses before U.S. swap suits were dismissed under Morrison in Parkcentral (763 F.3d 198) and the EU amended Transparency Directive Article 13.",
+  "mechanics": [
+    "Under the 2008 text of German WpHG § 21 and § 25 (implementing original EU Transparency Directive 2004/109/EC Art. 9 and Art. 13), cash-settled equity call options triggered zero statutory ownership notifications by Porsche because settlement occurred solely in cash without an enforceable contractual entitlement to physical VW delivery, while Porsche fragmented the options across enough dealer banks that no single bank's physical delta-hedge crossed WpHG § 21's 3%/5% reporting thresholds.",
+    "While publicly disclaiming plans to reach the 75% domination-agreement threshold, Porsche built 42.6% physical VW ordinary stock plus 31.5% cash-settled call options (74.1% total); because the State of Lower Saxony held 20.0%, Porsche's October 26, 2008 'Porsche Heads for Domination Agreement' press release revealed that only 5.9% of VW shares remained outside Porsche and Lower Saxony while nearly 13% of VW's total ordinary shares were sold short.",
+    "Forced covering drove VW nearly 5x higher within 48 hours (briefly making VW the world's most valuable company and costing short sellers an estimated $38.1B, while U.S. hedge funds' Section 10(b) swap claims were dismissed as impermissibly extraterritorial in Elliott Assocs., 759 F. Supp. 2d 469 (S.D.N.Y. 2010), aff'd in Parkcentral Global Hub Ltd. v. Porsche Automobile Holdings SE, 763 F.3d 198 (2d Cir. 2014)), prompting Germany (WpHG § 25a, now § 38) and the European Union (Directive 2013/50/EU amending Art. 13(1)(b) & (1a)) to mandate delta-adjusted disclosure of all cash-settled instruments with similar economic effect."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Closed across EU regulated markets by German WpHG § 25a (now § 38) and EU Directive 2013/50/EU (amending Transparency Directive Art. 13(1)(b) & 13(1a) to mandate delta-adjusted disclosure of cash-settled equity derivatives without short netting); remains partially open in the U.S. under SEC Rule 13d-3 prior to crossing 5% physical shares.",
+      "source_refs": [
+        "eu-transparency-art13",
+        "wphg-sec38"
+      ]
+    },
+    "paths": [
+      {
+        "id": "porsche-vw-cash-settled-option-squeeze",
+        "mode": "authority",
+        "authority_label": "German WpHG §§ 21 & 25 / EU Transparency Directive Art. 13",
+        "original_law_label": "2008 WpHG §§ 21 & 25 (Physical-Settlement Only)",
+        "revised_law_label": "Directive 2013/50/EU Art. 13(1)(b) & WpHG § 38 (Delta-Adjusted Cash Derivatives)",
+        "authority_source_refs": [
+          "eu-transparency-art13",
+          "wphg-sec38"
+        ],
+        "scenario_title": "31.5% fragmented cash-settled call options + 42.6% stock lock up 94.1% of VW against 12.8% shorts",
+        "premise": "Acquirer holds 42.6% physical VW stock while Lower Saxony holds 20.0%, and seeks 75% domination threshold without triggering interim threshold alerts.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "parkcentral-2dcir-2014",
+          "eu-transparency-art13",
+          "wphg-sec38"
+        ],
+        "record_outcome": "VW quintupled past EUR 1,005 in Oct. 2008 (~$38.1B short losses); U.S. swap suits dismissed in Parkcentral (763 F.3d 198); closed in EU via Directive 2013/50/EU.",
+        "steps": [
+          {
+            "id": "fragment-cash-settled-calls-across-banks",
+            "actor": "Acquirer (Porsche SE)",
+            "clause_gate": "2008 WpHG §§ 21 & 25 Physical-Delivery Boundary",
+            "move": "Buys cash-settled call options referencing 31.5% of VW ordinary shares fragmented across multiple investment banks so no single bank's physical hedge crosses 3%.",
+            "effect": "Banks buy and lock up 31.5% of physical VW float as delta hedges while Porsche files zero WpHG threshold notices.",
+            "source_refs": [
+              "parkcentral-2dcir-2014"
+            ],
+            "interception": {
+              "stops_at": "statutory-only",
+              "how_stopped": "Amended EU Transparency Directive Art. 13(1)(b)-(1a) and WpHG § 38 aggregate all long cash-settled equity options and swaps on a delta-adjusted basis with physical holdings at every statutory threshold (3%, 5%, 10%, 15%, 20%, 25%, 30%, 50%, 75%).",
+              "source_refs": [
+                "eu-transparency-art13",
+                "wphg-sec38"
+              ]
+            }
+          },
+          {
+            "id": "free-float-vanishes-below-short-interest",
+            "actor": "Uninformed Short Sellers",
+            "clause_gate": "5.9% Residual Float vs. ~12.8% Borrowed Short Interest",
+            "move": "Short sellers borrow and short ~12.8% of VW ordinary shares (and enter short swaps), unaware that 42.6% + 31.5% + 20.0% = 94.1% of shares are already locked up.",
+            "effect": "Creates a mathematical physical-delivery impossibility exceeding available free float more than twofold.",
+            "source_refs": [
+              "parkcentral-2dcir-2014"
+            ]
+          },
+          {
+            "id": "sunday-disclosure-ignites-squeeze",
+            "actor": "Acquirer (Porsche Oct. 26, 2008 Release)",
+            "clause_gate": "Domination Announcement & Morrison Extraterritorial Bar",
+            "move": "Announces 74.1% combined direct-plus-option stake on Sunday, October 26, 2008, then sells 5% into the resulting covering panic.",
+            "effect": "VW nearly quintuples to world's largest market cap (~$38.1B short losses), and U.S. swap claims fail under Parkcentral (763 F.3d 198).",
+            "source_refs": [
+              "parkcentral-2dcir-2014"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Publicly Visible Acquirer Float Lock-Up Before Crossing 74.1%",
+          "before_label": "Direct Share / Physical Option Accumulation",
+          "after_label": "2008 WpHG Cash-Settled Option Gap",
+          "closed_label": "Under Directive 2013/50/EU Art. 13(1)(b) & WpHG § 38",
+          "rows": [
+            {
+              "label": "Disclosed Porsche Stake Prior to Oct. 26, 2008",
+              "before_text": "Mandatory alerts at 50% and 75% thresholds",
+              "after_text": "Only 42.6% visible; 31.5% cash options hidden",
+              "closed_text": "Delta-adjusted 31.5% aggregated at 50% threshold",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 40,
+              "closed_weight": 100
+            },
+            {
+              "label": "Apparent vs. True Remaining Public Free Float",
+              "before_text": "5.9% true float transparently disclosed",
+              "after_text": "37.4% apparent float vs. 5.9% actual (<12.8% shorts)",
+              "closed_text": "Physical + cash-settled breakdown reported",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 95,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Based on Parkcentral Global Hub Ltd. v. Porsche Automobile Holdings SE, 763 F.3d 198 (2d Cir. 2014), EU Directive 2013/50/EU Art. 13, and German WpHG § 38.",
+          "source_refs": [
+            "parkcentral-2dcir-2014",
+            "eu-transparency-art13",
+            "wphg-sec38"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2007"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2007"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2008-10-26"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2008-10-26"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2010-01-25"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2014-08-15"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2013-10-22"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2008-10-26"
+          },
+          "description": "Porsche SE disclosed 42.6% physical VW ordinary shares plus 31.5% cash-settled options (74.1% total alongside Lower Saxony's 20%), squeezing ~12.8% short interest against <=5.9% float.",
+          "source_refs": [
+            "parkcentral-2dcir-2014"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2013-10-22"
+          },
+          "description": "Following Germany's WpHG § 25a reform (now recodified at WpHG § 38), EU Directive 2013/50/EU amended Transparency Directive Article 13(1)(b) and 13(1a) to require delta-adjusted aggregation of cash-settled derivatives across all EU regulated markets.",
+          "source_refs": [
+            "eu-transparency-art13",
+            "wphg-sec38"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2014-08-15"
+          },
+          "description": "The Second Circuit in Parkcentral Global Hub Ltd. v. Porsche Automobile Holdings SE (763 F.3d 198) affirmed dismissal of U.S. hedge funds' Section 10(b) swap claims over foreign-listed VW shares.",
+          "source_refs": [
+            "parkcentral-2dcir-2014"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Public market participants, minority stockholders, and short-sellers relying on statutory major-holding float disclosures",
+      "moving_party": "Stealth acquirer (Porsche Automobil Holding SE) accumulating fragmented cash-settled call options across dealer banks",
+      "protection_summary": "Statutory major-voting-share notification thresholds (3%, 5%, 10%, 15%, 20%, 25%, 30%, 50%, 75%) alerting the market as free float is absorbed.",
+      "protection_basis": "Pre-2012 German WpHG §§ 21 & 25 (implementing EU Transparency Directive 2004/109/EC Arts. 9 & 13).",
+      "holder_exposure": "Dealer delta-hedges physically drain 31.5% of public float completely invisible to statutory ownership registers until available free float (<5.9%) falls below outstanding short interest (~12.8%), making physical short covering mathematically impossible without buying from the stealth acquirer.",
+      "mover_optionality": "Locks up effective takeover supply via cash-settled calls fragmented below each dealer's own reporting threshold, then harvests billions in windfall gains releasing 5% of shares into the resulting short squeeze.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Acquirer bilaterally executes fragmented OTC cash-settled call options across multiple investment banks without issuer or regulator pre-clearance.",
+        "source_refs": [
+          "parkcentral-2dcir-2014"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Open continuously under pre-2012 WpHG §§ 21 & 25 so long as options specified cash settlement and each bank's physical hedge stayed below 3%.",
+        "source_refs": [
+          "parkcentral-2dcir-2014",
+          "eu-transparency-art13"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "Original WpHG § 25 and Directive 2004/109/EC Art. 13 covered only instruments granting an unconditional right or discretion to acquire physical voting shares.",
+        "source_refs": [
+          "eu-transparency-art13"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Zero statutory WpHG notification required on the 31.5% cash-settled call stake prior to Porsche's voluntary October 26, 2008 Sunday press release.",
+        "source_refs": [
+          "parkcentral-2dcir-2014"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Short sellers suffered ~$38.1B in market losses, and U.S. domestic security-based swap suits under Section 10(b) were barred in Parkcentral (763 F.3d 198).",
+        "source_refs": [
+          "parkcentral-2dcir-2014"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "5x two-day short squeeze (~$38.1B estimated short losses) engineered by un-notified 31.5% synthetic float lock-up.",
+        "source_refs": [
+          "parkcentral-2dcir-2014"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because pre-2012 German WpHG §§ 21 and 25 required disclosure only of physical voting stock and physically settled options, Porsche quietly cornered 31.5% of Volkswagen through fragmented cash-settled call options on top of 42.6% direct shares, trapping 12.8% short interest inside a <5.9% remaining float."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "parkcentral-2dcir-2014",
+      "locator": "Parkcentral Global Hub Ltd. v. Porsche Automobile Holdings SE, 763 F.3d 198, Slip Op. pp. 14-15 (2d Cir. 2014)",
+      "text": "With Porsche holding 74.1 percent of VW's shares, and the German State of Lower Saxony holding another twenty percent, just 5.9% of the company's outstanding shares remained theoretically available for purchase. Short-sellers obligated to acquire and return nearly thirteen percent of VW's outstanding shares to the parties from whom they had borrowed them found themselves facing a severe shortage.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Porsche holding 74.1 percent of VW's shares, and the German State of Lower Saxony holding another twenty percent",
+        "just 5.9% of the company's outstanding shares remained theoretically available",
+        "obligated to acquire and return nearly thirteen percent of VW's outstanding shares"
+      ],
+      "highlight_role": "documentary",
+      "caption": "Second Circuit summary of how Porsche's un-notified 31.5% option lock-up atop 42.6% direct shares compressed free float below outstanding short interest."
+    },
+    {
+      "source_ref": "eu-transparency-art13",
+      "locator": "EU Transparency Directive Article 13(1)(b) & (1a) (as amended by Directive 2013/50/EU)",
+      "text": "(b) financial instruments which are not included in point (a) but which are referenced to shares referred to in that point and with economic effect similar to that of the financial instruments referred to in that point, whether or not they confer a right to a physical settlement.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "economic effect similar to that of the financial instruments referred to in that point",
+        "whether or not they confer a right to a physical settlement"
+      ],
+      "highlight_role": "patch",
+      "caption": "Directive 2013/50/EU closed the Porsche loophole across EU regulated markets by capturing cash-settled derivatives on a delta-adjusted long-only basis."
+    }
+  ],
+  "interpretation": {
+    "position": "Any major-shareholding statute restricted to physical voting shares and physically settled options lets an acquirer drain physical free float invisibly via dealer-hedged cash-settled calls spread below each dealer's own threshold.",
+    "strongest_counterargument": "Cash-settled option holders possess zero legal right to demand the dealer's physical hedge shares, and dealers retain formal legal discretion over how and whether to hold physical stock.",
+    "response": "Predictable option-desk delta hedging locks physical shares off the market just as reliably as direct custody; aggregating long cash-settled instruments on a delta-adjusted basis (Directive 2013/50/EU Art. 13(1a)) makes synthetic float lock-ups visible before short interest exceeds free float.",
+    "outcome": "upheld",
+    "source_refs": [
+      "parkcentral-2dcir-2014",
+      "eu-transparency-art13",
+      "wphg-sec38"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "German WpHG (2008 exploit; closed in Germany/EU via WpHG § 25a [now § 38] and EU Directive 2013/50/EU Art. 13) & U.S. 2d Cir. Section 10(b) precedent (2014).",
+    "reviewed_sources": [
+      {
+        "id": "parkcentral-2dcir-2014",
+        "kind": "opinion",
+        "title": "Parkcentral Global Hub Ltd. v. Porsche Automobile Holdings SE, 763 F.3d 198 (2d Cir. Aug. 15, 2014)",
+        "publisher": "U.S. Court of Appeals for the Second Circuit (archived via Harvard Law Corporate Governance Forum)",
+        "citation": "763 F.3d 198, Docket Nos. 11-397-cv(L), 11-403-cv(CON)",
+        "pin_cite": "Slip Op. pp. 8-16 (Porsche's 74.1% VW stake, fragmented call-option dealer hedges, 5.9% float vs. ~13% shorts & $38.1B losses)",
+        "url": "https://corpgov.law.harvard.edu/wp-content/uploads/2014/08/Parkcentral-Global-Hub-v-Porsche-Automobil-Holdings-CA2-2014.pdf",
+        "retrieved_date": "2026-12-30",
+        "version": "Decided Aug. 15, 2014",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "eu-transparency-art13",
+        "kind": "statute",
+        "title": "EU Transparency Directive 2004/109/EC Article 13(1)(a)-(b) & (1a) (as amended by Directive 2013/50/EU)",
+        "publisher": "European Securities and Markets Authority (ESMA) Interactive Single Rulebook",
+        "citation": "Directive 2004/109/EC Art. 13, amended by Directive 2013/50/EU (OJ L 294, Nov. 6, 2013)",
+        "pin_cite": "Article 13(1)(b) ('whether or not they confer a right to a physical settlement') & Article 13(1a) ('delta-adjusted' long-only aggregation)",
+        "url": "https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/transparency-directive/article-13",
+        "retrieved_date": "2026-12-30",
+        "version": "Consolidated EU Single Rulebook",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "wphg-sec38",
+        "kind": "statute",
+        "title": "German Securities Trading Act (Wertpapierhandelsgesetz - WpHG) § 38 (Mitteilungspflichten beim Halten von Instrumenten, formerly § 25a)",
+        "publisher": "German Federal Ministry of Justice (Gesetze im Internet)",
+        "citation": "WpHG § 38 Abs. 1 Nr. 2",
+        "pin_cite": "§ 38(1) Nr. 2 & (3) (aggregation of cash-settled instruments with comparable economic effect)",
+        "url": "https://www.gesetze-im-internet.de/wphg/__38.html",
+        "retrieved_date": "2026-12-30",
+        "version": "Current Enacted German Text",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Recounts the factual record as summarized by the Second Circuit in Parkcentral (763 F.3d at 203-05) and subsequent EU statutory reform."
+    ],
+    "documents_not_reviewed": [
+      "German criminal trial transcripts in Stuttgart Regional Court (Landgericht Stuttgart, acquitting Wiedeking and Harter in March 2016)."
+    ],
+    "non_claims": [
+      "Note that while EU Directive 2013/50/EU and German WpHG § 38 closed this cash-settled option disclosure gap in Europe, U.S. SEC Rule 13d-3 still declines to count pure cash-settled derivatives automatically toward the initial 5% Schedule 13D trigger (see LVE-2026-0059)."
+    ]
+  },
+  "detection_prompt": "Check whether applicable statutory major-holding rules (and private poison-pill or standstill 'Beneficial Ownership' definitions) cover only physical voting shares and physically settled options or expressly aggregate delta-adjusted cash-settled options, forwards, and swaps without netting short positions.",
+  "related_advisories": [
+    "LVE-2026-0059",
+    "LVE-2026-0060"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

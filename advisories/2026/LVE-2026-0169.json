@@ -1,0 +1,348 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0169",
+  "revision": 1,
+  "pin": "LVE-2026-0169@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0169",
+  "json_url": "https://lve.litil.ai/LVE-2026-0169.json",
+  "legacy_aliases": [],
+  "title": "The Cooper-Standard Foreign-Guarantor Priming Exchange, Parent-Guarantee Strip & 91-Day Springing-Maturity Squeeze",
+  "historical_tag": "(Cooper-Standard Holdings / CSA, 2023)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1054@1",
+    "LVC-1014@1",
+    "LVC-1017@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Cooper-Standard Automotive Inc. 5.625% Senior Notes due 2026 First Supplemental Indenture §§ 1.03, 2.01 & 3.01 (Form 8-K EX-4.1, Jan. 23, 2023) & 13.50% First Lien Notes due 2027 Indenture § 10.06 (Form 8-K EX-4.1, Jan. 30, 2023)",
+  "proposition": "In January 2023, Cooper-Standard Automotive paired a $580 million 13.50% First-Lien Notes offering and $357.4 million (89.36%) Third-Lien exchange with previously unpledged foreign-subsidiary guarantees across five countries, an exit-consent First Supplemental Indenture deleting twelve negative covenants plus public-parent Cooper-Standard Holdings Inc.'s guarantee on the remaining $42.55 million of 2026 Senior Notes, and a 91-day August 16, 2026 springing-maturity cliff engineered to coerce holdouts.",
+  "mechanics": [
+    "Under Section 8.02 of Cooper-Standard Automotive Inc.'s (CSA) November 2, 2016 Indenture for $400 million of 5.625% Senior Notes due 2026, a bare >50% majority in principal amount (including exit consents delivered in an exchange offer) could delete negative covenants and release the parent guarantee of Cooper-Standard Holdings Inc. without unanimous holder approval.",
+    "To drive tender participation past the 87.5% threshold needed to leave <=$50.0 million of 2026 Senior Notes behind, CSA offered participating 2026 noteholders exclusive access to $580 million of 13.50% Cash Pay / PIK Toggle First-Lien Notes and $357.45 million of 5.625%/10.625% PIK Third-Lien Notes enhanced by new senior unsecured guarantees from foreign subsidiaries in Costa Rica, France, Mexico, the Netherlands, and Romania (Indenture § 10.06), while setting an August 16, 2026 springing maturity on the new notes if >$50.0 million of 2026 Notes survived.",
+    "Holders of 89.36% ($357.446 million) tendered, activating the January 20, 2023 First Supplemental Indenture on January 27, 2023: Sections 1.03, 2.01, and 3.01 deleted 'Parent' from the definition of Guarantor, unconditionally discharged Cooper-Standard Holdings Inc.'s parent guarantee, and removed change-of-control, lien, asset-sale, and restricted-payment covenants on the $42.554 million stub."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cps-foreign-guarantor-parent-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1054@1",
+        "scenario_title": "Five-country foreign-guarantor enhancement and exit-consent parent-guarantee strip coerce 89.36% exchange",
+        "premise": "Issuer seeks to refinance 2024 debt and extend $400M of 5.625% 2026 Senior Notes whose Section 8.02 leaves the public parent's guarantee outside unanimous sacred rights.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "cps-supp-2023",
+          "cps-1l-2023",
+          "cps-8k-2023"
+        ],
+        "record_outcome": "Closed Jan. 27, 2023 with 89.36% ($357.45M) tendered; $42.55M holdout stub left stripped of covenants and public-parent guarantee behind $937.45M of 1L/3L notes.",
+        "steps": [
+          {
+            "id": "launch-qib-priming-offer",
+            "actor": "CSA & Cooper-Standard Holdings",
+            "clause_gate": "2016 Indenture § 8.02 & Rule 144A/Reg S",
+            "move": "Launches QIB-only exchange for 2026 Notes tied to $580M 13.50% 1L Notes and $357.45M 3L Notes backed by new Foreign Guarantors in 5 countries plus an Aug. 16, 2026 springing maturity if >$50M of 2026 Notes survive.",
+            "effect": "Creates structural subordination and maturity-cliff pressure pushing institutional holders past 87.5%.",
+            "source_refs": [
+              "cps-1l-2023",
+              "cps-8k-2023"
+            ]
+          },
+          {
+            "id": "strip-covenants-and-parent-guarantee",
+            "actor": "89.36% Tendering Holders & CSA",
+            "clause_gate": "First Supplemental Indenture §§ 1.03, 2.01 & 3.01",
+            "move": "Executes First Supplemental Indenture deleting twelve negative covenants, four Events of Default, and unconditionally discharging Cooper-Standard Holdings Inc.'s Parent Guarantee.",
+            "effect": "Strips the $42.55M untendered 2026 Notes of public-parent recourse and covenant protections on Settlement Date.",
+            "source_refs": [
+              "cps-supp-2023"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 bars majority parent-guarantee strips in QIB-restricted exchanges only if non-ratable, yet an all-holder exchange could still use >50% exit consents to strip the parent guarantee."
+              },
+              "how_stopped": "L2 requires at least 90% (or each-affected-holder) consent to release a Parent Guarantee or attach non-ratable foreign-subsidiary guarantees in an exchange offer."
+            }
+          },
+          {
+            "id": "subordinate-holdout-stub",
+            "actor": "CSA & New 1L/3L Noteholders",
+            "clause_gate": "New 1L Indenture § 10.06",
+            "move": "Closes $580M 1L and $357.45M 3L issuances leaving $42.55M of 2026 Notes below the $50M springing-maturity trigger.",
+            "effect": "New 1L/3L tranches capture domestic collateral plus five foreign-guarantor silos while holdouts sit unsecured at CSA alone.",
+            "source_refs": [
+              "cps-1l-2023",
+              "cps-8k-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Recourse and priority protection on 2026 Notes",
+          "before_label": "2016 Indenture Baseline",
+          "after_label": "Post-Jan. 2023 Exchange",
+          "closed_label": "With LVC-1054@1 L2 Rider",
+          "rows": [
+            {
+              "label": "Public-parent and foreign-silo recourse on holdout 2026 Notes",
+              "before_text": "100% public Parent Guarantee + 12 negative covenants",
+              "after_text": "0% Parent Guarantee; excluded from 5 Foreign Guarantors",
+              "closed_text": "100% Parent Guarantee preserved + ratable foreign parity",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "New 1L/3L priming stack ahead of $42.55M 2026 stub",
+              "before_text": "$319.6M term loan + $250M 2024 secured notes",
+              "after_text": "$937.45M 1L/3L secured + 5 Foreign Guarantor silos",
+              "closed_text": "Parent-strip and exclusive foreign priming blocked <90%",
+              "polarity": "mover-gain",
+              "before_weight": 38,
+              "after_weight": 95,
+              "closed_weight": 38
+            }
+          ],
+          "footnote": "Verified from Cooper-Standard Form 8-K filings dated Jan. 23 and Jan. 30, 2023.",
+          "source_refs": [
+            "cps-supp-2023",
+            "cps-1l-2023",
+            "cps-8k-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2016-11-02"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2023-01-20"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2023-01-27"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-01-23"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated consummated exchange record"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in indentures omitting Parent Guarantees from unanimous sacred rights"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2016-11-02"
+          },
+          "description": "CSA issued $400M of 5.625% Senior Notes due 2026 under an indenture omitting Parent Guarantee release from unanimous sacred rights.",
+          "source_refs": [
+            "cps-supp-2023"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-01-27"
+          },
+          "description": "89.36% ($357.45M) exchange settled, activating First Supplemental Indenture § 3.01 parent-guarantee discharge and five-country Foreign Guarantor 1L/3L notes.",
+          "source_refs": [
+            "cps-supp-2023",
+            "cps-1l-2023",
+            "cps-8k-2023"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Minority holders of CSA's 5.625% Senior Notes due 2026 ($42.55M untendered stub) excluded from or declining the Rule 144A/Reg S priming exchange",
+      "moving_party": "Cooper-Standard Holdings Inc., CSA, and participating institutional holders tendering 89.36% ($357.45M) into the First-Lien and Third-Lien Notes",
+      "protection_summary": "2016 Senior Notes Indenture parent guarantee from public holding company Cooper-Standard Holdings Inc. plus twelve negative covenants.",
+      "protection_basis": "Indenture dated Nov. 2, 2016 (§ 8.02 majority amendment threshold omitting parent-guarantee release from sacred rights).",
+      "holder_exposure": "Left holding $42.55M of covenant-stripped unsecured subsidiary paper stripped of its public-parent guarantee and structurally subordinated behind $937.45M of new First-Lien and Third-Lien Notes backed by five Foreign Guarantor countries.",
+      "mover_optionality": "Issuer refinances 2024 maturities and drives 89.36% tender participation by combining five-country foreign-guarantor enhancement, parent-guarantee exit-consent stripping, and a $50M holdout springing-maturity cliff.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed with 89.36% tendering institutional noteholders delivering >50% § 8.02 exit consents.",
+        "source_refs": [
+          "cps-supp-2023",
+          "cps-8k-2023"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "No default required to solicit QIB/Reg S exchange exit consents under § 8.02.",
+        "source_refs": [
+          "cps-supp-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 8.02 permitted >50% exit consents to discharge the Parent Guarantee and delete negative covenants.",
+        "source_refs": [
+          "cps-supp-2023"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in Dec. 19, 2022 Rule 144A/Reg S Offering Memorandum and Jan. 23/30, 2023 Form 8-K filings.",
+        "source_refs": [
+          "cps-supp-2023",
+          "cps-8k-2023"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "First Supplemental Indenture § 3.01 unconditionally discharged Parent's guarantee upon the Jan. 27, 2023 Settlement Date.",
+        "source_refs": [
+          "cps-supp-2023"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Loss of public-parent guarantee and structural subordination behind domestic liens plus five foreign-subsidiary guarantor silos.",
+        "source_refs": [
+          "cps-supp-2023",
+          "cps-1l-2023",
+          "cps-8k-2023"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because Cooper-Standard's 2016 indenture omitted the public parent's guarantee from Section 8.02's unanimous sacred rights, an 89.36% exchange coalition traded exit consents that deleted twelve covenants and discharged the parent guarantee in return for first-lien and third-lien notes backed by previously untapped foreign guarantors in five countries."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cps-supp-2023",
+      "locator": "First Supplemental Indenture, Art. 3 § 3.01 & Art. 4 § 4.01 (Parent Guarantee Discharge)",
+      "text": "ARTICLE 3 RELEASE OF GUARANTOR SECTION 3.01. Parent is hereby unconditionally released and discharged from all obligations under the Indenture and its Note Guarantee. ARTICLE 4 EFFECTIVENESS SECTION 4.01. Notwithstanding an earlier effectiveness date, the provisions of this First Supplemental Indenture shall not become operative until the Settlement Date (as defined in the Offering Memorandum)",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "RELEASE OF GUARANTOR SECTION 3.01.",
+        "Parent is hereby unconditionally released and discharged from all obligations under the Indenture and its Note Guarantee.",
+        "shall not become operative until the Settlement Date"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "First Supplemental Indenture Section 3.01 unconditionally discharging Cooper-Standard Holdings Inc.'s Parent Guarantee upon Settlement Date."
+    },
+    {
+      "source_ref": "cps-8k-2023",
+      "locator": "Form 8-K Item 1.01 (Five-Country Foreign Guarantors & Priming First Lien Notes)",
+      "text": "and certain of CSA's wholly owned subsidiaries organized in Costa Rica, France, Mexico, the Netherlands and Romania (the \"Foreign Guarantors\" and, together with Holdings and the Domestic Guarantors, the \"Guarantors\"). The New First Lien Notes are guaranteed by Holdings and the Domestic Guarantors on a senior secured basis. The New First Lien Notes are guaranteed by the Foreign Guarantors on a senior unsecured basis. The guarantees of the subsidiaries organized in France are limited guarantees. The New First Lien Notes will mature on March 31, 2027",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "subsidiaries organized in Costa Rica, France, Mexico, the Netherlands and Romania",
+        "guaranteed by the Foreign Guarantors on a senior unsecured basis",
+        "mature on March 31, 2027"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Form 8-K Item 1.01 adding five foreign-country subsidiary guarantors exclusively for the new priming notes."
+    }
+  ],
+  "interpretation": {
+    "position": "Cooper-Standard shows how an issuer can coerce nearly 90% exchange participation without an unrestricted-subsidiary drop-down by pairing exclusive five-country foreign-subsidiary guarantees on new priming notes with a majority exit-consent strip of both negative covenants and the public parent's guarantee.",
+    "strongest_counterargument": "Every Rule 144A and Regulation S holder of the 2026 Senior Notes was invited into the exchange on stated terms, and Section 8.02 of the 2016 Indenture expressly authorized majority amendments and non-unanimous parent-guarantee release.",
+    "response": "Non-QIB retail holders barred by Rule 144A/Reg S eligibility rules could not participate, while eligible holders faced a coercive choice between tendering into PIK-toggle third-lien paper alongside fresh first-lien cash or sitting in a $42.55M unsecured stub stripped of its parent guarantee behind five foreign-guarantor silos.",
+    "outcome": "untested",
+    "source_refs": [
+      "cps-supp-2023",
+      "cps-1l-2023",
+      "cps-8k-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York indenture contract stack executed Jan. 20 to 27, 2023 and filed on SEC Form 8-K.",
+    "reviewed_sources": [
+      {
+        "id": "cps-supp-2023",
+        "kind": "agreement",
+        "title": "Cooper-Standard Holdings Inc. Form 8-K Exhibit 4.1 (First Supplemental Indenture to 5.625% Senior Notes due 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001320461, Acc. No. 0001320461-23-000005, EX-4.1",
+        "pin_cite": "§§ 1.03, 2.01, 3.01, 4.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/1320461/000132046123000005/exhibit41-cpsxfirstsupplem.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Jan. 20, 2023 (filed Jan. 23, 2023)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cps-1l-2023",
+        "kind": "agreement",
+        "title": "Cooper-Standard Holdings Inc. Form 8-K Exhibit 4.1 (13.50% First Lien Notes due 2027 Indenture)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001320461, Acc. No. 0001320461-23-000011, EX-4.1",
+        "pin_cite": "§ 10.06 & Global Note Para. 18",
+        "url": "https://www.sec.gov/Archives/edgar/data/1320461/000132046123000011/exhibit41cps-newfirstlienn.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Jan. 27, 2023 (filed Jan. 30, 2023)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cps-8k-2023",
+        "kind": "filing",
+        "title": "Cooper-Standard Holdings Inc. Form 8-K Reporting Settlement of Refinancing Transactions",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001320461, Acc. No. 0001320461-23-000011",
+        "pin_cite": "Item 1.01 (pp. 2-4)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1320461/000132046123000011/cps-20230127.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Jan. 30, 2023",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the consummated January 2023 supplemental and priming indentures filed on Form 8-K."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Rule 144A Offering Memorandum dated December 19, 2022."
+    ],
+    "non_claims": [
+      "French subsidiary guarantees were subject to local French corporate-benefit limits as disclosed in Form 8-K Item 1.01."
+    ]
+  },
+  "detection_prompt": "Inspect Indenture Article VIII/IX sacred-right enumerations to verify whether Parent Guarantees (as distinct from Subsidiary Guarantees) require unanimous or >=90% holder consent for release, and check whether non-guarantor foreign subsidiaries can guarantee new priming debt without triggering equal-and-ratable guarantee sharing.",
+  "related_advisories": [
+    "LVE-2026-0026",
+    "LVE-2026-0036",
+    "LVE-2026-0138",
+    "LVE-2026-0170"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

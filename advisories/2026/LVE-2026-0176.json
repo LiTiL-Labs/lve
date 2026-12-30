@@ -1,0 +1,313 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0176",
+  "revision": 1,
+  "pin": "LVE-2026-0176@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0176",
+  "json_url": "https://lve.litil.ai/LVE-2026-0176.json",
+  "legacy_aliases": [],
+  "title": "The Del Monte Foods Two-Hop Unrestricted-Subsidiary Drop-Down & Black Diamond § 225 Agent-Swap Settlement",
+  "historical_tag": "(Del Monte Foods, 2024 to 2025)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1001@1",
+    "LVC-1002.1@1",
+    "LVC-1054@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Corporate Governance",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York / Delaware",
+  "affected_instrument": "Del Monte Foods Inc. (DMFI) 2022 Term Loan Credit Agreement, Aug. 2, 2024 Two-Hop Asset Contribution (DM Intermediate Corp. to DM Intermediate II Corp. to Del Monte Foods Corp. II Inc.) & Super-Priority Credit Agreement (In re Del Monte Foods Corp. II Inc., Case No. 25-16984-MBK, Doc. 19, Bankr. D.N.J. July 2, 2025)",
+  "proposition": "In August 2024, Del Monte Foods Inc. (DMFI) executed a two-hop drop-down (contributing substantially all of its operating assets through DM Intermediate Corporation to a new non-guarantor restricted subsidiary, DM Intermediate II Corporation, and from there into a new unrestricted subsidiary, Del Monte Foods Corporation II Inc. or DMFC) to issue $999.3 million of Super-Senior First-, Second-, and Third-Out Term Loans and strand ~$105 million of holdout 2022 Term Loans at an emptied shell, prompting holdout lenders led by Black Diamond to install a replacement agent, exercise pledged equity voting proxies to replace DMFI's board under DGCL § 225 in Delaware Chancery Court, and force a $122 million par-plus buyout in April 2025 three months before DMFC filed Chapter 11.",
+  "mechanics": [
+    "To sidestep direct-to-unrestricted-subsidiary J.Crew transfer caps while raising $240 million of incremental liquidity, DMFI routed substantially all of its assets through an intermediate non-guarantor restricted subsidiary hop (DMFI to DM Intermediate Corp. to DM Intermediate II Corp., a new non-guarantor restricted subsidiary, and then to DMFC, a new unrestricted subsidiary) on August 2, 2024.",
+    "DMFC issued First-Out, Second-Out, and Third-Out Term Loans under a new Super-Senior Credit Agreement while DMFI repurchased the vast majority of the 2022 Term Loan via open-market and exchange agreements for Second-Out and Third-Out paper, leaving ~$105 million of non-participating 2022 Term Loans behind at emptied DMFI.",
+    "Now holding a controlling Required-Lender majority of the remaining ~$105 million 2022 stub, the Black Diamond Group replaced the 2022 administrative agent, declared Events of Default, exercised the equity-pledge voting proxy to replace DMFI's and three subsidiaries' boards, and took its DGCL § 225 governance suit to trial in Delaware Chancery, forcing Del Monte on April 8, 2025 to issue $122 million of Incremental First-Out Term Loans to pay off the ~$102 million stub in full 85 days before DMFC filed Chapter 11 on July 1, 2025."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "delmonte-two-hop-225-counter",
+        "mode": "contract",
+        "class_pin": "LVC-1001@1",
+        "scenario_title": "Two-hop non-guarantor to unrestricted drop-down and stub Required-Lender § 225 counter-strike",
+        "premise": "2022 Term Loan permits non-guarantor Restricted Sub investments, Unrestricted Sub investments, and non-pro-rata open-market repurchases without an all-material-asset overriding blocker.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "delmonte-cro-decl-2025"
+        ],
+        "record_outcome": "Executed Aug. 2, 2024; Black Diamond stub lenders replaced 2022 agent, sued under DGCL § 225 to replace subsidiary boards, and extracted a $122M First-Out buyout Apr. 8, 2025 prior to July 1, 2025 Chapter 11.",
+        "steps": [
+          {
+            "id": "execute-two-hop-asset-migration",
+            "actor": "DMFI & Ad Hoc Term Lenders",
+            "clause_gate": "2022 CA Non-Guarantor & Unrestricted Baskets",
+            "move": "Contributes substantially all DMFI operating assets through DM Intermediate to non-guarantor Restricted Sub DM Intermediate II, and then into Unrestricted Sub DMFC.",
+            "effect": "Sweeps virtually 100% of operating collateral outside the 2022 Loan Party guarantee and lien perimeter.",
+            "source_refs": [
+              "delmonte-cro-decl-2025"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 blocks direct IP transfers to Unrestricted Subsidiaries, missing both the non-guarantor Restricted Sub hop and non-IP canning/inventory assets.",
+                "L2": "L2 blocks IP transfers to non-guarantor Restricted Subsidiaries, yet still leaves non-IP plants and inventory exposed to whole-business migration."
+              },
+              "how_stopped": "L3 extends the overriding transfer bar across all Material Assets (covering both non-guarantor and unrestricted entities) and locks it behind each-affected-lender consent."
+            }
+          },
+          {
+            "id": "repurchase-majority-into-2o-3o-debt",
+            "actor": "DMFI, DMFC & Participating Lenders",
+            "clause_gate": "Open-Market Exchanges & Super-Senior CA",
+            "move": "Issues $240M First-Out loans at DMFC and exchanges majority of 2022 Term Loans into DMFC 2O/3O loans, leaving ~$105M 2022 stub at DMFI.",
+            "effect": "Subordinates the ~$105M stub while concentrating >50% Required-Lender control of the 2022 Credit Agreement in Black Diamond holdouts.",
+            "source_refs": [
+              "delmonte-cro-decl-2025"
+            ]
+          },
+          {
+            "id": "swap-agent-and-vote-pledged-equity-under-225",
+            "actor": "Black Diamond Stub Group",
+            "clause_gate": "Agent-Swap & Equity-Pledge Proxy / DGCL § 225",
+            "move": "Replaces 2022 agent, declares defaults, exercises DMFI equity-pledge proxy to replace subsidiary boards in Chancery, and forces $122M First-Out buyout.",
+            "effect": "Stub holdouts extract full par-plus payoff 85 days before DMFC's July 2025 Chapter 11.",
+            "source_refs": [
+              "delmonte-cro-decl-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Operating collateral retention and tranche position",
+          "before_label": "2022 Credit Perimeter",
+          "after_label": "Aug. 2024 Drop-Down / § 225",
+          "closed_label": "With LVC-1001@1 L3 Omni-Blocker",
+          "rows": [
+            {
+              "label": "Operating assets remaining inside 2022 DMFI Loan Party silo",
+              "before_text": "100% of Del Monte plants, inventory, and brands",
+              "after_text": "~0% (swept via DM Intermediate II into DMFC)",
+              "closed_text": "100% of Material Assets locked inside Loan Party perimeter",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Super-Senior debt layered at DMFC ahead of 2022 stub",
+              "before_text": "$0 unrestricted-sub priming debt",
+              "after_text": "$999.3M Super-Senior 1O/2O/3O Loans + $236M ABL",
+              "closed_text": "0% non-ratable two-hop drop-down priming permitted",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 92,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "Verified from CRO First-Day Declaration (Doc. 19), In re Del Monte Foods Corp. II Inc., Bankr. D.N.J. (July 2, 2025).",
+          "source_refs": [
+            "delmonte-cro-decl-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2022-05-16"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-08-02"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-08-02"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-10-01"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2024-11-01"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Settled post-Chancery § 225 trial via $122M First-Out payoff on Apr. 8, 2025"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2025-04-08"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-08-02"
+          },
+          "description": "DMFI contributed substantially all assets through non-guarantor restricted sub DM Intermediate II into unrestricted sub DMFC and issued $999.3M Super-Senior 1O/2O/3O debt.",
+          "source_refs": [
+            "delmonte-cro-decl-2025"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-04-08"
+          },
+          "description": "Following Black Diamond's stub agent-swap and Delaware Chancery DGCL § 225 equity-proxy trial, Del Monte issued $122M of Incremental First-Out Loans to pay off the ~$102M 2022 stub in full (85 days before July 1, 2025 Chapter 11).",
+          "source_refs": [
+            "delmonte-cro-decl-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Excluded minority 2022 Term Loan lenders (~$105M stub) whose collateral and operating assets exited DMFI via a two-hop drop-down",
+      "moving_party": "Del Monte Foods Inc. and majority Ad Hoc 2022 Term Loan Group (counter-checked by Black Diamond's majority control of the surviving stub)",
+      "protection_summary": "First-lien security over substantially all Del Monte operating assets, brand licenses, and pledged DMFI equity under the 2022 Term Loan.",
+      "protection_basis": "DMFI May 2022 Term Loan Credit Agreement.",
+      "holder_exposure": "Substantially all operating assets exited DMFI into unrestricted DMFC behind ~$1.235B of ABL and Super-Senior 1O/2O/3O debt; holdouts avoided wipeout only by seizing Required-Lender control of the stub to swap the agent and vote DMFI's pledged equity under DGCL § 225.",
+      "mover_optionality": "Borrower and majority coalition execute a non-guarantor-to-unrestricted two-hop drop-down of non-IP operating assets, yet retiring 88% of the legacy loan hands the left-behind holdouts 100% Required-Lender control over unstripped equity-pledge proxies.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed with Ad Hoc majority lenders; counter-struck by Black Diamond holding >50% of the surviving ~$105M 2022 stub.",
+        "source_refs": [
+          "delmonte-cro-decl-2025"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Chained non-guarantor Restricted Sub and Unrestricted Sub investment baskets without an all-material-asset blocker.",
+        "source_refs": [
+          "delmonte-cro-decl-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Two-hop contribution bypassed direct unrestricted-sub limits while leaving legacy agent-swap and equity-pledge voting proxies unamended.",
+        "source_refs": [
+          "delmonte-cro-decl-2025"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Executed privately on August 2, 2024 without advance consent from excluded 2022 Term Loan lenders.",
+        "source_refs": [
+          "delmonte-cro-decl-2025"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Stub holdouts forced a $122M par-plus Incremental First-Out payoff on April 8, 2025 via DGCL § 225 board-control litigation.",
+        "source_refs": [
+          "delmonte-cro-decl-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Migration of substantially all operating plants, inventory, and brands outside the 2022 Loan Party collateral perimeter.",
+        "source_refs": [
+          "delmonte-cro-decl-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Del Monte moved substantially all of its operating assets out of the 2022 loan group through a non-guarantor restricted-subsidiary hop into unrestricted DMFC, only for holdout lenders owning a majority of the $105 million stub to swap the loan agent, vote DMFI's pledged shares to replace its board in Delaware Chancery under Section 225, and extract a $122 million First-Out buyout 85 days before bankruptcy."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "delmonte-cro-decl-2025",
+      "locator": "CRO First-Day Declaration ¶ 53, p. 23 (Aug. 2024 Two-Hop Non-Guarantor to Unrestricted Drop-Down)",
+      "text": "As part of the August 2024 Transaction, as contemplated by the TSA, DMFI contributed substantially all of its assets into DM Intermediate Corporation, which then contributed substantially all of its assets to DM Intermediate II Corporation, a new non-guarantor restricted subsidiary. DM Intermediate II Corporation then contributed substantially all of its assets to DMFC, a second new unrestricted subsidiary. The 2024 FILO and the Escrow Loan were then exchanged into indebtedness incurred by DMFC under the Super Senior Credit Agreement",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "contributed substantially all of its assets to DM Intermediate II Corporation, a new non-guarantor restricted subsidiary",
+        "then contributed substantially all of its assets to DMFC, a second new unrestricted subsidiary",
+        "exchanged into indebtedness incurred by DMFC under the Super Senior Credit Agreement"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "CRO First-Day Declaration Paragraph 53 detailing the two-hop asset transfer through non-guarantor restricted subsidiary DM Intermediate II into unrestricted DMFC."
+    },
+    {
+      "source_ref": "delmonte-cro-decl-2025",
+      "locator": "CRO First-Day Declaration ¶ 57, p. 24 (Black Diamond Stub Agent-Swap & Equity-Pledge Proxy)",
+      "text": "In the fall of 2024, a group of holders of the stub 2022 Term Loan led by Black Diamond (the \" Black Diamond Group \") purported to replace the administrative agent for the 2022 Term Loan. The Black Diamond Group then directed its purported agent to declare various (contested and alleged) events of default under the 2022 Term Loan credit agreement, most of which were connected to the August 2024 Transactions. The purported agent then claimed to exercise voting control over a pledge of equity in DMFI and invoked that purported voting control",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "purported to replace the administrative agent for the 2022 Term Loan",
+        "declare various (contested and alleged) events of default",
+        "exercise voting control over a pledge of equity in DMFI"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "CRO First-Day Declaration Paragraph 57 describing how excluded stub lenders replaced the agent and voted DMFI's pledged equity to replace its board."
+    }
+  ],
+  "interpretation": {
+    "position": "Del Monte illustrates both the two-hop Pluralsight-plus-J.Crew evasion (routing whole-business non-IP assets through a non-guarantor Restricted Subsidiary into an Unrestricted Subsidiary) and the lethal holdout counter-weapon created when open-market exchanges leave excluded lenders holding >50% Required-Lender control over unstripped agent-swap and equity-pledge proxy clauses.",
+    "strongest_counterargument": "Del Monte and the Ad Hoc Group maintained that every step of the two-hop investment chain complied literally with the 2022 Credit Agreement's baskets and delivered essential pack-season liquidity.",
+    "response": "Leaving the emptied borrower's equity pledge and agent-replacement clauses alive in the hands of priming victims created acute board-control peril at trial under DGCL § 225, forcing $122M of extra First-Out priming debt to pay off the $102M stub right before bankruptcy.",
+    "outcome": "unresolved",
+    "source_refs": [
+      "delmonte-cro-decl-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York credit-agreement LME (Aug. 2, 2024), Delaware Chancery DGCL § 225 trial/settlement (Apr. 8, 2025), and D.N.J. Chapter 11 record (July 2, 2025).",
+    "reviewed_sources": [
+      {
+        "id": "delmonte-cro-decl-2025",
+        "kind": "docket",
+        "title": "Declaration of Jonathan Goulding (CRO) in Support of Chapter 11 Petitions, In re Del Monte Foods Corp. II Inc., Case No. 25-16984-MBK, Doc. 19",
+        "publisher": "U.S. Bankruptcy Court for the District of New Jersey (Stretto)",
+        "citation": "Case No. 25-16984-MBK, Doc. 19 (Filed July 2, 2025)",
+        "pin_cite": "¶¶ 38-41 & 52-60 (pp. 17-18, 23-27)",
+        "url": "https://cases.stretto.com/public/x455/13890/PLEADINGS/1389007022580000000073.pdf",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed July 2, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Summarizes the August 2024 drop-down and April 2025 settlement directly from the sworn First-Day CRO Declaration filed in Bankr. D.N.J."
+    ],
+    "documents_not_reviewed": [
+      "Private May 2022 DMFI Credit Agreement and confidential April 8, 2025 Settlement Agreement."
+    ],
+    "non_claims": [
+      "Del Monte settled the Delaware Chancery DGCL § 225 action after trial before entry of a final post-trial judicial opinion."
+    ]
+  },
+  "detection_prompt": "Trace whether Investment baskets permit two-hop transfers (Loan Party to Non-Guarantor Restricted Sub to Unrestricted Sub) covering non-IP operating assets, and check whether open-market exchange retirements hand excluded holdouts >50% Required-Lender control over unstripped agent-replacement and pledged-equity voting proxies.",
+  "related_advisories": [
+    "LVE-2026-0006",
+    "LVE-2026-0024",
+    "LVE-2026-0038",
+    "LVE-2026-0039"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

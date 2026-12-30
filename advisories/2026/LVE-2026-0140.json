@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0140",
+  "revision": 1,
+  "pin": "LVE-2026-0140@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0140",
+  "json_url": "https://lve.litil.ai/LVE-2026-0140.json",
+  "legacy_aliases": [],
+  "title": "The Microsoft Customer Copyright Commitment External-URL Mitigation Gate, Jan. 2027 Abuse-Monitoring Reset & 3% Non-Renewal Uplift",
+  "historical_tag": "(Microsoft Product Terms & Foundry Data Privacy, 2026 to 2027)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1049@1",
+    "LVC-1048@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Washington",
+  "affected_instrument": "Microsoft Product Terms: Universal License Terms for Online Services ('Customer Copyright Commitment' & 'Online Services Renewal', Dec. 2026) paired with CCC Required Mitigations (aka.ms/aoai-ccc) and Microsoft Foundry Data, Privacy, and Security Policy (Updated Dec. 15, 2026)",
+  "proposition": "Microsoft's Universal License Terms condition the Customer Copyright Commitment (and the suspension of Customer's reverse duty to indemnify Microsoft) on strict compliance with an external, URL-updated engineering checklist at https://aka.ms/aoai-ccc (mandating anti-infringement metaprompts, Prompt Shield in filter mode, and archived pre-claim red-team evaluation reports), while Microsoft's December 15, 2026 Foundry Data Privacy update terminates 'Modified Abuse Monitoring' (zero prompt logging and zero Microsoft human review) for all models first released on or after January 15, 2027 even for customers holding existing written approvals, and 'Online Services Renewal' bills non-renewed subscriptions for successive monthly 'Extended Terms' at published monthly list price plus a 3% uplift unless separately opted out.",
+  "mechanics": [
+    "Under the Customer Copyright Commitment (CCC) clause of the Universal License Terms for Online Services, Microsoft defends Output Content IP claims (and suspends Customer's volume-licensing obligation to defend Microsoft) only if five cumulative conditions hold, including zero interference with content filters or Metaprompts, exclusion of commercial trademark claims, and full deployment of every external mitigation published at https://aka.ms/aoai-ccc (requiring affirmative anti-copyright system metaprompts, Azure OpenAI Prompt Shield active in filter mode, and archived red-teaming/evaluation reports produced upon claim tender, while excluding Copilot Studio BYO models hosted outside Azure OpenAI).",
+    "Under Microsoft Foundry Data, Privacy, and Security ('What's changing with Modified Abuse Monitoring,' updated Dec. 15, 2026), Azure OpenAI's default pipeline stores flagged prompts and completions in an abuse-monitoring store accessible to authorized Microsoft human reviewers; while regulated enterprises previously obtained 'Modified Abuse Monitoring' (ContentLogging: false) to disable storage and human review, Microsoft declared that for models first made available on or after January 15, 2027, Modified Abuse Monitoring will no longer be available even for customers holding an existing Modified Abuse Monitoring approval.",
+    "Under 'Online Services Renewal,' turning off auto-renewal does not stop billing at term end: unless the enterprise separately opts out of the 'Extended Term' prior to expiration, access continues for 30 days and successive one-month periods billed at the then-current published monthly list price plus a 3% uplift (while Flex Plan commitments cannot be cancelled, transferred, or exchanged)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "ms-ccc-and-abuse-reset",
+        "mode": "contract",
+        "class_pin": "LVC-1049@1",
+        "scenario_title": "Post-Jan. 2027 model upgrade abuse-monitoring reset and CCC checklist forfeiture",
+        "premise": "Regulated enterprise holding an existing Azure OpenAI Modified Abuse Monitoring approval upgrades its endpoint to a post-Jan. 15, 2027 model without archiving pre-claim red-team evaluation reports, then turns off auto-renewal at term end.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "ms-ult-mca-2026",
+          "ms-ccc-mitigations-2026",
+          "ms-foundry-privacy-2026"
+        ],
+        "record_outcome": "External URL gate, Jan. 15, 2027 Modified Abuse Monitoring cutoff, and 3% Extended Term uplift verified in December 2026 Microsoft Product Terms and Learn docs.",
+        "steps": [
+          {
+            "id": "post-jan-2027-model",
+            "actor": "Enterprise Cloud Architect",
+            "clause_gate": "Foundry Data Privacy (Dec. 15, 2026)",
+            "move": "Upgrades production endpoint to a frontier model first made available on or after January 15, 2027.",
+            "effect": "Existing Modified Abuse Monitoring approval automatically ceases to cover the new model, re-enabling updated safety retention rules.",
+            "source_refs": [
+              "ms-foundry-privacy-2026"
+            ]
+          },
+          {
+            "id": "ccc-audit-tender",
+            "actor": "Microsoft Defense Intake",
+            "clause_gate": "ULT CCC Clause + aka.ms/aoai-ccc",
+            "move": "Demands archived pre-claim Evaluation Report, anti-copyright Metaprompt, and Prompt Shield filter-mode logs upon copyright suit tender.",
+            "effect": "Missing evaluation documentation voids CCC defense and reactivates Customer's volume-licensing obligation to defend Microsoft.",
+            "source_refs": [
+              "ms-ult-mca-2026",
+              "ms-ccc-mitigations-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 pins aka.ms/aoai-ccc to the signing-date snapshot, yet does not carry Modified Abuse Monitoring onto post-Jan. 2027 models or block reverse-indemnity flips."
+              },
+              "how_stopped": "L2 automatically grandfathers approved zero-retention and no-human-review settings across successor models and restricts CCC forfeiture to causal filter disablement."
+            }
+          },
+          {
+            "id": "extended-term-uplift",
+            "actor": "Microsoft Billing Engine",
+            "clause_gate": "ULT 'Online Services Renewal'",
+            "move": "Continues tenant into monthly Extended Terms after Customer turned off auto-renewal without a separate Extended Term opt-out.",
+            "effect": "Bills published monthly list price (stripping EA volume discounts) plus a 3% uplift until cancelled.",
+            "source_refs": [
+              "ms-ult-mca-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "CCC IP defense, zero-logging continuity, and term-end billing",
+          "before_label": "Assumed EA Baseline",
+          "after_label": "With URL Gate & Jan. 2027 Reset",
+          "closed_label": "Under L2/L3 Enterprise Rider",
+          "rows": [
+            {
+              "label": "CCC IP defense and zero-human-review continuity",
+              "before_text": "Covered IP defense + permanent ContentLogging: false",
+              "after_text": "Defense voided on missing report; post-Jan. 2027 reset",
+              "closed_text": "Pinned causal gates + permanent ZDR inheritance",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 20,
+              "closed_weight": 95
+            },
+            {
+              "label": "Post-expiration holdover billing leverage",
+              "before_text": "$0 billed once auto-renewal is turned off",
+              "after_text": "Monthly published list price + 3% Extended Term uplift",
+              "closed_text": "Clean expiration stop with read-only export window",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 80,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Compares Universal License Terms CCC/Renewal clauses and Dec. 15, 2026 Microsoft Foundry Data Privacy documentation.",
+          "source_refs": [
+            "ms-ult-mca-2026",
+            "ms-ccc-mitigations-2026",
+            "ms-foundry-privacy-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-07-13"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-12-15"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live published Microsoft Product Terms and Dec. 15, 2026 Foundry policy"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-11-17"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public contract discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Modified Abuse Monitoring sunset takes effect on new models Jan. 15, 2027"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-07-13"
+          },
+          "description": "Microsoft updated CCC Required Mitigations at aka.ms/aoai-ccc requiring Metaprompts, Prompt Shield filter mode, and retained Evaluation Reports.",
+          "source_refs": [
+            "ms-ccc-mitigations-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-15"
+          },
+          "description": "Microsoft Foundry Data Privacy Policy confirmed termination of Modified Abuse Monitoring for all models first released on or after Jan. 15, 2027.",
+          "source_refs": [
+            "ms-foundry-privacy-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Regulated Azure OpenAI / Microsoft Foundry enterprise customers relying on CCC IP defense and Modified Abuse Monitoring zero-human-review approvals",
+      "moving_party": "Microsoft Corporation enforcing URL-hosted CCC Required Mitigations, Foundry abuse-monitoring rules, and Extended Term billing",
+      "protection_summary": "Universal License Terms Customer Copyright Commitment and existing Modified Abuse Monitoring (ContentLogging: false) written approvals.",
+      "protection_basis": "Microsoft Product Terms (Universal License Terms for Online Services) and Foundry Data Privacy documentation.",
+      "holder_exposure": "Upgrading to any post-January 15, 2027 model silently drops Customer out of its existing Modified Abuse Monitoring zero-logging approval, missing an archived red-team report voids CCC defense and flips reverse indemnity onto Customer, and turning off auto-renewal without a separate Extended Term opt-out bills monthly list price plus 3%.",
+      "mover_optionality": "Microsoft updates technical CCC prerequisites at an external URL, phases out zero-logging exemptions on new frontier models without amending signed EAs, and captures monthly list + 3% holdover revenue.",
+      "who": {
+        "value": "unilateral",
+        "detail": "CCC prerequisites live at external URL aka.ms/aoai-ccc, and Foundry model-level abuse-monitoring rules update via Microsoft Learn.",
+        "source_refs": [
+          "ms-ult-mca-2026",
+          "ms-ccc-mitigations-2026",
+          "ms-foundry-privacy-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "CCC defense requires strict satisfaction of all five Universal License Terms conditions and every aka.ms/aoai-ccc item.",
+        "source_refs": [
+          "ms-ult-mca-2026",
+          "ms-ccc-mitigations-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Universal License Terms incorporate aka.ms/aoai-ccc by URL reference and explicitly add a 3% uplift onto non-renewed Extended Terms.",
+        "source_refs": [
+          "ms-ult-mca-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Existing offerings receive 6 months to adopt newly added aka.ms/aoai-ccc items, whereas new models apply updated rules immediately at launch.",
+        "source_refs": [
+          "ms-ccc-mitigations-2026",
+          "ms-foundry-privacy-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Missing pre-claim evaluation reports cannot be cured retroactively after an Output copyright suit is tendered.",
+        "source_refs": [
+          "ms-ult-mca-2026",
+          "ms-ccc-mitigations-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Loss of zero-human-review prompt isolation on post-Jan. 15, 2027 models, forfeiture of CCC defense, and post-expiration list + 3% billing.",
+        "source_refs": [
+          "ms-ult-mca-2026",
+          "ms-foundry-privacy-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Microsoft's Customer Copyright Commitment voids IP defense and reactivates the customer's reverse indemnity if a team misses any item on the external aka.ms/aoai-ccc checklist, while Microsoft's December 2026 Foundry policy strips existing Modified Abuse Monitoring approvals from every model released on or after January 15, 2027."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ms-ult-mca-2026",
+      "locator": "Microsoft Product Terms, Universal License Terms: 'Customer Copyright Commitment' (Conditions 1 & 5)",
+      "text": "While using the Covered Product to produce the Output Content that is the subject of the claim, Customer must not have disabled, evaded, disrupted, or interfered with the content filters, restrictions in Metaprompts , or other safety systems that are part of the Covered Product . ... For any Covered Product with configurable Metaprompts or other safety systems, Customer also must have implemented all mitigations required by Customer Copyright Commitment Required Mitigations (published at https://aka.ms/aoai-ccc ) in the offering that delivered the Output Content that is the subject of the claim.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "must not have disabled, evaded, disrupted, or interfered with the content filters",
+        "implemented all mitigations required by Customer Copyright Commitment Required Mitigations (published at https://aka.ms/aoai-ccc )"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Universal License Terms conditioning CCC copyright defense (and waiver of Customer's reverse indemnity) on an external URL checklist."
+    }
+  ],
+  "interpretation": {
+    "position": "Tying contractual IP defense and reverse-indemnity suspension to an external engineering documentation URL while terminating Modified Abuse Monitoring on all post-January 15, 2027 models erodes both IP certainty and zero-human-review data governance on model upgrades.",
+    "strongest_counterargument": "Microsoft gives existing deployments six months to adopt newly added aka.ms/aoai-ccc mitigations, streamlined several duplicate-detection mandates in 2026, and uses the 30-day Extended Term to prevent accidental production outages when enterprise renewal paperwork lags.",
+    "response": "New models fall outside the 6-month grace period at launch, omitting a single pre-claim evaluation report forfeits 100% of CCC coverage while flipping Customer's reverse indemnity back on without a causation test, and cutting off Modified Abuse Monitoring on post-January 15, 2027 models forces regulated tenants off frontier releases.",
+    "outcome": "untested",
+    "source_refs": [
+      "ms-ult-mca-2026",
+      "ms-ccc-mitigations-2026",
+      "ms-foundry-privacy-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Published Microsoft Product Terms (MCA/EA) and Foundry Data Privacy documentation as of December 15 to 21, 2026 (Washington law).",
+    "reviewed_sources": [
+      {
+        "id": "ms-ult-mca-2026",
+        "kind": "agreement",
+        "title": "Microsoft Product Terms: Universal License Terms for Online Services (MCA / EA)",
+        "publisher": "Microsoft Corporation",
+        "citation": "Microsoft Product Terms: For All Online Services (Dec. 2026)",
+        "pin_cite": "'Customer Copyright Commitment', 'Flex Plan' & 'Online Services Renewal' (+3% Extended Term)",
+        "url": "https://www.microsoft.com/licensing/terms/product/ForAllOnlineServices/MCA",
+        "retrieved_date": "2026-12-29",
+        "version": "Live Dec. 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ms-ccc-mitigations-2026",
+        "kind": "agreement",
+        "title": "Customer Copyright Commitment Required Mitigations (aka.ms/aoai-ccc)",
+        "publisher": "Microsoft Learn / Microsoft Foundry",
+        "citation": "CCC Required Mitigations (Updated Dec. 21, 2026)",
+        "pin_cite": "Universal Required Mitigations (Metaprompt, Testing & Evaluation Report) & Prompt Shield Filter Mode",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/customer-copyright-commitment",
+        "retrieved_date": "2026-12-29",
+        "version": "Updated Dec. 21, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ms-foundry-privacy-2026",
+        "kind": "regulation",
+        "title": "Data, Privacy, and Security for Foundry Models Sold by Azure in Microsoft Foundry",
+        "publisher": "Microsoft Learn",
+        "citation": "Microsoft Foundry Data Privacy Policy (Updated Dec. 15, 2026)",
+        "pin_cite": "'Preventing abuse' & 'What's changing with Modified Abuse Monitoring' (Jan. 15, 2027 Sunset)",
+        "url": "https://learn.microsoft.com/en-us/azure/foundry/responsible-ai/openai/data-privacy",
+        "retrieved_date": "2026-12-29",
+        "version": "Updated Dec. 15, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates standard MCA/EA Universal License Terms and Foundry Data Privacy rules absent custom sovereign-cloud or custom-addendum overrides."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Enterprise Agreement enrollment amendments and government sovereign-cloud annexes."
+    ],
+    "non_claims": [
+      "Models released prior to January 15, 2027 retain existing Modified Abuse Monitoring behavior until deprecated."
+    ]
+  },
+  "detection_prompt": "Audit external URL checklists incorporated as conditions precedent to AI IP indemnification (and check whether failure flips reverse customer indemnification on), verify whether zero-logging / Modified Abuse Monitoring approvals automatically inherit across future model releases, and check whether disabling auto-renewal still triggers an 'Extended Term' list-price uplift.",
+  "related_advisories": [
+    "LVE-2026-0137",
+    "LVE-2026-0139",
+    "LVE-2026-0141",
+    "LVE-2026-0144"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

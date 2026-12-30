@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0163",
+  "revision": 1,
+  "pin": "LVE-2026-0163@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0163",
+  "json_url": "https://lve.litil.ai/LVE-2026-0163.json",
+  "legacy_aliases": [],
+  "title": "The JetBlue 40-Trading-Day Combination-Settlement VWAP Lag & $80 Make-Whole Ceiling Zero-Out",
+  "historical_tag": "(JetBlue Airways, Aug. 2024)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1052@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "JetBlue Airways Corporation $460.0 Million 2.50% Convertible Senior Notes due 2029 Indenture (Form 8-K EX-4.1, Aug. 16 / Aug. 21, 2024) §§ 1.01 ('Observation Period'), 14.02(a)-(c) & 14.03(e)-(f)(ii)",
+  "proposition": "Under JetBlue Airways' $460 million 2.50% Convertible Senior Notes due 2029 Indenture, surrendering a Note for conversion is irrevocable at close of business on the Conversion Date (Section 14.02(b)-(c)), yet Cash and Combination Settlement price the Note across a 40-consecutive-Trading-Day 'Observation Period' (~2 full calendar months) starting two Trading Days AFTER surrender while delaying delivery until two Business Days after that 40-day window ends, and Section 14.03(f)(ii) imposes a hard Make-Whole Fundamental Change table ceiling under which any takeover or redemption Stock Price above $80.00 per share receives strictly ZERO Additional Shares.",
+  "mechanics": [
+    "Once a JetBlue bondholder delivers an irrevocable Notice of Conversion under Section 14.02(b), Section 1.01 defines the 'Observation Period' as 'the 40 consecutive Trading Day period beginning on, and including, the second Trading Day immediately succeeding such Conversion Date' (double the standard 20-day convertible averaging window, spanning roughly eight calendar weeks of unhedged airline equity/credit drift before settlement on T+43).",
+    "During that two-month post-surrender lockup, JetBlue retains Settlement Method optionality (up to the Conversion Date, or pre-locked Specified Dollar Amount Combination Settlement paying par in cash and only excess value in shares evaluated fractionally at 1/40th per day under Section 14.02(a)(iv)), exposing non-delta-hedged holders to severe path-dependent VWAP slippage after they have already forfeited creditor status.",
+    "Simultaneously, Section 14.03(f)(ii) decrees that in a Make-Whole Fundamental Change or Optional Redemption, 'if the Stock Price is greater than $80.00 per share ... no Additional Shares shall be added to the Conversion Rate' (with a parallel lower cliff at <$4.80 under clause (iii)), stripping 100% of remaining 5-year convertible option time-value compensation above the $80.00 table cap (a structural pattern mirrored in Lucid Group's April 8, 2025 5.00% 2030 Indenture at a 30-day Observation Period and $25.00 cap)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "jblu-40day-vwap-lag-and-makewhole-cap",
+        "mode": "contract",
+        "class_pin": "LVC-1052@1",
+        "scenario_title": "Irrevocable conversion locks holder into 40-Trading-Day VWAP lag + upper Make-Whole table cap zero-out",
+        "premise": "Holder surrenders JetBlue 2.50% Notes under Combination Settlement during volatile trading or a stock-for-stock Make-Whole event.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "jblu-2029-indenture",
+          "jblu-2029-8k",
+          "lcid-2030-indenture"
+        ],
+        "record_outcome": "Verified verbatim in JetBlue Aug. 16, 2024 Indenture §§ 1.01, 14.02(c) & 14.03(f)(ii) and Lucid Apr. 8, 2025 Indenture §§ 1.01 & 5.07(A)(ii).",
+        "steps": [
+          {
+            "id": "irrevocable-conversion-surrender",
+            "actor": "Convertible Noteholder",
+            "clause_gate": "Section 14.02(b)-(c) ('Conversion Date')",
+            "move": "Delivers Notice of Conversion, extinguishing creditor status at close of business on the Conversion Date with zero withdrawal right.",
+            "effect": "Locks holder irreversibly into Combination Settlement before a single day of settlement pricing begins.",
+            "source_refs": [
+              "jblu-2029-indenture"
+            ]
+          },
+          {
+            "id": "forty-trading-day-vwap-drift",
+            "actor": "Observation Period Formula",
+            "clause_gate": "Section 1.01 ('Observation Period') & Section 14.02(a)(iv)",
+            "move": "Prices Daily Conversion Value in 1/40th increments across 40 consecutive Trading Days (~2 calendar months) beginning on T+2, delivering consideration on T+43.",
+            "effect": "Exposes outright holders to two months of unhedged post-surrender VWAP drawdown.",
+            "source_refs": [
+              "jblu-2029-indenture",
+              "lcid-2030-indenture"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 aligns Article 16 Redemption Notice cutoffs and Capped Call Announcement Events without shortening 40-day Observation Periods or uncapping Make-Whole ceilings."
+              },
+              "how_stopped": "L2 caps Combination Settlement Observation Periods at <=10 consecutive VWAP Trading Days and replaces the upper Make-Whole table zero-share cliff with continuous implied-volatility decay."
+            }
+          },
+          {
+            "id": "upper-column-zero-additional-shares",
+            "actor": "Make-Whole Table Ceiling",
+            "clause_gate": "Section 14.03(f)(ii) (>$80.00 Cap)",
+            "move": "Applies 0.0000 Additional Shares whenever the 5-day pre-event Stock Price exceeds the $80.00 upper table column.",
+            "effect": "Wipes out 100% of remaining multi-year convertible option time-value compensation above the ceiling.",
+            "source_refs": [
+              "jblu-2029-indenture"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Post-Surrender Settlement Exposure & Make-Whole Option Protection",
+          "before_label": "Physical T+2 / Uncapped Black-Scholes",
+          "after_label": "40-Day VWAP Lag & $80 Table Cliff",
+          "closed_label": "Under L2 <=10-Day Window & Continuous Decay",
+          "rows": [
+            {
+              "label": "Unhedged Post-Conversion Pricing Lag",
+              "before_text": "2 Business Days (Physical Settlement)",
+              "after_text": "40 consecutive Trading Days (~60 calendar days)",
+              "closed_text": "Capped at <=10 consecutive VWAP Trading Days",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 25,
+              "closed_weight": 85
+            },
+            {
+              "label": "Make-Whole Time-Value Shares Above Table Cap",
+              "before_text": "Asymptotic Black-Scholes option value",
+              "after_text": "0 Additional Shares above $80.00 ceiling",
+              "closed_text": "Continuous volatility-curve Additional Shares",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 0,
+              "closed_weight": 85
+            }
+          ],
+          "footnote": "Verified against JetBlue Airways Corp. Form 8-K EX-4.1 (Aug. 21, 2024) §§ 1.01, 14.02(c) & 14.03(f)(ii).",
+          "source_refs": [
+            "jblu-2029-indenture",
+            "lcid-2030-indenture"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-08-16"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-08-16"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Active $460M convertible notes maturing September 1, 2029"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-08-21"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live SEC indenture discovery as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in JetBlue 2029 Indenture and 2025 peer combination-settlement indentures"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-08-16"
+          },
+          "description": "JetBlue issued $400M (expanded to $460M on Sept. 3, 2024) of 2.50% Convertible Senior Notes due 2029 with a 40-Trading-Day Observation Period and $80.00 Make-Whole table ceiling.",
+          "source_refs": [
+            "jblu-2029-indenture",
+            "jblu-2029-8k"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-04-08"
+          },
+          "description": "Comparable extended 30-VWAP-Trading-Day Observation Period and $25.00 hard Make-Whole upper zero-out cliff verified in Lucid Group's 5.00% Convertible Senior Notes due 2030 (EX-4.1 § 5.07(A)(ii)).",
+          "source_refs": [
+            "lcid-2030-indenture"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Outright (non-delta-hedged) convertible bondholders surrendering JetBlue 2.50% Notes due 2029",
+      "moving_party": "Issuer (JetBlue Airways Corp.) or acquirer settling conversions across the 40-Trading-Day Observation Period or above the $80 Make-Whole ceiling",
+      "protection_summary": "Timely realization of conversion value upon surrender and Make-Whole compensation for lost option time value upon early takeover or call.",
+      "protection_basis": "Indenture §§ 1.01 ('Observation Period'), 14.02(c) & 14.03(e)-(f).",
+      "holder_exposure": "Irrevocable surrender locks the holder into ~2 calendar months (40 consecutive Trading Days) of unhedged airline share-price drift before cash/shares arrive, while any non-all-cash merger or redemption above the $80.00 Make-Whole ceiling forfeits 100% of Additional Shares.",
+      "mover_optionality": "Spreads cash/share settlement pricing over 40 post-surrender Trading Days (matching its own 40-day capped-call averaging hedge) while paying zero Additional Shares above the $80.00 Stock Price column.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Issuer unilaterally elects Cash, Physical, or Combination Settlement (and Specified Dollar Amount) prior to the cutoff date.",
+        "source_refs": [
+          "jblu-2029-indenture"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Applies upon any Note conversion settled via Cash or Combination Settlement, or any Make-Whole event above $80.00 (or below $4.80).",
+        "source_refs": [
+          "jblu-2029-indenture"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express 40-consecutive-Trading-Day Observation Period in Section 1.01 and express 'no Additional Shares shall be added' cliff in Section 14.03(f)(ii).",
+        "source_refs": [
+          "jblu-2029-indenture"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Settlement Method notice delivered prior to Observation Period start; conversion notice itself is irrevocable upon submission.",
+        "source_refs": [
+          "jblu-2029-indenture"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Section 14.02(c) deems the Note converted at close of business on the Conversion Date with zero withdrawal right if share VWAP crashes during the 40-day lag.",
+        "source_refs": [
+          "jblu-2029-indenture"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Two-month unhedged post-conversion VWAP lag plus 100% wipeout of Make-Whole Additional Shares above the upper table column.",
+        "source_refs": [
+          "jblu-2029-indenture",
+          "lcid-2030-indenture"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Once a JetBlue convertible noteholder submits an irrevocable conversion notice, the indenture freezes pricing across the next 40 consecutive trading days (nearly two full calendar months) and pays zero make-whole shares if the stock price clears the upper column of the table."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "jblu-2029-indenture",
+      "locator": "Indenture (EX-4.1), Section 1.01 ('Observation Period', p. 8) & Section 14.03(f)(ii) (p. 64)",
+      "text": "\"Observation Period\" with respect to any Note surrendered for conversion means: (i) subject to clause (ii) of this definition below, if the relevant Conversion Date occurs prior to June 1, 2029, the 40 consecutive Trading Day period beginning on, and including, the second Trading Day immediately succeeding such Conversion Date",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Note surrendered for conversion",
+        "the 40 consecutive Trading Day period beginning on, and including, the second Trading Day immediately succeeding such Conversion Date"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "JetBlue doubles the standard 20-day convertible Observation Period to 40 consecutive post-surrender Trading Days (~2 calendar months)."
+    },
+    {
+      "source_ref": "jblu-2029-indenture",
+      "locator": "Indenture (EX-4.1), Section 14.03(f)(ii) (p. 64)",
+      "text": "(ii) if the Stock Price is greater than $80.00 per share (subject to adjustment in the same manner as the Stock Prices set forth in the column headings of the table above pursuant to subsection (d) above), no Additional Shares shall be added to the Conversion Rate; and (iii) if the Stock Price is less than $4.80 per share (subject to adjustment in the same manner as the Stock Prices set forth in the column headings of the table above pursuant to subsection (d) above), no Additional Shares shall be added to the Conversion Rate.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "if the Stock Price is greater than $80.00 per share",
+        "no Additional Shares shall be added to the Conversion Rate; and (iii)"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 14.03(f)(ii) imposes a hard upper Stock Price ceiling above which Make-Whole Additional Shares drop strictly to zero."
+    }
+  ],
+  "interpretation": {
+    "position": "Extending irrevocable post-conversion Combination Settlement pricing to 40 consecutive Trading Days shifts two full months of unhedged equity-market risk onto non-arbitrage holders while the upper Make-Whole table cap eliminates option time-value protection above $80.00.",
+    "strongest_counterargument": "Convertible arbitrage desks delta-hedge 1/40th of their short stock per day across the 40-day Observation Period, and JetBlue chose 40 days to prevent borrow/liquidity distortion when unwinding its own Capped Calls.",
+    "response": "Long-only credit funds and retail/institutional holders restricted from shorting stock bear 40 Trading Days of naked price exposure after surrendering debt seniority, and even hedged funds lose 100% of extrinsic Make-Whole shares if a stock-for-stock buyout or reverse-split-adjusted spike clears the upper table column.",
+    "outcome": "untested",
+    "source_refs": [
+      "jblu-2029-indenture",
+      "lcid-2030-indenture"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "New York Indenture dated August 16, 2024 ($460M total offering; cross-checked against Lucid Group Apr. 8, 2025 EX-4.1).",
+    "reviewed_sources": [
+      {
+        "id": "jblu-2029-indenture",
+        "kind": "agreement",
+        "title": "JetBlue Airways Corporation Form 8-K Exhibit 4.1 (Indenture for 2.50% Convertible Senior Notes due 2029, Aug. 16, 2024)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001158463, Acc. No. 0001213900-24-071476, EX-4.1",
+        "pin_cite": "§§ 1.01 ('Observation Period', p. 8), 14.02(a)-(c) (pp. 57-61) & 14.03(f)(ii) (p. 64)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1158463/000121390024071476/ea021163901ex4-1_jetblue.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Executed Aug. 16, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "jblu-2029-8k",
+        "kind": "filing",
+        "title": "JetBlue Airways Corporation Form 8-K ($400M Initial / $460M Full 2.50% Convertible Senior Notes due 2029)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001158463, Acc. No. 0001213900-24-071476",
+        "pin_cite": "Item 1.01 & Item 2.03",
+        "url": "https://www.sec.gov/Archives/edgar/data/1158463/000121390024071476/ea0211639-8k_jetblue.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Aug. 21, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lcid-2030-indenture",
+        "kind": "agreement",
+        "title": "Lucid Group, Inc. Form 8-K Exhibit 4.1 (Indenture for 5.00% Convertible Senior Notes due 2030, Apr. 8, 2025)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001811210, Acc. No. 0001104659-25-033017, EX-4.1",
+        "pin_cite": "§ 1.01 ('Observation Period' 30 VWAP Trading Days, p. 7) & § 5.07(A)(ii) ($25.00 Make-Whole ceiling, p. 60)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1811210/000110465925033017/tm2511638d2_ex4-1.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Apr. 8, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Analyzes outright holders who cannot borrow 40-day daily-tranche short hedges cleanly during airline borrow squeezes."
+    ],
+    "documents_not_reviewed": [
+      "JetBlue's concurrent privately negotiated Capped Call Confirmations matching the 40-Trading-Day averaging period."
+    ],
+    "non_claims": [
+      "Note that in an all-cash Make-Whole Fundamental Change, Section 14.03(b) settles in cash on T+2 based on the fixed cash merger price rather than the 40-day Observation Period."
+    ]
+  },
+  "detection_prompt": "Check Section 1.01 ('Observation Period') in every Combination-Settlement convertible indenture to see if the post-conversion VWAP window has been stretched from 20 to 30 or 40 consecutive Trading Days without a withdrawal right, and check Section 14.03 / 5.07 for the upper Stock Price column above which 'no Additional Shares' are added.",
+  "related_advisories": [
+    "LVE-2026-0159"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

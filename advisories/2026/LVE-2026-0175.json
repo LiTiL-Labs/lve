@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0175",
+  "revision": 1,
+  "pin": "LVE-2026-0175@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0175",
+  "json_url": "https://lve.litil.ai/LVE-2026-0175.json",
+  "legacy_aliases": [],
+  "title": "The Mars / Kellanova Same-Sentence Buyer-Asset Antitrust Immunity & $750M Target Divestiture Cap",
+  "historical_tag": "(Kellanova / Mars, 2024 to 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1054@1",
+    "LVC-1020@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Kellanova / Mars, Incorporated Agreement and Plan of Merger §§ 6.5(b) & 8.3(e)-(f) (Form 8-K EX-2.1, Aug. 14, 2024)",
+  "proposition": "In the $35.9 billion Mars / Kellanova Merger Agreement (August 14, 2024), the opening clause of Section 6.5(b) pledged reasonable best efforts to eliminate 'each and every impediment' under Antitrust Law including divesting 'its assets, properties or businesses or of the assets, properties or businesses to be acquired,' yet a 'notwithstanding anything in this Agreement to the contrary' proviso inside the very same sentence carved out 100% of Mars's own assets, brands, contracts, and customer relationships (Clause (B)) while capping Kellanova divestitures at $750 million of 2023 revenue (Clause (C)) and limiting antitrust failure to a $1.25 billion (3.5%) Reverse Termination Fee.",
+  "mechanics": [
+    "Up to its first semicolon, Section 6.5(b) tracks a classic hell-or-high-water divestiture mandate requiring Mars ('Parent' and 'Acquiror') to propose, commit to, and effect the sale or divestiture 'of such of its assets, properties or businesses or of the assets, properties or businesses to be acquired by it pursuant hereto' to avoid or overturn any antitrust injunction.",
+    "Immediately after that semicolon, the 'Burdensome Condition' proviso reverses half the sentence outright and caps the rest: Clause (B) exempts Mars and its subsidiaries from taking any action with respect to 'any of Parent's, Acquiror's or their respective Subsidiaries operations, divisions, businesses, product lines, contracts, licenses, relationships, contractual rights or obligations, customers or assets' ($0 buyer-side obligation), while Clause (C) caps target-side Kellanova divestitures at businesses generating <=$750,000,000 of FY2023 revenue (~5.7% of Kellanova's ~$13.1B net sales, smaller than flagship global brands such as Pringles or Cheez-It).",
+    "Under Section 8.3(e)-(f), had U.S. FTC or European Commission snack-aisle scrutiny demanded either a behavioral/licensing term touching a Mars snack line (such as KIND or Nature's Bakery) or a >$750M Kellanova divestiture, Mars could have refused without committing Willful Breach and walked at the Extended Outside Date for the $1.25B Reverse Termination Fee (3.48% of enterprise value) as Kellanova's sole remedy."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "kell-mars-burdensome-carveout",
+        "mode": "contract",
+        "class_pin": "LVC-1054@1",
+        "scenario_title": "Same-sentence buyer-asset immunity and $750M target cap convert antitrust promise into 3.5% walk option",
+        "premise": "Antitrust enforcer conditions clearance of $35.9B snacking merger on either a behavioral commitment touching a Mars snack line or divestiture of a $900M-revenue target brand.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "kell-mars-merger-2024",
+          "kell-mars-close-2025"
+        ],
+        "record_outcome": "Cleared FTC (June 2025) and EU Phase II (Dec. 2025) unconditionally and closed Dec. 11, 2025 without triggering § 6.5(b)(B)-(C).",
+        "steps": [
+          {
+            "id": "nullify-buyer-assets-after-semicolon",
+            "actor": "Mars (Parent / Acquiror)",
+            "clause_gate": "Merger Agmt § 6.5(b)(B)-(C)",
+            "move": "Follows opening promise to divest 'its assets' with Clause (B) excluding 100% of Parent's operations, contracts, and assets and Clause (C) capping target divestitures at $750M of 2023 revenue.",
+            "effect": "Eliminates any duty to offer buyer-side overlap brands or >$750M target brands to regulators.",
+            "source_refs": [
+              "kell-mars-merger-2024"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 prohibits categorical buyer-asset immunity behind a divestiture promise and applies the negotiated revenue ceiling symmetrically across overlapping buyer and target lines."
+            }
+          },
+          {
+            "id": "reject-above-cap-or-buyer-side-remedy",
+            "actor": "Mars",
+            "clause_gate": "Merger Agmt § 6.5(b)(B)-(C)",
+            "move": "Declines any consent decree touching a Mars product line or divesting >$750M of Kellanova revenue as an excused Burdensome Condition.",
+            "effect": "Permits Outside Date expiration without breaching § 6.5, defeating Willful Breach claims.",
+            "source_refs": [
+              "kell-mars-merger-2024"
+            ]
+          },
+          {
+            "id": "cap-exit-at-1250m-exclusive-rtf",
+            "actor": "Mars",
+            "clause_gate": "Merger Agmt § 8.3(e)-(f)",
+            "move": "Terminates at Extended Outside Date and wires $1.25B Reverse Termination Fee (3.48% of $35.9B deal value) as Kellanova's sole remedy.",
+            "effect": "Extinguishes all further liability and leaves target stockholders without their deal premium.",
+            "source_refs": [
+              "kell-mars-merger-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Enforceable divestiture perimeter and closing protection",
+          "before_label": "Pre-Semicolon § 6.5(b)",
+          "after_label": "After Clauses (B) & (C)",
+          "closed_label": "With LVC-1054@1 L1 Rider",
+          "rows": [
+            {
+              "label": "Mars buyer-side assets and contracts eligible for remedies",
+              "before_text": "100% implied by opening 'divestiture ... of its assets'",
+              "after_text": "0% after Clause (B) categorical Parent carve-out",
+              "closed_text": "Symmetrical overlap-asset eligibility up to revenue cap",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 90
+            },
+            {
+              "label": "Buyer option to exit for 3.48% ($1.25B) RTF on >$750M ask",
+              "before_text": "Bound by specific performance to clear impediments",
+              "after_text": "Excused walk-away on any Mars ask or >$750M target ask",
+              "closed_text": "Specific performance across symmetrical marquee cap",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 88,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Verified from Kellanova Form 8-K Exhibit 2.1 (Aug. 14, 2024) and Closing Form 8-K (Dec. 11, 2025).",
+          "source_refs": [
+            "kell-mars-merger-2024",
+            "kell-mars-close-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-08-13"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-12-11"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Transaction cleared FTC and EU Phase II unconditionally and closed Dec. 11, 2025"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-08-14"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated public SEC filing discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2025-12-11"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-08-13"
+          },
+          "description": "Kellanova and Mars executed the $35.9B Merger Agreement containing § 6.5(b) same-sentence Parent-asset immunity (Clause (B)) and $750M target revenue cap (Clause (C)).",
+          "source_refs": [
+            "kell-mars-merger-2024"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-12-11"
+          },
+          "description": "Merger closed Dec. 11, 2025 following unconditional FTC (June 2025) and EU Phase II (Dec. 2025) antitrust clearances.",
+          "source_refs": [
+            "kell-mars-close-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public target corporation (Kellanova) and selling stockholders relying on headline 'each and every impediment' antitrust certainty in a $35.9B cash sale",
+      "moving_party": "Private strategic buyer (Mars, Incorporated) insulating 100% of its existing snacking and confectionery portfolio from regulatory remedies",
+      "protection_summary": "Section 6.5(b) opening mandate to eliminate 'each and every impediment' including divestiture of buyer or target assets, backed by a $1.25B RTF.",
+      "protection_basis": "Agreement and Plan of Merger §§ 6.5(b) & 8.3(e)-(f) (Form 8-K EX-2.1, Aug. 14, 2024).",
+      "holder_exposure": "Zero ($0) Mars assets or behavioral commitments are required (nullifying 'its assets' in the first half of the sentence), and any regulator demand exceeding $750M of Kellanova's 2023 revenue excuses Mars from divesting and caps non-willful exit at the $1.25B (3.48%) fee.",
+      "mover_optionality": "Mars preserves complete portfolio immunity across its private businesses while preventing regulators from compelling divestiture of any >$750M Kellanova marquee brand.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Clause (B) and Clause (C) give Mars an unconditional right to refuse any buyer-asset remedy or >$750M target divestiture.",
+        "source_refs": [
+          "kell-mars-merger-2024"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered if FTC or European Commission conditions clearance on any Mars-side concession or >$750M target brand sale.",
+        "source_refs": [
+          "kell-mars-merger-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Clause (B) after the semicolon ('any of Parent's ... assets') directly cancels 'divestiture ... of such of its assets' in the first half of § 6.5(b).",
+        "source_refs": [
+          "kell-mars-merger-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed on Form 8-K EX-2.1 filed August 14, 2024.",
+        "source_refs": [
+          "kell-mars-merger-2024"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Upon antitrust block outside Clauses (B)-(C), target recovery is capped at the $1.25B Reverse Termination Fee.",
+        "source_refs": [
+          "kell-mars-merger-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Conversion of an apparent hell-or-high-water divestiture clause into a zero-buyer-asset, $750M-capped 3.48% walk option.",
+        "source_refs": [
+          "kell-mars-merger-2024"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "The first half of Section 6.5(b) promised divestitures of Mars's own assets or Kellanova's assets to clear 'each and every' antitrust hurdle, before a proviso after the semicolon immunized 100% of Mars's operations and contracts and capped Kellanova divestitures at $750 million in 2023 revenue."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "kell-mars-merger-2024",
+      "locator": "Merger Agreement § 6.5(b), Clauses (B) & (C) (100% Buyer-Asset Immunity & $750M Target Cap)",
+      "text": "(B) with respect to any of Parent's, Acquiror's or their respective Subsidiaries operations, divisions, businesses, product lines, contracts, licenses, relationships, contractual rights or obligations, customers or assets or (C) that would result in, or would be reasonably likely to result in, the sale, divestiture or disposition of assets, properties or businesses of the Company or any of its Subsidiaries and/or the termination of any business (in any jurisdictions(s)) of the Company or any of its Subsidiaries that generated more than seven hundred fifty million dollars ($750,000,000)",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "with respect to any of Parent's, Acquiror's or their respective Subsidiaries operations, divisions, businesses, product lines, contracts",
+        "sale, divestiture or disposition of assets, properties or businesses of the Company",
+        "more than seven hundred fifty million dollars ($750,000,000)"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 6.5(b) proviso nullifying buyer-side remedies in Clause (B) and capping target divestitures at $750M of 2023 revenue in Clause (C)."
+    }
+  ],
+  "interpretation": {
+    "position": "Promising divestitures of buyer 'its assets' before the semicolon and deleting 100% of buyer assets and contracts in Clause (B) after the semicolon turns any buyer-side behavioral ask or >$750M target brand divestiture into an excused 3.48% walk-away option.",
+    "strongest_counterargument": "Private strategic buyers legitimately ring-fence legacy divisions, $750M covered snack-bar overlaps (Nutri-Grain vs. KIND), and the merger cleared both FTC and EU Phase II unconditionally in December 2025.",
+    "response": "Unconditional clearance meant the proviso went untested; had EU Phase II retailer-leverage scrutiny required any Mars behavioral commitment or a >$750M European Pringles divestiture, Clauses (B)-(C) would have excused Mars from closing.",
+    "outcome": "untested",
+    "source_refs": [
+      "kell-mars-merger-2024",
+      "kell-mars-close-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware public M&A contract executed Aug. 13, 2024 and filed on SEC Form 8-K (closed Dec. 11, 2025).",
+    "reviewed_sources": [
+      {
+        "id": "kell-mars-merger-2024",
+        "kind": "agreement",
+        "title": "Kellanova Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with Mars, Incorporated)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000055067, Acc. No. 0001193125-24-200233, EX-2.1",
+        "pin_cite": "§§ 6.5(b) & 8.3(e)-(f)",
+        "url": "https://www.sec.gov/Archives/edgar/data/55067/000119312524200233/d884455dex21.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Aug. 13, 2024 (filed Aug. 14, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "kell-mars-close-2025",
+        "kind": "filing",
+        "title": "Kellanova Form 8-K Reporting Consummation of Merger with Mars, Incorporated",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000055067, Acc. No. 0001193125-25-315130, Item 2.01",
+        "pin_cite": "Item 2.01 (Dec. 11, 2025 Closing)",
+        "url": "https://www.sec.gov/Archives/edgar/data/55067/000119312525315130/d90636d8k.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Dec. 11, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the operative regulatory risk allocation in § 6.5(b) during the 16-month FTC and EU Phase II review prior to Dec. 11, 2025 closing."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Disclosure Schedules to Section 6.5."
+    ],
+    "non_claims": [
+      "Both the FTC and European Commission ultimately cleared the acquisition unconditionally without requiring divestitures."
+    ]
+  },
+  "detection_prompt": "Read past the opening semicolon of M&A Regulatory Approvals covenants to check whether 'Burdensome Condition' provisos categorically exempt 100% of Parent/Acquiror assets and contracts while setting a target-only revenue cap smaller than flagship brands.",
+  "related_advisories": [
+    "LVE-2026-0048",
+    "LVE-2026-0107",
+    "LVE-2026-0113",
+    "LVE-2026-0171"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

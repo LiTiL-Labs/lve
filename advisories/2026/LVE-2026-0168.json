@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0168",
+  "revision": 1,
+  "pin": "LVE-2026-0168@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0168",
+  "json_url": "https://lve.litil.ai/LVE-2026-0168.json",
+  "legacy_aliases": [],
+  "title": "The Archegos / Credit Suisse Bullet-TRS Static-Margin Erosion & $2.4B Variation-Margin Cash Drain",
+  "historical_tag": "(Archegos / Credit Suisse, Mar. 2021)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1053@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York / English ISDA Master Agreement",
+  "affected_instrument": "Credit Suisse Prime Financing ISDA Master Agreement, Credit Support Annex & 24-Month Non-Resetting 'Bullet' Equity Total Return Swap Confirmations with Archegos Capital Management (Credit Suisse Group AG Form 6-K EX-99.2 Special Committee Report, July 29, 2021)",
+  "proposition": "While Credit Suisse's cash Prime Brokerage account dynamically adjusted margin for volatility, concentration, and directional bias, its Prime Financing ISDA confirmations with Bill Hwang's Archegos Capital Management booked ~24-month non-resetting 'bullet' Total Return Swaps with static inception-dollar Initial Margin (cut to 7.5% in 2019) and mandatory daily Variation Margin cash payouts without cross-dealer aggregate-exposure covenants; as ViacomCBS and peer holdings soared to ~$160 billion gross exposure across six+ prime brokers, Archegos's effective initial margin ratio at Credit Suisse eroded to ~5.9% while Credit Suisse was contractually obligated to pay Archegos $2.4 billion in cash Variation Margin between March 11 and March 19, 2021 alone (days before Archegos defaulted on a $2.7 billion call on March 25, 2021), inflicting $5.5 billion in losses on Credit Suisse and >$10 billion across prime brokers.",
+  "mechanics": [
+    "Bullet-Swap Static Margin Erosion: Unlike monthly-resetting equity swaps (which re-strike notional value to current market price and step up dollar Initial Margin proportionally), Credit Suisse's 'bullet' TRSs fixed dollar Initial Margin at trade inception (7.5% static rate) across ~24-month tenors; as Archegos's long swap positions multiplied in market value during 2020-2021, fixed inception dollars shrank as a percentage of mark-to-market exposure (averaging just 5.9% by September 2020, or ~16x+ embedded swap leverage).",
+    "Asymmetric $2.4B Variation-Margin Cash Drain: Under the ISDA Credit Support Annex, unrealized price appreciation entitled Archegos to demand daily cash Variation Margin from Credit Suisse without automatically stepping up Initial Margin, forcing Credit Suisse to wire $2.4 billion in cash out to Archegos between March 11 and March 19, 2021 (while renewing $13B of swaps at 7.5% static margin on March 12) which Archegos recycled to post margin at rival prime brokers.",
+    "Bilateral Cross-Dealer Blindspot: Because Credit Suisse's ISDA/TRS schedule contained zero continuing representation, cap, or verification audit over Archegos's aggregate synthetic exposure across rival dealers (Morgan Stanley, Nomura, UBS, Goldman Sachs, Wells Fargo, Deutsche Bank), Archegos secretly replicated >30%-50%+ float lock-ups in ViacomCBS, Discovery, and Tencent Music across 6+ banks ($36B net / $160B gross exposure), turning ViacomCBS's March 22-24, 2021 drop into a $5.5B Credit Suisse wipeout (>$10B street-wide) and federal fraud convictions (United States v. Hwang, S.D.N.Y. July 10, 2024)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "archegos-bullet-trs-static-margin-drain",
+        "mode": "contract",
+        "class_pin": "LVC-1053@1",
+        "scenario_title": "24-month static-margin bullet TRSs erode IM to 5.9% while sweeping $2.4B cash VM out pre-crash",
+        "premise": "Family office books concentrated long TRSs (ViacomCBS, Discovery, Tencent Music) across 6+ prime brokers using 24-month non-resetting bullet swaps at 7.5% static inception Initial Margin.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "cs-paulweiss-archegos-2021",
+          "sec-archegos-2022",
+          "doj-archegos-2022"
+        ],
+        "record_outcome": "Credit Suisse wired $2.4B VM cash Mar. 11-19, 2021; Archegos defaulted on $2.7B call Mar. 25, 2021 ($5.5B CS loss; >$10B street loss; Hwang convicted July 10, 2024).",
+        "steps": [
+          {
+            "id": "static-bullet-swap-margin-erosion",
+            "actor": "Swap Counterparty (Archegos)",
+            "clause_gate": "24-Month Non-Resetting 'Bullet' TRS Static IM Clause",
+            "move": "Executes multi-year bullet swaps whose 7.5% Initial Margin is fixed in inception dollars with zero periodic mark-to-market notional reset as underlying stocks double and triple.",
+            "effect": "Erodes effective Initial Margin cushion down to ~5.9% of appreciated exposure while pyramiding $160B gross exposure across 6+ banks.",
+            "source_refs": [
+              "cs-paulweiss-archegos-2021",
+              "sec-archegos-2022"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 bans non-resetting static-margin bullet equity TRSs, mandating at least monthly notional re-striking and automatic dynamic Initial Margin step-ups tied to exposure, float concentration, and directional bias."
+            }
+          },
+          {
+            "id": "sweep-24b-variation-margin-cash",
+            "actor": "Swap Counterparty (Archegos)",
+            "clause_gate": "ISDA Credit Support Annex Variation Margin Return",
+            "move": "Calls and withdraws $2.4 billion in cash Variation Margin from Credit Suisse between March 11 and March 19, 2021 without posting any dynamic Initial Margin step-up.",
+            "effect": "Drains cash collateral out of Credit Suisse at peak valuation to fund concentrated swap buying across rival dealers.",
+            "source_refs": [
+              "cs-paulweiss-archegos-2021"
+            ]
+          },
+          {
+            "id": "synchronized-multi-dealer-fire-sale",
+            "actor": "6+ Blinded Prime Brokers",
+            "clause_gate": "Omitted Cross-Dealer Aggregate Float Cap & March 25 Default",
+            "move": "ViacomCBS drops on March 22-24, 2021; Archegos defaults on a $2.7B margin call, triggering simultaneous multi-bank block fire sales into 30%-50% concentrated float.",
+            "effect": "Exhausts eroded 5.9% static margin immediately, inflicting $5.5B in Credit Suisse losses and >$10B across prime brokers.",
+            "source_refs": [
+              "cs-paulweiss-archegos-2021",
+              "sec-archegos-2022"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Prime-Broker Initial Margin Cushion & Pre-Default Cash Leakage",
+          "before_label": "Resetting Dynamic-Margin Swap (20%+)",
+          "after_label": "Static 7.5% Bullet TRS + Cash VM Sweep",
+          "closed_label": "Under L1-L3 Dynamic Reset & VM-Gated SDR Rider",
+          "rows": [
+            {
+              "label": "Effective Initial Margin % After Position Rally",
+              "before_text": "20%+ scaled dynamically to market & float",
+              "after_text": "Eroded from 7.5% to ~5.9% (fixed inception $)",
+              "closed_text": "Auto-reset monthly + dynamic concentration add-on",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 15,
+              "closed_weight": 95
+            },
+            {
+              "label": "Pre-Crash Variation Margin Cash Drained Out",
+              "before_text": "Netted against dynamic Initial Margin step-ups",
+              "after_text": "$2.4B wired out Mar. 11-19 ($5.5B CS loss)",
+              "closed_text": "VM gated on dynamic IM & <=10% cross-dealer SDR cap",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Based on Credit Suisse Group AG Form 6-K EX-99.2 (July 29, 2021 Paul, Weiss Report) and SEC v. Hwang, No. 1:22-cv-03402 (S.D.N.Y.).",
+          "source_refs": [
+            "cs-paulweiss-archegos-2021",
+            "sec-archegos-2022"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2019"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2019"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2021-03-25"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2021-03-29"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2022-04-27"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-07-10"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains a private prime-brokerage ISDA/CSA drafting discipline; SEC SBSR position reporting partially phased in"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-03-25"
+          },
+          "description": "Days after withdrawing $2.4B in cash Variation Margin from Credit Suisse (Mar. 11-19, 2021) on statically margined bullet swaps, Archegos defaulted on a $2.7B margin call, causing $5.5B in Credit Suisse losses (>$10B across prime brokers).",
+          "source_refs": [
+            "cs-paulweiss-archegos-2021"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-07-29"
+          },
+          "description": "Credit Suisse Group AG filed the 165-page Paul, Weiss Special Committee Report on Form 6-K (EX-99.2), documenting the static-margin bullet-swap erosion and $2.4B pre-crash Variation Margin payouts.",
+          "source_refs": [
+            "cs-paulweiss-archegos-2021"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-04-27"
+          },
+          "description": "DOJ (No. 1:22-cr-00240) and SEC (No. 1:22-cv-03402, PR 2022-70) charged Bill Hwang and Archegos executives with defrauding swap dealers across $160B in gross TRS exposure; Hwang was convicted July 10, 2024.",
+          "source_refs": [
+            "sec-archegos-2022",
+            "doj-archegos-2022"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Prime-brokerage swap dealers (Credit Suisse International / Credit Suisse Holdings, Nomura, Morgan Stanley, UBS)",
+      "moving_party": "Highly leveraged family office / swap counterparty (Archegos Capital Management, LP)",
+      "protection_summary": "Initial Margin credit cushion sized to liquidate concentrated equity-swap hedges cleanly upon counterparty default.",
+      "protection_basis": "Prime Financing ISDA Master Agreement, Credit Support Annex & Swap Confirmation Initial Margin Schedule.",
+      "holder_exposure": "24-month non-resetting bullet swaps erode static 7.5% inception-dollar Initial Margin down below 5.9% as stocks soar while forcing the dealer to wire out $2.4B in cash Variation Margin gains that the client pledges to rival banks holding identical undisclosed 30%-50% float concentrations.",
+      "mover_optionality": "Extracts unrealized mark-to-market swap gains in cash daily to pyramid $160B gross single-name exposure across 6+ prime brokers at ~5%-7.5% effective margin without triggering automatic notional margin resets.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Counterparty demands contractually owed Variation Margin cash under the CSA and splits parallel bullet TRSs across rival banks.",
+        "source_refs": [
+          "cs-paulweiss-archegos-2021",
+          "sec-archegos-2022"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Open continuously on bullet swaps lacking automatic periodic notional resets, VM-gated dynamic IM add-ons, and cross-dealer float caps.",
+        "source_refs": [
+          "cs-paulweiss-archegos-2021"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express inception-notional static Initial Margin formula on 24-month bullet swaps paired with mandatory CSA Variation Margin return.",
+        "source_refs": [
+          "cs-paulweiss-archegos-2021"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Zero contractual notice to rival prime brokers of parallel TRS accumulation (accompanied by affirmative misrepresentations of liquidity and concentration).",
+        "source_refs": [
+          "cs-paulweiss-archegos-2021",
+          "sec-archegos-2022"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once $2.4B of Variation Margin cash leaves the dealer prior to a multi-bank fire-sale crash, unsecured deficiency claims against an insolvent family office recover pennies.",
+        "source_refs": [
+          "cs-paulweiss-archegos-2021"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "$5.5 billion prime-brokerage credit loss at Credit Suisse alone (>$10 billion across global swap dealers).",
+        "source_refs": [
+          "cs-paulweiss-archegos-2021",
+          "sec-archegos-2022"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Credit Suisse booked 24-month non-resetting 'bullet' swaps at a static 7.5% inception-dollar margin, which meant that as ViacomCBS soared, Credit Suisse's percentage collateral cushion shrank below 6% while its own Credit Support Annex forced it to wire $2.4 billion in cash variation margin out to Archegos the week before Archegos imploded."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cs-paulweiss-archegos-2021",
+      "locator": "Credit Suisse Form 6-K Exhibit 99.2 (Paul, Weiss Special Committee Report, July 29, 2021), Executive Summary, pp. 7-8",
+      "text": "By contrast, Archegos's swaps with Prime Financing were statically margined. This meant that initial margins were calculated based on the notional value of the swap at inception and remained static in dollar terms over the life of the swap; thus, if the value of Archegos's position increased, the initial margin as a percentage of the position being financed eroded (and Archegos's leverage with CS increased). This margin erosion was exacerbated by the specific form of swaps that Archegos favored, so-called \"bullet\" swaps, which did not periodically reset to the current market value",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "initial margins were calculated based on the notional value of the swap at inception and remained static in dollar terms",
+        "initial margin as a percentage of the position being financed eroded",
+        "so-called \"bullet\" swaps, which did not periodically reset to the current market value"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Non-resetting 24-month bullet swaps kept Initial Margin frozen in inception dollars even as single-name equity exposure multiplied."
+    },
+    {
+      "source_ref": "cs-paulweiss-archegos-2021",
+      "locator": "Credit Suisse Form 6-K Exhibit 99.2 (Paul, Weiss Special Committee Report, July 29, 2021), Section III.B.4 ('Variation Margin', p. 135)",
+      "text": "Although CS was contractually obligated to return variation margin called by Archegos, these calls could have prompted CS to insist that Archegos post the day-one dynamic margin step up or, failing that, to call initial margin under the ISDA, upon three-days' notice. CS did neither. Instead, CS paid the variation margin called by Archegos, which totaled $2.4 billion between March 11 and 19, 2021 alone, and Archegos never posted the day-one step up",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "CS was contractually obligated to return variation margin called by Archegos",
+        "paid the variation margin called by Archegos, which totaled $2.4 billion between March 11 and 19, 2021 alone"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Days before Archegos's March 25, 2021 default, CSA Variation Margin rules obligated Credit Suisse to wire $2.4B in cash gains out without an automatic dynamic Initial Margin step-up."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining non-resetting static-margin bullet TRSs with unconditional daily cash Variation Margin payouts and zero cross-dealer concentration covenants turns mark-to-market stock appreciation into an automatic leverage accelerator that drains prime-broker collateral right at the top of an illiquid single-name bubble.",
+    "strongest_counterargument": "Credit Suisse held a discretionary contractual right under its ISDA to call extra initial margin on three days' notice, and Archegos affirmatively lied to prime brokers about its cross-street liquidity and positions.",
+    "response": "Relying on relationship bankers to invoke a manual 3-day notice clause against a top fee client failed precisely because bullet-swap margin did not step up automatically by formula, and wiring $2.4B of Variation Margin cash out without Swap-Data-Repository or custodial cross-dealer verification left Credit Suisse holding $5.5B of illiquid block liquidation losses.",
+    "outcome": "rejected",
+    "source_refs": [
+      "cs-paulweiss-archegos-2021",
+      "sec-archegos-2022",
+      "doj-archegos-2022"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "New York / English Prime-Brokerage ISDA Master Agreements & Bullet TRS Confirmations (Credit Suisse Special Committee Report July 29, 2021; SDNY 2022-2024).",
+    "reviewed_sources": [
+      {
+        "id": "cs-paulweiss-archegos-2021",
+        "kind": "filing",
+        "title": "Credit Suisse Group AG Form 6-K Exhibit 99.2 (Report of the Special Committee of the Board of Directors on Archegos Capital Management, by Paul, Weiss)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001159510, Acc. No. 0001370368-21-000064, EX-99.2",
+        "pin_cite": "pp. 1, 7-8, 22, 35-36 & 133-136 ('bullet' swaps static margin erosion, 7.5% -> 5.9% margin & $2.4B Variation Margin payouts Mar. 11-19, 2021)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1159510/000137036821000064/a210729-ex992.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed July 29, 2021",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sec-archegos-2022",
+        "kind": "docket",
+        "title": "SEC Press Release 2022-70 & Complaint, SEC v. Sung Kook (Bill) Hwang & Archegos Capital Management, LP, No. 1:22-cv-03402 (S.D.N.Y.)",
+        "publisher": "U.S. Securities and Exchange Commission",
+        "citation": "No. 1:22-cv-03402 (S.D.N.Y. Apr. 27, 2022)",
+        "pin_cite": "PR 2022-70 & Complaint ($36B net -> $160B gross TRS exposure across prime brokers; >$10B dealer credit losses)",
+        "url": "https://www.sec.gov/newsroom/press-releases/2022-70",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Apr. 27, 2022",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "doj-archegos-2022",
+        "kind": "docket",
+        "title": "U.S. Attorney's Office SDNY Indictment Release, United States v. Sung Kook (Bill) Hwang & Patrick Halligan, No. 1:22-cr-00240 (S.D.N.Y.)",
+        "publisher": "U.S. Department of Justice (S.D.N.Y.)",
+        "citation": "No. 1:22-cr-00240 (S.D.N.Y. Apr. 27, 2022; jury conviction July 10, 2024)",
+        "pin_cite": "Multi-dealer TRS portfolio misrepresentation and margin-capacity fraud mechanics",
+        "url": "https://www.justice.gov/usao-sdny/pr/four-charged-connection-multi-billion-dollar-collapse-archegos-capital-management",
+        "retrieved_date": "2026-12-30",
+        "version": "Issued Apr. 27, 2022",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Focuses specifically on the prime-brokerage ISDA/CSA bullet-swap static-margin, Variation-Margin cash-sweep, and cross-dealer credit-control vulnerability (distinct from the target-issuer Exchange Act Rule 13d-3 beneficial-ownership gap analyzed in LVE-2026-0059)."
+    ],
+    "documents_not_reviewed": [
+      "Unfiled bilateral Credit Suisse International / Archegos ISDA Schedule and three-day margin-modification rider text."
+    ],
+    "non_claims": [
+      "Notes that Credit Suisse possessed an unexercised 3-day contractual notice right under its ISDA to call additional initial margin, which failed operationally because static bullet-swap margining required affirmative business intervention rather than automatic dynamic resets."
+    ]
+  },
+  "detection_prompt": "Audit every Prime-Financing / Equity-Derivatives ISDA and CSA schedule for (1) non-resetting 'bullet' TRSs (>1-month tenor with inception-dollar static Initial Margin), (2) unconditional Variation Margin cash release without an automatic dynamic Initial Margin offset, and (3) absence of continuing cross-dealer aggregate single-issuer float caps and SDR/administrator verification rights.",
+  "related_advisories": [
+    "LVE-2026-0059",
+    "LVE-2026-0076",
+    "LVE-2026-0078"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

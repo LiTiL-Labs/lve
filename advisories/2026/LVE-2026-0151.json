@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0151",
+  "revision": 1,
+  "pin": "LVE-2026-0151@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0151",
+  "json_url": "https://lve.litil.ai/LVE-2026-0151.json",
+  "legacy_aliases": [],
+  "title": "The BCRED 100% Pre-Incentive Fee Catch-Up on Non-Cash PIK Accruals Without Realized-Loss Clawback",
+  "historical_tag": "(Blackstone Private Credit Fund, 2024 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1050@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Credit & Indentures"
+  ],
+  "governing_law": "Delaware / Federal (Investment Company Act of 1940 & Investment Advisers Act of 1940)",
+  "affected_instrument": "Blackstone Private Credit Fund Second Amended and Restated Investment Advisory Agreement § 3(b)(i) (Form 10-Q EX-10.2, dated Nov. 7, 2024, effective Jan. 1, 2025) and FY2025 Form 10-K Item 1 (filed Mar. 13, 2026)",
+  "proposition": "Under Section 3(b)(i) of Blackstone Private Credit Fund's Investment Advisory Agreement, Pre-Incentive Fee Net Investment Income includes accrued non-cash payment-in-kind (PIK) interest and original issue discount before the Fund collects a dollar in cash, excludes all realized and unrealized capital losses, pays the Adviser a 100% cash 'catch-up' tranche on every dollar of quarterly NII between the 1.25% hurdle (5.0% annualized) and 1.43% (5.72% annualized), and contains zero lookback or clawback when PIK borrowers subsequently default or write down.",
+  "mechanics": [
+    "Section 3(b)(i) of BCRED's Second Amended and Restated Investment Advisory Agreement (EX-10.2) defines 'Pre-Incentive Fee Net Investment Income Returns' to expressly include, for deferred-interest instruments such as OID, pay-in-kind (PIK) loans, and zero-coupon debt, 'accrued income that the Fund has not yet received in cash,' while excluding 'any realized capital gains, realized capital losses or unrealized capital appreciation or depreciation.'",
+    "Because the two incentive-fee prongs operate independently and the income prong has no total-return lookback, once quarterly NII (inflated by elevated base rates and PIK toggles on stressed borrowers) clears the fixed 1.25% quarterly hurdle (5.0% annualized), BCRED pays Blackstone Private Credit Strategies LLC in cash 100% of all NII between 1.25% and 1.43% ('catch-up') and 12.5% above 1.43%, even in quarters where the Fund suffers a net overall loss from credit write-downs.",
+    "As BCRED's FY2025 Form 10-K (p. 22) explicitly acknowledges, 'Shareholders may be charged a fee on an income amount that is higher than the income shareholders may ultimately receive,' and 'we will pay the applicable incentive fee even if we have incurred a loss in that calendar quarter due to realized and unrealized capital losses,' with no clawback when capitalized PIK principal is later written off as a capital loss."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "bcred-pik-catchup-ratchet",
+        "mode": "contract",
+        "class_pin": "LVC-1050@1",
+        "scenario_title": "Quarterly cash catch-up extraction on PIK-toggled loan followed by unclawed default",
+        "premise": "Stressed portfolio company amends cash coupon into PIK interest; BCRED accrues PIK income above the 1.25%-1.43% catch-up band before the borrower restructures at a principal loss.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "bcred-iaa-2024",
+          "bcred-10k-2026"
+        ],
+        "record_outcome": "Fee formula active verbatim in EX-10.2 § 3(b)(i) (eff. Jan. 1, 2025) and explicitly warned in March 13, 2026 Form 10-K p. 22.",
+        "steps": [
+          {
+            "id": "pik-accrual",
+            "actor": "Adviser / Stressed Borrower",
+            "clause_gate": "IAA § 3(b)(i) PIK Inclusion",
+            "move": "Borrower toggles interest to non-cash PIK; Fund books accrued PIK as current Pre-Incentive Fee NII despite $0 cash receipt.",
+            "effect": "Paper PIK accrual pushes quarterly NII across the 1.25%-1.43% 100% catch-up band and above 1.43%.",
+            "source_refs": [
+              "bcred-iaa-2024"
+            ]
+          },
+          {
+            "id": "cash-catchup-payout",
+            "actor": "Blackstone Adviser",
+            "clause_gate": "IAA § 3(b)(i) 100% Catch-Up & Loss Exclusion",
+            "move": "Collects 100% catch-up + 12.5% incentive fee in hard cash quarterly while excluding concurrent realized and unrealized capital losses.",
+            "effect": "Fund pays out real cash (from cash reserves, subscriptions, or borrowings) on uncollected paper interest.",
+            "source_refs": [
+              "bcred-iaa-2024",
+              "bcred-10k-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Deferring cash fees solely on PIK accruals still allows full 100% catch-up cash payouts on cash coupons during quarters when other loans suffer heavy realized principal write-downs."
+              },
+              "how_stopped": "L2 combines L1 PIK cash-realization deferral with a trailing 12-quarter total-return lookback reducing NII incentive fees dollar-for-dollar by net realized and unrealized capital losses."
+            }
+          },
+          {
+            "id": "unclawed-writeoff",
+            "actor": "Portfolio Borrower Default",
+            "clause_gate": "Absence of Realized-Loss Clawback",
+            "move": "Borrower defaults in a later quarter; capitalized PIK balance is written off as a realized capital loss.",
+            "effect": "Write-off lands in the separate capital-gains bucket (already at $0 fee), leaving 100% of prior cash NII fees permanently with the Adviser.",
+            "source_refs": [
+              "bcred-iaa-2024",
+              "bcred-10k-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Adviser cash incentive fee vs. shareholder net cash recovery on defaulted PIK loan",
+          "before_label": "Cash-Realized Total-Return Fee",
+          "after_label": "Under BCRED IAA § 3(b)(i)",
+          "closed_label": "Under L2 Deferral + 3-Yr Lookback",
+          "rows": [
+            {
+              "label": "Fund cash preserved on defaulted PIK accruals",
+              "before_text": "100% retained ($0 fee on uncollected PIK)",
+              "after_text": "Drained quarterly in cash with $0 clawback",
+              "closed_text": "Escrowed until cash receipt + net-loss offset",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 95
+            },
+            {
+              "label": "Adviser irreversible cash fee on paper PIK / loss quarters",
+              "before_text": "$0 until cash collected net of credit losses",
+              "after_text": "100% catch-up + 12.5% paid quarterly in cash",
+              "closed_text": "Blocked on uncollected PIK and net-loss windows",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 90,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Mechanics derived directly from BCRED Form 10-Q EX-10.2 § 3(b)(i) and FY2025 Form 10-K pp. 21-22.",
+          "source_refs": [
+            "bcred-iaa-2024",
+            "bcred-10k-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-11-07"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-01-01"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Quarterly cash incentive fees paid continuously on accrued NII including PIK accruals"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-11-13"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live SEC-registered BDC advisory contract discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Permitted under Investment Advisers Act of 1940 § 205(a)(1)/(b)(3) (15 U.S.C. § 80b-5) BDC fee structure; NII incentive fees sit outside § 205(a)(1)'s capital-gains restriction without a contractual lookback"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in BCRED's operative Advisory Agreement and March 13, 2026 Form 10-K"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-11-07"
+          },
+          "description": "BCRED and Blackstone Private Credit Strategies LLC executed the Second Amended and Restated Investment Advisory Agreement (filed Nov. 13, 2024 on Form 10-Q EX-10.2).",
+          "source_refs": [
+            "bcred-iaa-2024"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-01-01"
+          },
+          "description": "Second Amended and Restated Investment Advisory Agreement took effect without a realized-loss lookback or PIK cash-collection deferral.",
+          "source_refs": [
+            "bcred-iaa-2024"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-13"
+          },
+          "description": "FY2025 Form 10-K confirmed quarterly cash payout of the 100% catch-up (1.25%-1.43%) and 12.5% incentive fee on uncollected PIK accruals regardless of capital losses.",
+          "source_refs": [
+            "bcred-10k-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Perpetual-life BDC shareholders bearing cash-flow drain and credit write-down risk on PIK-toggled direct loans",
+      "moving_party": "External BDC Investment Adviser (Blackstone Private Credit Strategies LLC)",
+      "protection_summary": "5.0% annualized (1.25% quarterly) hurdle rate before income incentive fees attach.",
+      "protection_basis": "Second Amended and Restated Investment Advisory Agreement § 3(b)(i) (EX-10.2).",
+      "holder_exposure": "When a stressed portfolio borrower switches from cash interest to PIK interest to avoid default, the Fund receives $0 cash yet must drain cash (or borrow on its revolver) to pay the Adviser quarterly cash incentive fees (including the 100% catch-up band), and never recovers those fees when the PIK loan later writes down as a capital loss.",
+      "mover_optionality": "Consenting to a troubled borrower's cash-to-PIK amendment preserves current NII above the 1.43% full-catch-up threshold, converting uncollected paper accruals into irreversible quarterly cash fees.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Adviser negotiates portfolio-company PIK amendments, marks Level 3 loan accruals, and collects quarterly cash incentive fees automatically under § 3(b)(i).",
+        "source_refs": [
+          "bcred-iaa-2024",
+          "bcred-10k-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered in any quarter where Pre-Incentive Fee NII (including non-cash PIK and OID) exceeds the fixed 1.25% quarterly net-asset hurdle.",
+        "source_refs": [
+          "bcred-iaa-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 3(b)(i) expressly includes uncollected PIK/OID accruals in Pre-Incentive Fee NII and excludes realized and unrealized capital losses.",
+        "source_refs": [
+          "bcred-iaa-2024",
+          "bcred-10k-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in Form N-2, Form 10-Q EX-10.2, and Form 10-K Item 1.",
+        "source_refs": [
+          "bcred-iaa-2024",
+          "bcred-10k-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Zero lookback or clawback exists once quarterly NII incentive fees are paid, even if the accrued PIK balance defaults completely in a later quarter.",
+        "source_refs": [
+          "bcred-iaa-2024",
+          "bcred-10k-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Irreversible cash fee extraction on phantom PIK income and net-loss quarters without capital-loss offset.",
+        "source_refs": [
+          "bcred-iaa-2024",
+          "bcred-10k-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "BCRED's advisory contract counts uncollected PIK interest as current income, pays Blackstone 100% of quarterly income in the 1.25%-to-1.43% catch-up band in hard cash while ignoring concurrent capital losses, and never claws back a cent if the PIK borrower later defaults."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "bcred-iaa-2024",
+      "locator": "Second Amended and Restated Investment Advisory Agreement § 3(b)(i) (EX-10.2)",
+      "text": "Pre-Incentive Fee Net Investment Income Returns include, in the case of investments with a deferred interest feature (such as original issue discount, debt instruments with pay-in-kind interest and zero coupon securities), accrued income that the Fund has not yet received in cash. Pre-Incentive Fee Net Investment Income Returns do not include any realized capital gains, realized capital losses or unrealized capital appreciation or depreciation. ... 100% of the dollar amount of the Fund’s Pre-Incentive Fee Net Investment Income Returns ... that exceeds the hurdle rate but is less than a rate of return of 1.43%",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "debt instruments with pay-in-kind interest and zero coupon securities), accrued income that the Fund has not yet received in cash",
+        "do not include any realized capital gains, realized capital losses or unrealized capital appreciation or depreciation",
+        "100% of the dollar amount of the Fund’s Pre-Incentive Fee Net Investment Income Returns"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Advisory Agreement Section 3(b)(i) paying quarterly cash fees (including a 100% catch-up) on uncollected PIK interest while excluding all realized and unrealized capital losses."
+    }
+  ],
+  "interpretation": {
+    "position": "Separating the NII fee bucket from the capital-loss bucket turns cash-to-PIK loan workouts into a one-way cash fee ratchet: accrued PIK inflates current NII to trigger 100% catch-up cash payouts today, while a subsequent default records a capital loss that never claws back prior NII fees.",
+    "strongest_counterargument": "RIC tax distribution rules require BDCs to recognize accrued OID and PIK income for federal tax purposes, and BCRED's 12.5% incentive rate and 1.25% management fee are lower than traditional 2.0%/20% listed BDC schedules.",
+    "response": "RIC tax rules require distributing net taxable income to shareholders, not paying cash performance fees to the external Adviser on uncollected PIK accruals before cash is ever realized or without a trailing total-return loss lookback.",
+    "outcome": "untested",
+    "source_refs": [
+      "bcred-iaa-2024",
+      "bcred-10k-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "Delaware statutory trust BDC advisory contract under Investment Advisers Act of 1940 § 205(b)(3) (15 U.S.C. § 80b-5(b)(3)) and the Investment Company Act of 1940 (2024-2026 SEC filings).",
+    "reviewed_sources": [
+      {
+        "id": "bcred-iaa-2024",
+        "kind": "agreement",
+        "title": "Blackstone Private Credit Fund Form 10-Q Exhibit 10.2 (Second Amended and Restated Investment Advisory Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001803498, Acc. No. 0001803498-24-000062, EX-10.2",
+        "pin_cite": "§ 3(b)(i) (Incentive Fee on Pre-Incentive Fee Net Investment Income: PIK Inclusion & 100% Catch-Up)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1803498/000180349824000062/bcred-09302024xexx102.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Dated Nov. 7, 2024 (effective Jan. 1, 2025)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "bcred-10k-2026",
+        "kind": "filing",
+        "title": "Blackstone Private Credit Fund FY2025 Form 10-K",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001803498, Acc. No. 0001803498-26-000014",
+        "pin_cite": "Item 1, pp. 21-22 (Income Based Incentive Fee & Net-Loss Quarter Disclosure)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1803498/000180349826000014/bcred-20251231.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Mar. 13, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Analyzes the asymmetric accounting separation between § 3(b)(i) Income Incentive Fees (including PIK accruals, no loss offset) and § 3(b)(ii) Capital Gains Incentive Fees (where realized PIK write-offs land without clawing back prior § 3(b)(i) payouts)."
+    ],
+    "documents_not_reviewed": [
+      "Individual private portfolio-company credit agreements amended from cash pay to PIK toggle."
+    ],
+    "non_claims": [
+      "Many peer BDCs employ similar two-part income and Investment Advisers Act § 205(b)(3) (15 U.S.C. § 80b-5(b)(3)) capital-gains fee formulas; peer contrast is visible in BDCs that voluntarily adopt multi-year total-return lookback caps or defer PIK fees until cash realization."
+    ]
+  },
+  "detection_prompt": "Inspect BDC and private-credit Investment Advisory Agreements for (1) inclusion of uncollected PIK and OID accruals in Pre-Incentive Fee NII without cash-receipt deferral, (2) 100% catch-up tranches above a fixed nominal hurdle, and (3) absence of a trailing 3-year total-return net-loss cap or realized-loss clawback.",
+  "related_advisories": [
+    "LVE-2026-0152",
+    "LVE-2026-0153",
+    "LVE-2026-0094"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

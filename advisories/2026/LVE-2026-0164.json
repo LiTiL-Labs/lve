@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0164",
+  "revision": 1,
+  "pin": "LVE-2026-0164@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0164",
+  "json_url": "https://lve.litil.ai/LVE-2026-0164.json",
+  "legacy_aliases": [],
+  "title": "The Atlantic Union / Morgan Stanley 200-Bps Stock-Borrow Forward Acceleration & 1-Day Forced Share Issuance",
+  "historical_tag": "(Atlantic Union Bankshares, Oct. 2024)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1052@1"
+  ],
+  "domains": [
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Atlantic Union Bankshares Corporation & Morgan Stanley & Co. LLC Executed Forward Sale Confirmation (Form 8-K EX-10.2, Oct. 21, 2024; 9,859,155 Shares / $336.0M Initial Forward Value) ¶¶ 7(f) ('Acceleration Events') & 7(g) ('Termination Settlement')",
+  "proposition": "In Atlantic Union Bankshares' $336.0 million Registered Forward Equity Confirmation with Morgan Stanley & Co. LLC (and standard ATM Master Forward Confirmations such as Rocket Lab's $1.94B August 2026 and Xcel Energy's $4.0B August 2025 facilities), Paragraph 7(f)-(g) empowers the Dealer bank to declare a unilateral 'Acceleration Event' and designate ANY Scheduled Trading Day upon just ONE (1) Scheduled Trading Day's notice as a mandatory Physical Settlement Date (overriding the issuer's 18-month forward deferral and even overriding a pending Cash or Net-Share election) whenever stock-borrow cost exceeds 200 basis points per annum, any quarterly cash dividend exceeds the Schedule I Forward Price Reduction Amount by $0.01, or an Announcement Date occurs for any Merger Event, Tender Offer, or informal regulatory Change in Law.",
+  "mechanics": [
+    "Issuers enter 12-to-18-month Registered Forward Sale Agreements (here 9,859,155 shares at $34.08 initial forward price = $336.0M to fund Atlantic Union's Sandy Spring Bancorp acquisition) specifically to defer share dilution and draw equity cash only when needed at closing.",
+    "Under Paragraph 7(f)(i)-(v), however, an 'Acceleration Event' occurs immediately if Morgan Stanley incurs or would incur a share-borrowing cost 'greater than a rate equal to 200 basis points per annum' ('Stock Borrow Event'), if cumulative cash dividends in any period exceed the pre-scheduled Forward Price Reduction Amount on Schedule I, upon a mere 'Announcement Date' of any Merger Event, Tender Offer, Delisting, Hedging Disruption, or formal/informal 'Change in Law' exceeding 200 bps, or upon an Ownership Event.",
+    "Upon any Acceleration Event, Paragraph 7(g) ('Termination Settlement') entitles Morgan Stanley 'upon at least one Scheduled Trading Day's notice' to force Physical Settlement of up to all 9,859,155 shares (or override an in-progress Cash/Net-Share Unwind Period into Physical Settlement for the unwound remainder), and declares that any failure by the issuer to deliver those millions of shares on 24-hour notice constitutes a full ISDA Section 6 Event of Default."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "forward-200bps-borrow-acceleration",
+        "mode": "contract",
+        "class_pin": "LVC-1052@1",
+        "scenario_title": "Short-squeeze borrow spike >200 bps triggers 1-day forced Physical Settlement across $336M Forward",
+        "premise": "Merger-arbitrage or sector shorting pushes share-borrow rates on issuer stock above 200 bps per annum mid-way through an 18-month Registered Forward.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "aub-ms-forward-2024",
+          "aub-8k-2024",
+          "rklb-forward-atm-2026"
+        ],
+        "record_outcome": "Verified verbatim in Atlantic Union / Morgan Stanley Oct. 21, 2024 Forward Confirmation ¶¶ 7(f)(i) & 7(g) and Rocket Lab Aug. 13, 2026 EX-1.1.",
+        "steps": [
+          {
+            "id": "stock-borrow-exceeds-200bps",
+            "actor": "Securities Lending Market / Dealer",
+            "clause_gate": "Paragraph 7(f)(i)(B) ('Stock Borrow Event')",
+            "move": "Stock-loan fee to maintain Dealer's short hedge rises above 200 basis points per annum (or ordinary dividend exceeds Schedule I by $0.01).",
+            "effect": "Constitutes an immediate Acceleration Event across the affected forward shares.",
+            "source_refs": [
+              "aub-ms-forward-2024"
+            ]
+          },
+          {
+            "id": "one-day-termination-settlement-notice",
+            "actor": "Dealer (Morgan Stanley)",
+            "clause_gate": "Paragraph 7(g) ('Termination Settlement')",
+            "move": "Designates the very next Scheduled Trading Day as a Termination Settlement Date to which mandatory Physical Settlement applies, overriding deferred timing and un-unwound Cash/Net-Share elections.",
+            "effect": "Compels issuer to issue up to 9,859,155 common shares within 24 hours.",
+            "source_refs": [
+              "aub-ms-forward-2024"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses convertible redemption notices and Capped Call Announcement Events without buffering Forward Stock Borrow Events."
+              },
+              "how_stopped": "L2 requires a 15-Business-Day notice buffer and lets Counterparty pass excess borrow costs >200 bps into Forward Price reduction (or elect staggered settlement) before Termination Settlement can be designated."
+            }
+          },
+          {
+            "id": "forced-dilution-or-section6-default",
+            "actor": "Issuer / ISDA Master Agreement",
+            "clause_gate": "Paragraph 7(g) Sentence 2 & ISDA § 6",
+            "move": "Issuer either dumps millions of new physical shares prematurely (diluting pre-merger EPS) or misses the 1-day delivery deadline, triggering an ISDA Section 6 Event of Default.",
+            "effect": "Destroys the forward's 18-month capital-timing buffer right during acute market stress.",
+            "source_refs": [
+              "aub-ms-forward-2024",
+              "aub-8k-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Settlement Notice Buffer & Timing Control Upon >200-Bps Borrow Spike",
+          "before_label": "Scheduled 18-Month Forward",
+          "after_label": "Paragraph 7(g) 1-Day Acceleration",
+          "closed_label": "Under L2 15-Day Spread-Pass-Through Rider",
+          "rows": [
+            {
+              "label": "Minimum Notice Before Forced Share Issuance",
+              "before_text": "Issuer-selected date over ~18 months",
+              "after_text": "1 Scheduled Trading Day (ISDA EOD if missed)",
+              "closed_text": "15 Business Days + Forward-Price spread option",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 5,
+              "closed_weight": 90
+            },
+            {
+              "label": "Preservation of Cash / Net-Share Election",
+              "before_text": "Counterparty election governs settlement",
+              "after_text": "Overridden to Physical on unwound balance",
+              "closed_text": "Staggered settlement & spread reimbursement",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 85
+            }
+          ],
+          "footnote": "Verified against Atlantic Union Bankshares Corp. Form 8-K EX-10.2 (Oct. 21, 2024) ¶¶ 7(f)-(g).",
+          "source_refs": [
+            "aub-ms-forward-2024",
+            "aub-8k-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-10-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-10-21"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "18-month forward settlement window executed October 21, 2024"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-10-21"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live SEC registered forward confirmation discovery as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Standard registered block and ATM forward confirmation architecture across 2024-2026 filings"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-10-21"
+          },
+          "description": "Atlantic Union Bankshares executed its $336.0M (9,859,155-share) Forward Confirmation with Morgan Stanley containing the 200-bps Stock Borrow Event and 1-Scheduled-Trading-Day Physical Termination Settlement trigger.",
+          "source_refs": [
+            "aub-ms-forward-2024",
+            "aub-8k-2024"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-13"
+          },
+          "description": "Identical Paragraph 7(f)-(g) Stock Borrow Event / Dividend / Termination Settlement forward architecture verified in Rocket Lab Corp.'s $1.94B ATM Forward Equity Distribution Agreement (EX-1.1).",
+          "source_refs": [
+            "rklb-forward-atm-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Public issuer (Atlantic Union Bankshares Corp.) relying on 18-month deferred equity issuance and Cash/Net-Share settlement optionality",
+      "moving_party": "Forward Purchaser / Dealer bank (Morgan Stanley & Co. LLC)",
+      "protection_summary": "18-month timing control over forward settlement dates and issuer election among Physical, Cash, or Net-Share Settlement.",
+      "protection_basis": "Forward Confirmation § 2 ('Settlement Date', 'Settlement Method Election').",
+      "holder_exposure": "During a regional-bank short squeeze (pushing stock-borrow rates past 200 bps), routine dividend bump, or M&A announcement, Dealer can force full Physical Settlement on 1 Scheduled Trading Day's notice (diluting EPS prematurely or triggering an ISDA Section 6 Event of Default if authorized/regulatory share issuance stalls).",
+      "mover_optionality": "Collapses its short-stock borrow exposure overnight onto the issuer via 1-day mandatory Physical Settlement rather than absorbing >200 bps borrow fees or waiting for scheduled maturity.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Dealer serves as Calculation Agent and holds the unilateral right under Paragraph 7(g) to designate any Scheduled Trading Day on 1 day's notice.",
+        "source_refs": [
+          "aub-ms-forward-2024"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Stock-borrow cost >200 bps/year, cash dividend > Schedule I Forward Price Reduction Amount, M&A/Tender Announcement Date, or Change in Law.",
+        "source_refs": [
+          "aub-ms-forward-2024",
+          "aub-8k-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express 200-bps threshold in Paragraph 7(f)(i) and express 1-Scheduled-Trading-Day Physical Settlement override in Paragraph 7(g).",
+        "source_refs": [
+          "aub-ms-forward-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Minimum of just ONE (1) Scheduled Trading Day's notice prior to forced Termination Settlement Date.",
+        "source_refs": [
+          "aub-ms-forward-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Overrides contrary Counterparty Cash/Net-Share elections on unwound shares and triggers an ISDA Section 6 Event of Default upon non-delivery.",
+        "source_refs": [
+          "aub-ms-forward-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Premature physical dilution across 9,859,155 shares ($336.0M) during a borrow squeeze or stressed market window.",
+        "source_refs": [
+          "aub-ms-forward-2024",
+          "aub-8k-2024"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Atlantic Union's $336 million registered equity forward gave the bank 18 months to choose when and whether to issue shares, yet a stock-borrow spike above 200 basis points or a 1-cent dividend increase let Morgan Stanley force full physical share delivery on a single trading day's notice."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "aub-ms-forward-2024",
+      "locator": "Executed Forward Confirmation (EX-10.2), Paragraph 7(f)(i) ('Stock Borrow Event', p. 16)",
+      "text": "(f) Acceleration Events . Each of the following events shall constitute an \" Acceleration Event \": (i) Stock Borrow Event . Dealer (or an affiliate of Dealer) (A) is not able to hedge its exposure under the Transaction because insufficient Shares are made available for borrowing by securities lenders or (B) would incur a cost to borrow (or to maintain a borrow of) Shares to hedge its exposure under the Transaction that is greater than a rate equal to 200 basis points per annum (each, a \" Stock Borrow Event \");",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "constitute an \" Acceleration Event \": (i) Stock Borrow Event",
+        "cost to borrow (or to maintain a borrow of) Shares to hedge its exposure under the Transaction that is greater than a rate equal to 200 basis points per annum"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Stock-borrow cost exceeding 200 bps/year immediately triggers a Dealer Acceleration Event."
+    },
+    {
+      "source_ref": "aub-ms-forward-2024",
+      "locator": "Executed Forward Confirmation (EX-10.2), Paragraph 7(g) ('Termination Settlement', p. 18)",
+      "text": "(g) Termination Settlement . Upon the occurrence of any Acceleration Event, Dealer shall have the right to designate, upon at least one Scheduled Trading Day's notice, any Scheduled Trading Day following such occurrence to be a Settlement Date hereunder (a \" Termination Settlement Date \") to which Physical Settlement shall apply, and to select the number of Settlement Shares relating to such Termination Settlement Date;",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "upon at least one Scheduled Trading Day's notice",
+        "to which Physical Settlement shall apply, and to select the number of Settlement Shares"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Paragraph 7(g) lets the Dealer force Physical Settlement on just one Scheduled Trading Day's notice."
+    }
+  ],
+  "interpretation": {
+    "position": "Allowing a Forward Purchaser to accelerate directly into 1-day mandatory Physical Settlement whenever borrow costs exceed 200 bps (rather than passing the excess borrow spread through a Forward Price adjustment first) exposes issuers to hair-trigger forced dilution or Section 6 default right during a short squeeze.",
+    "strongest_counterargument": "Fixed-equity classification under ASC 815-40 constrains cash-top-up obligations by the issuer, so dealers use Physical Termination Settlement to avoid uncompensated open-ended stock-loan losses above 200 bps.",
+    "response": "Forward Confirmations ALREADY adjust the Forward Price downward for borrow costs up to the Maximum Stock Loan Rate; granting a 15-Business-Day notice buffer and Forward-Price spread pass-through up to a realistic squeeze ceiling preserves ASC 815-40 equity accounting without 24-hour ambush settlement.",
+    "outcome": "untested",
+    "source_refs": [
+      "aub-ms-forward-2024",
+      "rklb-forward-atm-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "New York Executed ISDA 2002 Equity Derivatives Forward Confirmation (Oct. 21, 2024; verified alongside Aug. 13, 2026 Rocket Lab ATM Forward).",
+    "reviewed_sources": [
+      {
+        "id": "aub-ms-forward-2024",
+        "kind": "agreement",
+        "title": "Atlantic Union Bankshares Corp. Form 8-K Exhibit 10.2 (Executed Forward Confirmation with Morgan Stanley & Co. LLC, Oct. 21, 2024)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000883948, Acc. No. 0001104659-24-110007, EX-10.2",
+        "pin_cite": "Paragraphs 7(f)(i)-(v) ('Acceleration Events') & 7(g) ('Termination Settlement'), pp. 16-18",
+        "url": "https://www.sec.gov/Archives/edgar/data/883948/000110465924110007/tm2426467d1_ex10-2.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Executed Oct. 21, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "aub-8k-2024",
+        "kind": "filing",
+        "title": "Atlantic Union Bankshares Corp. Form 8-K (9,859,155-Share / $336.0M Forward Sale Agreement for Sandy Spring Merger)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000883948, Acc. No. 0001104659-24-110007",
+        "pin_cite": "Item 1.01 ('Forward Sale Agreement')",
+        "url": "https://www.sec.gov/Archives/edgar/data/883948/000110465924110007/tm2426467d1_8k.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Oct. 21, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "rklb-forward-atm-2026",
+        "kind": "agreement",
+        "title": "Rocket Lab Corp Form 8-K Exhibit 1.1 ($1.94 Billion Equity Distribution Agreement & Master Forward Confirmation Form, Aug. 13, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001819994, Acc. No. 0001753926-26-001463, EX-1.1",
+        "pin_cite": "Annex B / Master Forward Confirmation ¶¶ 7(f)-(g) ('Acceleration Events' & 'Termination Settlement')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1819994/000175392626001463/g085846_ex1-1.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Aug. 13, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the executed October 21, 2024 Forward Confirmation as filed on Form 8-K."
+    ],
+    "documents_not_reviewed": [
+      "Separate greenshoe Additional Forward Confirmation (filed Oct. 22, 2024 on Form 8-K EX-10.1 on substantially identical terms)."
+    ],
+    "non_claims": [
+      "Makes no claim that Morgan Stanley declared an Acceleration Event prior to Atlantic Union's merger settlement."
+    ]
+  },
+  "detection_prompt": "In every Registered Block or ATM Forward Equity Confirmation (Form 8-K EX-1.1 / EX-10.1 / EX-10.2), check Paragraph 7(f) ('Acceleration Events') for the exact 'Stock Borrow Event' basis-point threshold (typically 200 bps) and dividend-schedule hair-trigger, and check Paragraph 7(g) ('Termination Settlement') for 1-Scheduled-Trading-Day forced Physical Settlement notice.",
+  "related_advisories": [
+    "LVE-2026-0076"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

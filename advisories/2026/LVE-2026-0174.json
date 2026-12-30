@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0174",
+  "revision": 1,
+  "pin": "LVE-2026-0174@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0174",
+  "json_url": "https://lve.litil.ai/LVE-2026-0174.json",
+  "legacy_aliases": [],
+  "title": "Florida Live Local Act Mandatory Administrative Mixed-Use Approval vs. Municipal Six-Month Moratorium Holdovers",
+  "historical_tag": "(Fla. Stat. § 166.04151(7) / City of Doral Ord. No. 2023-24, 2023 to 2026)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1054@1",
+    "LVC-1010@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Florida",
+  "affected_instrument": "Florida Live Local Act, Ch. 2023-17 & Ch. 2024-188, Laws of Fla. (codified at Fla. Stat. § 166.04151(7)(a)-(e)) vs. City of Doral Ordinance No. 2023-24 §§ 2-4 (Adopted Sept. 13, 2023)",
+  "proposition": "Florida's Live Local Act (Fla. Stat. § 166.04151(7)) mandates that municipalities administratively approve qualifying multifamily and mixed-use affordable-housing developments (>=40% of rental units affordable for >=30 years) in any commercial, industrial, or mixed-use zone at the city's highest allowed density, 150% of highest FAR, and highest 1-mile height 'without further action by the governing body of the municipality or any quasi-judicial or administrative board,' yet cities led by the City of Doral (Ordinance No. 2023-24) enacted six-month development moratoria halting all intake and processing of Section 166.04151(7) applications.",
+  "mechanics": [
+    "Effective July 1, 2023 under SB 102 (Ch. 2023-17, reinforced by SB 328 in 2024 and SB 1730 in 2025), Fla. Stat. § 166.04151(7)(a) and (e)1. preempted local use, density, height, and FAR caps in commercial, industrial, and mixed-use zones and commanded that qualifying 40%-affordable rental projects 'must be administratively approved without further action by the governing body of the municipality or any quasi-judicial or administrative board or reviewing body.'",
+    "Exploiting the absence of an explicit anti-moratorium penalty in original SB 102, on September 13, 2023 the City of Doral unanimously adopted Ordinance No. 2023-24 imposing a six-month moratorium (extendable by simple council resolution under § 4) freezing 'the acceptance, processing and consideration of all applications... for all proposed Qualifying Developments under the Act.'",
+    "Other Florida cities routed Live Local filings to quasi-judicial design boards or downzoned baseline caps, prompting the Florida Legislature in SB 328 (2024) and SB 1730 (2025) to lock July 1, 2023 density/height/150%-FAR lookback floors, ban quasi-judicial board referrals, and restrict Live Local moratoria."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Florida subsequently tightened Fla. Stat. § 166.04151(7) via SB 328 (Ch. 2024-188) and SB 1730 (2025) to lock July 1, 2023 density, height, and 150%-FAR baselines, bar quasi-judicial board referrals, and restrict Live Local moratoria.",
+      "source_refs": [
+        "fl-stat-166-04151"
+      ]
+    },
+    "paths": [
+      {
+        "id": "fl-live-local-moratorium-holdover",
+        "mode": "municipal",
+        "class_pin": "LVC-1054@1",
+        "scenario_title": "Municipal six-month moratorium holdover vs. Live Local administrative approval",
+        "premise": "Developer tenders a mixed-use site plan in an industrial or commercial zone committing 40% of rental units at <=120% AMI for 30 years under Fla. Stat. § 166.04151(7).",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "fl-stat-166-04151",
+          "doral-ord-2023-24",
+          "miamibeach-lla-reg"
+        ],
+        "record_outcome": "Doral enacted Ord. No. 2023-24 (Sept. 13, 2023) freezing all Live Local intake for 6 months; Florida responded in 2024 to 2025 with July 1, 2023 lookback floors and anti-moratorium limits.",
+        "steps": [
+          {
+            "id": "tender-qualifying-live-local-application",
+            "actor": "Workforce Housing Developer",
+            "clause_gate": "Fla. Stat. § 166.04151(7)(a)-(e)",
+            "move": "Tenders site-plan application in a commercial or industrial zone meeting 40% 30-year affordability at citywide max density and 1-mile max height.",
+            "effect": "Triggers statutory right to staff-level administrative approval without council or quasi-judicial board action.",
+            "source_refs": [
+              "fl-stat-166-04151"
+            ]
+          },
+          {
+            "id": "impose-six-month-intake-moratorium",
+            "actor": "City Council (City of Doral)",
+            "clause_gate": "Doral Ord. No. 2023-24 §§ 3-4",
+            "move": "Adopts six-month moratorium (extendable by resolution) barring staff from accepting or processing any § 166.04151(7) application.",
+            "effect": "Freezes counter intake and stalls project financing without holding a prohibited project-denial vote.",
+            "source_refs": [
+              "doral-ord-2023-24"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 voids any municipal moratorium or discretionary council/board gate that halts intake of an application entitled to administrative approval under state law."
+            }
+          },
+          {
+            "id": "tighten-ldr-setbacks-or-downzone-baselines",
+            "actor": "Municipality / State Legislature",
+            "clause_gate": "Local LDR Rewrite vs. SB 328 / SB 1730",
+            "move": "City uses pause to tighten non-preempted LDRs; Florida Legislature responds by locking July 1, 2023 peak density/150% FAR floors and anti-moratorium protections.",
+            "effect": "Closes the interim downzoning and moratorium loophole statewide.",
+            "source_refs": [
+              "fl-stat-166-04151",
+              "doral-ord-2023-24",
+              "miamibeach-lla-reg"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Administrative entitlement intake and capacity protection",
+          "before_label": "SB 102 Statutory Mandate",
+          "after_label": "Under Ord. 2023-24 Freeze",
+          "closed_label": "With L1 + SB 328/1730 Floor",
+          "rows": [
+            {
+              "label": "Counter intake and staff-only processing availability",
+              "before_text": "100% administrative mandate under § 166.04151(7)(e)",
+              "after_text": "0% intake during 6-month Ord. 2023-24 moratorium",
+              "closed_text": "100% ministerial intake + July 1, 2023 FAR/density floor",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "City council and quasi-judicial board stall leverage",
+              "before_text": "Preempted from holding rezoning/use hearings",
+              "after_text": "6-month (extendable) freeze via moratorium ordinance",
+              "closed_text": "0% council/board referral or targeted moratorium permitted",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 75,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "Verified from Fla. Stat. § 166.04151(7) and City of Doral Ordinance No. 2023-24 (Sept. 13, 2023).",
+          "source_refs": [
+            "fl-stat-166-04151",
+            "doral-ord-2023-24"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2023-03-29"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2023-07-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2023-09-13"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-09-13"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Addressed via statutory preemption tightening in Florida SB 328 (2024) and SB 1730 (2025)"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Addressed legislatively via 2024 and 2025 statutory amendments"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2025-07-01"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-07-01"
+          },
+          "description": "Florida SB 102 (Live Local Act, Fla. Stat. § 166.04151(7)) took effect mandating administrative approval without council or board action.",
+          "source_refs": [
+            "fl-stat-166-04151"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-09-13"
+          },
+          "description": "City of Doral unanimously adopted Ordinance No. 2023-24 imposing an extendable 6-month moratorium freezing acceptance and processing of all Live Local applications.",
+          "source_refs": [
+            "doral-ord-2023-24"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-05-16"
+          },
+          "description": "Florida enacted SB 328 (Ch. 2024-188) locking July 1, 2023 density/height/150%-FAR baselines and barring quasi-judicial board referrals on Live Local applications.",
+          "source_refs": [
+            "fl-stat-166-04151",
+            "miamibeach-lla-reg"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-07-01"
+          },
+          "description": "Florida SB 1730 took effect imposing statutory limits restricting municipal moratoria targeting Live Local Act developments.",
+          "source_refs": [
+            "fl-stat-166-04151"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Multifamily and mixed-use workforce housing developers submitting 30-year, >=40%-affordable rental applications under Fla. Stat. § 166.04151(7)",
+      "moving_party": "Municipalities enacting Live Local Act intake moratoria (City of Doral Ord. No. 2023-24) or routing administrative filings to quasi-judicial boards",
+      "protection_summary": "By-right staff-level administrative approval at citywide peak density, 150% peak FAR, and 1-mile peak height without council or board action.",
+      "protection_basis": "Fla. Stat. § 166.04151(7)(a)-(e) (Ch. 2023-17 & Ch. 2024-188).",
+      "holder_exposure": "A six-month intake moratorium (extendable by council resolution) freezes construction-loan locks, LIHTC/debt windows, and land options on the exact projects state law exempted from council votes.",
+      "mover_optionality": "City council invokes general Chapter 163 planning police powers to halt all § 166.04151(7) counter intake while tightening local parking, setback, and mixed-use rules.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Adopted unilaterally by municipal ordinance (and extendable by council resolution under Ord. No. 2023-24 § 4).",
+        "source_refs": [
+          "doral-ord-2023-24"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Blocked every qualifying Live Local application citywide at the counter during the moratorium window.",
+        "source_refs": [
+          "doral-ord-2023-24"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Doral Ord. No. 2023-24 § 3 froze intake of all § 166.04151(7) applications despite the statute's command of administrative approval 'without further action by the governing body.'",
+        "source_refs": [
+          "fl-stat-166-04151",
+          "doral-ord-2023-24"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Enacted via noticed municipal council ordinance readings.",
+        "source_refs": [
+          "doral-ord-2023-24"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Curbed prospectively by Florida's 2024 (SB 328) and 2025 (SB 1730) statutory anti-downzoning and anti-moratorium amendments.",
+        "source_refs": [
+          "fl-stat-166-04151"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Six-month (plus extension) counter blackout on statutorily mandated administrative housing entitlements.",
+        "source_refs": [
+          "doral-ord-2023-24"
+        ]
+      },
+      "extent": "limited",
+      "lawyer_sentence": "Even though Florida Statute § 166.04151(7) mandated staff-level administrative approval of 40%-affordable housing in commercial and industrial zones with zero governing-body action, Doral Ordinance No. 2023-24 used a unanimous council vote to freeze acceptance and processing of every Live Local application in the city for six months."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "fl-stat-166-04151",
+      "locator": "Fla. Stat. § 166.04151(7)(e)1. (Mandatory Administrative Approval Without Board or Council Action)",
+      "text": "A proposed development authorized under this subsection must be administratively approved without further action by the governing body of the municipality or any quasi-judicial or administrative board or reviewing body if the development satisfies the municipality's land development regulations for multifamily developments in areas zoned for such use and is otherwise consistent with the comprehensive plan, with the exception of provisions establishing allowable densities, floor area ratios, height, and land use.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "must be administratively approved without further action by the governing body",
+        "or any quasi-judicial or administrative board or reviewing body",
+        "with the exception of provisions establishing allowable densities, floor area ratios, height, and land use."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Fla. Stat. § 166.04151(7)(e)1. barring both municipal governing bodies and quasi-judicial boards from reviewing compliant Live Local filings."
+    },
+    {
+      "source_ref": "doral-ord-2023-24",
+      "locator": "City of Doral Ordinance No. 2023-24, Section 3 (Six-Month Intake & Processing Moratorium)",
+      "text": "Section 3. Temporary Moratorium. Beginning on the effective date of this ordinance and continuing for six (6) months, or as extended or terminated as provided by section 4 of this ordinance, a temporary moratorium is hereby imposed on the acceptance, processing and consideration of all applications for development orders, development permits, building permits and zoning approvals, for all proposed Qualifying Developments under the Act within the municipal boundaries",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "continuing for six (6) months, or as extended or terminated",
+        "temporary moratorium is hereby imposed on the acceptance, processing and consideration",
+        "all proposed Qualifying Developments under the Act"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "City of Doral Ordinance No. 2023-24 halting intake and processing of every Fla. Stat. § 166.04151(7) application citywide."
+    }
+  ],
+  "interpretation": {
+    "position": "A state housing-preemption statute mandating administrative approval remains vulnerable at the permit counter unless it expressly voids targeted moratoria and locks a pre-enactment density/FAR/height lookback date.",
+    "strongest_counterargument": "Doral invoked Chapter 163 planning powers to pause intake for six months while studying water, sewer, and industrial-zone compatibility rules.",
+    "response": "Freezing intake of applications specifically entitled by state law to bypass city-council action negates the statutory mandate during interest-rate and land-option windows, which is why Florida's 2024 and 2025 amendments locked the July 1, 2023 baseline and barred targeted Live Local moratoria.",
+    "outcome": "untested",
+    "source_refs": [
+      "fl-stat-166-04151",
+      "doral-ord-2023-24",
+      "miamibeach-lla-reg"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Enacted Florida Statutes § 166.04151(7) (2023 to 2026) and City of Doral Ordinance No. 2023-24 (adopted Sept. 13, 2023).",
+    "reviewed_sources": [
+      {
+        "id": "fl-stat-166-04151",
+        "kind": "statute",
+        "title": "Florida Statutes § 166.04151(7) (Affordable Housing; Live Local Act Administrative Approval Preemption)",
+        "publisher": "The Florida Legislature",
+        "citation": "Fla. Stat. § 166.04151(7)(a)-(e)",
+        "pin_cite": "§ 166.04151(7)(a)1. & (e)1.",
+        "url": "https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&Search_String=&URL=0100-0199/0166/Sections/0166.04151.html",
+        "retrieved_date": "2026-12-29",
+        "version": "Enacted 2023; amended 2024 & 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "doral-ord-2023-24",
+        "kind": "ordinance",
+        "title": "City of Doral Ordinance No. 2023-24 (Six-Month Moratorium on Live Local Act Qualifying Developments)",
+        "publisher": "City of Doral, Florida (Municode)",
+        "citation": "Ord. No. 2023-24, §§ 2-4 (pp. 6-9)",
+        "pin_cite": "§§ 2-4 (Adopted Sept. 13, 2023)",
+        "url": "https://mcclibraryfunctions.azurewebsites.us/api/ordinanceDownload/14386/1237036/pdf",
+        "retrieved_date": "2026-12-29",
+        "version": "Adopted Sept. 13, 2023",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "miamibeach-lla-reg",
+        "kind": "form",
+        "title": "City of Miami Beach Planning Department: Approved Live Local Act Applications Register",
+        "publisher": "City of Miami Beach",
+        "citation": "MiamiBeachFL.gov Planning Portal",
+        "pin_cite": "Administrative Live Local Act Compliance Register",
+        "url": "https://www.miamibeachfl.gov/city-hall/planning/approved-live-local-act-applications/",
+        "retrieved_date": "2026-12-29",
+        "version": "Live Dec. 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Assumes project satisfies 40% 30-year <=120% AMI rental affordability in a commercial, industrial, or mixed-use district outside airport noise/runway exclusions."
+    ],
+    "documents_not_reviewed": [
+      "Subsequent post-SB 328 Doral administrative Live Local checklist updates."
+    ],
+    "non_claims": [
+      "Florida's 2024 (SB 328) and 2025 (SB 1730) amendments added explicit anti-downzoning lookback dates (July 1, 2023), quasi-judicial board bans, and anti-moratorium limits."
+    ]
+  },
+  "detection_prompt": "Check municipal zoning moratoria, architectural-board referrals, and post-enactment downzonings against state administrative-approval housing statutes (such as Fla. Stat. § 166.04151(7)).",
+  "related_advisories": [
+    "LVE-2026-0001",
+    "LVE-2026-0002",
+    "LVE-2026-0135",
+    "LVE-2026-0173"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

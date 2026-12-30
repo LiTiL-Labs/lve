@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0177",
+  "revision": 1,
+  "pin": "LVE-2026-0177@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0177",
+  "json_url": "https://lve.litil.ai/LVE-2026-0177.json",
+  "legacy_aliases": [],
+  "title": "The Channel Medsystems Executive-Fraud Representation Breach vs. MAE-Qualified Bring-Down Forced Closing",
+  "historical_tag": "(Channel Medsystems v. Boston Scientific, Del. Ch. 2019)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1011@1",
+    "LVC-1020@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Boston Scientific Corp. / Channel Medsystems, Inc. Agreement and Plan of Merger (Nov. 1, 2017) (Adjudicated in Channel Medsystems, Inc. v. Boston Scientific Corp., C.A. No. 2018-0673-AGB, 2019 WL 6896462 (Del. Ch. Dec. 18, 2019); BSX Form 10-K Note J, Feb. 25, 2020)",
+  "proposition": "In Channel Medsystems, Inc. v. Boston Scientific Corp. (Del. Ch. Dec. 18, 2019), after the target's Vice President of Quality Assurance embezzled $2.6 million and falsified quality records submitted in Channel's FDA Premarket Approval filing (rendering multiple quality-system and regulatory-compliance representations indisputably false at signing), Chancellor Bouchard granted specific performance forcing Boston Scientific to close the $275 million acquisition because the bring-down closing condition stripped standalone materiality qualifiers and excused any representation inaccuracy unless the buyer proved a quantitative, durationally significant Material Adverse Effect.",
+  "mechanics": [
+    "Weeks after signing the November 1, 2017 Put-Call Merger Agreement (up to $275 million upon FDA PMA approval of the Cerene device), Channel discovered in late December 2017 that its VP of Quality Assurance had stolen ~$2.6 million via sham vendor invoices and falsified quality documentation included in FDA submissions.",
+    "Channel self-reported to the FDA and Boston Scientific, remediated the affected quality records, won FDA acceptance of its remediation plan in April 2018, and secured full FDA PMA approval on March 28, 2019 (FDA PMA P180032, six months ahead of the September 30, 2019 contract deadline); Boston Scientific nonetheless noticed termination on May 11, 2018 citing the falsified FDA compliance representations.",
+    "Following trial, Chancellor Bouchard held on December 18, 2019 that even criminal falsification of FDA filings by a senior quality officer causing flat breaches of multiple compliance representations gave Boston Scientific zero walk-away right: testing non-fundamental representations at closing solely through a 'reasonably would be expected to have a Material Adverse Effect' filter required proof of objective long-term standalone value collapse, resulting in a specific-performance decree ($223M Q4 2019 BSX charge and Feb. 4, 2020 settlement)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "channel-mae-bringdown-lock",
+        "mode": "contract",
+        "class_pin": "LVC-1011@1",
+        "scenario_title": "MAE-only bring-down filter overrides confirmed FDA document falsification and compels closing",
+        "premise": "Medtech buyer signs $275M merger agreement testing FDA quality-system and regulatory-submission representations at closing solely under Material Adverse Effect rather than 'in all material respects.'",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "bsx-10k-2020",
+          "channel-chancery-2019"
+        ],
+        "record_outcome": "Del. Ch. entered specific performance against Boston Scientific Dec. 18, 2019; BSX recorded a $223M Q4 2019 charge and settled Feb. 4, 2020.",
+        "steps": [
+          {
+            "id": "collapse-fda-reps-into-mae-bringdown",
+            "actor": "Buyer & Target Drafters",
+            "clause_gate": "Merger Agmt Bring-Down Condition",
+            "move": "Scrapes standalone materiality qualifiers from FDA/QSR representations and conditions buyer walk-away on inaccuracies 'reasonably expected to have an MAE.'",
+            "effect": "Elevates buyer's termination burden on any FDA representation breach to Delaware's quantitative multi-year Akorn MAE standard.",
+            "source_refs": [
+              "channel-chancery-2019"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 aligns disclosed-risk carve-outs between reps and conditions without elevating undisclosed criminal FDA-filing falsification out of the MAE-only bucket."
+              },
+              "how_stopped": "L2 pairs high-stakes FDA data-integrity and criminal-falsification representations explicitly with an 'in all material respects' closing bring-down tier."
+            }
+          },
+          {
+            "id": "uncover-and-remediate-vp-fda-fraud",
+            "actor": "Channel vs. Boston Scientific",
+            "clause_gate": "FDA Remediation & May 11, 2018 Notice",
+            "move": "Channel uncovers VP of Quality's $2.6M embezzlement and falsified FDA records, self-reports, and wins FDA PMA approval, while BSX terminates without quantitative MAE models.",
+            "effect": "Eliminates long-term standalone earnings destruction while leaving signing representations historically false.",
+            "source_refs": [
+              "bsx-10k-2020",
+              "channel-chancery-2019"
+            ]
+          },
+          {
+            "id": "enforce-specific-performance-at-chancery",
+            "actor": "Delaware Court of Chancery",
+            "clause_gate": "Specific Performance & MAE Bring-Down",
+            "move": "Holds BSX failed to prove a quantitative MAE as of termination and orders specific performance to complete the $275M purchase.",
+            "effect": "Triggers a $223M Q4 2019 BSX litigation charge and Feb. 2020 settlement.",
+            "source_refs": [
+              "bsx-10k-2020",
+              "channel-chancery-2019"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Buyer termination protection on falsified FDA filings",
+          "before_label": "Signing FDA Rep Text",
+          "after_label": "Under MAE Bring-Down",
+          "closed_label": "With LVC-1011@1 L2 Tiering",
+          "rows": [
+            {
+              "label": "Buyer walk-away right on proven FDA submission falsification",
+              "before_text": "Assumed enforceable under strict FDA QSR reps",
+              "after_text": "0% walk-away right absent Akorn quantitative MAE",
+              "closed_text": "Express 'in all material respects' data-integrity gate",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 0,
+              "closed_weight": 95
+            },
+            {
+              "label": "Target specific-performance enforcement leverage",
+              "before_text": "Gated on truth of regulatory reps at signing",
+              "after_text": "100% specific performance ordered ($223M BSX charge)",
+              "closed_text": "Balanced via explicit FDA-audit cure & rep tiering",
+              "polarity": "mover-gain",
+              "before_weight": 40,
+              "after_weight": 100,
+              "closed_weight": 55
+            }
+          ],
+          "footnote": "Verified from Channel Medsystems v. Boston Scientific (Del. Ch. Dec. 18, 2019) and BSX FY2019 Form 10-K Note J.",
+          "source_refs": [
+            "bsx-10k-2020",
+            "channel-chancery-2019"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2017-11-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2017-11-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2018-05-11"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-09-12"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2018-09-12"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2019-12-18"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2020-02-04"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-11-01"
+          },
+          "description": "Boston Scientific and Channel Medsystems executed the up-to-$275M Put-Call Merger Agreement collapsing regulatory representations into an MAE-only bring-down.",
+          "source_refs": [
+            "bsx-10k-2020",
+            "channel-chancery-2019"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-12-18"
+          },
+          "description": "Delaware Court of Chancery held falsified FDA representations did not establish a quantitative MAE and ordered specific performance against Boston Scientific ($223M Q4 charge).",
+          "source_refs": [
+            "bsx-10k-2020",
+            "channel-chancery-2019"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Strategic medical-device acquirer (Boston Scientific) relying on FDA quality-system and regulatory-submission representations in a $275M acquisition",
+      "moving_party": "Target corporation (Channel Medsystems) enforcing specific performance under an MAE-qualified representation bring-down after remediating insider FDA fraud",
+      "protection_summary": "Signing representations warranting full FDA cGMP/QSR compliance, truthful regulatory submissions, and absence of material violations.",
+      "protection_basis": "Nov. 1, 2017 Agreement and Plan of Merger.",
+      "holder_exposure": "Buyer cannot terminate even after confirmed felony falsification of FDA PMA submissions by target's VP of Quality unless buyer proves multi-year quantitative value destruction meeting Delaware's Akorn MAE bar.",
+      "mover_optionality": "Target that self-reports and remediates insider regulatory fraud prior to the Outside Date compels the buyer to close under the MAE bring-down shield.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Channel exercised its put-call closing right upon FDA PMA approval and sued for specific performance.",
+        "source_refs": [
+          "bsx-10k-2020",
+          "channel-chancery-2019"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Conditioned on target achieving FDA PMA approval before the Sept. 30, 2019 milestone cutoff without an un-remediated quantitative MAE.",
+        "source_refs": [
+          "bsx-10k-2020",
+          "channel-chancery-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Closing bring-down scraped standalone materiality qualifiers and subjected all non-fundamental regulatory reps to a single MAE threshold.",
+        "source_refs": [
+          "channel-chancery-2019"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Channel promptly disclosed the VP of Quality's fraud to both FDA and Boston Scientific upon discovery.",
+        "source_refs": [
+          "channel-chancery-2019"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Post-trial specific-performance judgment compelled closing/full-value settlement ($223M BSX Q4 2019 charge).",
+        "source_refs": [
+          "bsx-10k-2020",
+          "channel-chancery-2019"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Loss of buyer termination right despite indisputable signing-date falsification of FDA regulatory filings.",
+        "source_refs": [
+          "bsx-10k-2020",
+          "channel-chancery-2019"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Even though Channel's VP of Quality falsified FDA submissions as part of a $2.6 million embezzlement scheme and rendered multiple compliance representations flatly false, collapsing those representations into an MAE-qualified bring-down forced Boston Scientific to prove Akorn-level long-term value destruction and resulted in an order of specific performance to close."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "bsx-10k-2020",
+      "locator": "Boston Scientific FY2019 Form 10-K, Note J (Dec. 18, 2019 Specific-Performance Ruling)",
+      "text": "During the third quarter of 2019, Channel notified us that they were exercising their option to sell the remaining equity interests in Channel to us. We responded to the notification that we did not intend to purchase Channel since the previous agreement had been terminated. On December 18, 2019, the Chancery Court ruled that Boston Scientific was in breach of the agreement and granted Channel's request for specific performance to require the Company to complete the purchase. On January 10, 2020, we filed a Notice",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "exercising their option to sell the remaining equity interests in Channel to us",
+        "the Chancery Court ruled that Boston Scientific was in breach of the agreement",
+        "granted Channel's request for specific performance to require the Company to complete the purchase."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Boston Scientific's FY2019 Form 10-K Note J reporting the Chancery Court's specific-performance decree."
+    },
+    {
+      "source_ref": "channel-chancery-2019",
+      "locator": "Channel Medsystems v. Boston Scientific, C.A. No. 2018-0673-AGB, Post-Trial Holding Summary",
+      "text": "In its December 18, 2019 post-trial opinion, the Delaware Court of Chancery held that Boston Scientific Corporation was not entitled to terminate its Merger Agreement with Channel Medsystems, Inc.: although fraud by Channel's Vice President of Quality caused several signing-date representations to be inaccurate, Boston Scientific failed to prove that those inaccuracies reasonably would be expected to have a quantitative, durationally significant Material Adverse Effect on Channel.",
+      "treatment": "summary",
+      "caption": "Delaware Chancery holding that proven employee fraud rendering signing representations false still required proof of a quantitative MAE."
+    }
+  ],
+  "interpretation": {
+    "position": "Channel Medsystems demonstrates the buyer-side trap of public-style MAE bring-downs in regulated life-sciences M&A: unless data-integrity and FDA-submission truthfulness are elevated to 'in all material respects' bring-down tiers or standalone closing conditions, even criminal falsification of FDA PMA filings fails to excuse closing if remediated.",
+    "strongest_counterargument": "MAE bring-down risk allocation worked as designed: innocent target leadership self-reported immediately, passed an FDA remediation audit, and delivered unconditional FDA PMA approval six months early.",
+    "response": "Acquirers expecting qualitative brand-taint or post-market product-liability protection from strict FDA representations cannot rely on an MAE bring-down without carving criminal regulatory-filing falsification into a lower 'in all material respects' termination tier.",
+    "outcome": "upheld",
+    "source_refs": [
+      "bsx-10k-2020",
+      "channel-chancery-2019"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware Court of Chancery post-trial specific-performance judgment (Dec. 18, 2019) and SEC Form 10-K Note J (Feb. 25, 2020).",
+    "reviewed_sources": [
+      {
+        "id": "bsx-10k-2020",
+        "kind": "filing",
+        "title": "Boston Scientific Corporation FY2019 Form 10-K (Item 7 & Note J: Channel Medsystems Specific-Performance Ruling & $223M Charge)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000885725, Acc. No. 0000885725-20-000012",
+        "pin_cite": "Item 7 (p. 50) & Note J (p. 117)",
+        "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572520000012/a2019form10-k.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Feb. 25, 2020",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "channel-chancery-2019",
+        "kind": "staff-report",
+        "title": "Channel Medsystems, Inc. v. Boston Scientific Corp., C.A. No. 2018-0673-AGB, 2019 WL 6896462 (Del. Ch. Dec. 18, 2019) (Case Summary)",
+        "publisher": "Delaware Court of Chancery / Potter Anderson Case Archive",
+        "citation": "C.A. No. 2018-0673-AGB, 2019 WL 6896462 (Del. Ch. Dec. 18, 2019)",
+        "pin_cite": "Post-Trial Opinion Summary (Bouchard, C., Dec. 18, 2019)",
+        "url": "https://www.potteranderson.com/insights/cases/Channel-Medsystems-v-Boston-Scientific-Corp-12-18-2019",
+        "retrieved_date": "2026-12-29",
+        "version": "Decided Dec. 18, 2019",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the interaction between strict signing-date FDA representations and an MAE-scraped closing bring-down under Delaware law."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Feb. 4, 2020 post-judgment settlement agreement terminating Boston Scientific's Delaware Supreme Court appeal."
+    ],
+    "non_claims": [
+      "Channel's board and management had no complicity in the rogue VP's fraud and obtained unconditional FDA PMA approval prior to trial."
+    ]
+  },
+  "detection_prompt": "Check M&A closing bring-down conditions in medtech, pharma, aerospace, and bank deals to verify whether clinical-trial, FDA-submission, and data-integrity representations are swept into an MAE-only filter rather than an 'in all material respects' tier.",
+  "related_advisories": [
+    "LVE-2026-0011",
+    "LVE-2026-0018",
+    "LVE-2026-0046",
+    "LVE-2026-0171"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

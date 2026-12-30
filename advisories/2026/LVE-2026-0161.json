@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0161",
+  "revision": 1,
+  "pin": "LVE-2026-0161@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0161",
+  "json_url": "https://lve.litil.ai/LVE-2026-0161.json",
+  "legacy_aliases": [],
+  "title": "The Applied Digital / Yorkville 'Floor Price' Amortization Cliff & Mandatory Floor-Reduction Loop",
+  "historical_tag": "(Applied Digital / YA II PN, May 2024)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1052@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Applied Digital Corporation & YA II PN, Ltd. (Yorkville Advisors) $42,131,579 Convertible Promissory Note (Form 8-K EX-4.1, May 24, 2024) §§ (1)(c), (3)(a) & (17)(b), (p), (s) & Prepaid Advance Agreement (EX-10.1)",
+  "proposition": "Although Applied Digital's $42.13 million Pre-Paid Advance Convertible Promissory Note with Yorkville Advisors (YA II PN, Ltd.) advertises that its Variable Conversion Price (95% of the lowest daily VWAP over the prior 5 consecutive Trading Days) 'shall not be lower than the Floor Price' of $3.00 per share, daily VWAP dipping below that $3.00 Floor Price for just 3 out of 5 Trading Days triggers an automatic 'Amortization Event' forcing Applied Digital within 3 Trading Days to either pay $9.0 million per month in cash plus a 5% Payment Premium (until VWAP exceeds 125% of the Floor Price for 5 consecutive days) OR deliver an irrevocable 'Reduction Notice' slashing its own Floor Price to <=70% of the depressed market price so Yorkville can resume discounted VWAP conversions.",
+  "mechanics": [
+    "Issued at a 5% original-issue discount ($40.0M gross cash for $42,131,579 principal), Section (17)(p) prices conversions at the lower of $8.00 ('Fixed Price') or '95% of the lowest daily VWAP during the five (5) consecutive Trading Days immediately preceding the Conversion Date' ('Variable Price'), ostensibly floored at $3.00 per share under Section (17)(s).",
+    "Under Sections (1)(c) and (17)(b), however, the moment daily VWAP falls below the $3.00 Floor Price for 3 of 5 consecutive Trading Days (a 'Floor Price Event'), an 'Amortization Event' fires: beginning on the 3rd Trading Day thereafter and every month until repaid in full, the Company must pay $9,000,000 of principal PLUS a 5% Payment Premium ($9.45M/month in hard cash) unless daily VWAP rebounds above 125% of the Floor Price ($3.75+) for 5 consecutive Trading Days.",
+    "Section (1)(c)(A)(z) and Section (17)(s) then offer the liquidity-strapped issuer a single non-cash escape hatch: deliver an irrevocable 'Reduction Notice' cutting the Floor Price to an amount that 'shall not exceed 70% of the market price at the time of such Reduction Notice,' immediately unlocking sub-$3.00 discounted 95%-of-lowest-VWAP share conversions (which credit dollar-for-dollar against the next $9.0M monthly cash bill) until the newly lowered Floor Price is breached again."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "yorkville-sepa-floor-amortization-loop",
+        "mode": "contract",
+        "class_pin": "LVC-1052@1",
+        "scenario_title": "3-day sub-Floor-Price dip triggers $9.45M/month cash cliff or <=70%-of-market irrevocable Floor reduction",
+        "premise": "Issuer draws $40M cash ($42.13M Note at 5% OID) with a $3.00 headline Floor Price; share VWAP slips below $3.00 for 3 of 5 Trading Days.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "apld-ya-note-2024",
+          "apld-ya-8k-2024",
+          "vwav-ya-sepa-2026"
+        ],
+        "record_outcome": "Verified verbatim in Applied Digital May 24, 2024 Promissory Note §§ (1)(c) & (17)(b), (p), (s) and 2026 YA II PN SEPA filings.",
+        "steps": [
+          {
+            "id": "three-day-floor-price-breach",
+            "actor": "Market VWAP / Automatic Trigger",
+            "clause_gate": "Section (17)(b)(i) ('Floor Price Event')",
+            "move": "Daily VWAP closes below $3.00 for 3 Trading Days within 5 consecutive Trading Days while issuer lacks surplus cash.",
+            "effect": "Triggers an automatic Amortization Event requiring $9.0M principal + 5% Payment Premium ($9.45M cash) starting in 3 Trading Days and monthly thereafter.",
+            "source_refs": [
+              "apld-ya-note-2024",
+              "apld-ya-8k-2024"
+            ]
+          },
+          {
+            "id": "asymmetric-125pct-cure-or-70pct-cut",
+            "actor": "Liquidity-Constrained Issuer",
+            "clause_gate": "Section (1)(c)(A)(y)-(z) & Section (17)(s)",
+            "move": "Unable to fund $9.45M/month cash or achieve 5 days of VWAP >125% of Floor Price ($3.75), delivers an irrevocable Reduction Notice cutting Floor Price to <=70% of current market price.",
+            "effect": "Halts upcoming monthly cash bill only by permanently lowering the conversion floor by >=30%+ below current market.",
+            "source_refs": [
+              "apld-ya-note-2024"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 synchronizes indenture redemption notices and derivative Announcement Events, leaving SEPA sub-floor cash-amortization triggers untouched."
+              },
+              "how_stopped": "L2 prohibits sub-floor market VWAP dips from triggering accelerated cash Amortization Event repayments or irrevocable Floor Price Reduction Notices, suspending variable conversions until VWAP recovers above the Floor Price."
+            }
+          },
+          {
+            "id": "discounted-vwap-conversion-dump",
+            "actor": "SEPA Lender (YA II PN, Ltd.)",
+            "clause_gate": "Section (1)(c) Offset & Section (17)(p) ('Variable Price')",
+            "move": "Converts Note tranches at 95% of the lowest daily VWAP over the prior 5 Trading Days down to the newly slashed Floor Price.",
+            "effect": "Absorbs principal into steeply discounted shares while resale pressure risks breaching the lowered Floor Price and repeating the cycle.",
+            "source_refs": [
+              "apld-ya-note-2024",
+              "vwav-ya-sepa-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Effective Conversion Floor & Monthly Cash Burden Upon Sub-$3.00 Dip",
+          "before_label": "Headline $3.00 Floor Promise",
+          "after_label": "Post-Amortization Reduction Loop",
+          "closed_label": "Under L2 True Standstill Floor Rider",
+          "rows": [
+            {
+              "label": "Effective Equity Conversion Floor",
+              "before_text": "Hard $3.00 per share minimum",
+              "after_text": "Ratchets down to <=70% of crashed market price",
+              "closed_text": "Hard $3.00 floor preserved without cash penalty",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 100
+            },
+            {
+              "label": "Coercive Monthly Cash Drain Below Floor",
+              "before_text": "$0 expected prior to maturity",
+              "after_text": "$9.45M/month (principal + 5% premium) in 3 days",
+              "closed_text": "$0 sub-floor cash acceleration absent default",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 95,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "Verified against Applied Digital Corp. Form 8-K EX-4.1 (May 24, 2024) §§ (1)(c), (17)(b), (17)(p) & (17)(s).",
+          "source_refs": [
+            "apld-ya-note-2024",
+            "apld-ya-8k-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-05-24"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-05-24"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Issued May 24, 2024 under Pre-Paid Advance facility"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-05-24"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live SEC SEPA/Pre-Paid Advance discovery as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Standard YA II PN SEPA / Pre-Paid Advance template active across 2024-2026 filings"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-05-24"
+          },
+          "description": "Applied Digital executed its $42,131,579 Convertible Promissory Note and Pre-Paid Advance Agreement with YA II PN, Ltd. containing the Section (1)(c) Amortization Event and <=70%-of-market Floor Price Reduction Notice loop.",
+          "source_refs": [
+            "apld-ya-note-2024",
+            "apld-ya-8k-2024"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-01-23"
+          },
+          "description": "Same YA II PN, Ltd. Standby Equity Purchase Agreement / Pre-Paid Advance Amortization Event and Investor Notice offset architecture verified active across 2026 SEC Form 8-K filings (including VisionWave Holdings EX-10.2).",
+          "source_refs": [
+            "vwav-ya-sepa-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Cash-constrained public issuer (Applied Digital Corp.) and existing common stockholders relying on the headline $3.00 Floor Price",
+      "moving_party": "Structured PIPE / SEPA lender (YA II PN, Ltd., managed by Yorkville Advisors Global, LP)",
+      "protection_summary": "Headline $3.00 per share Floor Price barring Variable-Price VWAP conversions below $3.00.",
+      "protection_basis": "Convertible Promissory Note §§ (17)(p) ('Variable Price') & (17)(s) ('Floor Price').",
+      "holder_exposure": "Breaching the $3.00 Floor Price for 3 of 5 days triggers $9.45M/month cash amortization in 72 hours (curable by market recovery only at >125% of Floor Price), coercing the cash-strapped issuer to irrevocably slash its own Floor Price to <=70% of market so discounted 95%-of-lowest-5-day-VWAP equity dumps absorb the payment.",
+      "mover_optionality": "Collects either accelerated par-plus-5%-premium cash repayments within 3 Trading Days of a sub-floor dip or continuous 95%-of-lowest-VWAP shares below the original Floor Price after the issuer signs a Reduction Notice.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Amortization Event fires automatically upon 3-of-5-day sub-floor VWAP; Holder converts at 95% of 5-day low VWAP in its sole timing discretion.",
+        "source_refs": [
+          "apld-ya-note-2024"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Daily VWAP < $3.00 Floor Price for 3 of 5 consecutive Trading Days (or >99% Exchange Cap / 10-day Registration lapse).",
+        "source_refs": [
+          "apld-ya-note-2024",
+          "apld-ya-8k-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express Section (1)(c)(A)(z) cure requiring an irrevocable Reduction Notice setting the new Floor Price at '<= 70% of the market price.'",
+        "source_refs": [
+          "apld-ya-note-2024"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "First $9.45M cash payment falls due on the 3rd Trading Day after the Amortization Event Date without prior lender demand.",
+        "source_refs": [
+          "apld-ya-note-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Section (17)(s) stipulates that any Floor Price reduction via a Reduction Notice 'shall be irrevocable and shall not be subject to increase thereafter.'",
+        "source_refs": [
+          "apld-ya-note-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Either $9.45M/month accelerated liquidity drain (105% of principal) or ratcheting sub-floor equity dilution at 95% of 5-day lowest VWAP.",
+        "source_refs": [
+          "apld-ya-note-2024",
+          "apld-ya-8k-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Yorkville's convertible note promised a $3.00 Floor Price on variable VWAP conversions, yet trading below $3.00 for three days triggered a $9.45 million monthly cash bill within 72 hours that Applied Digital could stop without cash only by irrevocably cutting its own Floor Price to 70% of the crashed stock price."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "apld-ya-note-2024",
+      "locator": "Convertible Promissory Note (EX-4.1), Section (1)(c) ('Monthly Payments', pp. 1-2)",
+      "text": "The obligation of the Company to make monthly prepayments related to a Amortization Event shall cease (with respect to any payment that has not yet come due) if any time after the Amortization Event Date (A) in the event of a Floor Price Event, either (y) the daily VWAP is greater than 125% of the Floor Price then in effect for five (5) consecutive Trading Days, or (z) prior to the due date of a monthly payment, the Company has delivered a Reduction Notice and such reduced Floor Price shall not exceed 70% of the market price at the time of such Reduction Notice",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "daily VWAP is greater than 125% of the Floor Price then in effect for five (5) consecutive Trading Days",
+        "delivered a Reduction Notice and such reduced Floor Price shall not exceed 70% of the market price"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "To halt $9.45M/month cash Amortization Event bills without a >25% above-floor rally, the issuer must cut its Floor Price to <=70% of the depressed market price."
+    }
+  ],
+  "interpretation": {
+    "position": "A 'Floor Price' that converts a 3-day dip below the floor into immediate $9.45M/month cash-plus-premium amortization curable only by a 125% market rebound or an irrevocable cut of the Floor Price to <=70% of market functions as a liquidity-backed floor-waiver engine rather than a true dilution floor.",
+    "strongest_counterargument": "Without cash amortization when shares trade below the Floor Price, an unsecured 0%-coupon pre-paid advance lender cannot convert into equity at its contracted 5% VWAP discount and would be stranded in illiquid paper.",
+    "response": "Standard convertible debt compensates sub-conversion trading through a regular cash coupon to stated maturity, not 72-hour accelerated principal amortization at 105% paired with mandatory >=30% further Floor Price cuts.",
+    "outcome": "untested",
+    "source_refs": [
+      "apld-ya-note-2024",
+      "vwav-ya-sepa-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "New York Convertible Promissory Note & Pre-Paid Advance Agreement (May 24, 2024; template verified through Jan. 2026).",
+    "reviewed_sources": [
+      {
+        "id": "apld-ya-note-2024",
+        "kind": "agreement",
+        "title": "Applied Digital Corporation Form 8-K Exhibit 4.1 ($42,131,579 Convertible Promissory Note to YA II PN, Ltd., May 24, 2024)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001144879, Acc. No. 0001144879-24-000140, EX-4.1",
+        "pin_cite": "§§ (1)(c) ('Monthly Payments'), (3)(a)-(b) & (17)(b), (p), (s)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487924000140/apld-promissorynotemay2024.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Executed May 24, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "apld-ya-8k-2024",
+        "kind": "filing",
+        "title": "Applied Digital Corporation Form 8-K Reporting Pre-Paid Advance Agreement & $42.13M Promissory Note with YA II PN, Ltd.",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001144879, Acc. No. 0001144879-24-000140",
+        "pin_cite": "Item 1.01 & Item 2.03",
+        "url": "https://www.sec.gov/Archives/edgar/data/1144879/000114487924000140/apld-20240524.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed May 24, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "vwav-ya-sepa-2026",
+        "kind": "agreement",
+        "title": "VisionWave Holdings, Inc. Form 8-K Exhibit 10.2 (Standby Equity Purchase Agreement with YA II PN, Ltd., Jan. 23, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002038439, Acc. No. 0001731122-26-000106, EX-10.2",
+        "pin_cite": "§§ 2.01-3.04 ('Amortization Event' & 'Investor Notice' Note-offset mechanics)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2038439/000173112226000106/e7238_ex10-2.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Jan. 23, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the contractual interaction among Sections (1)(c), (17)(b), (17)(p), and (17)(s) of the executed May 24, 2024 Promissory Note."
+    ],
+    "documents_not_reviewed": [
+      "Subsequent private conversion notices or Reduction Notices delivered between Applied Digital and YA II PN, Ltd."
+    ],
+    "non_claims": [
+      "Makes no claim of unlawful conduct; the Amortization Event and Reduction Notice mechanics are expressly disclosed in the Form 8-K and Note."
+    ]
+  },
+  "detection_prompt": "Whenever a SEPA or Pre-Paid Advance Convertible Note advertises a 'Floor Price' on variable VWAP conversions, check whether VWAP dipping below that Floor Price triggers a 'Trigger Event' or 'Amortization Event' requiring immediate monthly cash-plus-premium repayments unless the issuer delivers an irrevocable Floor Price 'Reduction Notice.'",
+  "related_advisories": [
+    "LVE-2026-0129"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

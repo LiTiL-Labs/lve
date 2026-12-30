@@ -1,0 +1,318 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0155",
+  "revision": 1,
+  "pin": "LVE-2026-0155@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0155",
+  "json_url": "https://lve.litil.ai/LVE-2026-0155.json",
+  "legacy_aliases": [],
+  "title": "The VICI / MGM $8.5B UPREIT Debt-Maintenance Floor, Section 754 Lockout & Tax-on-Tax Gross-Up Indemnity",
+  "historical_tag": "(VICI Properties / MGM Tax Protection Agreement, 2022 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1051@1",
+    "LVC-1037@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Public Law & Preemption",
+    "Credit & Indentures"
+  ],
+  "governing_law": "Delaware / Federal (IRC §§ 704(c), 752 & 754)",
+  "affected_instrument": "VICI Properties Inc. / VICI Properties OP LLC / MGM Resorts International Tax Protection Agreement §§ 2(a), 2(b), 2(c), 2(d), 2(e) & 3(a) (Form 8-K EX-10.3, dated Apr. 29, 2022; active as EX-10.28 in VICI FY2025 Form 10-K Items 1 & 1A, filed Feb. 25, 2026)",
+  "proposition": "Under VICI Properties' 15-year UPREIT Tax Protection Agreement with MGM Resorts International (active through 2037 and reinforced by a separate MGM Grand/Mandalay Bay JV indemnity through mid-2029), public REIT VICI OP is forbidden from selling any Protected Property outside a zero-gain § 1031 exchange, forbidden from making an IRC § 754 basis-step-up election, and required to keep approximately $8.5 billion of nonrecourse debt continuously on its balance sheet allocable to MGM under Treas. Reg. § 1.752-3(a), or else pay MGM an uncapped tax-on-tax grossed-up cash indemnity dividing MGM's Effective Tax Rate tax bill by `(100% minus Effective Tax Rate)`.",
+  "mechanics": [
+    "In an UPREIT acquisition, contributing property owners (Protected Parties) defer billions in built-in real-estate capital gains and negative tax capital accounts by receiving Operating Partnership (OP) units instead of cash, relying on an allocation of partnership nonrecourse liabilities under IRC § 752 to avoid immediate deemed-distribution gain under IRC § 731.",
+    "Sections 2(a)-(e) of the VICI / MGM Tax Protection Agreement (EX-10.3, Apr. 29, 2022; FY2025 Form 10-K Item 1 p. 9 & Item 1A p. 24) lock VICI OP for 15 years across five cumulative levers: (1) no taxable sale or disposition of any Protected Property (§ 2(a)); (2) no cash-out merger or fundamental transaction forcing gain recognition (§ 2(b)); (3) mandatory maintenance of ~$8.5 billion of Nonrecourse Indebtedness allocable to MGM under the Agreed Tier 3 Methodology of Treas. Reg. § 1.752-3(a) (§ 2(c)); (4) an express ban on making an IRC § 754 election across any Tax Partnership holding Protected Property (§ 2(d)); and (5) mandatory use of the 'traditional method' without curative allocations under Treas. Reg. § 1.704-3(b), shifting depreciation ceilings onto public REIT stockholders (§ 2(e)).",
+    "If VICI's public board ever sells an underperforming protected casino for cash, accepts an all-cash buyout of the REIT without a tax-partnership roll option, or deleverages VICI OP below the ~$8.5 billion minimum nonrecourse debt floor, Section 3(a)(i)-(vi) compels VICI OP to pay MGM `(Recognized Built-In Gain × Effective Tax Rate) / (100% minus Effective Tax Rate)`, a full tax-on-tax gross-up multiplier (~1.35x-1.43x the underlying tax bill at corporate/combined rates) paid entirely out of public REIT equity."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "vici-upreit-debt-floor-grossup",
+        "mode": "contract",
+        "class_pin": "LVC-1051@1",
+        "scenario_title": "Public REIT deleveraging or cash property sale blocked by $8.5B debt floor and grossed-up tax penalty",
+        "premise": "During the 15-year Protected Period, public REIT seeks to sell a Protected Property for cash (where no § 1031 replacement exists) or use equity proceeds to pay down nonrecourse debt below ~$8.5B.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "vici-tpa-2022",
+          "vici-10k-2026"
+        ],
+        "record_outcome": "Active 15-year covenant verified verbatim in EX-10.3 (Apr. 29, 2022) and VICI FY2025 Form 10-K pp. 9, 24 (Feb. 25, 2026).",
+        "steps": [
+          {
+            "id": "reit-deleveraging-or-sale",
+            "actor": "Public REIT Board (VICI)",
+            "clause_gate": "TPA §§ 2(a)(i) & 2(c)(i)",
+            "move": "Proposes paying down OP nonrecourse debt below the ~$8.5B Adjusted Minimum Debt Amount or selling a Protected Property for cash.",
+            "effect": "Reduction in MGM's Treas. Reg. § 1.752-3(a) debt share triggers a deemed § 752 cash distribution and Built-In Gain recognition.",
+            "source_refs": [
+              "vici-tpa-2022",
+              "vici-10k-2026"
+            ]
+          },
+          {
+            "id": "grossup-indemnity-trigger",
+            "actor": "Protected Party (MGM)",
+            "clause_gate": "TPA § 3(a)(i), (iii) Gross-Up Divisor",
+            "move": "Demands cash indemnification equal to `(Recognized Gain × Effective Tax Rate) / (100% minus Effective Tax Rate)`.",
+            "effect": "Tax-on-tax divisor multiplies the REIT's cash liability to ~1.35x-1.43x MGM's underlying tax bill with no aggregate dollar cap.",
+            "source_refs": [
+              "vici-tpa-2022"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "Capping the gross-up dollar ceiling alone still forces the REIT to pay up to the cap merely to deleverage its own balance sheet below $8.5B."
+              },
+              "how_stopped": "L2 allows the Operating Partnership to satisfy Section 2(c) debt maintenance by offering Protected Parties qualifying § 752 guarantee or deficit-restoration opportunities rather than freezing total REIT debt."
+            }
+          },
+          {
+            "id": "strategic-lock-in",
+            "actor": "Public REIT Board",
+            "clause_gate": "15-Year Protected Period & § 2(d)-(e)",
+            "move": "Foregoes cash disposition or debt paydown through 2037 while operating without a § 754 step-up under the § 704(c) traditional method.",
+            "effect": "Public REIT capital structure and asset-rotation options remain locked for 15 years.",
+            "source_refs": [
+              "vici-tpa-2022",
+              "vici-10k-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "REIT capital-structure flexibility & public stockholder indemnity exposure",
+          "before_label": "Unencumbered REIT / Guarantee Offer",
+          "after_label": "Under VICI / MGM TPA §§ 2-3",
+          "closed_label": "Under L2 Cap + Guarantee-Offer Rider",
+          "rows": [
+            {
+              "label": "Freedom to deleverage below $8.5B or rotate assets",
+              "before_text": "Full board capital-allocation discretion",
+              "after_text": "Locked for 15 yrs by uncapped tax-on-tax gross-up",
+              "closed_text": "Deleveraging permitted via § 752 guarantee offer + cap",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 25,
+              "closed_weight": 85
+            },
+            {
+              "label": "OP contributor tax-deferral & leverage veto",
+              "before_text": "Bears own § 704(c)/752 deferral management",
+              "after_text": "15-yr $8.5B debt floor + `1/(1-t)` gross-up",
+              "closed_text": "Capped indemnity + optional guarantee election",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 90,
+              "closed_weight": 45
+            }
+          ],
+          "footnote": "Source: VICI Properties Form 8-K EX-10.3 (Apr. 29, 2022) and FY2025 Form 10-K Items 1 & 1A (Feb. 25, 2026).",
+          "source_refs": [
+            "vici-tpa-2022",
+            "vici-10k-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2022-04-29"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-04-29"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Ongoing 15-year balance-sheet leverage lock and disposition bar through April 2037"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2022-04-29"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live S&P 500 REIT balance-sheet covenant"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active through 2037 per VICI FY2025 Form 10-K filed Feb. 25, 2026"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-04-29"
+          },
+          "description": "VICI Properties Inc., VICI Properties OP LLC, and MGM Resorts International executed the 15-year Tax Protection Agreement upon closing the $17.2B MGP acquisition (Form 8-K EX-10.3).",
+          "source_refs": [
+            "vici-tpa-2022"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-25"
+          },
+          "description": "VICI FY2025 Form 10-K reaffirmed the 15-year ~$8.5B nonrecourse debt-maintenance obligation and grossed-up tax indemnification across Items 1, 1A, and EX-10.28.",
+          "source_refs": [
+            "vici-10k-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public REIT common stockholders and unsecured creditors seeking portfolio pruning, equity-funded deleveraging, or an all-cash M&A sale",
+      "moving_party": "Protected OP-unit contributor (MGM Resorts International and Protected Party subsidiaries)",
+      "protection_summary": "Public REIT board authority to manage leverage, sell underperforming real estate, and maximize enterprise value in M&A.",
+      "protection_basis": "Maryland REIT charter / Delaware LLC operating authority of VICI Properties Inc. as parent of VICI OP.",
+      "holder_exposure": "Deleveraging below ~$8.5B of allocable nonrecourse debt or selling a Protected Property for cash triggers a massive `(Tax Rate) / (1 minus Tax Rate)` grossed-up cash payout from VICI OP to MGM, while § 2(d)-(e) blocks § 754 step-ups and locks in § 704(c) ceiling-rule distortions against public REIT shareholders for 15 years.",
+      "mover_optionality": "MGM enjoys 15 years of tax-free deferral on multi-billion-dollar built-in gains and negative tax basis backed by an enforceable ~$8.5B REIT debt floor and full tax-on-tax gross-up protection.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Enforceable by Protected Party Representative (MGM) against VICI OP upon any Prohibited Transfer, Fundamental Transaction breach, or <$8.5B debt drop.",
+        "source_refs": [
+          "vici-tpa-2022",
+          "vici-10k-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Fires automatically upon any non-exempt disposition, cash-only REIT sale, § 754 election, or reduction of allocable nonrecourse debt below the Adjusted Minimum Debt Amount during the 15-year Protected Period.",
+        "source_refs": [
+          "vici-tpa-2022"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "EX-10.3 §§ 2(a)-(f) and 3(a)(i)-(vi) explicitly set the 15-year bars, minimum nonrecourse debt mandate, and `100% minus Effective Tax Rate` gross-up divisor.",
+        "source_refs": [
+          "vici-tpa-2022",
+          "vici-10k-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Filed in full as Form 8-K Exhibit 10.3 (Apr. 29, 2022) and summarized annually in VICI's Form 10-K Items 1 & 1A.",
+        "source_refs": [
+          "vici-tpa-2022",
+          "vici-10k-2026"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Section 3(b) makes the grossed-up tax indemnification payment the exclusive, yet economically prohibitive, cash remedy for breach.",
+        "source_refs": [
+          "vici-tpa-2022"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "15-year encumbrance on REIT capital-structure deleveraging (~$8.5B debt floor), asset dispositions, § 754 tax elections, and all-cash M&A exits.",
+        "source_refs": [
+          "vici-tpa-2022",
+          "vici-10k-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "VICI's 15-year UPREIT Tax Protection Agreement bars selling any legacy MGP casino for cash, bans Section 754 basis elections, and forces VICI to keep roughly $8.5 billion of nonrecourse debt on its balance sheet through 2037 or pay MGM a full tax-on-tax grossed-up indemnity."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "vici-tpa-2022",
+      "locator": "VICI / MGM Tax Protection Agreement §§ 2(c)(i) & 3(a)(iii) (Form 8-K EX-10.3)",
+      "text": "During the Protected Period, with respect to the Protected Properties then held by the Company, the Company shall maintain, directly or indirectly, an amount (not less than the Adjusted Minimum Debt Amount) of Nonrecourse Indebtedness to which the Protected Properties are subject for purposes of Treasury Regulations Section 1.752-3(a) ... In the event of a Breach of Section 2(c) ... the Company shall pay to each Protected Party an amount equal to (A) the product of the amount of income or gain recognized ... multiplied by (y) the Effective Tax Rate, divided by (B) one hundred percent minus the Effective Tax Rate.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "maintain, directly or indirectly, an amount (not less than the Adjusted Minimum Debt Amount) of Nonrecourse Indebtedness",
+        "multiplied by (y) the Effective Tax Rate",
+        "divided by (B) one hundred percent minus the Effective Tax Rate"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "EX-10.3 Sections 2(c)(i) and 3(a)(iii) locking in ~$8.5B of allocable nonrecourse debt for 15 years backed by a `(100% minus Effective Tax Rate)` tax-on-tax gross-up indemnity."
+    }
+  ],
+  "interpretation": {
+    "position": "Binding a public REIT to maintain ~$8.5 billion of nonrecourse debt and refrain from cash asset sales for 15 years under a `(1 minus Tax Rate)` gross-up penalty subordinates public-company capital-allocation flexibility to a single OP contributor's tax basis.",
+    "strongest_counterargument": "Without the 15-year Tax Protection Agreement, MGM would have suffered billions in immediate taxable gain in 2022 and refused to sell MGP's trophy Las Vegas real estate to VICI at an accretive cap rate.",
+    "response": "Market-protective UPREIT agreements can cap aggregate dollar indemnities, satisfy § 752 debt allocations by merely offering the contributor a vertical-slice guarantee or deficit-restoration election (allowing the REIT to deleverage freely if the contributor declines), and burn off ratably over 7-10 years.",
+    "outcome": "untested",
+    "source_refs": [
+      "vici-tpa-2022",
+      "vici-10k-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "Delaware OP / Maryland UPREIT tax-protection contract stack under IRC §§ 704(c), 731, 752 & 754 (2022-2026 SEC filings).",
+    "reviewed_sources": [
+      {
+        "id": "vici-tpa-2022",
+        "kind": "agreement",
+        "title": "VICI Properties Inc. Form 8-K Exhibit 10.3 (Tax Protection Agreement among VICI Properties OP LLC, VICI Properties Inc., and MGM Protected Parties)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001705696, Acc. No. 0001193125-22-134159, EX-10.3",
+        "pin_cite": "§§ 2(a)-(f) (Protected Period Prohibited Activity & Minimum Nonrecourse Debt) & § 3(a) (Gross-Up Formula)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1705696/000119312522134159/d291163dex103.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Dated Apr. 29, 2022",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "vici-10k-2026",
+        "kind": "filing",
+        "title": "VICI Properties Inc. FY2025 Form 10-K",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001705696, Acc. No. 0001705696-26-000034",
+        "pin_cite": "Item 1 (p. 9), Item 1A (p. 24: ~$8.5B Nonrecourse Indebtedness Floor) & Item 15 EX-10.28",
+        "url": "https://www.sec.gov/Archives/edgar/data/1705696/000170569626000034/vici-20251231.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Feb. 25, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the corporate-finance constraint imposed on public REIT shareholders by the 15-year ~$8.5B debt-maintenance covenant and `1 / (1 minus Tax Rate)` gross-up divider."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Protected Property Built-In Gain schedules and Agreed Tier 3 Methodology allocation workpapers omitted from EX-10.3."
+    ],
+    "non_claims": [
+      "Section 2(b) permits Fundamental Transactions that offer Protected Parties a tax-deferred roll option into a Successor Tax Partnership, and Built-In Gain declines over time per agreement schedules."
+    ]
+  },
+  "detection_prompt": "Inspect REIT Form 10-K exhibit indexes and Form 8-K acquisition exhibits for UPREIT Tax Protection Agreements containing (1) hard dollar nonrecourse debt-maintenance mandates (rather than mere guarantee-opportunity offers), (2) >10-year Protected Periods without ratable annual burn-off, (3) IRC § 754 election bans and § 704(c) traditional-method locks, and (4) uncapped `(1 minus Effective Tax Rate)` tax-on-tax gross-up dividers.",
+  "related_advisories": [
+    "LVE-2026-0132",
+    "LVE-2026-0133",
+    "LVE-2026-0080"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

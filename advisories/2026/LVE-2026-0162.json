@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0162",
+  "revision": 1,
+  "pin": "LVE-2026-0162@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0162",
+  "json_url": "https://lve.litil.ai/LVE-2026-0162.json",
+  "legacy_aliases": [],
+  "title": "The Plus Therapeutics 4.99% Snapshot Blocker Cycling, 20% VWAP Floor Reset & 3x Zero-Cash Warrant Multiplier",
+  "historical_tag": "(Plus Therapeutics, Mar. 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1053@1",
+    "LVC-1052@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Corporate Governance"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Plus Therapeutics, Inc. Form of Series B Common Warrant (Form 8-K EX-4.3, Mar. 4, 2025), Series A Common Warrant (EX-4.2) & Prefunded Warrant (EX-4.1), §§ 1.10, 1.19, 2.3 ('Alternative Cashless Exercise'), 2.5 ('Holder's Exercise Limitations' 4.99% Blocker) & 3.2 ('Reset')",
+  "proposition": "In Plus Therapeutics' March 2025 PIPE financing (28.04M units at $0.66 stapling Prefunded Warrants, Series A Warrants, and Series B Warrants), once Stockholder Approval drops the Floor Price from 50% down to 20% of Minimum Price, a 10-Trading-Day lowest-single-day-VWAP reset inversely multiplies the underlying warrant share count while Series B Section 2.3 ('Alternative Cashless Exercise') lets holders convert for $0.00 cash into 3.0 TIMES the already-reset share count (auto-exercising at 3.0x on expiration), and Section 2.5's 4.99% Beneficial Ownership Limitation tests ownership solely at each single exercise snapshot ('excluding' all remaining unexercised warrants and making the Holder's submission conclusive without issuer verification), allowing a PIPE fund to cycle >40%-100%+ of total float intraday while dodging both Section 13(d) Schedule 13D filings and Section 16(b) 10%-insider short-swing profit disgorgement.",
+  "mechanics": [
+    "Following Stockholder Approval under Nasdaq Rule 5635(d), Section 1.19 and Section 3.2 reset the Warrant Exercise Price on the 11th Trading Day to the lowest single Trading Day VWAP during the 10-day Reset Period (down to a 20% Floor Price) while proportionally multiplying the number of underlying Warrant Shares so aggregate exercise value stays constant.",
+    "Section 2.3 of the Series B Common Warrant (EX-4.3) then grants an 'alternative cashless exercise' under which the Holder pays zero cash to the Company and receives 'the product of (i) the aggregate number of Warrant Shares that would be issuable upon exercise of this Warrant ... if such exercise were by means of a cash exercise, multiplied by (ii) 3.0' (tacking Securities Act Section 3(a)(9) free-resale holding periods!).",
+    "To liquidate tens of millions of reset and 3.0x zero-cash shares without crossing 5% Schedule 13D disclosure or 10% Section 16(b) short-swing disgorgement liability, Section 2.5 caps any single Notice of Exercise at 4.99% 'immediately after giving effect to the issuance,' expressly excludes all remaining unexercised Prefunded, Series A, and Series B Warrants from the Section 13(d) numerator, and vests exercisability 'in the sole discretion of the Holder,' enabling rapid exercise-and-sell loops as the outstanding share denominator expands."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "pipe-warrant-blocker-cycling-3x",
+        "mode": "contract",
+        "class_pin": "LVC-1053@1",
+        "scenario_title": "10-day lowest-VWAP reset + 3.0x zero-cash Series B multiplier cycled serially beneath 4.99% snapshot blocker",
+        "premise": "PIPE investor holds Prefunded + Series A + Series B Warrants across 28.04M units; Stockholder Approval unlocks 20% Floor Price reset and 3.0x zero-cash exercise.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "pstv-seriesb-warrant-2025",
+          "pstv-8k-2025"
+        ],
+        "record_outcome": "Verified verbatim in Plus Therapeutics Mar. 4, 2025 Form 8-K and EX-4.3 §§ 1.19, 2.3, 2.5 & 3.2.",
+        "steps": [
+          {
+            "id": "post-approval-lowest-vwap-reset",
+            "actor": "Warrant Reset Formula",
+            "clause_gate": "Sections 1.19 & 3.2 ('Reset Price' / 20% Floor)",
+            "move": "During the 10-Trading-Day Reset Period after Stockholder Approval, a single low-VWAP session resets the Exercise Price down toward the 20% Floor Price and inversely multiplies underlying Warrant Shares.",
+            "effect": "Expands baseline underlying share entitlement up to 5x before any cashless multiplier applies.",
+            "source_refs": [
+              "pstv-seriesb-warrant-2025",
+              "pstv-8k-2025"
+            ]
+          },
+          {
+            "id": "alternative-cashless-3x-zero-cash",
+            "actor": "PIPE Warrant Holder",
+            "clause_gate": "Section 2.3 ('Alternative Cashless Exercise')",
+            "move": "Elects alternative cashless exercise on <=4.99% slices for $0.00 cash payment, receiving 3.0x the post-reset Warrant Shares via DWAC with tacked Section 3(a)(9) free-resale status.",
+            "effect": "Triples the post-reset share issuance while contributing zero cash to the issuer treasury.",
+            "source_refs": [
+              "pstv-seriesb-warrant-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses affiliate-note CDS defaults and dynamic TRS margin resets without restricting 4.99% warrant cycling or 3.0x zero-cash multipliers."
+              },
+              "how_stopped": "L2 eliminates >1.0x zero-cash alternative cashless multipliers and aggregates all Warrant Shares issued over any rolling 60-day window (without deducting intervening resales) against the 4.99% Beneficial Ownership Limitation."
+            }
+          },
+          {
+            "id": "serial-intraday-499-cycling",
+            "actor": "PIPE Warrant Holder",
+            "clause_gate": "Section 2.5 (4.99% Snapshot Blocker)",
+            "move": "Sells each 4.99% DWAC tranche into the market and immediately submits the next Holder-conclusive Notice of Exercise against the enlarged share denominator.",
+            "effect": "Cycles >40%-100%+ of total float while maintaining <=4.99% snapshot ownership, avoiding Schedule 13D disclosure and Section 16(b) profit disgorgement.",
+            "source_refs": [
+              "pstv-seriesb-warrant-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Dilutive Float Cycled vs. Disclosed Insider Ownership",
+          "before_label": "Direct Cash Block Equity (>10%)",
+          "after_label": "4.99%-Blocked 3.0x Zero-Cash Cycling",
+          "closed_label": "Under L2-L3 60-Day Aggregation & 1.0x Cap",
+          "rows": [
+            {
+              "label": "Section 13(d) / 16(b) Public Disclosure & Disgorgement",
+              "before_text": "13D at 5%; 16(b) short-swing disgorgement at 10%",
+              "after_text": "0 filings & $0 disgorgement (<=4.99% at every instant)",
+              "closed_text": "60-day exercises aggregated; prime-broker audit",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 95
+            },
+            {
+              "label": "Series B Share Multiplier for $0.00 Exercise Cash",
+              "before_text": "Net intrinsic cashless shares (<1.0x)",
+              "after_text": "3.0x post-reset shares (up to 15x initial count)",
+              "closed_text": "Capped at <=1.0x intrinsic; 100% Minimum Price floor",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Verified against Plus Therapeutics, Inc. Form 8-K EX-4.3 (Mar. 4, 2025) §§ 1.19, 2.3 & 2.5.",
+          "source_refs": [
+            "pstv-seriesb-warrant-2025",
+            "pstv-8k-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-03-04"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-03-04"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Prefunded Warrants exercisable immediately; Series A/B reset & 3.0x zero-cash upon Stockholder Approval"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-03-04"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live SEC PIPE warrant discovery as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active 2024-2026 micro/small-cap PIPE warrant structure"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-04"
+          },
+          "description": "Plus Therapeutics filed Form 8-K issuing 28.04M PIPE units with Prefunded, Series A, and Series B Warrants combining the 20% lowest-VWAP reset, 3.0x zero-cash Series B exercise, and 4.99% snapshot blocker.",
+          "source_refs": [
+            "pstv-seriesb-warrant-2025",
+            "pstv-8k-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Existing public common stockholders and market participants relying on Section 13(d)/16(b) insider transparency",
+      "moving_party": "PIPE warrant fund holding stapled Prefunded, Series A (full-ratchet/reset), and Series B (3.0x zero-cash) Warrants",
+      "protection_summary": "Exchange Act §§ 13(d) (5% disclosure) & 16(b) (10% insider short-swing profit disgorgement) plus initial $1.98 Series B exercise price.",
+      "protection_basis": "15 U.S.C. §§ 78m(d), 78p(b); Series B Common Warrant §§ 1.19, 2.3 & 2.5.",
+      "holder_exposure": "During the 10-day post-approval Reset Period, a single low-VWAP day slashes the exercise price down to 20% of Minimum Price (5x share expansion) before Series B Section 2.3 triples those shares again (15x cumulative!) for $0.00 cash, all dumped serially in <=4.99% intraday slices with zero 13D filings or 16(b) profit recovery.",
+      "mover_optionality": "Cycles >40%-100%+ of the issuer's equity float for zero incremental cash on Series B while remaining legally capped at <=4.99% beneficial ownership at every snapshot under Section 2.5.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Section 2.5 places exercisability 'in the sole discretion of the Holder' and deems each Notice of Exercise conclusive.",
+        "source_refs": [
+          "pstv-seriesb-warrant-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Prefunded Warrants cycle immediately at $0.001; Series A/B 20%-floor VWAP reset and 3.0x zero-cash multiplier unlock upon Stockholder Approval.",
+        "source_refs": [
+          "pstv-seriesb-warrant-2025",
+          "pstv-8k-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express Section 2.3 3.0x zero-cash formula paired with Section 2.5 snapshot exclusion of all unexercised blocked warrants.",
+        "source_refs": [
+          "pstv-seriesb-warrant-2025"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Stays permanently below the 5.0% Schedule 13D and 10.0% Form 3/4 thresholds across every intraday exercise-and-sale cycle.",
+        "source_refs": [
+          "pstv-seriesb-warrant-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "DWAC shares tack Section 3(a)(9) holding periods for immediate public resale and irreversibly expand the common share denominator.",
+        "source_refs": [
+          "pstv-seriesb-warrant-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Compound 5x reset x 3.0x zero-cash share multiplication (up to 15x Series B share expansion for $0 cash) with zero 13D/16(b) accountability.",
+        "source_refs": [
+          "pstv-seriesb-warrant-2025",
+          "pstv-8k-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Plus Therapeutics' Series B PIPE warrant let holders pay zero cash for three times an already down-round-reset share count while using a Holder-conclusive 4.99% snapshot blocker to dump tens of millions of shares serially without ever filing a Schedule 13D or triggering Section 16(b) short-swing disgorgement."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "pstv-seriesb-warrant-2025",
+      "locator": "Form of Series B Common Warrant (EX-4.3), Section 2.3 ('Alternative Cashless Exercise', p. 4)",
+      "text": "In such event, the aggregate number of Warrant Shares issuable in such alternative cashless exercise pursuant to any given Notice of Exercise electing to effect an alternative cashless exercise shall equal the product of (i) the aggregate number of Warrant Shares that would be issuable upon exercise of this Warrant in accordance with the terms of this Warrant if such exercise were by means of a cash exercise, multiplied by (ii) 3.0. Notwithstanding anything herein to the contrary, on the Termination Date, this Warrant shall be automatically exercised via an alternative cashless exercise pursuant to this Section 2.3.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "aggregate number of Warrant Shares issuable in such alternative cashless exercise",
+        "if such exercise were by means of a cash exercise, multiplied by (ii) 3.0"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 2.3 grants zero-cash issuance of 3.0x the post-reset cash-exercise Warrant Share count."
+    },
+    {
+      "source_ref": "pstv-seriesb-warrant-2025",
+      "locator": "Form of Series B Common Warrant (EX-4.3), Section 2.5 ('Holder's Exercise Limitations', p. 6)",
+      "text": "For purposes of the foregoing sentence, the number of shares of Common Stock beneficially owned by the Holder and its Affiliates and Attribution Parties shall include the number of shares of Common Stock issuable upon exercise of this Warrant with respect to which such determination is being made, but shall exclude the number of shares of Common Stock which would be issuable upon (i) exercise of the remaining, unexercised portion of this Warrant beneficially owned by the Holder or any of its Affiliates or Attribution Parties",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "include the number of shares of Common Stock issuable upon exercise of this Warrant with respect to which such determination is being made",
+        "shall exclude the number of shares of Common Stock which would be issuable upon (i) exercise of the remaining, unexercised portion of this Warrant"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 2.5 tests the 4.99% cap on each isolated slice while excluding all remaining unexercised warrants from beneficial ownership."
+    }
+  ],
+  "interpretation": {
+    "position": "Under Second Circuit blocker precedent (Levy v. Southbrook, 263 F.3d 10), an enforceable 4.99% exercise cap immunizes a PIPE holder from 10% Section 16(b) insider status and 5% Schedule 13D reporting at every instant even while the holder serially exercises and dumps 3.0x zero-cash reset warrants exceeding 40%-100% of float.",
+    "strongest_counterargument": "If a warrant holder exercises in rapid back-to-back tranches without honoring a 61-day notice period to lift the blocker, plaintiffs argue the blocker is illusory or sham window-dressing.",
+    "response": "So long as the holder sells each <=4.99% DWAC batch into the open market before submitting the next Notice of Exercise, actual beneficial ownership never crosses 4.99% at any single moment, defeating both Section 13(d) and Section 16(b) absent a rolling cumulative exercise cap.",
+    "outcome": "untested",
+    "source_refs": [
+      "pstv-seriesb-warrant-2025",
+      "pstv-8k-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "New York Common Stock Purchase Warrant (Form 8-K filed March 4, 2025) & Exchange Act §§ 13(d), 16(b).",
+    "reviewed_sources": [
+      {
+        "id": "pstv-seriesb-warrant-2025",
+        "kind": "agreement",
+        "title": "Plus Therapeutics, Inc. Form 8-K Exhibit 4.3 (Form of Series B Common Warrant, Mar. 4, 2025)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001095981, Acc. No. 0001193125-25-045305, EX-4.3",
+        "pin_cite": "§§ 1.16-1.19 ('Reset Price'), 2.3 ('Alternative Cashless Exercise' 3.0x) & 2.5 ('Holder's Exercise Limitations' 4.99%)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1095981/000119312525045305/d875007dex43.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Mar. 4, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "pstv-8k-2025",
+        "kind": "filing",
+        "title": "Plus Therapeutics, Inc. Form 8-K ($18.2M Private Placement & Exchange of Prefunded, Series A & Series B Warrants)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001095981, Acc. No. 0001193125-25-045305",
+        "pin_cite": "Item 1.01 (28,042,140 Private Placement & Exchange Units)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1095981/000119312525045305/d875007d8k.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Mar. 4, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Analyzes the Form of Series B Common Warrant (EX-4.3) and Form 8-K unit structure upon satisfaction of the Stockholder Approval condition."
+    ],
+    "documents_not_reviewed": [
+      "Individual purchaser Notice of Exercise logs and DTC DWAC delivery timestamps following March 4, 2025."
+    ],
+    "non_claims": [
+      "Makes no claim that a binding 4.99% warrant blocker violates Section 13(d) or Section 16(b) under prevailing Second Circuit precedent (e.g., Levy v. Southbrook Int'l Invs., Ltd., 263 F.3d 10 (2d Cir. 2001))."
+    ]
+  },
+  "detection_prompt": "In PIPE and registered-direct Warrant exhibits (EX-4.1/4.2/4.3), check for the three-way toxic combination of (1) a post-Stockholder-Approval lowest-single-day-VWAP Reset Price dropping the Floor Price to 20%, (2) a zero-cash 'alternative cashless exercise' multiplying Warrant Shares by 2.0x-3.0x, and (3) a Holder-conclusive 4.99% snapshot Beneficial Ownership Limitation with zero rolling multi-day exercise aggregation.",
+  "related_advisories": [
+    "LVE-2026-0060",
+    "LVE-2026-0129"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

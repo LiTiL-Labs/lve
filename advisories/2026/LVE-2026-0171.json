@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0171",
+  "revision": 1,
+  "pin": "LVE-2026-0171@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0171",
+  "json_url": "https://lve.litil.ai/LVE-2026-0171.json",
+  "legacy_aliases": [],
+  "title": "The Kroger / Albertsons 650-Store Divestiture Ceiling, $600M Break-Fee Cap & Pre-SB-313 Lost-Premium Collision",
+  "historical_tag": "(Kroger / Albertsons, 2022 to 2024)",
+  "historical_event": "firstLitigatedDate",
+  "class_pins": [
+    "LVC-1054@1",
+    "LVC-1005@1",
+    "LVC-1020@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Albertsons Companies, Inc. / The Kroger Co. Agreement and Plan of Merger §§ 1.1 ('Material Divestment Event'), 6.3(d)-(e), 8.3, 8.4(c)-(d) & 9.5(ii) (Form 8-K EX-2.1, Oct. 14, 2022) & Albertsons Termination Form 8-K (Dec. 11, 2024)",
+  "proposition": "In the $24.6 billion Kroger / Albertsons Merger Agreement, a headline mandate to take 'any and all actions' to eliminate every antitrust impediment collided with a hard 650-store 'Material Divestment Event' ceiling in Section 6.3(d), a $600 million Parent Termination Fee, and a pre-SB-313 Section 9.5(ii) clause authorizing Albertsons to pursue stockholder 'benefit of the bargain' damages while simultaneously disclaiming third-party beneficiary standing, triggering a multi-billion-dollar Delaware Chancery battle after federal and Washington courts enjoined the merger in December 2024.",
+  "mechanics": [
+    "Sections 6.3(a) and 6.3(e) obligated Kroger to use reasonable best efforts and take 'any and all actions' to eliminate every antitrust impediment across the combined ~4,996-store supermarket footprint, yet Section 6.3(d)'s second proviso exempted Kroger from divesting 'in excess of 650 Stores' ('Material Divestment Event' in Section 1.1).",
+    "When the U.S. District Court for the District of Oregon (FTC v. Kroger Co.) and King County Superior Court enjoined the merger on December 10, 2024 after finding Kroger's 579-store divestiture package to C&S Wholesale Grocers inadequate to preserve competition, Albertsons terminated and sued in Delaware Chancery Court (C.A. No. 2024-1276) for the $600 million Parent Termination Fee plus billions in Section 8.3 'Willful Breach' and Section 9.5(ii) stockholder lost-premium damages.",
+    "Kroger invoked the 650-store Material Divestment Event cap to argue that refusing larger or structurally stronger divestitures above its 579-store C&S package could not constitute Willful Breach, while contesting pre-SB-313 Section 9.5(ii) lost-premium collectibility beyond the $600 million fee."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "kr-aci-650-store-cap",
+        "mode": "contract",
+        "class_pin": "LVC-1054@1",
+        "scenario_title": "650-store divestiture cap shields sub-threshold divestiture strategy after antitrust injunction",
+        "premise": "$24.6B horizontal supermarket merger (~4,996 stores) bounds § 6.3(e)'s 'any and all actions' promise behind a 650-store Material Divestment Event cap and a $600M (2.4%) RTF.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "kr-aci-merger-2022",
+          "aci-term-8k-2024"
+        ],
+        "record_outcome": "Federal and Washington courts enjoined merger Dec. 10, 2024; Albertsons terminated and sued in Delaware Chancery for $600M RTF plus multi-billion Willful Breach damages.",
+        "steps": [
+          {
+            "id": "cap-divestiture-perimeter-at-650-stores",
+            "actor": "Kroger (Parent)",
+            "clause_gate": "Merger Agmt §§ 1.1 & 6.3(d)",
+            "move": "Bounds § 6.3's antitrust promise behind a 650-store Material Divestment Event cap without qualitative standalone-banner viability duties above 650 stores.",
+            "effect": "Excuses Parent from offering larger structural divestitures if FTC requires >650 stores.",
+            "source_refs": [
+              "kr-aci-merger-2022"
+            ]
+          },
+          {
+            "id": "pitch-sub-cap-579-store-package",
+            "actor": "Kroger",
+            "clause_gate": "Merger Agmt § 6.3(b)-(d)",
+            "move": "Pitches a 579-store divestiture package to C&S Wholesale Grocers (<650 cap) that federal and state courts enjoin as inadequate on Dec. 10, 2024.",
+            "effect": "Blocks closing after 26 months of interim operating covenants on Albertsons.",
+            "source_refs": [
+              "kr-aci-merger-2022",
+              "aci-term-8k-2024"
+            ]
+          },
+          {
+            "id": "invoke-cap-against-willful-breach-premium",
+            "actor": "Kroger vs. Albertsons",
+            "clause_gate": "Merger Agmt §§ 6.3(d), 8.3, 8.4(d) & 9.5(ii)",
+            "move": "Albertsons sues for $600M RTF + billions in Willful Breach lost-premium damages; Kroger invokes the 650-store cap to negate Willful Breach.",
+            "effect": "Multi-billion lost deal premium hangs on overcoming the 650-store contractual ceiling in Chancery.",
+            "source_refs": [
+              "kr-aci-merger-2022",
+              "aci-term-8k-2024"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 requires symmetrical buyer/target asset eligibility within the cap, yet a low 650-store cap lacking standalone-viability duties still permits under-sized remedies.",
+                "L2": "L2 escrows pre-closing ticking fees for treasury liquidity, yet does not define refusal to assemble a regulator-viable standalone divestiture package as uncapped Willful Breach."
+              },
+              "how_stopped": "L3 ties divestiture duties to viable standalone business and supply-chain packages, appoints Target as DGCL § 261(a)(2) stockholder agent, and leaves willful strategy breaches uncapped."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Target divestiture protection and lost-premium remedy",
+          "before_label": "Headline § 6.3(e) Promise",
+          "after_label": "Post-Injunction § 6.3(d) Cap",
+          "closed_label": "With LVC-1054@1 L3 Rider",
+          "rows": [
+            {
+              "label": "Enforceable divestiture scale and lost-premium certainty",
+              "before_text": "'Any and all actions' + § 9.5(ii) bargain damages",
+              "after_text": "650-store cap; 579-store C&S enjoined; RTF/premium contested",
+              "closed_text": "Viable standalone package duty + § 261(a)(2) damages",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 100
+            },
+            {
+              "label": "Buyer insulation from above-cap divestiture or premium payout",
+              "before_text": "Exposed if § 6.3(e) read without § 6.3(d) proviso",
+              "after_text": "650-store safe harbor shields against >650-store demand",
+              "closed_text": "Uncapped lost-premium exposure for willful remedy under-sizing",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 90,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Verified from Oct. 14, 2022 Merger Agreement (EX-2.1) and Dec. 11, 2024 Albertsons Termination Form 8-K.",
+          "source_refs": [
+            "kr-aci-merger-2022",
+            "aci-term-8k-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2022-10-13"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-10-13"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-12-10"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2022-10-14"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2024-12-10"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Delaware Chancery willful-breach and counterclaims pending post-Dec. 2024 injunctions"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Pending Delaware Court of Chancery litigation"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-10-13"
+          },
+          "description": "Kroger and Albertsons executed the $24.6B Merger Agreement capping divestitures at 650 stores (§ 6.3(d)) with a $600M RTF and pre-SB-313 § 9.5(ii) damages text.",
+          "source_refs": [
+            "kr-aci-merger-2022"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-12-10"
+          },
+          "description": "Following federal and Washington antitrust injunctions rejecting the 579-store C&S divestiture package, Albertsons terminated and sued in Delaware Chancery for $600M RTF plus multi-billion Willful Breach lost-premium damages.",
+          "source_refs": [
+            "aci-term-8k-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Target corporation (Albertsons) and selling common stockholders seeking $24.6B deal certainty or multi-billion lost-premium recovery",
+      "moving_party": "Strategic buyer (Kroger) capping structural antitrust exposure on a horizontal 4,996-store merger",
+      "protection_summary": "Section 6.3(e) 'eliminate each and every impediment' antitrust covenant, Section 8.3 Willful Breach survival, and Section 9.5(ii) benefit-of-the-bargain damages.",
+      "protection_basis": "Agreement and Plan of Merger (Form 8-K EX-2.1, Oct. 14, 2022).",
+      "holder_exposure": "The 650-store divestiture cap (~13% of combined stores) fell below the divestiture scale and standalone buyer viability required by FTC and state courts, giving Kroger a contractual safe-harbor defense against multi-billion Willful Breach claims above the $600M (2.4%) RTF.",
+      "mover_optionality": "Buyer retains unilateral divestiture-buyer selection below 650 stores, invokes § 6.3(d) to argue no duty existed to offer deeper store/banner packages, and contests lost-premium recovery.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Kroger controlled regulatory divestiture package assembly below the 650-store ceiling under § 6.3(b)-(d).",
+        "source_refs": [
+          "kr-aci-merger-2022"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered once FTC and state antitrust enforcers rejected the sub-cap 579-store C&S divestiture package.",
+        "source_refs": [
+          "kr-aci-merger-2022",
+          "aci-term-8k-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Section 6.3(d)'s 650-store Material Divestment Event proviso caps Section 6.3(e)'s 'any and all actions' mandate, while § 9.5(ii) straddles Crispo third-party standing.",
+        "source_refs": [
+          "kr-aci-merger-2022"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Filed publicly on Form 8-K EX-2.1 (Oct. 14, 2022) and Termination Form 8-K (Dec. 11, 2024).",
+        "source_refs": [
+          "kr-aci-merger-2022",
+          "aci-term-8k-2024"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Merger enjoined after 26 months; post-termination recovery turns on Delaware Chancery Willful Breach litigation.",
+        "source_refs": [
+          "aci-term-8k-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Loss of $24.6B merger closing and contested collectibility of multi-billion lost-premium damages above the $600M RTF.",
+        "source_refs": [
+          "kr-aci-merger-2022",
+          "aci-term-8k-2024"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Pairing a sweeping 'eliminate each and every impediment' antitrust clause with a hard 650-store divestiture ceiling let Kroger pitch a 579-store C&S package that failed federal and state antitrust review while arguing its 650-store cap defeated Albertsons' multi-billion willful-breach lost-premium suit."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "kr-aci-merger-2022",
+      "locator": "Merger Agreement § 6.3(d) (650-Store Material Divestment Event Ceiling)",
+      "text": "provided , further , however , that nothing contained in this Agreement shall require Parent or the Company to take, or cause to be taken, or commit to take, or commit to cause to be taken, any divestiture, license, hold separate, sale or other disposition, of or with respect to assets of the Company or any of its Subsidiaries, or Parent or any of its Subsidiaries, if doing so would result in a Material Divestment Event.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "nothing contained in this Agreement shall require Parent or the Company",
+        "any divestiture, license, hold separate, sale or other disposition",
+        "if doing so would result in a Material Divestment Event"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 6.3(d) capping Kroger's divestiture obligation at the 650-store Material Divestment Event threshold."
+    },
+    {
+      "source_ref": "kr-aci-merger-2022",
+      "locator": "Merger Agreement § 9.5(ii) (No Third-Party Beneficiaries vs. Benefit-of-the-Bargain Clause)",
+      "text": "No provision of this Agreement is intended to confer any rights, benefits, remedies, obligations or liabilities hereunder upon any Person other than the Parties hereto and their respective successors except following the Effective Time, except (i) as provided in Section 6.11 (which will be to the benefit of the Persons referred to in such Section), (ii) for the rights of the Company to pursue, on behalf of the holders of Company Common Stock, damages (including damages incurred or suffered by the holders of Company Common Stock in the event such holders of Company Common Stock would not",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "No provision of this Agreement is intended to confer any rights, benefits, remedies",
+        "rights of the Company to pursue, on behalf of the holders of Company Common Stock, damages",
+        "incurred or suffered by the holders of Company Common Stock"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Pre-SB-313 Section 9.5(ii) pairing a third-party-beneficiary disclaimer with target corporate pursuit of stockholder lost-premium damages."
+    }
+  ],
+  "interpretation": {
+    "position": "A flat store-count divestiture cap (650 stores) without qualitative standalone-business and supply-chain viability obligations allows an acquirer to pitch a sub-cap package that fails antitrust scrutiny while asserting the cap as a shield against Willful Breach lost-premium damages.",
+    "strongest_counterargument": "Horizontal acquirers require objective numerical divestiture caps to bound fire-sale risk, and Delaware's August 2024 DGCL § 261(a)(1) amendment applied retroactively to pre-August 2024 target lost-premium clauses.",
+    "response": "Even with DGCL § 261(a)(1) validating corporate standing, recovering above the $600M RTF requires proving pre-termination Willful Breach under § 8.3, where Kroger invokes § 6.3(d)'s 650-store ceiling and unilateral divestiture-strategy control.",
+    "outcome": "unresolved",
+    "source_refs": [
+      "kr-aci-merger-2022",
+      "aci-term-8k-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware M&A contract executed Oct. 13, 2022 and litigated in Delaware Court of Chancery upon Dec. 10, 2024 antitrust injunctions.",
+    "reviewed_sources": [
+      {
+        "id": "kr-aci-merger-2022",
+        "kind": "agreement",
+        "title": "The Kroger Co. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with Albertsons Companies, Inc.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000056873, Acc. No. 0001104659-22-108671, EX-2.1",
+        "pin_cite": "§§ 1.1 ('Material Divestment Event'), 6.3(d)-(e), 8.3, 8.4(c)-(d) & 9.5(ii)",
+        "url": "https://www.sec.gov/Archives/edgar/data/56873/000110465922108671/tm2227942d1_ex2-1.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Oct. 13, 2022 (filed Oct. 14, 2022)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "aci-term-8k-2024",
+        "kind": "filing",
+        "title": "Albertsons Companies, Inc. Form 8-K Reporting Merger Termination & Delaware Chancery Willful-Breach Suit",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001646972, Acc. No. 0001646972-24-000231, Item 1.02",
+        "pin_cite": "Item 1.02 (Dec. 10, 2024 Termination & Chancery Action)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1646972/000164697224000231/aci-20241210.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Dec. 11, 2024",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the contractual interaction among §§ 6.3(d)-(e), 8.3, 8.4(d), and 9.5(ii) as pleaded following the December 10, 2024 injunctions."
+    ],
+    "documents_not_reviewed": [
+      "Sealed discovery filings in Delaware Court of Chancery C.A. No. 2024-1276."
+    ],
+    "non_claims": [
+      "Both Albertsons' Willful Breach claims and Kroger's counterclaims remain contested and unadjudicated on the merits."
+    ]
+  },
+  "detection_prompt": "Compare headline 'any and all actions / eliminate each and every impediment' antitrust clauses against numerical store or revenue caps, unilateral buyer divestiture-buyer selection rights, RTF exclusive-remedy caps, and DGCL § 261(a)(1)-(2) lost-premium mechanics.",
+  "related_advisories": [
+    "LVE-2026-0010",
+    "LVE-2026-0048",
+    "LVE-2026-0112",
+    "LVE-2026-0175"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

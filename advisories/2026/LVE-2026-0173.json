@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0173",
+  "revision": 1,
+  "pin": "LVE-2026-0173@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0173",
+  "json_url": "https://lve.litil.ai/LVE-2026-0173.json",
+  "legacy_aliases": [],
+  "title": "Texas SB 2038 45-Day Automatic ETJ Release by Operation of Law vs. Municipal City-Council-Consent Holdovers",
+  "historical_tag": "(Tex. Loc. Gov't Code §§ 42.101-42.105 vs. § 42.023, 2023 to 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1054@1",
+    "LVC-1010@1"
+  ],
+  "domains": [
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Texas",
+  "affected_instrument": "Texas SB 2038, 88th Leg., R.S., ch. 106 (codified at Tex. Loc. Gov't Code §§ 42.101-42.105 & 42.151-42.156, eff. Sept. 1, 2023) vs. Unamended Tex. Loc. Gov't Code § 42.023 & Municipal ETJ Consent Ordinances (City of Grand Prairie v. State of Texas, Cause No. D-1-GN-23-007785)",
+  "proposition": "Effective September 1, 2023, Texas SB 2038 enacted Local Government Code Sections 42.102 to 42.105 allowing owners of a majority in land value in a city's extraterritorial jurisdiction (ETJ) to compel immediate ETJ release upon petition (releasing the land automatically 'by operation of law' on the 45th day if the city fails to act), yet the Legislature left Local Government Code Section 42.023 ('may not be reduced unless the governing body of the municipality gives its written consent by ordinance or resolution') unamended on the books, fueling holdover municipal consent denials and coalition lawsuits led by the City of Grand Prairie.",
+  "mechanics": [
+    "Under enrolled SB 2038 § 1 (Tex. Loc. Gov't Code §§ 42.102(b), 42.104(a)(2) & 42.105(c)-(d)), when titleholders representing >50% of assessed land value in a qualifying ETJ parcel file a verified metes-and-bounds petition, 'the municipality shall immediately release the area,' and if the city fails to release it by the later of the 45th day or the next governing-body meeting after day 30, 'the area is released by operation of law' and shifts to county platting authority (§ 242.001(j)).",
+    "Inspecting Sections 1 through 5 of enrolled SB 2038 reveals a statutory seam: while SB 2038 amended §§ 42.021 and 242.001, it did not amend or carve Subchapter D out of legacy § 42.023, which still states that a municipality's ETJ may not be reduced without the governing body's written consent by ordinance or resolution.",
+    "Invoking unamended § 42.023, holdover municipal ETJ ordinances, Election Code Ch. 277 voter-signature technicalities (§ 42.103), and private-delegation claims (City of Grand Prairie v. State of Texas, Cause No. D-1-GN-23-007785), resisting cities adopted council 'denial' resolutions that clouded title insurance and utility-district bond opinions even after Day 45 elapsed."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "tx-sb2038-etj-holdover",
+        "mode": "municipal",
+        "class_pin": "LVC-1054@1",
+        "scenario_title": "Holdover city-council-consent denial vs. 45-day automatic ETJ release by operation of law",
+        "premise": "Majority-in-value landowner outside military-base and strategic-partnership exclusions files a verified metes-and-bounds ETJ release petition under Tex. Loc. Gov't Code §§ 42.102 & 42.104.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "tx-sb2038-2023",
+          "tml-gp-suit-2023",
+          "austin-etj-portal"
+        ],
+        "record_outcome": "Coalition cities joined Grand Prairie's suit (Cause No. D-1-GN-23-007785) or issued council denials citing § 42.023 and Ch. 277 technicalities, while compliant cities like Austin opened ministerial SB 2038 release portals.",
+        "steps": [
+          {
+            "id": "file-verified-etj-release-petition",
+            "actor": "Majority-in-Value ETJ Landowner",
+            "clause_gate": "Tex. Loc. Gov't Code §§ 42.102(b) & 42.104",
+            "move": "Files written petition signed by >50% of assessed land-value titleholders with CAD tax-roll proof and metes-and-bounds map, starting the 45-day statutory clock.",
+            "effect": "Eliminates municipal discretion under § 42.105(c) outside § 42.101's five statutory exclusions.",
+            "source_refs": [
+              "tx-sb2038-2023"
+            ]
+          },
+          {
+            "id": "invoke-holdover-consent-rule-or-ch277-defect",
+            "actor": "City Council / Municipal Secretary",
+            "clause_gate": "Unamended § 42.023 & § 42.103 (Ch. 277)",
+            "move": "Passes a council resolution denying ETJ reduction for lack of governing-body consent under § 42.023 (or bounces corporate deeds for voter birth-date fields under Ch. 277).",
+            "effect": "Places a formal municipal denial on record, chilling title insurance and county platting past Day 45.",
+            "source_refs": [
+              "tx-sb2038-2023",
+              "tml-gp-suit-2023"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 repeals facial local council-consent bars, yet clerks can still bounce corporate petitions using mismatched individual-voter Election Code Ch. 277 fields."
+              },
+              "how_stopped": "L2 confines municipal verification strictly to CAD titleholder value, metes-and-bounds map, and § 42.101 exclusions within 45 days."
+            }
+          },
+          {
+            "id": "trigger-day-45-release-and-county-platting",
+            "actor": "Landowner & County Court",
+            "clause_gate": "Tex. Loc. Gov't Code §§ 42.105(d) & 242.001(j)",
+            "move": "Invokes automatic Day-45 release by operation of law and shifts subdivision plat review exclusively to the county under § 242.001(j).",
+            "effect": "Landowner must clear title exceptions or seek mandamus against the city's holdover denial resolution.",
+            "source_refs": [
+              "tx-sb2038-2023",
+              "austin-etj-portal"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Ministerial ETJ release and county-platting certainty",
+          "before_label": "Pre-SB 2038 § 42.023 Rule",
+          "after_label": "Holdover Council Denial",
+          "closed_label": "With LVC-1054@1 L2/L3 Fix",
+          "rows": [
+            {
+              "label": "Clean title and county-only platting certainty at Day 46",
+              "before_text": "Locked inside city ETJ platting and utility rules",
+              "after_text": "Released by law (§ 42.105(d)) with § 42.023 title cloud",
+              "closed_text": "Recordable Day-45 release + § 42.023 carve-out + fees",
+              "polarity": "protected-loss",
+              "before_weight": 10,
+              "after_weight": 65,
+              "closed_weight": 100
+            },
+            {
+              "label": "City council delay or concession leverage over ETJ exit",
+              "before_text": "100% discretionary council veto under § 42.023",
+              "after_text": "0% lawful veto post-Day 45, yet denial resolution stalls MUD",
+              "closed_text": "0% veto; ministerial map update aligned with Austin portal",
+              "polarity": "mover-gain",
+              "before_weight": 100,
+              "after_weight": 35,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "Verified from Enrolled Texas SB 2038 (88th Leg.), TML Update No. 44, and City of Austin ETJ portal.",
+          "source_refs": [
+            "tx-sb2038-2023",
+            "tml-gp-suit-2023",
+            "austin-etj-portal"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2023-05-19"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2023-09-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2023-10-16"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-09-01"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2023-10-26"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Constitutional and title-clearance disputes litigated across Texas courts 2023 to 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Section 42.023 cross-reference remains unamended alongside active § 42.105(d) releases"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-09-01"
+          },
+          "description": "Texas SB 2038 took effect enacting 45-day automatic ETJ release by operation of law (§ 42.105(d)) while leaving legacy § 42.023 council-consent text unamended.",
+          "source_refs": [
+            "tx-sb2038-2023"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-10-26"
+          },
+          "description": "City of Grand Prairie (joined by coalition municipalities) sued in Travis County (Cause No. D-1-GN-23-007785) invoking § 42.023 council-consent conflict and non-delegation claims while compliant cities like Austin opened ministerial portals.",
+          "source_refs": [
+            "tml-gp-suit-2023",
+            "austin-etj-portal"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Texas ETJ property owners and homebuilders entitled to automatic 45-day statutory ETJ release under Tex. Loc. Gov't Code §§ 42.102-42.105",
+      "moving_party": "Municipalities invoking unamended Tex. Loc. Gov't Code § 42.023 and holdover ETJ consent ordinances to deny Subchapter D petitions",
+      "protection_summary": "Mandatory immediate municipal release under § 42.105(c) backed by self-executing 45-day release 'by operation of law' under § 42.105(d).",
+      "protection_basis": "Texas SB 2038 (88th Leg., R.S., eff. Sept. 1, 2023), Tex. Loc. Gov't Code Subchapter D.",
+      "holder_exposure": "Formal city-council 'denial' resolutions citing unamended § 42.023 or Election Code Ch. 277 individual voter-ID fields on corporate deeds create recorded municipal clouds that chill title insurers, MUD bond counsel, and county plat intake past Day 45.",
+      "mover_optionality": "Cities leverage the unamended § 42.023 text and Chapter 277 verification technicalities to bounce landowner petitions or extract development agreements before acknowledging release.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Enacted or invoked unilaterally by municipal councils and secretaries reviewing Subchapter D petitions.",
+        "source_refs": [
+          "tml-gp-suit-2023"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered during the 45-day municipal review window following receipt of a landowner ETJ release petition.",
+        "source_refs": [
+          "tx-sb2038-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Newly enacted § 42.105(d) ('released by operation of law') collides directly with unamended § 42.023 ('may not be reduced unless the governing body ... gives its written consent').",
+        "source_refs": [
+          "tx-sb2038-2023",
+          "tml-gp-suit-2023"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Resisting cities adopt public council denial resolutions rather than issuing ministerial release acknowledgments.",
+        "source_refs": [
+          "tml-gp-suit-2023"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Curable via declaratory judgment/mandamus enforcing later-enacted Subchapter D over general § 42.023, after litigation delay.",
+        "source_refs": [
+          "tx-sb2038-2023",
+          "tml-gp-suit-2023"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Title-insurance, MUD-bond, and county-platting delays caused by recorded municipal denial resolutions after Day 45.",
+        "source_refs": [
+          "tx-sb2038-2023",
+          "tml-gp-suit-2023"
+        ]
+      },
+      "extent": "limited",
+      "lawyer_sentence": "Texas SB 2038 releases qualifying ETJ land automatically by operation of law 45 days after a landowner petition, yet leaving legacy Section 42.023's 'written consent by ordinance or resolution' text unamended gave municipalities a statutory hook to pass formal denial resolutions that cloud title and stall county platting."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "tx-sb2038-2023",
+      "locator": "Enrolled Texas SB 2038 § 1, Tex. Loc. Gov't Code § 42.105(c)-(d) (45-Day Release by Operation of Law)",
+      "text": "(c) If a resident or landowner obtains the number of signatures on the petition required under Section 42.104 to release the area from the municipality's extraterritorial jurisdiction, the municipality shall immediately release the area from the municipality's extraterritorial jurisdiction. (d) If a municipality fails to take action to release the area under Subsection (c) by the later of the 45th day after the date the municipality receives the petition or the next meeting of the municipality's governing body that occurs after the 30th day after the date the municipality receives the petition, the area is released by operation of law.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the municipality shall immediately release the area",
+        "45th day after the date the municipality receives the petition",
+        "the area is released by operation of law."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Tex. Loc. Gov't Code Section 42.105(c)-(d) mandating immediate ETJ release and self-executing Day-45 release by operation of law."
+    },
+    {
+      "source_ref": "tml-gp-suit-2023",
+      "locator": "TML Legislative Update No. 44 (Grand Prairie Suit & Unamended § 42.023 City-Council-Consent Conflict)",
+      "text": "Among other things, the City of Grand Prairie argues that S.B. 2038 violates the \"separation of powers\" doctrine in the Texas Constitution by delegating legislative decisions to private property owners, violates due course of law for being unconstitutionally vague and for lack of notice and an opportunity for property owners to be heard, and conflicts with existing state law requiring city council consent for the reduction in size of a city's ETJ.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "delegating legislative decisions to private property owners",
+        "conflicts with existing state law requiring city council consent",
+        "reduction in size of a city's ETJ"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Grand Prairie's Travis County petition invoking unamended Section 42.023 city-council-consent text against SB 2038."
+    }
+  ],
+  "interpretation": {
+    "position": "Enacting a self-executing 45-day 'released by operation of law' mandate (§ 42.105(d)) without adding a conforming carve-out to legacy § 42.023 or authorizing a recordable landowner county-clerk affidavit invites holdover municipal denial resolutions that cloud title.",
+    "strongest_counterargument": "Under Texas Code Construction Act §§ 311.025 and 311.026, specific later-enacted Subchapter D (§ 42.105) prevails over general § 42.023, and Texas courts have rejected municipal private-delegation attacks.",
+    "response": "Prevailing on statutory-construction canons after a year of litigation does not eliminate the upfront financing chill created when a city records a formal denial resolution and refuses to update its official ETJ boundary map.",
+    "outcome": "unresolved",
+    "source_refs": [
+      "tx-sb2038-2023",
+      "tml-gp-suit-2023",
+      "austin-etj-portal"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Enacted Texas Local Government Code Chapter 42 (eff. Sept. 1, 2023) and Texas municipal ETJ litigation records (2023 to 2026).",
+    "reviewed_sources": [
+      {
+        "id": "tx-sb2038-2023",
+        "kind": "statute",
+        "title": "Texas Senate Bill 2038 (Enrolled), 88th Legislature, R.S. (Tex. Loc. Gov't Code §§ 42.101-42.105 & 242.001(j))",
+        "publisher": "Texas Legislature Online",
+        "citation": "88(R) S.B. No. 2038, §§ 1-5",
+        "pin_cite": "Sec. 42.105(c)-(e) & Sec. 242.001(j)",
+        "url": "https://capitol.texas.gov/tlodocs/88R/billtext/html/SB02038F.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Effective Sept. 1, 2023",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "tml-gp-suit-2023",
+        "kind": "staff-report",
+        "title": "Texas Municipal League Legislative Update No. 44: City of Grand Prairie ETJ Lawsuit (Cause No. D-1-GN-23-007785)",
+        "publisher": "Texas Municipal League",
+        "citation": "Legislative Update Vol. 2023, No. 44 (Nov. 3, 2023)",
+        "pin_cite": "Grand Prairie v. State of Texas & § 42.023 Consent Conflict",
+        "url": "https://www.tml.org/922/November-3-2023-Number-44",
+        "retrieved_date": "2026-12-29",
+        "version": "Published Nov. 3, 2023",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "austin-etj-portal",
+        "kind": "form",
+        "title": "City of Austin Administrative Procedure: Petition for an ETJ Release Under Senate Bill 2038",
+        "publisher": "City of Austin",
+        "citation": "AustinTexas.gov ETJ Release Service",
+        "pin_cite": "Subchapter D Landowner Petition Verification Workflow",
+        "url": "https://www.austintexas.gov/services/petition-extraterritorial-jurisdiction-etj-release",
+        "retrieved_date": "2026-12-29",
+        "version": "Live Dec. 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Assumes parcel lies outside § 42.101's five statutory exclusions (such as 5-mile military-base buffers and active Strategic Partnership Agreements)."
+    ],
+    "documents_not_reviewed": [
+      "Individual private title-insurance underwriting bulletins on unacknowledged post-Day-45 SB 2038 parcels."
+    ],
+    "non_claims": [
+      "Compliant municipalities such as the City of Austin process Subchapter D landowner petitions ministerially without invoking § 42.023 denials."
+    ]
+  },
+  "detection_prompt": "Cross-check newly enacted state land-use or ETJ automatic-release statutes against older unrepealed municipal-consent sections (such as Tex. Loc. Gov't Code § 42.023) and local checklists importing individual voter-election signature rules onto corporate titleholder deeds.",
+  "related_advisories": [
+    "LVE-2026-0001",
+    "LVE-2026-0002",
+    "LVE-2026-0135",
+    "LVE-2026-0174"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

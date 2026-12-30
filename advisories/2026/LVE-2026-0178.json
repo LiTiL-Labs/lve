@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0178",
+  "revision": 1,
+  "pin": "LVE-2026-0178@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "enactment",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0178",
+  "json_url": "https://lve.litil.ai/LVE-2026-0178.json",
+  "legacy_aliases": [],
+  "title": "The Private-Equity Management-Fee Waiver Ordinary-to-Capital Conversion & Unfinalized IRC § 707(a)(2)(A) Risk Gap",
+  "historical_tag": "(IRC § 707(a)(2)(A) & Prop. Treas. Reg. § 1.707-2, 2015 to 2026)",
+  "historical_event": "firstPublicDate",
+  "class_pins": [
+    "LVC-1040@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Corporate Governance"
+  ],
+  "governing_law": "United States Federal Tax",
+  "affected_instrument": "Internal Revenue Code § 707(a)(2)(A) (26 U.S.C. § 707(a)(2)(A)), Rev. Proc. 93-27 & Unfinalized Proposed Treasury Regulation § 1.707-2 ('Disguised Payments for Services,' REG-115452-14, 80 Fed. Reg. 43652, July 23, 2015)",
+  "proposition": "Because Internal Revenue Code Section 707(a)(2)(A) begins 'Under regulations prescribed by the Secretary' and Treasury's July 23, 2015 proposed fee-waiver regulations (Prop. Treas. Reg. § 1.707-2, 80 Fed. Reg. 43652) apply strictly prospectively upon publication of final regulations (which remain unfinalized more than a decade later), private-equity sponsors continue structuring LPA 'management-fee waivers' that trade 2% ordinary-income management fees (taxed up to 37% plus 3.8% Medicare/SECA) for priority special profits interests in long-term capital gains (taxed at 20% plus 3.8% NIIT) while reducing the GP's cash capital contribution.",
+  "mechanics": [
+    "In a management-fee waiver LPA clause, the management company elects ahead of a fee period to waive part of its 2.0% annual contractual management fee (ordinary compensation income under §§ 61 and 707(a)(1)), while the affiliated General Partner receives a matching priority 'special profits interest' under Rev. Proc. 93-27 and credits the waived fee against the GP's 1% to 5% capital commitment.",
+    "When the fund harvests qualifying >3-year portfolio exits (clearing IRC § 1061's three-year holding period), the GP receives priority allocations retaining the partnership's underlying long-term capital-gain character under IRC § 702(b), cutting the top federal rate by ~17 percentage points while funding GP skin-in-the-game with pre-tax dollars.",
+    "On July 23, 2015, Treasury published Prop. Treas. Reg. § 1.707-2 (80 Fed. Reg. 43652), declaring that capped fee-equivalent allocations lacking 'significant entrepreneurial risk' are disguised ordinary-income service payments and stating Rev. Proc. 93-27 does not shelter split management-company waivers; yet because Prop. Reg. § 1.707-9 made § 1.707-2 effective solely upon publication of final regulations, sponsors refined waivers around cumulative net-gain hurdles and clawbacks inside a >10-year unfinalized regulatory gap."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "pe-fee-waiver-707a2a",
+        "mode": "authority",
+        "authority_label": "Finalization of Treas. Reg. § 1.707-2 Capped-Allocation Rule",
+        "original_law_label": "Unfinalized 2015 Prop. Reg. § 1.707-2 Baseline",
+        "revised_law_label": "Finalized § 1.707-2 Disguised-Fee Recharacterization",
+        "authority_source_refs": [
+          "irc-707a2a",
+          "prop-reg-1-707-2"
+        ],
+        "scenario_title": "Prospective management-fee waiver converts 37% ordinary fee income into 20% LTCG profits interest",
+        "premise": "Private-equity sponsor manages a $2B buyout fund charging a 2% ($40M/yr) management fee alongside a 2% ($40M) GP capital commitment.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "irc-707a2a",
+          "prop-reg-1-707-2"
+        ],
+        "record_outcome": "Prop. Treas. Reg. § 1.707-2 (80 Fed. Reg. 43652, July 23, 2015) remains unfinalized as of Dec. 2026; cumulative-net-gain fee waivers remain active in private-fund LPAs.",
+        "steps": [
+          {
+            "id": "waive-prospective-management-fee",
+            "actor": "Management Co. & Affiliated GP",
+            "clause_gate": "LPA Fee-Waiver Clause & Rev. Proc. 93-27",
+            "move": "Irrevocably waives $40M of upcoming annual management fees ahead of the fee period while crediting the GP's cash capital commitment dollar-for-dollar.",
+            "effect": "Defers immediate 40.8% ordinary tax on $40M and funds GP skin-in-the-game with pre-tax waived fees.",
+            "source_refs": [
+              "prop-reg-1-707-2"
+            ]
+          },
+          {
+            "id": "grant-capped-priority-net-gain-allocation",
+            "actor": "Fund Partnership",
+            "clause_gate": "IRC §§ 702(b), 1061 & Unfinalized § 1.707-2",
+            "move": "Allocates $40M priority special profits interest out of cumulative >3-year net LTCG upon exits, subject to a liquidation clawback.",
+            "effect": "Passes 23.8% (20% LTCG + 3.8% NIIT) character through to GP principals under § 702(b).",
+            "source_refs": [
+              "irc-707a2a",
+              "prop-reg-1-707-2"
+            ],
+            "interception": {
+              "stops_at": "statutory-only",
+              "how_stopped": "Finalizing Treas. Reg. § 1.707-2(c)(1) activates the presumption that capped fee-equivalent allocations lack significant entrepreneurial risk, recharacterizing the $40M payout as ordinary service income under IRC § 707(a)(2)(A).",
+              "source_refs": [
+                "irc-707a2a",
+                "prop-reg-1-707-2"
+              ]
+            }
+          },
+          {
+            "id": "harvest-17-point-ordinary-to-capital-spread",
+            "actor": "GP Principals",
+            "clause_gate": "IRC § 1(h) & Prop. Reg. § 1.707-9",
+            "move": "Collects $40M cash distribution from >3-year exits taxed at 23.8% federal LTCG+NIIT instead of 40.8% ordinary+Medicare.",
+            "effect": "Saves ~$6.8M in federal tax per $40M waived fee cycle plus multi-year deferral.",
+            "source_refs": [
+              "irc-707a2a",
+              "prop-reg-1-707-2"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Effective top federal tax burden and GP cash outlay",
+          "before_label": "2% Cash Management Fee",
+          "after_label": "LPA Fee Waiver + LTCG Share",
+          "closed_label": "Under Finalized § 1.707-2",
+          "rows": [
+            {
+              "label": "Federal tax captured on $40M management fee compensation",
+              "before_text": "40.8% ($16.32M ordinary + Medicare/SECA)",
+              "after_text": "23.8% ($9.52M LTCG + NIIT; ~$6.8M tax cut)",
+              "closed_text": "40.8% ordinary service payment under § 707(a)(2)(A)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 58,
+              "closed_weight": 100
+            },
+            {
+              "label": "GP pre-tax commitment funding and rate-spread benefit",
+              "before_text": "$40M funded with after-tax cash (~$67.6M pre-tax)",
+              "after_text": "$0 out-of-pocket cash + 17-point rate spread",
+              "closed_text": "Waived fee taxed as ordinary compensation",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Verified from 26 U.S.C. § 707(a)(2)(A) and Prop. Treas. Reg. § 1.707-2 (80 Fed. Reg. 43652, July 23, 2015).",
+          "source_refs": [
+            "irc-707a2a",
+            "prop-reg-1-707-2"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1984-07-18"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "1993-06-09"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2000-01-01"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2015-07-23"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "IRS audit priority; Prop. Treas. Reg. § 1.707-2 remains unfinalized as of Dec. 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unfinalized proposed regulation baseline"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in cumulative-net-gain LPA fee-waiver clauses pending finalization of § 1.707-2"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "1984-07-18"
+          },
+          "description": "Congress enacted IRC § 707(a)(2)(A) ('Under regulations prescribed by the Secretary') targeting disguised partnership payments for services.",
+          "source_refs": [
+            "irc-707a2a"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-07-23"
+          },
+          "description": "Treasury and IRS published Prop. Treas. Reg. § 1.707-2 (80 Fed. Reg. 43652) presuming capped fee-equivalent waivers lack entrepreneurial risk, with a strictly prospective effective date upon finalization.",
+          "source_refs": [
+            "prop-reg-1-707-2"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Federal tax fisc (and fund LPs bearing priority catch-up gain allocations if later portfolio losses lack a hard after-tax GP clawback)",
+      "moving_party": "Private-equity and venture fund sponsors pairing management-company fee waivers with affiliated GP special profits allocations",
+      "protection_summary": "IRC § 707(a)(2)(A) disguised-payment-for-services recharacterization rule taxing non-entrepreneurial service compensation at ordinary rates.",
+      "protection_basis": "26 U.S.C. § 707(a)(2)(A) & Prop. Treas. Reg. § 1.707-2 (80 Fed. Reg. 43652, July 23, 2015).",
+      "holder_exposure": "Ordinary asset-management fee income (40.8% top federal ordinary + Medicare/SECA) converts into long-term capital-gain distributive shares (23.8% LTCG + NIIT) whenever cumulative net gains clear the waived fee hurdle.",
+      "mover_optionality": "Sponsors defer current tax on waived fees, satisfy GP capital commitments with pre-tax waived fees rather than after-tax cash, and capture a 17-point federal tax rate cut.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Elected prospectively by the Management Company / GP ahead of annual or semi-annual fee periods under LPA waiver mechanics.",
+        "source_refs": [
+          "prop-reg-1-707-2"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Requires advance pre-period irrevocable election and subsequent >3-year cumulative net capital gains.",
+        "source_refs": [
+          "irc-707a2a",
+          "prop-reg-1-707-2"
+        ]
+      },
+      "text_basis": {
+        "value": "ambiguity",
+        "detail": "IRC § 707(a)(2)(A) opens 'Under regulations prescribed by the Secretary,' while Prop. Reg. § 1.707-2 remains unfinalized since July 2015.",
+        "source_refs": [
+          "irc-707a2a",
+          "prop-reg-1-707-2"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in private-fund LPA fee-waiver sections and Schedule K-1 special profits allocations.",
+        "source_refs": [
+          "prop-reg-1-707-2"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "IRS audit recharacterization under statutory § 707(a)(2)(A) legislative history where waivers rely on gross or single-period gains.",
+        "source_refs": [
+          "irc-707a2a",
+          "prop-reg-1-707-2"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "17-percentage-point ordinary-to-capital tax rate spread (~$6.8M per $40M waived fee) plus pre-tax GP commitment substitution.",
+        "source_refs": [
+          "irc-707a2a",
+          "prop-reg-1-707-2"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Because IRC § 707(a)(2)(A) operates 'Under regulations prescribed by the Secretary' and Treasury's July 2015 fee-waiver rule (Prop. Reg. § 1.707-2) still awaits finalization more than a decade later, private-equity LPAs continue swapping 37%-taxed management fees for 20%-taxed priority capital-gain allocations structured around net-profit hurdles."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "prop-reg-1-707-2",
+      "locator": "80 Fed. Reg. 43652, Prop. Treas. Reg. § 1.707-2(b)(1) (Disguised Payment Elements)",
+      "text": "An arrangement will be treated as a disguised payment for services if-- (i) A person (service provider), either in a partner capacity or in anticipation of becoming a partner, performs services (directly or through its delegate) to or for the benefit of a partnership; (ii) There is a related direct or indirect allocation and distribution to such service provider; and (iii) The performance of such services and the allocation and distribution, when viewed together, are properly characterized as a transaction occurring between the partnership and a person acting other than in that person's capacity",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "treated as a disguised payment for services",
+        "performs services (directly or through its delegate) to or for the benefit of a partnership",
+        "related direct or indirect allocation and distribution to such service provider"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Proposed Treas. Reg. § 1.707-2(b)(1) reaching delegated management-company services paired with affiliated GP allocations."
+    },
+    {
+      "source_ref": "prop-reg-1-707-2",
+      "locator": "80 Fed. Reg. 43652, Preamble (Capped Allocations Presumptively Lacking Entrepreneurial Risk)",
+      "text": "An arrangement for an allocation and distribution to a service provider which involves limited risk as to amount and payment is treated as a fee under section 707(a)(2)(A). Congress specified examples of allocations that presumptively limit a partner's risk, including (i) capped allocations of income, (ii) allocations for a fixed number of years under which the income that will go to the partner is reasonably certain, (iii) continuing arrangements in which purported allocations and distributions are fixed in amount",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "limited risk as to amount and payment is treated as a fee under section 707(a)(2)(A)",
+        "capped allocations of income",
+        "purported allocations and distributions are fixed in amount"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "80 Fed. Reg. 43652 Preamble explaining why capped fee-equivalent allocations presumptively fail entrepreneurial-risk scrutiny."
+    }
+  ],
+  "interpretation": {
+    "position": "Leaving Prop. Treas. Reg. § 1.707-2 unfinalized with a purely prospective effective date enables private-fund LPAs to continue converting 2% fixed management fees into 20%-taxed priority LTCG shares (and pre-tax GP commitment credits) via cumulative-net-gain hurdles.",
+    "strongest_counterargument": "Treasury's 2015 preamble noted IRC § 707(a)(2)(A) is self-executing against riskless gross-income waivers, and modern LPAs subject waived-fee shares to whole-fund net-gain hurdles and LP clawbacks.",
+    "response": "Across diversified 10-year buyout funds where life-of-fund net gains comfortably exceed 2% annual fee caps, a cumulative net-gain priority catch-up carries low practical non-payment risk while capturing a 17-point federal rate spread.",
+    "outcome": "unresolved",
+    "source_refs": [
+      "irc-707a2a",
+      "prop-reg-1-707-2"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Enacted Internal Revenue Code § 707(a)(2)(A) and Proposed Treasury Regulation § 1.707-2, 80 Fed. Reg. 43652 (July 23, 2015 to 2026).",
+    "reviewed_sources": [
+      {
+        "id": "irc-707a2a",
+        "kind": "statute",
+        "title": "26 U.S.C. § 707(a)(2)(A) (Transactions Between Partner and Partnership: Disguised Payments for Services)",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "citation": "26 U.S.C. § 707(a)(2)(A)",
+        "pin_cite": "Subsec. (a)(2)(A)(i)-(iii)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapK-partI-sec707.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Enacted 1984 (current USCODE)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "prop-reg-1-707-2",
+        "kind": "regulation",
+        "title": "Treasury / IRS Notice of Proposed Rulemaking: Disguised Payments for Services (REG-115452-14; Prop. Treas. Reg. §§ 1.707-2 & 1.707-9)",
+        "publisher": "Federal Register (GovInfo)",
+        "citation": "80 Fed. Reg. 43652-43662 (July 23, 2015), Doc. No. 2015-17828",
+        "pin_cite": "Preamble & Prop. Treas. Reg. § 1.707-2(b)-(c)",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2015-07-23/html/2015-17828.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Published July 23, 2015",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Models a post-2015 cumulative-net-gain fee waiver clearing IRC § 1061's three-year carried-interest holding period."
+    ],
+    "documents_not_reviewed": [
+      "Individual fund IRS examination settlements on pre-2015 quarterly gross-income fee waivers."
+    ],
+    "non_claims": [
+      "Gross-income or riskless quarterly fee waivers lacking net-profit hurdles and clawbacks already face direct statutory § 707(a)(2)(A) recharacterization."
+    ]
+  },
+  "detection_prompt": "Inspect private-fund LPAs for elective management-fee waivers, GP cash-commitment offsets, single-period vs. whole-fund net-gain hurdles, and unconditional after-tax liquidation clawbacks.",
+  "related_advisories": [
+    "LVE-2026-0052",
+    "LVE-2026-0075",
+    "LVE-2026-0094",
+    "LVE-2026-0099"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

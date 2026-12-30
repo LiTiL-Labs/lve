@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0153",
+  "revision": 1,
+  "pin": "LVE-2026-0153@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0153",
+  "json_url": "https://lve.litil.ai/LVE-2026-0153.json",
+  "legacy_aliases": [],
+  "title": "The Blue Owl SPV Drop-Down Cash-Sweep Lockbox & Adviser-Replacement Event of Default",
+  "historical_tag": "(Blue Owl Capital Corp. / ORCC III Financing LLC, 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1050@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York / Federal (Investment Company Act § 15(a)(3))",
+  "affected_instrument": "ORCC III Financing LLC / Blue Owl Capital Corporation Loan and Servicing Agreement (as amended by Amendment No. 8, Form 8-K EX-10.1, dated Aug. 15, 2025, §§ 1.1, 8.3(a), 10.16(a) & 13.1(e), (h))",
+  "proposition": "In Blue Owl Capital Corporation's drop-down SPV credit facility with Société Générale, parent BDC transfers performing portfolio loans into bankruptcy-remote subsidiary ORCC III Financing LLC where Sections 8.3(a) and 10.16(a) cut off 100% of upstream cash distributions to the parent BDC (beyond minimal RIC tax distributions) upon any Borrowing Base Deficiency or Unmatured Event of Default, while Section 13.1(h) and the definition of 'Collateral Manager Event of Default' trigger a full facility Event of Default if Blue Owl Credit Advisors LLC ever ceases to act as Collateral Manager, effectively penalizing exercise of the BDC board's or shareholders' statutory termination right under Investment Company Act § 15(a)(3).",
+  "mechanics": [
+    "Parent BDC Blue Owl Capital Corporation ('Equityholder') contributes performing first-lien loans into wholly owned, bankruptcy-remote SPV ORCC III Financing LLC ('Borrower'), structurally subordinating OBDC's parent-level unsecured bondholders and common stockholders behind SPV secured lenders led by Société Générale.",
+    "Under Section 10.16(a) ('Distributions') and the Section 8.3(a)(i) 15-tier Interest Collection waterfall (EX-10.1, Aug. 15, 2025), any upstream cash distribution from the SPV to parent OBDC (at bottom Priority FIFTEENTH, aside from Priority SIXTH Permitted RIC Distributions) is frozen automatically upon any Borrowing Base Deficiency, Specified Borrowing Base Breach, or even an 'Unmatured Event of Default' or 'Unmatured Collateral Manager Event of Default,' sweeping 100% of SPV loan collections into senior debt paydown (Priority FIFTH/SEVENTH) or trapped cash accounts.",
+    "Crucially, Section 1.1 defines 'Collateral Manager Event of Default' clause (k) to fire automatically if 'Blue Owl Credit Advisors LLC or an entity as described in Section 7.2(c), as applicable, ceases to be the Collateral Manager' (other than an internal affiliate reorganization), which immediately triggers an SPV Event of Default under Section 13.1(h), creating a poisoned entrenchment lock against OBDC's independent directors or public stockholders ever exercising their non-waivable federal right under 15 U.S.C. § 80a-15(a)(3) to terminate the external Adviser without penalty."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "obdc-spv-lockbox-entrenchment",
+        "mode": "contract",
+        "class_pin": "LVC-1050@1",
+        "scenario_title": "SPV cash-sweep subordination and adviser-termination default poison pill",
+        "premise": "Credit-spread widening triggers an SPV Borrowing Base Deficiency while parent BDC unsecured bondholders await debt service and disaffected stockholders seek to replace the external Adviser under 1940 Act § 15(a)(3).",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "obdc-8k-2025",
+          "obdc-lsa-2025"
+        ],
+        "record_outcome": "Clauses verified verbatim in August 18, 2025 Form 8-K EX-10.1 (§§ 1.1, 8.3(a), 10.16(a), 13.1(e),(h)); unlitigated in live facility.",
+        "steps": [
+          {
+            "id": "spv-asset-dropdown",
+            "actor": "Parent BDC (OBDC)",
+            "clause_gate": "SPV True-Sale Contribution",
+            "move": "Transfers performing first-lien loans into bankruptcy-remote ORCC III Financing LLC pledged exclusively to SPV bank lenders.",
+            "effect": "Parent unsecured noteholders hold only a residual equity claim behind the SPV's 15-tier Section 8.3 waterfall.",
+            "source_refs": [
+              "obdc-8k-2025",
+              "obdc-lsa-2025"
+            ]
+          },
+          {
+            "id": "cash-trap-sweep",
+            "actor": "SPV Collateral Agent",
+            "clause_gate": "LSA §§ 8.3(a)(i)(E),(O) & 10.16(a)",
+            "move": "Freezes 100% of upstream Priority FIFTEENTH equity distributions upon a Borrowing Base Deficiency or Unmatured EoD and sweeps collections to pay down SPV loans.",
+            "effect": "Parent BDC is starved of cash from its best performing loan pool (beyond minimal RIC tax payouts) after a 3-to-13-business-day cure cliff.",
+            "source_refs": [
+              "obdc-lsa-2025"
+            ]
+          },
+          {
+            "id": "adviser-removal-default",
+            "actor": "SPV Agent / Entrenched Adviser",
+            "clause_gate": "LSA § 1.1 ('CM EoD' cl. (k)) & § 13.1(h)",
+            "move": "Declares a facility Event of Default and accelerates SPV debt if OBDC's Board or shareholders replace Blue Owl Credit Advisors LLC with a non-affiliate under 1940 Act § 15(a)(3).",
+            "effect": "Statutory 'without penalty' adviser termination right becomes practically unusable without triggering SPV foreclosure.",
+            "source_refs": [
+              "obdc-lsa-2025"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 carves 1940 Act § 15(a)(3) qualified-successor replacements out of Collateral Manager EoDs, but leaves parent unsecured bondholders exposed to unlimited SPV asset drop-downs and cash sweeps.",
+                "L2": "L2 caps PIK incentive fees and DIP roll-ups without imposing a parent unencumbered-asset coverage floor on SPV loan transfers."
+              },
+              "how_stopped": "L3 combines the L1 § 15(a)(3) replacement safe harbor with a mandatory >=1.50x parent unencumbered-asset coverage floor gating any portfolio transfer into a Financing Subsidiary."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Parent unsecured creditor coverage & 1940 Act § 15(a)(3) governance freedom",
+          "before_label": "Parent-Level Unsecured Baseline",
+          "after_label": "Under SPV LSA §§ 8.3, 10.16 & 13.1(h)",
+          "closed_label": "Under L3 Coverage + § 15(a) Rider",
+          "rows": [
+            {
+              "label": "Parent access to portfolio cash & unencumbered loans",
+              "before_text": "Direct pari passu access to BDC loan cash",
+              "after_text": "Frozen at SPV upon Borrowing Base dip / Unmatured EoD",
+              "closed_text": ">=1.50x unencumbered parent asset floor preserved",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 25,
+              "closed_weight": 85
+            },
+            {
+              "label": "Adviser entrenchment against § 15(a)(3) termination",
+              "before_text": "Terminable on 60 days' notice without penalty",
+              "after_text": "Non-affiliate replacement triggers SPV EoD",
+              "closed_text": "Qualified successor replacement exempt from EoD",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Source: ORCC III Financing LLC conformed Loan and Servicing Agreement (Blue Owl Capital Corp. Form 8-K EX-10.1, Aug. 18, 2025).",
+          "source_refs": [
+            "obdc-8k-2025",
+            "obdc-lsa-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-08-15"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-08-15"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Unexercised latent structural subordination and adviser-entrenchment covenant"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-08-18"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live SEC Form 8-K exhibit discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in ORCC III Financing LLC conformed Loan and Servicing Agreement"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-07-29"
+          },
+          "description": "ORCC III Financing LLC, Blue Owl Capital Corporation, Blue Owl Credit Advisors LLC, and Société Générale entered into the original SPV Loan and Servicing Agreement.",
+          "source_refs": [
+            "obdc-8k-2025",
+            "obdc-lsa-2025"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-08-15"
+          },
+          "description": "Parties executed Amendment No. 8 containing the full conformed Loan and Servicing Agreement (filed Aug. 18, 2025 on Form 8-K EX-10.1).",
+          "source_refs": [
+            "obdc-8k-2025",
+            "obdc-lsa-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Parent BDC unsecured noteholders and public stockholders relying on portfolio cash flows and 1940 Act § 15(a)(3) adviser-termination rights",
+      "moving_party": "SPV Secured Lenders (Société Générale syndicate) and entrenched external Adviser (Blue Owl Credit Advisors LLC)",
+      "protection_summary": "Parent BDC unsecured notes backed by BDC portfolio cash flows and statutory 60-day penalty-free adviser termination under 15 U.S.C. § 80a-15(a)(3).",
+      "protection_basis": "Parent unsecured indentures and Investment Company Act of 1940 § 15(a)(3).",
+      "holder_exposure": "During a credit downturn, SPV Borrowing Base Deficiencies (3-to-13-business-day cure window under § 13.1(e)) trap 100% of SPV loan cash inside the bankruptcy-remote subsidiary ahead of parent unsecured debt service, while replacing the external Adviser triggers an immediate SPV Event of Default and collateral foreclosure under § 13.1(h).",
+      "mover_optionality": "SPV bank lenders capture first-priority lockbox cash sweeps on cherry-picked performing loans, while the external Adviser gains a multi-hundred-million-dollar credit-default poison pill deterring board or activist replacement.",
+      "who": {
+        "value": "coalition",
+        "detail": "Drafted between SPV bank lenders and the affiliated external Adviser/Collateral Manager across the SPV Loan and Servicing Agreement.",
+        "source_refs": [
+          "obdc-lsa-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Cash trap fires upon any Borrowing Base Deficiency or Unmatured EoD (§§ 8.3(a)(i)(O), 10.16(a)); acceleration fires upon any non-affiliate Collateral Manager replacement (§ 13.1(h)).",
+        "source_refs": [
+          "obdc-lsa-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Clause (k) of 'Collateral Manager Event of Default' and § 13.1(h) impose severe SPV acceleration consequences on exercising federal 1940 Act § 15(a)(3) penalty-free adviser termination.",
+        "source_refs": [
+          "obdc-lsa-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Conformed 160-page SPV Loan and Servicing Agreement filed publicly as Form 8-K Exhibit 10.1 on August 18, 2025.",
+        "source_refs": [
+          "obdc-8k-2025",
+          "obdc-lsa-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once an Event of Default fires under § 13.1(e) or § 13.1(h), the Agent may accelerate SPV loans and foreclose on SPV collateral under § 13.3.",
+        "source_refs": [
+          "obdc-lsa-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Structural subordination of parent BDC unsecured bondholders behind SPV cash-sweep waterfalls and practical impairment of 1940 Act § 15(a)(3) governance control.",
+        "source_refs": [
+          "obdc-lsa-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Blue Owl's SPV credit agreement drops performing loans into a bankruptcy-remote subsidiary that freezes upstream cash to parent bondholders upon any borrowing-base dip or unmatured default and triggers an immediate Event of Default if the BDC ever replaces Blue Owl Credit Advisors under the 1940 Act."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "obdc-lsa-2025",
+      "locator": "ORCC III Financing LLC Loan and Servicing Agreement § 1.1 ('Collateral Manager Event of Default' cl. (k)) & § 10.16(a)",
+      "text": "“Collateral Manager Event of Default” means ... (k) Blue Owl Credit Advisors LLC or an entity as described in Section 7.2(c), as applicable, ceases to be the Collateral Manager; provided that a reorganization of the Collateral Manager during the normal course of business with an Affiliate shall not be a Collateral Manager Event of Default. ... Section 10.16 Distributions. (a) The Borrower shall not declare or make (i) payment of any distribution on or in respect of any equity interests ... if ... an Unmatured Event of Default, Event of Default ... or Collateral Manager Event of Default shall have occurred",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Blue Owl Credit Advisors LLC or an entity as described in Section 7.2(c), as applicable, ceases to be the Collateral Manager",
+        "The Borrower shall not declare or make (i) payment of any distribution on or in respect of any equity interests",
+        "Unmatured Event of Default, Event of Default ... or Collateral Manager Event of Default shall have occurred"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Conformed SPV Loan and Servicing Agreement making non-affiliate adviser replacement an immediate Event of Default while freezing upstream equity distributions to the parent BDC."
+    }
+  ],
+  "interpretation": {
+    "position": "Housing a BDC's cleanest first-lien loans inside bankruptcy-remote SPVs with 3-to-13-day Borrowing Base cash traps and adviser-removal Events of Default simultaneously subordinates parent unsecured bondholders and neutralizes the statutory 1940 Act § 15(a)(3) penalty-free adviser termination right.",
+    "strongest_counterargument": "Warehouse bank lenders underwrite the specific origination and workout platform of Blue Owl Credit Advisors and require key-manager protection and rapid borrowing-base cash sweeps in exchange for tight institutional spreads.",
+    "response": "Lenders can require an objectively qualified replacement collateral manager (or an orderly 180-day amortization window) rather than an immediate hair-trigger Event of Default on a 1940 Act § 15(a)(3) board/shareholder vote, and parent bond indentures can cap SPV asset encumbrance.",
+    "outcome": "untested",
+    "source_refs": [
+      "obdc-8k-2025",
+      "obdc-lsa-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "New York SPV structured-credit law and federal Investment Company Act § 15(a)(3) (SEC Form 8-K EX-10.1 filed Aug. 18, 2025).",
+    "reviewed_sources": [
+      {
+        "id": "obdc-8k-2025",
+        "kind": "filing",
+        "title": "Blue Owl Capital Corporation Form 8-K (Amendment No. 8 to ORCC III Financing LLC Loan and Servicing Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001655888, Acc. No. 0001193125-25-182710",
+        "pin_cite": "Items 1.01 & 2.03",
+        "url": "https://www.sec.gov/Archives/edgar/data/1655888/000119312525182710/d11645d8k.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Aug. 18, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "obdc-lsa-2025",
+        "kind": "agreement",
+        "title": "Blue Owl Capital Corporation Form 8-K Exhibit 10.1 (Amendment No. 8 & Conformed Loan and Servicing Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001655888, Acc. No. 0001193125-25-182710, EX-10.1",
+        "pin_cite": "§§ 1.1 ('Collateral Manager Event of Default' cl. (k)), 8.3(a)(i)(E),(O), 10.16(a) & 13.1(e),(h)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1655888/000119312525182710/d11645dex101.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Executed Aug. 15, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the structural interaction between SPV-level cash-trap / adviser-tie-in covenants and parent-level unsecured BDC notes and 1940 Act § 15(a)(3) governance."
+    ],
+    "documents_not_reviewed": [
+      "Separate Loan Sale and Contribution Agreement transferring individual loans from OBDC into ORCC III Financing LLC."
+    ],
+    "non_claims": [
+      "Drop-down SPV warehouse facilities are widely used across institutional BDCs to obtain lower-cost non-recourse financing; no Event of Default has occurred under ORCC III Financing LLC."
+    ]
+  },
+  "detection_prompt": "Cross-check parent BDC unsecured note indentures against subsidiary SPV Loan and Servicing Agreements (Form 8-K/10-K EX-10.x) for (1) absence of a parent unencumbered-asset floor, (2) 100% upstream distribution freezes triggered by 'Unmatured' defaults or Borrowing Base Deficiencies, and (3) 'Collateral Manager Event of Default' clauses triggered if the affiliated BDC Adviser is replaced under 1940 Act § 15(a)(3).",
+  "related_advisories": [
+    "LVE-2026-0151",
+    "LVE-2026-0152",
+    "LVE-2026-0023"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

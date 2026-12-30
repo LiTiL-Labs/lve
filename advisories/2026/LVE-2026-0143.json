@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0143",
+  "revision": 1,
+  "pin": "LVE-2026-0143@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0143",
+  "json_url": "https://lve.litil.ai/LVE-2026-0143.json",
+  "legacy_aliases": [],
+  "title": "The Salesforce Agentforce Non-Rollover Flex-Credit Sandbox Burn, Volume-Drop Renewal Repricing & External-Host Privacy Carve-Out",
+  "historical_tag": "(Salesforce MSA § 11.2, Flex Credits Rate Card & Einstein OFS, 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1049@1",
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "California",
+  "affected_instrument": "Salesforce Main Services Agreement §§ 3.2, 5.1, 9.1 & 11.2 (Updated Oct. 15, 2026) paired with Agentforce Flex Credits Rate Card (Updated Feb. 3, 2026) and Order Form Supplement for Einstein Features",
+  "proposition": "Salesforce's Agentforce consumption stack pairs non-cancellable, non-refundable prepaid Flex Credits that forfeit with zero rollover at the Order End Date against per-step multipliers (20 Flex Credits per autonomous Action in Production, 30 per Voice Action, and 16 Flex Credits per Action even inside non-production Sandbox testing, subject to unilateral multiplier updates 'from time to time'); if multi-step agent loops exceed committed credits, MSA Section 3.2 compels expansion orders or excess invoicing, yet if an over-committed customer reduces volume at renewal, MSA Section 11.2 wipes out historical unit discounts ('re-pricing at renewal without regard to the prior term's per-unit pricing'), while MSA Section 9.1(II)/(IV) strips IP indemnity on third-party combinations and the Einstein Supplement disapplies MSA privacy, security, and physical data-location commitments on external cloud infrastructure.",
+  "mechanics": [
+    "Under the Agentforce Flex Credits Rate Card (updated Feb. 3, 2026) and MSA § 5.1, Flex Credits are non-cancellable, non-refundable, and forfeit at the Order End Date ('no rollover will be permitted'), while every autonomous step burns 20 credits (30 Voice) in Production and 16 credits (24 Voice) per Action even in a 'Sandbox Environment', and 'Usage types and associated multipliers may be updated from time to time.'",
+    "If autonomous agent retries or QA sandbox tests exceed the initial pool, MSA § 3.2 compels coterminous mid-term expansion Order Forms or excess-usage invoices; conversely, if Customer buys a buffer pool and reduces unused subscription volume or term length at renewal, MSA § 11.2 ('any renewal in which subscription volume or subscription length for any Services has decreased from the prior term will result in re-pricing at renewal without regard to the prior term's per-unit pricing') strips negotiated enterprise discounts across the surviving renewal order.",
+    "MSA § 9.1(II) and (IV) exclude Salesforce's IP indemnification for combinations with non-SFDC data/processes or 'a Non-SFDC Application', while the Order Form Supplement for Einstein Features disapplies MSA privacy, security, and physical data-location commitments on portions hosted on external cloud infrastructure (such as AWS)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "sf-agentforce-ratchet",
+        "mode": "contract",
+        "class_pin": "LVC-1049@1",
+        "scenario_title": "Sandbox Flex-Credit burn, mid-year expansion lock, and Year-2 downsize repricing",
+        "premise": "Enterprise with a 45% seat discount buys $400K of Agentforce Flex Credits, triggers a $150K mid-year expansion from QA Sandbox + multi-step retries, then optimizes prompts and seeks to renew at $380K.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "sf-msa-2026",
+          "sf-flex-ratecard-2026",
+          "sf-einstein-ofs-2022"
+        ],
+        "record_outcome": "16-credit Sandbox multiplier, zero rollover, and § 11.2 volume-decrease repricing verified verbatim in 2026 Salesforce legal PDFs.",
+        "steps": [
+          {
+            "id": "sandbox-and-retry-burn",
+            "actor": "QA & Agentforce Workflows",
+            "clause_gate": "Flex Rate Card + MSA §§ 3.2 & 5.1",
+            "move": "Runs regression tests in Sandbox (16 credits/Action) while production agents execute multi-step tool retries.",
+            "effect": "Depletes initial pool and compels a $150K coterminous expansion Order Form (while unburned year-end credits forfeit with 0% rollover).",
+            "source_refs": [
+              "sf-msa-2026",
+              "sf-flex-ratecard-2026"
+            ]
+          },
+          {
+            "id": "renewal-downsize-wipeout",
+            "actor": "Salesforce Renewals",
+            "clause_gate": "MSA § 11.2 Repricing Clause",
+            "move": "Reprices Year-2 renewal 'without regard to the prior term's per-unit pricing' when Customer reduces total volume from $550K to $380K.",
+            "effect": "Strips the negotiated 45% unit discount toward list price, erasing savings from prompt optimization.",
+            "source_refs": [
+              "sf-msa-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 pins mid-term multipliers and eliminates Sandbox credit burn, yet leaves year-end forfeiture and § 11.2 renewal repricing active.",
+                "L2": "L2 restores DPA parity on external cloud sub-hosts and narrows § 9.1 combination carve-outs without locking renewal downsizing unit rates."
+              },
+              "how_stopped": "L3 rolls unused prepaid credits into consecutive Renewal Terms and preserves contracted per-unit discount percentages on volume reductions up to 50%."
+            }
+          },
+          {
+            "id": "external-host-carveout",
+            "actor": "External Sub-Host / Connector",
+            "clause_gate": "Einstein OFS + MSA § 9.1(II), (IV)",
+            "move": "Disapplies MSA physical data-location/security clauses on AWS-hosted Einstein components and excludes Non-SFDC combinations from IP indemnity.",
+            "effect": "Shifts external connector IP claims and physical data-residency variance outside core MSA covenants.",
+            "source_refs": [
+              "sf-msa-2026",
+              "sf-einstein-ofs-2022"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Agentic credit predictability and renewal downsizing protection",
+          "before_label": "Expected Utility Pricing",
+          "after_label": "Under Rate Card + MSA § 11.2",
+          "closed_label": "Under L3 Rollover & Price-Hold",
+          "rows": [
+            {
+              "label": "Renewal right-sizing and Sandbox testing economics",
+              "before_text": "0 Sandbox burn, credit rollover, linear downsize savings",
+              "after_text": "16-credit Sandbox burn, 0% rollover, 45% discount strip",
+              "closed_text": "0 Sandbox burn, rollover enabled, unit discount locked",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 15,
+              "closed_weight": 90
+            },
+            {
+              "label": "Vendor two-way revenue-ratchet leverage",
+              "before_text": "Spend tracks production agent consumption",
+              "after_text": "§ 3.2 mid-term upsell + § 11.2 downsize list repricing",
+              "closed_text": "Pinned multipliers and protected per-unit discount tier",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 90,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Compares Feb. 3, 2026 Agentforce Flex Credits Rate Card and Oct. 15, 2026 Salesforce MSA §§ 3.2 and 11.2.",
+          "source_refs": [
+            "sf-msa-2026",
+            "sf-flex-ratecard-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-02-03"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-10-15"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live published Salesforce MSA and Agentforce Flex Credits Rate Card"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-02-03"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public contract discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in published October 2026 Salesforce MSA"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-03"
+          },
+          "description": "Salesforce published updated Agentforce Flex Credits Rate Card setting 20-prod / 16-sandbox Action multipliers, zero rollover, and unilateral multiplier updates.",
+          "source_refs": [
+            "sf-flex-ratecard-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-15"
+          },
+          "description": "Salesforce updated Main Services Agreement preserving § 3.2 overage expansion demands and § 11.2 volume-decrease renewal repricing.",
+          "source_refs": [
+            "sf-msa-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Enterprise CRM and Agentforce customers committing prepaid Flex Credits alongside discounted seat subscriptions",
+      "moving_party": "Salesforce, Inc. enforcing Flex Credit multipliers, zero rollover, and MSA § 11.2 volume-decrease repricing",
+      "protection_summary": "Negotiated enterprise volume discounts, sandbox development testing, and MSA data-location/security commitments.",
+      "protection_basis": "Enterprise Order Form pricing schedule and Salesforce Main Services Agreement.",
+      "holder_exposure": "QA testing in Sandbox burns 16 credits per Action (80% of production rate), unburned credits forfeit at year-end, mid-year overages ratchet annual commit upward under § 3.2, and cutting volume at renewal strips negotiated per-unit discounts under § 11.2.",
+      "mover_optionality": "Vendor captures upward mid-term commits when agent loops over-consume while blocking downward spend reductions at renewal by threatening full list-price repricing.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Rate Card multipliers update 'from time to time' and § 11.2 repricing triggers automatically on any renewal volume or term reduction.",
+        "source_refs": [
+          "sf-msa-2026",
+          "sf-flex-ratecard-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered during mid-term credit depletion (§ 3.2), Order End Date forfeiture, or Year-2 renewal downsizing (§ 11.2).",
+        "source_refs": [
+          "sf-msa-2026",
+          "sf-flex-ratecard-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "MSA § 11.2 expressly authorizes repricing 'without regard to the prior term's per-unit pricing' whenever volume decreases.",
+        "source_refs": [
+          "sf-msa-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Published in the MSA and Flex Credits Rate Card PDF incorporated into Agentforce Order Forms.",
+        "source_refs": [
+          "sf-msa-2026",
+          "sf-flex-ratecard-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Unused Flex Credits forfeit permanently on the Order End Date with zero rollover or refund.",
+        "source_refs": [
+          "sf-flex-ratecard-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Sandbox credit depletion, year-end credit forfeiture, and loss of enterprise per-unit discount tiers upon renewal downsizing.",
+        "source_refs": [
+          "sf-msa-2026",
+          "sf-flex-ratecard-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Salesforce's Agentforce Rate Card charges 16 Flex Credits per Action even in Sandbox testing and forfeits unused credits at year-end, while MSA § 11.2 strips negotiated per-unit discounts at renewal if the customer reduces its volume."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sf-flex-ratecard-2026",
+      "locator": "Agentforce Flex Credits Rate Card (Feb. 3, 2026) & Main Services Agreement § 11.2 (Oct. 15, 2026)",
+      "text": "Flex Credits must be used before the Order End Date set forth in the Usage Details table on the Order Form, and no rollover will be permitted. Customer consumes Flex Credits at the applicable multiplier rate based on the Usage Type identified below. ... Usage types and associated multipliers may be updated from time to time. ... Notwithstanding anything to the contrary, any renewal in which subscription volume or subscription length for any Services has decreased from the prior term will result in re-pricing at renewal without regard to the prior term’s per-unit pricing.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Flex Credits must be used before the Order End Date set forth in the Usage Details table on the Order Form, and no rollover will be permitted.",
+        "Usage types and associated multipliers may be updated from time to time.",
+        "any renewal in which subscription volume or subscription length for any Services has decreased from the prior term will result in re-pricing at renewal"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Zero-rollover Flex Credits with variable multipliers paired with MSA § 11.2's total unit-discount reset on any renewal volume decrease."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining 16-credit Sandbox testing charges, zero annual credit rollover, and MSA § 11.2's unit-discount wipeout on any renewal volume decrease traps buyers whether they under-commit or over-commit.",
+    "strongest_counterargument": "Sandbox LLM inference consumes real GPU compute, and enterprise per-unit discount tiers are underwritten against a specific annual volume commitment.",
+    "response": "Because enterprises cannot predict multi-step autonomous Action counts before production deployment, penalizing under-estimation with coterminous mid-year expansion locks (§ 3.2) while penalizing over-estimation or prompt-efficiency gains with 0% rollover and full § 11.2 discount forfeiture creates a one-way spend ratchet.",
+    "outcome": "untested",
+    "source_refs": [
+      "sf-msa-2026",
+      "sf-flex-ratecard-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Published Salesforce Main Services Agreement (Oct. 15, 2026), Flex Credits Rate Card (Feb. 3, 2026), and Einstein OFS (California law).",
+    "reviewed_sources": [
+      {
+        "id": "sf-msa-2026",
+        "kind": "agreement",
+        "title": "Salesforce Main Services Agreement (Updated October 15, 2026)",
+        "publisher": "Salesforce, Inc.",
+        "citation": "SFDC-MSA (Oct. 15, 2026)",
+        "pin_cite": "§§ 2.5, 3.1, 3.2, 5.1, 9.1(I)-(IV), 11.2",
+        "url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/salesforce_MSA.pdf",
+        "retrieved_date": "2026-12-29",
+        "version": "Updated Oct. 15, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sf-flex-ratecard-2026",
+        "kind": "fee-schedule",
+        "title": "Salesforce Agentforce Flex Credits Rate Card (Updated February 3, 2026)",
+        "publisher": "Salesforce, Inc.",
+        "citation": "Flex-Credits-Rate-Card-02.03.2026.pdf",
+        "pin_cite": "p. 1 (No Rollover, Unilateral Multiplier Updates & 20 Prod / 16 Sandbox Action Multipliers)",
+        "url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/agentforce/Flex-Credits-Rate-Card-02.03.2026.pdf",
+        "retrieved_date": "2026-12-29",
+        "version": "Updated Feb. 3, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sf-einstein-ofs-2022",
+        "kind": "agreement",
+        "title": "Order Form Supplement for Einstein Features",
+        "publisher": "Salesforce, Inc.",
+        "citation": "Order Form Supplement for Einstein Features",
+        "pin_cite": "p. 1 (External Cloud Infrastructure Privacy, Security & Data-Location Carve-Out)",
+        "url": "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/documents/legal/misc/order-form-supplement-for-einstein-features-SFDC.pdf",
+        "retrieved_date": "2026-12-29",
+        "version": "Published SFDC Legal",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates standard Salesforce MSA, Flex Credits Rate Card, and Einstein Supplement absent custom Enterprise License Agreement renewal price-hold riders."
+    ],
+    "documents_not_reviewed": [
+      "Customer-specific Order Form renewal uplift caps and negotiated Enterprise DPA addenda."
+    ],
+    "non_claims": [
+      "Large enterprise customers routinely negotiate bespoke renewal uplift caps overriding MSA § 11.2 when spotted prior to signing."
+    ]
+  },
+  "detection_prompt": "Audit consumption rate cards for non-production Sandbox credit multipliers, zero-rollover expiration, and unilateral mid-term multiplier updates, and cross-read MSA renewal clauses for per-unit discount forfeiture upon any volume decrease.",
+  "related_advisories": [
+    "LVE-2026-0139",
+    "LVE-2026-0145",
+    "LVE-2026-0146",
+    "LVE-2026-0147"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1052",
+  "revision": 1,
+  "pin": "LVC-1052@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1052@1",
+  "title": "Convertible indenture make-whole table cliffs, capped-call dealer Announcement-Event haircuts, and VWAP floor resets",
+  "domains": [
+    "Securities & Derivatives",
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1024@1",
+    "LVC-1036@1",
+    "LVC-1047@1"
+  ],
+  "mechanism": "Equity-linked debt indentures, derivative confirmations, standby equity facilities, and retail structured notes embed asymmetric valuation and settlement cliffs that strip option value or force dilutive share delivery during volatility spikes: convertible indentures misalign redemption-notice conversion deadlines, impose 20-to-40-day post-surrender VWAP pricing lags, and zero out make-whole shares above a hard table stock-price ceiling; sibling capped-call and registered forward confirmations empower dealer banks acting as sole Calculation Agent and Hedging Party to cut cap prices on rumored or abandoned M&A announcements or force 1-day physical share settlement upon a 200-bps stock-borrow spike; SEPA notes convert nominal floor prices into monthly cash-amortization or floor-reduction coercion; and worst-of barrier notes embed day-one fair-value haircuts alongside final-day knock-in cliffs.",
+  "detection_focus": "Cross-check convertible redemption notice contents (Article 16) against actual conversion-privilege and make-whole cutoff timestamps (Article 14), upper column caps in Make-Whole Fundamental Change tables, and Observation Period VWAP lengths; audit Capped Call and Forward Confirmations for 'Announcement Event', 'Hedging Disruption' pricing insertions, and 200-bps 'Stock Borrow Event' 1-day acceleration triggers; inspect SEPA notes for sub-floor monthly cash amortization triggers; and check Form 424B2 structured notes for day-one estimated-value discounts, worst-of single-day barrier cliffs, and affiliate Calculation Agent discretion.",
+  "defeating_conditions": [
+    "Synchronizing redemption-notice conversion cutoffs verbatim across Articles 14 and 16, replacing hard upper make-whole table zero-out cliffs with asymptotic Black-Scholes option-value floors, and capping combination-settlement observation windows or granting withdrawal rights upon >10% VWAP dislocation.",
+    "Confining Capped Call adjustments strictly to binding signed acquisition agreements with mandatory reversal upon abandonment and independent third-party dealer quotation disputes, adding 15-business-day cure/cash-election buffers to Forward Stock Borrow Events, removing sub-floor cash-amortization coercion in SEPA notes, and requiring averaged multi-day barrier observation plus fee-adjusted day-one fair-value floors >=98% of par in retail structured notes."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Cutoff synchronization, signed-agreement Announcement-Event gates, and day-one fair-value floor disclosure",
+      "requirement": "Synchronize convertible redemption conversion deadlines verbatim across notice and conversion articles, restrict Capped Call Announcement-Event adjustments to signed definitive transaction agreements with mandatory abandonment reversal, and prohibit smuggling pricing or volatility terms into Hedging Disruption.",
+      "criteria": [
+        "Aligns mandatory Redemption Notice text in Section 16.02(c)(v) verbatim with the actual conversion and Make-Whole cutoff timestamp in Sections 14.01 and 14.03 (and credits timely reliance on any later deadline printed in an issuer Redemption Notice).",
+        "Restricts Capped Call 'Announcement Event' triggers to publicly filed binding Merger or Tender Offer agreements, mandates full symmetric cap restoration upon deal abandonment, and excludes volatility and pricing-cost changes from 'Hedging Disruption' where 'Increased Cost of Hedging' is Not Applicable."
+      ],
+      "rider": "Every Redemption Notice shall state the identical Scheduled Trading Day conversion and Make-Whole cutoff specified in Article 14 (and any Note surrendered prior to a later timestamp stated in a Redemption Notice shall be honored with full Additional Shares). Under any Capped Call Confirmation, an Announcement Event shall occur solely upon public filing of a binding definitive agreement for a Merger Event or Tender Offer, any Cap Price adjustment shall be reversed in full upon abandonment or termination thereof, and neither volatility shifts nor hedging price increases shall constitute a Hedging Disruption.",
+      "residual_risk": "Hard upper Stock Price ceilings in Make-Whole tables, 40-day combination-settlement VWAP lags, 1-day Forward Stock-Borrow accelerations, SEPA sub-floor cash-amortization traps, and worst-of structured-note cliffs remain active."
+    },
+    "L2": {
+      "title": "Make-whole upper-cap preservation, forward borrow-spike cash/cure buffer, and SEPA sub-floor standstill",
+      "requirement": "Extend L1 to preserve intrinsic and minimum time-value shares above the upper Make-Whole table column, shorten Observation Periods to <=10 VWAP Trading Days, grant issuers a 15-Business-Day fee pass-through or cash-settlement option before any Forward Stock-Borrow acceleration, and suspend SEPA cash amortization while shares trade below the Floor Price absent issuer default.",
+      "criteria": [
+        "Aligns mandatory Redemption Notice text in Section 16.02(c)(v) verbatim with the actual conversion and Make-Whole cutoff timestamp in Sections 14.01 and 14.03 (and credits timely reliance on any later deadline printed in an issuer Redemption Notice).",
+        "Restricts Capped Call 'Announcement Event' triggers to publicly filed binding Merger or Tender Offer agreements, mandates full symmetric cap restoration upon deal abandonment, and excludes volatility and pricing-cost changes from 'Hedging Disruption' where 'Increased Cost of Hedging' is Not Applicable.",
+        "Replaces the zero-Additional-Shares cliff above the highest Make-Whole table Stock Price column with continuous interpolation or an explicit minimum time-value floor, and caps Combination Settlement Observation Periods at 10 consecutive VWAP Trading Days.",
+        "Requires at least 15 Business Days' notice and an issuer right to reimburse excess borrow spread above 200 bps (or elect staggered cash settlement) before a Forward Dealer may declare a Stock Borrow Event Termination Settlement Date.",
+        "Eliminates mandatory monthly cash-plus-premium Amortization Event repayments triggered solely by market VWAP trading below the SEPA Note Floor Price, deferring conversions without penalty until VWAP recovers above the Floor Price."
+      ],
+      "rider": "Every Redemption Notice shall state the identical Scheduled Trading Day conversion and Make-Whole cutoff specified in Article 14 (and any Note surrendered prior to a later timestamp stated in a Redemption Notice shall be honored with full Additional Shares). Under any Capped Call Confirmation, an Announcement Event shall occur solely upon public filing of a binding definitive agreement for a Merger Event or Tender Offer, any Cap Price adjustment shall be reversed in full upon abandonment or termination thereof, and neither volatility shifts nor hedging price increases shall constitute a Hedging Disruption. For Stock Prices exceeding the highest column of the Make-Whole table, Additional Shares shall decay continuously along the issue-date implied-volatility curve rather than dropping to zero, and no Observation Period shall exceed ten (10) consecutive VWAP Trading Days. No Stock Borrow Event shall permit a Forward Dealer to designate a Termination Settlement Date unless Counterparty declines within fifteen (15) Business Days to reimburse incremental borrow costs above 200 basis points per annum or elect staggered Cash Settlement, and market VWAP trading below a Note Floor Price shall suspend Variable-Price conversions without triggering cash Amortization Event prepayments or Floor Price Reduction Notices.",
+      "residual_risk": "Dealer Calculation Agents still retain unilateral model-input discretion during derivative adjustments or market disruptions, and worst-of retail barrier notes still impose unbuffered final-day principal cliffs."
+    },
+    "L3": {
+      "title": "Independent third-party dealer dispute quotes and structured-note averaged buffers with >=98% initial value",
+      "requirement": "Extend L1 and L2 to bind all Calculation Agent and Determining Party adjustments across Capped Calls, Forwards, and Structured Notes to executable quotes from three unaffiliated dealers, replace single-day worst-of knock-in cliffs with averaged basket buffers, and cap day-one issuer estimated-value haircuts at 2%.",
+      "criteria": [
+        "Aligns mandatory Redemption Notice text in Section 16.02(c)(v) verbatim with the actual conversion and Make-Whole cutoff timestamp in Sections 14.01 and 14.03 (and credits timely reliance on any later deadline printed in an issuer Redemption Notice).",
+        "Restricts Capped Call 'Announcement Event' triggers to publicly filed binding Merger or Tender Offer agreements, mandates full symmetric cap restoration upon deal abandonment, and excludes volatility and pricing-cost changes from 'Hedging Disruption' where 'Increased Cost of Hedging' is Not Applicable.",
+        "Replaces the zero-Additional-Shares cliff above the highest Make-Whole table Stock Price column with continuous interpolation or an explicit minimum time-value floor, and caps Combination Settlement Observation Periods at 10 consecutive VWAP Trading Days.",
+        "Requires at least 15 Business Days' notice and an issuer right to reimburse excess borrow spread above 200 bps (or elect staggered cash settlement) before a Forward Dealer may declare a Stock Borrow Event Termination Settlement Date.",
+        "Eliminates mandatory monthly cash-plus-premium Amortization Event repayments triggered solely by market VWAP trading below the SEPA Note Floor Price, deferring conversions without penalty until VWAP recovers above the Floor Price.",
+        "Entitles the issuer or noteholder to dispute any Calculation Agent or Determining Party adjustment or Market Disruption valuation by averaging binding mid-market quotations from three unaffiliated market-making dealers.",
+        "Replaces single-day worst-of index knock-in cliffs in retail structured notes with equally weighted basket buffers measured across a 5-to-10-day final averaging window and requires day-one issuer estimated fair value of at least 98.0% of par issue price."
+      ],
+      "rider": "Every Redemption Notice shall state the identical Scheduled Trading Day conversion and Make-Whole cutoff specified in Article 14 (and any Note surrendered prior to a later timestamp stated in a Redemption Notice shall be honored with full Additional Shares). Under any Capped Call Confirmation, an Announcement Event shall occur solely upon public filing of a binding definitive agreement for a Merger Event or Tender Offer, any Cap Price adjustment shall be reversed in full upon abandonment or termination thereof, and neither volatility shifts nor hedging price increases shall constitute a Hedging Disruption. For Stock Prices exceeding the highest column of the Make-Whole table, Additional Shares shall decay continuously along the issue-date implied-volatility curve rather than dropping to zero, and no Observation Period shall exceed ten (10) consecutive VWAP Trading Days. No Stock Borrow Event shall permit a Forward Dealer to designate a Termination Settlement Date unless Counterparty declines within fifteen (15) Business Days to reimburse incremental borrow costs above 200 basis points per annum or elect staggered Cash Settlement, and market VWAP trading below a Note Floor Price shall suspend Variable-Price conversions without triggering cash Amortization Event prepayments or Floor Price Reduction Notices. Any Calculation Agent or Determining Party adjustment, Cap Price modification, or Market Disruption valuation objected to within five (5) Business Days shall be reset to the arithmetic mean of firm mid-market quotations from three unaffiliated equity-derivatives dealers, and retail index-linked Barrier Notes shall measure downside protection on a buffered basket basis over at least five (5) final averaging days with an issue-date estimated value of not less than 98.0% of stated principal.",
+      "residual_risk": "Underlying equity dilution at maturity and issuer credit risk on unsecured senior notes remain core commercial terms."
+    }
+  }
+}

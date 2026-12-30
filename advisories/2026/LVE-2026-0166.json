@@ -1,0 +1,386 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0166",
+  "revision": 1,
+  "pin": "LVE-2026-0166@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0166",
+  "json_url": "https://lve.litil.ai/LVE-2026-0166.json",
+  "legacy_aliases": [],
+  "title": "The Hovnanian / GSO Subsidiary Coupon Freeze & $333M Manufactured CDS Default",
+  "historical_tag": "(Hovnanian / GSO, 2018 to ISDA NTCE, 2019)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1053@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "2014 ISDA Credit Derivatives Definitions § 4.5 ('Failure to Pay') & K. Hovnanian Enterprises, Inc. 13.5% Senior Notes due 2026 / 5.0% Senior Notes due 2040 Indenture Covenant Barring Interest on $26.0M Affiliate-Held 8.000% Senior Notes due 2019 (Form 8-K, Feb. 2 & May 1, 2018)",
+  "proposition": "Because Section 4.5 of the unamended 2014 ISDA Credit Derivatives Definitions triggered a 'Failure to Pay' Credit Event upon ANY missed payment >=$1.0 million after the grace period without requiring causal financial distress or excluding affiliate-held debt, Blackstone's credit arm GSO Capital Partners offered healthy-liquidity homebuilder Hovnanian Enterprises below-market 5.0% 2040 refinancing conditioned on an indenture covenant FORBIDDING Hovnanian from paying a $1.04 million semi-annual coupon on $26.0 million of 8.000% 2019 Notes newly parked inside wholly owned non-guarantor subsidiary K. Hovnanian at Sunrise Trail III, LLC (while paying 100% of third-party bondholders on time), engineering a zero-harm technical default on May 1, 2018 to trigger payouts on ~$333 million of GSO's single-name CDS protection and prompting SEC/CFTC intervention plus ISDA's July 2019 Narrowly Tailored Credit Event (NTCE) Supplement.",
+  "mechanics": [
+    "On December 28, 2017 and February 1, 2018, GSO financed an exchange offer in which wholly owned non-guarantor subsidiary K. Hovnanian at Sunrise Trail III, LLC acquired $26.0 million of K. Hovnanian's 8.000% Senior Notes due 2019 while K. Hovnanian issued new 13.5% 2026 Notes and ultra-cheap 5.0% 2040 Notes (creating a deeply discounted deliverable bond for a CDS auction).",
+    "To guarantee a technical ISDA Credit Event without hurting outside creditors or triggering cross-acceleration, the new 2026/2040 Notes Indenture included an express negative covenant declaring that K. Hovnanian 'shall not ... make any interest payments on the Purchased 8.0% Notes prior to their stated maturity' (Form 8-K, Feb. 2, 2018), so on May 1, 2018 Hovnanian paid every public 8.000% noteholder in full while deliberately skipping the $1.04M internal coupon owed to Sunrise Trail (exceeding ISDA's $1.0M Payment Requirement).",
+    "Protection seller Solus Alternative Asset Management sued in SDNY (No. 1:18-cv-00232-LTS; preliminary injunction denied Jan. 29, 2018 for lack of irreparable harm; settled May 2018 after CFTC/SEC warnings caused GSO/Hovnanian to cure before grace-period expiry), leading SEC/CFTC/FCA Chairs to issue their June 24, 2019 Joint Statement (PR 2019-106) and ISDA to publish the July 15, 2019 NTCE Supplement adding the 'Credit Deterioration Requirement' to Section 4.5."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Following regulatory pressure (SEC/CFTC/FCA Joint Statement PR 2019-106), the ISDA 2019 Narrowly Tailored Credit Event Supplement (effective Jan. 27, 2020) amended Section 4.5 to add the Credit Deterioration Requirement and Fallback Discounting on deep-discount deliverable bonds for adhering confirmations.",
+      "source_refs": [
+        "isda-ntce-2019",
+        "sec-cftc-fca-2019"
+      ]
+    },
+    "paths": [
+      {
+        "id": "hovnanian-gso-manufactured-cds-default",
+        "mode": "contract",
+        "class_pin": "LVC-1053@1",
+        "scenario_title": "Subsidiary bond purchase + indenture coupon freeze manufactures $1.04M technical CDS Failure to Pay",
+        "premise": "Fund holds ~$333M of single-name CDS protection on liquid homebuilder and offers below-market 5.0% 2040 refinancing.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "hov-feb2018-8k",
+          "hov-may2018-8k",
+          "hov-q2-2018-10q",
+          "isda-ntce-2019"
+        ],
+        "record_outcome": "SDNY denied preliminary injunction Jan. 29, 2018; $1.04M missed May 1, 2018; settled post-regulatory warning; closed in standard CDS via July 15, 2019 ISDA NTCE Supplement.",
+        "steps": [
+          {
+            "id": "park-notes-in-non-guarantor-sub",
+            "actor": "Reference Entity & CDS Buyer (Hovnanian & GSO)",
+            "clause_gate": "Exchange Offer & 2026/2040 Notes Indenture Covenant",
+            "move": "Wholly owned non-guarantor subsidiary Sunrise Trail acquires $26.0M of 8.000% 2019 Notes while new GSO-backed 2026/2040 Indenture expressly prohibits paying interest on those Affiliate-held Notes.",
+            "effect": "Isolates a scheduled $1.04M semi-annual coupon (> $1.0M ISDA Payment Requirement) inside an internal subsidiary that will never accelerate.",
+            "source_refs": [
+              "hov-feb2018-8k"
+            ]
+          },
+          {
+            "id": "selective-internal-coupon-skip",
+            "actor": "Issuer (K. Hovnanian Enterprises, Inc.)",
+            "clause_gate": "2014 ISDA Credit Derivatives Definitions § 4.5 ('Failure to Pay')",
+            "move": "Pays 100% of external 8.000% bondholders on May 1, 2018 while skipping the $1.04M coupon owed to Sunrise Trail.",
+            "effect": "Starts the 30-day grace clock toward an industry-wide ISDA Failure to Pay Credit Event with zero harm to outside bondholders.",
+            "source_refs": [
+              "hov-may2018-8k"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 incorporates the ISDA 2019 NTCE Credit Deterioration Requirement into Section 4.5 and excludes missed payments on affiliate- or subsidiary-held debt from constituting a Default or Failure to Pay."
+            }
+          },
+          {
+            "id": "deliver-deep-discount-2040-bonds",
+            "actor": "CDS Protection Buyer (GSO)",
+            "clause_gate": "ISDA CDS Auction & Cheapest-to-Deliver Rules",
+            "move": "Triggers CDS settlement across ~$333M of protection using newly created low-coupon 5.0% 2040 Notes trading far below par to depress auction recovery (prior to regulatory-pressured pre-expiry settlement).",
+            "effect": "Inflates CDS protection payout far beyond the financing subsidy granted to the issuer.",
+            "source_refs": [
+              "hov-feb2018-8k",
+              "hov-q2-2018-10q",
+              "isda-ntce-2019"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "CDS Trigger Status & Deliverable Auction Loss on $1.04M Internal Skip",
+          "before_label": "Bona Fide Non-Defaulting Issuer",
+          "after_label": "Unamended 2014 ISDA § 4.5 Exploit",
+          "closed_label": "Under L1 / 2019 ISDA NTCE Supplement",
+          "rows": [
+            {
+              "label": "CDS Failure-to-Pay Exposure (~$333M Notional)",
+              "before_text": "$0 Credit Event (all public debt paid)",
+              "after_text": "Triggered by $1.04M skip to own subsidiary",
+              "closed_text": "Blocked by Credit Deterioration & affiliate exclusion",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 5,
+              "closed_weight": 100
+            },
+            {
+              "label": "Artificial 5.0% 2040 Cheapest-to-Deliver Haircut",
+              "before_text": "No auction settlement",
+              "after_text": "Deep-discount 2040 bond inflates CDS payout",
+              "closed_text": "NTCE § 3.8 Fallback Discounting caps claim",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 95,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Based on Hovnanian Form 8-K filings (Feb. 2 & May 1, 2018), Solus v. GSO (S.D.N.Y. No. 18-cv-00232), and ISDA 2019 NTCE Supplement (July 15, 2019).",
+          "source_refs": [
+            "hov-feb2018-8k",
+            "hov-may2018-8k",
+            "isda-ntce-2019"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2018-02-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2018-02-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2018-05-01"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2017-12-28"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2018-01-11"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2018-01-29"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2019-07-15"
+      },
+      "history": [
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-01-11"
+          },
+          "description": "Solus sued GSO and Hovnanian in SDNY (No. 1:18-cv-00232-LTS); Judge Swain denied pre-closing preliminary injunctive relief on January 29, 2018, and the Sunrise Trail exchange closed February 1, 2018.",
+          "source_refs": [
+            "hov-feb2018-8k",
+            "hov-q2-2018-10q"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-05-01"
+          },
+          "description": "Hovnanian paid all outside 8.000% noteholders while deliberately missing the $1.04M coupon on Sunrise Trail's $26.0M Affiliate-Held Notes as mandated by the GSO 2026/2040 Indenture.",
+          "source_refs": [
+            "hov-may2018-8k"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-07-15"
+          },
+          "description": "Following CFTC, FCA, and June 24, 2019 Joint SEC/CFTC/FCA warnings (PR 2019-106), ISDA published the 2019 Narrowly Tailored Credit Event Supplement adding the Section 4.5 Credit Deterioration Requirement.",
+          "source_refs": [
+            "sec-cftc-fca-2019",
+            "isda-ntce-2019"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Closed by Amendment",
+  "profiles": [
+    {
+      "protected_party": "Single-name CDS protection sellers (including Solus Alternative Asset Management) writing default insurance on Hovnanian",
+      "moving_party": "Net-short CDS protection buyer (GSO Capital Partners / Blackstone) acting in concert with Reference Entity (Hovnanian)",
+      "protection_summary": "Premise that Reference Entities seek to avoid default and that Failure to Pay reflects genuine inability or refusal to pay external debt.",
+      "protection_basis": "2014 ISDA Credit Derivatives Definitions § 4.5 ('Failure to Pay', $1.0M Payment Requirement).",
+      "holder_exposure": "A solvent issuer accepts subsidized 5.0% 2040 financing in exchange for covenanting NOT to pay $1.04M of interest to its own non-guarantor subsidiary, manufacturing an ISDA Failure to Pay and delivering depressed 40-year 5.0% bonds into the CDS auction to maximize protection sellers' loss.",
+      "mover_optionality": "Trades an interest-rate subsidy on a $185M refinancing for a full auction payout on ~$333M of CDS protection.",
+      "who": {
+        "value": "coalition",
+        "detail": "Requires bilateral collusion between the CDS protection buyer providing cheap capital and the corporate Reference Entity.",
+        "source_refs": [
+          "hov-feb2018-8k",
+          "isda-ntce-2019"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Missed internal coupon must exceed ISDA's $1,000,000 Payment Requirement ($1.04M on $26M of 8.000% Notes) and remain uncured past the 30-day grace period.",
+        "source_refs": [
+          "hov-may2018-8k",
+          "isda-ntce-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "Unamended 2014 ISDA § 4.5 contained zero requirement that non-payment stem from credit deterioration and zero carve-out for affiliate-held notes.",
+        "source_refs": [
+          "isda-ntce-2019"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in Hovnanian's Dec. 28, 2017, Feb. 2, 2018, and May 1, 2018 Form 8-K filings.",
+        "source_refs": [
+          "hov-feb2018-8k",
+          "hov-may2018-8k"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Reversible during the 30-day indenture grace period (where GSO/Hovnanian ultimately settled with Solus under intense CFTC/SEC scrutiny), irreversible once ISDA DC auction settles.",
+        "source_refs": [
+          "hov-may2018-8k",
+          "hov-q2-2018-10q"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Engineered par-minus-cheapest-to-deliver-5%-2040-bond payout across ~$333M of single-name CDS contracts.",
+        "source_refs": [
+          "hov-feb2018-8k",
+          "isda-ntce-2019"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "GSO handed Hovnanian cheap 40-year refinancing conditioned on an indenture covenant forbidding Hovnanian from paying a $1.04 million coupon to its own subsidiary, manufacturing a technical ISDA Failure to Pay on $333 million of CDS protection without missing a single dime owed to outside bondholders."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "hov-may2018-8k",
+      "locator": "Hovnanian Enterprises, Inc. Form 8-K (May 1, 2018), Item 7.01",
+      "text": "Covenants under the Indenture governing the Issuer's 13.5% Senior Notes due 2026 and 5.0% Senior Notes due 2040 prohibit the Issuer from making interest payments on the Affiliate-held Notes. As a result, although the Issuer made the regularly scheduled interest payment due on May 1, 2018 on all 8.000% Notes other than the Affiliate-held Notes, and intends to continue to pay interest on such other 8.000% Notes, the Issuer did not make the $1.04 million interest payment due on the Affiliate-held Notes.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "prohibit the Issuer from making interest payments on the Affiliate-held Notes",
+        "made the regularly scheduled interest payment due on May 1, 2018 on all 8.000% Notes other than the Affiliate-held Notes",
+        "did not make the $1.04 million interest payment due on the Affiliate-held Notes"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Hovnanian's new GSO-backed indenture contractually barred it from paying the $1.04M internal coupon to its own subsidiary while paying every outside bondholder in full."
+    },
+    {
+      "source_ref": "isda-ntce-2019",
+      "locator": "ISDA 2019 Narrowly Tailored Credit Event Supplement (July 15, 2019), Section 2 (Amended § 4.5 'Failure to Pay', p. 3)",
+      "text": "If \"Credit Deterioration Requirement\" is specified as applicable in the related Confirmation, then, notwithstanding the foregoing, it shall not constitute a Failure to Pay if such failure does not directly or indirectly either result from, or result in, a deterioration in the creditworthiness or financial condition of the Reference Entity. Guidance on the interpretation of \"Failure to Pay\" is set forth in Exhibit F.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "If \"Credit Deterioration Requirement\" is specified as applicable",
+        "it shall not constitute a Failure to Pay if such failure does not directly or indirectly either result from, or result in, a deterioration in the creditworthiness or financial condition of the Reference Entity"
+      ],
+      "highlight_role": "patch",
+      "caption": "ISDA's 2019 NTCE Supplement closed the Hovnanian exploit for adhering confirmations by adding the Credit Deterioration Requirement to Section 4.5."
+    }
+  ],
+  "interpretation": {
+    "position": "An unconditional Failure-to-Pay trigger lacking both an affiliate-debt exclusion and a causal credit-deterioration test allows a large CDS buyer to purchase a technical default from a liquid issuer for a fraction of the swap payout.",
+    "strongest_counterargument": "Strict bright-line payment triggers avoid subjective Determinations Committee battles over whether an issuer 'could have paid,' and Exhibit F ¶ 1.14 of the 2019 NTCE Supplement still allows CDS-motivated defaults inside bona fide distress restructurings.",
+    "response": "Bona fide insolvency turnarounds differ fundamentally from covenanting with a liquid company to skip a $1.04M coupon solely on bonds locked inside its own wholly owned subsidiary while paying 100% of external bondholders.",
+    "outcome": "mixed",
+    "source_refs": [
+      "hov-may2018-8k",
+      "hov-q2-2018-10q",
+      "isda-ntce-2019",
+      "sec-cftc-fca-2019"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "New York Indentures & 2014 ISDA Credit Derivatives Definitions (2018 exploit; patched for adhering parties via July 15, 2019 ISDA NTCE Supplement).",
+    "reviewed_sources": [
+      {
+        "id": "hov-may2018-8k",
+        "kind": "filing",
+        "title": "Hovnanian Enterprises, Inc. Form 8-K Reporting Deliberate $1.04M Missed Interest Payment on Sunrise Trail Affiliate-Held 8.000% Notes",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000357294, Acc. No. 0001437749-18-008269",
+        "pin_cite": "Item 7.01 ('Default Regarding K. Hovnanian Enterprises, Inc.'s 8.000% Senior Notes due 2019')",
+        "url": "https://www.sec.gov/Archives/edgar/data/357294/000143774918008269/hov20180501_8k.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed May 1, 2018",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hov-feb2018-8k",
+        "kind": "filing",
+        "title": "Hovnanian Enterprises, Inc. Form 8-K Reporting GSO Refinancing & Covenant Prohibiting Interest Payments on Sunrise Trail's $26.0M Purchased 8.0% Notes",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000357294, Acc. No. 0001437749-18-001576",
+        "pin_cite": "Item 1.01, p. 4 (clause (A)(ii) barring interest payments on Purchased 8.0% Notes)",
+        "url": "https://www.sec.gov/Archives/edgar/data/357294/000143774918001576/hov20180201_8k.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Feb. 2, 2018",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hov-q2-2018-10q",
+        "kind": "filing",
+        "title": "Hovnanian Enterprises, Inc. Form 10-Q for Quarter Ended April 30, 2018 (Summarizing Solus v. GSO SDNY No. 1:18-cv-00232 Litigation)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000357294, Acc. No. 0001437749-18-011421",
+        "pin_cite": "Note 18 / Legal Proceedings, p. 13 (Solus Alternative Asset Management LP v. GSO Capital Partners L.P.)",
+        "url": "https://www.sec.gov/Archives/edgar/data/357294/000143774918011421/hov20180523_10q.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed June 7, 2018",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "isda-ntce-2019",
+        "kind": "model-form",
+        "title": "2019 Narrowly Tailored Credit Event Supplement to the 2014 ISDA Credit Derivatives Definitions",
+        "publisher": "International Swaps and Derivatives Association, Inc. (ISDA)",
+        "citation": "Published July 15, 2019 (effective Jan. 27, 2020 via ISDA 2019 NTCE Protocol)",
+        "pin_cite": "Section 2 (amended § 4.5 'Failure to Pay' Credit Deterioration Requirement) & Section 3 (Exhibit F ¶ 1.10(a)-(f))",
+        "url": "https://www.isda.org/a/KDqME/Final-NTCE-Supplement.pdf",
+        "retrieved_date": "2026-12-30",
+        "version": "Published July 15, 2019",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sec-cftc-fca-2019",
+        "kind": "staff-report",
+        "title": "Joint Statement on Opportunistic Strategies in the Credit Derivatives Market (SEC, CFTC & UK FCA Chairs)",
+        "publisher": "U.S. Securities and Exchange Commission",
+        "citation": "SEC Press Release No. 2019-106 (June 24, 2019)",
+        "pin_cite": "Full Joint Statement on Manufactured Credit Events",
+        "url": "https://www.sec.gov/newsroom/press-releases/2019-106",
+        "retrieved_date": "2026-12-30",
+        "version": "Issued June 24, 2019",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Distinguishes issuer-collusive manufactured Failure-to-Pay defaults from unilateral historical-covenant net-short default notices (covered separately in LVE-2026-0025)."
+    ],
+    "documents_not_reviewed": [
+      "Confidential May 2018 settlement agreement between GSO Capital Partners and Solus Alternative Asset Management."
+    ],
+    "non_claims": [
+      "Makes no claim that the ISDA 2019 NTCE Supplement eliminates net-short Bankruptcy or Restructuring Credit Events where genuine financial deterioration exists (see Exhibit F ¶ 1.14)."
+    ]
+  },
+  "detection_prompt": "Verify that all credit-derivative confirmations specify 'Credit Deterioration Requirement: Applicable' and 'Fallback Discounting: Applicable' under the 2019 ISDA NTCE Supplement, and verify that bond indentures exclude debt held by the Issuer or any Affiliate/Subsidiary from triggering Default or cross-default thresholds.",
+  "related_advisories": [
+    "LVE-2026-0025",
+    "LVE-2026-0076"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

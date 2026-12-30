@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0165",
+  "revision": 1,
+  "pin": "LVE-2026-0165@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0165",
+  "json_url": "https://lve.litil.ai/LVE-2026-0165.json",
+  "legacy_aliases": [],
+  "title": "The Citigroup Worst-Of 3-Index Final-Day Barrier Cliff, 4.25% Day-One Fair-Value Haircut & Affiliate Valuation Discretion",
+  "historical_tag": "(Citigroup Global Markets, Feb. 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1052@1"
+  ],
+  "domains": [
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Citigroup Global Markets Holdings Inc. (Guaranteed by Citigroup Inc.) Form 424B2 Pricing Supplement No. 2026-USNCH30269 (Barrier Digital Plus Securities Linked to the Worst Performing of the Nasdaq-100, Russell 2000 & S&P 500 Indices Due Feb. 13, 2031, filed Feb. 11, 2026) & Autocallable Worst-Of Series N Supplements",
+  "proposition": "In Citigroup Global Markets Holdings' retail Form 424B2 structured notes linked to the 'Worst Performing' of three equity indices (Nasdaq-100, Russell 2000, and S&P 500), investors pay $1,000 par for an unsecured note whose issuer-disclosed day-one estimated fair value is just $957.50 (an immediate 4.25% / $42.50 mark-to-model haircut derived from proprietary CGMI models and an internal funding rate), forfeit five years of index dividends while exposing 100% of principal to whichever single index performs worst on a single Final Valuation Date (February 10, 2031) across an unbuffered 70.00% knock-in cliff (where a 1-basis-point breach from 70.00% to 69.99% triggers an instant >30.01% principal drop), and vest sole discretionary Market Disruption valuation judgments in affiliate Citigroup Global Markets Inc. ('CGMI') as conflicted Calculation Agent.",
+  "mechanics": [
+    "Day-One Embedded Value Extraction: On the cover of Pricing Supplement No. 2026-USNCH30269 (Feb. 9 / Feb. 11, 2026), retail buyers pay $1,000.00 per security while Footnote (1) discloses that 'the estimated value of the securities is $957.50 per security, which is less than the issue price,' reflecting embedded structuring/referral fees and internal funding spreads (with sister 3-stock/index Autocallable Barrier supplements such as JPMorgan's Dec. 24, 2026 EX-424B2 pricing at $949.30, a 5.07% day-one haircut).",
+    "Worst-Of 3-Index Dispersion & Single-Day 70% Cliff: Unlike an equally weighted 3-index basket, payout tracks strictly 'the worst performing underlying' across Nasdaq-100, Russell 2000, and S&P 500 (buying correlation/dispersion risk for the dealer while stripping all index dividends over 5 years); if two indices double (+100%) while Russell 2000 closes at 69.99% of its initial level on the single Final Valuation Date (Feb. 10, 2031), protection vanishes completely and the holder loses >30.01% to 100% of principal 1-for-1 from par.",
+    "Conflicted Affiliate Calculation Agent Discretion: If a Market Disruption Event or index adjustment occurs on the Valuation Date (including an Autocall review date or Final Valuation Date), Citigroup's own broker-dealer affiliate CGMI acts as sole Calculation Agent with explicit authority 'to make discretionary judgments that could significantly affect your return on the securities' despite admitting its affiliate interests 'could be adverse to your interests as a holder.'"
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "worstof-424b2-haircut-and-barrier-cliff",
+        "mode": "contract",
+        "class_pin": "LVC-1052@1",
+        "scenario_title": "4.25% day-one fair-value haircut + single-day Worst-Of-3 70% knock-in cliff + affiliate disruption discretion",
+        "premise": "Retail investor buys $1,000 Worst-Of 3-Index (NDX, RTY, SPX) note; NDX and SPX rally +60% while RTY dips to 69.9% on the single Final Valuation Date during market turbulence.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "citi-worstof-424b2-2026",
+          "jpm-autocall-424b2-2026"
+        ],
+        "record_outcome": "Verified verbatim in Citigroup Feb. 11, 2026 Form 424B2 ($957.50 estimated value; 70.00% Final Barrier) and JPMorgan Dec. 29, 2026 Form 424B2 ($949.30 estimated value).",
+        "steps": [
+          {
+            "id": "day-one-estimated-value-haircut",
+            "actor": "Issuer & Affiliate Structurer (CGMI)",
+            "clause_gate": "Cover Page Footnote (1) ('Estimated Value')",
+            "move": "Issues security at $1,000.00 par with an internal-funding-rate estimated value of $957.50 ($949.30 in comparable JPMorgan 3-asset autocall) and zero dividend pass-through.",
+            "effect": "Inflicts an immediate 4.25% to 5.07% mark-to-model value deficit at settlement.",
+            "source_refs": [
+              "citi-worstof-424b2-2026",
+              "jpm-autocall-424b2-2026"
+            ]
+          },
+          {
+            "id": "single-day-worstof-barrier-cliff",
+            "actor": "Worst-Of Payout Formula",
+            "clause_gate": "Key Terms ('Payment at maturity' & 'Final barrier value' 70%)",
+            "move": "Ignores +60% gains on Nasdaq-100 and S&P 500 because Russell 2000 closes at 69.90% (0.10% below the 70.00% barrier) on February 10, 2031.",
+            "effect": "Triggers an abrupt >30.10% principal cliff ($1,000 drops to $699.00) on a 10-bp breach by a single index.",
+            "source_refs": [
+              "citi-worstof-424b2-2026"
+            ]
+          },
+          {
+            "id": "affiliate-calculation-agent-disruption-call",
+            "actor": "Affiliate Calculation Agent (CGMI)",
+            "clause_gate": "Postponement / Market Disruption Discretion Clause",
+            "move": "Exercises unilateral discretionary judgment over disrupted index closing levels on the Final Valuation Date despite adverse affiliate payout interests.",
+            "effect": "Determines whether the worst-performing index lands above or below the 70.00% cliff without third-party dealer quotes.",
+            "source_refs": [
+              "citi-worstof-424b2-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 governs convertible redemption cutoffs and Capped Call Announcement Events without constraining retail Form 424B2 payoffs.",
+                "L2": "L2 addresses convertible Make-Whole tables, Forward borrow buffers, and SEPA floors, leaving single-day worst-of cliffs and Calculation Agent discretion intact."
+              },
+              "how_stopped": "L3 requires >=98.0% day-one estimated initial value, buffered basket protection averaged over >=5 final valuation days, and three-unaffiliated-dealer quotation arbitration on disputed Market Disruption valuations."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Investor Principal Recovery When 2 Indices Rally +60% and 1 Index Closes at 69.9%",
+          "before_label": "Buffered 3-Index Basket (at 70% Buffer)",
+          "after_label": "Worst-Of Single-Day 70% Cliff Note",
+          "closed_label": "Under L3 Buffered Averaged & >=98% Fair-Value Rider",
+          "rows": [
+            {
+              "label": "Day-One Fair Value per $1,000 Par Paid",
+              "before_text": "$1,000 par ($0 day-one haircut)",
+              "after_text": "$957.50 (Citi) to $949.30 (JPM) (-4.25% to -5.07%)",
+              "closed_text": ">=$980.00 minimum day-one estimated fair value",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 55,
+              "closed_weight": 95
+            },
+            {
+              "label": "Maturity Payout (+60% / +60% / -30.1% Index Split)",
+              "before_text": "$1,000+ (basket average +29.97% gain)",
+              "after_text": "$699.00 (-30.1% instant cliff on 10-bp breach)",
+              "closed_text": "Buffered basket over 5-day average + 3-dealer quotes",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 35,
+              "closed_weight": 95
+            }
+          ],
+          "footnote": "Verified against Citigroup Global Markets Holdings Inc. Form 424B2 (Feb. 11, 2026) and JPMorgan Chase Financial Form 424B2 (Dec. 29, 2026).",
+          "source_refs": [
+            "citi-worstof-424b2-2026",
+            "jpm-autocall-424b2-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-02-09"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-02-12"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-02-12"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-02-11"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live SEC Form 424B2 structured-note discovery as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active across major bank Form 424B2 retail worst-of barrier & autocallable issuances"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-09"
+          },
+          "description": "Citigroup Global Markets Holdings Inc. priced Series N Barrier Digital Plus Worst-Of 3-Index Notes ($957.50 estimated initial value per $1,000 note; 70.00% single-day Final Barrier cliff; CGMI Calculation Agent).",
+          "source_refs": [
+            "citi-worstof-424b2-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-24"
+          },
+          "description": "Parallel 5.07% day-one estimated-value haircut ($949.30 per $1,000) and single-day barrier cliff verified in JPMorgan Chase Financial Auto Callable Accelerated Barrier Worst-Of-3 Notes (Form 424B2).",
+          "source_refs": [
+            "jpm-autocall-424b2-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Retail and advisory structured-note investors purchasing $1,000 par Worst-Of 3-Index notes",
+      "moving_party": "Issuing bank subsidiary (Citigroup Global Markets Holdings Inc.) and affiliate Calculation Agent / hedger (CGMI)",
+      "protection_summary": "Headline $1,000 stated principal amount and 70.00% contingent principal barrier at maturity.",
+      "protection_basis": "Form 424B2 Pricing Supplement Key Terms ('Stated principal amount', 'Final barrier value', 'Payment at maturity').",
+      "holder_exposure": "Suffers an instant 4.25%-5.07% day-one economic haircut at purchase, forfeits 5 years of dividends, absorbs an abrupt >30% principal cliff if any ONE of three indices closes 1 bp below 70.00% on the single Final Valuation Date, and faces conflicted affiliate valuation discretion during market disruptions.",
+      "mover_optionality": "Captures day-one structuring/hedging margin plus multi-index correlation skew and dividend yield while retaining unilateral Calculation Agent discretion on disrupted observation dates.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Issuer affiliate CGMI sets proprietary day-one internal funding model and acts as sole Calculation Agent upon Market Disruption Events.",
+        "source_refs": [
+          "citi-worstof-424b2-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Single Final Valuation Date (Feb. 10, 2031) closing level of the single worst-performing index < 70.00% Final Barrier Value (or Market Disruption postponement).",
+        "source_refs": [
+          "citi-worstof-424b2-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express $957.50 estimated-value cover disclosure, unbuffered 1%-for-1% loss below 70% barrier, and express adverse-interest Calculation Agent risk disclosure.",
+        "source_refs": [
+          "citi-worstof-424b2-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in Form 424B2 fine print and PS-8 risk bullets, with non-transparent internal funding rates and proprietary option models.",
+        "source_refs": [
+          "citi-worstof-424b2-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Unlisted securities with no secondary liquidity obligation and irreversible final-day knock-in principal loss at maturity.",
+        "source_refs": [
+          "citi-worstof-424b2-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "4.25% ($42.50/$1,000) instant day-one value loss plus >30% to 100% unbuffered knock-in cliff tied to the weakest of 3 indices.",
+        "source_refs": [
+          "citi-worstof-424b2-2026",
+          "jpm-autocall-424b2-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Citigroup's $1,000 worst-of-three-index barrier note is worth $957.50 under Citigroup's own model the moment it issues, strips five years of dividends, wipes out over 30% of principal if just one of the three indices closes a fraction below 70% on the final day, and appoints Citigroup's conflicted broker affiliate to make discretionary valuation calls during market disruptions."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "citi-worstof-424b2-2026",
+      "locator": "Form 424B2 Pricing Supplement No. 2026-USNCH30269, Cover Footnote (1) & Summary Bullets",
+      "text": "On the date of this pricing supplement, the estimated value of the securities is $957.50 per security, which is less than the issue price. The estimated value of the securities is based on CGMI's proprietary pricing models and our internal funding rate. It is not an indication of actual profit to CGMI or other of our affiliates, nor is it an indication of the price, if any, at which CGMI or any other person may be willing to buy the securities from you at any time after issuance.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the estimated value of the securities is $957.50 per security, which is less than the issue price",
+        "based on CGMI's proprietary pricing models and our internal funding rate"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Investors lose $42.50 per $1,000 note (4.25%) immediately at issuance even under Citigroup's internal funding rate."
+    },
+    {
+      "source_ref": "citi-worstof-424b2-2026",
+      "locator": "Form 424B2 Pricing Supplement No. 2026-USNCH30269, Key Risks ('The calculation agent...')",
+      "text": "The calculation agent, which is an affiliate of ours, will make important determinations with respect to the securities. If certain events occur during the term of the securities, such as market disruption events and other events with respect to an underlying, CGMI, as calculation agent, will be required to make discretionary judgments that could significantly affect your return on the securities. In making these judgments, the calculation agent's interests as an affiliate of ours could be adverse to your interests as a holder of the securities.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "CGMI, as calculation agent, will be required to make discretionary judgments that could significantly affect your return",
+        "the calculation agent's interests as an affiliate of ours could be adverse to your interests as a holder"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Issuer affiliate CGMI exercises conflicted discretionary valuation authority upon Market Disruption Events."
+    }
+  ],
+  "interpretation": {
+    "position": "Stacking a 4.25%-5.07% day-one fair-value haircut, five years of stripped dividends, a worst-of-three single-day unbuffered 70% knock-in cliff, and conflicted affiliate Calculation Agent disruption discretion shifts severe tail and correlation risk onto retail buyers for below-fair-value compensation.",
+    "strongest_counterargument": "Every feature (including the exact $957.50 estimated initial value, worst-of index mechanics, and CGMI Calculation Agent conflict) is prominently printed on pages 1-8 of the SEC Form 424B2 supplement pursuant to SEC structured-note guidance.",
+    "response": "Disclosure of an embedded 4.25%-5.07% day-one haircut (calculated using an internal funding rate that already inflates the disclosed estimate above secondary market value) does not cure the discontinuity of a single-day >30% cliff or the lack of independent third-party dealer quotes during a Final Valuation Date disruption.",
+    "outcome": "untested",
+    "source_refs": [
+      "citi-worstof-424b2-2026",
+      "jpm-autocall-424b2-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "New York Senior Medium-Term Note Form 424B2 Pricing Supplements (Citigroup Feb. 11, 2026; JPMorgan Dec. 24, 2026).",
+    "reviewed_sources": [
+      {
+        "id": "citi-worstof-424b2-2026",
+        "kind": "filing",
+        "title": "Citigroup Global Markets Holdings Inc. Form 424B2 (Pricing Supplement No. 2026-USNCH30269, Worst-Of Nasdaq-100, Russell 2000 & S&P 500 Barrier Securities)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000831001, Acc. No. 0001918704-26-003833",
+        "pin_cite": "Cover Footnote (1) ($957.50 Estimated Value), Key Terms ('Payment at maturity' 70% cliff) & Risk Factors ('The calculation agent...')",
+        "url": "https://www.sec.gov/Archives/edgar/data/831001/000191870426003833/form424b2.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Feb. 11, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "jpm-autocall-424b2-2026",
+        "kind": "filing",
+        "title": "JPMorgan Chase Financial Co. LLC Form 424B2 ($2,800,000 Auto Callable Accelerated Barrier Worst-Of-3 Notes due Dec. 28, 2029)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001665650, Acc. No. 0001213900-26-133512",
+        "pin_cite": "Cover ($949.30 Estimated Value per $1,000 Note) & Key Terms (Least Performing knock-in barrier)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1665650/000121390026133512/ea0316875-01_424b2.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Dec. 29, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the final priced Rule 424(b)(2) Pricing Supplements as filed on SEC EDGAR."
+    ],
+    "documents_not_reviewed": [
+      "Proprietary CGMI and JPMS internal funding curves and unlisted OTC secondary-market bid-ask blotters."
+    ],
+    "non_claims": [
+      "Makes no claim of disclosure omission; the day-one estimated value discount, worst-of barrier cliff, and Calculation Agent conflict are expressly disclosed in the Form 424B2 supplements."
+    ]
+  },
+  "detection_prompt": "On every Form 424B2 structured-note cover and Key Terms table, check (1) the percentage spread between the $1,000 Issue Price and the disclosed Estimated Value, (2) whether principal protection is buffered or drops off a 1%-for-1% knock-in cliff tied to the 'Worst/Least Performing' of 3 underlyings on a single Final Valuation Date, and (3) whether an issuer affiliate serves as unarbitrated Calculation Agent during Market Disruption Events.",
+  "related_advisories": [
+    "LVE-2026-0077"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

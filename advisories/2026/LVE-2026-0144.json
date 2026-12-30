@@ -1,0 +1,315 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0144",
+  "revision": 1,
+  "pin": "LVE-2026-0144@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0144",
+  "json_url": "https://lve.litil.ai/LVE-2026-0144.json",
+  "legacy_aliases": [],
+  "title": "The Databricks 'Usage Data' User-Query Capture Override, $0 HIPAA/PCI Documentation-Drift Clause & 3-Gate Text-Only GenAI Indemnity",
+  "historical_tag": "(Databricks MCSA & Service Specific Terms, 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1049@1",
+    "LVC-1048@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Databricks Master Cloud Services Agreement §§ 1.2.3, 3.3, 5.1, 6.4, 6.6 & § 11 Definitions (Updated Feb. 20, 2026) paired with Databricks Service Specific Terms §§ 3 & 5(b) (Updated July 14, 2026)",
+  "proposition": "Databricks' Master Cloud Services Agreement defines 'Usage Data' to include 'queries entered by an Authorized User' (capturing SQL literals, WHERE filters, proprietary formulas, and inline ai_query prompts) and in Section 3.3 overrides Confidentiality and the DPA ('Notwithstanding anything to the contrary in the Agreement') so Databricks may use Usage Data to develop and improve its products; simultaneously, Section 1.2.3 disclaims 100% of Databricks' liability for HIPAA PHI or PCI-DSS Cardholder Data ('Databricks will have no liability') upon any configuration deviation from URL-updated Documentation (bypassing Section 6.4's 2x Super Cap), while Service Specific Terms Section 3 limits GenAI IP Indemnity strictly to unmodified text-based Output conditioned on three cumulative Agent Bricks AI Gateway and red-team testing prerequisites.",
+  "mechanics": [
+    "While MCSA § 3.2 affirms Customer ownership of 'Customer Content', MCSA § 11 defines 'Usage Data' such that 'Usage Data may contain queries entered by an Authorized User but not the results of those queries,' and MCSA § 3.3 ('Notwithstanding anything to the contrary in the Agreement, Databricks may collect and use Usage Data to develop, improve, operate, and support its products and services') overrides Confidentiality and the DPA across SQL statements, schema names, patient/account literals in WHERE clauses, and inline Mosaic AI prompts.",
+    "Under MCSA § 1.2.3 ('Sensitive Data'), 'Notwithstanding anything in the Agreement or, as applicable, in HIPAA or in PCI-DSS or any other laws to the contrary, Databricks will have no liability to Customer relating to protected health information (\"PHI\") ... or any cardholder data ... unless Customer configures and operates the Platform Services with respect to PHI and Cardholder Data in accordance with applicable Documentation' (hosted at a live URL), turning any minor workspace configuration drift into a $0 liability wipeout overriding § 6.4's 2x Super Cap.",
+    "Under Service Specific Terms § 3 (updated July 14, 2026), GenAI IP Indemnity covers solely 'text-based Output', voids coverage on any fine-tuned or modified model/Output (§ 3(d)(ii)), and for Model Serving requires proving all three § 3(a)(i)(2) gates: anti-infringement system prompt, active Agent Bricks AI Gateway payload logging and safety filtering, and archived pre-claim red-teaming records."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "databricks-query-and-phi-drift",
+        "mode": "contract",
+        "class_pin": "LVC-1049@1",
+        "scenario_title": "SQL query telemetry capture, $0 PHI drift disclaimer, and payload-logging indemnity Catch-22",
+        "premise": "Healthcare enterprise ($1.5M annual spend; $3.0M expected 2x Super Cap) runs clinical SQL/Mosaic AI queries with Agent Bricks payload logging off for privacy while one secondary workspace drifts from an updated HIPAA Documentation flag.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "databricks-mcsa-2026",
+          "databricks-sst-2026"
+        ],
+        "record_outcome": "User-query Usage Data inclusion, § 1.2.3 $0 PHI liability clause, and 3-gate text-only GenAI indemnity verified verbatim in 2026 Databricks MCSA and SST.",
+        "steps": [
+          {
+            "id": "query-telemetry-capture",
+            "actor": "Clinical Data Analysts",
+            "clause_gate": "MCSA § 11 'Usage Data' + § 3.3 Override",
+            "move": "Execute SQL WHERE filters and ai_query() prompts containing proprietary formulas and patient identifiers.",
+            "effect": "Query strings enter Databricks Usage Data for product development outside Confidentiality/DPA limits.",
+            "source_refs": [
+              "databricks-mcsa-2026"
+            ]
+          },
+          {
+            "id": "phi-zero-liability",
+            "actor": "Databricks Incident Review",
+            "clause_gate": "MCSA § 1.2.3 vs. § 6.4 Super Cap",
+            "move": "Identifies a workspace configuration deviation from live HIPAA Documentation following a PHI incident.",
+            "effect": "Section 1.2.3 ('Databricks will have no liability') collapses recovery from the $3.0M 2x Super Cap down to $0 regardless of causation.",
+            "source_refs": [
+              "databricks-mcsa-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 pins the HIPAA Documentation URL as of signing, yet still leaves user-entered queries inside Usage Data and keeps § 1.2.3's non-causal $0 forfeiture intact."
+              },
+              "how_stopped": "L2 strikes user-entered queries and prompts from Usage Data, restricts PHI/PCI exclusions strictly to breaches caused by willful encryption/access disablement, and removes mandatory payload-logging gates from GenAI IP defense."
+            }
+          },
+          {
+            "id": "genai-logging-catch22",
+            "actor": "Databricks GenAI Claim Review",
+            "clause_gate": "SST §§ 3(a)(i)(2), 3(b) & 3(d)(ii)",
+            "move": "Denies Output IP defense because Agent Bricks payload logging was disabled for HIPAA privacy and Output was edited.",
+            "effect": "Customer cannot keep payload logging off for PHI privacy without forfeiting Model Serving IP indemnification.",
+            "source_refs": [
+              "databricks-sst-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "PHI Super-Cap enforceability, query secrecy, and GenAI IP defense",
+          "before_label": "Headline 2x Super Cap + DPA",
+          "after_label": "Under MCSA §§ 1.2.3 & 3.3",
+          "closed_label": "Under L2 BAA & Telemetry Rider",
+          "rows": [
+            {
+              "label": "HIPAA PHI Super-Cap recovery and SQL query secrecy",
+              "before_text": "$3.0M (2x) Super Cap + confidential SQL/prompts",
+              "after_text": "$0 PHI liability on doc drift + queries in Usage Data",
+              "closed_text": "2x Super Cap preserved + zero user-query telemetry",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 10,
+              "closed_weight": 95
+            },
+            {
+              "label": "Mosaic AI Model Serving IP indemnity coverage",
+              "before_text": "Uncapped GenAI IP defense across hosted models",
+              "after_text": "$0 if payload logging off, fine-tuned, edited, or non-text",
+              "closed_text": "Covered without mandatory payload-logging waiver",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 15,
+              "closed_weight": 85
+            }
+          ],
+          "footnote": "Compares Feb. 20, 2026 Databricks MCSA §§ 1.2.3, 3.3, 6.4, 11 and July 14, 2026 Service Specific Terms § 3.",
+          "source_refs": [
+            "databricks-mcsa-2026",
+            "databricks-sst-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-02-20"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-07-14"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live published Databricks MCSA and Service Specific Terms"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-02-20"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public contract discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in published 2026 Databricks terms"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-20"
+          },
+          "description": "Databricks updated MCSA containing § 1.2.3 Sensitive Data $0 drift disclaimer, § 3.3 Usage Data override, and § 11 user-query inclusion.",
+          "source_refs": [
+            "databricks-mcsa-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-07-14"
+          },
+          "description": "Databricks updated Service Specific Terms § 3 conditioning text-only GenAI IP defense on mandatory Agent Bricks AI Gateway payload logging and red-team archives.",
+          "source_refs": [
+            "databricks-sst-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Healthcare, financial, and enterprise data teams running regulated SQL and Mosaic AI workloads on Databricks",
+      "moving_party": "Databricks, Inc. enforcing MCSA §§ 1.2.3, 3.3, 11 and Service Specific Terms § 3",
+      "protection_summary": "MCSA § 3.2 Customer Content ownership, § 6.4 2x Super Cap, HIPAA BAA, and SST § 3 GenAI IP Indemnity.",
+      "protection_basis": "Databricks Master Cloud Services Agreement and Service Specific Terms.",
+      "holder_exposure": "User-entered SQL queries and prompts enter product-development telemetry as 'Usage Data', any minor deviation from URL-updated HIPAA/PCI Documentation collapses Databricks' PHI/PCI liability from the 2x Super Cap to $0 without a causation test, and disabling Agent Bricks payload logging for privacy forfeits GenAI IP indemnity.",
+      "mover_optionality": "Databricks trains product improvements on real user SQL/prompt syntax, conditions regulated breach exposure on 100% URL-documentation adherence, and requires payload logging to access GenAI IP defense.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Applicable HIPAA/PCI Documentation updates live at databricks.com/documentation while § 3.3 overrides Confidentiality automatically.",
+        "source_refs": [
+          "databricks-mcsa-2026",
+          "databricks-sst-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Query capture runs continuously on Authorized User SQL/prompt inputs; § 1.2.3 triggers on any non-conforming workspace flag.",
+        "source_refs": [
+          "databricks-mcsa-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Both § 1.2.3 and § 3.3 open with 'Notwithstanding anything in the Agreement ... to the contrary,' overriding § 6.4 Super Caps and § 2 Confidentiality.",
+        "source_refs": [
+          "databricks-mcsa-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in MCSA § 11 definitions, § 1.2.3, and SST § 3(a)(i)(2).",
+        "source_refs": [
+          "databricks-mcsa-2026",
+          "databricks-sst-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Captured Usage Data telemetry and post-incident Documentation drift cannot be unwound after an incident or IP claim arises.",
+        "source_refs": [
+          "databricks-mcsa-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Elimination of 2x Super Cap PHI/PCI breach recovery ($0 liability), query confidentiality erosion, and GenAI IP indemnity forfeiture.",
+        "source_refs": [
+          "databricks-mcsa-2026",
+          "databricks-sst-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Databricks' MCSA classifies user-entered SQL queries and prompts as 'Usage Data' usable for product development notwithstanding the DPA, and zeroes out 100% of HIPAA PHI and PCI liability if any workspace setting drifts from URL-hosted Documentation."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "databricks-mcsa-2026",
+      "locator": "Databricks Master Cloud Services Agreement, Section 1.2.3 ('Sensitive Data') & Section 11 ('Usage Data')",
+      "text": "Notwithstanding anything in the Agreement or, as applicable, in HIPAA or in PCI-DSS or any other laws to the contrary, Databricks will have no liability to Customer relating to protected health information (“ PHI ”) as defined under the Health Insurance Portability and Accountability Act of 1996 (“ HIPAA ”) or any cardholder data as defined under PCI-DSS (“ Cardholder Data ”) unless Customer configures and operates the Platform Services with respect to PHI and Cardholder Data in accordance with applicable Documentation. ... Usage Data may contain queries entered by an Authorized User but not the results of those queries.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Databricks will have no liability to Customer relating to protected health information",
+        "in accordance with applicable Documentation.",
+        "Usage Data may contain queries entered by an Authorized User"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "MCSA § 1.2.3 zeroing out PHI/PCI liability upon any Documentation configuration drift alongside § 11's capture of user-entered queries in Usage Data."
+    }
+  ],
+  "interpretation": {
+    "position": "Capturing user-entered SQL/prompt queries inside a 'Notwithstanding anything' Usage Data license while zeroing out all PHI/PCI liability upon non-causal Documentation configuration drift undermines both query secrecy and regulated Super-Cap protection.",
+    "strongest_counterargument": "Query syntax telemetry helps optimize SQL query planners without capturing result rows, and cloud HIPAA compliance relies on customers turning on documented security controls.",
+    "response": "Production SQL and ai_query() statements routinely embed patient identifiers, PII filters, and proprietary scoring formulas inside the query string itself, and MCSA § 1.2.3 forfeits 100% of PHI liability even when a minor documentation mismatch had zero causal link to a platform breach.",
+    "outcome": "untested",
+    "source_refs": [
+      "databricks-mcsa-2026",
+      "databricks-sst-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Published Databricks MCSA (Feb. 20, 2026) and Service Specific Terms (July 14, 2026, Delaware law).",
+    "reviewed_sources": [
+      {
+        "id": "databricks-mcsa-2026",
+        "kind": "agreement",
+        "title": "Databricks Master Cloud Services Agreement (Updated February 20, 2026)",
+        "publisher": "Databricks, Inc.",
+        "citation": "Databricks MCSA (Feb. 20, 2026)",
+        "pin_cite": "§§ 1.2.3, 3.3, 5.1, 6.4, 6.6 & § 11 ('Usage Data' Definition)",
+        "url": "https://www.databricks.com/legal/mcsa",
+        "retrieved_date": "2026-12-29",
+        "version": "Updated Feb. 20, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "databricks-sst-2026",
+        "kind": "agreement",
+        "title": "Databricks Service Specific Terms (Updated July 14, 2026)",
+        "publisher": "Databricks, Inc.",
+        "citation": "Databricks Service Specific Terms (July 14, 2026)",
+        "pin_cite": "§§ 3(a)(i)(2), 3(b), 3(d)(ii) & 5(b)",
+        "url": "https://www.databricks.com/legal/service-specific-terms",
+        "retrieved_date": "2026-12-29",
+        "version": "Updated July 14, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates published Databricks MCSA and SST prior to negotiated BAA precedence riders or query-telemetry opt-out addenda."
+    ],
+    "documents_not_reviewed": [
+      "Bespoke negotiated HIPAA Business Associate Agreements explicitly superseding MCSA § 1.2.3."
+    ],
+    "non_claims": [
+      "MCSA § 11 excludes query result tables from Usage Data, capturing the query text itself rather than returned table rows."
+    ]
+  },
+  "detection_prompt": "Inspect 'Usage Data' definitions for inclusion of user-entered queries/prompts paired with 'Notwithstanding anything' Confidentiality overrides, check Sensitive Data clauses for non-causal $0 PHI/PCI liability disclaimers tied to live Documentation URLs, and check GenAI indemnities for mandatory payload-logging gates.",
+  "related_advisories": [
+    "LVE-2026-0137",
+    "LVE-2026-0140",
+    "LVE-2026-0142",
+    "LVE-2026-0146"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

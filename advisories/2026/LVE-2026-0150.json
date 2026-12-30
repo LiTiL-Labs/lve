@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0150",
+  "revision": 1,
+  "pin": "LVE-2026-0150@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0150",
+  "json_url": "https://lve.litil.ai/LVE-2026-0150.json",
+  "legacy_aliases": [],
+  "title": "The SREIT Unilateral 83% Repurchase-Cap Ratchet (2.0% to 0.33% Monthly NAV) Without Stockholder Vote",
+  "historical_tag": "(Starwood Real Estate Income Trust, 2024 to 2026)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1051@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Corporate Governance"
+  ],
+  "governing_law": "Maryland",
+  "affected_instrument": "Starwood Real Estate Income Trust, Inc. Share Repurchase Plan Amendment (Form 8-K & EX-99.1, May 23, 2024) and FY2025 Form 10-K Item 5 (filed Mar. 20, 2026)",
+  "proposition": "Facing credit-line depletion after $4.9 billion of cumulative redemptions, Starwood Real Estate Income Trust's Board unilaterally invoked its no-vote amendment clause on May 23, 2024 to slash monthly share repurchases by 83.5% (from 2.0% to 0.33% of NAV) and quarterly repurchases by 80% (from 5.0% to 1.0% of NAV) while offering only a 20% management-fee waiver (from 1.25% to 1.00% of NAV), and kept caps 70%-to-75% below baseline (0.50% monthly / 1.50% quarterly) into 2026 well past its projected 'six to twelve months' window.",
+  "mechanics": [
+    "Prior to May 2024, SREIT marketed the industry-standard non-traded REIT Share Repurchase Plan capping monthly repurchases at 2.0% of aggregate NAV and quarterly repurchases at 5.0% of aggregate NAV, funded in part by drawing down its corporate line of credit.",
+    "On May 23, 2024 (Form 8-K EX-99.1), without a stockholder vote, SREIT's Board unilaterally slashed the May 2024 monthly repurchase limit by 83.5% to 0.33% of NAV (~$33 million/month on ~$10 billion NAV) and the quarterly limit effective July 1, 2024 by 80% to 1.0% of NAV (~$100 million/quarter), stretching theoretical full-fund exit capacity from 5 years to 25 years while waiving only 20% of Starwood's management fee (from 1.25% to 1.00% of internal NAV).",
+    "Although the May 23, 2024 stockholder letter projected operating at reduced liquidity for 'approximately six to twelve months,' SREIT's FY2025 Form 10-K (filed March 20, 2026, Item 5, p. 70) confirms that on June 6, 2025 the Board merely edged caps to 0.5% monthly and 1.5% quarterly (still a 70%-75% cut below the original 2%/5% baseline, paired with a 5% early-repurchase haircut paying 95% of transaction price on <1-year shares)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "sreit-cap-ratchet",
+        "mode": "contract",
+        "class_pin": "LVC-1051@1",
+        "scenario_title": "Unilateral 80%-83.5% repurchase-cap ratchet to preserve credit-line liquidity",
+        "premise": "Redemption demand outpaces new fundraising and credit-facility headroom in a $10B non-traded REIT marketed with 2% monthly / 5% quarterly liquidity.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "sreit-8k-2024",
+          "sreit-ex991-2024",
+          "sreit-10k-2026"
+        ],
+        "record_outcome": "Executed May 23, 2024 (0.33%/mo, 1.0%/qtr); adjusted only to 0.50%/mo and 1.50%/qtr on June 6, 2025 and still gated in March 2026 10-K.",
+        "steps": [
+          {
+            "id": "credit-line-squeeze",
+            "actor": "Redeeming Stockholders",
+            "clause_gate": "Baseline 2%/mo & 5%/qtr Plan",
+            "move": "Draw $4.9B cumulative liquidity since inception, narrowing remaining revolver availability by spring 2024.",
+            "effect": "Maintaining 5%/quarter ($500M/qtr) repurchases would require selling properties at market clearing cap rates.",
+            "source_refs": [
+              "sreit-ex991-2024"
+            ]
+          },
+          {
+            "id": "unilateral-ratchet",
+            "actor": "SREIT Board & Advisor",
+            "clause_gate": "No-Vote Plan Modification Clause",
+            "move": "Slash monthly cap by 83.5% to 0.33% of NAV and quarterly cap by 80% to 1.0% of NAV immediately via Form 8-K, waiving only 20% of the management fee.",
+            "effect": "Annual exit capacity drops from 20% to 4% of NAV while Advisor retains 80% of its fee rate (1.00% of internal NAV).",
+            "source_refs": [
+              "sreit-8k-2024",
+              "sreit-ex991-2024"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 automatically steps down the Base Management Fee proportionally (an 80% fee cut matching an 80% quarterly cap cut, reducing the 1.25% fee to 0.25% rather than 1.00%) whenever the Board ratchets repurchase caps below 2%/5%."
+            }
+          },
+          {
+            "id": "multi-year-extension",
+            "actor": "SREIT Board",
+            "clause_gate": "June 6, 2025 Plan Amendment",
+            "move": "Extends constricted caps past the projected 6-to-12-month window at 0.5% monthly / 1.5% quarterly into 2026 without stockholder vote.",
+            "effect": "Temporary emergency gate becomes a multi-year semi-permanent liquidity lock.",
+            "source_refs": [
+              "sreit-10k-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Annual liquidity & fee alignment on ~$10B April 2024 NAV",
+          "before_label": "2.0%/mo · 5.0%/qtr Baseline",
+          "after_label": "May 2024 0.33%/mo · 1.0%/qtr",
+          "closed_label": "Under L1 Proportional Fee Rider",
+          "rows": [
+            {
+              "label": "Maximum annual stockholder repurchase capacity",
+              "before_text": "20.0% of NAV (~$2.0B/yr)",
+              "after_text": "4.0% of NAV (~$400M/yr; 6.0% in 2025-26)",
+              "closed_text": "Proportional fee cut incentivizes prompt restoration",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 75
+            },
+            {
+              "label": "Advisor annual management-fee rate retained",
+              "before_text": "1.25% of NAV (100% baseline fee)",
+              "after_text": "1.00% of NAV (80% fee despite 80% exit cut)",
+              "closed_text": "0.25% of NAV (proportional 80% fee step-down)",
+              "polarity": "mover-gain",
+              "before_weight": 40,
+              "after_weight": 85,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Figures verified verbatim in SREIT Form 8-K EX-99.1 (May 23, 2024) and FY2025 Form 10-K Item 5 (Mar. 20, 2026).",
+          "source_refs": [
+            "sreit-ex991-2024",
+            "sreit-10k-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-05-23"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-05-23"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-05-23"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-05-23"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "No merits judgment reversing the May 2024 or June 2025 cap amendments as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Exercised unilaterally in market under Maryland charter/plan discretion"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains constricted at 0.5% monthly / 1.5% quarterly per March 20, 2026 Form 10-K"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-05-23"
+          },
+          "description": "SREIT Board unilaterally amended its Share Repurchase Plan on Form 8-K, cutting monthly liquidity from 2.0% to 0.33% of NAV and quarterly liquidity from 5.0% to 1.0% of NAV.",
+          "source_refs": [
+            "sreit-8k-2024",
+            "sreit-ex991-2024"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-06-06"
+          },
+          "description": "Past the projected 6-to-12-month window, SREIT amended caps only to 0.5% monthly and 1.5% quarterly rather than restoring the 2.0%/5.0% baseline.",
+          "source_refs": [
+            "sreit-10k-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-20"
+          },
+          "description": "SREIT FY2025 Form 10-K confirmed continued 0.5% monthly / 1.5% quarterly caps and 95%-of-price early-repurchase deductions.",
+          "source_refs": [
+            "sreit-10k-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "45,000+ non-traded REIT retail stockholders relying on advertised 2% monthly / 5% quarterly NAV liquidity",
+      "moving_party": "SREIT Board of Directors and external Advisor (Starwood REIT Advisors, L.L.C.)",
+      "protection_summary": "Baseline Share Repurchase Plan offering up to 2.0% monthly and 5.0% quarterly aggregate NAV redemptions.",
+      "protection_basis": "SREIT Share Repurchase Plan & Prospectus baseline prior to May 23, 2024.",
+      "holder_exposure": "An 80%-83.5% unilateral cut in redemption capacity trapped queued stockholders at 0.33% monthly / 1.0% quarterly (and 0.5%/1.5% in 2025-2026) while the Advisor continued collecting 80% of its full management fee (1.00% of Sponsor-marked NAV).",
+      "mover_optionality": "Advisor preserves ~$100M/year in ongoing management fees on ~$10B of internal NAV without selling properties at depressed market cap rates or exhausting credit-facility covenants.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Enacted unilaterally by the Board of Directors and Starwood Advisor without stockholder vote.",
+        "source_refs": [
+          "sreit-ex991-2024",
+          "sreit-10k-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Board holds unrestricted contractual discretion to modify or suspend repurchase percentages at any time.",
+        "source_refs": [
+          "sreit-10k-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Share Repurchase Plan explicitly empowers the Board to modify or suspend repurchase limits without stockholder approval.",
+        "source_refs": [
+          "sreit-ex991-2024",
+          "sreit-10k-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Announced via Form 8-K on May 23, 2024 and made immediately effective for May 2024 repurchase requests.",
+        "source_refs": [
+          "sreit-8k-2024",
+          "sreit-ex991-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "No public trading market exists and stockholders cannot compel restoration of the 2%/5% baseline.",
+        "source_refs": [
+          "sreit-10k-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "80%-83.5% compression of quarterly exit liquidity paired with asymmetric 20% fee waiver (1.00% ongoing NAV fee).",
+        "source_refs": [
+          "sreit-ex991-2024",
+          "sreit-10k-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "When credit-line liquidity tightened in May 2024, SREIT's Board unilaterally cut monthly redemptions by 83.5% (from 2.0% to 0.33% of NAV) and quarterly redemptions by 80% (from 5.0% to 1.0%) without a stockholder vote, trimming Starwood's management fee by just 20% and keeping exits 70% below baseline nearly two years later."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sreit-ex991-2024",
+      "locator": "SREIT Form 8-K Exhibit 99.1 (May 23, 2024 Stockholder Letter: Liquidity & Fee Waiver)",
+      "text": "Beginning with repurchases during the month of May 2024, we will limit share repurchases to 0.33% of NAV per month. In addition, beginning on July 1, 2024, we will limit share repurchases to 1% of NAV per quarter, which is described in greater detail in our public filings. Using our April 30, 2024 NAV, these new limits equate to approximately $33 million of available liquidity per month, $100 million per quarter, or $400 million per year. ... During this period of amended share repurchases, our advisor will waive 20% of its management fee, thereby reducing it from 1.25% of NAV to 1.0% of NAV",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "limit share repurchases to 0.33% of NAV per month",
+        "limit share repurchases to 1% of NAV per quarter",
+        "waive 20% of its management fee, thereby reducing it from 1.25% of NAV to 1.0% of NAV"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "May 23, 2024 Form 8-K EX-99.1 slashing monthly redemptions by 83.5% and quarterly redemptions by 80% while trimming the Advisor's NAV fee by only 20%."
+    }
+  ],
+  "interpretation": {
+    "position": "SREIT's May 2024 amendment demonstrates in live market execution that non-traded REIT '2% monthly / 5% quarterly' liquidity headlines function as soft ceilings rather than investor floors whenever credit-line liquidity runs low.",
+    "strongest_counterargument": "Forcing fire-sale dispositions of multifamily and industrial properties during the 2024 interest-rate peak to fund 20%/year redemptions would have transferred wealth from the 80% non-redeeming stockholders to exiting holders, and Starwood voluntarily waived 20% of its management fee.",
+    "response": "Cutting investor exit liquidity by 80% while cutting the Advisor's fee by only 20% (and leaving caps 70% below baseline nearly two years later without a stockholder vote) shifts the duration mismatch almost entirely onto locked retail holders.",
+    "outcome": "untested",
+    "source_refs": [
+      "sreit-8k-2024",
+      "sreit-ex991-2024",
+      "sreit-10k-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "Maryland non-traded REIT Share Repurchase Plan amendments disclosed on SEC Form 8-K and Form 10-K (2024-2026).",
+    "reviewed_sources": [
+      {
+        "id": "sreit-8k-2024",
+        "kind": "filing",
+        "title": "Starwood Real Estate Income Trust, Inc. Form 8-K (May 23, 2024)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001711929, Acc. No. 0001193125-24-145885",
+        "pin_cite": "Items 7.01 & 9.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711929/000119312524145885/d56894d8k.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed May 23, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sreit-ex991-2024",
+        "kind": "filing",
+        "title": "Starwood Real Estate Income Trust, Inc. Form 8-K Exhibit 99.1 (Letter to Stockholders dated May 23, 2024)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001711929, Acc. No. 0001193125-24-145885, EX-99.1",
+        "pin_cite": "Liquidity (0.33%/mo & 1.0%/qtr Amendment) & Management Alignment (20% Fee Waiver)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711929/000119312524145885/d56894dex991.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Dated May 23, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sreit-10k-2026",
+        "kind": "filing",
+        "title": "Starwood Real Estate Income Trust, Inc. FY2025 Form 10-K",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001711929, Acc. No. 0001193125-26-117060",
+        "pin_cite": "Item 5, p. 70 (May 23, 2024 0.33%/1.0% & June 6, 2025 0.5%/1.5% Share Repurchase Amendments)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711929/000119312526117060/ck0001711929-20251231.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Mar. 20, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Compares the 80% quarterly liquidity reduction (5.0% to 1.0% of NAV) against the voluntary 20% management-fee waiver (1.25% to 1.00% of NAV) and subsequent June 6, 2025 0.5%/1.5% adjustment."
+    ],
+    "documents_not_reviewed": [
+      "Private credit-facility borrowing-base certificates referenced in the May 23, 2024 stockholder letter."
+    ],
+    "non_claims": [
+      "Documents an express contractual power exercised in accordance with SREIT's disclosed Share Repurchase Plan rather than an ultra vires charter breach."
+    ]
+  },
+  "detection_prompt": "Check non-traded REIT and perpetual fund Share Repurchase Plans for unilateral board cap-reduction power lacking (1) a proportional 1-for-1 management-fee step-down and (2) an automatic sunset requiring a stockholder liquidity vote if caps remain below 5% per quarter past four quarters.",
+  "related_advisories": [
+    "LVE-2026-0149",
+    "LVE-2026-0154"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

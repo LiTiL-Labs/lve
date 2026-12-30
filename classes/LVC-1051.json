@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1051",
+  "revision": 1,
+  "pin": "LVC-1051@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1051@1",
+  "title": "Non-traded REIT/BDC redemption-gate ratchets, Level 3 NAV fee bases, and syndicated-loan non-security shields",
+  "domains": [
+    "Securities & Derivatives",
+    "Corporate Governance",
+    "Credit & Indentures"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1040@1",
+    "LVC-1029@1",
+    "LVC-1037@1"
+  ],
+  "mechanism": "Semi-liquid retail funds, UPREIT structures, and institutional loan syndications pair asymmetric liquidity or disclosure promises with unilateral sponsor locks and statutory classification shields: non-traded REITs and perpetual BDCs market monthly or quarterly liquidity at NAV while empowering boards to slash 2%/5% repurchase caps to 0.33%/1.0% or suspend redemptions without stockholder vote, charge 2%-to-9% early-exit or preferred-conversion haircuts, price tenders at blind post-expiration Valuation Dates, and continue collecting management and performance fees on internal or Level 3 Sponsor-marked NAV; UPREIT Tax Protection Agreements lock public REITs into multi-billion-dollar minimum debt floors and asset-sale bans under grossed-up tax indemnities to legacy insiders; and syndicated term-loan credit agreements invoke Reves non-security classification alongside lender non-reliance certifications to extinguish state blue-sky and securities-fraud claims.",
+  "detection_focus": "Cross-check non-traded REIT/BDC Share Repurchase Plans and Schedule TO-I tender offers (unilateral amendment/suspension without stockholder vote, early-repurchase or preferred-conversion haircuts, blind post-expiration Valuation Dates) against Advisory Agreement internal/Level 3 NAV fee bases; inspect UPREIT Tax Protection Agreements for minimum Section 752 debt-maintenance floors, Section 754 election bans, and `(1 minus Effective Tax Rate)` gross-up dividers; and examine syndicated Credit Agreements for lender sophistication/non-reliance certifications and natural-person assignment blocks establishing Reves non-security status.",
+  "defeating_conditions": [
+    "Stepping down advisory fees proportionally (or switching to independent third-party valuation and liquid-peer index adjustments) whenever a board ratchets repurchase caps below advertised 2%/5% baselines, and disclosing binding estimated NAV ranges prior to tender withdrawal deadlines.",
+    "Sunsetting or capping UPREIT tax-protection debt floors with tax-free Section 1031/721 safe harbors, and carving arranger actual knowledge of borrower fraud or hidden government investigations out of syndicated-loan non-reliance disclaimers."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Proportional fee step-down during repurchase-gate ratchets, pre-expiry NAV range disclosure, and fraud carve-outs in loan disclaimers",
+      "requirement": "Reduce base management fees proportionally whenever repurchase caps are tightened below baseline 2% monthly / 5% quarterly thresholds, publish an estimated NAV range at least five business days before tender withdrawal expiration, cap UPREIT tax-indemnity gross-ups, and carve arranger intentional fraud out of syndicated-loan non-reliance clauses.",
+      "criteria": [
+        "Automatically steps down Base Management Fees in proportion to any board reduction of monthly or quarterly repurchase caps below stated baseline percentages (and waives fees entirely on suspended redemption queues), while publishing binding preliminary NAV bands >=5 Business Days before tender expiration.",
+        "Caps UPREIT Tax Protection gross-up liability at a stated aggregate dollar ceiling and preserves institutional lender fraud claims where an Arranger possesses actual undisclosed knowledge of material criminal or regulatory investigations."
+      ],
+      "rider": "During any period in which the Board reduces monthly or quarterly Share Repurchase Plan limits below 2.0% monthly or 5.0% quarterly of aggregate NAV (or suspends repurchases), the Base Management Fee shall automatically step down proportionally (or by at least 50% during full suspension); Tender Offers shall publish an estimated NAV band at least five (5) Business Days prior to withdrawal expiration; UPREIT Tax Protection indemnities shall not exceed an agreed aggregate Dollar Cap; and Credit Agreement non-reliance certifications shall not bar claims based on an Arranger's actual undisclosed knowledge of borrower fraud.",
+      "residual_risk": "Multi-quarter proration queues can still trap investors for years at sponsor-marked Level 3 valuations, preferred-conversion fees still dilute principal, and UPREIT debt-maintenance floors still constrain public REIT deleveraging."
+    },
+    "L2": {
+      "title": "Stockholder vote or orderly-liquidity trigger after 4 consecutive gated quarters, independent Level 3 valuation sign-off, and capped conversion fees",
+      "requirement": "Require independent third-party positive assurance on 100% of Level 3 marks each quarter, require a stockholder liquidity vote or liquid-asset monetization plan if repurchase gates remain tightened below baseline for four consecutive quarters, cap retail preferred conversion haircuts on seasoned shares, and permit public REIT deleveraging via bottom-dollar or deficit-restoration offers in UPREITs.",
+      "criteria": [
+        "Automatically steps down Base Management Fees in proportion to any board reduction of monthly or quarterly repurchase caps below stated baseline percentages (and waives fees entirely on suspended redemption queues), while publishing binding preliminary NAV bands >=5 Business Days before tender expiration.",
+        "Caps UPREIT Tax Protection gross-up liability at a stated aggregate dollar ceiling and preserves institutional lender fraud claims where an Arranger possesses actual undisclosed knowledge of material criminal or regulatory investigations.",
+        "Requires independent valuation-firm positive assurance across all Level 3 investments quarterly, eliminates conversion/early-repurchase haircuts after a 12-to-24-month holding period, and mandates a stockholder continuation or orderly-liquidation vote after four consecutive quarters of reduced (<5% quarterly) repurchase caps.",
+        "Allows UPREIT operating partnerships to satisfy Section 2(c) debt-maintenance covenants by offering Protected Parties deficit-restoration obligations or qualifying guarantee allocations rather than freezing total REIT leverage."
+      ],
+      "rider": "During any period in which the Board reduces monthly or quarterly Share Repurchase Plan limits below 2.0% monthly or 5.0% quarterly of aggregate NAV (or suspends repurchases), the Base Management Fee shall automatically step down proportionally (or by at least 50% during full suspension); Tender Offers shall publish an estimated NAV band at least five (5) Business Days prior to withdrawal expiration; UPREIT Tax Protection indemnities shall not exceed an agreed aggregate Dollar Cap; and Credit Agreement non-reliance certifications shall not bar claims based on an Arranger's actual undisclosed knowledge of borrower fraud. All Level 3 portfolio valuations used to compute NAV Fees shall carry quarterly positive assurance from an unaffiliated valuation firm; early-repurchase and preferred Holder Optional Conversion Fees shall step down to zero percent (0%) no later than twenty-four (24) months post-issuance; any reduction of quarterly repurchase capacity below five percent (5.0%) of NAV lasting four (4) consecutive calendar quarters shall trigger a Stockholder vote on an orderly liquidity plan; and UPREIT Minimum Debt obligations may be satisfied by offering Protected Parties qualifying Section 752 guarantee or deficit-restoration opportunities.",
+      "residual_risk": "Secondary syndicated-loan assignees still lack statutory Securities Act § 11/§ 12(a)(2) strict-liability remedies under Reves, and 15-year UPREIT asset-sale vetoes can still block strategic portfolio sales."
+    },
+    "L3": {
+      "title": "Carry freeze during redemption queues, burning-off UPREIT protection schedules, and contractual arranger disclosure warranties",
+      "requirement": "Suspend cash performance-participation and incentive allocations whenever unsatisfied repurchase requests exceed the 5% quarterly cap until the backlog clears, phase down UPREIT Protected Built-In Gain ratably over <=7-to-10 years, and add express arranger compliance/investigation disclosure covenants enforceable by syndicate assignees.",
+      "criteria": [
+        "Automatically steps down Base Management Fees in proportion to any board reduction of monthly or quarterly repurchase caps below stated baseline percentages (and waives fees entirely on suspended redemption queues), while publishing binding preliminary NAV bands >=5 Business Days before tender expiration.",
+        "Caps UPREIT Tax Protection gross-up liability at a stated aggregate dollar ceiling and preserves institutional lender fraud claims where an Arranger possesses actual undisclosed knowledge of material criminal or regulatory investigations.",
+        "Requires independent valuation-firm positive assurance across all Level 3 investments quarterly, eliminates conversion/early-repurchase haircuts after a 12-to-24-month holding period, and mandates a stockholder continuation or orderly-liquidation vote after four consecutive quarters of reduced (<5% quarterly) repurchase caps.",
+        "Allows UPREIT operating partnerships to satisfy Section 2(c) debt-maintenance covenants by offering Protected Parties deficit-restoration obligations or qualifying guarantee allocations rather than freezing total REIT leverage.",
+        "Suspends payment of cash Performance Participation Allocations and Income Incentive Fees during any quarter in which pro-rata repurchase proration leaves >50% of tendered shares unsatisfied, and phases down UPREIT Protected Built-In Gain and Minimum Debt floors ratably to zero within 7-to-10 years.",
+        "Includes express Arranger representations in syndicated Credit Agreements confirming delivery of all material adverse regulatory/DOJ investigation disclosures received during diligence, expressly running to initial Lenders and permitted assignees."
+      ],
+      "rider": "During any period in which the Board reduces monthly or quarterly Share Repurchase Plan limits below 2.0% monthly or 5.0% quarterly of aggregate NAV (or suspends repurchases), the Base Management Fee shall automatically step down proportionally (or by at least 50% during full suspension); Tender Offers shall publish an estimated NAV band at least five (5) Business Days prior to withdrawal expiration; UPREIT Tax Protection indemnities shall not exceed an agreed aggregate Dollar Cap; and Credit Agreement non-reliance certifications shall not bar claims based on an Arranger's actual undisclosed knowledge of borrower fraud. All Level 3 portfolio valuations used to compute NAV Fees shall carry quarterly positive assurance from an unaffiliated valuation firm; early-repurchase and preferred Holder Optional Conversion Fees shall step down to zero percent (0%) no later than twenty-four (24) months post-issuance; any reduction of quarterly repurchase capacity below five percent (5.0%) of NAV lasting four (4) consecutive calendar quarters shall trigger a Stockholder vote on an orderly liquidity plan; and UPREIT Minimum Debt obligations may be satisfied by offering Protected Parties qualifying Section 752 guarantee or deficit-restoration opportunities. No cash Performance Participation Allocation or Incentive Fee shall be distributed in any quarter in which pro-rata repurchase proration leaves more than fifty percent (50%) of submitted repurchase requests unsatisfied; UPREIT Protected Built-In Gain and Minimum Debt floors shall amortize ratably to zero over not more than ten (10) years; and Lead Arrangers warrant to initial Lenders and permitted Assignees that no material written notice of governmental fraud investigation received in diligence has been omitted from the Confidential Information Memorandum.",
+      "residual_risk": "Underlying private real-estate and direct-lending illiquidity during systemic macro freezes remains an inherent asset-class constraint."
+    }
+  }
+}

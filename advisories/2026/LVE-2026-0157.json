@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0157",
+  "revision": 1,
+  "pin": "LVE-2026-0157@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0157",
+  "json_url": "https://lve.litil.ai/LVE-2026-0157.json",
+  "legacy_aliases": [],
+  "title": "The Syndicated Term-Loan 'Not a Security' Blue-Sky Shield & Non-Reliance Trap",
+  "historical_tag": "(Kirschner v. JPMorgan Chase Bank, 2d Cir. 2023)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1051@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York / Federal (Reves v. Ernst & Young & State Blue-Sky Statutes)",
+  "affected_instrument": "Millennium Laboratories LLC $1.775 Billion Syndicated Term Loan B Credit Agreement & Promissory Notes (syndicated Apr. 2014 to ~400 CLOs, mutual funds, and pension/credit funds; adjudicated 79 F.4th 290, 2d Cir. Aug. 24, 2023, cert. denied, 144 S. Ct. 818, Jan. 8, 2024)",
+  "proposition": "After JPMorgan and Citigroup syndicated a $1.775 billion Term Loan B for urine-testing company Millennium Laboratories to roughly 400 institutional CLOs, mutual funds, and credit funds (largely funding a $1.27 billion insider dividend) without disclosing an active DOJ False Claims Act investigation that bankrupted Millennium 19 months later, the Second Circuit held under Reves v. Ernst & Young that syndicated term-loan notes are not 'securities,' extinguishing state blue-sky statutory misrepresentation claims while boilerplate Credit Agreement non-reliance certifications simultaneously defeated common-law fraud and negligent-misrepresentation claims.",
+  "mechanics": [
+    "In April 2014, Lead Arrangers JPMorgan, Citigroup, BMO, and SunTrust marketed $1.775 billion of Millennium Term Loan B notes across ~70 institutional investor groups managing ~400 sub-accounts (CLOs, mutual funds, hedge funds, and pension funds), allocating $1.27 billion to cash out Millennium insiders while Millennium faced an undisclosed federal Stark Law / Anti-Kickback DOJ investigation and an adverse jury verdict that triggered a $256 million DOJ settlement and Chapter 11 filing in November 2015.",
+    "To insulate the arranging banks on both fronts, the Credit Agreement combined (1) boilerplate secondary-assignment restrictions ($1 million minimum floor, borrower consent not to be unreasonably withheld, and ban on assignments to 'natural persons') with (2) mandatory lender certifications that each fund buyer was 'sophisticated and experienced in extending credit' and had 'independently and without reliance upon any Agent or any Lender ... made [its] own appraisal of and investigation into the business, operations, property, financial and other condition and creditworthiness of [Millennium].'",
+    "That two-clause combination created a complete liability blackout: the District Court dismissed common-law negligent misrepresentation and fraud claims based on the Credit Agreement's non-reliance disclaimers, and in Kirschner v. JP Morgan Chase Bank, N.A., 79 F.4th 290 (2d Cir. Aug. 24, 2023) (Judge Cabranes), the Second Circuit relied on those exact same natural-person assignment limits and non-reliance certifications under Reves Factors 2 and 3 (plus collateral and OCC/Fed/FDIC bank lending guidelines under Factor 4) to hold syndicated term loans are not 'securities,' wiping out California, Massachusetts, Colorado, and Illinois blue-sky strict/negligence statutory claims."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "kirschner-reves-nonreliance-trap",
+        "mode": "contract",
+        "class_pin": "LVC-1051@1",
+        "scenario_title": "Dual elimination of statutory blue-sky omission claims and common-law fraud reliance on syndicated Term Loan B",
+        "premise": "Lead Arrangers syndicate a $1.775B dividend-recap Term Loan B to 400 CLOs and credit funds without disclosing a material DOJ healthcare-fraud investigation; Borrower files Chapter 11 within 19 months.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "kirschner-2dcir-2023",
+          "kirschner-sdny-2020"
+        ],
+        "record_outcome": "Dismissal affirmed 3-0 by the Second Circuit (79 F.4th 290, Aug. 24, 2023); cert. denied, 144 S. Ct. 818 (Jan. 8, 2024).",
+        "steps": [
+          {
+            "id": "lsta-boilerplate-execution",
+            "actor": "Lead Arrangers & 400 Fund Buyers",
+            "clause_gate": "Credit Agmt Assignment & Non-Reliance Clauses",
+            "move": "Include $1M minimum / no-natural-person assignment restrictions and require buyers to certify independent appraisal 'without reliance upon any Agent.'",
+            "effect": "Institutional fund buyers sign away justifiable reliance on the Confidential Information Memorandum.",
+            "source_refs": [
+              "kirschner-2dcir-2023"
+            ]
+          },
+          {
+            "id": "common-law-reliance-bar",
+            "actor": "Arranger Defendants (SDNY)",
+            "clause_gate": "Specific Non-Reliance Disclaimer",
+            "move": "Invoke contractual non-reliance certifications to dismiss common-law negligent misrepresentation and fraud claims.",
+            "effect": "Tort claims fail because sophisticated lenders disclaimed reliance on Arranger diligence.",
+            "source_refs": [
+              "kirschner-sdny-2020",
+              "kirschner-2dcir-2023"
+            ]
+          },
+          {
+            "id": "reves-non-security-shield",
+            "actor": "Second Circuit (Reves Factors 2-4)",
+            "clause_gate": "Reves Family-Resemblance Test (79 F.4th at 305-311)",
+            "move": "Uses the same assignment limits, 'lender' non-reliance certifications, collateral, and bank regulators' guidance to hold the Notes are not 'securities.'",
+            "effect": "Strict/negligence state blue-sky statutory omission claims are dismissed in full, leaving $0 Arranger liability.",
+            "source_refs": [
+              "kirschner-2dcir-2023"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "Carving intentional fraud out of non-reliance disclaimers helps only where plaintiffs can prove affirmative common-law scienter and pecuniary-peculiarity reliance exceptions, still losing statutory omission remedies.",
+                "L2": "L2 addresses fund Level 3 valuations and liquidity votes without adding affirmative Arranger investigation-disclosure covenants to the Credit Agreement."
+              },
+              "how_stopped": "L3 pairs the L1 fraud carve-out with an express Lead Arranger contractual warranty running to initial Lenders and permitted Assignees that no material written notice of governmental fraud investigation received in diligence has been omitted from the CIM."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Institutional fund buyer recourse against Lead Arrangers for hidden DOJ investigation",
+          "before_label": "Rule 144A Bond / Securities Baseline",
+          "after_label": "Under Kirschner Term Loan B Rule",
+          "closed_label": "Under L3 Arranger Warranty Rider",
+          "rows": [
+            {
+              "label": "Fund buyer omission & fraud recovery",
+              "before_text": "Statutory omission + Rule 10b-5 recourse",
+              "after_text": "$0 (not a security + non-reliance bar)",
+              "closed_text": "Direct contractual Arranger disclosure claim",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 0,
+              "closed_weight": 80
+            },
+            {
+              "label": "Lead Arranger underwriting liability shield",
+              "before_text": "Exposed to blue-sky / federal omission suits",
+              "after_text": "Complete statutory & common-law immunity",
+              "closed_text": "Liable for known undisclosed DOJ investigations",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 100,
+              "closed_weight": 30
+            }
+          ],
+          "footnote": "Kirschner v. JP Morgan Chase Bank, N.A., 79 F.4th 290 (2d Cir. 2023), cert. denied, 144 S. Ct. 818 (2024).",
+          "source_refs": [
+            "kirschner-2dcir-2023",
+            "kirschner-sdny-2020"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2014-04-16"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2014-04-16"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2015-11-10"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2017-08-01"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2017-08-01"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2023-08-24"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Certiorari denied Jan. 8, 2024 (144 S. Ct. 818); governs the $1.4T+ U.S. institutional Term Loan B market"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2014-04-16"
+          },
+          "description": "Millennium Laboratories closed its $1.775B Term Loan B syndication to ~400 institutional CLO and credit-fund accounts, funding a $1.27B insider dividend.",
+          "source_refs": [
+            "kirschner-2dcir-2023"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-08-01"
+          },
+          "description": "Litigation Trustee Marc Kirschner sued JPMorgan and co-arrangers under four states' blue-sky securities statutes and common-law tort theories; SDNY removed under the Edge Act and dismissed (2020 WL 2614765).",
+          "source_refs": [
+            "kirschner-2dcir-2023",
+            "kirschner-sdny-2020"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-08-24"
+          },
+          "description": "Second Circuit affirmed dismissal in 79 F.4th 290, holding 3-0 that syndicated term-loan notes are not securities under Reves v. Ernst & Young; Supreme Court denied cert on Jan. 8, 2024.",
+          "source_refs": [
+            "kirschner-2dcir-2023"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "~400 institutional CLOs, mutual funds, pension funds, and credit funds purchasing syndicated Term Loan B allocations",
+      "moving_party": "Syndicated-loan Lead Arrangers / Bookrunners (JPMorgan Chase, Citigroup, BMO, SunTrust) and dividend-recap Borrower",
+      "protection_summary": "State blue-sky securities-fraud statutes (imposing liability for material omissions in offering memoranda without common-law reliance) and common-law fraud remedies.",
+      "protection_basis": "Cal. Corp. Code § 25401, Mass. Gen. Laws ch. 110A § 410, Colo. & Ill. blue-sky acts, and Reves v. Ernst & Young, 494 U.S. 56 (1990).",
+      "holder_exposure": "Institutional credit funds buy CUSIP-bearing, secondary-traded Term Loan B tranches off Confidential Information Memoranda just like Rule 144A high-yield bonds, yet lose 100% of federal and state securities-law omission remedies under Reves while simultaneously signing away common-law reliance in Credit Agreement boilerplate.",
+      "mover_optionality": "Lead Arrangers collect syndication fees on $1.4T+ of institutional leveraged loans free of Securities Act § 11/§ 12(a)(2), Rule 10b-5, and state blue-sky statutory underwriting liability.",
+      "who": {
+        "value": "coalition",
+        "detail": "Structured across LSTA-standard Credit Agreement assignment and lender non-reliance clauses executed by Lead Arrangers and Borrower.",
+        "source_refs": [
+          "kirschner-2dcir-2023"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Applies across virtually every institutional syndicated Term Loan B featuring a natural-person assignment bar, $1M minimum assignment, and LSTA non-reliance representation.",
+        "source_refs": [
+          "kirschner-2dcir-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Credit Agreement expressly barred natural-person assignments and required each lender to certify independent credit investigation 'without reliance upon any Agent or any Lender.'",
+        "source_refs": [
+          "kirschner-2dcir-2023",
+          "kirschner-sdny-2020"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Institutional fund managers affirmatively executed Lender Addenda and Confidential Information Memorandum non-reliance acknowledgments.",
+        "source_refs": [
+          "kirschner-2dcir-2023"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Affirmed 3-0 by the Second Circuit (79 F.4th 290) with certiorari denied by the U.S. Supreme Court (144 S. Ct. 818).",
+        "source_refs": [
+          "kirschner-2dcir-2023"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Complete loss of statutory securities-fraud and common-law misrepresentation recourse on a $1.775B dividend-recap loan after a hidden DOJ investigation.",
+        "source_refs": [
+          "kirschner-2dcir-2023",
+          "kirschner-sdny-2020"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Even though 400 CLOs and mutual funds bought Millennium's $1.775 billion Term Loan B off an offering memo like high-yield bonds, the Second Circuit used the loan's ban on natural-person sales and boilerplate 'without reliance' certifications to hold the notes were not securities under Reves, wiping out blue-sky omission claims after the same disclaimers killed common-law fraud."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "kirschner-2dcir-2023",
+      "locator": "Kirschner v. JP Morgan Chase Bank, N.A., 79 F.4th 290, 308 (2d Cir. 2023) (SCOTUS No. 23-670 App. 28a)",
+      "text": "Before purchasing the Notes, the lenders certified that they were “sophisticated and experienced in extending credit to entities similar to [Millennium].” They also certified that they had “independently and without reliance upon any Agent or any Lender, and based on such documents and information as [they] ha[ve] deemed appropriate, made [their] own appraisal of and investigation into the business, operations, property, financial and other condition and creditworthiness of [Millennium] and made [their] own decision to make [their] Loans hereunder.”",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "sophisticated and experienced in extending credit",
+        "independently and without reliance upon any Agent or any Lender",
+        "made [their] own appraisal of and investigation into the business, operations, property, financial and other condition and creditworthiness"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Second Circuit quoting the LSTA-style lender non-reliance certification that simultaneously defeated common-law fraud reliance and helped strip securities-law status under Reves Factor 3."
+    }
+  ],
+  "interpretation": {
+    "position": "Kirschner turns standard LSTA assignment and non-reliance boilerplate into a double-lock immunity shield for Lead Arrangers: the non-reliance clause kills common-law fraud reliance, while the same clause plus a natural-person assignment ban defeats Reves securities status to kill statutory omission claims that require no reliance.",
+    "strongest_counterargument": "Reclassifying $1.4 trillion of syndicated bank loans as federal 'securities' would disrupt CLO trading settlement, prevent borrowers from sharing MNPI cleanly with private-side lenders during workouts, and subject commercial loan syndications to SEC broker-dealer and prospectus rules.",
+    "response": "Preserving non-security commercial loan status under Reves leaves institutional CLO and BDC buyers completely reliant on explicit contractual Arranger warranties carving out actual undisclosed knowledge of material government fraud investigations.",
+    "outcome": "upheld",
+    "source_refs": [
+      "kirschner-2dcir-2023",
+      "kirschner-sdny-2020"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "Second Circuit Reves v. Ernst & Young securities-definition doctrine and New York / multi-state blue-sky law (79 F.4th 290, 2d Cir. 2023; cert. denied 2024).",
+    "reviewed_sources": [
+      {
+        "id": "kirschner-2dcir-2023",
+        "kind": "opinion",
+        "title": "Kirschner v. JP Morgan Chase Bank, N.A., 79 F.4th 290 (2d Cir. 2023) (reprinted in U.S. Supreme Court No. 23-670 Appendix A, 1a-34a)",
+        "publisher": "U.S. Court of Appeals for the Second Circuit / U.S. Supreme Court Docket",
+        "citation": "79 F.4th 290 (No. 21-2726)",
+        "pin_cite": "79 F.4th at 303-311 (App. 21a-34a, Cabranes, J.)",
+        "url": "https://www.supremecourt.gov/DocketPDF/23/23-670/293724/20231219123251817_Kirschner%20petition%20-%20efile.pdf",
+        "retrieved_date": "2026-12-30",
+        "version": "Decided Aug. 24, 2023 (cert. denied Jan. 8, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "kirschner-sdny-2020",
+        "kind": "opinion",
+        "title": "Kirschner v. JPMorgan Chase Bank, N.A., No. 17 Civ. 6334 (PGG), 2020 WL 2614765 (S.D.N.Y. May 22, 2020) (reprinted in U.S. Supreme Court No. 23-670 Appendix C, 40a-79a)",
+        "publisher": "U.S. District Court for the Southern District of New York",
+        "citation": "2020 WL 2614765",
+        "pin_cite": "App. 53a-68a (Gardephe, J.)",
+        "url": "https://www.supremecourt.gov/DocketPDF/23/23-670/293724/20231219123251817_Kirschner%20petition%20-%20efile.pdf",
+        "retrieved_date": "2026-12-30",
+        "version": "Decided May 22, 2020",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Reflects controlling Second Circuit law across the U.S. syndicated institutional term-loan market (where the SEC declined the Second Circuit's invitation to take a contrary position on appeal)."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Millennium Laboratories April 2014 Confidential Information Memorandum."
+    ],
+    "non_claims": [
+      "Direct contractual breach-of-warranty claims against the corporate Borrower remain available (though worth cents on the dollar once the Borrower enters Chapter 11)."
+    ]
+  },
+  "detection_prompt": "Review syndicated Term Loan B Credit Agreements and Lender Addenda for unqualified 'independently and without reliance upon any Agent' disclaimers paired with natural-person assignment bans, and check whether Lead Arrangers give any contractual representation or fraud carve-out covering actual undisclosed knowledge of subpoenaed DOJ/regulatory investigations.",
+  "related_advisories": [
+    "LVE-2026-0079",
+    "LVE-2026-0108",
+    "LVE-2026-0114"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

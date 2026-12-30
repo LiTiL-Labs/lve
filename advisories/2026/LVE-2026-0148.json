@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0148",
+  "revision": 1,
+  "pin": "LVE-2026-0148@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0148",
+  "json_url": "https://lve.litil.ai/LVE-2026-0148.json",
+  "legacy_aliases": [],
+  "title": "The Air Canada 'Separate Legal Entity' AI Chatbot Misrepresentation & Static-Tariff Hyperlink Defense Collapse",
+  "historical_tag": "(Moffatt v. Air Canada, 2024 BCCRT 149)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1049@1",
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Bankruptcy & Civil Procedure",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "British Columbia / Canada",
+  "affected_instrument": "Air Canada Website Interactive AI Chatbot Output & Hyperlinked 'Bereavement Travel' Webpage / Domestic Tariff, adjudicated in Moffatt v. Air Canada, 2024 BCCRT 149 (File SC-2023-005609, Feb. 14, 2024)",
+  "proposition": "When Air Canada's customer-facing website AI chatbot falsely assured a bereaved passenger that he could book full-price flights immediately ($1,630.36 CAD) and submit a retroactive bereavement-rate refund application within 90 days of ticket issuance while simultaneously hyperlinking to a static 'Bereavement travel' policy page and Domestic Tariff that expressly barred retroactive post-travel claims, the British Columbia Civil Resolution Tribunal (Moffatt v. Air Canada, 2024 BCCRT 149, ¶¶ 26-32) rejected Air Canada's defense that its AI chatbot was 'a separate legal entity that is responsible for its own actions,' held that customers have zero duty to double-check an enterprise's interactive AI agent against conflicting static tariff pages on the same website, and entered judgment for negligent misrepresentation.",
+  "mechanics": [
+    "On November 11, 2022, Jake Moffatt asked Air Canada's website AI chatbot about bereavement fares. The chatbot replied that if he needed to travel immediately or had already travelled, he could submit a reduced bereavement-rate refund request 'within 90 days of the date your ticket was issued,' while hyperlinking 'bereavement fares' to a static webpage stating retroactive post-travel bereavement refunds were prohibited.",
+    "Moffatt booked flights for $1,630.36 CAD and submitted his refund claim within six days. Air Canada denied the claim under its static Domestic Tariff, admitted by email that the chatbot used 'misleading words,' yet argued in litigation that the hyperlinked static webpage controlled and that Air Canada could not be held liable for information provided by its chatbot.",
+    "On February 14, 2024 (2024 BCCRT 149), Tribunal Member Christopher C. Rivers entered negligent-misrepresentation judgment against Air Canada ($812.02 CAD total: $650.88 fare differential + $36.14 interest + $125.00 fees), rejecting the 'remarkable submission' that the chatbot acted as a 'separate legal entity' (¶ 27) and holding that companies owe equal care across static webpages and interactive chatbots without shifting an audit burden onto customers (leaves enterprises squeezed between upstream LLM vendor accuracy disclaimers and downstream tort liability)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "air-canada-chatbot-tort",
+        "mode": "contract",
+        "class_pin": "LVC-1049@1",
+        "scenario_title": "Hallucinated 90-day bereavement refund rule overriding hyperlinked static airline tariff",
+        "premise": "Airline deploys a website AI support bot that tells a passenger he has 90 days post-issuance to apply for a bereavement refund while hyperlinking to the static policy barring post-travel claims.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "moffatt-bccrt-2024",
+          "moffatt-case-study-2024"
+        ],
+        "record_outcome": "Tribunal rejected Air Canada's 'separate legal entity' and hyperlink defenses and awarded $812.02 CAD ($650.88 fare delta + interest + fees).",
+        "steps": [
+          {
+            "id": "chatbot-hallucination",
+            "actor": "Air Canada AI Chatbot",
+            "clause_gate": "Ungrounded RAG Output + Policy Link",
+            "move": "Advises bereaved passenger he may book immediately ($1,630.36 CAD) and apply within 90 days for a reduced bereavement rate.",
+            "effect": "Passenger books full-fare tickets in reliance without clicking through to cross-audit the contradicted static webpage.",
+            "source_refs": [
+              "moffatt-bccrt-2024",
+              "moffatt-case-study-2024"
+            ]
+          },
+          {
+            "id": "tariff-denial-and-defense",
+            "actor": "Air Canada Legal Defense",
+            "clause_gate": "Static Domestic Tariff + Hyperlink Defense",
+            "move": "Denies the refund under the static Tariff and argues in litigation that the chatbot is responsible for its own actions.",
+            "effect": "Enterprise faces downstream consumer tort claim with $0 upstream indemnity from its AI model provider.",
+            "source_refs": [
+              "moffatt-bccrt-2024"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 pins upstream vendor URLs and spend caps, which does not stop an ungrounded customer-facing bot from misstating downstream tariff rules."
+              },
+              "how_stopped": "L2 mandates deterministic tariff/rule-engine tool verification for all customer-facing pricing, refund, and eligibility outputs before rendering."
+            }
+          },
+          {
+            "id": "bccrt-judgment",
+            "actor": "BC Civil Resolution Tribunal",
+            "clause_gate": "2024 BCCRT 149 ¶¶ 26-32",
+            "move": "Rejects the 'separate legal entity' submission and holds customers need not double-check a company's bot against static subpages.",
+            "effect": "Awards full $650.88 fare differential plus interest and fees ($812.02 CAD) for negligent misrepresentation.",
+            "source_refs": [
+              "moffatt-bccrt-2024",
+              "moffatt-case-study-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Static tariff insulation vs. AI chatbot misrepresentation liability",
+          "before_label": "Static Tariff Defense",
+          "after_label": "2024 BCCRT 149 Ruling",
+          "closed_label": "Under L2 Deterministic Guardrail",
+          "rows": [
+            {
+              "label": "Enforceability of static policy over conflicting bot output",
+              "before_text": "Hyperlinked static Tariff defeats erroneous chat quote",
+              "after_text": "Liable in tort for bot output; $0 upstream AI recourse",
+              "closed_text": "Bot outputs locked deterministically to live Tariff table",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 15,
+              "closed_weight": 90
+            },
+            {
+              "label": "Consumer recovery on relied-upon chatbot assurances",
+              "before_text": "Refund denied at desk under static Domestic Tariff",
+              "after_text": "Full fare differential + interest + fees ($812.02 CAD)",
+              "closed_text": "Accurate pre-travel rule delivered before purchase",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 85
+            }
+          ],
+          "footnote": "Documented adjudication in Moffatt v. Air Canada, 2024 BCCRT 149 (Feb. 14, 2024).",
+          "source_refs": [
+            "moffatt-bccrt-2024",
+            "moffatt-case-study-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2022-11-11"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-11-11"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2022-11-17"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-02-14"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2023-06-01"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-02-14"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Governing tort baseline whenever enterprises deploy ungrounded RAG chatbots alongside static terms"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-11-11"
+          },
+          "description": "Air Canada's website AI chatbot generated the erroneous 90-day post-travel bereavement refund assurance while hyperlinking to the conflicting static bereavement policy.",
+          "source_refs": [
+            "moffatt-bccrt-2024",
+            "moffatt-case-study-2024"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-02-14"
+          },
+          "description": "BC Civil Resolution Tribunal (2024 BCCRT 149) rejected Air Canada's 'separate legal entity' and static-hyperlink defenses and awarded negligent-misrepresentation damages.",
+          "source_refs": [
+            "moffatt-bccrt-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Airline customers relying on public customer-service AI chatbot quotes (and enterprises exposed by upstream LLM vendor accuracy disclaimers)",
+      "moving_party": "Air Canada attempting to disown its AI chatbot's 90-day bereavement refund assurance via a 'separate legal entity' defense and hyperlinked static tariffs",
+      "protection_summary": "Duty of reasonable care in customer-service representations and enforceability of quoted 90-day bereavement-fare refund rules.",
+      "protection_basis": "Common-law negligent misrepresentation adjudicated in Moffatt v. Air Canada, 2024 BCCRT 149.",
+      "holder_exposure": "Customer paid $1,630.36 CAD in reliance on the chatbot's 90-day retroactive refund assurance only to have Air Canada refuse reimbursement under a contradicting static tariff link, while enterprises deploying ungrounded LLM chatbots bear strict tort exposure with $0 upstream AI-vendor recourse.",
+      "mover_optionality": "Enterprise attempts to treat interactive website AI chatbot promises as non-binding statements of a 'separate legal entity' overridden whenever a static policy link appears in the chat.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Enterprise deploys an ungrounded generative AI support bot and invokes static tariff pages to deny claims contradicting the bot's output.",
+        "source_refs": [
+          "moffatt-bccrt-2024"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Any customer-facing generative chatbot synthesizing pricing, refund, or eligibility rules without deterministic tool verification.",
+        "source_refs": [
+          "moffatt-bccrt-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Dynamic chatbot output ('within 90 days of the date your ticket was issued') directly contradicted the hyperlinked static bereavement page.",
+        "source_refs": [
+          "moffatt-bccrt-2024",
+          "moffatt-case-study-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Chatbot reply included a hyperlink to the contradicting static policy page, which the Tribunal held insufficient to shift verification duties onto the consumer.",
+        "source_refs": [
+          "moffatt-bccrt-2024"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Monetary judgment ($812.02 CAD) effectively enforcing the hallucinated bereavement discount rate.",
+        "source_refs": [
+          "moffatt-bccrt-2024",
+          "moffatt-case-study-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Static tariff and website contract disclaimers overridden by tort liability on hallucinated pricing/refund terms with $0 upstream AI-vendor recourse.",
+        "source_refs": [
+          "moffatt-bccrt-2024"
+        ]
+      },
+      "extent": "limited",
+      "lawyer_sentence": "In Moffatt v. Air Canada, the tribunal rejected Air Canada's argument that its website AI chatbot was a 'separate legal entity' or that a hyperlink to the conflicting static tariff defeated reliance, holding the company liable for negligent misrepresentation when the bot invented a 90-day retroactive refund rule."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "moffatt-bccrt-2024",
+      "locator": "Moffatt v. Air Canada, 2024 BCCRT 149, Paragraph 27 (Rivers, CRT Member, Feb. 14, 2024)",
+      "text": "Air Canada argues it cannot be held liable for information provided by one of its agents, servants, or representatives – including a chatbot. It does not explain why it believes that is the case. In effect, Air Canada suggests the chatbot is a separate legal entity that is responsible for its own actions. This is a remarkable submission. While a chatbot has an interactive component, it is still just a part of Air Canada's website. It should be obvious to Air Canada that it is responsible for all the information on its website. It makes no difference whether the information comes from a static page or a chatbot.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "In effect, Air Canada suggests the chatbot is a separate legal entity that is responsible for its own actions. This is a remarkable submission.",
+        "responsible for all the information on its website. It makes no difference whether the information comes from a static page or a chatbot."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Paragraph 27 rejecting the 'separate legal entity' chatbot defense and equating dynamic AI chat representations with static corporate webpages."
+    }
+  ],
+  "interpretation": {
+    "position": "Moffatt closes the loop on enterprise AI risk allocation: upstream foundation-model contracts push 100% of Output accuracy risk onto the deploying company, while downstream courts refuse to let the company hide behind static tariff hyperlinks when its own chatbot misstates contract rules.",
+    "strongest_counterargument": "The chatbot message hyperlinked directly to the authoritative 'Bereavement travel' policy page stating retroactive claims were barred, and filed airline tariffs ordinarily govern over informal pre-booking summaries.",
+    "response": "Negligent misrepresentation operates independently in tort: deploying an interactive assistant on a booking page while expecting consumers to treat the company's own bot as untrustworthy and cross-audit every sentence against linked subpages breaches reasonable care (¶¶ 27-29).",
+    "outcome": "rejected",
+    "source_refs": [
+      "moffatt-bccrt-2024",
+      "moffatt-case-study-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Canadian common-law negligent-misrepresentation adjudication on enterprise AI chatbot outputs, 2024 BCCRT 149 (Feb. 14, 2024).",
+    "reviewed_sources": [
+      {
+        "id": "moffatt-bccrt-2024",
+        "kind": "opinion",
+        "title": "Moffatt v. Air Canada, 2024 BCCRT 149 (ABA Business Law Today Case Analysis & ¶¶ 13-32 Pin-Cites)",
+        "publisher": "British Columbia Civil Resolution Tribunal / ABA Business Law Section",
+        "citation": "2024 BCCRT 149, File SC-2023-005609 (Feb. 14, 2024)",
+        "pin_cite": "¶¶ 13-16, 18-25, 26-32",
+        "url": "https://businesslawtoday.org/2024/02/bc-tribunal-confirms-companies-remain-liable-for-information-provided-by-ai-chatbot/",
+        "retrieved_date": "2026-12-29",
+        "version": "Decided Feb. 14, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "moffatt-case-study-2024",
+        "kind": "docket",
+        "title": "Moffatt v. Air Canada Verbatim Chatbot Output & Award Breakdown (2024 BCCRT 149)",
+        "publisher": "Vectara Legal Case Archive",
+        "citation": "2024 BCCRT 149 ($812.02 CAD Award)",
+        "pin_cite": "Nov. 11, 2022 90-Day Bereavement Prompt Output & Award Calculation",
+        "url": "https://github.com/vectara/awesome-agent-failures/blob/main/docs/case-studies/air-canada-chatbot-legal-ruling.md",
+        "retrieved_date": "2026-12-29",
+        "version": "Published 2024",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "BCCRT small-claims decisions are non-precedential under formal stare decisis yet widely cited internationally as the leading common-law ruling on AI chatbot agency/misrepresentation."
+    ],
+    "documents_not_reviewed": [
+      "Air Canada's internal RAG vendor architecture prior to retiring the chatbot in 2023."
+    ],
+    "non_claims": [
+      "Addresses pre-contractual negligent misrepresentation in tort rather than formal unilateral amendment of a bilateral commercial MSA."
+    ]
+  },
+  "detection_prompt": "Audit customer-facing AI chatbots for free-form LLM synthesis of pricing, refund, cancellation, or eligibility rules, verify deterministic rule-engine grounding against live tariffs, and check whether upstream AI vendor disclaimers leave a zero-recourse liability gap.",
+  "related_advisories": [
+    "LVE-2026-0091",
+    "LVE-2026-0136",
+    "LVE-2026-0139",
+    "LVE-2026-0146"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

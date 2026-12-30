@@ -1,0 +1,349 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0170",
+  "revision": 1,
+  "pin": "LVE-2026-0170@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0170",
+  "json_url": "https://lve.litil.ai/LVE-2026-0170.json",
+  "legacy_aliases": [],
+  "title": "The Lumen / Level 3 / Qwest Multi-Silo Cross-Guarantee Priming & Section 4(a)(2) Collateral-Release Strip",
+  "historical_tag": "(Lumen Technologies / Level 3 Financing, 2024)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1054@1",
+    "LVC-1018@1",
+    "LVC-1014@1"
+  ],
+  "domains": [
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Lumen Technologies, Inc. Second Supplemental Indenture (EX-4.1), Level 3 Financing, Inc. Third Supplemental Indentures § 2(b)-(d) (EX-4.6 & EX-4.7), Superpriority RCF/TLA Credit Agreement (EX-10.2) & Capital Structure Schedule (EX-99.1) (Form 8-K, Mar. 28, 2024)",
+  "proposition": "On March 22, 2024, Lumen Technologies consummated a $15+ billion multi-silo liability-management restructuring across Lumen, Level 3 Financing, and Qwest Corporation by executing private Section 4(a)(2) exchanges unavailable to excluded bondholders, using two-thirds exit consents under Section 802 to strip all collateral liens, subsidiary guarantees, and intercompany-obligation covenants from $386 million of holdout Senior Secured Notes (relabeled 'Sr. Secured Notes (Unsecured)' in Exhibit 99.1), and layering $4.447 billion of Lumen Superpriority debt backed by cross-silo Qwest collection guarantees and $300 million of first-lien Level 3 collateral guarantees.",
+  "mechanics": [
+    "In its January 25, 2024 Form 8-K announcing the Amended and Restated TSA, Lumen disclosed that note exchanges at Lumen and Level 3 would be executed on a privately negotiated basis under Section 4(a)(2) of the Securities Act and would not be made available to all noteholders.",
+    "On March 22, 2024, participating private holders delivered majority and two-thirds exit consents under Section 802 of Lumen's 4.000% Senior Secured Notes due 2027 Indenture (EX-4.1) and Level 3's 3.400% due 2027 and 3.875% due 2029 Senior Secured Notes Indentures (EX-4.6, EX-4.7) to delete 17 restrictive provisions (including Section 910 Liens and Section 915 Existing Intercompany Obligations) and automatically release 100% of Collateral liens and releasable subsidiary guarantees.",
+    "Simultaneously, Lumen issued $4.447 billion of Superpriority Secured Debt (enjoying cross-silo Qwest collection guarantees plus up to $300 million of first-lien secured guarantees from Level 3 Collateral Guarantors) alongside $6.256 billion of total Level 3 First-Lien debt ($5.319 billion newly issued) and $2.229 billion of Level 3 Second-Lien Notes, leaving $232 million of Lumen 4.000% Notes and $154 million of Level 3 3.400%/3.875% Notes stripped to 'Sr. Secured Notes (Unsecured)' in Exhibit 99.1."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "lumn-multi-silo-4a2-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1054@1",
+        "scenario_title": "Private § 4(a)(2) 66.7% exit-consent lien strip and three-silo cross-guarantee priming",
+        "premise": "Multi-silo telecom group holds >66.7% TSA support across Lumen and Level 3 secured indentures whose Section 802 allows two-thirds principal consent to release all Collateral.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "lumn-ex46-2024",
+          "lumn-8k-2024",
+          "lumn-tsa-2024"
+        ],
+        "record_outcome": "Closed Mar. 22, 2024; $386M of holdout Lumen and Level 3 Senior Secured Notes stripped to 'Sr. Secured Notes (Unsecured)' in EX-99.1 behind $12.93B of Superpriority and 1L/2L secured debt.",
+        "steps": [
+          {
+            "id": "assemble-private-4a2-coalition",
+            "actor": "Lumen, Level 3, Qwest & TSA Group",
+            "clause_gate": "Securities Act § 4(a)(2) & A&R TSA",
+            "move": "Executes private Section 4(a)(2) note exchanges closed to non-invited holders across >66.7% of Lumen 4.000% and Level 3 3.400%/3.875% Secured Notes.",
+            "effect": "Locks in two-thirds collateral-release supermajorities without offering ratable participation to $386M of excluded bondholders.",
+            "source_refs": [
+              "lumn-tsa-2024",
+              "lumn-8k-2024"
+            ]
+          },
+          {
+            "id": "strip-collateral-and-intercompany-covenants",
+            "actor": "Lumen, Level 3 & Consenting Holders",
+            "clause_gate": "Indenture § 802 & Supp. Indentures § 2(c)",
+            "move": "Executes EX-4.1, EX-4.6, and EX-4.7 deleting 17 covenants (including § 915 Intercompany Obligations) and releasing 100% of Collateral liens.",
+            "effect": "Demotes $232M Lumen 4.000% Notes and $154M Level 3 3.400%/3.875% Notes into stripped unsecured stubs.",
+            "source_refs": [
+              "lumn-ex46-2024",
+              "lumn-8k-2024"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 blocks >50% parent-guarantee strips, yet a >66.7% coalition under an explicit two-thirds collateral-release clause can still strip liens.",
+                "L2": "L2 raises collateral release to 90%, yet without entrenching intercompany-obligation covenants (§ 915) and cross-silo parity behind each-affected-holder consent, cross-silo guarantees still leak value."
+              },
+              "how_stopped": "L3 locks all collateral releases, guarantee releases, and cross-silo priming guarantees behind each-affected-holder consent and mandatory all-holder ratable exchange parity."
+            }
+          },
+          {
+            "id": "layer-cross-silo-superpriority-stack",
+            "actor": "Lumen, Level 3 & Qwest Guarantors",
+            "clause_gate": "SP RCF/TLA (EX-10.2) & New 1L/2L Indentures",
+            "move": "Issues $4.447B Lumen Superpriority Debt (with $300M Level 3 1L guarantees and Qwest collection guarantees) plus $8.485B Level 3 1L/2L Debt.",
+            "effect": "Participating creditors capture multi-silo superpriority and 1L/2L liens while holdouts sit in 'Sr. Secured Notes (Unsecured).'",
+            "source_refs": [
+              "lumn-8k-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Collateral lien survival and multi-silo priority",
+          "before_label": "Pre-TSA Secured Silos",
+          "after_label": "Post-Mar. 2024 LME",
+          "closed_label": "With LVC-1054@1 L3 Rider",
+          "rows": [
+            {
+              "label": "First-lien collateral backing $386M holdout Secured Notes",
+              "before_text": "100% first-lien secured + § 915 intercompany covenant",
+              "after_text": "0% collateral ('Sr. Secured Notes (Unsecured)')",
+              "closed_text": "100% first-lien collateral locked by affected-holder consent",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Priming Superpriority + Level 3 1L/2L secured claims",
+              "before_text": "Pari passu first-lien silos ($0 superpriority layer)",
+              "after_text": "$4.447B Lumen SP + $8.485B Level 3 1L/2L + $300M cross-lien",
+              "closed_text": "Non-ratable § 4(a)(2) lien strip & cross-silo priming blocked",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 97,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Verified from Lumen Technologies Form 8-K (EX-4.6 & EX-99.1) filed March 28, 2024.",
+          "source_refs": [
+            "lumn-ex46-2024",
+            "lumn-8k-2024",
+            "lumn-tsa-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-01-22"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-03-22"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-03-22"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-01-25"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated consummated multi-silo SEC filing record"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in indentures permitting 66.7% lien strips via private § 4(a)(2) exchanges"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-01-25"
+          },
+          "description": "Lumen Form 8-K disclosed A&R TSA structured around private Section 4(a)(2) exchanges not open to all noteholders.",
+          "source_refs": [
+            "lumn-tsa-2024"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-03-22"
+          },
+          "description": "Lumen and Level 3 closed $15B+ restructuring, releasing 100% of liens on $386M of holdout secured notes ('Sr. Secured Notes (Unsecured)' in EX-99.1) and cross-pledging $300M of Level 3 1L guarantees to Lumen SP RCF.",
+          "source_refs": [
+            "lumn-ex46-2024",
+            "lumn-8k-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Excluded minority holders of $232M Lumen 4.000% Senior Secured Notes and $154M Level 3 3.400%/3.875% Senior Secured Notes",
+      "moving_party": "Lumen Technologies, Level 3 Financing, Qwest Corporation, and private Section 4(a)(2) TSA Consenting Creditors",
+      "protection_summary": "First-lien collateral security, subsidiary guarantees, and Section 910/915 lien and intercompany-obligation covenants across separate silos.",
+      "protection_basis": "Lumen 2020 Secured Indenture & Level 3 2019 Secured Indentures (§ 802 allowing two-thirds principal consent to release all Collateral).",
+      "holder_exposure": "$386M of first-lien Senior Secured Notes lost 100% of their collateral liens, releasable guarantees, and intercompany protections without an all-holder offer, dropping behind $12.93B of Superpriority, 1L, and 2L secured debt.",
+      "mover_optionality": "Debtor group extends $15B+ of maturities, raises $1.575B in new-money Level 3 11.000% 1L Notes, and cross-wires $300M of Level 3 1L guarantees and Qwest collection guarantees into Lumen's Superpriority RCF.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed with >66.7% private Section 4(a)(2) TSA Consenting Creditors across Lumen and Level 3 secured series.",
+        "source_refs": [
+          "lumn-tsa-2024",
+          "lumn-ex46-2024",
+          "lumn-8k-2024"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "No default required to solicit private § 4(a)(2) exchanges and § 802 exit consents.",
+        "source_refs": [
+          "lumn-tsa-2024",
+          "lumn-ex46-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 802 expressly allowed 66.7% principal consent to release all Collateral without mandating a ratable all-holder offer.",
+        "source_refs": [
+          "lumn-ex46-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed via Jan. 25, 2024 TSA Form 8-K and Mar. 28, 2024 closing Form 8-K (EX-4.6 & EX-99.1).",
+        "source_refs": [
+          "lumn-tsa-2024",
+          "lumn-8k-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Supplemental Indentures § 2(c) automatically released all Note Collateral liens upon closing.",
+        "source_refs": [
+          "lumn-ex46-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Demotion of $386M first-lien notes to 'Sr. Secured Notes (Unsecured)' beneath $12.93B of multi-silo secured tranches.",
+        "source_refs": [
+          "lumn-ex46-2024",
+          "lumn-8k-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Using private Section 4(a)(2) exchanges closed to the broader market, Lumen and Level 3 marshaled two-thirds exit consents under Section 802 to strip every lien and intercompany covenant from $386 million of holdout senior secured notes, reducing them to 'Sr. Secured Notes (Unsecured)' beneath $12.9 billion of multi-silo superpriority and first- and second-lien debt."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "lumn-ex46-2024",
+      "locator": "Level 3 Third Supplemental Indenture § 2(c)-(d) (100% Collateral Release)",
+      "text": "(c) The Indenture is hereby amended to release all Collateral from the Lien and security interest created by the Note Collateral Documents to secure the Obligations and all rights in the applicable Collateral shall be automatically released from the Lien and security interest created by the Note Collateral Documents to secure the Obligations. This Supplemental Indenture constitutes notice to the Trustee and Note Collateral Agreement. (d) The Indenture is hereby amended",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "amended to release all Collateral from the Lien and security interest",
+        "automatically released from the Lien and security interest created by the Note Collateral Documents",
+        "constitutes notice to the Trustee"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Third Supplemental Indenture Section 2(c) automatically stripping 100% of Note Collateral liens from non-exchanged Level 3 Senior Secured Notes."
+    },
+    {
+      "source_ref": "lumn-8k-2024",
+      "locator": "Form 8-K Item 1.01, p. 2 (Cross-Silo Level 3 First-Lien Guarantees of Lumen Superpriority RCF)",
+      "text": "Level 3 and certain of Level 3's subsidiaries have provided or, in certain cases after receiving necessary regulatory approvals, will provide an unconditional guarantee of payment of Lumen's obligations under the SP RCF-A of up to $150 million and under the SP RCF-B of up to $150 million, in each case secured by a lien on substantially all of their assets (such entities, the \" Level 3 Collateral Guarantors \"). The guarantee by the Level 3 Collateral Guarantors may be reduced or terminated under certain",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "unconditional guarantee of payment of Lumen's obligations",
+        "SP RCF-A of up to $150 million and under the SP RCF-B of up to $150 million",
+        "secured by a lien on substantially all of their assets"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Form 8-K Item 1.01 granting Lumen's Superpriority RCF lenders up to $300M of first-lien secured guarantees directly against Level 3 assets."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining 66.7% collateral-release thresholds with private Section 4(a)(2) exchanges lets an issuer convert excluded Senior Secured Notes into stripped unsecured stubs overnight while cross-wiring guarantees across previously separate corporate silos (Lumen, Level 3, and Qwest).",
+    "strongest_counterargument": "Section 802 of the 2019 Level 3 and 2020 Lumen indentures expressly permitted a two-thirds supermajority to release all collateral, and the $1.575B of fresh first-lien liquidity stabilized the telecom network.",
+    "response": "Two-thirds collateral-release thresholds were designed for consensual asset dispositions or ratable restructurings; pairing them with private Section 4(a)(2) exchanges excluded up to one-third of the class, deleted Section 915 intercompany covenants, and left $386M of non-invited secured bondholders holding 'Sr. Secured Notes (Unsecured).'",
+    "outcome": "untested",
+    "source_refs": [
+      "lumn-ex46-2024",
+      "lumn-8k-2024",
+      "lumn-tsa-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "New York indenture and credit-agreement stack executed Mar. 22, 2024 and filed on SEC Form 8-K.",
+    "reviewed_sources": [
+      {
+        "id": "lumn-ex46-2024",
+        "kind": "agreement",
+        "title": "Lumen Technologies Form 8-K Exhibit 4.6 (Level 3 Financing Third Supplemental Indenture for 3.400% Senior Secured Notes due 2027)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000018926, Acc. No. 0001193125-24-080820, EX-4.6",
+        "pin_cite": "§ 2(b)-(d)",
+        "url": "https://www.sec.gov/Archives/edgar/data/18926/000119312524080820/d784318dex46.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Mar. 22, 2024 (filed Mar. 28, 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lumn-8k-2024",
+        "kind": "filing",
+        "title": "Lumen Technologies Form 8-K & Exhibit 99.1 (Consummation of Multi-Silo Superpriority & Level 3 1L/2L Restructuring)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000018926, Acc. No. 0001193125-24-080820, Item 1.01 & EX-99.1",
+        "pin_cite": "pp. 1-8 & EX-99.1 Debt Schedule",
+        "url": "https://www.sec.gov/Archives/edgar/data/18926/000119312524080820/d784318d8k.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Mar. 28, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lumn-tsa-2024",
+        "kind": "filing",
+        "title": "Lumen Technologies Form 8-K Reporting A&R Transaction Support Agreement & Private § 4(a)(2) Exchange Structure",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000018926, Acc. No. 0001193125-24-014926, Item 1.01",
+        "pin_cite": "p. 2",
+        "url": "https://www.sec.gov/Archives/edgar/data/18926/000119312524014926/d717359d8k.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Filed Jan. 25, 2024",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the March 22, 2024 supplemental indentures and EX-99.1 pro-forma debt table filed on Form 8-K."
+    ],
+    "documents_not_reviewed": [
+      "Private Section 4(a)(2) Note Exchange Agreements with individual TSA holders."
+    ],
+    "non_claims": [
+      "Certain telecommunications subsidiary guarantees remained subject to state PUC regulatory approvals as noted in Item 1.01."
+    ]
+  },
+  "detection_prompt": "Audit multi-silo holding-company indentures for 66.7% all-collateral release thresholds under Section 802/9.02 lacking an all-holder ratable-offer requirement, and check whether intercompany-obligation covenants (§ 915) can be deleted by majority exit consents.",
+  "related_advisories": [
+    "LVE-2026-0023",
+    "LVE-2026-0041",
+    "LVE-2026-0123",
+    "LVE-2026-0169"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

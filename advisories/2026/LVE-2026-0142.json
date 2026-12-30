@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0142",
+  "revision": 1,
+  "pin": "LVE-2026-0142@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0142",
+  "json_url": "https://lve.litil.ai/LVE-2026-0142.json",
+  "legacy_aliases": [],
+  "title": "The Snowflake Paid-Preview AI $50 Liability Cap, DPA/Security Strip & Fine-Tuned Output Indemnity Exclusion",
+  "historical_tag": "(Snowflake AI Terms, Preview Terms & Pass-Through Terms, 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1049@1",
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Snowflake AI Terms §§ 1.4, 4, 5.1 & 5.2 (Updated Oct. 27, 2026) paired with Snowflake Preview Terms of Service, Model and Service Pass-Through Terms (Updated Dec. 23, 2026), and Credit Consumption Table",
+  "proposition": "Snowflake AI Terms Section 5.2 carves every 'Preview AI Feature' (designated dynamically in docs.snowflake.com) out of the AI Terms and routes it into the Preview Terms of Service, which charge live paid Consumption Table credits while overriding the Master Customer Agreement to exclude 100% of 'Snowflake's security, compliance and privacy commitments' and cap Snowflake's aggregate liability at $50.00; even on generally available Covered AI Features, AI Terms Section 4(ii) and (iv) strip Output IP indemnification whenever an enterprise uses any fine-tuned 'Model Customizations', customer-licensed model, or modified Output, while Section 5.1 enforces URL-updated third-party Model Pass-Through Terms via suspension without push email notice unless Customer separately self-subscribes.",
+  "mechanics": [
+    "Newly shipped Cortex AI, Agent, and Openflow functions frequently launch as 'Preview AI Features' inside the same production Snowflake SQL console used for regulated tables. Under AI Terms § 5.2, Preview AI Features fall outside the AI Terms and under the Preview Terms of Service, which govern over the Master Agreement on conflict, bill paid credits under the Consumption Table, strip all 'security, compliance and privacy commitments' (disapplying the DPA and Security Addendum), and cap Snowflake's total liability at $50.00.",
+    "For generally available Covered AI Features, AI Terms § 4 extends Output IP indemnification but voids it completely under § 4(ii) for any Output resulting from 'Model Customizations' (defined in § 6.10 to include fine-tuning inside Snowflake using Customer Data) and under § 4(iv) for 'any modification of the Output by Customer or any third party on Customer's behalf.'",
+    "Under AI Terms § 5.1 and Model and Service Pass-Through Terms (updated Dec. 23, 2026 across Meta Llama 4, Meta Muse with 13-jurisdiction bans, Google Vertex, Anthropic Claude, OpenAI, and Twelve Labs), Snowflake may suspend AI features for suspected Pass-Through breaches, while updates carry zero automatic push notice unless Customer submits an affirmative web-form subscription."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "snowflake-paid-preview-cap",
+        "mode": "contract",
+        "class_pin": "LVC-1049@1",
+        "scenario_title": "Paid Cortex Preview $50 breach cap and GA fine-tuning indemnity strip",
+        "premise": "Analyst runs a paid Cortex Preview AI SQL query inside an enterprise warehouse and separately fine-tunes a GA Cortex model whose edited Output draws a copyright claim.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "snowflake-ai-terms-2026",
+          "snowflake-preview-tos-2026",
+          "snowflake-consumption-pdf-2026"
+        ],
+        "record_outcome": "Paid Consumption Table billing paired with DPA exclusion and $50.00 cap verified verbatim in Snowflake Preview Terms and AI Terms §§ 4/5.2.",
+        "steps": [
+          {
+            "id": "paid-preview-call",
+            "actor": "Enterprise Data Engineer",
+            "clause_gate": "AI Terms § 5.2 + Preview Terms Override",
+            "move": "Invokes a Cortex Preview AI SQL function inside the paid Snowflake warehouse.",
+            "effect": "Deducts paid Consumption Table credits while overriding the Master Agreement to strip DPA and Security Addendum protections.",
+            "source_refs": [
+              "snowflake-ai-terms-2026",
+              "snowflake-preview-tos-2026",
+              "snowflake-consumption-pdf-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 requires any Preview feature that bills paid Consumption Credits to remain governed by the Master Agreement DPA, Security Addendum, and standard liability caps."
+            }
+          },
+          {
+            "id": "fifty-dollar-cap",
+            "actor": "Snowflake Legal",
+            "clause_gate": "Preview Terms 'Limitation on Liability'",
+            "move": "Invokes the $50.00 aggregate liability cap after a Preview defect exposes warehouse data.",
+            "effect": "Collapses multi-million-dollar MSA Super Cap recovery down to $50.00.",
+            "source_refs": [
+              "snowflake-preview-tos-2026"
+            ]
+          },
+          {
+            "id": "ga-finetune-strip",
+            "actor": "Snowflake Legal",
+            "clause_gate": "AI Terms §§ 4(ii), 4(iv) & 6.10",
+            "move": "Denies Output IP defense on a GA Cortex model because Customer used fine-tuning ('Model Customizations') or edited the Output.",
+            "effect": "Voids 100% of GA Output IP indemnification without a causation test on edited Output.",
+            "source_refs": [
+              "snowflake-ai-terms-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Warehouse DPA/Super-Cap protection and Cortex IP defense",
+          "before_label": "Signed Enterprise MSA",
+          "after_label": "Under Preview & AI Terms",
+          "closed_label": "Under L1/L2 Parity Rider",
+          "rows": [
+            {
+              "label": "DPA and breach-cap recovery on paid Cortex queries",
+              "before_text": "Full Security Addendum + multi-million Super Cap",
+              "after_text": "Zero security/privacy duties + $50.00 cap on Previews",
+              "closed_text": "Full DPA and MSA Super Cap on all billed compute",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 5,
+              "closed_weight": 95
+            },
+            {
+              "label": "GA Cortex Output IP indemnity after fine-tuning/edits",
+              "before_text": "Covered Output IP defense under AI Terms § 4",
+              "after_text": "$0 on any Model Customization or edited Output",
+              "closed_text": "Covered unless Customer training data/edit caused claim",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 15,
+              "closed_weight": 85
+            }
+          ],
+          "footnote": "Compares Snowflake MSA baseline against Preview Terms of Service ($50.00 cap) and AI Terms §§ 4(ii), 4(iv), and 5.2.",
+          "source_refs": [
+            "snowflake-ai-terms-2026",
+            "snowflake-preview-tos-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-10-27"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-12-23"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live published Snowflake AI, Preview, and Pass-Through Terms"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-10-27"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public contract discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in published December 2026 Snowflake offering terms"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-27"
+          },
+          "description": "Snowflake updated AI Terms §§ 4 and 5.2 routing Preview AI Features to the Preview Terms ($50 cap, no DPA/security) and excluding fine-tuned Model Customizations.",
+          "source_refs": [
+            "snowflake-ai-terms-2026",
+            "snowflake-preview-tos-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-23"
+          },
+          "description": "Snowflake updated Model and Service Pass-Through Terms expanding multi-vendor regional and use restrictions incorporated via AI Terms § 5.1.",
+          "source_refs": [
+            "snowflake-passthrough-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Enterprise Snowflake warehouse customers running paid Cortex SQL functions and fine-tuning models on proprietary tables",
+      "moving_party": "Snowflake Inc. enforcing Preview Terms conflict overrides, Consumption Table billing, and AI Terms § 4 carve-outs",
+      "protection_summary": "Signed Enterprise Master Agreement DPA, Security Addendum, multi-million-dollar Super Cap, and AI Terms § 4 Output IP indemnification.",
+      "protection_basis": "Snowflake Master Customer Agreement and Snowflake AI Terms § 4.",
+      "holder_exposure": "Invoking a Cortex Preview SQL function inside a paid warehouse burns real Consumption Credits while silently dropping DPA/Security Addendum coverage and collapsing Snowflake's breach cap to $50.00; fine-tuning or editing GA Cortex Output voids 100% of IP indemnity.",
+      "mover_optionality": "Snowflake monetizes Preview AI compute at Consumption Table rates while shedding enterprise security/breach exposure down to $50.00 and shifting fine-tuned Output IP risk onto customers.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Preview feature status is designated in docs.snowflake.com, and AI/Pass-Through Terms update via URL without automatic push notice.",
+        "source_refs": [
+          "snowflake-ai-terms-2026",
+          "snowflake-preview-tos-2026",
+          "snowflake-passthrough-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Triggered immediately whenever an analyst runs a Preview AI SQL function or fine-tunes a Cortex model.",
+        "source_refs": [
+          "snowflake-ai-terms-2026",
+          "snowflake-preview-tos-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Preview Terms expressly override the Master Agreement ('these Preview Terms shall govern solely in connection with the Previews').",
+        "source_refs": [
+          "snowflake-preview-tos-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Term updates carry no push email notice unless Customer separately registers on Snowflake's legal web form.",
+        "source_refs": [
+          "snowflake-ai-terms-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Consumed Snowflake credits are non-refundable and security incidents on Preview calls hit the $50.00 cap.",
+        "source_refs": [
+          "snowflake-preview-tos-2026",
+          "snowflake-consumption-pdf-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Collapse of enterprise breach recovery to $50.00 on paid Preview workloads and $0 Output IP indemnity on fine-tuned or edited Output.",
+        "source_refs": [
+          "snowflake-ai-terms-2026",
+          "snowflake-preview-tos-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Snowflake bills real Consumption Table credits on Cortex Preview AI queries while its Preview Terms override the Master Agreement to strip all security and privacy commitments and cap Snowflake's liability at $50.00."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "snowflake-preview-tos-2026",
+      "locator": "Snowflake Preview Terms of Service: 'Warranty Disclaimers' & 'Limitation on Liability'",
+      "text": "Previews are excluded from Snowflake’s security, compliance and privacy commitments. Customers shall not use Previews to process personal data or other data that is subject to any compliance or legal requirements. ... Customer acknowledges that use of Previews may be subject to charges as described in the Consumption Table. ... Notwithstanding anything to the contrary in the Agreement, in the event of any conflict between the Agreement and these Preview Terms, these Preview Terms shall govern solely in connection with the Previews. ... TO THE EXTENT PERMITTED BY APPLICABLE LAW, SNOWFLAKE LIABILITY HEREUNDER IS LIMITED TO $50.00.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Previews are excluded from Snowflake’s security, compliance and privacy commitments.",
+        "use of Previews may be subject to charges as described in the Consumption Table.",
+        "SNOWFLAKE LIABILITY HEREUNDER IS LIMITED TO $50.00."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Snowflake Preview Terms charging paid Consumption Table credits while overriding the MSA to strip security/privacy duties and cap liability at $50.00."
+    }
+  ],
+  "interpretation": {
+    "position": "Billing live Consumption Table credits on Preview AI SQL functions while overriding the Master Agreement to disapply the Security Addendum/DPA and cap liability at $50.00 shifts 100% of platform defect risk onto paying customers.",
+    "strongest_counterargument": "Preview Terms warn in capital letters that Previews are not ready for production and bar personal or regulated data, allowing engineering teams to test bleeding-edge AI SQL syntax early.",
+    "response": "Free sandbox betas justify $50 liability caps; once a vendor enables Preview SQL functions inside production accounts and deducts paid capacity credits under its commercial Consumption Table, stripping baseline security commitments creates a severe commercial asymmetry.",
+    "outcome": "untested",
+    "source_refs": [
+      "snowflake-ai-terms-2026",
+      "snowflake-preview-tos-2026",
+      "snowflake-consumption-pdf-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Published Snowflake AI Terms (Oct. 27, 2026), Preview Terms, and Pass-Through Terms (Dec. 23, 2026, Delaware law).",
+    "reviewed_sources": [
+      {
+        "id": "snowflake-ai-terms-2026",
+        "kind": "agreement",
+        "title": "Snowflake AI Terms (Updated October 27, 2026)",
+        "publisher": "Snowflake Inc.",
+        "citation": "Snowflake Offering-Specific Terms: AI Terms (Oct. 27, 2026)",
+        "pin_cite": "§§ 1.4, 3.1, 4(i)-(vii), 5.1, 5.2, 6.2, 6.10, 6.13",
+        "url": "https://www.snowflake.com/en/legal/optional-offerings/offering-specific-terms/ai-features/ai-terms/",
+        "retrieved_date": "2026-12-29",
+        "version": "Updated Oct. 27, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "snowflake-preview-tos-2026",
+        "kind": "agreement",
+        "title": "Snowflake Preview Terms of Service",
+        "publisher": "Snowflake Inc.",
+        "citation": "Snowflake Offering-Specific Terms: Preview Terms of Service",
+        "pin_cite": "Security/Privacy Exclusion, Consumption Table Billing, Conflict Override & $50.00 Cap",
+        "url": "https://www.snowflake.com/en/legal/optional-offerings/offering-specific-terms/preview-terms-of-service/",
+        "retrieved_date": "2026-12-29",
+        "version": "Live Dec. 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "snowflake-passthrough-2026",
+        "kind": "agreement",
+        "title": "Snowflake Model and Service Pass-Through Terms (Updated December 23, 2026)",
+        "publisher": "Snowflake Inc.",
+        "citation": "Snowflake Model and Service Pass-Through Terms (Dec. 23, 2026)",
+        "pin_cite": "Meta Llama 4 / Meta Muse, Anthropic, OpenAI & Google Schedules",
+        "url": "https://www.snowflake.com/en/legal/optional-offerings/offering-specific-terms/ai-features/model-pass-through-terms/",
+        "retrieved_date": "2026-12-29",
+        "version": "Updated Dec. 23, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "snowflake-consumption-pdf-2026",
+        "kind": "fee-schedule",
+        "title": "Snowflake Credit Consumption Table",
+        "publisher": "Snowflake Inc.",
+        "citation": "CreditConsumptionTable.pdf",
+        "pin_cite": "Cortex AI & Compute Credit Consumption Rates",
+        "url": "https://www.snowflake.com/legal-files/CreditConsumptionTable.pdf",
+        "retrieved_date": "2026-12-29",
+        "version": "Live Dec. 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates published Snowflake offering-specific terms where account administrators have not disabled Preview SQL features workspace-wide."
+    ],
+    "documents_not_reviewed": [
+      "Custom negotiated Snowflake Enterprise Master Agreements overriding Preview Terms."
+    ],
+    "non_claims": [
+      "Preview Terms instruct customers not to process personal or compliance-regulated data in Previews, creating a sharp operational mismatch when Previews run inside production warehouses."
+    ]
+  },
+  "detection_prompt": "Check whether AI Terms carve 'Preview' features out to separate Preview Terms that override the MSA, verify whether Previews consume paid credits while stripping DPA/Security Addenda down to a $50 cap, and inspect GA AI indemnities for fine-tuning ('Model Customizations') exclusions.",
+  "related_advisories": [
+    "LVE-2026-0137",
+    "LVE-2026-0139",
+    "LVE-2026-0141",
+    "LVE-2026-0144"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,347 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0156",
+  "revision": 1,
+  "pin": "LVE-2026-0156@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0156",
+  "json_url": "https://lve.litil.ai/LVE-2026-0156.json",
+  "legacy_aliases": [],
+  "title": "The Chapter 11 DIP Prepetition Roll-Up, $15M Exit Holdback, Zero-Grace 3-Day Milestones & $50K UCC Standing-Ban Cap",
+  "historical_tag": "(America's Car-Mart / Silver Point & FAT Brands 3:1 Roll-Up, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1050@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Credit & Indentures"
+  ],
+  "governing_law": "New York / Federal (11 U.S.C. §§ 364, 506(c) & 1103; Bankr. S.D. Tex.)",
+  "affected_instrument": "America's Car-Mart, Inc. / Silver Point Finance, LLC Debtor-In-Possession Credit and Guaranty Agreement §§ 2.1(a)(iii), 2.1(b)(iii)(C), 2.3(c)(v), 5.21(b) & 8.1(c) (Form 8-K EX-10.1, dated Nov. 27, 2026, filed Dec. 3, 2026) alongside FAT Brands Inc. Final DIP Order ¶ 7(c) & 3:1 Roll-Up (Form 8-K EX-99.2, filed June 4, 2026)",
+  "proposition": "In America's Car-Mart's November 2026 Southern District of Texas Chapter 11 filing, Silver Point's DIP Credit Agreement converts $65 million plus accrued interest of 13-month-old prepetition loans into superpriority priming DIP Roll-Up Term Loans against only $45 million of usable in-case liquidity (holding back $15 million of the $60 million headline New Money until Plan effectiveness), triggers an immediate zero-grace Event of Default if three court orders (including approval of a pre-selected stalking-horse buyer) are not entered within 3 Business Days of the Petition Date and bids closed in 28 days, and caps the Official Committee of Unsecured Creditors at $50,000 'to investigate (but not to prosecute or to seek standing to prosecute)' prepetition lien defects, mirroring sibling 2026 SDTX Chapter 11 DIP structures such as FAT Brands' 3:1 Interim-Order roll-up ($230.7M rolled up, including $144.0M at Interim Order) that forbids even 'formal or informal discovery' under its Committee budget.",
+  "mechanics": [
+    "Three days after America's Car-Mart's November 24, 2026 Chapter 11 petition (Case No. 26-90834 (CML), Bankr. S.D. Tex.), the November 27, 2026 DIP Credit Agreement (Form 8-K EX-10.1, Dec. 3, 2026) elevates $65 million plus accrued interest of prepetition debt originated barely 13 months earlier (Oct. 30, 2025) into cashless superpriority priming Roll-Up Term Loans (§ 2.1(a)(iii)), while Section 2.1(b)(iii)(C) locks $15,000,000 of the $60 million headline New Money inside the DIP Funding Account 'held back and not available for Withdrawals until the effective date of the Approved Plan,' yielding an effective 1.44:1 roll-up against $45 million of usable Chapter 11 liquidity (and 1.86:1 at closing if full initial roll-up attaches against the $35M initial draw), parallel to FAT Brands' May 19, 2026 SDTX Final DIP Order (EX-99.2) executing an explicit 3:1 roll-up ($144.0M rolled up on Interim Order entry; $230.7M total 3:1 Rolled-Up DIP Loans across FBG and Twin).",
+    "Section 5.21(b) ('Purchase Agreement; Milestones') and Section 8.1(c) ('Breach of Certain Covenants,' with zero cure grace) make it an immediate Event of Default unless within 3 Business Days of the Petition Date the Bankruptcy Court enters (i) the Interim DIP Order, (ii) a Bid Procedures Order approving the Purchase Agreement's pre-selected stalking-horse Buyer in form acceptable to Silver Point, and (iii) a Disclosure Statement scheduling order 'shortening of the objection deadline for the Confirmation Order,' followed by a 28-day Bid Deadline, 35-day Auction/Final DIP Order, and 40-day Confirmation track.",
+    "To neutralize scrutiny of the 13-month-old October 30, 2025 prepetition liens before the 40-day confirmation sprint finishes, Section 2.3(c)(v) bars using any DIP proceeds for any 'motion (including a standing motion), subpoena, discovery request or other litigation' adverse to Prepetition Secured Parties, carving out 'up to $50,000 that may be used by the Official Committee, if any, to investigate (but not to prosecute or to seek standing to prosecute)' prepetition lien validity, cutting off funding even to draft a derivative standing motion (while FAT Brands Final DIP Order ¶ 7(c) similarly bars using its $150,000 investigation cap for 'formal or informal discovery')."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "dip-rollup-standing-squeeze",
+        "mode": "contract",
+        "class_pin": "LVC-1050@1",
+        "scenario_title": "Day-3 prepetition roll-up locked behind 28-day zero-grace milestones and $50K standing-ban cap",
+        "premise": "Prepetition lender with 13-month-old liens finances a prepackaged/fast-track Chapter 11 where unsecured creditors could recover only if unperfected collateral or recent transfers are challenged.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "carmart-dip-2026",
+          "carmart-8k-2026",
+          "fatbrands-dip-2026"
+        ],
+        "record_outcome": "Verified verbatim in America's Car-Mart Form 8-K EX-10.1 (Dec. 3, 2026) and FAT Brands Form 8-K EX-99.2 (June 4, 2026).",
+        "steps": [
+          {
+            "id": "day3-cashless-rollup",
+            "actor": "DIP / Prepetition Lenders",
+            "clause_gate": "DIP Credit Agmt §§ 2.1(a)(iii) & 2.1(b)(iii)(C)",
+            "move": "Convert $65M+ of 13-month-old prepetition debt into superpriority DIP Roll-Up Loans while holding back $15M of the $60M New Money until Plan exit (or 3:1 Interim roll-up in FAT Brands).",
+            "effect": "Prepetition claims leapfrog into § 364 superpriority administrative debt before an Official Committee is even appointed.",
+            "source_refs": [
+              "carmart-8k-2026",
+              "carmart-dip-2026",
+              "fatbrands-dip-2026"
+            ]
+          },
+          {
+            "id": "standing-ban-budget-cap",
+            "actor": "DIP Lenders",
+            "clause_gate": "DIP Credit Agmt § 2.3(c)(v) / Order ¶ 7(c)",
+            "move": "Cap Official Committee lien review at $50,000 and prohibit using any funds for subpoenas, discovery, or a motion seeking derivative standing.",
+            "effect": "Committee exhausts $50K reading UCC schedules and cannot fund a Rule 2004 subpoena or standing motion.",
+            "source_refs": [
+              "carmart-dip-2026",
+              "fatbrands-dip-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 permits standing motions and discovery within the Committee budget, but $50,000 remains severely underfunded and Interim-Order roll-ups plus 28-day zero-grace milestones still outrun investigation.",
+                "L2": "L2 bars Interim-Order roll-ups, limits Final-Order roll-ups to <=1:1 unrestricted cash, and sets a 75-day Challenge Period, but still leaves $50K cap starvation and zero-grace court-calendar milestone defaults open."
+              },
+              "how_stopped": "L3 scales the Committee Challenge budget to >=$250,000 (or 0.25% of prepetition secured debt) inclusive of discovery/standing motions and adds 5-business-day cure buffers plus court-availability tolling to all Milestones."
+            }
+          },
+          {
+            "id": "zero-grace-milestone-lock",
+            "actor": "DIP Agent",
+            "clause_gate": "DIP Credit Agmt §§ 5.21(b) & 8.1(c)",
+            "move": "Enforces zero-grace Events of Default across 3-business-day stalking-horse/DS orders, 28-day Bid Deadline, and 40-day Confirmation sprint.",
+            "effect": "Challenge window closes and prepetition releases/roll-ups lock permanently before unsecured creditors can mount a contested valuation or lien suit.",
+            "source_refs": [
+              "carmart-dip-2026",
+              "carmart-8k-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Unsecured estate lien-challenge viability & net new-money leverage",
+          "before_label": "New-Money DIP + Funded § 1103 Review",
+          "after_label": "Under Car-Mart / FAT Brands 2026 DIPs",
+          "closed_label": "Under L3 Roll-Up + $250K UCC Rider",
+          "rows": [
+            {
+              "label": "Official Committee lien-challenge capability",
+              "before_text": "Full discovery + standing-motion funding",
+              "after_text": "$50K cap barring standing motions & subpoenas",
+              "closed_text": ">=$250K budget + 75-day window + standing allowed",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 10,
+              "closed_weight": 85
+            },
+            {
+              "label": "Prepetition lender roll-up & timeline control",
+              "before_text": "Prepetition liens tested before roll-up",
+              "after_text": "1.44:1 to 3:1 roll-up + zero-grace 3-day/28-day clock",
+              "closed_text": "Final-Order <=1:1 unrestricted cash + tolled milestones",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 95,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "Sources: America's Car-Mart Form 8-K EX-10.1 (Dec. 3, 2026) and FAT Brands Form 8-K EX-99.2 (June 4, 2026).",
+          "source_refs": [
+            "carmart-dip-2026",
+            "fatbrands-dip-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-11-27"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-11-27"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-11-27"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-12-03"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2026-11-24"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2026-05-19"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active 2026 Southern District of Texas Chapter 11 DIP template"
+      },
+      "history": [
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-05-19"
+          },
+          "description": "Bankr. S.D. Tex. entered FAT Brands Final DIP Order (filed June 4, 2026 on Form 8-K EX-99.2) approving a 3:1 prepetition roll-up ($230.7M rolled up) and barring formal or informal discovery under the Committee's investigation cap.",
+          "source_refs": [
+            "fatbrands-dip-2026"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-27"
+          },
+          "description": "Following Interim DIP Order entry 3 days post-petition, America's Car-Mart and Silver Point executed the DIP Credit Agreement ($65M roll-up, $15M plan-exit holdback, 3-business-day/28-day zero-grace Milestones, and $50K UCC standing-ban cap).",
+          "source_refs": [
+            "carmart-8k-2026",
+            "carmart-dip-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-03"
+          },
+          "description": "America's Car-Mart publicly filed the executed DIP Credit and Guaranty Agreement as Form 8-K Exhibit 10.1.",
+          "source_refs": [
+            "carmart-8k-2026",
+            "carmart-dip-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "General unsecured creditors and Official Committee of Unsecured Creditors (11 U.S.C. § 1103) policing recently perfected prepetition liens and stalking-horse sales",
+      "moving_party": "Prepetition Secured / DIP Priming Lenders (Silver Point Finance, LLC syndicate; WBS/Twin Ad Hoc DIP Lenders)",
+      "protection_summary": "Bankruptcy Code § 1103(c)(2) statutory duty of an Official Committee to investigate debtor prepetition liens/transfers and competitive § 363/plan valuation.",
+      "protection_basis": "11 U.S.C. §§ 364, 506, 544, 547, 548 & 1103.",
+      "holder_exposure": "Cashless roll-ups convert potentially avoidable or undersecured 13-month-old prepetition debt into unassailable § 364(c)(1)/(d) superpriority administrative debt, while a $50,000 investigation cap forbidding even standing motions or subpoenas starves the Committee across a 28-to-40-day zero-grace sale/confirmation sprint.",
+      "mover_optionality": "Prepetition lenders lock in superpriority administrative par treatment via roll-up, withhold $15M of headline DIP commitments until their Approved Plan goes effective, control stalking-horse bid milestones by email-waivable zero-grace Events of Default, and defund Committee derivative standing motions.",
+      "who": {
+        "value": "coalition",
+        "detail": "Negotiated pre-petition between the Debtor and prepetition secured lenders, then locked on Day 3 upon entry of the Interim DIP Order before an Official Committee even exists.",
+        "source_refs": [
+          "carmart-8k-2026",
+          "carmart-dip-2026",
+          "fatbrands-dip-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Operates within the first 3 Business Days (Interim DIP / Stalking-Horse Orders) through Day 28-40 (Bid Deadline & Confirmation) of Chapter 11.",
+        "source_refs": [
+          "carmart-dip-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "EX-10.1 §§ 2.1(a)(iii), 2.1(b)(iii)(C), 2.3(c)(v), 5.21(b), and 8.1(c) explicitly codify the cashless roll-up, $15M exit holdback, $50K standing-ban cap, and zero-grace Milestones.",
+        "source_refs": [
+          "carmart-dip-2026"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Presented on emergency first-day / Day-3 Interim DIP hearing notice prior to Official Committee formation.",
+        "source_refs": [
+          "carmart-8k-2026",
+          "carmart-dip-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once the short Challenge Period expires without a funded standing motion and the 40-day confirmation order enters, prepetition lien stipulations and roll-ups become permanently binding on the estate.",
+        "source_refs": [
+          "carmart-dip-2026",
+          "fatbrands-dip-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Elevation of prepetition claims over unencumbered estate value and practical neutralization of § 1103 Official Committee lien challenges.",
+        "source_refs": [
+          "carmart-dip-2026",
+          "fatbrands-dip-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "America's Car-Mart's December 2026 DIP rolls up $65 million of 13-month-old prepetition debt against $45 million of usable in-case cash ($15 million held back until Plan exit), puts the case on a zero-grace 3-day/28-day stalking-horse clock, and caps the Official Committee at $50,000 while barring it from using a dime even to seek derivative standing."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "carmart-dip-2026",
+      "locator": "America's Car-Mart DIP Credit Agreement § 2.3(c)(v) (Form 8-K EX-10.1, p. 44)",
+      "text": "no proceeds of the Loans may be used directly or indirectly, including through reimbursement of professional fees of any non-Debtor party, in connection with ... (v) any investigation, adversary proceeding, claim, claim objection, motion (including a standing motion), subpoena, discovery request or other litigation that is adverse to the interests of any of the Secured Parties or the Prepetition Secured Parties ... other than up to $50,000 that may be used by the Official Committee, if any, to investigate (but not to prosecute or to seek standing to prosecute), within the challenge period",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "motion (including a standing motion), subpoena, discovery request or other litigation",
+        "up to $50,000 that may be used by the Official Committee",
+        "to investigate (but not to prosecute or to seek standing to prosecute)"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "DIP Credit Agreement Section 2.3(c)(v) capping the Official Committee's lien review at $50,000 while barring estate funding even for a motion seeking derivative standing."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining multi-dollar or >1:1 cashless roll-ups of recent prepetition debt (net of plan-exit holdbacks) with 3-day/28-day zero-grace Milestones and a $50,000 Committee cap that forbids filing a standing motion reduces Bankruptcy Code § 1103 independent lien oversight to a rubber stamp.",
+    "strongest_counterargument": "Prepetition secured lenders are the sole willing providers of emergency liquidity to melting-ice-cube retail/restaurant debtors, and Committee counsel can seek standing on contingency or negotiate a slightly higher cap at the Final DIP hearing.",
+    "response": "A 28-day bid clock and 40-day confirmation track paired with a $50,000 investigation cap and an express ban on standing-motion and subpoena expenses leaves zero realistic window to audit perfection across multi-subsidiary collateral packages before roll-ups become irreversible.",
+    "outcome": "untested",
+    "source_refs": [
+      "carmart-dip-2026",
+      "carmart-8k-2026",
+      "fatbrands-dip-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "U.S. Bankruptcy Court for the Southern District of Texas Chapter 11 DIP financing practice and New York DIP credit agreements (2026 SEC Form 8-K filings).",
+    "reviewed_sources": [
+      {
+        "id": "carmart-dip-2026",
+        "kind": "agreement",
+        "title": "America's Car-Mart, Inc. Form 8-K Exhibit 10.1 (Debtor-In-Possession Credit and Guaranty Agreement with Silver Point Finance, LLC)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000799850, Acc. No. 0001171843-26-007890, EX-10.1",
+        "pin_cite": "§§ 2.1(a)(iii) (Roll-Up), 2.1(b)(iii)(C) ($15M Exit Holdback), 2.3(c)(v) ($50K UCC Standing-Ban Cap), 5.21(b) & 8.1(c)",
+        "url": "https://www.sec.gov/Archives/edgar/data/799850/000117184326007890/exh_101.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Dated Nov. 27, 2026 (filed Dec. 3, 2026)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "carmart-8k-2026",
+        "kind": "filing",
+        "title": "America's Car-Mart, Inc. Form 8-K ($60M New Money / $65M Roll-Up DIP Summary & Dec. 29 Confirmation Schedule)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000799850, Acc. No. 0001171843-26-007890",
+        "pin_cite": "Items 1.01 & 8.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/799850/000117184326007890/f8k_120226.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Dec. 3, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "fatbrands-dip-2026",
+        "kind": "docket",
+        "title": "FAT Brands Inc. Form 8-K Exhibit 99.2 (In re Fat Brands Inc., Case No. 26-90126 (ARP), Bankr. S.D. Tex. Final DIP Order & Mar. 25, 2026 DIP Credit Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001705012, Acc. No. 0001493152-26-027218, EX-99.2",
+        "pin_cite": "Preamble (i)-(ii) (3:1 Roll-Up: $144.0M Interim / $230.7M Total) & ¶ 7(c) ($150K Cap Barring Formal or Informal Discovery)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1705012/000149315226027218/ex99-2.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Entered May 19, 2026 (filed June 4, 2026)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the baseline DIP Credit Agreement terms executed on November 27, 2026 upon Interim DIP Order entry alongside the adjudicated May 19, 2026 FAT Brands Final DIP Order."
+    ],
+    "documents_not_reviewed": [
+      "Subsequent bench modifications, if any, negotiated by an Official Committee at America's Car-Mart's late-December 2026 Final DIP / Confirmation hearings."
+    ],
+    "non_claims": [
+      "Official Committees frequently object at the Final DIP hearing to expand $50,000 interim investigation caps (as occurred via mediated Global Settlement in FAT Brands)."
+    ]
+  },
+  "detection_prompt": "Audit Chapter 11 Form 8-K DIP Credit Agreement and Interim/Final DIP Order exhibits for (1) prepetition roll-ups exceeding 1:1 against unrestricted in-case new money (subtracting plan-effective holdbacks) or attaching at the Interim Order, (2) zero-grace Milestones <=3-5 Business Days for stalking-horse orders and <=30-40 days for sale/confirmation, and (3) Official Committee investigation budgets <=$50,000-$150,000 barring discovery or derivative standing motions.",
+  "related_advisories": [
+    "LVE-2026-0066",
+    "LVE-2026-0103",
+    "LVE-2026-0007"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

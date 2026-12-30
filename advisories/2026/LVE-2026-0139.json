@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0139",
+  "revision": 1,
+  "pin": "LVE-2026-0139@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0139",
+  "json_url": "https://lve.litil.ai/LVE-2026-0139.json",
+  "legacy_aliases": [],
+  "title": "The OpenAI Output-Modification Indemnity Void, 5-Business-Day Downgrade Exit Cliff & Expiring Service-Credit Lock",
+  "historical_tag": "(OpenAI Services Agreement & Service Terms, 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1049@1",
+    "LVC-1048@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "California (OpenAI OpCo, LLC; Ireland for EEA/UK/Switzerland)",
+  "affected_instrument": "OpenAI Service Terms §§ 1(a), 3(b), 4, 8 & 14 (Updated Dec. 14, 2026) paired with OpenAI Services Agreement §§ 2.3, 5.1, 6.5, 13.1, 15.7 & 16.2 (Eff. Jan. 1, 2026) and Service Credit Terms (Updated Nov. 12, 2026)",
+  "proposition": "Although OpenAI Services Agreement Section 13.1 advertises an uncapped Output IP Indemnity locked against unilateral reduction, higher-precedence Service Terms Sections 1(a)(iii) and 3(b)(iii) (Updated December 14, 2026) eliminate that indemnity entirely whenever 'Output was modified, transformed, or used in combination with products or services not provided by or on behalf of OpenAI' (stripping coverage the moment an enterprise edits generated code or embeds API Output into its own software), while Sections 2.3 and 5.1 forfeit Customer's termination right for material functionality or security downgrades unless exercised within five business days, Section 14(c) shifts payment liability onto customers for autonomous 'Dots' agentic purchases, and the November 12, 2026 Service Credit Terms forfeit unused prepaid credits at one year (180 days in Japan) under effective-upon-posting rewrite rules.",
+  "mechanics": [
+    "Services Agreement § 16.2 ranks Service-Specific Terms above the Services Agreement. While Services Agreement § 13.1 promises that the Service-Specific Terms Indemnity 'is not subject to any liability cap,' Service Terms §§ 1(a) (API) and 3(b) (ChatGPT Enterprise/Edu/Healthcare) void the indemnity across six exclusions, led by clause (iii) ('Output was modified, transformed, or used in combination with products or services not provided by or on behalf of OpenAI'), clause (ii) ('disabled, ignored, or did not use any relevant citation, filtering or safety features'), and clause (v) (trademark claims in trade or commerce), alongside § 4's warning that Codex code Output 'may be subject to third party licenses, including, without limitation, open source licenses' and § 8's carve-out excluding ChatGPT Voice Output from Output ownership assignment.",
+    "Under Services Agreement §§ 2.3 ('Modifications') and 5.1 ('Security Measures'), if OpenAI pushes an update that 'materially reduces the Services functionality' or 'materially diminishes the administrative, technical, or physical security features of the Services taken as a whole,' Customer's sole termination window expires 'Within five business days' of notice or update, stranding non-cancellable annual minimum commitments (§ 6.1) and non-refundable 1-year expiring Prepaid Service Credits (180 days in Japan from Nov. 13, 2026) if missed.",
+    "Under Service Terms § 14(c) ('Dots and Agentic Features'), enterprises enabling autonomous agentic workflows are liable for 'transactions made on your behalf' with third-party merchants and payment rails, while Services Agreement § 15 requires mandatory NAM arbitration with 50-claimant batching (§ 15.7) and a 60-day informal tolling prerequisite (§ 15.2)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "openai-indemnity-cliff",
+        "mode": "contract",
+        "class_pin": "LVC-1049@1",
+        "scenario_title": "API Output integration indemnity void and 5-business-day downgrade cliff",
+        "premise": "Enterprise SaaS customer prepays $500,000 in OpenAI Service Credits, edits and embeds API/Codex Output into its commercial product, and encounters both a third-party IP claim and a mid-term security/feature reduction.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "openai-service-terms-2026",
+          "openai-services-agreement-2026",
+          "openai-service-credits-2026"
+        ],
+        "record_outcome": "Cross-document exclusions and 5-business-day termination cliffs verified verbatim in OpenAI's December 2026 published terms.",
+        "steps": [
+          {
+            "id": "edit-and-combine",
+            "actor": "Enterprise Developer",
+            "clause_gate": "Service Terms §§ 1(a)(iii) & 3(b)(iii)",
+            "move": "Edits generated code/copy and embeds API Output into Customer's non-OpenAI SaaS product.",
+            "effect": "Triggers clause (iii) exclusion, eliminating 100% of OpenAI's uncapped § 13.1 Output IP Indemnity while § 13.2(b) keeps Customer's app indemnity to OpenAI active.",
+            "source_refs": [
+              "openai-service-terms-2026",
+              "openai-services-agreement-2026"
+            ]
+          },
+          {
+            "id": "five-bd-cliff",
+            "actor": "OpenAI Platform",
+            "clause_gate": "Services Agmt §§ 2.3 & 5.1 + Credit Terms",
+            "move": "Pushes a material feature or security update; Customer's legal team reviews on Business Day 7.",
+            "effect": "The 5-business-day termination window has already lapsed, locking in annual minimum commits and 1-year expiring Service Credits.",
+            "source_refs": [
+              "openai-services-agreement-2026",
+              "openai-service-credits-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 replaces the 5-business-day cliff with a 60-day pro-rata refund exit, yet leaves clause (iii)'s non-causal modification/combination indemnity void open."
+              },
+              "how_stopped": "L2 narrows modification and combination exclusions strictly to infringement newly caused by Customer's additions, preserving Output IP defense on embedded API completions."
+            }
+          },
+          {
+            "id": "ip-or-dots-claim",
+            "actor": "Third-Party Claimant",
+            "clause_gate": "Service Terms §§ 1(a)(v), 4 & 14(c) + MSA § 15",
+            "move": "Asserts copyright, open-source license, or trademark claim against shipped product (or bills autonomous Dots transaction).",
+            "effect": "Customer absorbs 100% of defense costs and agentic charges outside OpenAI's indemnity, subject to individual NAM arbitration.",
+            "source_refs": [
+              "openai-service-terms-2026",
+              "openai-services-agreement-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Effective Output IP defense and prepaid credit protection",
+          "before_label": "Headline MSA § 13.1",
+          "after_label": "Under Service Terms § 1(a)(iii)",
+          "closed_label": "Under L2/L3 Causation Rider",
+          "rows": [
+            {
+              "label": "Enterprise Output IP indemnity on shipped apps",
+              "before_text": "Uncapped IP defense on API/Enterprise Output",
+              "after_text": "$0 once Output is edited or combined in Customer app",
+              "closed_text": "Uncapped defense unless Customer edit caused claim",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 10,
+              "closed_weight": 90
+            },
+            {
+              "label": "Vendor lock-in on downgrades and prepaid credits",
+              "before_text": "30-day breach cure and credit portability",
+              "after_text": "5-business-day exit cliff + 1-yr credit forfeiture",
+              "closed_text": "60-day pro-rata refund exit + renewal rollover",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 90,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Compares OpenAI Services Agreement § 13.1 against higher-precedence Service Terms §§ 1(a)(iii)/3(b)(iii) and Nov. 2026 Service Credit Terms.",
+          "source_refs": [
+            "openai-service-terms-2026",
+            "openai-services-agreement-2026",
+            "openai-service-credits-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-12-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-12-14"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live published commercial terms stack"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-12-14"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public contract discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in published December 2026 terms"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-01-01"
+          },
+          "description": "OpenAI Services Agreement took effect with § 13.1 uncapped indemnity headline, § 16.2 Service Terms precedence, and 5-business-day downgrade exit windows.",
+          "source_refs": [
+            "openai-services-agreement-2026"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-12"
+          },
+          "description": "OpenAI updated Service Credit Terms enforcing 1-year (180-day Japan) prepaid credit forfeiture and effective-upon-posting term updates.",
+          "source_refs": [
+            "openai-service-credits-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-14"
+          },
+          "description": "OpenAI updated Service Terms §§ 1(a), 3(b), 4, 8, and 14 expanding modification/combination indemnity carve-outs and autonomous Dots transaction liability.",
+          "source_refs": [
+            "openai-service-terms-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Enterprise API and ChatGPT Enterprise customers integrating edited LLM/Codex Outputs into commercial software under prepaid credit commitments",
+      "moving_party": "OpenAI OpCo, LLC enforcing higher-precedence Service Terms and Service Credit Terms",
+      "protection_summary": "Services Agreement § 13.1 promising an uncapped Output IP Indemnity and termination rights upon material feature or security downgrades.",
+      "protection_basis": "OpenAI Services Agreement §§ 2.3, 5.1 & 13.1 (eff. Jan. 1, 2026).",
+      "holder_exposure": "Editing a single line of AI-generated code or embedding API Output into a non-OpenAI application triggers Service Terms § 1(a)(iii)/§ 3(b)(iii) to eliminate 100% of Output IP indemnification without a causation test, while missing a 5-business-day notice cliff locks in annual minimums and expiring Service Credits.",
+      "mover_optionality": "Vendor markets uncapped IP defense on the MSA page while confining actual coverage to unedited standalone outputs in the higher-precedence Service Terms and expiring unused prepaid credits at 12 months.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Service Terms rank above the Services Agreement (§ 16.2), and Service Credit Terms update effective upon web posting.",
+        "source_refs": [
+          "openai-service-terms-2026",
+          "openai-services-agreement-2026",
+          "openai-service-credits-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Clause (iii) triggers automatically upon any downstream edit or combination with non-OpenAI software.",
+        "source_refs": [
+          "openai-service-terms-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Higher-precedence Service Terms § 1(a)(iii) lacks the 'would not have arisen but for' causation limit present in Services Agreement § 13.1(d).",
+        "source_refs": [
+          "openai-service-terms-2026",
+          "openai-services-agreement-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Customers receive only 5 business days to terminate after material functionality or security downgrades under §§ 2.3 and 5.1.",
+        "source_refs": [
+          "openai-services-agreement-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Prepaid Service Credits are non-refundable and forfeit permanently at 1 year (180 days in Japan).",
+        "source_refs": [
+          "openai-service-credits-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Loss of uncapped Output IP defense, forfeiture of expiring prepaid credits, and strict liability on autonomous Dots transactions.",
+        "source_refs": [
+          "openai-service-terms-2026",
+          "openai-service-credits-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "OpenAI's Services Agreement headlines an uncapped Output IP indemnity, yet higher-precedence Service Terms § 1(a)(iii) voids that indemnity the moment a developer edits the Output or embeds it inside non-OpenAI software, while §§ 2.3 and 5.1 cut off termination rights for material security or feature downgrades after five business days."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "openai-service-terms-2026",
+      "locator": "OpenAI Service Terms, Section 1(a) ('API - General') & Section 3(b) (Updated Dec. 14, 2026)",
+      "text": "OpenAI’s indemnification obligations to API customers under the Agreement include any third party claim that Customer’s use or distribution of Output infringes a third party’s intellectual property right. This indemnity does not apply where: (i) Customer or Customer’s End Users knew or should have known the Output was infringing or likely to infringe, (ii) Customer or Customer’s End Users disabled, ignored, or did not use any relevant citation, filtering or safety features or restrictions provided by OpenAI, (iii) Output was modified, transformed, or used in combination with products or services not provided by or on behalf of OpenAI",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "disabled, ignored, or did not use any relevant citation, filtering or safety features",
+        "Output was modified, transformed, or used in combination with products or services not provided by or on behalf of OpenAI"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Service Terms § 1(a)(iii) stripping Output IP indemnification without a causation qualifier whenever Output is edited or combined with Customer's own app."
+    }
+  ],
+  "interpretation": {
+    "position": "Omitting a 'but-for causation' test from Service Terms §§ 1(a)(iii) and 3(b)(iii) voids Output IP indemnification in virtually every real API or coding workflow where developers edit completions or integrate Output into a non-OpenAI application.",
+    "strongest_counterargument": "Standard software IP indemnities routinely exclude post-delivery modifications and third-party combinations so a vendor is not forced to insure infringement introduced by a customer's own downstream edits, and Services Agreement § 13.1 bars unilateral reduction of the Service-Specific Terms Indemnity.",
+    "response": "Traditional SaaS tools deliver finished applications used as-is, whereas LLM API and Codex completions are intermediate building blocks meant to be edited and embedded into customer software; omitting 'except to the extent caused by such modification or combination' (compare Services Agreement § 13.1(d)) voids defense even when the raw unedited model completion contained the infringing passage.",
+    "outcome": "untested",
+    "source_refs": [
+      "openai-service-terms-2026",
+      "openai-services-agreement-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Published OpenAI commercial contract stack effective Jan. 1 to Dec. 14, 2026 (California / Ireland law).",
+    "reviewed_sources": [
+      {
+        "id": "openai-service-terms-2026",
+        "kind": "agreement",
+        "title": "OpenAI Service Terms (Updated December 14, 2026)",
+        "publisher": "OpenAI OpCo, LLC",
+        "citation": "OpenAI Policies: Service Terms (Dec. 14, 2026)",
+        "pin_cite": "Preamble & §§ 1(a), 1(b), 2, 3(b), 4, 8, 14",
+        "url": "https://openai.com/policies/service-terms/",
+        "retrieved_date": "2026-12-29",
+        "version": "Updated Dec. 14, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "openai-services-agreement-2026",
+        "kind": "agreement",
+        "title": "OpenAI Services Agreement (Effective January 1, 2026)",
+        "publisher": "OpenAI OpCo, LLC",
+        "citation": "OpenAI Services Agreement (Eff. Jan. 1, 2026)",
+        "pin_cite": "§§ 1.2, 2.3, 4.1, 5.1, 6.1, 6.5, 13.1, 13.2, 15.1-15.7, 16.2",
+        "url": "https://openai.com/policies/services-agreement/",
+        "retrieved_date": "2026-12-29",
+        "version": "Effective Jan. 1, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "openai-service-credits-2026",
+        "kind": "agreement",
+        "title": "OpenAI Service Credit Terms (Updated November 12, 2026)",
+        "publisher": "OpenAI OpCo, LLC",
+        "citation": "OpenAI Service Credit Terms (Nov. 12, 2026)",
+        "pin_cite": "1-Year / 180-Day Japan Expiration & Effective-Upon-Posting Clauses",
+        "url": "https://openai.com/policies/service-credit-terms/",
+        "retrieved_date": "2026-12-29",
+        "version": "Updated Nov. 12, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates standard published OpenAI Services Agreement, Service Terms, and Service Credit Terms absent bespoke negotiated Enterprise Order Form riders."
+    ],
+    "documents_not_reviewed": [
+      "Custom negotiated Enterprise Order Form addenda and private Zero Data Retention riders."
+    ],
+    "non_claims": [
+      "Audits the published commercial baseline terms; large enterprise accounts may negotiate causation-scoped indemnity riders."
+    ]
+  },
+  "detection_prompt": "Check order-of-precedence clauses ranking Service Terms above the MSA, verify whether Output IP indemnity modification/combination exclusions contain a 'but-for causation' qualifier, audit downgrade termination notice cliffs <= 5 business days, and check prepaid credit expiration and autonomous agent transaction clauses.",
+  "related_advisories": [
+    "LVE-2026-0136",
+    "LVE-2026-0137",
+    "LVE-2026-0140",
+    "LVE-2026-0141"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

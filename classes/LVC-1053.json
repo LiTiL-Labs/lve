@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1053",
+  "revision": 1,
+  "pin": "LVC-1053@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1053@1",
+  "title": "Manufactured CDS credit events, cash-settled TRS/option disclosure blindspots, and 4.99% warrant cycling",
+  "domains": [
+    "Securities & Derivatives",
+    "Credit & Indentures",
+    "Corporate Governance"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1019@1",
+    "LVC-1030@1",
+    "LVC-1036@1"
+  ],
+  "mechanism": "Synthetic derivatives and snapshot ownership blockers decouple economic exposure and default payouts from bona fide credit distress, beneficial-ownership reporting, and prime-brokerage margin controls: net-short CDS buyers subsidize issuers to miss an interest payment solely on bonds parked inside a non-guarantor subsidiary to trigger a technical ISDA Failure to Pay; acquirers lock up >30%-74% of target float via cash-settled call options excluded from physical voting-share statutes; family offices fragment static-margin 'bullet' total-return swaps across rival prime brokers while sweeping out cash variation margin prior to collapse; and PIPE funds serially exercise and dump floor-reset and 3x zero-cash warrants beneath a 4.99% single-instant blocker to cycle >40%-100% of public float without triggering Section 13(d) filings or Section 16(b) disgorgement.",
+  "detection_focus": "Verify whether CDS confirmations incorporate the 2019 ISDA NTCE Credit Deterioration Requirement and whether indentures disregard affiliate-held notes for default triggers; check statutory and charter ownership thresholds for delta-adjusted aggregation of cash-settled options and swaps; audit prime-brokerage ISDA/CSA schedules for static 'bullet' TRS margining, uncapped variation-margin cash withdrawals, and missing cross-dealer aggregate exposure covenants; and inspect PIPE warrants for 4.99% snapshot blockers paired with post-approval floor resets and >1.0x zero-cash alternative cashless multipliers.",
+  "defeating_conditions": [
+    "Incorporating the ISDA 2019 NTCE Credit Deterioration Requirement into CDS confirmations and excluding affiliate-held debt non-payments from indenture Events of Default.",
+    "Aggregating cash-settled options and TRSs on a delta-adjusted long-only basis across disclosure regimes, mandating resetting dynamic margining and cross-dealer position representations in prime-brokerage TRSs, and imposing cumulative 20% Exchange-Cap and 90-day exercise-aggregation caps without >1.0x zero-cash multipliers on 4.99%-blocked PIPE warrants."
+  ],
+  "closure": {
+    "L1": {
+      "title": "NTCE credit-deterioration gate, affiliate-note default exclusion, and dynamic TRS margin resets",
+      "requirement": "Exclude non-payments on affiliate-held debt or non-payments lacking causal credit deterioration from triggering Failure-to-Pay defaults, and mandate periodic mark-to-market notional resets with dynamic concentration add-ons on all prime-brokerage equity total-return swaps.",
+      "criteria": [
+        "Incorporates the 2019 ISDA NTCE 'Credit Deterioration Requirement' into Section 4.5 Failure to Pay and excludes any missed payment on notes held by an Affiliate or Subsidiary of the issuer from constituting an indenture Default or Event of Default.",
+        "Eliminates non-resetting static-margin 'bullet' equity TRSs by requiring at least monthly notional re-striking and automatic dynamic initial-margin step-ups tied to position appreciation, single-name float concentration, and directional bias."
+      ],
+      "rider": "No failure to make any payment solely on Obligations held by the Issuer or any Affiliate or Subsidiary thereof, and no non-payment that does not directly or indirectly result from or result in a deterioration in the creditworthiness or financial condition of the Reference Entity, shall constitute a Default, Event of Default, or Failure to Pay Credit Event. Every Equity Total Return Swap shall reset notional value at least monthly and apply dynamic initial-margin percentages scaling automatically with mark-to-market exposure, single-issuer concentration, and directional portfolio bias.",
+      "residual_risk": "Counterparties can still fragment synthetic cash-settled option or TRS stakes across multiple dealers without cross-dealer visibility, and PIPE holders can still cycle 4.99%-blocked reset warrants serially."
+    },
+    "L2": {
+      "title": "Cross-dealer aggregate exposure covenants, VM-gated IM calls, and cumulative warrant-cycling caps",
+      "requirement": "Extend L1 to condition prime-brokerage variation-margin cash payouts on full dynamic initial-margin posting and binding cross-dealer aggregate-stake representations, aggregate cash-settled equity derivatives toward ownership thresholds, and cap cumulative 60-day warrant issuances while barring >1.0x zero-cash multipliers.",
+      "criteria": [
+        "Incorporates the 2019 ISDA NTCE 'Credit Deterioration Requirement' into Section 4.5 Failure to Pay and excludes any missed payment on notes held by an Affiliate or Subsidiary of the issuer from constituting an indenture Default or Event of Default.",
+        "Eliminates non-resetting static-margin 'bullet' equity TRSs by requiring at least monthly notional re-striking and automatic dynamic initial-margin step-ups tied to position appreciation, single-name float concentration, and directional bias.",
+        "Conditions any return of Variation Margin cash to a swap counterparty on full satisfaction of dynamic Initial Margin and continuous representation that aggregate physical plus synthetic exposure across all prime brokers does not exceed 10% of any issuer's float.",
+        "Counts delta-adjusted or notional long shares underlying cash-settled options, forwards, and total-return swaps toward contractual and statutory ownership reporting thresholds without netting short positions.",
+        "Eliminates >1.0x zero-cash 'alternative cashless exercise' multipliers and aggregates all Warrant Shares issued to a Holder and its Attribution Parties over any rolling 60-day window (regardless of intermediate open-market resales) against the 4.99% Beneficial Ownership Limitation."
+      ],
+      "rider": "No failure to make any payment solely on Obligations held by the Issuer or any Affiliate or Subsidiary thereof, and no non-payment that does not directly or indirectly result from or result in a deterioration in the creditworthiness or financial condition of the Reference Entity, shall constitute a Default, Event of Default, or Failure to Pay Credit Event. Every Equity Total Return Swap shall reset notional value at least monthly and apply dynamic initial-margin percentages scaling automatically with mark-to-market exposure, single-issuer concentration, and directional portfolio bias. No Dealer shall be obligated to pay Variation Margin while any dynamic Initial Margin step-up remains unfunded, and Counterparty represents as a continuing Additional Termination Event condition on each Valuation Date that its aggregate physical and cash-settled derivative exposure across all dealers does not exceed 10.0% of any Reference Issuer's public float. All long cash-settled options and swaps shall count toward beneficial-ownership thresholds without short-position netting; no Warrant shall permit cashless issuance exceeding standard intrinsic net-share value; and all Warrant Shares issued within any rolling sixty (60) calendar days shall be aggregated without deduction for intervening sales when testing the 4.99% Beneficial Ownership Limitation.",
+      "residual_risk": "Bilateral representations still rely on counterparty veracity absent central repository verification, and post-approval down-round warrant floor resets can still dilute common equity over multiple 60-day cycles."
+    },
+    "L3": {
+      "title": "Trade-repository position verification, issuer verification audit rights, and hard pre-funded warrant floors",
+      "requirement": "Extend L1 and L2 to authorize bilateral swap-dealer verification against registered security-based swap data repositories or margin escrow holds, grant issuers verification rights over warrant-blocker compliance, and lock warrant exercise floors at >=100% of signing-date Nasdaq Minimum Price.",
+      "criteria": [
+        "Incorporates the 2019 ISDA NTCE 'Credit Deterioration Requirement' into Section 4.5 Failure to Pay and excludes any missed payment on notes held by an Affiliate or Subsidiary of the issuer from constituting an indenture Default or Event of Default.",
+        "Eliminates non-resetting static-margin 'bullet' equity TRSs by requiring at least monthly notional re-striking and automatic dynamic initial-margin step-ups tied to position appreciation, single-name float concentration, and directional bias.",
+        "Conditions any return of Variation Margin cash to a swap counterparty on full satisfaction of dynamic Initial Margin and continuous representation that aggregate physical plus synthetic exposure across all prime brokers does not exceed 10% of any issuer's float.",
+        "Counts delta-adjusted or notional long shares underlying cash-settled options, forwards, and total-return swaps toward contractual and statutory ownership reporting thresholds without netting short positions.",
+        "Eliminates >1.0x zero-cash 'alternative cashless exercise' multipliers and aggregates all Warrant Shares issued to a Holder and its Attribution Parties over any rolling 60-day window (regardless of intermediate open-market resales) against the 4.99% Beneficial Ownership Limitation.",
+        "Authorizes Prime Brokers to cross-verify aggregate single-issuer notional concentration via swap-repository or custodial margin attestations and withhold excess Variation Margin upon any unverified concentration breach.",
+        "Strips the conclusive 'sole discretion of the Holder' shield from Section 2.5 Warrant Blockers by requiring certified brokerage position statements prior to each exercise and locking the absolute Warrant Floor Price at >=100% of signing-date Minimum Price."
+      ],
+      "rider": "No failure to make any payment solely on Obligations held by the Issuer or any Affiliate or Subsidiary thereof, and no non-payment that does not directly or indirectly result from or result in a deterioration in the creditworthiness or financial condition of the Reference Entity, shall constitute a Default, Event of Default, or Failure to Pay Credit Event. Every Equity Total Return Swap shall reset notional value at least monthly and apply dynamic initial-margin percentages scaling automatically with mark-to-market exposure, single-issuer concentration, and directional portfolio bias. No Dealer shall be obligated to pay Variation Margin while any dynamic Initial Margin step-up remains unfunded, and Counterparty represents as a continuing Additional Termination Event condition on each Valuation Date that its aggregate physical and cash-settled derivative exposure across all dealers does not exceed 10.0% of any Reference Issuer's public float. All long cash-settled options and swaps shall count toward beneficial-ownership thresholds without short-position netting; no Warrant shall permit cashless issuance exceeding standard intrinsic net-share value; and all Warrant Shares issued within any rolling sixty (60) calendar days shall be aggregated without deduction for intervening sales when testing the 4.99% Beneficial Ownership Limitation. Counterparty authorizes Dealer to verify aggregate single-name security-based swap concentration against registered Swap Data Repository reports or independent administrator attestations as a condition precedent to Variation Margin release. Each Warrant Notice of Exercise shall be accompanied by a prime-broker holding attestation subject to Company verification, and in no event shall any Reset Price or anti-dilution adjustment reduce the Warrant Exercise Price below 100% of the signing-date Exchange Minimum Price.",
+      "residual_risk": "Cross-border jurisdictional limits under Morrison and Parkcentral still restrict private U.S. Section 10(b) suits over foreign-listed reference shares."
+    }
+  }
+}

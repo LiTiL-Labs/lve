@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0154",
+  "revision": 1,
+  "pin": "LVE-2026-0154@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0154",
+  "json_url": "https://lve.litil.ai/LVE-2026-0154.json",
+  "legacy_aliases": [],
+  "title": "The HLEND 5% Quarterly Tender Gate, 2% Early-Repurchase Haircut & Blind Post-Expiry Level 3 NAV Pricing",
+  "historical_tag": "(HPS Corporate Lending Fund, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1051@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware / Federal (Exchange Act Rule 13e-4 & 1940 Act)",
+  "affected_instrument": "HPS Corporate Lending Fund Q4 2026 Schedule TO-I Offer to Purchase (EX-99.(A)(II), dated Nov. 10, 2026) paired with FY2025 Form 10-K Items 1 & 1A (filed Mar. 20, 2026)",
+  "proposition": "HPS Corporate Lending Fund's non-traded BDC Share Repurchase Program combines a 5% quarterly tender gate (with zero carry-forward priority for prorated tenders and full Board discretion to suspend tenders altogether), a 2.0% Early Repurchase Deduction retained by the Fund on non-DRIP shares held less than one year, and a blind 22-day valuation gap forcing tendering shareholders to lock in irrevocable tenders by December 9, 2026 while their payout price is set at an unknown December 31, 2026 Valuation Date computed up to 20 business days later by the Adviser using unobservable Level 3 inputs.",
+  "mechanics": [
+    "Under HLEND's November 10, 2026 Schedule TO-I Offer to Purchase (EX-99.(A)(II)), quarterly liquidity is capped at ~5% of outstanding Shares (24,124,118 Shares as of September 30, 2026, plus an optional 2.0% Rule 13e-4(f)(1) over-allotment in HLEND's sole discretion), any prorated excess 'shall not be automatically carried forward or given priority in connection with any future tender offer,' and the Board retains discretion under the Form 10-K 'to Not Repurchase Common Shares and to Suspend the Share Repurchase Program.'",
+    "All non-DRIP Shares held less than one year (measured from the subscription closing date immediately following the prospective repurchase date) suffer an automatic 2.0% Early Repurchase Deduction (paying 98% of NAV), while the tender deadline and withdrawal rights expire at 11:59 p.m. ET on December 9, 2026, 22 calendar days BEFORE the December 31, 2026 Valuation Date (which itself is finalized within 20 business days after month-end, and shifts even further out if HLEND extends the Offer).",
+    "Because HLEND's FY2025 Form 10-K (filed March 20, 2026) confirms that 'Most, if not all, of our investments (other than cash and cash equivalents) will be classified as Level 3 assets under Topic 820' priced on 'unobservable inputs' and 'significant management judgment,' shareholders must commit blindly before expiration to whatever post-year-end Level 3 mark the Adviser later determines, while the Adviser collects base and 12.5% NII fees on those same monthly Level 3 marks."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "hlend-blind-tender-gate",
+        "mode": "contract",
+        "class_pin": "LVC-1051@1",
+        "scenario_title": "Irrevocable pre-valuation tender lock followed by post-cutoff Level 3 markdown or proration",
+        "premise": "Non-traded BDC shareholder tenders shares during Q4 macro volatility knowing only September/October NAV before withdrawal rights expire on December 9.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "hlend-sctoi-2026",
+          "hlend-10k-2026"
+        ],
+        "record_outcome": "Dates and mechanics verified verbatim in HLEND Schedule TO-I EX-99.(A)(II) (Nov. 10, 2026) and FY2025 Form 10-K (Mar. 20, 2026).",
+        "steps": [
+          {
+            "id": "blind-tender-lock",
+            "actor": "Tendering Shareholder",
+            "clause_gate": "Offer to Purchase Expiration Date (Dec. 9, 2026)",
+            "move": "Submits tender before 11:59 p.m. ET on December 9; withdrawal rights terminate 22 days prior to the December 31 Valuation Date.",
+            "effect": "Shareholder is locked into selling at an unknown year-end price (minus 2% if held <1 year).",
+            "source_refs": [
+              "hlend-sctoi-2026",
+              "hlend-10k-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 requires publishing a binding preliminary NAV band at least five business days before withdrawal expiration (reopening withdrawals if final NAV falls outside the band) and steps down fees proportionally if the Board suspends or reduces the 5% tender cap."
+            }
+          },
+          {
+            "id": "post-cutoff-level3-mark",
+            "actor": "Adviser / Valuation Designee",
+            "clause_gate": "ASC 820 Level 3 Valuation Window",
+            "move": "Computes December 31 NAV within 20 business days after year-end using internal unobservable Level 3 inputs.",
+            "effect": "Material post-communication markdowns hit locked tenders directly with zero right to cancel.",
+            "source_refs": [
+              "hlend-sctoi-2026",
+              "hlend-10k-2026"
+            ]
+          },
+          {
+            "id": "proration-no-priority",
+            "actor": "Fund / Board of Trustees",
+            "clause_gate": "5% Quarterly Cap & No-Carryforward Rule",
+            "move": "Prorates tenders above 24,124,118 Shares (~5%) with zero carry-forward priority (and retains unilateral power to suspend future offers).",
+            "effect": "Unaccepted shares stay trapped inside the Level 3 fee base and must re-compete from scratch next quarter.",
+            "source_refs": [
+              "hlend-sctoi-2026",
+              "hlend-10k-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Tendering shareholder price transparency & exit protection",
+          "before_label": "Known-NAV Tender / Collar",
+          "after_label": "Under HLEND Q4 2026 Schedule TO-I",
+          "closed_label": "Under L1 Pre-Expiry NAV Band Rider",
+          "rows": [
+            {
+              "label": "Price certainty at withdrawal deadline",
+              "before_text": "Withdrawals open against disclosed NAV range",
+              "after_text": "Locked 22 days blind to Dec. 31 Level 3 mark",
+              "closed_text": "Binding NAV band >=5 business days pre-expiry",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 25,
+              "closed_weight": 85
+            },
+            {
+              "label": "Sponsor discretion over exit volume & valuation",
+              "before_text": "Fixed 5% floor + collar-protected pricing",
+              "after_text": "Post-cutoff Level 3 mark + suspendable 5% cap",
+              "closed_text": "Proportional fee cut on suspension + NAV collar",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 85,
+              "closed_weight": 30
+            }
+          ],
+          "footnote": "Source: HLEND Schedule TO-I EX-99.(A)(II) (Nov. 10, 2026) and FY2025 Form 10-K (Mar. 20, 2026).",
+          "source_refs": [
+            "hlend-sctoi-2026",
+            "hlend-10k-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-11-10"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-11-10"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-12-09"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-03-20"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated SEC-registered non-traded BDC tender structure as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Operates pursuant to SEC Rule 13e-4 issuer tender mechanics"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in HLEND's Q4 2026 Schedule TO-I and FY2025 Form 10-K"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-20"
+          },
+          "description": "HLEND FY2025 Form 10-K reaffirmed Board discretion to suspend repurchases, the 2% Early Repurchase Deduction (98% of NAV), and nearly 100% Level 3 portfolio valuation.",
+          "source_refs": [
+            "hlend-10k-2026"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-10"
+          },
+          "description": "HLEND commenced its Q4 2026 Schedule TO-I Offer to Purchase up to 24,124,118 Shares (~5% of Shares) expiring Dec. 9, 2026 but priced at Dec. 31, 2026 NAV.",
+          "source_refs": [
+            "hlend-sctoi-2026"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-09"
+          },
+          "description": "Shareholder withdrawal rights expired at 11:59 p.m. ET on December 9, 2026, 22 days ahead of the December 31, 2026 Valuation Date.",
+          "source_refs": [
+            "hlend-sctoi-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Non-traded BDC shareholders tendering illiquid shares for quarterly cash exit",
+      "moving_party": "Fund Board of Trustees and external Adviser / Valuation Designee (HPS Advisors, LLC)",
+      "protection_summary": "Quarterly issuer tender offers under Exchange Act Rule 13e-4 for ~5% of outstanding Shares at NAV.",
+      "protection_basis": "Schedule TO-I Offer to Purchase (Nov. 10, 2026) and Form 10-K Share Repurchase Program.",
+      "holder_exposure": "Tendering holders surrender withdrawal rights 22+ days before the Valuation Date (blind to any year-end Level 3 markdowns), lose 2% of NAV if held <1 year, face pro-rata cutbacks with no future queue priority above 5%, and remain subject to unilateral Board suspension.",
+      "mover_optionality": "Adviser marks virtually 100% of portfolio investments as Level 3 assets using internal unobservable inputs after the tender window closes, preventing investors from withdrawing tenders if year-end valuations drop while retaining full discretion to pause future tenders.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Board controls tender launch/suspension and Valuation Date extensions; Adviser/Valuation Designee determines post-expiry Level 3 marks.",
+        "source_refs": [
+          "hlend-sctoi-2026",
+          "hlend-10k-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Operates across every quarterly Schedule TO-I window (e.g., Dec. 9 withdrawal cutoff vs. Dec. 31 Valuation Date finalized up to 20 business days into January).",
+        "source_refs": [
+          "hlend-sctoi-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "EX-99.(A)(II) expressly fixes withdrawal expiry 22 days before the Valuation Date, imposes the 2% deduction, and denies carry-forward queue priority.",
+        "source_refs": [
+          "hlend-sctoi-2026",
+          "hlend-10k-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in quarterly Schedule TO-I Offer to Purchase filings and Form 10-K risk factors.",
+        "source_refs": [
+          "hlend-sctoi-2026",
+          "hlend-10k-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once 11:59 p.m. on the Expiration Date passes, shareholders cannot withdraw tendered shares even if December 31 Level 3 NAV drops materially.",
+        "source_refs": [
+          "hlend-sctoi-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Price-discovery symmetry on issuer tender withdrawals, 5% quarterly exit cap without FIFO priority, and 2% <1-year haircut.",
+        "source_refs": [
+          "hlend-sctoi-2026",
+          "hlend-10k-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "HLEND's Q4 2026 tender offer caps exits at 5% per quarter with no queue carry-forward, docks <1-year shares by 2%, and cuts off withdrawal rights on December 9 while pricing payouts at an unknown December 31 Level 3 NAV computed by the Adviser weeks later."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "hlend-sctoi-2026",
+      "locator": "HLEND Q4 2026 Offer to Purchase (Schedule TO-I EX-99.(A)(II), Cover Page)",
+      "text": "Shareholders should realize that the value of the Shares tendered in this Offer will likely change between the most recent time net asset value was calculated and communicated to them and the Valuation Date (the relevant date for determining the value of the Shares tendered to the Fund for purposes of calculating the purchase price of such Shares) and such change could be material. The Fund generally determines the net asset value of the Shares as of the last calendar day of each month within 20 business days after the last calendar day of each month.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "value of the Shares tendered in this Offer will likely change between the most recent time net asset value was calculated and communicated to them and the Valuation Date",
+        "such change could be material",
+        "within 20 business days after the last calendar day of each month"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Schedule TO-I Offer to Purchase requiring irrevocable tender commitment on December 9, 2026 against a forward December 31 Level 3 NAV finalized up to 20 business days into January."
+    }
+  ],
+  "interpretation": {
+    "position": "Extinguishing tender withdrawal rights three weeks before the Valuation Date on a nearly 100% Level 3 private-credit portfolio forces redeeming investors to bear blind year-end markdown risk while non-redeeming fees accrue on Adviser-controlled marks.",
+    "strongest_counterargument": "Unlike daily-valued mutual funds, private-credit BDCs value hundreds of illiquid direct loans monthly and need a pre-month-end tender tally to manage liquidity before striking final quarter-end NAV.",
+    "response": "Funds can publish a binding preliminary NAV band five business days prior to withdrawal expiration (or grant conditional withdrawal rights if final Valuation Date NAV deviates by >2% from last communicated NAV) and align fee step-downs if tenders are suspended.",
+    "outcome": "untested",
+    "source_refs": [
+      "hlend-sctoi-2026",
+      "hlend-10k-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "Delaware statutory trust BDC tender-offer rules under Exchange Act Rule 13e-4 and ASC Topic 820 Level 3 valuation (2026 SEC filings).",
+    "reviewed_sources": [
+      {
+        "id": "hlend-sctoi-2026",
+        "kind": "filing",
+        "title": "HPS Corporate Lending Fund Schedule TO-I Exhibit (a)(1)(ii) (Offer to Purchase Up to 24,124,118 Shares, dated Nov. 10, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001838126, Acc. No. 0001628280-26-072594, EX-99.(A)(II)",
+        "pin_cite": "Cover Letter, Summary Term Sheet & §§ 3-6 (Dec. 9 Expiry vs. Dec. 31 Valuation Date, 5% Cap & 2% Early Repurchase Deduction)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1838126/000162828026072594/a2exa1ii-offertopurchaseq4.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Nov. 10, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hlend-10k-2026",
+        "kind": "filing",
+        "title": "HPS Corporate Lending Fund FY2025 Form 10-K",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001838126, Acc. No. 0001628280-26-020206",
+        "pin_cite": "Item 1 (Early Repurchase Deduction & Valuation Procedures) & Item 1A (Board Discretion to Suspend & Level 3 Assets)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1838126/000162828026020206/hps-20251231.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Mar. 20, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Examines the 22-calendar-day blind pricing gap between the December 9, 2026 withdrawal deadline and December 31, 2026 Level 3 Valuation Date alongside the 5% cap and Board suspension discretion."
+    ],
+    "documents_not_reviewed": [
+      "Internal Valuation Designee pricing memos and third-party valuation-provider sample reviews."
+    ],
+    "non_claims": [
+      "SEC no-action guidance for non-traded BDC Rule 13e-4 tenders permits forward month-end Valuation Dates where NAV is computed monthly rather than daily."
+    ]
+  },
+  "detection_prompt": "Inspect non-traded BDC and interval/tender-offer fund Schedule TO-I filings and Form N-2/10-K disclosures for (1) withdrawal cutoffs >=15-25 days prior to the forward Valuation Date without a collar or withdrawal reopen trigger, (2) 5% quarterly gates lacking FIFO carry-forward priority, (3) 2% early-repurchase deductions, and (4) unilateral Board suspension power over ~100% Level 3 portfolios.",
+  "related_advisories": [
+    "LVE-2026-0149",
+    "LVE-2026-0150",
+    "LVE-2026-0151"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

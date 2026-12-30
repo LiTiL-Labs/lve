@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0145",
+  "revision": 1,
+  "pin": "LVE-2026-0145@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0145",
+  "json_url": "https://lve.litil.ai/LVE-2026-0145.json",
+  "legacy_aliases": [],
+  "title": "The Oracle 'License Set' Shelfware-Reduction Repricing Trap, 150% Back-Support Penalty & VMware/Kubernetes Physical-Core Multiplier",
+  "historical_tag": "(Oracle Technical Support Policies Nov. 2026 & Partitioning Policy)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1049@1",
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "California",
+  "affected_instrument": "Oracle Software Technical Support Policies § 2 ('License Set', 'Matching Service Levels', 'Reinstatement', 'Pricing Following Reduction of Licenses or Support Level', Eff. Nov. 6, 2026) paired with Oracle Partitioning Policy ('Soft Partitioning' & 'Containers and Kubernetes Clusters')",
+  "proposition": "Under Oracle's November 6, 2026 Software Technical Support Policies, an enterprise migrating workloads off-premises cannot drop annual 22% maintenance on unused shelfware licenses without formally terminating those perpetual licenses across the 'License Set', whereupon 'Pricing Following Reduction of Licenses or Support Level' immediately reprices the surviving licenses at Oracle's current list support price minus standard discount (ratcheting the reduced footprint right back up to 100% of prior total support spend for ~$0 net savings, backed by a 150% retroactive reinstatement penalty), while Oracle's Partitioning Policy classifies VMware as non-limiting 'Soft Partitioning' and triggers full host/node processor licensing the moment an Oracle container image is merely 'pulled to a host, or to a Kubernetes node' prior to execution.",
+  "mechanics": [
+    "Under Technical Support Policies § 2 ('License Set' and 'Matching Service Levels,' pp. 5-6, eff. Nov. 6, 2026), a License Set aggregates all licenses of a program plus options, management packs, and shared-codebase editions, and mandates that 'You may not support a subset of licenses within a license set; the license set must be reduced by terminating any unsupported licenses' via a termination letter permanently forfeiting title to those perpetual licenses.",
+    "Whenever a subset of licenses on a single order is terminated, 'Pricing Following Reduction of Licenses or Support Level' (p. 7) reprices the surviving licenses 'at Oracle's list price for support in effect at the time of termination or reduction minus the applicable standard discount' (erasing deep initial enterprise volume discounts, capped only at prior total invoice plus country inflation adjustments), while later re-activating lapsed support incurs a '150% of the last annual technical support fee' penalty prorated back to the lapse date (p. 6).",
+    "Oracle's Partitioning Policy (pp. 1-5) classifies VMware as non-limiting 'Soft Partitioning' across physical cluster hosts and asserts under 'Containers and Kubernetes Clusters' (pp. 4-5) that once a Docker/container image containing Oracle Programs is 'pulled to a host, or to a Kubernetes node ... that host or Kubernetes node must be licensed' across all physical processors even if zero containers are running."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "oracle-license-set-ratchet",
+        "mode": "contract",
+        "class_pin": "LVC-1049@1",
+        "scenario_title": "60% cloud migration yielding $0 support savings plus Kubernetes/VMware cluster audit demand",
+        "premise": "Enterprise bought 100 Processor licenses on one order at a 65% discount ($365.8K/yr support vs. $1.045M list), migrates 60% off-premises, terminates 60 licenses, and runs the remaining 40% in a 16-host VMware/Kubernetes cluster.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "oracle-tsp-2026",
+          "oracle-partitioning-policy"
+        ],
+        "record_outcome": "Single-order list-price repricing, 150% reinstatement penalty, and Kubernetes image-pull node rule verified verbatim in Nov. 2026 Oracle policies.",
+        "steps": [
+          {
+            "id": "terminate-sixty-licenses",
+            "actor": "Enterprise IT Procurement",
+            "clause_gate": "TSP § 2 'Matching Service Levels'",
+            "move": "Submits formal termination letter surrendering 60 unused perpetual Processor licenses to drop their annual maintenance.",
+            "effect": "Permanently forfeits legal title to 60% of the company's perpetual database licenses ($1M+ replacement value).",
+            "source_refs": [
+              "oracle-tsp-2026"
+            ]
+          },
+          {
+            "id": "list-price-repricing",
+            "actor": "Oracle Support Renewals",
+            "clause_gate": "TSP § 2 'Pricing Following Reduction'",
+            "move": "Reprices the 40 surviving licenses off current list support ($418K list), capped at the prior $365.8K invoice (+ inflation).",
+            "effect": "Enterprise surrendered 60 perpetual licenses for $0.00 in annual support savings, with a 150% back-support wall blocking reversal.",
+            "source_refs": [
+              "oracle-tsp-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 pins URL terms at signing, whereas License Set repricing is already express inside Day-1 Technical Support Policies.",
+                "L2": "L2 governs AI Output indemnities and data telemetry without overriding ERP support repricing or virtualization metrics."
+              },
+              "how_stopped": "L3 splits purchases across segregated Order Forms with a linear pro-rata support-reduction rider and limits processor counting strictly to active capped vCPUs."
+            }
+          },
+          {
+            "id": "vmware-k8s-audit",
+            "actor": "Software License Audit Team",
+            "clause_gate": "Partitioning Policy pp. 1-2 & 4-5",
+            "move": "Asserts VMware Soft Partitioning and Kubernetes Docker image-pull rules across all 16 physical cluster hosts.",
+            "effect": "Generates a >200-processor compliance shortfall demand used to force a multi-year cloud commitment.",
+            "source_refs": [
+              "oracle-partitioning-policy"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Annual support savings on 60% migration and cluster boundary",
+          "before_label": "Expected Pro-Rata Cut",
+          "after_label": "Single-Order TSP Repricing",
+          "closed_label": "Under L3 Multi-Order + vCPU Rider",
+          "rows": [
+            {
+              "label": "Annual maintenance reduction and perpetual asset retention",
+              "before_text": "60% fee drop ($365.8K to $146.3K) + keep shelfware",
+              "after_text": "60 licenses forfeited; bill stays ~$365.8K ($0 saved)",
+              "closed_text": "Full 60% ($219.5K/yr) savings via segregated orders",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 10,
+              "closed_weight": 90
+            },
+            {
+              "label": "Vendor maintenance floor and cluster audit leverage",
+              "before_text": "Bounded by active executing vCPUs",
+              "after_text": "100% revenue floor + 16-host image-pull claim",
+              "closed_text": "Strictly capped by active executing vCPUs",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Compares Nov. 6, 2026 Oracle Technical Support Policies (Doc. 057419 pp. 5-7) and Oracle Partitioning Policy (pp. 1-5).",
+          "source_refs": [
+            "oracle-tsp-2026",
+            "oracle-partitioning-policy"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-11-06"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-11-06"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live published Nov. 6, 2026 Oracle Technical Support Policies and Partitioning Policy"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-11-06"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Recurring enterprise audit and renewal friction; Partitioning Policy contractual status contested"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated as a standalone precedent in catalog"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in published November 2026 Oracle Technical Support Policies"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-06"
+          },
+          "description": "Oracle Software Technical Support Policies (Doc. 057419) took effect continuing License Set partial-termination forfeitures, list-price subset repricing, and 150% reinstatement fees alongside the Kubernetes/VMware Partitioning Policy.",
+          "source_refs": [
+            "oracle-tsp-2026",
+            "oracle-partitioning-policy"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Enterprise licensees migrating databases off-premises or running Oracle workloads inside multi-host VMware and Kubernetes clusters",
+      "moving_party": "Oracle Corporation Support Renewals and License Management Services (LMS / GLAS) audit teams",
+      "protection_summary": "Perpetual license ownership, 60%+ upfront volume discounts on annual 22% support, and OMA 'installed and/or running' processor definitions.",
+      "protection_basis": "Oracle Master Agreement (OMA) and initial discounted Ordering Document.",
+      "holder_exposure": "Dropping support on 60% unused licenses on a single order forfeits title to those perpetual licenses while list-price subset repricing keeps the annual support invoice unchanged (~$0 savings), and pulling a Docker image onto a Kubernetes/VMware cluster triggers multi-million-dollar physical-core audit demands.",
+      "mover_optionality": "Vendor locks in 100% of peak historical support revenue despite cloud migration and leverages VMware/Kubernetes cluster-wide audit exposure to compel cloud ULA conversions.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Technical Support Policies are incorporated by reference into support renewals and updated unilaterally by Oracle.",
+        "source_refs": [
+          "oracle-tsp-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered whenever a licensee requests partial support reduction at renewal or undergoes a license audit.",
+        "source_refs": [
+          "oracle-tsp-2026",
+          "oracle-partitioning-policy"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "TSP § 2 expressly mandates terminating unsupported subset licenses and repricing surviving single-order licenses off current list price.",
+        "source_refs": [
+          "oracle-tsp-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Published in Doc. 057419 (Technical Support Policies) and partitioning-070609.pdf.",
+        "source_refs": [
+          "oracle-tsp-2026",
+          "oracle-partitioning-policy"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Terminated subset perpetual licenses are permanently surrendered, and lapsed support carries a 150% retroactive back-support wall.",
+        "source_refs": [
+          "oracle-tsp-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Permanent forfeiture of perpetual software assets for $0 annual support reduction plus 10x+ virtualized core audit multiplication.",
+        "source_refs": [
+          "oracle-tsp-2026",
+          "oracle-partitioning-policy"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Oracle's Technical Support Policies force customers cutting unused maintenance on a single order to permanently terminate those perpetual licenses while repricing the surviving licenses to current list support for zero net savings, paired with a Partitioning Policy claiming full host licensing whenever a Docker image is pulled to a Kubernetes node."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "oracle-tsp-2026",
+      "locator": "Oracle Software Technical Support Policies, Section 2 ('Matching Service Levels' & 'Pricing Following Reduction', pp. 6-7, Eff. Nov. 6, 2026)",
+      "text": "You may not support a subset of licenses within a license set; the license set must be reduced by terminating any unsupported licenses. ... In the event that a subset of licenses on a single order is terminated or if the level of support is reduced, support for the remaining licenses on that license order (which must remain in compliance with license ordering policies) will be priced at Oracle's list price for support in effect at the time of termination or reduction minus the applicable standard discount. ... will not be reduced below the previous support fees paid for the licenses continuing to be supported.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "You may not support a subset of licenses within a license set; the license set must be reduced by terminating any unsupported licenses.",
+        "priced at Oracle's list price for support in effect at the time of termination or reduction minus the applicable standard discount."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Technical Support Policies § 2 requiring permanent license termination to drop support while repricing surviving single-order licenses to list support."
+    }
+  ],
+  "interpretation": {
+    "position": "Requiring permanent surrender of perpetual licenses to drop maintenance on a single order while repricing the surviving subset to current list support eliminates cloud-migration savings unless orders were split upfront.",
+    "strongest_counterargument": "Oracle's Partitioning Policy explicitly states on its face that it does not constitute a contract, and sophisticated buyers who split licenses across separate Ordering Documents at initial purchase can terminate whole orders cleanly without triggering single-order subset repricing.",
+    "response": "While the Partitioning Policy's non-contractual header is a vital audit defense, Technical Support Policies ARE expressly incorporated into every Oracle ordering document, trapping any enterprise that consolidated licenses onto one master order for volume discounting.",
+    "outcome": "untested",
+    "source_refs": [
+      "oracle-tsp-2026",
+      "oracle-partitioning-policy"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Published Oracle Software Technical Support Policies (Eff. Nov. 6, 2026) and Oracle Partitioning Policy (California law).",
+    "reviewed_sources": [
+      {
+        "id": "oracle-tsp-2026",
+        "kind": "agreement",
+        "title": "Oracle Software Technical Support Policies (Effective November 6, 2026)",
+        "publisher": "Oracle Corporation",
+        "citation": "Oracle Doc. 057419 (Eff. Nov. 6, 2026)",
+        "pin_cite": "§ 2, pp. 5-7 ('License Set', 'Matching Service Levels', 'Reinstatement' 150% Fee & 'Pricing Following Reduction')",
+        "url": "https://www.oracle.com/contracts/docs/057419.pdf",
+        "retrieved_date": "2026-12-29",
+        "version": "Effective Nov. 6, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "oracle-partitioning-policy",
+        "kind": "agreement",
+        "title": "Oracle Partitioning Policy (Soft Partitioning & Containers and Kubernetes Clusters)",
+        "publisher": "Oracle Corporation",
+        "citation": "partitioning-070609.pdf",
+        "pin_cite": "pp. 1-2 (VMware Soft Partitioning) & pp. 4-5 (Docker Image-Pull Kubernetes Node Trigger)",
+        "url": "https://www.oracle.com/a/ocom/docs/it-infrastructure/partitioning-070609.pdf",
+        "retrieved_date": "2026-12-29",
+        "version": "Live Dec. 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Models an enterprise that consolidated 100 Processor licenses onto a single discounted Ordering Document without a decoupled multi-order structure or linear reduction rider."
+    ],
+    "documents_not_reviewed": [
+      "Custom Oracle Unlimited License Agreements (ULAs) and bespoke multi-order segregation schedules."
+    ],
+    "non_claims": [
+      "The Partitioning Policy carries an 'educational purposes only / does not constitute a contract' disclaimer, which licensees routinely assert to resist non-contractual audit claims."
+    ]
+  },
+  "detection_prompt": "Check ERP/database support policies for 'Matching Service Levels' partial-termination mandates, list-price subset repricing upon partial order reductions, 150% retroactive reinstatement fees, and soft-partitioning or container image-pull core multipliers.",
+  "related_advisories": [
+    "LVE-2026-0090",
+    "LVE-2026-0143",
+    "LVE-2026-0146",
+    "LVE-2026-0147"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

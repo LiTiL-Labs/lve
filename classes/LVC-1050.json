@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVC",
+  "id": "LVC-1050",
+  "revision": 1,
+  "pin": "LVC-1050@1",
+  "canonical_url": "https://lve.litil.ai/classes/LVC-1050@1",
+  "title": "BDC & private-fund PIK incentive-fee catch-ups without realized-loss clawbacks and DIP roll-up challenge caps",
+  "domains": [
+    "Securities & Derivatives",
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "legacy_aliases": [],
+  "related": [
+    "LVC-1040@1",
+    "LVC-1018@1",
+    "LVC-1032@1"
+  ],
+  "mechanism": "Private-credit advisory agreements, SPV drop-down loan facilities, and Chapter 11 debtor-in-possession credit agreements extract senior cash economics before credit losses materialize: BDC investment advisers collect quarterly cash incentive fees (including 100% pre-incentive 'catch-up' tranches and gross-asset base fees) on accrued non-cash payment-in-kind (PIK) interest with zero realized-loss lookback or clawback; bankruptcy-remote BDC SPV credit facilities trap 100% of portfolio cash flows upon borrowing-base breaches and trigger an Event of Default if the fund replaces its affiliated adviser under Investment Company Act § 15(a)(3); and Chapter 11 DIP facilities convert prepetition debt into superpriority roll-ups on 1:1-to-3:1 ratios while pairing zero-grace 3-to-28-day case milestones with $50,000-to-$150,000 Official Committee investigation caps barring discovery and derivative standing motions.",
+  "detection_focus": "Audit BDC/private-fund Investment Advisory Agreements for non-cash PIK and OID inclusion in Pre-Incentive Fee Net Investment Income, 100% catch-up bands, gross-asset fee double-counting, and omitted realized-loss lookbacks; inspect SPV Loan and Servicing Agreements for Collateral Manager replacement defaults and Section 8.3/10.16 equity distribution blocks; and review Chapter 11 DIP Credit Agreements and DIP Orders for prepetition roll-up ratios, funding-account holdbacks, zero-grace sale milestones, and Section 2.3/Carve-Out caps on Official Committee lien challenges.",
+  "defeating_conditions": [
+    "Deferring cash payment of any base or incentive fee attributable to accrued PIK or OID income until cash collection (or imposing a multi-year total-return lookback and realized-loss clawback), and carving statutory 1940 Act § 15(a)(3) adviser replacements out of SPV Events of Default.",
+    "Confining Chapter 11 prepetition roll-ups to final-order approval capped by actual new-money liquidity drawn, allowing cure buffers on court-calendared milestones, and funding Official Committee lien investigations without bans on formal discovery or standing motions."
+  ],
+  "closure": {
+    "L1": {
+      "title": "Cash-realization deferral on PIK/OID incentive fees, 1940 Act § 15(a) SPV safe harbor, and standing-motion carve-out in DIP budgets",
+      "requirement": "Escrow or defer incentive fees on non-cash PIK and OID accruals until cash principal/interest receipt, permit statutory BDC board or shareholder replacement of the external adviser with a qualified replacement collateral manager without triggering an SPV default, and remove standing-motion and discovery prohibitions from Official Committee DIP investigation budgets.",
+      "criteria": [
+        "Defers cash payout of Pre-Incentive Fee Net Investment Income attributable to non-cash PIK or OID accruals until the underlying instrument pays cash or is sold for cash, and excludes uncollected PIK accruals from Gross Assets base-fee recalculation.",
+        "Permits BDC board or shareholder termination of an affiliated Collateral Manager under 15 U.S.C. § 80a-15(a)(3) upon appointment of a qualified successor without triggering an SPV Event of Default, and permits Official Committees to use investigation budgets for Rule 2004 discovery and derivative standing motions."
+      ],
+      "rider": "Any portion of the Incentive Fee or Base Management Fee attributable to non-cash Payment-in-Kind interest or Original Issue Discount shall accrue without cash payment until collected in cash and shall reverse upon write-off; replacement of the Collateral Manager pursuant to Section 15(a)(3) of the 1940 Act with an eligible successor shall not constitute a Collateral Manager Event of Default; and Official Committee investigation funds under any DIP Facility may be applied to Rule 2004 discovery and derivative standing motions.",
+      "residual_risk": "Quarterly cash-coupon incentive catch-ups still ignore concurrent realized or unrealized principal write-downs across the rest of the credit portfolio, SPV cash-sweep triggers still subordinate parent unsecured debt, and interim-order multi-dollar DIP roll-ups still prime unsecured estates before the Committee is even appointed."
+    },
+    "L2": {
+      "title": "Three-year total-return high-water lookback on BDC incentive fees and Final-Order-only <=1:1 DIP roll-up limits",
+      "requirement": "Subject quarterly income incentive fees and 100% catch-up tranches to a trailing three-year total-return net-loss cap (offsetting realized and unrealized capital losses against NII), and bar prepetition DIP roll-ups prior to the Final DIP Order or in excess of 1:1 unrestricted new-money advances.",
+      "criteria": [
+        "Defers cash payout of Pre-Incentive Fee Net Investment Income attributable to non-cash PIK or OID accruals until the underlying instrument pays cash or is sold for cash, and excludes uncollected PIK accruals from Gross Assets base-fee recalculation.",
+        "Permits BDC board or shareholder termination of an affiliated Collateral Manager under 15 U.S.C. § 80a-15(a)(3) upon appointment of a qualified successor without triggering an SPV Event of Default, and permits Official Committees to use investigation budgets for Rule 2004 discovery and derivative standing motions.",
+        "Caps quarterly income incentive fees so cumulative payouts cannot exceed the trailing 12-quarter net total return after realized and unrealized capital losses.",
+        "Prohibits cashless prepetition debt roll-ups at the Interim DIP Order stage, excludes escrowed exit holdbacks from the roll-up denominator, and limits Final DIP Order roll-ups to <=1:1 against unrestricted new money with >=75 days for Official Committee challenges."
+      ],
+      "rider": "Any portion of the Incentive Fee or Base Management Fee attributable to non-cash Payment-in-Kind interest or Original Issue Discount shall accrue without cash payment until collected in cash and shall reverse upon write-off; replacement of the Collateral Manager pursuant to Section 15(a)(3) of the 1940 Act with an eligible successor shall not constitute a Collateral Manager Event of Default; and Official Committee investigation funds under any DIP Facility may be applied to Rule 2004 discovery and derivative standing motions. Quarterly Income Incentive Fees (including any catch-up tranche) shall be reduced dollar-for-dollar to the extent cumulative realized and unrealized capital losses over the trailing twelve (12) calendar quarters exceed cumulative realized capital gains; and no Prepetition Obligations shall roll up into DIP Obligations prior to entry of the Final DIP Order, nor exceed a 1:1 ratio against unrestricted New Money Loans actually disbursed, subject to a minimum 75-day Committee Challenge Period.",
+      "residual_risk": "Adviser fee waivers can expire before multi-year private-credit vintage defaults peak, SPV asset drop-downs can still strip unencumbered collateral pools behind parent bondholders, and hair-trigger 3-day DIP milestones can manufacture technical defaults."
+    },
+    "L3": {
+      "title": "Fund-life realized-loss clawback escrow, unencumbered-asset coverage floor for parent BDC debt, and court-tolled DIP milestones",
+      "requirement": "Hold 25% of quarterly BDC/private-credit incentive fees in a clawback reserve reconciled against realized credit losses over a rolling 36-month cycle, maintain a minimum unencumbered-asset coverage floor at the parent BDC before dropping additional loans into SPVs, and toll DIP milestones for court scheduling and good-faith third-party overbids.",
+      "criteria": [
+        "Defers cash payout of Pre-Incentive Fee Net Investment Income attributable to non-cash PIK or OID accruals until the underlying instrument pays cash or is sold for cash, and excludes uncollected PIK accruals from Gross Assets base-fee recalculation.",
+        "Permits BDC board or shareholder termination of an affiliated Collateral Manager under 15 U.S.C. § 80a-15(a)(3) upon appointment of a qualified successor without triggering an SPV Event of Default, and permits Official Committees to use investigation budgets for Rule 2004 discovery and derivative standing motions.",
+        "Caps quarterly income incentive fees so cumulative payouts cannot exceed the trailing 12-quarter net total return after realized and unrealized capital losses.",
+        "Prohibits cashless prepetition debt roll-ups at the Interim DIP Order stage, excludes escrowed exit holdbacks from the roll-up denominator, and limits Final DIP Order roll-ups to <=1:1 against unrestricted new money with >=75 days for Official Committee challenges.",
+        "Maintains a 25% incentive-fee clawback reserve reconciled every 36 months (and upon fund liquidation or adviser termination) against cumulative realized principal losses, and requires >=1.50x unencumbered asset coverage for parent unsecured notes prior to SPV loan transfers.",
+        "Scales Official Committee investigation budgets to at least 0.25% of rolled-up/prepetition secured debt (minimum $250,000) and grants a 5-business-day cure window plus automatic court-availability tolling on all DIP Milestones."
+      ],
+      "rider": "Any portion of the Incentive Fee or Base Management Fee attributable to non-cash Payment-in-Kind interest or Original Issue Discount shall accrue without cash payment until collected in cash and shall reverse upon write-off; replacement of the Collateral Manager pursuant to Section 15(a)(3) of the 1940 Act with an eligible successor shall not constitute a Collateral Manager Event of Default; and Official Committee investigation funds under any DIP Facility may be applied to Rule 2004 discovery and derivative standing motions. Quarterly Income Incentive Fees (including any catch-up tranche) shall be reduced dollar-for-dollar to the extent cumulative realized and unrealized capital losses over the trailing twelve (12) calendar quarters exceed cumulative realized capital gains; and no Prepetition Obligations shall roll up into DIP Obligations prior to entry of the Final DIP Order, nor exceed a 1:1 ratio against unrestricted New Money Loans actually disbursed, subject to a minimum 75-day Committee Challenge Period. Twenty-five percent (25%) of all Income Incentive Fees shall be retained in a Clawback Escrow reconciled every thirty-six (36) months against cumulative realized credit losses; no Loan Party shall transfer portfolio loans to a Financing Subsidiary unless Parent maintains at least 1.50x unencumbered asset coverage on unsecured Indebtedness; Official Committee Challenge budgets shall equal at least $250,000 (or 0.25% of Prepetition Secured Debt); and all DIP Milestones shall toll automatically for Bankruptcy Court calendar availability with a five (5) Business Day cure period.",
+      "residual_risk": "Bona fide market-wide credit contractions and priming Section 364(d) adequate-protection disputes remain subject to judicial valuation."
+    }
+  }
+}

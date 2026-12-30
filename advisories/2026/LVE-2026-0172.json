@@ -1,0 +1,329 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0172",
+  "revision": 1,
+  "pin": "LVE-2026-0172@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0172",
+  "json_url": "https://lve.litil.ai/LVE-2026-0172.json",
+  "legacy_aliases": [],
+  "title": "The JetBlue / Spirit Direct-to-Stockholder Ticking-Fee Drain & $69M Corporate Antitrust Break-Fee Split",
+  "historical_tag": "(JetBlue Airways / Spirit Airlines, 2022 to 2024)",
+  "historical_event": "closedDate",
+  "class_pins": [
+    "LVC-1054@1",
+    "LVC-1020@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "JetBlue Airways Corp. / Spirit Airlines, Inc. Agreement and Plan of Merger §§ 2.1(a), 5.18(a), 5.18(c) & 7.2(e) (Form 8-K EX-2.1, July 28, 2022) & Termination Agreement § 2 (Form 8-K EX-10.1, Mar. 4, 2024)",
+  "proposition": "To win Spirit Airlines away from Frontier in July 2022, JetBlue structured $400+ million of its reverse regulatory break-fee protection under Section 5.18 as non-refundable $2.50-per-share upfront and $0.10-per-share monthly cash 'Prepayments' wired directly to trading Spirit stockholders rather than Spirit's corporate treasury, so when a federal court enjoined the merger under Clayton Act § 7 in January 2024, JetBlue forfeited ~$425 million in sunk stockholder payouts while Spirit's distressed corporate balance sheet collected only $69 million ahead of its November 2024 Chapter 11 filing.",
+  "mechanics": [
+    "Sections 5.18(a) and 5.18(c) required JetBlue to wire $2.50 per share directly to Spirit stockholders within five business days after Spirit stockholder approval plus $0.10 per share on the last business day of every month starting January 2023 until closing or termination, deducted from the $33.50 per-share Merger Consideration under Section 2.1(a).",
+    "Section 7.2(e) split antitrust-failure compensation into two buckets: the $400 million 'Parent Regulatory Fee' was reduced dollar-for-dollar by all Section 5.18 amounts already wired to Spirit stockholders, leaving Spirit's corporate entity with only a $70 million 'Additional Parent Regulatory Fee' (settled at $69 million in Section 2 of the March 1, 2024 Termination Agreement).",
+    "When the U.S. District Court (D. Mass.) permanently enjoined the acquisition under Clayton Act § 7 on January 16, 2024 (712 F. Supp. 3d 109), JetBlue could not recover ~$425 million already paid out to transient public traders, while Spirit's corporate treasury received only $69 million of the ~$494 million total break outlays and filed Chapter 11 on November 18, 2024."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "jblu-save-prepayment-drain",
+        "mode": "contract",
+        "class_pin": "LVC-1054@1",
+        "scenario_title": "Direct-to-stockholder pre-closing prepayments bypass target treasury before antitrust block",
+        "premise": "High-antitrust-risk airline buyout splits ~$494M of buyer regulatory break outlays between ~$425M wired pre-closing to target stockholders (§ 5.18) and $69M payable to target treasury (§ 7.2(e)).",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "jblu-save-merger-2022",
+          "jblu-save-term-2024"
+        ],
+        "record_outcome": "D. Mass. enjoined merger Jan. 16, 2024; Mar. 1, 2024 Termination Agreement paid Spirit treasury $69M after ~$425M went to stockholders; Spirit filed Chapter 11 Nov. 18, 2024.",
+        "steps": [
+          {
+            "id": "wire-prepayments-to-public-traders",
+            "actor": "JetBlue & Disbursing Agent",
+            "clause_gate": "Merger Agmt § 5.18(a) & (c)",
+            "move": "Wires $2.50/sh Approval Prepayment (~$272M) plus 14 monthly $0.10/sh Additional Prepayments (~$153M) directly to Spirit stockholders of record.",
+            "effect": "~$425M exits JetBlue permanently without entering Spirit's treasury, while reducing the $400M corporate Parent Regulatory Fee under § 7.2(e) to $0.",
+            "source_refs": [
+              "jblu-save-merger-2022"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 flags direct stockholder prepayments when target liquidity is thin, yet peacetime signing forecasts can underestimate a 19-month antitrust freeze."
+              },
+              "how_stopped": "L2 routes all pre-closing regulatory ticking and prepayment deposits into escrow, releasing them to stockholders at Closing or to the Company treasury upon an antitrust block."
+            }
+          },
+          {
+            "id": "enjoin-merger-under-clayton-act",
+            "actor": "DOJ & U.S. District Court (D. Mass.)",
+            "clause_gate": "Merger Agmt §§ 6.1(c) & 7.1(b)",
+            "move": "Enters permanent Clayton Act § 7 injunction on Jan. 16, 2024 blocking consummation of the merger.",
+            "effect": "Leaves Spirit standalone after 19 months of interim operating restrictions and mounting 2025 to 2026 debt maturities.",
+            "source_refs": [
+              "jblu-save-term-2024"
+            ]
+          },
+          {
+            "id": "settle-corporate-treasury-share-at-69m",
+            "actor": "JetBlue & Spirit",
+            "clause_gate": "Merger Agmt § 7.2(e) & Term. Agmt § 2",
+            "move": "Executes Mar. 1, 2024 Termination Agreement paying Spirit's corporate treasury $69M as its sole and exclusive remedy.",
+            "effect": "Spirit treasury captures only 14% ($69M of ~$494M) of total break outlays and files Chapter 11 in Nov. 2024.",
+            "source_refs": [
+              "jblu-save-merger-2022",
+              "jblu-save-term-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Break-fee liquidity reaching target corporate treasury",
+          "before_label": "Corporate RTF Standard",
+          "after_label": "Executed § 5.18 Split",
+          "closed_label": "With LVC-1054@1 L2 Escrow",
+          "rows": [
+            {
+              "label": "Share of ~$494M buyer break outlays reaching Spirit treasury",
+              "before_text": "100% corporate RTF paid to target balance sheet",
+              "after_text": "14% ($69M to Spirit treasury; ~$425M to traders)",
+              "closed_text": "100% (~$494M) released from escrow to Spirit treasury",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 14,
+              "closed_weight": 100
+            },
+            {
+              "label": "Short-term merger-arb cash harvest despite enjoined deal",
+              "before_text": "$0 dividend if merger enjoined",
+              "after_text": "~$3.90/sh (~$425M) harvested in cash prior to block",
+              "closed_text": "Ticking paid at Closing; RTF protects solvency if blocked",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 86,
+              "closed_weight": 14
+            }
+          ],
+          "footnote": "Verified from July 28, 2022 Merger Agreement (EX-2.1) and Mar. 4, 2024 Termination Agreement (EX-10.1).",
+          "source_refs": [
+            "jblu-save-merger-2022",
+            "jblu-save-term-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2022-07-28"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-07-28"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2022-10-26"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2022-07-28"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2023-03-07"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-01-16"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2024-03-01"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-07-28"
+          },
+          "description": "JetBlue and Spirit executed Merger Agreement routing § 5.18 upfront ($2.50/sh) and monthly ($0.10/sh) prepayments straight to stockholders while crediting down the $400M corporate RTF.",
+          "source_refs": [
+            "jblu-save-merger-2022"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-03-01"
+          },
+          "description": "Following Jan. 16, 2024 Clayton Act § 7 permanent injunction, Termination Agreement § 2 paid Spirit's corporate treasury $69M after ~$425M had already streamed to stockholders; Spirit filed Chapter 11 Nov. 18, 2024.",
+          "source_refs": [
+            "jblu-save-term-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Distressed target corporation (Spirit Airlines) and its corporate creditors relying on reverse antitrust break-fee proceeds to fund standalone survival if enjoined",
+      "moving_party": "Topping strategic bidder (JetBlue Airways) and short-term target merger-arbitrage stockholders demanding immediate pre-closing cash",
+      "protection_summary": "$470M+ headline antitrust reverse break-fee package ($400M Parent Regulatory Fee + $70M Additional Parent Regulatory Fee).",
+      "protection_basis": "Agreement and Plan of Merger §§ 5.18 & 7.2(e) (Form 8-K EX-2.1, July 28, 2022).",
+      "holder_exposure": "86% (~$425M) of JetBlue's antitrust break-fee cash bypassed Spirit's corporate treasury directly to transient stockholders prior to termination, leaving Spirit's balance sheet with just $69M ahead of $1B+ debt maturities and Chapter 11.",
+      "mover_optionality": "Topping bidder wins target proxy vote over Frontier by streaming immediate cash dividends to trading stockholders, while exposing itself to unrecoverable pre-closing cash burn.",
+      "who": {
+        "value": "coalition",
+        "detail": "Agreed between JetBlue and Spirit's board to win stockholder approval over Frontier's rival bid.",
+        "source_refs": [
+          "jblu-save-merger-2022"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered upon target stockholder approval ($2.50/sh) and each month after Dec. 31, 2022 ($0.10/sh) during DOJ litigation.",
+        "source_refs": [
+          "jblu-save-merger-2022"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 5.18 wired prepayments to public record holders while § 7.2(e) credited them dollar-for-dollar against the $400M corporate RTF.",
+        "source_refs": [
+          "jblu-save-merger-2022"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in July 28, 2022 Form 8-K EX-2.1 and Mar. 4, 2024 Termination Agreement EX-10.1.",
+        "source_refs": [
+          "jblu-save-merger-2022",
+          "jblu-save-term-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Cash dividends paid monthly to public trading stockholders could not be clawed back by either Spirit or JetBlue upon injunction.",
+        "source_refs": [
+          "jblu-save-merger-2022",
+          "jblu-save-term-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Diversion of ~$425M (86% of total break outlays) out of the corporate target's restructuring liquidity cushion.",
+        "source_refs": [
+          "jblu-save-merger-2022",
+          "jblu-save-term-2024"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Wiring $2.50 per share upfront and $0.10 per share each month straight to Spirit's public stockholders won the proxy contest against Frontier, yet when DOJ blocked the merger it left JetBlue out ~$494 million while starving Spirit's corporate treasury down to a $69 million break fee eight months before Chapter 11."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "jblu-save-merger-2022",
+      "locator": "Merger Agreement § 5.18(c) (Direct-to-Stockholder $0.10/Share Monthly Prepayments)",
+      "text": "Subject to the Company Stockholder Approval having been obtained, on or prior to the last Business Day of each calendar month commencing after December 31, 2022, until the earlier of (x) the Closing Date and (y) the termination of the Merger Agreement in accordance with its terms, Parent shall pay or cause to be paid to the holders of record of Outstanding Shares as of a date not more than five (5) Business Days prior to the last Business Day of such month (each such date, an \" Additional Prepayment Record Date \")",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "on or prior to the last Business Day of each calendar month commencing after December 31, 2022",
+        "Parent shall pay or cause to be paid to the holders of record of Outstanding Shares",
+        "Additional Prepayment Record Date"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 5.18(c) wiring monthly $0.10-per-share ticking prepayments directly to public stockholders of record rather than Spirit's corporate treasury."
+    },
+    {
+      "source_ref": "jblu-save-term-2024",
+      "locator": "Termination Agreement § 2 ($69,000,000 Corporate Termination Payment as Sole Remedy)",
+      "text": "Not later than 5:00 p.m. Eastern time on March 5, 2024, Parent will pay or cause to be paid to the Company the amount of $69,000,000 (sixty-nine million US dollars) (the \" Termination Payment \") in cash by wire transfer of immediately available funds in accordance with Company's wire instructions set forth on Section 7.2(g) of the Company Disclosure Schedule. The payment of the Termination Payment shall be the sole and exclusive remedy of the Company",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Parent will pay or cause to be paid to the Company the amount of $69,000,000",
+        "(sixty-nine million US dollars)",
+        "shall be the sole and exclusive remedy of the Company"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "March 1, 2024 Termination Agreement capping Spirit's corporate cash recovery at $69 million after ~$425 million had already streamed out to public traders."
+    }
+  ],
+  "interpretation": {
+    "position": "Crediting 86% of an antitrust reverse break fee as direct pre-closing cash dividends to public stockholders turns corporate deal-failure insurance into an irreversible liquidity leak if regulators enjoin the merger.",
+    "strongest_counterargument": "Spirit's board bargained for direct stockholder prepayments to deliver immediate guaranteed cash superior to Frontier's competing bid while Spirit was solvent at signing.",
+    "response": "Holding the ~$425M of § 5.18 prepayments in third-party escrow (releasing to stockholders at Closing, or to Spirit's corporate treasury upon an antitrust injunction) would have preserved identical closing value without starving Spirit's balance sheet ahead of Chapter 11.",
+    "outcome": "untested",
+    "source_refs": [
+      "jblu-save-merger-2022",
+      "jblu-save-term-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Delaware M&A contract executed July 28, 2022 and terminated Mar. 1, 2024 following D. Mass. Clayton Act § 7 injunction.",
+    "reviewed_sources": [
+      {
+        "id": "jblu-save-merger-2022",
+        "kind": "agreement",
+        "title": "JetBlue Airways Corp. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with Spirit Airlines, Inc.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001158463, Acc. No. 0001193125-22-204208, EX-2.1",
+        "pin_cite": "§§ 2.1(a), 5.18(a), 5.18(c) & 7.2(e)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1158463/000119312522204208/d319514dex21.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed July 28, 2022 (filed July 28, 2022)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "jblu-save-term-2024",
+        "kind": "agreement",
+        "title": "JetBlue Airways Corp. Form 8-K Exhibit 10.1 (Termination Agreement with Spirit Airlines, Inc.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001158463, Acc. No. 0001158463-24-000010, EX-10.1",
+        "pin_cite": "§§ 2-3 ($69,000,000 Corporate Termination Payment)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1158463/000115846324000010/ex101-terminationagreement.htm",
+        "retrieved_date": "2026-12-29",
+        "version": "Executed Mar. 1, 2024 (filed Mar. 4, 2024)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Aggregate stockholder prepayments (~$425M across Oct. 2022 $2.50/sh payout and 14 monthly $0.10/sh payouts) reflect public share counts over the 19-month pendency."
+    ],
+    "documents_not_reviewed": [
+      "Spirit Airlines November 2024 Chapter 11 Restructuring Support Agreement."
+    ],
+    "non_claims": [
+      "Spirit's subsequent Chapter 11 also reflected Pratt & Whitney GTF engine groundings and post-pandemic fare compression alongside the depleted treasury cushion."
+    ]
+  },
+  "detection_prompt": "Check M&A ticking-fee and regulatory-prepayment provisions to verify whether pre-closing payments bypass the target's corporate treasury directly to public stockholders while crediting down the corporate Parent Regulatory Termination Fee.",
+  "related_advisories": [
+    "LVE-2026-0017",
+    "LVE-2026-0048",
+    "LVE-2026-0113",
+    "LVE-2026-0171"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

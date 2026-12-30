@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0141",
+  "revision": 1,
+  "pin": "LVE-2026-0141@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0141",
+  "json_url": "https://lve.litil.ai/LVE-2026-0141.json",
+  "legacy_aliases": [],
+  "title": "The AWS Bedrock Third-Party Model Indemnity Exclusion, 15-Service Cross-Region Training Default & Non-Cancellable Throughput Lock",
+  "historical_tag": "(AWS Service Terms § 50 & Customer Agreement § 10, 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1049@1",
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Washington",
+  "affected_instrument": "AWS Service Terms §§ 50.3, 50.10, 50.12 & 50.15 (Live Dec. 2026) paired with AWS Customer Agreement §§ 1.4, 7.2, 10 & 11.2 (Updated Oct. 29, 2026)",
+  "proposition": "AWS Service Terms Section 50.10 headlines an uncapped Generative AI Output IP indemnity, yet its closed definition of 'Indemnified Generative AI Services' covers exclusively AWS first-party models (Nova, Titan, Q, Ergo) and excludes 100% of third-party foundation models hosted on Amazon Bedrock (relegating Anthropic, Meta, Mistral, and Cohere workloads to unindemnified 'Third-Party Content' under Section 50.12.1 and AWS Marketplace Section 20) while voiding indemnity even on first-party models if fine-tuned (§ 50.10.2(iv)); simultaneously, Section 50.3 overrides Customer Agreement Section 1.4 data-residency locks across 15 named AI Services by permitting out-of-region storage and AWS model training unless opted out via AWS Organizations, Section 50.12.3 charges Bedrock Provisioned Throughput even after Agreement termination, and Customer Agreement Section 10 makes URL rewrites binding immediately upon posting.",
+  "mechanics": [
+    "Customer Agreement § 11.2 gives the URL-hosted AWS Service Terms precedence over the AWS Customer Agreement, and § 10 makes revisions to Service Terms effective immediately upon website posting. Under Service Terms § 50.10, AWS's uncapped Output IP indemnity applies solely to 'Indemnified Generative AI Services' (Amazon Nova, Titan Embeddings, Ergo, paid Amazon Q/Kiro, and select first-party tools), omitting every third-party foundation model on Amazon Bedrock, which § 50.12.1 classifies as 'Third-Party Content' governed by AWS Marketplace § 20 with zero AWS IP indemnity; even for Nova/Titan, § 50.10.2(iv) excludes fine-tuned or customized models.",
+    "While Customer Agreement § 1.4 promises AWS will not move Your Content from selected AWS regions, higher-precedence Service Terms § 50.3 reverses that rule by default across 15 AI Services (including Textract, Transcribe, Translate, Comprehend, Lex, Polly, and Rekognition), authorizing AWS to train ML models on AI Content and 'store such AI Content in an AWS region outside of the AWS region where you are using such AI Service' unless opted out via an AWS Organizations policy.",
+    "Under § 50.12.3, Amazon Bedrock Provisioned Throughput commitments are 'nontransferable and noncancellable, so you will be charged for the duration of the term you selected, even if you terminate the Agreement,' while § 50.15.3 shifts wallet, key, and unauthorized-transaction liability for agentic Bedrock AgentCore Payments onto the customer."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "aws-bedrock-and-region-override",
+        "mode": "contract",
+        "class_pin": "LVC-1049@1",
+        "scenario_title": "EU Frankfurt pipeline cross-region training override and Bedrock third-party indemnity gap",
+        "premise": "European enterprise selects eu-central-1 Frankfurt under Customer Agreement § 1.4, commits $1.2M to 1-year Bedrock Provisioned Throughput on third-party models, and runs Textract/Transcribe without an AWS Organizations AI opt-out policy.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "aws-service-terms-2026",
+          "aws-customer-agreement-2026"
+        ],
+        "record_outcome": "Cross-region § 50.3 default, third-party Bedrock exclusion (§ 50.12.1), and post-termination throughput billing (§ 50.12.3) verified in live AWS Service Terms.",
+        "steps": [
+          {
+            "id": "region-override",
+            "actor": "Enterprise Document Pipeline",
+            "clause_gate": "Service Terms § 50.3 vs. CA §§ 1.4 & 11.2",
+            "move": "Processes documents through Amazon Textract and Transcribe in eu-central-1 under default account settings.",
+            "effect": "Higher-precedence § 50.3 overrides § 1.4, permitting AWS to store AI Content outside eu-central-1 and train AWS/affiliate ML models.",
+            "source_refs": [
+              "aws-service-terms-2026",
+              "aws-customer-agreement-2026"
+            ]
+          },
+          {
+            "id": "bedrock-indemnity-denial",
+            "actor": "AWS Indemnity Review",
+            "clause_gate": "Service Terms §§ 50.10 & 50.12.1",
+            "move": "Classifies third-party Bedrock models (Claude, Llama, Mistral) as unindemnified 'Third-Party Content' upon an Output copyright suit.",
+            "effect": "Customer receives $0 AWS Output IP indemnification despite paying AWS directly for Bedrock consumption.",
+            "source_refs": [
+              "aws-service-terms-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 pins Service Terms against mid-term § 10 URL swaps, yet leaves § 50.3's cross-region default and § 50.10's third-party Bedrock exclusion intact."
+              },
+              "how_stopped": "L2 enforces Customer Agreement § 1.4 region residency across all § 50 AI Services by default (opt-in only) and extends Output IP indemnification across platform-billed Bedrock models."
+            }
+          },
+          {
+            "id": "throughput-survival",
+            "actor": "AWS Billing",
+            "clause_gate": "Service Terms § 50.12.3 & CA § 10",
+            "move": "Enforces non-cancellable 1-year Bedrock Provisioned Throughput charges after Customer terminates following a § 10 terms update.",
+            "effect": "Customer remains liable for the full remaining $1.2M throughput term even post-termination.",
+            "source_refs": [
+              "aws-service-terms-2026",
+              "aws-customer-agreement-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Bedrock IP coverage, EU region residency, and throughput exit",
+          "before_label": "Headline CA § 1.4 + § 50.10",
+          "after_label": "Under §§ 50.3 & 50.12",
+          "closed_label": "Under L2/L3 Enterprise Rider",
+          "rows": [
+            {
+              "label": "Bedrock third-party IP defense and EU region lock",
+              "before_text": "Strict eu-central-1 lock + Bedrock Output indemnity",
+              "after_text": "$0 3rd-party Bedrock indemnity + 15-service region bypass",
+              "closed_text": "Opt-in-only region lock + hosted-model IP defense",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 15,
+              "closed_weight": 90
+            },
+            {
+              "label": "Post-termination Provisioned Throughput lock-in",
+              "before_text": "Pro-rata release on termination or model deprecation",
+              "after_text": "Full term billed even after Agreement termination",
+              "closed_text": "Pinned terms + pro-rata release on cause/deprecation",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 90,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Compares AWS Customer Agreement §§ 1.4/10 against higher-precedence AWS Service Terms §§ 50.3, 50.10, and 50.12.",
+          "source_refs": [
+            "aws-service-terms-2026",
+            "aws-customer-agreement-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-10-29"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-10-29"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live published AWS Customer Agreement and § 50 Service Terms"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-10-29"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public contract discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in published December 2026 AWS Service Terms"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-29"
+          },
+          "description": "AWS updated the AWS Customer Agreement (§§ 1.4, 10, 11.2) paired with live Service Terms § 50 governing Bedrock, Nova, and 15 opt-out AI Services.",
+          "source_refs": [
+            "aws-customer-agreement-2026",
+            "aws-service-terms-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Enterprise AWS customers running third-party Bedrock models or regulated regional OCR/speech pipelines under Customer Agreement § 1.4",
+      "moving_party": "Amazon Web Services, Inc. enforcing higher-precedence Service Terms § 50 and § 10 upon-posting amendments",
+      "protection_summary": "Customer Agreement § 1.4 selected-region lock and Service Terms § 50.10 Generative AI Output IP indemnification.",
+      "protection_basis": "AWS Customer Agreement § 1.4 and AWS Service Terms § 50.10.1.",
+      "holder_exposure": "100% of third-party Bedrock models receive $0 AWS Output IP indemnification as Marketplace 'Third-Party Content', 15 OCR/speech/NLP AI Services store and train on customer content outside the selected AWS region unless an AWS Organizations opt-out is active, and Provisioned Throughput bills post-termination.",
+      "mover_optionality": "AWS limits § 50.10 indemnity exposure strictly to un-tuned first-party models, defaults 15 data-heavy AI services into cross-region training corpora, and locks in Provisioned Throughput revenue across terminations.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Customer Agreement § 10 makes Service Terms updates effective immediately upon posting on aws.amazon.com.",
+        "source_refs": [
+          "aws-customer-agreement-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Applies automatically to every Bedrock third-party model call and every default account calling the 15 § 50.3 AI Services.",
+        "source_refs": [
+          "aws-service-terms-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Higher-precedence Service Terms § 50.3 overrides Customer Agreement § 1.4's in-region lock, while § 50.10's defined term excludes third-party Bedrock models.",
+        "source_refs": [
+          "aws-service-terms-2026",
+          "aws-customer-agreement-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Customer Agreement § 10 makes modified Service Terms effective upon posting without advance email notice.",
+        "source_refs": [
+          "aws-customer-agreement-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Section 50.12.3 continues charging Bedrock Provisioned Throughput for the full selected term even after Agreement termination.",
+        "source_refs": [
+          "aws-service-terms-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Zero AWS IP defense on third-party Bedrock workloads, cross-region data replication, and non-cancellable throughput commitments.",
+        "source_refs": [
+          "aws-service-terms-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "AWS Service Terms § 50.10 excludes every third-party model on Amazon Bedrock from AWS's Generative AI Output indemnity, while § 50.3 overrides Customer Agreement § 1.4 to store and train on customer data outside the selected AWS region across 15 AI services unless opted out via AWS Organizations."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "aws-service-terms-2026",
+      "locator": "AWS Service Terms, Section 50.10.2 ('Defense of Claims and Indemnity for Indemnified Generative AI Services')",
+      "text": "AWS will have no obligations or liability under Section 50.10.1 with respect to any claim: ... (ii) if you interfere with or fail to enable available filters and other tools, or disregard instructions made available for the Indemnified Generative AI Service; ... (iv) if you have fine-tuned, refined, customized, or otherwise modified an Indemnified Generative AI Service and the alleged infringement or misappropriation would not have occurred but for this fine-tuning, refinement, customization, or modification; ... (vii) alleging that your use of Generative AI Output infringes a third party’s trademark or related rights",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "fail to enable available filters and other tools, or disregard instructions",
+        "fine-tuned, refined, customized, or otherwise modified an Indemnified Generative AI Service",
+        "infringes a third party’s trademark or related rights"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Service Terms § 50.10 confining AWS GenAI IP defense strictly to un-tuned first-party 'Indemnified Generative AI Services' while excluding third-party Bedrock models."
+    }
+  ],
+  "interpretation": {
+    "position": "Defining 'Indemnified Generative AI Services' to exclude every third-party Bedrock foundation model while defaulting 15 OCR, speech, and NLP services out of Customer Agreement § 1.4's region lock creates twin IP and data-residency surprises.",
+    "strongest_counterargument": "Administrators can block § 50.3 training and out-of-region storage across all accounts by enabling an AWS Organizations AI opt-out policy, and AWS did not train third-party open-weight or partner models hosted on Bedrock.",
+    "response": "Standalone or newly acquired accounts outside an AWS Organizations tree silently lose Customer Agreement § 1.4 data-residency protection across Textract, Transcribe, and Comprehend by default, and buyers procuring third-party models through Bedrock frequently mistake § 50.10's headline GenAI indemnity for platform-wide Bedrock coverage.",
+    "outcome": "untested",
+    "source_refs": [
+      "aws-service-terms-2026",
+      "aws-customer-agreement-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Published AWS Customer Agreement (Oct. 29, 2026) and AWS Service Terms § 50 (live Dec. 2026, Washington law).",
+    "reviewed_sources": [
+      {
+        "id": "aws-service-terms-2026",
+        "kind": "agreement",
+        "title": "AWS Service Terms: Section 50 (AWS Machine Learning and Artificial Intelligence Services)",
+        "publisher": "Amazon Web Services, Inc.",
+        "citation": "AWS Service Terms § 50 (Live Dec. 2026)",
+        "pin_cite": "§§ 50.1, 50.3, 50.10.1-50.10.3, 50.12.1-50.12.3, 50.15.3, 50.16.1",
+        "url": "https://aws.amazon.com/service-terms/",
+        "retrieved_date": "2026-12-29",
+        "version": "Live Dec. 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "aws-customer-agreement-2026",
+        "kind": "agreement",
+        "title": "AWS Customer Agreement (Updated October 29, 2026)",
+        "publisher": "Amazon Web Services, Inc.",
+        "citation": "AWS Customer Agreement (Oct. 29, 2026)",
+        "pin_cite": "§§ 1.4, 7.2, 8, 9.2, 10, 11.2, 11.5",
+        "url": "https://aws.amazon.com/agreement/",
+        "retrieved_date": "2026-12-29",
+        "version": "Updated Oct. 29, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates published AWS Customer Agreement and § 50 Service Terms prior to configuring an AWS Organizations AI opt-out policy or negotiating a private Enterprise PPA."
+    ],
+    "documents_not_reviewed": [
+      "Private AWS Enterprise Discount Program (EDP/PPA) addenda and third-party Marketplace EULAs."
+    ],
+    "non_claims": [
+      "Amazon Bedrock itself is not among the 15 § 50.3 training-default services, though § 50.12.2 permits up to 30-day automated abuse-detection storage on specified Bedrock models."
+    ]
+  },
+  "detection_prompt": "Verify the exact closed list of 'Indemnified Generative AI Services' against hosted third-party models, check higher-precedence AI Service Terms for opt-out-only overrides of MSA region-residency clauses, and audit post-termination Provisioned Throughput survival clauses.",
+  "related_advisories": [
+    "LVE-2026-0090",
+    "LVE-2026-0137",
+    "LVE-2026-0139",
+    "LVE-2026-0142"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

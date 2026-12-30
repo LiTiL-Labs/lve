@@ -1,0 +1,342 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0149",
+  "revision": 1,
+  "pin": "LVE-2026-0149@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0149",
+  "json_url": "https://lve.litil.ai/LVE-2026-0149.json",
+  "legacy_aliases": [],
+  "title": "The BREIT 2%/5% NAV Repurchase Gate & No-Vote Board Suspension Under Internal-NAV Fees",
+  "historical_tag": "(Blackstone Real Estate Income Trust, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1051@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Corporate Governance"
+  ],
+  "governing_law": "Maryland",
+  "affected_instrument": "Blackstone Real Estate Income Trust, Inc. Share Repurchase Plan (Form S-11/A EX-4.1, effective July 18, 2025) paired with Fifth Amended and Restated Advisory Agreement § 10 (Form S-11/A EX-10.1, July 18, 2025) and FY2025 Form 10-K (filed Feb. 27, 2026)",
+  "proposition": "Blackstone Real Estate Income Trust's continuous-offering Share Repurchase Plan caps aggregate monthly redemptions at 2% of aggregate NAV and quarterly redemptions at 5% of average aggregate NAV, cancels unsatisfied pro-rata requests each month rather than queuing them with priority, and empowers the Board to repurchase 'none at all' or amend or suspend the Plan at any time without stockholder approval via an SEC filing and website post, while BX REIT Advisors continues accruing its 1.25% annual Management Fee monthly on Adviser-calculated internal NAV.",
+  "mechanics": [
+    "Under Share Repurchase Plan 'Repurchase Limitations' (EX-4.1, effective July 18, 2025), BREIT expressly reserves the right to 'repurchase fewer shares than have been requested in any particular month to be repurchased under this Plan, or none at all, in its discretion at any time,' and caps aggregate monthly repurchases at 2% of prior-month aggregate NAV and quarterly repurchases at 5% of trailing three-month average aggregate NAV.",
+    "Whenever repurchase requests exceed the 2% monthly or 5% quarterly ceiling (as occurred across 15 consecutive prorated months from November 2022 through January 2024), requests are cut back pro rata with zero queue priority: 'All unsatisfied repurchase requests must be resubmitted after the start of the next month or quarter,' forcing locked-in stockholders to re-enter the proration pool alongside new requests every cycle.",
+    "The Plan further authorizes the Board of Directors 'to make exceptions to, amend or suspend the Plan without stockholder approval' merely by disclosing material changes in an SEC filing and on breit.com, while Section 10 of the sibling Fifth Amended and Restated Advisory Agreement (EX-10.1) continues paying the Adviser a 1.25% annual Management Fee calculated monthly on the Sponsor-determined Net Asset Value (plus the Special Limited Partner's 12.5% performance participation allocation over a 5% hurdle) without any fee step-down during gated or suspended periods."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "breit-gate-fee-lock",
+        "mode": "contract",
+        "class_pin": "LVC-1051@1",
+        "scenario_title": "Multi-quarter redemption proration under unreduced internal-NAV advisory fees",
+        "premise": "Rising interest rates open a wide spread between publicly traded REIT implied cap rates and BREIT's internal monthly NAV, prompting >5% quarterly stockholder redemption requests.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "breit-srp-2025",
+          "breit-adv-2025",
+          "breit-10k-2026"
+        ],
+        "record_outcome": "2%/5% proration gate exercised across 15 consecutive months (Nov. 2022 through Jan. 2024); unilateral no-vote amendment/suspension authority remains active in July 2025 EX-4.1 and Feb. 2026 10-K.",
+        "steps": [
+          {
+            "id": "redemption-surge",
+            "actor": "Redeeming Stockholders",
+            "clause_gate": "Share Repurchase Plan (EX-4.1)",
+            "move": "Submit monthly repurchase requests exceeding 2% monthly and 5% quarterly aggregate NAV.",
+            "effect": "Excess requests are prorated and automatically cancelled each month with zero FIFO queue priority.",
+            "source_refs": [
+              "breit-srp-2025",
+              "breit-10k-2026"
+            ]
+          },
+          {
+            "id": "board-gate-or-suspend",
+            "actor": "REIT Board of Directors",
+            "clause_gate": "EX-4.1 Discretion & Modification Clause",
+            "move": "Enforces the 2%/5% cap (and retains power to lower the cap or suspend repurchases to zero without stockholder approval via website/SEC notice).",
+            "effect": "Capital stays locked inside the non-traded vehicle without triggering forced property sales or a stockholder liquidity vote.",
+            "source_refs": [
+              "breit-srp-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 steps down fees only when the Board tightens caps below the 2%/5% baseline or suspends the Plan, leaving multi-year 2%/5% proration queues open."
+              },
+              "how_stopped": "L2 mandates independent third-party positive assurance on 100% of Level 3 valuations and triggers a mandatory stockholder orderly-liquidity vote after four consecutive gated quarters."
+            }
+          },
+          {
+            "id": "internal-nav-fee",
+            "actor": "BX REIT Advisors",
+            "clause_gate": "5th A&R Advisory Agmt § 10",
+            "move": "Collects the full 1.25% annual Management Fee monthly on Adviser-determined internal NAV across locked shares.",
+            "effect": "Adviser avoids fee compression while locked stockholders bear ongoing fee drag until proration clears.",
+            "source_refs": [
+              "breit-adv-2025",
+              "breit-10k-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Stockholder exit capacity & Adviser fee continuity during cap-rate shock",
+          "before_label": "Advertised Monthly Liquidity",
+          "after_label": "Under EX-4.1 Gate / Suspension",
+          "closed_label": "Under L2 Liquidity-Vote Rider",
+          "rows": [
+            {
+              "label": "Quarterly stockholder exit capacity",
+              "before_text": "Monthly redemption at stated NAV",
+              "after_text": "Capped at 5%/qtr (or 0% on Board notice)",
+              "closed_text": "4 gated quarters trigger stockholder liquidity vote",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 20,
+              "closed_weight": 80
+            },
+            {
+              "label": "Adviser fee retention on locked capital",
+              "before_text": "1.25% fee subject to outflow discipline",
+              "after_text": "Full 1.25% on Sponsor-marked NAV while gated",
+              "closed_text": "Independent Level 3 sign-off + fee step-down on cuts",
+              "polarity": "mover-gain",
+              "before_weight": 35,
+              "after_weight": 90,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "Reflects operative terms of BREIT Form S-11/A EX-4.1 and EX-10.1 (July 18, 2025) and FY2025 Form 10-K.",
+          "source_refs": [
+            "breit-srp-2025",
+            "breit-adv-2025",
+            "breit-10k-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-07-18"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-07-18"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2022-11-30"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-07-18"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "No merits judgment invalidating the 2%/5% gate as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated contractual structure in live SEC registration statement"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains active in BREIT's effective Form S-11/A and FY2025 Form 10-K"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-11-30"
+          },
+          "description": "BREIT enforced its 2% monthly / 5% quarterly NAV proration gate across 15 consecutive months through January 2024 before resuming full fulfillment in February 2024.",
+          "source_refs": [
+            "breit-10k-2026"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-07-18"
+          },
+          "description": "BREIT filed its updated Share Repurchase Plan (EX-4.1) and Fifth Amended and Restated Advisory Agreement (EX-10.1) on Pre-Effective Amendment No. 3 to Form S-11.",
+          "source_refs": [
+            "breit-srp-2025",
+            "breit-adv-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-27"
+          },
+          "description": "FY2025 Form 10-K reaffirmed the 2% monthly / 5% quarterly NAV gates, unilateral board suspension authority, and 1.25% internal-NAV management fee.",
+          "source_refs": [
+            "breit-10k-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-30",
+      "published_date": "2026-12-30",
+      "last_modified_date": "2026-12-30"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Non-traded REIT retail and high-net-worth stockholders seeking monthly liquidity at stated NAV",
+      "moving_party": "REIT Board of Directors and affiliated external Adviser (BX REIT Advisors L.L.C.) / Special Limited Partner",
+      "protection_summary": "Monthly Share Repurchase Plan offering redemptions at the prior-month Transaction Price (98% of NAV within 1 year; 100% thereafter).",
+      "protection_basis": "BREIT Share Repurchase Plan (Form S-11/A EX-4.1, July 18, 2025).",
+      "holder_exposure": "During real-estate cap-rate expansion, public REITs reprice instantly while internal Sponsor-marked NAV lags; the 2%/5% proration gate traps exiting holders in multi-quarter resubmission loops (or full board suspension without stockholder vote) while 1.25% management fees continue compounding on unreduced internal NAV.",
+      "mover_optionality": "Board can prorate at 2%/5%, lower the cap unilaterally, or repurchase 'none at all' without stockholder approval, shielding the vehicle from forced asset sales at market clearing prices while preserving full fee revenue on internal NAV.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Board of Directors holds sole discretion to repurchase fewer shares or none at all and to amend or suspend the Plan without stockholder approval.",
+        "source_refs": [
+          "breit-srp-2025"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Discretionary zero-repurchase and Plan-amendment powers carry no financial-distress threshold or stockholder vote requirement.",
+        "source_refs": [
+          "breit-srp-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "EX-4.1 explicitly authorizes repurchasing 'none at all' and amending or suspending the Plan without stockholder approval while EX-10.1 § 10 keys fees to internal NAV.",
+        "source_refs": [
+          "breit-srp-2025",
+          "breit-adv-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Material modifications or suspensions require only disclosure in an SEC filing and posting on www.breit.com.",
+        "source_refs": [
+          "breit-srp-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Unsatisfied monthly requests expire without queue priority and shares have no public exchange listing.",
+        "source_refs": [
+          "breit-srp-2025",
+          "breit-10k-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Exit liquidity at stated NAV and ongoing 1.25% annual fee drag on locked capital marked by the affiliated Adviser.",
+        "source_refs": [
+          "breit-srp-2025",
+          "breit-adv-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "BREIT's Share Repurchase Plan caps monthly exits at 2% and quarterly exits at 5% of internal NAV, wipes out unfulfilled requests every month without queue priority, and lets the Board amend or suspend redemptions entirely without a stockholder vote while Blackstone's 1.25% management fee keeps running on Sponsor-marked NAV."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "breit-srp-2025",
+      "locator": "BREIT Share Repurchase Plan (EX-4.1), Repurchase Limitations & Unilateral Amendment",
+      "text": "The Company may repurchase fewer shares than have been requested in any particular month to be repurchased under this Plan, or none at all, in its discretion at any time. In addition, the aggregate NAV of total repurchases ... under this Plan will be limited to no more than 2% of the Company’s aggregate NAV per month ... and no more than 5% of the Company’s aggregate NAV per calendar quarter ... The Company’s board of directors may determine to make exceptions to, amend or suspend the Plan without stockholder approval.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "repurchase fewer shares than have been requested in any particular month to be repurchased under this Plan, or none at all, in its discretion at any time",
+        "limited to no more than 2% of the Company’s aggregate NAV per month",
+        "amend or suspend the Plan without stockholder approval"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "EX-4.1 pairing the 2% monthly / 5% quarterly NAV proration gate with unilateral board authority to repurchase zero shares or amend or suspend the Plan without a stockholder vote."
+    }
+  ],
+  "interpretation": {
+    "position": "Pairing a discretionary 2%/5% redemption gate and no-vote suspension clause with an unreduced 1.25% management fee on Sponsor-calculated internal NAV insulates the external Adviser's fee base precisely when public real-estate markets price comparable assets below internal marks.",
+    "strongest_counterargument": "Semi-liquid real-estate vehicles hold illiquid physical properties and would suffer value-destructive fire sales without 2%/5% redemption gates, which are disclosed upfront on the cover of Form S-11.",
+    "response": "Protecting non-redeeming holders against fire sales justifies gating asset liquidations, not continuing full 1.25% management fees and cash performance allocations on Sponsor-marked NAV without an automatic fee step-down or multi-quarter stockholder liquidity vote.",
+    "outcome": "untested",
+    "source_refs": [
+      "breit-srp-2025",
+      "breit-adv-2025",
+      "breit-10k-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-30",
+    "jurisdiction_and_vintage": "Maryland non-traded REIT governance and SEC Form S-11 / Form 10-K contract stack (2025-2026).",
+    "reviewed_sources": [
+      {
+        "id": "breit-srp-2025",
+        "kind": "agreement",
+        "title": "Blackstone Real Estate Income Trust, Inc. Form S-11/A Exhibit 4.1 (Share Repurchase Plan, Effective July 18, 2025)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001662972, Acc. No. 0001628280-25-035351, EX-4.1",
+        "pin_cite": "Repurchase Limitations & Plan Modification/Suspension Clauses",
+        "url": "https://www.sec.gov/Archives/edgar/data/1662972/000162828025035351/exhibit41-sx11a3.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Effective July 18, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "breit-adv-2025",
+        "kind": "agreement",
+        "title": "Blackstone Real Estate Income Trust, Inc. Form S-11/A Exhibit 10.1 (Fifth Amended and Restated Advisory Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001662972, Acc. No. 0001628280-25-035351, EX-10.1",
+        "pin_cite": "§ 10 (Management Fee: 1.25% of NAV per annum payable monthly)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1662972/000162828025035351/exhibit101-sx11a3.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed July 18, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "breit-10k-2026",
+        "kind": "filing",
+        "title": "Blackstone Real Estate Income Trust, Inc. FY2025 Form 10-K",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001662972, Acc. No. 0001662972-26-000032",
+        "pin_cite": "Items 1, 1A & 5 (Share Repurchases and Net Asset Value Calculation)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1662972/000166297226000032/breit-20251231.htm",
+        "retrieved_date": "2026-12-30",
+        "version": "Filed Feb. 27, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the interaction between EX-4.1 repurchase gates/suspension powers and EX-10.1 internal-NAV fee accrual during periods when redemption demand exceeds 2% monthly or 5% quarterly NAV."
+    ],
+    "documents_not_reviewed": [
+      "Confidential third-party property-level appraisal workpapers underlying monthly Adviser NAV calculations."
+    ],
+    "non_claims": [
+      "BREIT disclosed its 2%/5% repurchase caps prominently in its prospectus and resumed fulfilling 100% of repurchase requests beginning in February 2024 following 15 months of proration."
+    ]
+  },
+  "detection_prompt": "Cross-read non-traded REIT Share Repurchase Plans (monthly/quarterly NAV caps, FIFO vs. wiped-queue proration, and unilateral board amendment or suspension without stockholder approval) against the Advisory Agreement's Management Fee and Performance Participation NAV base to verify whether fees step down during prolonged proration or suspension.",
+  "related_advisories": [
+    "LVE-2026-0150",
+    "LVE-2026-0154",
+    "LVE-2026-0095"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

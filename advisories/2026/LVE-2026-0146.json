@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0146",
+  "revision": 1,
+  "pin": "LVE-2026-0146@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0146",
+  "json_url": "https://lve.litil.ai/LVE-2026-0146.json",
+  "legacy_aliases": [],
+  "title": "The Atlassian Default-On Rovo Agent Pay-As-You-Go Overage Meter, 'Actions Are Not Output' Indemnity Carve-Out & $1M/12-Month Cap",
+  "historical_tag": "(Atlassian Usage-Based Offering Terms & AI Terms, 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1049@1",
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "California (Republic of Ireland for EMEA)",
+  "affected_instrument": "Atlassian Usage-Based Offering Terms §§ 1.3, 1.4, 2.2 & 3 (Eff. Nov. 24, 2026) paired with Atlassian AI Terms §§ 3.1, 4.1 & 4.3 (Eff. Aug. 17, 2026) and Atlassian Customer Agreement § 20.4",
+  "proposition": "Atlassian's November 24, 2026 Usage-Based Offering Terms enable uncapped 'Pay As You Go Usage' overage billing by default across organizations ('By default, usage above Customer's Allowance and any applicable Pack (\"Pay As You Go Usage\") is enabled'), hold customers liable for Consumption Units burned by autonomous Rovo Agents, scheduled automations, and Third-Party Products at consumption rates Atlassian may unilaterally raise mid-term (§ 1.3(b)-(c)) with zero rollover and zero return policy (§§ 1.4, 3), while Atlassian's August 17, 2026 AI Terms (§ 3.1) define autonomous Agent operations as 'These actions are not Output' (excluding every Rovo Agent action from Section 4's Output Indemnity) and cap direct-copyright-only Output Indemnity at the lesser of 12-month product fees or US$1,000,000 (§ 4.3).",
+  "mechanics": [
+    "Both the Usage-Based Offering Terms (eff. Nov. 24, 2026) and AI Terms (eff. Aug. 17, 2026) control over the Atlassian Customer Agreement on conflict. Under Usage-Based Offering Terms § 2.2(a), 'By default, usage above Customer's Allowance and any applicable Pack (\"Pay As You Go Usage\") is enabled' and billed in arrears unless an administrator proactively disables the default.",
+    "Under § 1.3(b), Atlassian may unilaterally update Consumption Unit burn rates mid-term ('from the effective date of the change onward'), § 1.3(c) makes Customer liable for consumption triggered by 'actions of Users, Agents, and Third-Party Products and due to configurations (for instance, a scheduled automation run)', § 1.4 expires unused Allowances and Packs with zero rollover, and § 3 disapplies the Customer Agreement's Return Policy.",
+    "Under AI Terms § 3.1 ('Agents'), 'Agents are AI Offerings that Users may direct to take certain actions on behalf of Customer (\"Agents\"). These actions are not Output.' Because § 4.1 covers solely 'Output' (and only for direct copyright claims, voided upon any modification or combination), autonomous Rovo Agent commits/actions receive $0 IP indemnification, while covered Output claims are capped under § 4.3 at the lesser of 12-month fees or US$1,000,000."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "atlassian-rovo-paygo-and-cap",
+        "mode": "contract",
+        "class_pin": "LVC-1049@1",
+        "scenario_title": "Default-on Rovo Agent webhook loop overage and 'actions are not Output' IP denial",
+        "premise": "Engineering org ($180K/yr Jira + Rovo Cloud) connects Rovo Agents and a Marketplace plugin to CI/CD triggers under default console settings; a weekend webhook loop spikes usage after a rate update, and a Rovo Agent commits copyrighted third-party code.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "atlassian-usage-terms-2026",
+          "atlassian-ai-terms-2026"
+        ],
+        "record_outcome": "Default-on Pay As You Go (§ 2.2(a)), mid-term burn-rate updates (§ 1.3(b)), and Agent 'not Output' carve-out (§ 3.1) verified verbatim in 2026 Atlassian terms.",
+        "steps": [
+          {
+            "id": "default-on-paygo-loop",
+            "actor": "Rovo Agent + CI/CD Plugin",
+            "clause_gate": "Usage Terms §§ 1.3(c), 2.2(a) & 3",
+            "move": "Enters a recursive automation retry loop after exhausting the monthly Allowance and prepaid Pack.",
+            "effect": "Default-on Pay As You Go meters uncapped arrears charges with Customer Agreement Return Policy relief barred.",
+            "source_refs": [
+              "atlassian-usage-terms-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 defaults Pay-As-You-Go overage billing OFF at provisioning, enforces hard spend ceilings, and pins consumption-unit burn rates during the active Subscription Term."
+            }
+          },
+          {
+            "id": "midterm-burn-rate-hike",
+            "actor": "Atlassian Metering",
+            "clause_gate": "Usage Terms §§ 1.3(b) & 1.4",
+            "move": "Updates Consumption Unit multipliers upward mid-term while expiring unburned prior-period units with zero rollover.",
+            "effect": "Accelerates effective dollar burn per Agent invocation without modifying the Order Form's unit price.",
+            "source_refs": [
+              "atlassian-usage-terms-2026"
+            ]
+          },
+          {
+            "id": "agent-not-output-denial",
+            "actor": "Atlassian IP Defense Intake",
+            "clause_gate": "AI Terms §§ 3.1, 4.1 & 4.3",
+            "move": "Denies defense on the Rovo Agent code commit ('These actions are not Output') and caps any raw text copyright claim at $180K (12m fees).",
+            "effect": "Customer absorbs 100% of Agent-action IP defense (and everything above $180K even on raw untouched Output).",
+            "source_refs": [
+              "atlassian-ai-terms-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Agentic overage containment and Rovo IP defense ceiling",
+          "before_label": "Expected Prepaid + AI Indemnity",
+          "after_label": "Default-On PayGo + AI Terms § 3.1",
+          "closed_label": "Under L1/L2 Hard-Stop & Agent Rider",
+          "rows": [
+            {
+              "label": "Protection against runaway agent bills and Agent IP claims",
+              "before_text": "Hard stop at prepaid Pack + Enterprise IP defense",
+              "after_text": "Default-on uncapped arrears; $0 Agent-action indemnity",
+              "closed_text": "Default-OFF overage + Enterprise Super-Cap IP defense",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 15,
+              "closed_weight": 90
+            },
+            {
+              "label": "Vendor mid-term burn-rate and sub-cap asymmetry",
+              "before_text": "Fixed term multipliers and symmetric Super Cap",
+              "after_text": "Mid-term § 1.3(b) rate updates + min(12m fees, $1M) cap",
+              "closed_text": "Pinned multipliers, rollover packs, and Super-Cap parity",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 85,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Compares Nov. 24, 2026 Atlassian Usage-Based Offering Terms §§ 1.3, 2.2(a), 3 and Aug. 17, 2026 AI Terms §§ 3.1, 4.1, 4.3.",
+          "source_refs": [
+            "atlassian-usage-terms-2026",
+            "atlassian-ai-terms-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-08-17"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-11-24"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live published Atlassian AI Terms and Usage-Based Offering Terms"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-08-17"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live public contract discovery"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in published November 2026 Atlassian terms"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-17"
+          },
+          "description": "Atlassian AI Terms took effect classifying Agent actions as 'not Output' (§ 3.1) and capping copyright Output Indemnity at min(12m fees, $1M) (§ 4.3).",
+          "source_refs": [
+            "atlassian-ai-terms-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-24"
+          },
+          "description": "Atlassian Usage-Based Offering Terms took effect enabling Pay As You Go Usage by default (§ 2.2(a)) with mid-term burn-rate updates (§ 1.3(b)) and Return Policy exclusion (§ 3).",
+          "source_refs": [
+            "atlassian-usage-terms-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-29",
+      "published_date": "2026-12-29",
+      "last_modified_date": "2026-12-29"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Jira, Confluence, Bitbucket, and Rovo Cloud customers deploying automated Rovo Agents and Marketplace workflows",
+      "moving_party": "Atlassian Pty Ltd enforcing default-on Pay-As-You-Go metering, mid-term rate updates, and AI Terms §§ 3.1/4.3 caps",
+      "protection_summary": "Prepaid Pack budget predictability, Customer Agreement Return Policy, and AI Terms § 4 Output Indemnification.",
+      "protection_basis": "Atlassian Customer Agreement and Atlassian AI Terms § 4.1.",
+      "holder_exposure": "Recursive Rovo Agent or third-party plugin loops spill directly into default-on uncapped Pay-As-You-Go arrears billing with zero Return Policy recourse, while autonomous Rovo Agent commits carry $0 IP indemnity ('These actions are not Output') and raw Output copyright defense caps out at min(12m fees, $1M).",
+      "mover_optionality": "Vendor ships uncapped arrears overage billing enabled out-of-the-box, retains unilateral mid-term burn-rate adjustment authority, and walls Agent mutations off from IP indemnity.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Pay As You Go defaults ON at provisioning (§ 2.2(a)) and Consumption Unit burn rates update unilaterally mid-term (§ 1.3(b)).",
+        "source_refs": [
+          "atlassian-usage-terms-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Triggers automatically once Users, Agents, or Third-Party Products exceed the monthly Allowance/Pack.",
+        "source_refs": [
+          "atlassian-usage-terms-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 2.2(a) explicitly defaults Pay As You Go ON, and AI Terms § 3.1 explicitly declares 'These actions are not Output.'",
+        "source_refs": [
+          "atlassian-usage-terms-2026",
+          "atlassian-ai-terms-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Published in Usage-Based Offering Terms (Nov. 24, 2026) and AI Terms (Aug. 17, 2026).",
+        "source_refs": [
+          "atlassian-usage-terms-2026",
+          "atlassian-ai-terms-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Section 3 excludes Packs and Pay As You Go Usage from the Customer Agreement Return Policy, and § 1.4 forfeits unused units.",
+        "source_refs": [
+          "atlassian-usage-terms-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Uncapped runaway agentic overage invoices and $0 IP defense on Rovo Agent actions (or sub-$1M cap on mid-market accounts).",
+        "source_refs": [
+          "atlassian-usage-terms-2026",
+          "atlassian-ai-terms-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Atlassian's Usage-Based Offering Terms turn uncapped Pay-As-You-Go overage billing ON by default for Rovo Agents and Marketplace automations at burn rates Atlassian can raise mid-term, while AI Terms § 3.1 excludes every Rovo Agent action from Output IP indemnification ('These actions are not Output')."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "atlassian-usage-terms-2026",
+      "locator": "Atlassian Usage-Based Offering Terms, Sections 1.3(b)-(c), 1.4 & 2.2(a) (Eff. Nov. 24, 2026)",
+      "text": "Atlassian may update the rate at which each Usage-Based Offering consumes Consumption Units. Such updates will apply from the effective date of the change onward. ... Customer is responsible for its use of Usage-Based Offerings, including use due to actions of Users, Agents, and Third-Party Products and due to configurations (for instance, a scheduled automation run). ... Any unused portion of an Allowance or Pack expires at the end of the relevant period and does not roll over. ... By default, usage above Customer’s Allowance and any applicable Pack (“ Pay As You Go Usage ”) is enabled.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Atlassian may update the rate at which each Usage-Based Offering consumes Consumption Units.",
+        "including use due to actions of Users, Agents, and Third-Party Products",
+        "By default, usage above Customer’s Allowance and any applicable Pack (“ Pay As You Go Usage ”) is enabled."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Usage-Based Offering Terms enabling uncapped Pay-As-You-Go agentic billing by default alongside unilateral mid-term burn-rate updates."
+    }
+  ],
+  "interpretation": {
+    "position": "Enabling uncapped Pay-As-You-Go arrears billing by default for autonomous Rovo Agents and third-party plugins while defining Agent actions out of Output IP indemnification ('These actions are not Output') shifts both runaway-loop billing risk and agent IP liability onto customers.",
+    "strongest_counterargument": "Org admins can toggle Pay As You Go off in the console under § 2.2(a), and distinguishing autonomous system mutations ('actions') from generated text ('Output') avoids turning a copyright indemnity into errors-and-omissions coverage.",
+    "response": "Reversing procurement safety by shipping uncapped arrears billing ON by default (with Return Policy rights stripped and burn rates modifiable mid-term) invites weekend automation bill shock, while capping even raw copyright Output defense at 12-month product fees leaves a $150K/yr customer capped below federal defense costs.",
+    "outcome": "untested",
+    "source_refs": [
+      "atlassian-usage-terms-2026",
+      "atlassian-ai-terms-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-29",
+    "jurisdiction_and_vintage": "Published Atlassian Usage-Based Offering Terms (Eff. Nov. 24, 2026) and AI Terms (Eff. Aug. 17, 2026, California / Ireland law).",
+    "reviewed_sources": [
+      {
+        "id": "atlassian-usage-terms-2026",
+        "kind": "agreement",
+        "title": "Atlassian Usage-Based Offering Terms (Effective November 24, 2026)",
+        "publisher": "Atlassian Pty Ltd",
+        "citation": "Atlassian Usage-Based Offering Terms (Nov. 24, 2026)",
+        "pin_cite": "Intro, §§ 1.3(b)-(c), 1.4, 2.2(a) & 3",
+        "url": "https://www.atlassian.com/legal/usage-based-offering-terms",
+        "retrieved_date": "2026-12-29",
+        "version": "Effective Nov. 24, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "atlassian-ai-terms-2026",
+        "kind": "agreement",
+        "title": "Atlassian AI Terms (Effective August 17, 2026)",
+        "publisher": "Atlassian Pty Ltd",
+        "citation": "Atlassian AI Terms (Aug. 17, 2026)",
+        "pin_cite": "§§ 3.1 ('These actions are not Output'), 4.1(i)-(vii) & 4.3 (min(12m fees, US$1M) Cap)",
+        "url": "https://www.atlassian.com/legal/ai-terms",
+        "retrieved_date": "2026-12-29",
+        "version": "Effective Aug. 17, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "atlassian-customer-agreement-2026",
+        "kind": "agreement",
+        "title": "Atlassian Customer Agreement",
+        "publisher": "Atlassian Pty Ltd",
+        "citation": "Atlassian Customer Agreement (Live Dec. 2026)",
+        "pin_cite": "§ 20.4 (Governing Law & Venue)",
+        "url": "https://www.atlassian.com/legal/atlassian-customer-agreement",
+        "retrieved_date": "2026-12-29",
+        "version": "Live Dec. 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates out-of-the-box workspace defaults prior to an org admin manually disabling Pay As You Go Usage in the console."
+    ],
+    "documents_not_reviewed": [
+      "Custom Enterprise Order Form addenda modifying § 4.3 indemnity caps."
+    ],
+    "non_claims": [
+      "Administrators can manually toggle off Pay As You Go Usage or configure spend alerts in the admin console once aware of the default."
+    ]
+  },
+  "detection_prompt": "Check usage-based AI terms for default-on Pay-As-You-Go overage toggles, unilateral mid-term consumption-unit burn-rate updates, Return Policy waivers, 'Agent actions are not Output' indemnity carve-outs, and sub-$1M/12-month fee indemnity caps.",
+  "related_advisories": [
+    "LVE-2026-0139",
+    "LVE-2026-0142",
+    "LVE-2026-0143",
+    "LVE-2026-0148"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}
