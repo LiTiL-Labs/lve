@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0212",
+  "revision": 1,
+  "pin": "LVE-2026-0212@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0212",
+  "json_url": "https://lve.litil.ai/LVE-2026-0212.json",
+  "legacy_aliases": [],
+  "title": "The Madrigal / Evonik & Netlist / Samsung Supply Asymmetry: Uncapped Buyer Take-or-Pay vs. 18-Month Credit-Only Remedy & 12-Month Liability Cap",
+  "historical_tag": "(Madrigal / Evonik, 2025; Netlist / Samsung Semiconductor, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1060@1",
+    "LVC-1049@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "New York / California",
+  "affected_instrument": "Madrigal Pharmaceuticals, Inc. / Evonik Corporation Resmetirom Commercial Supply Agreement §§ 3.5, 3.11.3 & 10.2 (FY2024 Form 10-K EX-10.36, Feb. 26, 2025) & Netlist, Inc. / Samsung Semiconductor, Inc. $1.5B Supply Agreement §§ 2, 5 & 6 (Q3 2026 Form 10-Q EX-10.5, Nov. 10, 2026)",
+  "proposition": "Commercial pharmaceutical CDMO and semiconductor supply agreements enforce strict dollar-for-dollar buyer payment and annual take-or-pay shortfall obligations while insulating the manufacturer behind a dual shield: making repair, delayed replacement (given up to 15 to 18 months in Madrigal / Evonik Section 3.11.3 before reverting to a simple batch-price credit), or a credit memo at Supplier's sole option the buyer's 'sole and exclusive remedy' for batch failure, barring cover/substitute-procurement damages, and capping Supplier's aggregate liability at a purchase-order multiple or prior 12 months' fees for the specific defective product (while Netlist / Samsung Section 6 explicitly carves out 'Purchaser's payment obligations' from the 12-month cap).",
+  "mechanics": [
+    "In Madrigal Pharmaceuticals' Resmetirom (Rezdiffra) Commercial Supply Agreement with Evonik (filed February 26, 2025 as Form 10-K Exhibit 10.36), Section 3.5 binds Madrigal to an annual 'Minimum Take or Pay Obligation' requiring full cash payment within 60 days of year-end for any unpurchased volume shortfall.",
+    "Conversely, if Evonik delivers contaminated or nonconforming API batches and reprocessing is infeasible, Section 3.11.3 restricts Madrigal's 'sole and exclusive remedy' to batch replacement or, if Evonik cannot replace the batch within 18 months (Route 5) or 15 months (Route 6), a mere credit or refund of the invoiced batch price, while Section 10.2 caps Evonik's total liability across all claims (expressly including indemnification and Product Recall) at a redacted multiple of the Purchase Order / annual / term dollar cap.",
+    "In Netlist's five-year, $300M/year ($1.5B) DRAM and NAND Supply Agreement with Samsung Semiconductor (effective July 31, 2026; filed November 10, 2026 as Form 10-Q Exhibit 10.5), Section 5 gives Samsung 'at Supplier's sole option' repair, replacement, or a credit memo as Netlist's 'sole and exclusive remedy,' and Section 6 disclaims UCC § 2-712 'COST OF PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES' while capping aggregate liability at 'THE TOTAL AMOUNTS PAID OR PAYABLE BY NETLIST TO SUPPLIER FOR PRODUCTS AT ISSUE IN THE CLAIM DURING THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM' yet exempting '(B) PURCHASER'S PAYMENT OBLIGATIONS' from that cap."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "supply-take-or-pay-vs-credit-memo-cap",
+        "mode": "contract",
+        "class_pin": "LVC-1060@1",
+        "scenario_title": "Launch-year batch failure and tight-market shortfall yield $0 cover recovery under credit-only sole remedy and SKU-narrowed 12-month cap",
+        "premise": "Purchaser commits to a $30M/yr API or memory supply program; in Month 3 of launch (after $2M paid to date on the SKU), Supplier delivers a failed $5M batch and cannot replace it for 15 months, forcing Purchaser to pay $14M ($9M spot cover premium) to avoid a commercial stockout.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "mdgl-evonik-2025",
+          "nlst-samsung-2026"
+        ],
+        "record_outcome": "Active market drafting baseline in Madrigal / Evonik EX-10.36 (Feb. 26, 2025) and Netlist / Samsung EX-10.5 (Nov. 10, 2026); unlitigated as of Dec. 2026.",
+        "steps": [
+          {
+            "id": "lock-buyer-into-uncapped-payment-or-take-or-pay",
+            "actor": "Purchaser & Supplier",
+            "clause_gate": "Madrigal § 3.5 / Netlist § 6(B) Carve-Out",
+            "move": "Binds Purchaser to annual take-or-pay cash true-ups within 60 days of year-end and carves Purchaser's payment obligations out of the aggregate liability cap.",
+            "effect": "Exposes Purchaser to 100% dollar-for-dollar shortfall and invoice enforcement.",
+            "source_refs": [
+              "mdgl-evonik-2025",
+              "nlst-samsung-2026"
+            ]
+          },
+          {
+            "id": "elect-credit-memo-or-18-month-delay-on-batch-failure",
+            "actor": "Supplier (CDMO / Fab)",
+            "clause_gate": "Madrigal § 3.11.3 / Netlist § 5 Sole Remedy",
+            "move": "Delivers nonconforming $5M launch batch and either invokes 15-to-18-month replacement window or unilaterally issues a credit memo for the $5M batch price.",
+            "effect": "Forces Purchaser to spend $14M on urgent third-party spot cover (+$9M cover premium) while tying up $5M as an in-house credit.",
+            "source_refs": [
+              "mdgl-evonik-2025",
+              "nlst-samsung-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 closes royalty and Bayh-Dole waiver gaps without reforming commercial supply sole-remedy and cover-damage caps."
+              },
+              "how_stopped": "L2 abates take-or-pay minimums dollar-for-dollar upon any nonconforming or late batch, terminates exclusive-remedy protection if replacement exceeds 90 days, and unlocks third-party cover costs up to a fixed multi-million-dollar floor outside trailing-SKU spend."
+            }
+          },
+          {
+            "id": "extinguish-cover-and-recall-claims-under-cap",
+            "actor": "Supplier (CDMO / Fab)",
+            "clause_gate": "Madrigal § 10.2 / Netlist § 6 Cover Bar & 12-Mo Cap",
+            "move": "Invokes Section 6's categorical bar on 'cost of procurement of substitute goods' and the trailing 12-month SKU-paid cap ($2M paid prior to Month-3 claim).",
+            "effect": "Wipes out 100% of Purchaser's $9M spot-cover premium and caps any non-credit damages/recall recovery at $2M.",
+            "source_refs": [
+              "mdgl-evonik-2025",
+              "nlst-samsung-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Recovery of $9.0M emergency cover premium + $5.0M failed batch",
+          "before_label": "UCC §§ 2-712 / 2-714 Default",
+          "after_label": "Under EX-10.36 / EX-10.5",
+          "closed_label": "With LVC-1060@1 L2 Rider",
+          "rows": [
+            {
+              "label": "Purchaser recovery on $5M failed batch + $9M cover cost",
+              "before_text": "$5.0M cash refund + $9.0M cover damages ($14.0M)",
+              "after_text": "$5.0M credit memo after 15-18 mos; $0 cover cost",
+              "closed_text": "$5.0M cash refund >90d + cover premium + ToP abatement",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 85
+            },
+            {
+              "label": "Asymmetry between Buyer and Supplier liability ceilings",
+              "before_text": "Symmetrical UCC expectancy and cover remedies",
+              "after_text": "Buyer 100% uncapped; Supplier capped at 12-mo SKU spend",
+              "closed_text": "Symmetrical floor cap + cover/recall carve-out",
+              "polarity": "mover-gain",
+              "before_weight": 50,
+              "after_weight": 95,
+              "closed_weight": 50
+            }
+          ],
+          "footnote": "Modeled on Madrigal / Evonik §§ 3.5, 3.11.3 & 10.2 (Feb. 26, 2025) and Netlist / Samsung §§ 5 & 6 (Nov. 10, 2026).",
+          "source_refs": [
+            "mdgl-evonik-2025",
+            "nlst-samsung-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-07-31"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-07-31"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Active commercial supply baseline filed in 2025 and 2026 SEC reports"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-02-26"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated SEC EDGAR supply contract record"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in CDMO and semiconductor supply templates"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-02-26"
+          },
+          "description": "Madrigal filed its Evonik Resmetirom Commercial Supply Agreement (EX-10.36) pairing Section 3.5 annual take-or-pay payments with Section 3.11.3's 15-to-18-month replacement-or-credit sole remedy and Section 10.2 recall-inclusive liability cap.",
+          "source_refs": [
+            "mdgl-evonik-2025"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-07-31"
+          },
+          "description": "Netlist and Samsung Semiconductor entered their 5-year, $1.5B DRAM/NAND Supply Agreement (filed Nov. 10, 2026 as EX-10.5) pairing Supplier-option credit memos and cover-damage waivers with an asymmetric 12-month product-specific liability cap.",
+          "source_refs": [
+            "nlst-samsung-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Drug sponsor or hardware OEM purchaser (Madrigal / Netlist) locked into take-or-pay or uncapped payment obligations while dependent on single-source API or memory supply",
+      "moving_party": "CDMO or semiconductor manufacturer (Evonik / Samsung Semiconductor) issuing an invoice credit memo after a batch failure, recall, or allocation squeeze",
+      "protection_summary": "Multi-year commercial manufacturing commitment backed by cGMP / specification warranties and annual capacity allocations up to $300M/year.",
+      "protection_basis": "Madrigal / Evonik Supply Agmt §§ 3.5, 3.11.3 & 10.2 (Feb. 26, 2025); Netlist / Samsung Supply Agmt §§ 2, 5 & 6 (Nov. 10, 2026).",
+      "holder_exposure": "Batch-wide cGMP failure, 15-to-18-month drug stockout, product recall, or memory allocation default leaves the buyer absorbing 100% of lost commercial sales and spot-market cover premiums while recovering at most an account credit for the defective batch or 12 months' historical spend on that SKU.",
+      "mover_optionality": "Supplier enforces 100% of buyer's take-or-pay and uncapped invoice obligations in weak markets, yet walks away from failed batches or tight-market supply breaches by issuing a par credit memo.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Netlist § 5 vests repair, replacement, or credit-memo selection 'at Supplier's sole option'; Madrigal § 3.11.3 grants 15 to 18 months before refund/credit.",
+        "source_refs": [
+          "mdgl-evonik-2025",
+          "nlst-samsung-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered upon delivery of nonconforming batches, product recalls, or supply/warranty breaches under an active supply agreement.",
+        "source_refs": [
+          "mdgl-evonik-2025",
+          "nlst-samsung-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express 'sole and exclusive remedy' credit clauses paired with cover-cost disclaimers and asymmetric 12-month / per-order liability caps.",
+        "source_refs": [
+          "mdgl-evonik-2025",
+          "nlst-samsung-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Governed by short batch-inspection objection windows (10 days on Unmicronized Product Quality Documents in Madrigal § 3.10.2).",
+        "source_refs": [
+          "mdgl-evonik-2025",
+          "nlst-samsung-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Contractual bar on cover damages ('cost of procurement of substitute goods') and exclusive-remedy limitation foreclose expectancy recovery unless the exclusive remedy 'fails of its essential purpose' under UCC § 2-719(2).",
+        "source_refs": [
+          "mdgl-evonik-2025",
+          "nlst-samsung-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Eliminates UCC § 2-712 cover damages, recall recovery above the cap, and commercial stockout protection while preserving 100% buyer payment liability.",
+        "source_refs": [
+          "mdgl-evonik-2025",
+          "nlst-samsung-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "While Madrigal owes 60-day cash true-ups on annual take-or-pay minimums and Netlist's payment liability is expressly carved out of the liability cap, Evonik gets 15 to 18 months to replace a failed API batch before issuing a mere invoice credit and Samsung can extinguish any warranty breach at its sole option with a credit memo while barring substitute-goods cover costs."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "mdgl-evonik-2025",
+      "locator": "Madrigal / Evonik Commercial Supply Agreement § 3.11.3 (15-to-18-Month Replacement Window or Invoice Credit as Sole Remedy)",
+      "text": "if reprocessing is not feasible, Supplier shall, upon mutual agreement and as Purchaser's sole and exclusive remedy, either promptly (i) replace such nonconforming Product Batch in a timely manner at no additional cost, or (ii) if Supplier is not able to timely replace such nonconforming Product Batch within eighteen (18) months for Route 5 Product Batch and within (15) months for Route 6 Product Batch from date the Parties determine that reprocessing isn't feasible credit Purchaser's account for or refund the price invoiced for such nonconforming Product Batch",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "as Purchaser's sole and exclusive remedy",
+        "within eighteen (18) months for Route 5 Product Batch and within (15) months for Route 6 Product Batch",
+        "credit Purchaser's account for or refund the price invoiced"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 3.11.3 giving the CDMO 15 to 18 months to replace a failed commercial API batch before reverting to an invoice-price credit as sole remedy."
+    },
+    {
+      "source_ref": "nlst-samsung-2026",
+      "locator": "Netlist / Samsung Semiconductor Supply Agreement § 6 (Asymmetric 12-Month Product-Specific Cap Carving Out Buyer Payments, p. 2)",
+      "text": "EXCEPT FOR (A) EITHER PARTY'S BREACH OF SECTION 9 (CONFIDENTIALITY), AND (B) PURCHASER'S PAYMENT OBLIGATIONS UNDER THIS SUPPLY AGREEMENT, EACH PARTY'S TOTAL AGGREGATE LIABILITY HOWSOEVER ARISING OUT OF OR RELATING TO THIS SUPPLY AGREEMENT AND/OR THE PRODUCT(S), WHETHER IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY, OR OTHERWISE, SHALL NOT EXCEED THE TOTAL AMOUNTS PAID OR PAYABLE BY NETLIST TO SUPPLIER FOR PRODUCTS AT ISSUE IN THE CLAIM DURING THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "AND (B) PURCHASER'S PAYMENT OBLIGATIONS UNDER THIS SUPPLY AGREEMENT",
+        "SHALL NOT EXCEED THE TOTAL AMOUNTS PAID OR PAYABLE BY NETLIST TO SUPPLIER FOR PRODUCTS AT ISSUE IN THE CLAIM DURING THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING THE CLAIM."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 6 leaving Purchaser's payment obligations uncapped while restricting Supplier's liability to 12 months' spend on the specific SKU at issue."
+    }
+  ],
+  "interpretation": {
+    "position": "A multi-year supply contract whose remedy architecture pairs uncapped buyer take-or-pay or payment obligations with a supplier-option credit memo, an 18-month replacement grace period, an explicit waiver of UCC § 2-712 substitute-procurement cover costs, and a SKU-narrowed trailing-12-month liability cap converts a bilateral capacity commitment into a one-way buyer obligation.",
+    "strongest_counterargument": "Contract manufacturers and fabs earn thin unit processing margins compared to downstream branded drug or server-memory markups and would face uninsurable enterprise risk without batch-credit sole remedies and 12-month fee caps.",
+    "response": "Capping lost downstream drug profits is defensible, whereas disclaiming direct third-party cover costs after a >90-day replacement failure, sweeping FDA product-recall expenses under a PO cap, and giving a ramp-year SKU a near-$0 trailing-12-month cap strips even basic supply performance incentives.",
+    "outcome": "untested",
+    "source_refs": [
+      "mdgl-evonik-2025",
+      "nlst-samsung-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "2025 to 2026 SEC EDGAR Form 10-K and Form 10-Q pharmaceutical CDMO and semiconductor supply agreements.",
+    "reviewed_sources": [
+      {
+        "id": "mdgl-evonik-2025",
+        "kind": "agreement",
+        "title": "Madrigal Pharmaceuticals, Inc. FY2024 Form 10-K Exhibit 10.36 (Resmetirom Commercial Supply Agreement with Evonik Corporation)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001157601, Acc. No. 0001628280-25-007980, EX-10.36",
+        "pin_cite": "§§ 3.5 (Minimum Take or Pay Obligation, p. 3), 3.11.3 (15-to-18-Month Replacement or Credit Sole Remedy) & 10.2 (Recall-Inclusive Cap)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1157601/000162828025007980/exhibit1036-evonikresmetir.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Feb. 26, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "nlst-samsung-2026",
+        "kind": "agreement",
+        "title": "Netlist, Inc. Q3 2026 Form 10-Q Exhibit 10.5 ($1.5B DRAM/NAND Supply Agreement with Samsung Semiconductor, Inc.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001282631, Acc. No. 0001104659-26-125311, EX-10.5",
+        "pin_cite": "§§ 2 ($300M/yr, $1.5B Cap), 5 (Supplier-Option Credit Memo Sole Remedy) & 6 (Cover-Cost Bar & 12-Month Cap Carving Out Buyer Payments)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1282631/000110465926125311/nlst-ex10d5.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Effective July 31, 2026 (filed Nov. 10, 2026)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the interaction between buyer take-or-pay/payment covenants and supplier sole-remedy credit and limitation-of-liability clauses."
+    ],
+    "documents_not_reviewed": [
+      "Redacted dollar sub-limits in Madrigal / Evonik Section 10.2 and redacted Section 3/4 pricing terms in Netlist / Samsung EX-10.5."
+    ],
+    "non_claims": [
+      "Under New York and California UCC § 2-719(2)-(3), willful repudiation or failure of an exclusive repair/replace remedy's essential purpose can be litigated, though commercial consequential/cover disclaimers are routinely enforced between sophisticated parties."
+    ]
+  },
+  "detection_prompt": "Cross-check Supply Agreement Take-or-Pay / Minimum Purchase sections against Warranty and Limitation of Liability clauses for four traps: (1) Supplier-option credit memo as 'sole and exclusive remedy,' (2) >90-day replacement windows without automatic take-or-pay abatement, (3) waivers of 'cost of procurement of substitute goods' (UCC § 2-712 cover), and (4) trailing-12-month caps narrowed to 'products at issue' (which equals ~$0 during Year-1 launch) while carving out Buyer's payment obligations.",
+  "related_advisories": [
+    "LVE-2026-0142",
+    "LVE-2026-0146",
+    "LVE-2026-0215",
+    "LVE-2026-0218"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

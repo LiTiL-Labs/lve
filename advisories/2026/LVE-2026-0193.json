@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0193",
+  "revision": 1,
+  "pin": "LVE-2026-0193@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0193",
+  "json_url": "https://lve.litil.ai/LVE-2026-0193.json",
+  "legacy_aliases": [],
+  "title": "The Tejon Ranch JV 10-Day Capital-Call Default Loan, UCC-8 Equity Seizure, 150% Dilution Multiplier & 50% Hard-Capital Confiscation",
+  "historical_tag": "(Tejon Ranch Co. / TRC-DP 1, LLC, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1057@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "First Amended and Restated Limited Liability Company Agreement of TRC-DP 1, LLC §§ 3.02, 3.03(a)-(d), 7.01(b), 7.03 & 8.01 (Tejon Ranch Co. Q1 2026 Form 10-Q EX-10.63, filed May 11, 2026)",
+  "proposition": "In Tejon Ranch's May 2026 industrial real-estate joint venture (TRC-DP 1, LLC), missing a 10-Business-Day capital call lets the Contributing Member stack four cumulative remedies: (1) advance a 120-day Wells Fargo Prime + 5.00% Default Loan sweeping 100% of distributions while acting as irrevocable attorney-in-fact to mint and seize UCC Article 8 certificated securities of the Non-Contributing Member's entire LLC Interest, (2) convert unpaid principal plus compounded Prime + 5% interest into a 150% Percentage-Interest dilution multiplier while simultaneously subtracting an 'Adjustment Amount' equal to 50% of the shortfall directly out of the Non-Contributing Member's previously funded hard-dollar Capital Account, and (3) declare a zero-cure Capital Default stripping Article VIII Buy/Sell parity and forcing a compulsory buyout at 90% of appraised liquidation value.",
+  "mechanics": [
+    "Under Section 3.02 of the TRC-DP 1, LLC First Amended and Restated LLCA (Form 10-Q EX-10.63, filed May 11, 2026), either Member may issue a Capital Call Notice for construction-loan borrower equity, operational deficiencies, or cost overruns due in as little as 10 Business Days; notably, prior to the '50/50 True-Up Date,' developer partner DP must fund 100% of non-loan Shortfalls while Tejon is expressly deemed a 'Contributing Member' under Section 3.03 even though Tejon is required to contribute $0.",
+    "Under Section 3.03(a), the Contributing Member may advance a 120-day Default Loan at Wells Fargo Prime + 5.00% (compounded annually), sweep 100% of the Non-Contributing Member's distributions, and act as irrevocable attorney-in-fact to issue UCC Article 8 (§ 8-102(a)(15)) certificated securities evidencing the Non-Contributing Member's entire LLC Interest and take physical possession/control for foreclosure, or at day 120 roll both unpaid principal and accrued Prime + 5% interest into Section 3.03(b)'s punitive dilution cramdown.",
+    "Section 3.03(b) inflicts a double balance-sheet hit: it shifts Percentage Interests by 150 x (Delinquent Contribution / Total Member Capital Contributions) AND subtracts an 'Adjustment Amount' equal to 50% of the Delinquent Contribution straight out of the Non-Contributing Member's previously funded Unreturned Contribution Account and Capital Account into the Contributing Member's accounts (worked out explicitly on pp. 28-29, where a $200,000 shortfall strips $100,000 of prior hard capital on top of a 2.88-percentage-point equity transfer), while Sections 3.03(c), 7.01(b), 7.03, and 8.01 allow declaring a zero-cure Capital Default that bars the Defaulting Member from initiating a Buy/Sell and forces a buyout at 90% of appraised liquidation value after Non-Defaulting-Member-set contingent reserves."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "tejon-jv-150-dilution-capital-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1057@1",
+        "scenario_title": "10-Business-Day overrun call triggers Prime+5% UCC-8 loan roll-up into 150% dilution & 50% prior-capital strip",
+        "premise": "Construction cost overruns trigger a Section 3.02 Shortfall notice during a tight credit window when the developer Member cannot wire cash within 10 Business Days.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "tejon-jv-2026"
+        ],
+        "record_outcome": "Active contractual mechanics in TRC-DP 1, LLC First A&R LLCA (Tejon Ranch Co. Form 10-Q EX-10.63, filed May 11, 2026).",
+        "steps": [
+          {
+            "id": "ten-day-shortfall-call",
+            "actor": "Contributing Member",
+            "clause_gate": "LLCA § 3.02 & § 7.01(b) Zero-Cure Capital Default",
+            "move": "Serves a 10-Business-Day Capital Call Notice for a construction overrun (where pre-True-Up Tejon is deemed Contributing Member with $0 contribution).",
+            "effect": "Non-funding on Business Day 11 triggers immediate delinquency with zero contractual cure period.",
+            "source_refs": [
+              "tejon-jv-2026"
+            ]
+          },
+          {
+            "id": "default-loan-ucc8-seizure",
+            "actor": "Contributing Member (as Attorney-in-Fact)",
+            "clause_gate": "LLCA § 3.03(a) & 6 Del. C. § 8-102(a)(15)",
+            "move": "Advances a 120-day Prime + 5.00% Default Loan, sweeps 100% of distributions, and mints/seizes possession of UCC Article 8 certificates over the Non-Contributing Member's entire Interest.",
+            "effect": "Perfected possessory security interest locks down the partner's equity while interest compounds toward day-120 maturity.",
+            "source_refs": [
+              "tejon-jv-2026"
+            ]
+          },
+          {
+            "id": "double-cramdown-or-90pct-buyout",
+            "actor": "Contributing Member",
+            "clause_gate": "LLCA § 3.03(b)-(c), § 7.03 & § 8.01",
+            "move": "Converts unpaid Default Loan principal + accrued interest into 150% Percentage-Interest dilution PLUS a 50% prior Unreturned Capital confiscation (or triggers a 90%-of-appraisal forced buyout).",
+            "effect": "Non-Contributing Member loses prior hard-dollar waterfall priority, equity share, and Article VIII Buy/Sell rights.",
+            "source_refs": [
+              "tejon-jv-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 extends the funding/cure clock to 45 total days, but still leaves the 150% equity multiplier and 50% confiscation of previously funded Unreturned Capital Accounts intact if liquidity remains frozen on day 46."
+              },
+              "how_stopped": "L2 pairs the 45-day funding/cure window with an absolute prohibition on reducing a Non-Contributing Member's previously funded Unreturned Contribution Account and caps shortfall dilution at <=1.25x unfunded cost."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "JV partner capital-account priority & equity retention on $200K missed call ($10M JV baseline)",
+          "before_label": "Pro-Rata 1x Cost Dilution Baseline",
+          "after_label": "Under TRC-DP 1 § 3.03(a)-(b) & Art. VII",
+          "closed_label": "Under L2 Prior-Capital Shield Rider",
+          "rows": [
+            {
+              "label": "Non-funding partner prior $5.0M Unreturned Capital",
+              "before_text": "$5.00M preserved intact (48.08% pro-rata share)",
+              "after_text": "Cut to $4.90M (-$100K strip) + 47.12% (or 90% buyout)",
+              "closed_text": "$5.00M prior capital 100% shielded + 45-day cure",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 25,
+              "closed_weight": 80
+            },
+            {
+              "label": "Contributing partner stacked extraction remedies",
+              "before_text": "Senior Default Loan or 1:1 equity adjustment",
+              "after_text": "UCC-8 seizure + 150% dilution + 50% capital confiscation",
+              "closed_text": "45-day cure + Default Loan + <=1.25x cost dilution only",
+              "polarity": "mover-gain",
+              "before_weight": 30,
+              "after_weight": 95,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "Numeric baseline directly reflects the worked example in TRC-DP 1, LLC First A&R LLCA § 3.03(b), pp. 28-29 (May 11, 2026).",
+          "source_refs": [
+            "tejon-jv-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-04-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-04-21"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "No capital-call default notice disclosed as of Q1 2026 Form 10-Q"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-05-11"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live industrial real-estate JV operating agreement"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated contractual dilution and UCC-8 pledge remedies"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active governing agreement of TRC-DP 1, LLC in 2026 SEC filings"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-21"
+          },
+          "description": "Tejon Ranch and Dedeaux Properties (DP) executed the First Amended and Restated Limited Liability Company Agreement of TRC-DP 1, LLC in connection with construction-loan closing.",
+          "source_refs": [
+            "tejon-jv-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-05-11"
+          },
+          "description": "Tejon Ranch Co. publicly filed the executed TRC-DP 1, LLC Operating Agreement as Exhibit 10.63 to its Q1 2026 Form 10-Q.",
+          "source_refs": [
+            "tejon-jv-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Operating/developer JV Member (DP, bearing 100% pre-True-Up shortfall funding) or any temporarily illiquid 50% Member facing a 10-Business-Day cash call",
+      "moving_party": "Liquid Contributing Member (or Tejon, deemed a Contributing Member pre-True-Up with $0 required contribution)",
+      "protection_summary": "50/50 joint-venture equity ownership, preserved prior hard-dollar Unreturned Contribution Account priority, and mutual Executive Committee / Article VIII Buy-Sell parity.",
+      "protection_basis": "TRC-DP 1, LLC First A&R LLCA §§ 2.02, 3.01, 5.01 & 8.01.",
+      "holder_exposure": "A 10-Business-Day liquidity squeeze on a construction-overrun call exposes the non-funding partner to immediate UCC Article 8 certificated-security seizure via power of attorney, 120-day Prime + 5% compounding roll-up into a 150% equity dilution multiplier that also confiscates $0.50 of previously invested hard capital per $1.00 missed, and a zero-cure forced buyout at 90% of appraisal net of unilateral contingent reserves.",
+      "mover_optionality": "Contributing Member can choose 'one or more' stacked remedies (§ 3.03(d)): earn Prime + 5% secured by self-minted UCC-8 certificates, roll unpaid interest into a 150% equity + 50% prior-capital confiscation, or buy out the partner at a 10% appraisal discount.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Either Member can fire a 10-Business-Day Section 3.02 Capital Call Notice, and the Contributing Member unilaterally selects stacked remedies under Section 3.03(d) and self-executes UCC-8 certificates as attorney-in-fact.",
+        "source_refs": [
+          "tejon-jv-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered immediately on Business Day 11 if a Member misses a Section 3.02 Shortfall contribution (with zero cure period under Section 7.01(b)).",
+        "source_refs": [
+          "tejon-jv-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Sections 3.03(a)-(c) and 7.01(b)/7.03 expressly spell out the Prime+5% UCC-8 seizure, 150% dilution formula, 50% Adjustment Amount subtraction, and zero-cure 90% buyout.",
+        "source_refs": [
+          "tejon-jv-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Minimum 10 Business Days' written Capital Call Notice under Section 3.02; zero cure window upon missed funding under Section 7.01(b).",
+        "source_refs": [
+          "tejon-jv-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once Section 3.03(b) dilution/capital confiscation or Article VII forced buyout closes, equity and prior capital-account transfers are permanent.",
+        "source_refs": [
+          "tejon-jv-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Confiscation of previously contributed Unreturned Contribution Account priority ($0.50 per $1.00 shortfall), 150% equity dilution, and loss of Buy/Sell parity.",
+        "source_refs": [
+          "tejon-jv-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Miss a 10-Business-Day overrun call in Tejon Ranch's industrial JV and your partner can use an irrevocable power of attorney to mint and seize UCC Article 8 stock certificates over your entire LLC interest, compound a Prime + 5% Default Loan for 120 days, and then convert principal plus accrued interest at a 150% equity dilution multiplier while confiscating 50 cents of your previously funded hard-dollar Capital Account for every dollar missed, or force-buy you out with zero cure period at 90% of appraisal."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "tejon-jv-2026",
+      "locator": "TRC-DP 1, LLC First A&R Operating Agreement (EX-10.63), § 3.03(b) Dilution & 50% Adjustment Amount",
+      "text": "Upon the contribution of the Delinquent Contribution and/or the outstanding balance of a Default Loan by the Contributing Member ... (A) the balance standing in each Member’s Unreturned Contribution Account and Capital Account shall be decreased in the case of the Non-Contributing Member and increased in the case of the Contributing Member by an amount equal to the Adjustment Amount, and (B) each Member’s Percentage Interest shall be decreased in the case of the Non-Contributing Member ... by the Dilution Percentage. The “Adjustment Amount” shall equal fifty percent (50%) of each Delinquent Contribution...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Unreturned Contribution Account and Capital Account shall be decreased in the case of the Non-Contributing Member",
+        "each Member’s Percentage Interest shall be decreased in the case of the Non-Contributing Member",
+        "The “Adjustment Amount” shall equal fifty percent (50%) of each Delinquent Contribution"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 3.03(b) pairing the 150% Percentage-Interest dilution cramdown with direct confiscation of prior hard-dollar Unreturned Contribution Account balances equal to 50% of the missed call."
+    }
+  ],
+  "interpretation": {
+    "position": "Stacking a 10-Business-Day capital-call fuse with self-executed UCC Article 8 certificated-security seizure, 120-day Prime + 5% interest roll-ups into a 150% dilution formula, 50% confiscation of prior hard-dollar Unreturned Capital, and a zero-cure 90%-of-appraisal buyout enables a liquid land partner to engineer construction-phase squeeze-outs under DLLCA § 18-306 / § 18-502(c) penalty enforcement.",
+    "strongest_counterargument": "Construction-loan defaults destroy both JV members if cost overruns go unfunded, and Delaware LLC Act §§ 18-306 and 18-502(c) expressly validate punitive forfeiture, dilution, and forced-sale remedies to compel timely partner funding.",
+    "response": "Ensuring construction liquidity justifies a high-yield senior Default Loan and cost-or-NAV equity issuance, not confiscating previously contributed Unreturned Capital priority while simultaneously diluting Percentage Interests at 150% on 10 Business Days' notice with zero cure.",
+    "outcome": "untested",
+    "source_refs": [
+      "tejon-jv-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware commercial real-estate joint-venture LLC Agreement and Delaware UCC Article 8 (§ 8-102(a)(15)) opt-in (May 2026 SEC Form 10-Q).",
+    "reviewed_sources": [
+      {
+        "id": "tejon-jv-2026",
+        "kind": "agreement",
+        "title": "Tejon Ranch Co. Q1 2026 Form 10-Q Exhibit 10.63 (First Amended and Restated Limited Liability Company Agreement of TRC-DP 1, LLC)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000096869, Acc. No. 0001628280-26-033234, EX-10.63",
+        "pin_cite": "§§ 3.02 (10-Business-Day Call), 3.03(a)-(d) (Default Loan, UCC-8 Seizure, 150% Dilution & 50% Adjustment Amount), 7.01(b), 7.03 & 8.01",
+        "url": "https://www.sec.gov/Archives/edgar/data/96869/000162828026033234/executedfirstamendedandr.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed May 11, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Analyzes the operative April/May 2026 restated JV Operating Agreement filed on Tejon Ranch Co.'s Q1 2026 Form 10-Q."
+    ],
+    "documents_not_reviewed": [
+      "Exhibit A Borrower Equity Capital Commitment dollar schedules and confidential Construction Loan Agreement covenants."
+    ],
+    "non_claims": [
+      "Under Section 3.02, non-budgeted expenses require Executive Committee approval unless necessary to satisfy construction-loan borrower equity, emergency protection, taxes/insurance, or non-discretionary obligations."
+    ]
+  },
+  "detection_prompt": "In real-estate and infrastructure JV LLC agreements, check §§ 3.02-3.03 and Article VII for (1) <=10-Business-Day funding clocks with zero cure period under the Default article, (2) Default Loan interest rolling into a >=150% dilution numerator, (3) negative 'Adjustment Amount' transfers confiscating previously funded Unreturned Capital Accounts, and (4) attorney-in-fact powers to opt into UCC Article 8 certificated securities for summary pledge foreclosure.",
+  "related_advisories": [
+    "LVE-2026-0194",
+    "LVE-2026-0198",
+    "LVE-2026-0080"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

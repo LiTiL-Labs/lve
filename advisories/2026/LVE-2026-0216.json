@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0216",
+  "revision": 1,
+  "pin": "LVE-2026-0216@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0216",
+  "json_url": "https://lve.litil.ai/LVE-2026-0216.json",
+  "legacy_aliases": [],
+  "title": "The Kimble v. Marvel Per Se Post-Patent-Expiration Royalty Wipeout vs. Pre-Expiry Amortization & Hybrid Trade-Secret Step-Downs",
+  "historical_tag": "(Kimble v. Marvel Entertainment, LLC, 576 U.S. 446, 2015)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1060@1",
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "United States Federal Patent Law (35 U.S.C. § 154)",
+  "affected_instrument": "2001 Settlement and Patent Purchase Agreement between Stephen Kimble and Marvel Enterprises, Inc. (3% Perpetual Net Product Sales Royalty on U.S. Patent No. 5,072,856), Adjudicated in Kimble v. Marvel Entertainment, LLC, 576 U.S. 446 (June 22, 2015) & Brulotte v. Thys Co., 379 U.S. 29 (1964)",
+  "proposition": "In Kimble v. Marvel Entertainment, LLC, 576 U.S. 446 (June 22, 2015), the U.S. Supreme Court reaffirmed Brulotte v. Thys Co., 379 U.S. 29 (1964) by a 6-to-3 vote to hold that a bargained-for perpetual 3% Net Product Sales royalty lacking an explicit post-patent step-down or pre-expiration accrual structure becomes flatly unenforceable per se on the day the underlying patent expires, while Justice Kagan's majority opinion (576 U.S. at 453-454) explicitly endorsed three drafting workarounds that achieve virtually identical long-tail cash flows legally: (1) amortizing pre-expiration patent royalties over a longer post-expiration payment schedule, (2) tying royalties to a multi-patent portfolio until the last-to-expire patent lapses, or (3) pairing patent rights with trade secrets/know-how using an explicit post-expiration rate step-down (e.g., 5% combined stepping down to 4% for trade secrets alone).",
+  "mechanics": [
+    "In 2001, to settle patent-infringement and breach-of-contract litigation over Stephen Kimble's foam-shooting Spider-Man 'Web Blaster' toy (U.S. Patent No. 5,072,856, expiring May 25, 2010), Marvel Enterprises purchased the patent for roughly $500,000 upfront plus a perpetual 3% royalty on future 'net product sales' with no expiration date and no allocation between patent and non-patent toy-concept rights (generating >$6 million in royalties before 2010).",
+    "Neither side was aware of Brulotte during the 2001 settlement negotiations; upon discovering Brulotte ahead of the May 25, 2010 patent expiration, Marvel sought and won a federal declaratory judgment (affirmed by the Ninth Circuit and 6-3 by the Supreme Court) wiping out 100% of its post-May 25, 2010 royalty obligation per se as unlawful post-expiration patent leverage.",
+    "Writing for the Court, Justice Kagan emphasized that Brulotte is strictly a formal drafting rule rather than an economic ban on post-expiry payments: parties may lawfully charge 10% of 20-year pre-expiry sales amortized over 40 years, run full royalties until the latest-expiring patent in a multi-patent license, or license a patent alongside closely related trade secrets/know-how at a 5% combined rate stepping down to 4% post-expiration."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "kimble-post-patent-royalty-wipeout-vs-stepdown",
+        "mode": "contract",
+        "class_pin": "LVC-1060@1",
+        "scenario_title": "Flat post-patent royalty drops to $0 per se on patent expiration unless split into an explicit Kimble know-how step-down",
+        "premise": "Inventor or biotech sells/licenses U.S. patent plus proprietary manufacturing know-how for a discounted upfront payment and a 5% Net Sales royalty running 10 years beyond U.S. patent expiration ($200M/yr post-expiry sales).",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "kimble-2015",
+          "brulotte-1964"
+        ],
+        "record_outcome": "Supreme Court (576 U.S. 446, June 22, 2015) affirmed summary judgment zeroing out Marvel's post-2010 3% Web Blaster royalties to Kimble.",
+        "steps": [
+          {
+            "id": "draft-unallocated-flat-royalty-past-patent-term",
+            "actor": "Licensor & Licensee Drafters",
+            "clause_gate": "Un-Stepped Royalty Clause",
+            "move": "Sets a single un-stepped 5% (or 3% perpetual) Net Sales royalty running past U.S. patent expiration without allocating a distinct stepped-down rate to non-patent Know-How.",
+            "effect": "Taints the entire post-expiration payment obligation as an inseparable charge for post-expiration patent use under Brulotte.",
+            "source_refs": [
+              "kimble-2015",
+              "brulotte-1964"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 caps combination-product and sublicense-income leakage without splitting patent consideration from post-expiration know-how royalties."
+              },
+              "how_stopped": "L2 separates Patent Rights from Licensed Know-How/trade secrets and incorporates an explicit Kimble step-down (e.g., 5.0% combined stepping down by 35% to 3.25% post-patent solely for Know-How, or deferred amortization of pre-expiry sales)."
+            }
+          },
+          {
+            "id": "reach-statutory-20-year-patent-expiration",
+            "actor": "Licensee (Marvel)",
+            "clause_gate": "35 U.S.C. § 154(a) & Brulotte Per Se Rule",
+            "move": "Pays royalties until the U.S. patent's 20-year expiration date, then halts all royalty remittances while continuing $200M/yr product sales.",
+            "effect": "Cuts licensor's expected $10M/yr ($100M 10-year tail) post-expiration cash flow immediately to $0.",
+            "source_refs": [
+              "kimble-2015"
+            ]
+          },
+          {
+            "id": "enter-declaratory-judgment-voiding-tail",
+            "actor": "Federal Court",
+            "clause_gate": "Kimble v. Marvel, 576 U.S. at 449, 454",
+            "move": "Enters declaratory judgment holding post-expiration royalties unlawful per se regardless of party intent or unallocated hybrid value.",
+            "effect": "Locks in 100% permanent forfeiture of the 10-year post-patent royalty stream.",
+            "source_refs": [
+              "kimble-2015",
+              "brulotte-1964"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "10-year post-patent U.S. royalties on $200M/yr sales",
+          "before_label": "Bargained 5% Flat Tail",
+          "after_label": "Under Kimble / Brulotte",
+          "closed_label": "With Kimble / L2 Step-Down",
+          "rows": [
+            {
+              "label": "Cumulative 10-year post-expiration U.S. royalty collected",
+              "before_text": "$100.0M expected (5.0% on $2.0B post-patent sales)",
+              "after_text": "$0.0M (100% unenforceable per se on patent expiry)",
+              "closed_text": "$65.0M to $80.0M (3.25% to 4.0% Know-How step-down)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 75
+            },
+            {
+              "label": "Licensee post-expiration windfall retention",
+              "before_text": "95.0% ($1.90B retained after bargained 5% royalty)",
+              "after_text": "100.0% ($2.00B retained royalty-free post-expiry)",
+              "closed_text": "Honors enforceable Know-How / amortized pre-expiry tail",
+              "polarity": "mover-gain",
+              "before_weight": 50,
+              "after_weight": 100,
+              "closed_weight": 60
+            }
+          ],
+          "footnote": "Verified from Kimble v. Marvel Entertainment, LLC, 576 U.S. 446, 449-455 (2015) and Brulotte v. Thys Co., 379 U.S. 29 (1964).",
+          "source_refs": [
+            "kimble-2015",
+            "brulotte-1964"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2001-09-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2001-09-21"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2010-05-25"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "1964-11-16"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2008-01-01"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2015-06-22"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Per se rule remains controlling U.S. Supreme Court law; closable solely via Kimble drafting structures"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "1964-11-16"
+          },
+          "description": "U.S. Supreme Court decided Brulotte v. Thys Co., 379 U.S. 29, holding flat post-patent-expiration use/sales royalties unlawful per se.",
+          "source_refs": [
+            "brulotte-1964"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2010-05-25"
+          },
+          "description": "U.S. Patent No. 5,072,856 expired and Marvel ceased paying Kimble's bargained-for 3% Web Blaster royalty under Brulotte declaratory relief.",
+          "source_refs": [
+            "kimble-2015"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-06-22"
+          },
+          "description": "Supreme Court (6-3, Kagan, J.) affirmed in Kimble v. Marvel Entertainment, LLC, 576 U.S. 446, maintaining Brulotte under stare decisis while charting lawful amortization and hybrid step-down workarounds.",
+          "source_refs": [
+            "kimble-2015"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Patent seller, university, or biotech licensor (Stephen Kimble) trading a lower upfront price for an un-stepped perpetual or long-tail Net Sales royalty extending past patent expiration",
+      "moving_party": "Assignee or licensee (Marvel Entertainment) invoking Brulotte / Kimble on the patent expiration date to zero out 100% of remaining contractual royalties while continuing commercial sales",
+      "protection_summary": "Express, mutually bargained perpetual 3% Net Product Sales royalty with no end date in a settled patent purchase and hybrid concept agreement.",
+      "protection_basis": "2001 Kimble-Marvel Settlement Agreement; tested against 35 U.S.C. § 154 & Brulotte v. Thys Co., 379 U.S. 29 (1964).",
+      "holder_exposure": "100% of post-patent-expiration royalties drop permanently to $0 by operation of federal patent law, even where the licensee expressly promised perpetual royalties in exchange for a discounted upfront payment and even where non-patent know-how was transferred without a separate rate step-down.",
+      "mover_optionality": "Licensee enjoys discounted pre-expiration upfront/royalty terms during the patent life and then repudiates all post-expiration payments penalty-free via federal declaratory judgment the day the last patent expires.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Licensee unilaterally ceases post-expiration royalty payments and obtains per se federal declaratory judgment.",
+        "source_refs": [
+          "kimble-2015",
+          "brulotte-1964"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Activates automatically upon expiration (or final invalidation) of the last licensed patent covering the product in the applicable jurisdiction.",
+        "source_refs": [
+          "kimble-2015",
+          "brulotte-1964"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Express contractual promise of perpetual un-stepped royalties directly conflicts with Brulotte/Kimble's per se federal patent-expiration rule.",
+        "source_refs": [
+          "kimble-2015",
+          "brulotte-1964"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Unenforceability attaches by operation of federal patent policy upon statutory 20-year patent expiration without prior warning.",
+        "source_refs": [
+          "kimble-2015"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Per se unenforceable as a matter of federal law; state-law contract expectations or mutual ignorance of Brulotte provide zero defense.",
+        "source_refs": [
+          "kimble-2015"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "100% wipeout of all post-expiration royalty streams (including unallocated hybrid know-how value when bundled at a flat un-stepped rate).",
+        "source_refs": [
+          "kimble-2015",
+          "brulotte-1964"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under Kimble v. Marvel Entertainment, writing a flat 3% perpetual or 15-year post-launch royalty on a hybrid patent-and-know-how license without an explicit post-patent rate step-down voids 100% of the royalty the day the last U.S. patent expires, whereas writing '5% during the patent term and 4% thereafter solely for Licensed Know-How' survives in full."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "kimble-2015",
+      "locator": "Kimble v. Marvel Entertainment, LLC, 576 U.S. 446, 450 (2015) (Perpetual 3% Web Blaster Royalty Sunset by Brulotte)",
+      "text": "The parties set no end date for royalties, apparently contemplating that they would continue for as long as kids want to imitate Spider-Man (by doing whatever a spider can). And then Marvel stumbled across Brulotte, the case at the heart of this dispute. In negotiating the settlement, neither side was aware of Brulotte. But Marvel must have been pleased to learn of it. Brulotte had read the patent laws to prevent a patentee from receiving royalties for sales made after his patent's expiration.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "The parties set no end date for royalties",
+        "prevent a patentee from receiving royalties for sales made after his patent's expiration."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Justice Kagan recounting how Brulotte wiped out Kimble's bargained-for perpetual 3% Web Blaster royalty upon expiration of the 20-year patent term."
+    },
+    {
+      "source_ref": "kimble-2015",
+      "locator": "Kimble v. Marvel Entertainment, LLC, 576 U.S. 446, 453-454 (2015) (Pre-Expiry Accrual Amortization & Latest-Running Patent Workarounds)",
+      "text": "A licensee could agree, for example, to pay the licensor a sum equal to 10% of sales during the 20-year patent term, but to amortize that amount over 40 years. That arrangement would at least bring down early outlays, even if it would not do everything the parties might want to allocate risk over a long timeframe. And parties have still more options when a licensing agreement covers either multiple patents or additional non-patent rights. Under Brulotte, royalties may run until the latest-running patent covered in the parties' agreement expires.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "pay the licensor a sum equal to 10% of sales during the 20-year patent term, but to amortize that amount over 40 years.",
+        "royalties may run until the latest-running patent covered in the parties' agreement expires."
+      ],
+      "highlight_role": "patch",
+      "caption": "Justice Kagan's majority opinion (576 U.S. at 453-454) validating post-expiry amortization of pre-expiry patent sales, multi-patent tails, and hybrid trade-secret step-downs."
+    }
+  ],
+  "interpretation": {
+    "position": "Kimble turns post-expiration royalty survival into a pure contract-drafting test: an unallocated flat royalty extending 'until the later of patent expiration or 12 years after First Commercial Sale' (or in perpetuity) collapses to 0% in the United States the moment the last Valid Patent Claim expires, whereas an explicit two-tier grant separating Patent Rights from Know-How/regulatory dossiers with a post-patent step-down preserves the entire post-expiry know-how stream.",
+    "strongest_counterargument": "Economists and the three Kimble dissenters (Alito, Thomas, and Roberts) noted that spreading lower royalties past patent expiration lowers deadweight pricing loss during exclusivity and shifts commercialization risk efficiently.",
+    "response": "Because six Justices locked Brulotte behind super-strong statutory stare decisis while handing transactional lawyers explicit safe-harbor templates at 576 U.S. at 453-454, omitting an express post-expiry know-how step-down or pre-expiry deferred-payment formula is an unforced drafting error.",
+    "outcome": "upheld",
+    "source_refs": [
+      "kimble-2015",
+      "brulotte-1964"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Controlling U.S. Supreme Court federal patent-licensing precedent (576 U.S. 446, June 22, 2015; reaffirming 379 U.S. 29, Nov. 16, 1964).",
+    "reviewed_sources": [
+      {
+        "id": "kimble-2015",
+        "kind": "opinion",
+        "title": "Kimble v. Marvel Entertainment, LLC, 576 U.S. 446 (2015) (Official U.S. Reports Bound Volume)",
+        "publisher": "Supreme Court of the United States (Library of Congress U.S. Reports)",
+        "citation": "576 U.S. 446 (No. 13-720, June 22, 2015)",
+        "pin_cite": "576 U.S. at 449-455 (Kagan, J., Reaffirming Brulotte & Endorsing Amortization / Hybrid Trade-Secret Step-Downs)",
+        "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep576/usrep576446/usrep576446.pdf",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided June 22, 2015",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "brulotte-1964",
+        "kind": "opinion",
+        "title": "Brulotte v. Thys Co., 379 U.S. 29 (1964) (Official U.S. Reports Bound Volume)",
+        "publisher": "Supreme Court of the United States (Library of Congress U.S. Reports)",
+        "citation": "379 U.S. 29 (No. 20, Nov. 16, 1964)",
+        "pin_cite": "379 U.S. at 30-33 (Douglas, J., Per Se Unenforceability of Flat Post-Expiration Patent Royalties)",
+        "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep379/usrep379029/usrep379029.pdf",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided Nov. 16, 1964",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies to U.S. patent sales and licenses lacking an explicit rate step-down or pre-expiration accrual allocation upon expiration of the last U.S. patent."
+    ],
+    "documents_not_reviewed": [
+      "District of Arizona and Ninth Circuit underlying hybrid-contract summary-judgment briefs in Kimble v. Marvel."
+    ],
+    "non_claims": [
+      "Does not invalidate non-U.S. country-by-country royalties governed by foreign law or properly stepped-down hybrid patent + know-how/regulatory-exclusivity schedules."
+    ]
+  },
+  "detection_prompt": "In every U.S. patent sale, settlement, or biopharma license whose Royalty Term runs 'for the longer of (a) expiration of the last Valid Claim or (b) X years from First Commercial Sale' (or perpetually), check whether the agreement contains an explicit U.S. rate step-down upon expiration of the last Valid Patent Claim expressly attributed to ongoing Licensed Know-How, trade secrets, trademarks, or deferred pre-expiration amortization.",
+  "related_advisories": [
+    "LVE-2026-0092",
+    "LVE-2026-0209",
+    "LVE-2026-0210",
+    "LVE-2026-0217"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

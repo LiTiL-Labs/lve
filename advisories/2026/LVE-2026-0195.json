@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0195",
+  "revision": 1,
+  "pin": "LVE-2026-0195@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0195",
+  "json_url": "https://lve.litil.ai/LVE-2026-0195.json",
+  "legacy_aliases": [],
+  "title": "The Delek Logistics One-Way 85%-to-80% Call-Threshold Ratchet & 20-Day Trailing-Average Public Unitholder Squeeze-Out",
+  "historical_tag": "(Delek Logistics Partners, LP, 2024 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1056@1",
+    "LVC-1029@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Delek Logistics Partners, LP Third Amended and Restated Agreement of Limited Partnership §§ 1.1 & 15.1 (Form 8-K EX-3.1, dated Sept. 11, 2024, filed Sept. 13, 2024) paired with FY2025 Form 10-K Items 1A & 12 (filed Feb. 27, 2026)",
+  "proposition": "While Delek Logistics' Form 10-K Risk Factors headline an 85% General Partner ownership threshold for its Section 15.1 compulsory limited call right, Section 1.1's definition of 'Designated Percentage' embeds an irreversible one-way downward ratchet permanently dropping the threshold from 85% to 80% once GP parent Delek US and its affiliates ever dip below 77% ownership ('shall not be adjusted upward in connection with any increase'); because subsequent third-party equity issuances brought Delek US's stake to 63.3% per the February 2026 Form 10-K, the permanent 80% call trigger has already tripped, empowering the GP in its individual fiduciary-free capacity upon re-crossing 80% to compulsorily buy out all public units on 10 days' notice at a 20-Trading-Day trailing average price without Special Approval or a fairness opinion.",
+  "mechanics": [
+    "Under Section 15.1(a) of Delek Logistics Partners, LP's Third Amended and Restated Agreement of Limited Partnership (Form 8-K EX-3.1, Sept. 13, 2024), whenever the General Partner and its Affiliates hold more than the 'Designated Percentage' of Common Units, the GP may exercise an assignable option in its individual capacity (explicitly free of fiduciary duties per FY2025 Form 10-K p. 44) to compulsorily purchase 100% of unaffiliated public units on as little as 10 days' mailed notice.",
+    "Section 1.1 defines 'Designated Percentage' for Common Units as 85%, subject to a permanent one-way downward ratchet: if at any time after the Exchange Agreement Closing Date the GP and its Affiliates hold less than 77% of Outstanding Common Units, 'then, thereafter, the \"Designated Percentage\" with respect to the Common Units shall be 80%,' adding that it 'shall be adjusted downward, if applicable ... but shall not be adjusted upward in connection with any increase in the percentage of Common Units held by the General Partner and its Affiliates from time to time.'",
+    "Per Item 12 of Delek Logistics' FY2025 Form 10-K (filed Feb. 27, 2026), third-party unit offerings and acquisition issuances reduced Delek US Holdings' ownership to 63.3% (33,868,203 Common Units), well below 77%, permanently locking in the lower 80% threshold even though Item 1A Risk Factors still lead with 'more than 85%' before noting the <77% drop; if Delek US subsequently re-crosses 80% via GP-approved asset drop-down unit issuances or partnership buybacks and waits 91 days after any open-market purchase, Section 15.1(a) prices the forced squeeze-out solely at the trailing 20-consecutive-Trading-Day average 'Current Market Price' three Business Days pre-notice (which a preceding distribution cut or call overhang can severely depress), with zero unitholder vote, zero Conflicts Committee review, and zero statutory appraisal rights."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "delek-oneway-80pct-call-ratchet",
+        "mode": "contract",
+        "class_pin": "LVC-1056@1",
+        "scenario_title": "Permanent <77% downward ratchet to 80% followed by drop-down unit accumulation & 20-day trailing call",
+        "premise": "After public equity issuances take Delek US below 77% (63.3%), Delek US contributes midstream assets for new Common Units to cross 80% and waits 91 days during a unit downturn.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "dkl-lpa-2024",
+          "dkl-10k-2026"
+        ],
+        "record_outcome": "Downward ratchet condition (<77%) already satisfied in market at 63.3% ownership per Feb. 27, 2026 Form 10-K, locking in the 80% Designated Percentage permanently.",
+        "steps": [
+          {
+            "id": "permanent-downward-ratchet-trip",
+            "actor": "Partnership & Delek US Holdings",
+            "clause_gate": "Third A&R LPA § 1.1 ('Designated Percentage')",
+            "move": "Dilute GP/Affiliate Common Unit stake below 77% (to 63.3% as of FY2025 10-K).",
+            "effect": "Designated Percentage permanently ratchets down from 85% to 80% and 'shall not be adjusted upward' upon future GP re-accumulation.",
+            "source_refs": [
+              "dkl-lpa-2024",
+              "dkl-10k-2026"
+            ]
+          },
+          {
+            "id": "affiliate-unit-reaccumulation",
+            "actor": "General Partner & Delek US Affiliates",
+            "clause_gate": "LPA Art. V & § 7.9",
+            "move": "Issue Common Units to Delek US in asset drop-downs or open-market buys to exceed 80%, then wait >90 days so clause (y)'s 90-day highest-price floor expires.",
+            "effect": "Unlocks Section 15.1(a) compulsory call right priced solely off the trailing 20-Trading-Day average Current Market Price.",
+            "source_refs": [
+              "dkl-lpa-2024",
+              "dkl-10k-2026"
+            ]
+          },
+          {
+            "id": "fiduciary-free-10day-squeezeout",
+            "actor": "General Partner (Individual Capacity)",
+            "clause_gate": "Third A&R LPA § 15.1(a)-(b)",
+            "move": "Delivers 10-day Notice of Election to Purchase in its fiduciary-free individual capacity following distribution pressure or call overhang.",
+            "effect": "Public unitholders are compulsorily cashed out at the 20-day trailing average with zero vote, fairness opinion, or appraisal rights.",
+            "source_refs": [
+              "dkl-lpa-2024",
+              "dkl-10k-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 bars the downward ratchet (holding 85%) and floors the price at pre-announcement spot, but still allows a unilateral fiduciary-free squeeze-out after a distribution cut depresses the unaffected trading baseline."
+              },
+              "how_stopped": "L2 conditions any exercise of a Section 15.1 GP call right on Conflicts Committee Special Approval backed by an independent investment-bank written fairness opinion."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Public MLP unitholder protection against lowball parent take-under",
+          "before_label": "85% Threshold / Merger Vote Baseline",
+          "after_label": "Under Ratcheted 80% § 15.1 Call",
+          "closed_label": "Under L2 Special-Approval & Fairness Rider",
+          "rows": [
+            {
+              "label": "Squeeze-out threshold & valuation safeguard",
+              "before_text": "85% cap or independent committee merger negotiation",
+              "after_text": "Permanently ratcheted 80% + 20-day trailing average",
+              "closed_text": "85% preserved + Special Approval + fairness opinion",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 20,
+              "closed_weight": 85
+            },
+            {
+              "label": "GP individual-capacity take-under optionality",
+              "before_text": "Must negotiate merger below 85% ownership",
+              "after_text": "10-day unilateral call at >80% free of fiduciary duty",
+              "closed_text": "Gated by independent Conflicts Committee & pre-signal floor",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Delek Logistics Partners, LP Form 8-K EX-3.1 (Sept. 13, 2024) and FY2025 Form 10-K Items 1A & 12 (Feb. 27, 2026).",
+          "source_refs": [
+            "dkl-lpa-2024",
+            "dkl-10k-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-09-11"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-09-11"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-02-27"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-09-13"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "No call exercise or judicial challenge as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated live SEC EDGAR MLP call-ratchet structure"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Permanently ratcheted 80% Designated Percentage active per Feb. 27, 2026 Form 10-K"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-09-11"
+          },
+          "description": "Delek Logistics executed its Third Amended and Restated Agreement of Limited Partnership adopting the one-way 85%-to-80% Designated Percentage downward ratchet at the <77% trigger.",
+          "source_refs": [
+            "dkl-lpa-2024"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-09-13"
+          },
+          "description": "Third Amended and Restated LPA filed publicly on Form 8-K Exhibit 3.1.",
+          "source_refs": [
+            "dkl-lpa-2024"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-27"
+          },
+          "description": "FY2025 Form 10-K confirmed Delek US Holdings' Common Unit ownership stood at 63.3% (below 77%), permanently activating the downward ratchet of the Section 15.1 call threshold from 85% to 80%.",
+          "source_refs": [
+            "dkl-10k-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Unaffiliated public Common Unitholders of Delek Logistics Partners, LP (36.7% public float as of Feb. 2026)",
+      "moving_party": "General Partner (Delek Logistics GP, LLC) and sponsor parent Delek US Holdings, Inc.",
+      "protection_summary": "85% headline clean-up call ownership threshold protecting public unitholders against premature compulsory squeeze-out without Special Approval.",
+      "protection_basis": "Delek Logistics Third A&R LPA §§ 1.1 & 15.1 and FY2025 Form 10-K Item 1A.",
+      "holder_exposure": "Because Delek US dipped below 77% (to 63.3%), the 85% buffer is permanently gone: Delek US needs only to reach >80% (e.g., by taking Common Units in GP-controlled midstream drop-downs) and wait 90 days after its last unit purchase to compulsorily call the remaining ~20% public float on 10 days' notice at a 20-Trading-Day trailing average price (potentially depressed by a distribution cut or call signaling) with zero appraisal rights or fairness review.",
+      "mover_optionality": "GP holds a permanently lowered 80% squeeze-out option exercisable in its 'individual capacity' free of fiduciary duties and without Conflicts Committee Special Approval.",
+      "who": {
+        "value": "unilateral",
+        "detail": "General Partner decides in its individual capacity (free of fiduciary duties) whether to issue drop-down units to Affiliates and whether to exercise the Section 15.1 call right.",
+        "source_refs": [
+          "dkl-lpa-2024",
+          "dkl-10k-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "77% downward ratchet has already tripped (at 63.3%); compulsory call unlocks immediately whenever GP and Affiliates hold >80% of Common Units.",
+        "source_refs": [
+          "dkl-lpa-2024",
+          "dkl-10k-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 1.1 expressly ratchets Designated Percentage permanently down to 80% below 77% ownership, and Section 15.1(a) prices at the greater of 20-day trailing Current Market Price or 90-day GP purchase price.",
+        "source_refs": [
+          "dkl-lpa-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Minimum 10 (and maximum 60) calendar days' Notice of Election to Purchase mailed to Record Holders with zero unitholder vote.",
+        "source_refs": [
+          "dkl-lpa-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Compulsory cash transfer closes on the specified Purchase Date with zero Delaware statutory appraisal rights for MLP units.",
+        "source_refs": [
+          "dkl-lpa-2024",
+          "dkl-10k-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Permanent 500-bps erosion of squeeze-out threshold (85% to 80%) and forced takeout at trailing 20-day market average without fairness review.",
+        "source_refs": [
+          "dkl-lpa-2024",
+          "dkl-10k-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Delek Logistics' Form 10-K still headlines an 85% GP call threshold, but because Delek US's stake dipped below 77% (to 63.3%), Section 1.1's one-way ratchet has permanently dropped the compulsory squeeze-out trigger to 80% forever, letting the GP act in its fiduciary-free individual capacity if it climbs back over 80% via drop-downs to force-buy every public unit on 10 days' notice at a 20-day trailing average price."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "dkl-lpa-2024",
+      "locator": "Delek Logistics Third A&R LP Agreement (EX-3.1), § 1.1 Definition of 'Designated Percentage'",
+      "text": "“Designated Percentage” means, with respect to the Common Units, 85% and, with respect to Limited Partner Interests of any class other than Common Units, 80%; provided, however, that, if at any time following the Exchange Agreement Closing Date, the General Partner and its Affiliates hold less than 77% of the Common Units then Outstanding, then, thereafter, the “Designated Percentage” with respect to the Common Units shall be 80%. For the avoidance of doubt, the “Designated Percentage” shall be adjusted downward, if applicable ... but shall not be adjusted upward...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "hold less than 77% of the Common Units then Outstanding, then, thereafter, the “Designated Percentage” with respect to the Common Units shall be 80%",
+        "shall be adjusted downward, if applicable",
+        "shall not be adjusted upward"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 1.1 permanently ratcheting the Section 15.1 compulsory call threshold down from 85% to 80% once GP/Affiliate ownership ever dips below 77% (tripped at 63.3%)."
+    }
+  ],
+  "interpretation": {
+    "position": "Drafting a headline 85% clean-up call threshold with an irreversible one-way downward ratchet to 80% once GP ownership dips below 77%, combined with fiduciary-free 'individual capacity' call discretion, no exclusion of GP-issued drop-down units from the 80% count, and a 20-day trailing average price after waiting out the 90-day purchase lookback, exposes public MLP investors to an unvetted take-under.",
+    "strongest_counterargument": "Temporary higher 85% call buffers adopted when a sponsor initially holds ~79% are meant only to assure public float liquidity at closing, reverting to the standard 80% MLP model-form call threshold once secondary issuances expand the public float below 77%.",
+    "response": "Once the public float expands to 36.7%, letting the sponsor climb back over 80% via related-party drop-down unit placements and squeeze out 20% of the company at a 20-day trailing price without Special Approval or an unaffected-price floor recreates the exact opportunistic call risk the 85% threshold was meant to cure.",
+    "outcome": "untested",
+    "source_refs": [
+      "dkl-lpa-2024",
+      "dkl-10k-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware MLP governance under DRULPA (6 Del. C. § 17-1101) and SEC Form 8-K / Form 10-K filings (2024-2026).",
+    "reviewed_sources": [
+      {
+        "id": "dkl-lpa-2024",
+        "kind": "agreement",
+        "title": "Delek Logistics Partners, LP Form 8-K Exhibit 3.1 (Third Amended and Restated Agreement of Limited Partnership, dated September 11, 2024)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001552797, Acc. No. 0001552797-24-000093, EX-3.1",
+        "pin_cite": "§ 1.1 ('Current Market Price' & 'Designated Percentage' One-Way 85%-to-80% Ratchet) & § 15.1",
+        "url": "https://www.sec.gov/Archives/edgar/data/1552797/000155279724000093/dkl-ex31xthirdamendedandre.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Sept. 13, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dkl-10k-2026",
+        "kind": "filing",
+        "title": "Delek Logistics Partners, LP FY2025 Form 10-K",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001552797, Acc. No. 0001628280-26-012666",
+        "pin_cite": "Item 1A Risk Factors (p. 44: Individual-Capacity Call Right) & Item 12 (Delek US Holdings at 63.3% / 33,868,203 Units)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1552797/000162828026012666/dkl-20251231.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Feb. 27, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Reflects Delek US Holdings' 63.3% beneficial ownership reported in Item 12 of the February 27, 2026 Form 10-K; exercising Section 15.1 requires Delek US and Affiliates to first re-accumulate >80% of Outstanding Common Units."
+    ],
+    "documents_not_reviewed": [
+      "Private August/September 2024 Exchange Agreement negotiation correspondence establishing the 77% ratchet trigger."
+    ],
+    "non_claims": [
+      "As of February 2026, Delek US owns 63.3% of Common Units and has not re-crossed the ratcheted 80% call threshold or delivered a Notice of Election to Purchase."
+    ]
+  },
+  "detection_prompt": "In MLP and YieldCo LP Agreements, cross-reference Section 15.1 ('Right to Acquire Limited Partner Interests') against Section 1.1 ('Designated Percentage' and 'Current Market Price') and Item 12 Beneficial Ownership to verify (1) whether a one-way downward ratchet has already lowered the call threshold, (2) whether private GP/Affiliate drop-down issuances count toward the 80% trigger, and (3) whether waiting 91 days lets the GP buy out public units at a depressed 20-day trailing average without Conflicts Committee Special Approval.",
+  "related_advisories": [
+    "LVE-2026-0197",
+    "LVE-2026-0191",
+    "LVE-2026-0057",
+    "LVE-2026-0044"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

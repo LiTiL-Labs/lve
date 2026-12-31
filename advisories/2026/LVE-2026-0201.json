@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0201",
+  "revision": 1,
+  "pin": "LVE-2026-0201@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0201",
+  "json_url": "https://lve.litil.ai/LVE-2026-0201.json",
+  "legacy_aliases": [],
+  "title": "The SB Energy / OpenAI 'Vela I' Hyperscale AI Data-Center Development-Deadline Termination & Consent-Free Affiliate Assignment Release",
+  "historical_tag": "(PORTS Building 10 / Vela I Holdings Piketon AI Lease, Aug. to Nov. 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1058@1",
+    "LVC-1037@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "Ohio / Delaware SPV Structure",
+  "affected_instrument": "PORTS Building 10, LLC (SB Energy SPV) & VELA I Holdings, LLC (OpenAI SPV, signed by Sarah Friar, with NVIDIA Corporation named as RVG Guarantor) Piketon Building 10 Data Center Lease Agreement §§ 3(b), 3(f), 9(a)(2)-(3) & 33 (dated Aug. 17, 2026; filed Nov. 19, 2026 on SB Energy, Inc. Form S-1/A EX-10.48)",
+  "proposition": "In SB Energy's August 17, 2026 Piketon, Ohio hyperscale AI data-center lease with VELA I Holdings, LLC (executed by OpenAI CFO Sarah Friar with NVIDIA Corporation listed as RVG Guarantor), Section 3(f) lets the Tenant unilaterally terminate the entire Lease on 30 days' notice if any Exhibit T Development Event misses its deadline while Section 33 waives consequential damages, and Section 9(a)(2)-(3) permits the Tenant to assign the Lease without Landlord's consent to either '(i) a Credit Tenant' or '(ii) any Affiliate of Tenant' while decreeing that upon 'any Transfer to a Credit Tenant or an Affiliate of Tenant, Tenant will be automatically released from any obligations under this Lease occurring from and after the date of such Transfer.'",
+  "mechanics": [
+    "Under Section 3(f) ('Development Events; Termination Rights'), if any pre-commencement Development Event on Exhibit T (such as power interconnection, site acquisition, or permitting milestones) is not completed by its applicable DE Deadline (extended only for Force Majeure or Tenant Delays), Tenant holds an asymmetric walk-away option: either party may terminate on 30 days' written notice, yet Landlord must prove commercially reasonable efforts (and 'best efforts' including alternative financing pursuit on the Financing Milestone) whereas Tenant faces zero mitigation hurdle and zero consequential-damages exposure under Section 33.",
+    "On the sponsor side, Section 3(b) automatically terminates and releases Landlord Guarantor (Energy Global, LP) from its Completion Guaranty without further action upon execution of an arm's-length non-Affiliate institutional project-finance facility accompanied by a substitute completion guaranty.",
+    "Most critically for non-recourse project-finance debt underwritten against multi-year hyperscale lease cash flows, Section 9(a)(2) separates consent-free Tenant assignments into three disjunctive prongs ('(i) a Transfer to a Credit Tenant, (ii) a Transfer to any Affiliate of Tenant, or (iii) a Transfer to any other party where Tenant continues to guarantee all of the obligations'), so prong (ii) Affiliate transferees need not satisfy the Credit Tenant S&P/Moody's rating and Tangible Net Worth definition, yet Section 9(a)(3) sweeps both prongs (i) and (ii) into an automatic novation: 'Upon any Transfer to a Credit Tenant or an Affiliate of Tenant, Tenant will be automatically released from any obligations under this Lease occurring from and after the date of such Transfer' (subject only to a redacted cross-reference)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "sbe-vela-delay-affiliate-release",
+        "mode": "contract",
+        "class_pin": "LVC-1058@1",
+        "scenario_title": "Pre-delivery DE-Deadline walk-away risk followed by post-delivery consent-free Affiliate assignment release",
+        "premise": "Project-finance lenders fund construction of a single-tenant Piketon AI data center leased to VELA I Holdings, LLC; utility interconnection faces schedule friction pre-delivery, or post-delivery AI compute economics shift after any external guaranty cap or sunset.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "sbe-vela-2026"
+        ],
+        "record_outcome": "Active governing lease structure in SB Energy, Inc. Form S-1/A Exhibit 10.48 (executed Aug. 17, 2026; filed Nov. 19, 2026).",
+        "steps": [
+          {
+            "id": "sponsor-completion-guaranty-fallaway",
+            "actor": "Landlord & Landlord Guarantor (Energy Global, LP)",
+            "clause_gate": "Building 10 Lease § 3(b)(1)",
+            "move": "Close arm's-length non-Affiliate institutional project financing with a substitute completion guaranty, automatically releasing Energy Global, LP from the initial Completion Guaranty.",
+            "effect": "Construction-delay risk concentrates inside the bankruptcy-remote project SPV and its construction lenders.",
+            "source_refs": [
+              "sbe-vela-2026"
+            ]
+          },
+          {
+            "id": "de-deadline-walkaway-window",
+            "actor": "Tenant (VELA I Holdings, LLC)",
+            "clause_gate": "Building 10 Lease §§ 3(f) & 33",
+            "move": "Holds unilateral 30-day termination right if any Exhibit T Development Event slips past its DE Deadline (with zero consequential damages under § 33).",
+            "effect": "If exercised during a grid delay, strands specialized single-tenant AI cooling and power infrastructure ahead of Rent commencement.",
+            "source_refs": [
+              "sbe-vela-2026"
+            ]
+          },
+          {
+            "id": "affiliate-transfer-auto-release",
+            "actor": "Tenant & Newly Formed Affiliate SPV",
+            "clause_gate": "Building 10 Lease § 9(a)(2)(ii) & (a)(3)",
+            "move": "Assigns the Lease without Landlord consent to an unrated Affiliate of Tenant, triggering automatic release of VELA I Holdings, LLC from all post-Transfer Lease obligations.",
+            "effect": "Absent uncapped surviving RVG Guaranty coverage under the redacted proviso, Landlord and project lenders are left facing only the thinly capitalized Affiliate SPV.",
+            "source_refs": [
+              "sbe-vela-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 bars automatic original-Tenant liability release on any Affiliate Transfer unless the Affiliate independently satisfies all Credit Tenant investment-grade rating and Tangible Net Worth thresholds and any third-party RVG Guaranty remains uncapped in full force."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Project-finance lease recourse across construction delays and Affiliate SPV transfers",
+          "before_label": "Standard Project-Finance Take-or-Pay",
+          "after_label": "Under Aug. 2026 Building 10 Lease",
+          "closed_label": "Under L1 Credit-Floor Release Rider",
+          "rows": [
+            {
+              "label": "Continuing Tenant credit recourse post-transfer",
+              "before_text": "Assignor remains liable unless Credit Tenant",
+              "after_text": "Auto-released on unrated Affiliate Transfer (§ 9(a)(3))",
+              "closed_text": "Release gated on Credit Tenant floor + full RVG survival",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 30,
+              "closed_weight": 85
+            },
+            {
+              "label": "Tenant optionality to exit or isolate lease liability",
+              "before_text": "Bound to full term & lender-approved novation",
+              "after_text": "30-day DE-Deadline walk + no-consent Affiliate release",
+              "closed_text": "Assignor stays co-liable on non-Credit-Tenant affiliates",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "SB Energy / VELA I Holdings Building 10 Lease Agreement §§ 3(b), 3(f), 9(a)(2)-(3) & 33 (Aug. 17, 2026).",
+          "source_refs": [
+            "sbe-vela-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-08-17"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-08-17"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Facility under phased development in Piketon, Pike County, Ohio as of December 2026"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-11-19"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated active hyperscale AI data-center build-to-suit lease"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "No judicial ruling as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in SB Energy, Inc. Form S-1/A registration statement"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-17"
+          },
+          "description": "PORTS Building 10, LLC (SB Energy SPV) and VELA I Holdings, LLC (signed by Sarah Friar, with NVIDIA Corporation listed as RVG Guarantor) executed the Building 10 Data Center Lease for the Piketon, Ohio campus.",
+          "source_refs": [
+            "sbe-vela-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-19"
+          },
+          "description": "SB Energy, Inc. publicly filed the redacted Building 10 Lease Agreement as Exhibit 10.48 to Amendment No. 3 to Form S-1.",
+          "source_refs": [
+            "sbe-vela-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Project-SPV Landlord (PORTS Building 10, LLC) and non-recourse data-center construction / term-debt lenders underwriting take-or-pay hyperscale rent",
+      "moving_party": "Hyperscale AI Tenant SPV (VELA I Holdings, LLC) and affiliated Tenant group",
+      "protection_summary": "Long-term phased hyperscale AI data-center lease with Lender-consent gating on uncreditworthy lease assignments.",
+      "protection_basis": "Building 10 Lease Agreement Basic Lease Information Items 4-5 & §§ 3, 9(a) (Aug. 17, 2026).",
+      "holder_exposure": "During multi-billion-dollar construction, a grid-interconnection or supply-chain slip past an Exhibit T DE Deadline lets the AI tenant walk away on 30 days' notice and strand sunk construction debt; post-commencement, Section 9(a)(2)(ii) and (a)(3) allow a consent-free transfer to a newly formed Affiliate SPV with automatic release of the original Tenant unless the redacted RVG Guaranty cross-reference independently locks continuing NVIDIA/parent recourse.",
+      "mover_optionality": "Hyperscale tenant retains a clean 30-day exit option if utility or development milestones slip during AI compute repricing, and enjoys unilateral reorganization flexibility to shift individual building leases across affiliate SPVs without Landlord or project-lender veto.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Both Section 3(f) 30-day DE Deadline termination and Section 9(a)(2)(ii)/(a)(3) Affiliate transfers operate without Landlord or project-lender consent.",
+        "source_refs": [
+          "sbe-vela-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Section 3(f) termination is conditioned on an uncompleted Exhibit T Development Event past its DE Deadline; Section 9(a)(3) automatic release applies on any Transfer to a Credit Tenant or Affiliate (subject to a redacted [***] cross-reference).",
+        "source_refs": [
+          "sbe-vela-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 3(f) expressly grants 30-day termination upon missed DE Deadlines, and Section 9(a)(2)-(3) expressly exempts Affiliate Transfers from Landlord consent while granting automatic release of Tenant obligations from and after the Transfer date.",
+        "source_refs": [
+          "sbe-vela-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Section 3(f) termination requires 30 days' written notice; Affiliate assignments require no prior Landlord consent.",
+        "source_refs": [
+          "sbe-vela-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "DE Deadline termination extinguishes the Lease without consequential damages (§ 33), and Section 9(a)(3) effects an automatic novation releasing the assigning Tenant prospectively.",
+        "source_refs": [
+          "sbe-vela-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Take-or-pay rent certainty backing non-recourse AI data-center project-finance debt during construction delays and post-delivery affiliate drop-downs.",
+        "source_refs": [
+          "sbe-vela-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "SB Energy's Piketon AI data-center lease with OpenAI's Vela I Holdings lets the tenant walk away on 30 days' notice if an Exhibit T development milestone slips, and goes further in Section 9(a)(2)-(3) by allowing consent-free assignments to any Tenant Affiliate that automatically release the original tenant from all future rent without requiring the affiliate to meet the Credit Tenant rating and net-worth test."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sbe-vela-2026",
+      "locator": "SB Energy / Vela I Holdings Building 10 Lease (EX-10.48), § 9(a)(2) (p. 22)",
+      "text": "Notwithstanding the foregoing, but subject in all cases to the [***] , Landlord’s consent shall not be required with respect to any of the following situations: (i) a Transfer to a Credit Tenant, (ii) a Transfer to any Affiliate of Tenant, or (iii) a Transfer to any other party where Tenant continues to guarantee all of the obligations under this Lease following such Transfer.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Landlord’s consent shall not be required with respect to any of the following situations",
+        "(i) a Transfer to a Credit Tenant, (ii) a Transfer to any Affiliate of Tenant"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 9(a)(2) drafting Affiliate Transfers as an independent consent-free prong (ii) distinct from Credit Tenant prong (i) and continuing-guaranty prong (iii)."
+    },
+    {
+      "source_ref": "sbe-vela-2026",
+      "locator": "SB Energy / Vela I Holdings Building 10 Lease (EX-10.48), § 9(a)(3) (p. 23)",
+      "text": "Upon any Transfer to a Credit Tenant or an Affiliate of Tenant, Tenant will be automatically released from any obligations under this Lease occurring from and after the date of such Transfer; provided that, except with respect to a Transfer to a Credit Tenant or an Affiliate of Tenant, Tenant shall not be released from its obligations under this Lease and, in each case, subject to the [***] .",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Upon any Transfer to a Credit Tenant or an Affiliate of Tenant, Tenant will be automatically released from any obligations under this Lease",
+        "except with respect to a Transfer to a Credit Tenant or an Affiliate of Tenant, Tenant shall not be released"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 9(a)(3) granting automatic prospective release of the original Tenant not only on Credit Tenant assignments, but also on unrated Affiliate assignments."
+    }
+  ],
+  "interpretation": {
+    "position": "Extending automatic original-Tenant novation in Section 9(a)(3) to unrated 'Affiliate of Tenant' transfers (rather than confining automatic release exclusively to Credit Tenant transfers or retaining original-Tenant liability alongside Affiliate SPVs), paired with 30-day pre-delivery Development Event walk-away rights, shifts construction-schedule and post-guaranty SPV credit risk directly onto non-recourse project lenders.",
+    "strongest_counterargument": "Hyperscale AI cluster operators routinely reorganize compute capacity across project-specific affiliate LLCs while relying on an overarching investment-grade RVG Guaranty (here from NVIDIA Corporation under Basic Lease Information Item 5, likely referenced in the redacted 'subject to the [***]' proviso) to protect project-finance lenders.",
+    "response": "Where credit support rests on an external third-party RVG Guaranty that may carry caps, sunset dates, or its own guaranty-deadline conditions under Section 3(g), project-finance underwriting still requires that an Affiliate assignee either independently satisfy Credit Tenant rating/net-worth minimums or leave the assigning Tenant jointly liable whenever the third-party guaranty is capped or expired.",
+    "outcome": "untested",
+    "source_refs": [
+      "sbe-vela-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "U.S. hyperscale AI data-center project-finance lease stack (Piketon, Ohio campus; SEC Form S-1/A EX-10.48, Aug.-Nov. 2026).",
+    "reviewed_sources": [
+      {
+        "id": "sbe-vela-2026",
+        "kind": "agreement",
+        "title": "SB Energy, Inc. Form S-1/A Exhibit 10.48 (Lease Agreement dated Aug. 17, 2026 between PORTS Building 10, LLC, as Landlord, and VELA I Holdings, LLC, as Tenant)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002133037, Acc. No. 0001628280-26-075026, EX-10.48",
+        "pin_cite": "Basic Lease Information Items 1-9 (p. 1), § 3(a)-(b) & (f) (pp. 7-9), § 9(a)(2)-(3) (pp. 22-23), § 33 (p. 73) & Signature Page (p. 84)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/exhibit1048-sx1a3.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Executed Aug. 17, 2026 (filed Nov. 19, 2026)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the unredacted text of Sections 3(b), 3(f), and 9(a)(2)-(3) as filed under Regulation S-K Item 601(b)(10); notes explicitly that Section 9(a)(2) and (a)(3) contain a redacted 'subject to the [***]' qualifier that likely cross-references the Exhibit S NVIDIA RVG Guaranty while it remains in effect."
+    ],
+    "documents_not_reviewed": [
+      "Confidential unredacted Exhibit S (Form of NVIDIA RVG Guaranty), Exhibit T (Development Events schedule and DE Deadlines), and Credit Tenant rating/net-worth threshold figures redacted as [***] in EX-10.48."
+    ],
+    "non_claims": [
+      "So long as NVIDIA Corporation's Exhibit S RVG Guaranty is delivered by the Guaranty Deadline and remains unamended across an Affiliate Transfer, the Guarantor's backstop mitigates project-lender credit exposure notwithstanding the original Tenant SPV's automatic release under Section 9(a)(3)."
+    ]
+  },
+  "detection_prompt": "In hyperscale AI data-center and HPC colocation leases backing non-recourse project debt, inspect (1) pre-delivery Development Event and Ready-for-Service outside-date termination rights for asymmetric tenant walk-away options, and (2) Assignment/Transfer clauses to verify whether consent-free 'Affiliate' transfers enjoy the same automatic original-Tenant liability release as rated 'Credit Tenant' transfers without requiring continuing full-term parent or investment-grade guaranty coverage.",
+  "related_advisories": [
+    "LVE-2026-0080",
+    "LVE-2026-0082",
+    "LVE-2026-0202"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

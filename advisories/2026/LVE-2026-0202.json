@@ -1,0 +1,294 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0202",
+  "revision": 1,
+  "pin": "LVE-2026-0202@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0202",
+  "json_url": "https://lve.litil.ai/LVE-2026-0202.json",
+  "legacy_aliases": [],
+  "title": "The MN8 Energy 'Prairie BX' Tax-Equity Target-Flip-Date 50% Back-Leverage Cash-Sweep Ratchet & Indemnity Diversion",
+  "historical_tag": "(MN8 Energy / Prairie BX Solar Tax-Equity LLCA, Nov. 2025 to Aug. 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1058@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware / New York Financing Stack",
+  "affected_instrument": "Prairie BX LLC Amended and Restated Limited Liability Company Agreement §§ 5.1(a)-(d) & 5.4(b) (appended as Exhibit B to MN8 Energy Consent and Third Omnibus Amendment dated Nov. 3, 2025 with Natixis, New York Branch, as Administrative and Collateral Agent; filed Aug. 10, 2026 on MN8 Energy Holdings LLC Form S-4 EX-10.27)",
+  "proposition": "Under MN8 Energy's Prairie BX LLC solar tax-equity partnership agreement (consented to under the November 3, 2025 Natixis Omnibus Amendment), pre-flip Available Cash Flow normally funds the Sponsor Class B Member's 'Back-Leverage Return' at second priority immediately after Class A Preferred Distributions, yet if solar curtailment, merchant basis drag, or an IRC § 6418 tax-credit transfer failure delays the Target IRR Flip Date by more than one year, Sections 5.1(c) and 5.1(d) automatically divert 50% of all Class B distributions (expressly seizing 'Back-Leverage Return, other Available Cash Flow and TCTA Proceeds') to the Class A Tax Equity Investor while Section 5.4(b) sweeps an additional 50% for unpaid Class A Indemnification Claims, starving structurally subordinated HoldCo back-leverage lenders.",
+  "mechanics": [
+    "In the baseline pre-flip waterfall of Prairie BX LLC Section 5.1(a)(i), Available Cash Flow distributes (A) first, cumulative accrued Preferred Distributions to the Class A Tax Equity Members, (B) second, the 'Back-Leverage Return' (sized on Schedule 5.1(a)(i)(B) to service Sponsor HoldCo back-leverage debt) to the Class B Sponsor Members, and (C)-(D) 19.62% of remaining cash to Class A and 80.38% to Class B until Class A achieves its Target IRR ('Flip Point' plus zero Adjusted Capital Account deficit), flipping to 8.93% Class A / 91.07% Class B thereafter.",
+    "That Priority (B) Back-Leverage Return cushion evaporates if project underperformance or tax-credit friction delays the Flip Date: under Section 5.1(c) ('Cash Step Up'), if the Flip Date has not occurred within one year after the Target Flip Date, then on top of Class A's senior Preferred Distributions and 19.62% share, '50% of all distributions to which the Class B Members would otherwise be entitled hereunder (including, without limitation, Back-Leverage Return, other Available Cash Flow and TCTA Proceeds) shall be distributed to the Class A Members' on every Distribution Date until the Flip Date is reached.",
+    "Section 5.1(d) ('Tax Credit Transfer Cash Step Up') triggers the exact same 50% seizure of Back-Leverage Return and TCTA Proceeds within 100 days if an IRC § 6418 ITC buyer fails to close or a Change in Tax Law impairs ITC transferability and extends the Flip Date >12 months in the Base Case Model, while Section 5.4(b) separately diverts 50% of all Class B distributions (again expressly including Back-Leverage Return and TCTA Proceeds) to pay any agreed or adjudicated Class A Indemnification Claims not funded in cash or escrow."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "mn8-prairie-flip-backleverage-sweep",
+        "mode": "contract",
+        "class_pin": "LVC-1058@1",
+        "scenario_title": "50% diversion of HoldCo Back-Leverage Return upon 12-month Flip Date slip or § 6418 ITC sale stall",
+        "premise": "Grid curtailment or a Change in Tax Law disrupting an IRC § 6418 ITC transfer pushes Prairie BX LLC's modeled Flip Date more than 12 months past the Target Flip Date while HoldCo lenders rely on Class B Back-Leverage Return distributions.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "mn8-prairie-2026"
+        ],
+        "record_outcome": "Operative waterfall in MN8 Energy Holdings LLC Form S-4 Exhibit 10.27 (executed Nov. 3, 2025; filed Aug. 10, 2026).",
+        "steps": [
+          {
+            "id": "pre-flip-baseline-waterfall",
+            "actor": "Prairie BX LLC Managing Member",
+            "clause_gate": "Prairie BX LLCA § 5.1(a)(i)(A)-(D)",
+            "move": "Distributes Available Cash Flow first to Class A Preferred Distributions, second to Class B Back-Leverage Return, and splits remainder 19.62% Class A / 80.38% Class B.",
+            "effect": "HoldCo back-leverage lenders receive 100% of scheduled Back-Leverage Return cash flow during on-schedule operations.",
+            "source_refs": [
+              "mn8-prairie-2026"
+            ]
+          },
+          {
+            "id": "flip-delay-or-tcta-stall",
+            "actor": "Base Case Model / § 6418 ITC Buyer",
+            "clause_gate": "Prairie BX LLCA § 5.1(c) or § 5.1(d)",
+            "move": "Flip Date remains unachieved 1 year past Target Flip Date (or failed § 6418 ITC sale remains unreplaced after 100 days with >12-month modeled Flip Date extension).",
+            "effect": "Activates mandatory 50% Class B Cash Step-Up on every subsequent Distribution Date until the Flip Date occurs.",
+            "source_refs": [
+              "mn8-prairie-2026"
+            ]
+          },
+          {
+            "id": "back-leverage-return-diversion",
+            "actor": "Class A Tax Equity Investors",
+            "clause_gate": "Prairie BX LLCA §§ 5.1(c)-(d) & 5.4(b)",
+            "move": "Sweep 50% of all Class B distributions 'including, without limitation, Back-Leverage Return, other Available Cash Flow and TCTA Proceeds' (plus 50% under § 5.4(b) if an unescrowed indemnity claim accrues).",
+            "effect": "HoldCo debt-service cash flow drops by 50% (or up to 75%-100% if stacked with indemnity sweeps), forcing DSR draws or Sponsor cure injections.",
+            "source_refs": [
+              "mn8-prairie-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses WBS management fees, proposed-tax bond calls, and data-center affiliate lease releases without protecting HoldCo Back-Leverage Return inside tax-equity partnerships."
+              },
+              "how_stopped": "L2 carves scheduled HoldCo Back-Leverage Return interest and mandatory amortization out of post-Target-Flip Cash Step-Up diversions (limiting sweeps to residual Class B equity distributions) and gates Section 5.4 indemnity sweeps on a 60-day cure."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Class B cash available for HoldCo Back-Leverage debt service after 1-year Flip Date delay",
+          "before_label": "§ 5.1(a)(i)(B) Baseline Priority",
+          "after_label": "Under § 5.1(c)/(d) Cash Step-Up",
+          "closed_label": "Under L2 Back-Leverage Carve-Out",
+          "rows": [
+            {
+              "label": "HoldCo Back-Leverage Return distribution received",
+              "before_text": "100% paid 2nd after Class A Preferred",
+              "after_text": "Cut 50% (swept to Class A until Flip Date)",
+              "closed_text": "100% scheduled debt service protected; residual swept",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 45,
+              "closed_weight": 90
+            },
+            {
+              "label": "Class A Tax Equity pre-flip cash capture",
+              "before_text": "Preferred + 19.62% of post-Back-Leverage cash",
+              "after_text": "Preferred + 19.62% + 50% of Back-Leverage & Class B",
+              "closed_text": "Preferred + up to 100% of post-debt-service residual",
+              "polarity": "mover-gain",
+              "before_weight": 30,
+              "after_weight": 85,
+              "closed_weight": 50
+            }
+          ],
+          "footnote": "MN8 Energy / Prairie BX LLC Amended and Restated LLCA §§ 5.1(a)-(d) & 5.4(b) (Form S-4 EX-10.27, Aug. 10, 2026).",
+          "source_refs": [
+            "mn8-prairie-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-11-03"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-11-03"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Target Flip Date and IRC § 6418 ITC transfer windows remain prospective as of December 2026"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-08-10"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated active renewable tax-equity and back-leverage credit stack"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "No judicial ruling as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in MN8 Energy Holdings LLC Form S-4 registration statement"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-11-03"
+          },
+          "description": "MN8 Energy borrowers, Blackstone Green Private Credit / tax-equity parties, and Natixis, New York Branch executed the Consent and Third Omnibus Amendment incorporating the Prairie BX LLC Amended and Restated Tax-Equity LLCA.",
+          "source_refs": [
+            "mn8-prairie-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-10"
+          },
+          "description": "MN8 Energy Holdings LLC publicly filed the Consent and Third Omnibus Amendment and Prairie BX LLC Agreement on SEC Form S-4 Exhibit 10.27.",
+          "source_refs": [
+            "mn8-prairie-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "HoldCo back-leverage lenders and Sponsor Class B equity relying on Priority (B) 'Back-Leverage Return' distributions to service upstream project debt",
+      "moving_party": "Class A Tax Equity Investors in the operating-partnership tax-equity vehicle (Prairie BX LLC)",
+      "protection_summary": "Section 5.1(a)(i)(B) second-priority pre-flip allocation of 'Back-Leverage Return' cash distributions to Class B Members ahead of residual cash splits.",
+      "protection_basis": "Prairie BX LLC A&R LLCA § 5.1(a)(i)(B) & Schedule 5.1(a)(i)(B) (Nov. 3, 2025 / filed Aug. 10, 2026).",
+      "holder_exposure": "Because tax-equity investors refuse direct OpCo mortgages, renewable sponsors raise debt at Class B HoldCo sized off the LLCA's 'Back-Leverage Return' line item; yet Sections 5.1(c), 5.1(d), and 5.4(b) explicitly raid 50% of that exact Back-Leverage Return upon a 1-year Flip Date slip, § 6418 ITC transfer stall, or indemnity claim, cutting HoldCo debt-service coverage in half.",
+      "mover_optionality": "Class A Tax Equity Investors accelerate recovery of their Target IRR directly out of cash earmarked for HoldCo debt service whenever merchant solar prices, curtailment, or § 6418 ITC buyer defaults slow pre-flip returns.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Triggered formulaically in favor of Class A Tax Equity Investors upon a >12-month Flip Date extension, § 6418 ITC sale failure, or unescrowed Indemnification Claim.",
+        "source_refs": [
+          "mn8-prairie-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Fires 12 months past the Target Flip Date (§ 5.1(c)), 100 days after a failed § 6418 ITC sale extending the modeled Flip Date >12 months (§ 5.1(d)), or upon an unpaid Indemnification Claim (§ 5.4(b)).",
+        "source_refs": [
+          "mn8-prairie-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Sections 5.1(c), 5.1(d), and 5.4(b) each expressly sweep 50% of Class B distributions 'including, without limitation, Back-Leverage Return, other Available Cash Flow and TCTA Proceeds.'",
+        "source_refs": [
+          "mn8-prairie-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Calculated in quarterly/monthly Distribution Date Reports and Base Case Model reruns under Article X.",
+        "source_refs": [
+          "mn8-prairie-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Swept Back-Leverage Return cash is permanently distributed to Class A Members to pay down their Target IRR until the Flip Date occurs.",
+        "source_refs": [
+          "mn8-prairie-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Structural subordination and 50% haircut of the dedicated Back-Leverage Return waterfall rung servicing HoldCo project debt.",
+        "source_refs": [
+          "mn8-prairie-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Prairie BX LLC's solar tax-equity agreement creates a dedicated second-priority 'Back-Leverage Return' rung so HoldCo lenders feel protected, then explicitly sweeps 50% of that exact Back-Leverage Return over to the Class A Tax Equity Investor whenever the Target Flip Date slips by a year or an IRC § 6418 tax-credit buyer fails to close."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "mn8-prairie-2026",
+      "locator": "Prairie BX LLC A&R LLCA (MN8 Energy Form S-4 EX-10.27, Exhibit B), § 5.1(c) (p. 67)",
+      "text": "If the Flip Date has not occurred on or before the date that is one year following the Target Flip Date, then ... on the first Distribution Date to occur after the date that is one year following the Target Flip Date and each Distribution Date thereafter until the Flip Date, 50% of all distributions to which the Class B Members would otherwise be entitled hereunder (including, without limitation, Back-Leverage Return, other Available Cash Flow and TCTA Proceeds) shall be distributed to the Class A Members, pro rata in accordance with their Class A Units, and the remainder shall be distributed to the Class B Members.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "If the Flip Date has not occurred on or before the date that is one year following the Target Flip Date",
+        "50% of all distributions to which the Class B Members would otherwise be entitled hereunder (including, without limitation, Back-Leverage Return, other Available Cash Flow and TCTA Proceeds) shall be distributed to the Class A Members"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 5.1(c) reaching directly into the Sponsor's Priority (B) Back-Leverage Return and TCTA Proceeds to sweep 50% of HoldCo debt-service cash to the Class A Tax Equity Investor until the Flip Date."
+    }
+  ],
+  "interpretation": {
+    "position": "Including 'Back-Leverage Return' inside the 50% post-Target-Flip and § 6418 ITC-failure cash step-ups (rather than sweeping only residual Section 5.1(a)(i)(D) Class B equity distributions) defeats the entire structural purpose of carving out a senior Back-Leverage Return rung for HoldCo debt service precisely during the downside irradiance or tax-law scenarios when HoldCo DSCR cushions are already thin.",
+    "strongest_counterargument": "Under IRS Revenue Procedure 2007-65 partnership-flip safe harbors, a Tax Equity Investor must bear genuine equity upside/downside rather than a fixed debt-like return, and post-Target-Flip cash sweeps protect the tax investor's yielded return without capping total project distributions.",
+    "response": "Sweeping 100% of residual Section 5.1(a)(i)(D) Sponsor equity cash after Priority (B) scheduled Back-Leverage Return fully preserves partnership-flip tax equity status while preventing an automatic HoldCo payment default and sponsor equity foreclosure.",
+    "outcome": "untested",
+    "source_refs": [
+      "mn8-prairie-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware renewable-energy tax-equity partnership and New York HoldCo back-leverage credit stack (SEC Form S-4 EX-10.27, Nov. 2025-Aug. 2026).",
+    "reviewed_sources": [
+      {
+        "id": "mn8-prairie-2026",
+        "kind": "agreement",
+        "title": "MN8 Energy Holdings LLC Form S-4 Exhibit 10.27 (Consent and Third Omnibus Amendment dated Nov. 3, 2025 with Natixis, New York Branch, appending Exhibit B: Prairie BX LLC Amended and Restated Limited Liability Company Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002136853, Acc. No. 0001628280-26-055300, EX-10.27",
+        "pin_cite": "Omnibus Amendment Recitals D-H & Prairie BX LLCA §§ 5.1(a)-(d) (pp. 67-68) & § 5.4(b) (p. 71)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2136853/000162828026055300/exhibit1027-sx4.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Executed Nov. 3, 2025 (filed Aug. 10, 2026)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the interaction between Prairie BX LLCA Section 5.1(a)(i)(B) Back-Leverage Return priority and the overriding 50% Class B cash sweeps in Sections 5.1(c), 5.1(d), and 5.4(b)."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Excel Base Case Model (Exhibit A) and Schedule 5.1(a)(i)(B) dollar amortization tables."
+    ],
+    "non_claims": [
+      "Required Lenders under MN8 Energy's Existing Credit Agreement affirmatively consented to the Prairie Tax Equity Documents via the November 3, 2025 Third Omnibus Amendment, and HoldCo back-leverage facilities commonly maintain 6-month Debt Service Reserve Accounts to buffer initial step-up quarters."
+    ]
+  },
+  "detection_prompt": "When underwriting renewable-energy HoldCo back-leverage loans or hybrid IRC § 6418 tax-equity partnerships, verify whether post-Target-Flip Cash Step-Ups, § 6418 ITC buyer-default sweeps, and Class A Indemnity offsets reach only residual Class B equity cash flow or expressly cut into the senior 'Back-Leverage Return' waterfall rung earmarked for HoldCo debt service.",
+  "related_advisories": [
+    "LVE-2026-0132",
+    "LVE-2026-0153",
+    "LVE-2026-0201"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

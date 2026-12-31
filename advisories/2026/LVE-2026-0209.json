@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0209",
+  "revision": 1,
+  "pin": "LVE-2026-0209@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0209",
+  "json_url": "https://lve.litil.ai/LVE-2026-0209.json",
+  "legacy_aliases": [],
+  "title": "The MeiraGTx / Janssen & Vir / Alnylam Combination-Product A/(A+B) Valuation Haircut & Two-Stage 75% Royalty Compression",
+  "historical_tag": "(Vir / Alnylam, 2025; MeiraGTx / Janssen, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1060@1",
+    "LVC-1008@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "New York / Delaware",
+  "affected_instrument": "MeiraGTx Holdings plc / Janssen Pharmaceuticals, Inc. RPGR Asset Purchase Agreement §§ 1.1 ('Net Sales' A/(A+B) Bundled Formula) & 2.6(c)(i)-(v) (Form 8-K EX-10.1, Apr. 16, 2026) & Vir Biotechnology, Inc. / Alnylam Pharmaceuticals, Inc. A&R Collaboration and License Agreement §§ 1.1 ('Net Sales' C/(C+D) FMV Clause) & 4.5(d) (Form 10-Q EX-10.2, May 8, 2025)",
+  "proposition": "Because biopharma license and asset-purchase agreements apply the Combination-Product or bundled A/(A+B) allocation inside the upstream definition of 'Net Sales' (allowing the commercialization partner to assign subjective fair market value whenever its proprietary companion therapy is not sold standalone) before applying downstream patent-expiry, biosimilar/generic, and third-party anti-stacking deductions capped at a 50% quarterly floor with unlimited carryforward, pairing a licensed molecule 1:1 with an unpriced in-house therapy cuts the royalty base in half first and then halves the resulting royalty rate again, compressing headline royalties by 75% without violating the nominal 50% floor.",
+  "mechanics": [
+    "Under Section 1.1 ('Net Sales') of the April 15, 2026 MeiraGTx / Janssen RPGR Gene Therapy Asset Purchase Agreement ($25M upfront, $50M milestone, and mid-teens royalties starting July 1, 2029) and Section 1.1 of the Vir Biotechnology / Alnylam A&R Collaboration and License Agreement (filed May 8, 2025), combining or bundling the licensed product with another active therapy multiplies gross/net sales by A/(A+B) using standalone a la carte prices, and if the companion component B lacks standalone sales, authorizes the commercialization party (Buyer in MeiraGTx § 1.1; Vir Bio via C/(C+D) in Vir/Alnylam § 1.1) to determine B's fair market price unilaterally in the first instance.",
+    "Downstream of the Net Sales definition, MeiraGTx / Janssen Section 2.6(c)(i)-(iv) layers three independent 50% rate haircuts onto the already-allocated Net Sales base: (i) a 50% reduction in any country lacking a Valid Patent Claim, (ii) a 50% reduction upon biosimilar entry accompanied by a >=50% four-quarter revenue drop, and (iii) a 50% credit for third-party patent license payments.",
+    "Although Section 2.6(c)(v) states that quarterly royalties 'shall not be reduced by more than fifty percent (50%)' across Sections 2.6(c)(i)-(iv), that 50% floor governs only Section 2.6(c) rate deductions (not the upstream Section 1.1 A/(A+B) Net Sales base haircut) and explicitly grants perpetual quarter-to-quarter carryforward of unused deductions until recouped in full."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "biopharma-combo-two-stage-royalty-haircut",
+        "mode": "contract",
+        "class_pin": "LVC-1060@1",
+        "scenario_title": "Upstream A/(A+B) Net Sales allocation plus downstream 50% anti-stacking floor cuts 15% royalty to 3.75%",
+        "premise": "Commercializing partner owes a 15% mid-teens royalty on $400M of annual combination/bundled therapy revenue where its proprietary companion agent B is not sold standalone.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "mgtx-janssen-2026",
+          "mgtx-8k-2026",
+          "vir-alnylam-2025"
+        ],
+        "record_outcome": "Active market baseline in Vir / Alnylam EX-10.2 (May 8, 2025) and MeiraGTx / Janssen EX-10.1 (Apr. 16, 2026); unlitigated as of Dec. 2026.",
+        "steps": [
+          {
+            "id": "bundle-with-unpriced-proprietary-agent",
+            "actor": "Commercializing Licensee / Buyer",
+            "clause_gate": "Art. 1 'Net Sales' A/(A+B) & C/(C+D) FMV Clause",
+            "move": "Markets the licensed therapy in a $400M single-price bundle or fixed-dose combination with an unpriced proprietary companion molecule and assigns equal 50/50 imputed fair market value.",
+            "effect": "Cuts recognized Net Sales upstream from $400M to $200M (delaying $250M cumulative Net Sales milestones and halving base royalties from $60M to $30M before any Section 2.6(c) reduction).",
+            "source_refs": [
+              "mgtx-janssen-2026",
+              "mgtx-8k-2026",
+              "vir-alnylam-2025"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 sweeps upstream Combination Product A/(A+B) and C/(C+D) allocations inside a single unified 50% floor against standalone headline pricing and mandates independent baseball arbitration for any unpriced companion active."
+            }
+          },
+          {
+            "id": "stack-downstream-50-percent-deductions",
+            "actor": "Commercializing Licensee / Buyer",
+            "clause_gate": "APA § 2.6(c)(i)-(iii) / License § 4.5(d)",
+            "move": "Applies 50% third-party patent anti-stacking credits and ex-U.S. post-patent know-how step-downs against the $30M Table 3 royalty.",
+            "effect": "Halves the remaining $30M Table 3 royalty to $15M (3.75% effective yield on $400M gross therapy revenue) while respecting Section 2.6(c)(v)'s nominal 50% floor.",
+            "source_refs": [
+              "mgtx-janssen-2026",
+              "vir-alnylam-2025"
+            ]
+          },
+          {
+            "id": "carry-forward-excess-credits-perpetually",
+            "actor": "Commercializing Licensee / Buyer",
+            "clause_gate": "APA § 2.6(c)(v) Carryforward Proviso",
+            "move": "Carries forward all quarterly deductions blocked by the 50% Section 2.6(c)(v) cap into subsequent Calendar Quarters until exhausted in full.",
+            "effect": "Locks the licensor permanently at the compressed 3.75% effective payout across peak commercial years.",
+            "source_refs": [
+              "mgtx-janssen-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Annual cash royalty on $400M combination therapy revenue",
+          "before_label": "15% Headline Rate",
+          "after_label": "Two-Stage Haircut",
+          "closed_label": "With LVC-1060@1 L1 Rider",
+          "rows": [
+            {
+              "label": "Licensor annual royalty and $250M milestone credit",
+              "before_text": "$60.0M/yr (15.0%); $400M credited to milestone",
+              "after_text": "$15.0M/yr (3.75% effective); $200M milestone base",
+              "closed_text": ">=$30.0M/yr (7.5% unified floor; arbitrated B FMV)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 25,
+              "closed_weight": 60
+            },
+            {
+              "label": "Commercializer retained share of $400M bundle revenue",
+              "before_text": "85.0% ($340.0M retained; max 50% single floor)",
+              "after_text": "96.25% ($385.0M retained + perpetual carryforward)",
+              "closed_text": "Capped at 92.5% unified ceiling; no floor carryforward",
+              "polarity": "mover-gain",
+              "before_weight": 50,
+              "after_weight": 96,
+              "closed_weight": 70
+            }
+          ],
+          "footnote": "Modeled on MeiraGTx / Janssen APA §§ 1.1 & 2.6(c) (Apr. 16, 2026) and Vir / Alnylam EX-10.2 (May 8, 2025) applied to an illustrative $400M combination launch.",
+          "source_refs": [
+            "mgtx-janssen-2026",
+            "mgtx-8k-2026",
+            "vir-alnylam-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-04-15"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-04-15"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Commercial royalty period on RPGR Product commences July 1, 2029"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-05-08"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated SEC EDGAR contract record"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in standard biopharma Net Sales and anti-stacking architectures"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-05-08"
+          },
+          "description": "Vir Biotechnology filed its A&R Collaboration and License Agreement with Alnylam containing A/(A+B) and unilateral Vir C/(C+D) fair-market-value allocation ahead of Section 4.5(d) multi-prong royalty reductions.",
+          "source_refs": [
+            "vir-alnylam-2025"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-15"
+          },
+          "description": "MeiraGTx and Janssen executed the RPGR Asset Purchase Agreement pairing upstream A/(A+B) and Buyer fair-market-price Net Sales allocation with Section 2.6(c)(i)-(v) 50% step-downs and perpetual carryforward.",
+          "source_refs": [
+            "mgtx-janssen-2026",
+            "mgtx-8k-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Discovery biotech or divested-asset licensor (Alnylam / Janssen Seller) relying on mid-teens headline Net Sales royalties and a 50% quarterly royalty-reduction floor",
+      "moving_party": "Commercializing licensee or buyer (Vir Bio / MeiraGTx Buyer) bundling or co-formulating the licensed therapy with an unpriced proprietary companion product while stacking third-party IP and patent-expiry deductions",
+      "protection_summary": "Mid-teens tiered Net Sales royalties protected by an express Section 2.6(c)(v) 50% quarterly aggregate royalty-reduction floor.",
+      "protection_basis": "MeiraGTx / Janssen APA §§ 1.1 & 2.6(c)(i)-(v) (Apr. 15, 2026); Vir / Alnylam A&R License §§ 1.1 & 4.5(d) (May 8, 2025).",
+      "holder_exposure": "Headline royalties suffer two sequential 50%+ haircuts (first via A/(A+B) or unilateral B fair-market-value dilution inside Net Sales, then via stacked 50% Section 2.6(c) rate deductions with perpetual carryforward), cutting effective cash royalties by 75% or more.",
+      "mover_optionality": "Commercializer launches a fixed-dose or single-price bundle pairing the licensed molecule with an unpriced internal asset, assigns a high imputed fair market price to B, and carries excess third-party/step-down credits forward across every future quarter.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Commercializing buyer/licensee controls product bundling and sets initial imputed fair market value when companion product B is not sold a la carte.",
+        "source_refs": [
+          "mgtx-janssen-2026",
+          "vir-alnylam-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered upon marketing a fixed-dose Combination Product or single-price bundled offering alongside third-party IP licenses, patent expiry, or biosimilar entry.",
+        "source_refs": [
+          "mgtx-janssen-2026",
+          "vir-alnylam-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "A/(A+B) reduces 'Net Sales' upstream in Article 1, whereas the 50% floor in Section 2.6(c)(v) caps only downstream reductions under Sections 2.6(c)(i)-(iv).",
+        "source_refs": [
+          "mgtx-janssen-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Reported post-quarter in periodic Sales & Royalty Reports (or Vir Bio valuation notices subject to narrow objection windows).",
+        "source_refs": [
+          "mgtx-janssen-2026",
+          "vir-alnylam-2025"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Licensor is limited to royalty-audit or valuation-dispute procedures while carryforward deductions persist across future quarters.",
+        "source_refs": [
+          "mgtx-janssen-2026",
+          "vir-alnylam-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Compounds an upstream Net Sales base haircut with a downstream 50% rate cut plus indefinite deduction carryforward (e.g., 15% headline compressed to 3.75% effective).",
+        "source_refs": [
+          "mgtx-janssen-2026",
+          "mgtx-8k-2026",
+          "vir-alnylam-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Because the A/(A+B) combination-product haircut operates inside the Article 1 definition of Net Sales while the 50% aggregate royalty floor polices only Section 2.6(c)'s downstream patent-expiry, biosimilar, and third-party license deductions, bundling a licensed therapy 1:1 with an unpriced internal product compresses a 15% headline royalty to 3.75% without ever breaching the 50% floor."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "mgtx-janssen-2026",
+      "locator": "MeiraGTx / Janssen APA § 1.1 ('Net Sales' Bundled A/(A+B) & Buyer Imputed Fair-Market-Price Clause, p. 11)",
+      "text": "Net Sales will be calculated based on the product of (i) the gross amount invoiced for the bundled offering, multiplied by (ii) the fraction A/(A+B), where A is the actual sale price of the RPGR Product in the applicable region or country during the applicable time period if sold on an a la carte basis and B is the actual sale price of such other product in the applicable region or country during the applicable time period if sold on an a la carte basis (but only if such other product is marketed and sold on an a la carte basis in the applicable region or country during the applicable time period).",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the product of (i) the gross amount invoiced for the bundled offering, multiplied by (ii) the fraction A/(A+B)",
+        "B is the actual sale price of such other product in the applicable region or country"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 1.1 reducing Net Sales upstream via A/(A+B) before Table 3 royalty tiers or Section 2.6(c) floors apply."
+    },
+    {
+      "source_ref": "vir-alnylam-2025",
+      "locator": "Vir / Alnylam A&R Collaboration Agreement § 1 ('Net Sales' Unilateral C/(C+D) Fair-Market-Value Fallback, p. 9)",
+      "text": "If such average sale price cannot be determined for both the Sole Compound Product and all other active compounds or active ingredients included in the Combination Product, Net Sales for the purposes of determining milestones and royalties shall be calculated by multiplying the Net Sales of the Combination Product by the fraction of C/(C+D) where C is the fair market value of the Sole Compound Product and D is the fair market value of all other active compounds or active ingredients included in the Combination Product. In such event, Vir Bio shall in good faith make a determination of the respective fair market values",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "multiplying the Net Sales of the Combination Product by the fraction of C/(C+D)",
+        "D is the fair market value of all other active compounds",
+        "Vir Bio shall in good faith make a determination of the respective fair market values"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Vir / Alnylam Net Sales clause delegating initial C/(C+D) fair-market-value allocation to the licensee when companion actives lack standalone pricing."
+    },
+    {
+      "source_ref": "mgtx-janssen-2026",
+      "locator": "MeiraGTx / Janssen APA § 2.6(c)(iii) (50% Third-Party Patent Offset Subject to Downstream-Only 50% Floor, p. 25)",
+      "text": "On an RPGR Product-by-RPGR Product and country-by-country basis, during the Royalty Term, Buyer may deduct from any royalties payable by Buyer to Seller under this Section 2.6(c) , an amount equal to fifty percent (50%) of any payments made by Buyer, its Affiliates or its or their Licensees to a Third Party that is not a Licensee in consideration for a right or license under such Third Party's interest in any Patent that is necessary for the Exploitation of such RPGR Product in the applicable country in the Territory.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Buyer may deduct from any royalties payable by Buyer to Seller under this Section 2.6(c)",
+        "fifty percent (50%) of any payments made by Buyer",
+        "Patent that is necessary for the Exploitation of such RPGR Product"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 2.6(c)(iii) layering a 50% third-party patent deduction (with perpetual carryforward under § 2.6(c)(v)) onto the post-A/(A+B) royalty."
+    }
+  ],
+  "interpretation": {
+    "position": "Placing Combination-Product A/(A+B) and unilateral fair-market-value C/(C+D) haircuts inside the upstream Net Sales definition while restricting the 50% royalty floor to downstream anti-stacking, generic, and patent-expiry clauses lets a commercializing licensee cut effective royalties by 75% instead of 50% and suppress sales-milestone attainment simultaneously.",
+    "strongest_counterargument": "When a licensee contributes a second active pharmaceutical ingredient or companion therapy to a fixed-dose combination, paying royalties on 100% of the combined price would overcompensate the single-component licensor.",
+    "response": "Allowing the licensee to assign an un-floored imputed fair market value to an unpriced internal companion asset and then stack another 50% of perpetual carryforward deductions (including third-party patents provoked by the combination regimen) double-counts compression unless a unified floor and independent valuation cap both stages.",
+    "outcome": "untested",
+    "source_refs": [
+      "mgtx-janssen-2026",
+      "mgtx-8k-2026",
+      "vir-alnylam-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "2025 to 2026 SEC EDGAR Form 8-K and Form 10-Q biopharma license and asset-purchase agreements.",
+    "reviewed_sources": [
+      {
+        "id": "mgtx-janssen-2026",
+        "kind": "agreement",
+        "title": "MeiraGTx Holdings plc Form 8-K Exhibit 10.1 (Asset Purchase Agreement with Janssen Pharmaceuticals, Inc. for RPGR Gene Therapy)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001735438, Acc. No. 0001104659-26-044028, EX-10.1",
+        "pin_cite": "§ 1.1 ('Net Sales' Bundled A/(A+B) Formula, p. 11) & § 2.6(c)(i)-(v) (Royalty Reductions & 50% Floor Carryforward, pp. 25-26)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1735438/000110465926044028/mgtx-20260415xex10d1.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Executed Apr. 15, 2026 (filed Apr. 16, 2026)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "mgtx-8k-2026",
+        "kind": "filing",
+        "title": "MeiraGTx Holdings plc Form 8-K Reporting Janssen RPGR Asset Purchase Agreement ($25M Upfront, $50M Milestone & Mid-Teens Royalties)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001735438, Acc. No. 0001104659-26-044028, Item 1.01",
+        "pin_cite": "Item 1.01 (pp. 1-2)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1735438/000110465926044028/mgtx-20260415x8k.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Apr. 16, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "vir-alnylam-2025",
+        "kind": "agreement",
+        "title": "Vir Biotechnology, Inc. Q1 2025 Form 10-Q Exhibit 10.2 (Amended and Restated Collaboration and License Agreement with Alnylam Pharmaceuticals, Inc.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001706431, Acc. No. 0001628280-25-023291, EX-10.2",
+        "pin_cite": "§ 1 ('Net Sales' Combination Product A/(A+B) & Unilateral C/(C+D) FMV Determination, p. 9) & § 4.5(d)(i)-(iv) (p. 20)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1706431/000162828025023291/a20250331-q1ex102amendedan.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed May 8, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the two-stage interaction between upstream Net Sales combination/bundling fractions and downstream royalty-reduction floors on redacted Table 3 mid-teens royalty tiers."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Schedule Table 3 exact percentage sub-tiers redacted under Regulation S-K Item 601(b)(10)(iv)."
+    ],
+    "non_claims": [
+      "Does not claim either commercialization party has launched a bundled RPGR or HBV combination product as of December 2026."
+    ]
+  },
+  "detection_prompt": "Check whether the aggregate Royalty Floor section cross-references only the Royalty Reduction subsections (patent expiry, generic competition, third-party anti-stacking) while leaving the Article 1 Net Sales Combination-Product A/(A+B) or C/(C+D) fair-market-value fraction uncapped upstream, and verify whether barred quarterly deductions carry forward indefinitely.",
+  "related_advisories": [
+    "LVE-2026-0013",
+    "LVE-2026-0108",
+    "LVE-2026-0109",
+    "LVE-2026-0210"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

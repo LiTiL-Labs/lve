@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0207",
+  "revision": 1,
+  "pin": "LVE-2026-0207@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0207",
+  "json_url": "https://lve.litil.ai/LVE-2026-0207.json",
+  "legacy_aliases": [],
+  "title": "The Anglo Irish Bank €0.01-per-€1,000 Coercive Exit-Consent Minority Expropriation & English Majority-Abuse Bar",
+  "historical_tag": "(Assénagon Asset Mgmt. S.A. v. Irish Bank Resolution Corp., [2012] EWHC 2090 (Ch))",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1059@1",
+    "LVC-1014@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure",
+    "Corporate Governance"
+  ],
+  "governing_law": "England and Wales",
+  "affected_instrument": "Anglo Irish Bank Corporation Limited (subsequently Irish Bank Resolution Corporation Limited) 2017 Subordinated Floating Rate Notes Trust Deed (dated Aug. 15, 2001 with Deutsche Bank Trustee Co. Limited, as supplemented June 15, 2007) & Oct. 21, 2010 Exchange Offer / Extraordinary Resolution Exit Consent (adjudicated [2012] EWHC 2090 (Ch), Briggs J., July 27, 2012)",
+  "proposition": "In October 2010, nationalized Anglo Irish Bank offered holders of its English-law 2017 Subordinated Notes 20 cents on the euro in new government-guaranteed notes on condition that every tendering holder commit irrevocably before the meeting deadline to vote for a 75% Extraordinary Resolution inserting an immediate issuer call option to redeem all non-exchanged notes at €0.01 per €1,000 face value (redeeming holdout Assénagon's €17 million position for €170); in a landmark English-law counterweight to permissive U.S. exit-consent doctrine (Katz v. Oak Industries / Marblegate), Mr. Justice Briggs struck down the exit consent on both Trust Deed disenfranchisement and the equitable rule barring a majority from lending its modification power to a purely coercive threat expropriating minority bondholders for nominal consideration.",
+  "mechanics": [
+    "Under the 2001 Trust Deed (as supplemented on June 15, 2007), a 75% three-quarters majority at a duly convened bondholders' meeting could pass an Extraordinary Resolution modifying the terms of the €750 million 2017 Subordinated Floating Rate Notes (including reducing principal or varying redemption terms), subject to a standard disenfranchisement proviso excluding notes held beneficially 'by or for the benefit of the Issuer.'",
+    "On October 21, 2010, Anglo Irish Bank launched a distressed Exchange Offer at €0.20 of New Government-Guaranteed Notes per €1.00 of Existing 2017 Notes, structured around a pre-meeting prisoner's dilemma: to tender before the November 19, 2010 cutoff, every holder had to deliver an irrevocable proxy voting in favor of an Extraordinary Resolution granting the Bank an immediate option to redeem all untendered 2017 Notes at €0.01 per €1,000 of face value (a 99.999% wipeout), with zero post-vote grace window (locus poenitentiae) for dissenters to accept the €0.20 exchange if the vote passed. After 92.03% tendered and voted yes, the Bank redeemed Assénagon Asset Management's €17 million of untendered notes for a wire of €170.",
+    "In Assénagon Asset Management S.A. v. Irish Bank Resolution Corp. Ltd. [2012] EWHC 2090 (Ch) (July 27, 2012), Mr. Justice Briggs declared the resolution invalid and the €170 redemption void on two independent grounds: (1) once the Bank accepted the Exchange Offers prior to the meeting, the tendered notes were beneficially held for the Bank's benefit and disenfranchised from voting, and (2) under English equitable abuse-of-majority principles (British America Nickel / Redwood Master Fund), a majority cannot lawfully vote for a resolution whose sole function is 'a coercive threat which the issuer invites the majority to levy against the minority' to expropriate minority rights for nominal consideration with zero conceivable benefit to the modified class."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "assenagon-nominal-call-exit-consent",
+        "mode": "contract",
+        "class_pin": "LVC-1059@1",
+        "scenario_title": "Pre-meeting €0.20 exchange tied to 75% exit-consent €0.01-per-€1,000 holdout call invalidated under English majority-oppression doctrine",
+        "premise": "Nationalized bank seeks to retire €750M of English-law 2017 Subordinated Notes at 20 cents on the euro while intimidating holdouts against retaining par claims.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "assenagon-ewhc-2012"
+        ],
+        "record_outcome": "Extraordinary Resolution and €170 redemption declared unlawful and void by the English High Court ([2012] EWHC 2090 (Ch), July 27, 2012), restoring Assénagon's €17M notes.",
+        "steps": [
+          {
+            "id": "prisoners-dilemma-exchange-launch",
+            "actor": "Anglo Irish Bank",
+            "clause_gate": "Oct. 21, 2010 Exchange Offer Memorandum & 2001 Trust Deed",
+            "move": "Offers €0.20 of New Guaranteed Notes per €1.00 of 2017 Notes with a pre-meeting deadline requiring every tendering holder to vote for a €0.01-per-€1,000 issuer call on untendered notes.",
+            "effect": "Dispersed holders face 99.999% loss if they decline and 75% tender; 92.03% tender before the meeting.",
+            "source_refs": [
+              "assenagon-ewhc-2012"
+            ]
+          },
+          {
+            "id": "nominal-redemption-execution",
+            "actor": "92.03% Tendering Proxies & Bank",
+            "clause_gate": "75% Extraordinary Resolution & New Call Option",
+            "move": "Passes the exit-consent resolution using accepted-exchange proxies and exercises the new call option to redeem Assénagon's €17,000,000 untendered notes for €170.",
+            "effect": "Attempts to expropriate 99.999% of minority principal outside statutory bank insolvency.",
+            "source_refs": [
+              "assenagon-ewhc-2012"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 contractually codifies Assénagon across both NY and English indentures by requiring 100% affected-holder consent for any sub-par redemption option or discriminatory exchange amendment and disenfranchising all securities tendered for exchange."
+            }
+          },
+          {
+            "id": "chancery-invalidation",
+            "actor": "High Court of Justice (Briggs J.)",
+            "clause_gate": "Trust Deed Disenfranchisement & Abuse-of-Majority Rule",
+            "move": "Holds accepted-exchange notes were disenfranchised as held for the Bank's benefit and strikes down the exit consent as an unlawful coercive threat oppressing the minority.",
+            "effect": "€170 redemption is voided and Assénagon retains its full €17M 2017 Notes claim.",
+            "source_refs": [
+              "assenagon-ewhc-2012"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Holdout recovery on €17,000,000 face amount of 2017 Subordinated Notes",
+          "before_label": "Unmodified 2017 Subordinated Notes",
+          "after_label": "Under Bank's €0.01/€1,000 Exit Consent",
+          "closed_label": "Chancery Ruling / L1 Unanimity Rider",
+          "rows": [
+            {
+              "label": "Minority holdout principal claim preserved",
+              "before_text": "€17,000,000 par claim + floating coupon",
+              "after_text": "€170 cash wipeout (99.999% expropriation)",
+              "closed_text": "€17,000,000 par claim restored (void exit consent)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Issuer ability to confiscate non-tendering stub",
+              "before_text": "Bound by par maturity unless uniform CAC drag",
+              "after_text": "92% exiting holders vote €0.01/€1,000 minority wipeout",
+              "closed_text": "Blocked by disenfranchisement & majority-oppression bar",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 98,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Assénagon Asset Management S.A. v. Irish Bank Resolution Corp. Ltd. [2012] EWHC 2090 (Ch) (Briggs J., July 27, 2012).",
+          "source_refs": [
+            "assenagon-ewhc-2012"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2007-06-15"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2007-06-15"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2010-10-21"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2010-10-21"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2011-05-18"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2012-07-27"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2012-07-27"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2007-06-15"
+          },
+          "description": "Anglo Irish Bank issued its 2017 Subordinated Floating Rate Notes under its English-law 2001 Trust Deed with Deutsche Bank Trustee Co. Limited.",
+          "source_refs": [
+            "assenagon-ewhc-2012"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2010-10-21"
+          },
+          "description": "Anglo Irish Bank launched its €0.20-per-€1.00 Exchange Offer tied to a mandatory exit-consent Extraordinary Resolution inserting a €0.01-per-€1,000 redemption call, redeeming Assénagon's €17M notes for €170 after 92.03% tendered.",
+          "source_refs": [
+            "assenagon-ewhc-2012"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2012-07-27"
+          },
+          "description": "Chancery Division (Briggs J.) in [2012] EWHC 2090 (Ch) declared the exit-consent Extraordinary Resolution invalid on both issuer-beneficial disenfranchisement and unlawful majority oppression of the minority.",
+          "source_refs": [
+            "assenagon-ewhc-2012"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Non-tendering minority subordinated bondholders (€17M position held by Assénagon Asset Management S.A.)",
+      "moving_party": "Distressed Bank Issuer (Anglo Irish Bank / IBRC) and 92.03% tendering bondholder majority voting mandatory exit proxies",
+      "protection_summary": "Par maturity repayment right on 2017 Notes and English equitable implied constraint requiring class majorities to exercise modification powers bona fide for the benefit of the class as a whole.",
+      "protection_basis": "2001 Trust Deed (as supplemented June 15, 2007) and English abuse-of-majority doctrine ([2012] EWHC 2090 (Ch)).",
+      "holder_exposure": "Unlike U.S. Trust Indenture Act § 316(b) indentures (which forbid majority reduction of principal or maturity without 100% consent, channeling U.S. exit consents into covenant/collateral strips), English-law collective action clauses allow 75% majorities to modify principal and redemption terms directly, tempting issuers to pair pre-meeting tender cutoffs with 99.999% punitive nominal-call wipeouts.",
+      "mover_optionality": "Issuer exploits dispersed bondholders' inability to coordinate a >25% blocking stake before the tender deadline to coerce near-100% participation in an 80%-haircut exchange while attempting to extinguish holdouts for €0.01 per €1,000.",
+      "who": {
+        "value": "coalition",
+        "detail": "Designed by the Issuer and enacted via irrevocable proxies of 92.03% tendering bondholders voting at the bondholders' meeting.",
+        "source_refs": [
+          "assenagon-ewhc-2012"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Conditioned on securing a 75% Extraordinary Resolution majority at a quorate bondholders' meeting under the Trust Deed.",
+        "source_refs": [
+          "assenagon-ewhc-2012"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Literal 75% Extraordinary Resolution power to modify redemption terms conflicted with both the Trust Deed's issuer-beneficial disenfranchisement clause and the English implied equitable bar on minority oppression.",
+        "source_refs": [
+          "assenagon-ewhc-2012"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Publicly disclosed in the October 21, 2010 Exchange Offer Memorandum with pre-meeting proxy cutoff on November 19, 2010.",
+        "source_refs": [
+          "assenagon-ewhc-2012"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "High Court invalidated the Extraordinary Resolution and voided the €170 redemption, restoring Assénagon's €17M 2017 Notes in full.",
+        "source_refs": [
+          "assenagon-ewhc-2012"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Attempted 99.999% expropriation of €17,000,000 principal into a €170 nominal call payout.",
+        "source_refs": [
+          "assenagon-ewhc-2012"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Anglo Irish Bank coupled a 20-cent bond exchange with a pre-meeting exit consent letting 75% of tendering holders vote to redeem any holdout's bonds for €0.01 per €1,000, wiping Assénagon's €17 million stake down to €170 until Mr. Justice Briggs struck the resolution down as an unlawful coercive threat and disenfranchised the already-accepted tender proxies."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "assenagon-ewhc-2012",
+      "locator": "Assénagon Asset Mgmt. S.A. v. Irish Bank Resolution Corp. Ltd. [2012] EWHC 2090 (Ch), paras. 85-86 (Briggs J.)",
+      "text": "The exit consent is, quite simply, a coercive threat which the issuer invites the majority to levy against the minority, nothing more or less. Its only function is the intimidation of a potential minority, based upon the fear of any individual member of the class that, by rejecting the exchange and voting against the resolution, he (or it) will be left out in the cold. This form of coercion is in my judgment entirely at variance with the purposes for which majorities in a class are given power to bind minorities, and it is no answer for them to say that it is the issuer which has required or invited them to do so.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "a coercive threat which the issuer invites the majority to levy against the minority, nothing more or less",
+        "by rejecting the exchange and voting against the resolution, he (or it) will be left out in the cold",
+        "entirely at variance with the purposes for which majorities in a class are given power to bind minorities"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Mr. Justice Briggs invalidating punitive exit-consent holdout wipeouts under English law as an abusive exercise of majority class modification power."
+    }
+  ],
+  "interpretation": {
+    "position": "Assénagon exposes both the structural trap of pre-vote exchange cutoffs paired with punitive holdout amendments AND the sharp jurisdictional divide between English and New York debt contracts: under English law, exiting holders cannot vote to destroy a stub class they are leaving behind, whereas under New York law (where Katz v. Oak Industries imposes no inter-bondholder class duty), minority protection against coercive exit consents depends entirely on explicit unanimous sacred rights, disenfranchisement of tendered notes, and mandatory post-vote equal-terms tender windows.",
+    "strongest_counterargument": "Without strong exit-consent disincentives outside statutory insolvency, free-riding holdout funds buy blocking or stub positions at distressed prices to demand 100-cent par bailouts funded by the 92% majority accepting a 20-cent restructuring.",
+    "response": "English-law 75% CACs can prevent holdout free-riding cleanly and lawfully via a uniform drag-along resolution binding 100% of the class into the exact same €0.20 New Notes (or offering a post-vote locus poenitentiae window to join on equal terms), rather than confiscating dissenters at €0.00001 while giving assenters €0.20.",
+    "outcome": "rejected",
+    "source_refs": [
+      "assenagon-ewhc-2012"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "English High Court (Chancery Division) corporate/bank bond exit-consent and majority-oppression doctrine ([2012] EWHC 2090 (Ch)).",
+    "reviewed_sources": [
+      {
+        "id": "assenagon-ewhc-2012",
+        "kind": "opinion",
+        "title": "Assénagon Asset Management S.A. v. Irish Bank Resolution Corporation Limited (formerly Anglo Irish Bank Corporation Limited) [2012] EWHC 2090 (Ch)",
+        "publisher": "High Court of Justice of England and Wales (Chancery Division) / European Financial Markets Lawyers Group Archive",
+        "citation": "Case No. HC11C01320, [2012] EWHC 2090 (Ch)",
+        "pin_cite": "Briggs J., paras. 1-14 (Facts & €0.01 per €1,000 Exit Consent), paras. 53-67 (Disenfranchisement) & paras. 84-87 (Coercive Threat & Minority Oppression)",
+        "url": "https://www.efmlg.org/Docs/Meeting%2043/Item%2010%20-%20Judgement%20of%20the%20Royal%20Courts%20of%20Justice%20-%20Assenagon%20Asset%20Management%20vs%20Irish%20Bank%20Resolution%20Corporation.pdf",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided July 27, 2012",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Governs English-law bond trust deeds and collective modification clauses; contrasts directly with New York and Delaware exit-consent doctrine (Katz v. Oak Industries; Marblegate) where majority votes lack an implied fiduciary/class-benefit duty among bondholders."
+    ],
+    "documents_not_reviewed": [
+      "Post-judgment settlement order calculating Assénagon's final principal and accrued Euribor interest recovery against IBRC (before IBRC's February 2013 special liquidation)."
+    ],
+    "non_claims": [
+      "English law continues to uphold non-oppressive consent fees (Azevedo v. Imcopa [2013] EWCA Civ 364) and drag-along restructuring resolutions that apply uniform exchange economics equally across consenting and dissenting holders without punitive nominal holdout wipeouts (agreements where dissenters receive the exact same €0.20 consideration rather than €0.00001)."
+    ]
+  },
+  "detection_prompt": "In English-law and New York-law bond indentures and distressed exchange offers, verify (1) whether notes committed to an exchange offer are expressly disenfranchised as beneficially held for the issuer prior to the amendment vote, (2) whether amendments inserting sub-par call options or discriminatory economics between tendering and non-tendering holders require 100% consent, and (3) whether exchange offers provide a post-vote equal-terms tender window (locus poenitentiae) rather than an irrevocable pre-meeting prisoner's-dilemma cutoff.",
+  "related_advisories": [
+    "LVE-2026-0009",
+    "LVE-2026-0071",
+    "LVE-2026-0114",
+    "LVE-2026-0125"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

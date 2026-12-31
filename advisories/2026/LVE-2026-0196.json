@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0196",
+  "revision": 1,
+  "pin": "LVE-2026-0196@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0196",
+  "json_url": "https://lve.litil.ai/LVE-2026-0196.json",
+  "legacy_aliases": [],
+  "title": "The Apollo Commercial REIT 3x Base-Plus-Incentive Termination Poison Pill, Two-Thirds Non-Renewal Lock & Portfolio-Sale Condition",
+  "historical_tag": "(Apollo Commercial Real Estate Finance, Inc., 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1057@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Apollo Commercial Real Estate Finance, Inc. Amended and Restated Management Agreement § 13(a)-(b) (Form 8-K EX-10.1, dated Apr. 24, 2026) paired with Athene Asset Purchase Agreement Form 8-K (Jan. 28, 2026) and FY2025 Form 10-K/A (filed Apr. 30, 2026)",
+  "proposition": "Even as Apollo Commercial Real Estate Finance (ARI) sold virtually its entire commercial real-estate loan portfolio on April 24, 2026 to sister Apollo subsidiary Athene Holding Ltd., ARI's 2009 external Management Agreement carried a ~$102.6 million (3x $34.2 million annual fee) non-renewal penalty and Athene's Purchase Agreement conditioned closing the portfolio sale itself on ARI executing an Amended and Restated Management Agreement (EX-10.1) that renews automatically every year unless two-thirds of Independent Directors give 180 days' notice (subject to a 45-day Manager renegotiation veto) and expands Section 13(b)'s cash Termination Fee poison pill to 3x trailing 24-month average annual Base Management Fees plus newly added 20% Incentive Compensation.",
+  "mechanics": [
+    "Prior to April 2026, Apollo Commercial Real Estate Finance, Inc. (ARI) paid Apollo affiliate ACREFI Management, LLC a 1.5% stockholders'-equity Base Management Fee ($34.2 million in FY2025 per the April 30, 2026 Form 10-K/A, with zero incentive fee), protected by an automatic annual renewal and a 3x trailing 24-month Base Management Fee termination penalty (~$102.6 million) that led ARI's Board in February 2026 to determine 'not to terminate our Original Management Agreement' even while liquidating its loan book.",
+    "In the January 27, 2026 Asset Purchase Agreement (Form 8-K, Jan. 28, 2026; closed Apr. 24, 2026), sister Apollo subsidiary Athene Holding Ltd. agreed to buy ARI's entire commercial real-estate loan portfolio (except two loans totaling $146 million) at 99.7% of commitments, but clause (iii) of the closing conditions expressly conditioned the portfolio sale on ARI executing a new Amended and Restated Management Agreement with Apollo's Manager.",
+    "Under Section 13(a)-(b) of the April 24, 2026 Amended and Restated Management Agreement (Form 8-K EX-10.1), the contract renews automatically every April 24 unless at least two-thirds of Independent Directors agree 180 days in advance that performance is materially detrimental or compensation is unfair (in which case the Manager can serve a Notice of Proposal to Negotiate to nullify non-renewal upon agreeing revised fees), and even upon a valid Section 13(a) non-renewal ARI must pay an immediate lump-sum cash Termination Fee equal to 'three times the sum of the average annual Base Management Fee and Incentive Compensation during the 24-month period immediately preceding the date of such termination,' ratcheting the poison pill upward to include the newly introduced 20% ROE Incentive Fee."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "ari-3x-termination-pill-reentrenchment",
+        "mode": "contract",
+        "class_pin": "LVC-1057@1",
+        "scenario_title": "98% loan-portfolio sale to sibling insurer locks in expanded 3x (Base + Incentive) non-renewal poison pill",
+        "premise": "Trading below book value, an externally managed mREIT agrees to sell virtually its entire loan portfolio for cash, raising the question whether to return capital / internalize or preserve the external Manager.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "ari-mgmt-2026",
+          "ari-8k-apr2026",
+          "ari-8k-jan2026",
+          "ari-10ka-2026"
+        ],
+        "record_outcome": "Board declined to terminate Original Agreement in Feb. 2026 ($34.2M FY25 fees = ~$102.6M 3x fee) and closed the Athene portfolio sale on Apr. 24, 2026 conditioned on executing the expanded 3x (Base + Incentive) A&R Management Agreement.",
+        "steps": [
+          {
+            "id": "legacy-3x-nonrenewal-deterrent",
+            "actor": "ARI Board of Directors",
+            "clause_gate": "Original 2009 Mgmt Agmt § 13 (3x Base Fee)",
+            "move": "Evaluates terminating the Manager in Feb. 2026 alongside selling the CRE loan portfolio, confronting a 3x trailing Base Fee (~$102.6M on $34.2M FY25 fees).",
+            "effect": "Board determines not to terminate the external Manager rather than burn ~$102.6M of stockholder cash.",
+            "source_refs": [
+              "ari-10ka-2026",
+              "ari-8k-apr2026"
+            ]
+          },
+          {
+            "id": "affiliate-sale-closing-condition",
+            "actor": "Athene Holding Ltd. & ACREFI Management",
+            "clause_gate": "Jan. 27, 2026 Purchase Agmt Closing Condition (iii)",
+            "move": "Condition Athene's cash purchase of ARI's entire CRE loan portfolio (at 99.7%) on ARI executing the new A&R Management Agreement.",
+            "effect": "Ties stockholder liquidity on the loan-book sale directly to re-entrenching Apollo's external advisory contract.",
+            "source_refs": [
+              "ari-8k-jan2026"
+            ]
+          },
+          {
+            "id": "expanded-3x-base-plus-incentive-lock",
+            "actor": "Company & Manager",
+            "clause_gate": "Apr. 24, 2026 A&R Mgmt Agmt § 13(a)-(b)",
+            "move": "Execute EX-10.1 keeping the 2/3 Independent-Director / 180-day non-renewal gate while expanding the 3x Termination Fee to cover both Base Management Fees and new 20% Incentive Compensation.",
+            "effect": "Perpetuates a multi-year cash exit barrier against future non-renewal, internalization, or wind-down.",
+            "source_refs": [
+              "ari-mgmt-2026",
+              "ari-8k-apr2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 drops the non-renewal vote to a simple majority of Independent Directors and strips Incentive Compensation out of the Termination Fee, but still leaves a ~$102.6M (3x Base Fee) obstacle blocking post-portfolio-sale wind-down."
+              },
+              "how_stopped": "L2 caps non-renewal Termination Fees at <=1.5x Base Management Fees in normal operations and steps the Termination Fee down to $0 upon disposition of more than 50% of the Company's portfolio assets."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Stockholder cost to non-renew external Manager upon 98% portfolio liquidation",
+          "before_label": "1940 Act / Internalized REIT Baseline",
+          "after_label": "Under ARI Apr. 2026 EX-10.1 § 13(a)-(b)",
+          "closed_label": "Under L2 >50%-Sale Zero-Fee Sunset Rider",
+          "rows": [
+            {
+              "label": "Stockholder NAV retained upon post-sale wind-down / non-renewal",
+              "before_text": "60-day majority termination at $0 penalty",
+              "after_text": "2/3 supermajority + 180d + 3x (Base + 20% Incentive)",
+              "closed_text": "Majority vote + $0 Termination Fee after >50% asset sale",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 20,
+              "closed_weight": 90
+            },
+            {
+              "label": "External Manager franchise-value extraction lock",
+              "before_text": "Annual renewal earned purely on ongoing portfolio need",
+              "after_text": "Portfolio sale conditioned on expanded 3x fee lock",
+              "closed_text": "Capped <=1.5x Base Fee; $0 on major portfolio liquidation",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Apollo Commercial Real Estate Finance, Inc. Form 8-K & EX-10.1 (Apr. 24, 2026), Form 8-K (Jan. 28, 2026), and FY2025 Form 10-K/A (Apr. 30, 2026).",
+          "source_refs": [
+            "ari-mgmt-2026",
+            "ari-8k-apr2026",
+            "ari-8k-jan2026",
+            "ari-10ka-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-04-24"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-04-24"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-02-28"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-01-28"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "No stockholder derivative judgment invalidating the April 2026 A&R Management Agreement as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Approved via Special Committee and majority stockholder Asset-Sale vote in 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Operative under initial term running to April 24, 2027 with automatic annual renewals thereafter"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-01-28"
+          },
+          "description": "ARI disclosed the January 27, 2026 Asset Purchase Agreement selling virtually its entire CRE loan portfolio to Apollo affiliate Athene, conditioned on executing the A&R Management Agreement.",
+          "source_refs": [
+            "ari-8k-jan2026"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-28"
+          },
+          "description": "In February 2026, facing a 3x trailing base-fee termination penalty (~$102.6M on $34.2M FY2025 fees), ARI's Board formally determined not to terminate the Original Management Agreement.",
+          "source_refs": [
+            "ari-10ka-2026"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-24"
+          },
+          "description": "Upon closing the Athene portfolio sale, ARI executed the A&R Management Agreement (EX-10.1), adding a 20% Incentive Fee above an 8% ROE hurdle and expanding Section 13(b)'s 3x Termination Fee to include Incentive Compensation.",
+          "source_refs": [
+            "ari-mgmt-2026",
+            "ari-8k-apr2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Public common stockholders of Apollo Commercial Real Estate Finance, Inc. (ARI) seeking internalization, liquidation at full book value, or third-party sale",
+      "moving_party": "External Manager (ACREFI Management, LLC) and sponsor parent Apollo Global Management, Inc. / sister buyer Athene Holding Ltd.",
+      "protection_summary": "Annual contract expiration and Independent-Director oversight over external advisory retention and net liquidation value.",
+      "protection_basis": "ARI Amended and Restated Management Agreement § 13(a) annual term & Maryland corporate board oversight.",
+      "holder_exposure": "Even when ARI liquidates 98%+ of its loan book for cash, stockholders cannot wind down or replace the external Manager without surrendering three full years of trailing Base Management plus 20% Incentive Fees (~$102.6M+ baseline before incentive expansion) and clearing a two-thirds Independent-Director supermajority plus 180-day notice drag, permanently taxing ARI's public trading multiple and M&A/liquidation NAV.",
+      "mover_optionality": "Apollo's sibling insurer Athene acquires the loan portfolio at 99.7% while conditioning closing on locking ARI's remaining cash shell into an expanded 3x (Base + Incentive) evergreen advisory franchise.",
+      "who": {
+        "value": "coalition",
+        "detail": "Coordinated across Apollo affiliate Manager (holding 3x fee lock and § 13(a) renegotiation right) and Apollo sibling Athene (conditioning the loan-portfolio Purchase Agreement on executing the A&R Management Agreement).",
+        "source_refs": [
+          "ari-8k-jan2026",
+          "ari-mgmt-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Non-renewal blocked unless >=2/3 of Independent Directors make detrimental-performance or unfair-fee findings 180 days pre-anniversary AND pay the 3x Base + Incentive Termination Fee in cash on the termination date.",
+        "source_refs": [
+          "ari-mgmt-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 13(a)-(b) expressly mandates automatic one-year renewals, a two-thirds Independent-Director gate, and a 3x trailing 24-month Base + Incentive Termination Fee.",
+        "source_refs": [
+          "ari-mgmt-2026"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "180-day prior written Termination Notice approved by two-thirds of Independent Directors, subject to Manager's 45-day Notice of Proposal to Negotiate.",
+        "source_refs": [
+          "ari-mgmt-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Section 13(b) explicitly provides that 'The obligation of the Company to pay the Termination Fee shall survive the termination of this Agreement.'",
+        "source_refs": [
+          "ari-mgmt-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "~$102.6M+ (3x trailing Base + new 20% Incentive Fees) cash extraction barrier against REIT internalization, wind-down, or non-Apollo M&A.",
+        "source_refs": [
+          "ari-mgmt-2026",
+          "ari-10ka-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "When Apollo Commercial Real Estate Finance sold virtually its entire loan book to sister Apollo insurer Athene in April 2026, Athene conditioned the sale on ARI signing a new Management Agreement that renews automatically every year unless two-thirds of Independent Directors give 180 days' notice and pay Apollo's Manager a cash penalty equal to 3x trailing annual Base Management Fees plus a brand-new 20% Incentive Fee."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ari-mgmt-2026",
+      "locator": "ARI Amended & Restated Management Agreement (EX-10.1), § 13(b) 3x Base + Incentive Termination Fee",
+      "text": "In recognition of the level of the upfront effort required by the Manager to structure and acquire the assets of the Company and the Subsidiaries and the commitment of resources by the Manager, in the event that this Agreement is terminated in accordance with the provisions of Section 13(a) of this Agreement, the Company shall pay to the Manager, on the date on which such termination is effective, a termination fee (the “Termination Fee”) equal to three times the sum of the average annual Base Management Fee and Incentive Compensation during the 24-month period immediately preceding the date of such termination...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "terminated in accordance with the provisions of Section 13(a)",
+        "equal to three times the sum of the average annual Base Management Fee and Incentive Compensation",
+        "during the 24-month period immediately preceding the date of such termination"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 13(b) charging a 3x trailing Base + Incentive lump-sum cash penalty even upon ordinary anniversary non-renewal approved by two-thirds of ARI's Independent Directors."
+    }
+  ],
+  "interpretation": {
+    "position": "Charging a 3x trailing Base-plus-Incentive lump-sum penalty upon scheduled anniversary non-renewal (behind a two-thirds Independent-Director supermajority and 180-day notice drag, and re-entrenched as a closing condition to selling the REIT's loan book to an affiliate) turns a one-year advisory contract into a perpetual ~10%-of-equity franchise tax that blocks post-sale liquidation or internalization.",
+    "strongest_counterargument": "External mREIT managers employ zero internal REIT staff and commit Apollo's origination platform without upfront placement fees; the April 2026 amendment cut base fees to 0.75% in stock while cash is redeployed below 7.5% ROE in exchange for adding 20% upside incentive alignment.",
+    "response": "Seventeen years after ARI's 2009 IPO, and on the exact day ARI liquidated 98% of its legacy loan portfolio, 'upfront effort to structure and acquire the assets' has already been compensated over 17 years of $34M+ annual fees and cannot justify expanding a 3x non-renewal poison pill onto future Incentive Compensation.",
+    "outcome": "untested",
+    "source_refs": [
+      "ari-mgmt-2026",
+      "ari-8k-apr2026",
+      "ari-8k-jan2026",
+      "ari-10ka-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Maryland mortgage-REIT governance, New York-governed External Management Agreement, and SEC Form 8-K / Form 10-K/A filings (January-April 2026).",
+    "reviewed_sources": [
+      {
+        "id": "ari-mgmt-2026",
+        "kind": "agreement",
+        "title": "Apollo Commercial Real Estate Finance, Inc. Form 8-K Exhibit 10.1 (Amended and Restated Management Agreement, dated April 24, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001467760, Acc. No. 0001193125-26-177686, EX-10.1",
+        "pin_cite": "§ 13(a) (Automatic Renewal, 2/3 Independent-Director Gate & 180-Day Notice) & § 13(b) (3x Base + Incentive Termination Fee)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1467760/000119312526177686/d24584dex101.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Apr. 24, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ari-8k-apr2026",
+        "kind": "filing",
+        "title": "Apollo Commercial Real Estate Finance, Inc. Form 8-K (Closing of Asset Sale & Execution of A&R Management Agreement, April 24, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001467760, Acc. No. 0001193125-26-177686",
+        "pin_cite": "Item 1.01 (Comparison of Existing vs. A&R Management Agreement Base, 20% Incentive & 3x Termination Fees)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1467760/000119312526177686/d24584d8k.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Apr. 24, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ari-8k-jan2026",
+        "kind": "filing",
+        "title": "Apollo Commercial Real Estate Finance, Inc. Form 8-K (Athene Asset Purchase Agreement & Management Agreement Side Letter, January 28, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001467760, Acc. No. 0001193125-26-027340",
+        "pin_cite": "Item 1.01 (Closing Condition (iii) Requiring Execution of A&R Management Agreement)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1467760/000119312526027340/d58100d8k.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Jan. 28, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ari-10ka-2026",
+        "kind": "filing",
+        "title": "Apollo Commercial Real Estate Finance, Inc. FY2025 Form 10-K/A (Amendment No. 1)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001467760, Acc. No. 0001193125-26-197735",
+        "pin_cite": "Item 13 Certain Relationships ($34.2M FY2025 Management Fees & Feb. 2026 Board Non-Termination Decision)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1467760/000119312526197735/d147922d10ka.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Apr. 30, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Under the April 24, 2026 A&R Management Agreement, Base Management Fees step down initially to 0.75% of stockholders' equity paid in stock when annualized ROE is <7.5% (reverting permanently to 1.5% in cash upon two consecutive quarters >=7.5% ROE alongside the new 20% Incentive Fee above 8% ROE)."
+    ],
+    "documents_not_reviewed": [
+      "Special Committee financial-advisor board books from the January-February 2026 Athene sale deliberations and Go-Shop outreach log."
+    ],
+    "non_claims": [
+      "The Athene portfolio sale was approved by an independent Special Committee, subjected to a 25-day Go-Shop Period expiring February 21, 2026, and approved by a majority of ARI common stockholders."
+    ]
+  },
+  "detection_prompt": "In externally managed mREIT, HoldCo, and credit-vehicle Management Agreements, audit the Term & Termination section (typically § 13) for (1) automatic 1-year renewals gated by a >=2/3 Independent-Director vote and 180-day notice, (2) Manager 'Notice of Proposal to Negotiate' cure/veto rights over unfair-fee non-renewals, (3) 3x-to-4x Base + Incentive Termination Fees triggered by scheduled non-renewal, and (4) absence of a fee-free termination carve-out upon >50% portfolio liquidation or Company sale.",
+  "related_advisories": [
+    "LVE-2026-0153",
+    "LVE-2026-0149",
+    "LVE-2026-0150",
+    "LVE-2026-0094"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

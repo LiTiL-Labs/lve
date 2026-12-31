@@ -1,0 +1,296 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0204",
+  "revision": 1,
+  "pin": "LVE-2026-0204@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0204",
+  "json_url": "https://lve.litil.ai/LVE-2026-0204.json",
+  "legacy_aliases": [],
+  "title": "The Golub Capital Private Credit CLO Post-Reinvestment 'Amend-to-Extend' WAL Override & 65%-Price Discount-Obligation Swap Carve-Out",
+  "historical_tag": "(Golub Capital Private Credit Fund CLO 2 Indenture, Sept. to Oct. 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1058@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Golub Capital Private Credit Fund CLO 2 Indenture §§ 1.1 ('Adjusted Collateral Principal Amount', 'Discount Obligation'), 1.3(x), 8.2(xxvii) & 12.2(e) (dated as of Sept. 18, 2025 with Computershare Trust Company, N.A., as Collateral Trustee; filed Oct. 1, 2025 on Form 8-K EX-10.1)",
+  "proposition": "Under the September 18, 2025 Golub Capital Private Credit Fund CLO 2 Indenture, after the Reinvestment Period expires, the affiliated BDC Collateral Manager can vote to extend underlying middle-market loan maturities ('Maturity Amendments') despite failing the Weighted Average Life Test across a 10% current / 15% cumulative carve-out (which Section 1.3(x) resets to zero upon any full Refinancing) PLUS an uncapped override whenever 'in the Collateral Manager's reasonable judgment, not voting in favor of such Maturity Amendment would have a material adverse effect on the Issuer, the Secured Debt or the Holders' or the Manager merely 'intends to sell' within 30 days, while Proviso (y) to 'Discount Obligation' lets the Manager reinvest sale proceeds into distressed loans priced as low as 65% of par and carry them at 100% face value in Overcollateralization ratios.",
+  "mechanics": [
+    "Once a CLO's Reinvestment Period ends, senior Class A lenders rely on maturing underlying loans and the Weighted Average Life (WAL) Test in Section 12.2(e)(i) to force sequential principal amortization; yet a first proviso to Section 12.2(e) immediately lets the Collateral Manager approve WAL-failing Maturity Amendments across up to 10.0% of current Collateral Principal Amount and 15.0% cumulatively of Target Initial Par Amount, while Section 1.3(x) resets all cumulative Maturity Amendment counters back to zero on any full Secured Debt Refinancing.",
+    "Above that 10%/15% basket, the final 'Notwithstanding the foregoing' sentence of Section 12.2(e) overrides BOTH the WAL Test (clause (i)) and the 2-year / 5.0% Long-Dated Obligation ceiling (clause (ii)) with zero dollar cap whenever '(x) in the Collateral Manager's reasonable judgment, not voting in favor of such Maturity Amendment would have a material adverse effect on the Issuer, the Secured Debt or the Holders' or '(y) the Collateral Manager intends to sell the Collateral Obligation ... within 30 days' (where failing to complete the sale within 30 days does not invalidate the extension, merely carrying the loan at its Long-Dated Obligation Amount).",
+    "In parallel, Proviso (y)-(z) to the Section 1.1 definition of 'Discount Obligation' exempts replacement loans purchased at prices down to 65% of par (up to 5% current / 10% cumulative of the portfolio) so long as bought within 10 Business Days with sale proceeds of a non-Discount Obligation at >= the sold loan's sale price, S&P rating, and maturity, allowing a 65-cent distressed asset to be counted at 100% full-par Principal Balance inside 'Adjusted Collateral Principal Amount' to cushion Overcollateralization Ratio tests and keep cash flowing to BDC-held Subordinated Notes."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "golub-clo-wal-discount-par-flush",
+        "mode": "contract",
+        "class_pin": "LVC-1058@1",
+        "scenario_title": "Post-reinvestment WAL extension override paired with 65-cent swap full-par OC preservation",
+        "premise": "Following expiration of the Reinvestment Period, multiple middle-market borrowers seek 2-to-3-year amend-to-extend modifications while secondary loans trade down toward 65-70 cents on the dollar.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "golub-clo2-2025"
+        ],
+        "record_outcome": "Active governing terms in Golub Capital Private Credit Fund CLO 2 Indenture (Form 8-K EX-10.1, Oct. 1, 2025).",
+        "steps": [
+          {
+            "id": "discount-swap-par-preservation",
+            "actor": "BDC Collateral Manager",
+            "clause_gate": "CLO 2 Indenture § 1.1 ('Discount Obligation' Proviso (y))",
+            "move": "During reinvestment, sells a deteriorating 66-cent non-Discount Obligation and buys a 66-cent replacement loan of >= rating and <= maturity within 10 Business Days (up to 5% current / 10% cumulative).",
+            "effect": "Replacement 66-cent loan avoids 'Discount Obligation' status and carries at 100% full par in Overcollateralization Ratio denominators, preserving equity cash distributions.",
+            "source_refs": [
+              "golub-clo2-2025"
+            ]
+          },
+          {
+            "id": "basket-and-mae-wal-override",
+            "actor": "BDC Collateral Manager",
+            "clause_gate": "CLO 2 Indenture § 12.2(e) Proviso & Override (x)-(y)",
+            "move": "Post-reinvestment, exhausts the 10% current / 15% cumulative WAL-failing Maturity Amendment basket, then invokes reasonable-judgment 'material adverse effect' (or 30-day sale intent) to approve further maturity extensions.",
+            "effect": "Underlying loans extend years past expected amortization dates despite failing the Weighted Average Life Test.",
+            "source_refs": [
+              "golub-clo2-2025"
+            ]
+          },
+          {
+            "id": "delayed-aaa-amortization",
+            "actor": "CLO Waterfall & Subordinated Notes",
+            "clause_gate": "CLO 2 Indenture §§ 1.3(x) & 11.1",
+            "move": "Senior Class A notes wait longer for principal paydowns while BDC-held Subordinated Notes retain ongoing excess-spread optionality (and reset cumulative extension caps to zero upon any full Refinancing).",
+            "effect": "Senior tranche duration stretches without Class A consent or OC par-diversion paydowns.",
+            "source_refs": [
+              "golub-clo2-2025"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses WBS management fees, proposed-tax bond calls, and data-center affiliate lease releases without restricting CLO post-reinvestment WAL waivers or Discount Obligation swap carry.",
+                "L2": "L2 eliminates subjective post-reinvestment WAL overrides without closing the 65%-price Discount Obligation 100%-par OC carry or Section 1.3(x) Refinancing counter resets."
+              },
+              "how_stopped": "L3 pairs L2's ban on post-reinvestment WAL overrides absent Majority Class A consent with purchase-price OC valuation on all <80%-price swap acquisitions (until seasoned >=90% Market Value for 30 days) and bars Refinancing resets of cumulative Maturity Amendment caps."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Post-reinvestment Class A amortization discipline & Overcollateralization par accuracy",
+          "before_label": "Strict Post-Reinvestment WAL & Par Haircut",
+          "after_label": "Under Sept. 2025 Golub CLO 2 Indenture",
+          "closed_label": "Under L3 WAL-Cap & Purchase-Carry Rider",
+          "rows": [
+            {
+              "label": "Class A post-reinvestment WAL & OC protection",
+              "before_text": "Hard WAL ban + <80% loans carried at cost",
+              "after_text": "10%/15% + uncapped MAE WAL bypass; 65c carried at 100c",
+              "closed_text": "Class A vote on post-RP WAL waivers; <80c carried at cost",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 35,
+              "closed_weight": 85
+            },
+            {
+              "label": "BDC Manager / equity tranche extension & OC latitude",
+              "before_text": "Capped extensions; OC par-flush triggers early",
+              "after_text": "Subjective MAE extensions + Refi reset + 100c swap carry",
+              "closed_text": "Hard cumulative cap across life; seasoned par carry only",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Golub Capital Private Credit Fund CLO 2 Indenture §§ 1.1, 1.3(x) & 12.2(e) (Sept. 18, 2025).",
+          "source_refs": [
+            "golub-clo2-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-09-18"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-09-18"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "CLO 2 closed Sept. 18, 2025; post-reinvestment Maturity Amendment and swap windows remain prospective"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-10-01"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated active BDC balance-sheet middle-market CLO Indenture"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "No judicial ruling as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active governing Indenture of Golub Capital Private Credit Fund CLO 2"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-09-18"
+          },
+          "description": "Golub Capital Private Credit Fund CLO 2 and Computershare Trust Company, N.A. executed the CLO 2 Indenture.",
+          "source_refs": [
+            "golub-clo2-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-10-01"
+          },
+          "description": "Golub Capital Private Credit Fund filed the executed CLO 2 Indenture publicly on SEC Form 8-K Exhibit 10.1.",
+          "source_refs": [
+            "golub-clo2-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "AAA / Class A-1 and Mezzanine Secured Debt holders relying on post-Reinvestment Period sequential amortization and Overcollateralization par-diversion tests",
+      "moving_party": "Affiliated BDC Collateral Manager and Subordinated Note holder (Golub Capital Private Credit Fund)",
+      "protection_summary": "Post-Reinvestment Period Weighted Average Life Test ban on Maturity Amendments and Discount Obligation purchase-price haircut in Overcollateralization ratios.",
+      "protection_basis": "Golub Capital Private Credit Fund CLO 2 Indenture §§ 1.1 & 12.2(e) (Sept. 18, 2025).",
+      "holder_exposure": "In a balance-sheet BDC CLO where the parent BDC holds 100% of the Subordinated Notes and manages the direct-lending borrowers, post-reinvestment 'amend-to-extend' votes under the subjective 'material adverse effect' override delay AAA principal paydowns to keep stressed middle-market borrowers out of maturity default, while 65-cent swap purchases inflate par coverage at 100 cents to prevent OC breach diversions away from BDC equity.",
+      "mover_optionality": "Affiliated Collateral Manager extends stressed direct-lending maturities past the WAL Test without a hard cap under its 'reasonable judgment' MAE determination, resets cumulative extension baskets on Refinancing, and preserves full-par OC credit on 65%-priced swaps.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Collateral Manager determines WAL exceptions, subjective 'material adverse effect' overrides, 30-day intent-to-sell extensions, and 65%-price swap reinvestments in its own judgment.",
+        "source_refs": [
+          "golub-clo2-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "10%/15% WAL bypass applies unconditionally up to basket caps; the uncapped override requires only the Manager's 'reasonable judgment' of material adverse effect or subjective 30-day sale intent; Discount Obligation swaps require >=65% price and >= sold loan's sale price/rating.",
+        "source_refs": [
+          "golub-clo2-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 12.2(e) expressly sets out the 10%/15% proviso and 'Notwithstanding the foregoing' MAE/30-day-sale override; Section 1.3(x) resets cumulative caps on Refinancing; Section 1.1 Proviso (y) exempts >=65%-price swap purchases from Discount Obligation haircuts.",
+        "source_refs": [
+          "golub-clo2-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed post-hoc on dedicated Monthly Report schedules under Section 10.7.",
+        "source_refs": [
+          "golub-clo2-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once the Collateral Manager votes for an underlying credit-agreement Maturity Amendment, the extended loan maturity binds the CLO; uncompleted 30-day sales merely adjust Long-Dated carry without reversing the extension.",
+        "source_refs": [
+          "golub-clo2-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Extension of senior Class A duration past expected post-reinvestment amortization schedules and dilution of Overcollateralization par-diversion triggers.",
+        "source_refs": [
+          "golub-clo2-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Golub Capital's September 2025 middle-market CLO Indenture bans post-reinvestment 'amend-to-extend' votes that fail the Weighted Average Life Test, then hands the affiliated BDC manager a 10%/15% carve-out (reset to zero on refinancing), an uncapped override whenever the manager judges non-extension would cause a 'material adverse effect' or merely intends to sell within 30 days, and 100%-par OC credit on 65-cent distressed loan swaps."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "golub-clo2-2025",
+      "locator": "Golub Capital Private Credit Fund CLO 2 Indenture (EX-10.1), § 12.2(e) (pp. 239-240)",
+      "text": "Notwithstanding the foregoing, the Issuer may vote in favor of any Maturity Amendment that does not meet the requirements of clause (i) or (ii) above if (x) in the Collateral Manager's reasonable judgment, not voting in favor of such Maturity Amendment would have a material adverse effect on the Issuer, the Secured Debt or the Holders or (y) the Collateral Manager intends to sell the Collateral Obligation that is subject to such Maturity Amendment within 30 days after the effective date of such Maturity Amendment and the Collateral Manager reasonably believes that such sale will be completed",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the Issuer may vote in favor of any Maturity Amendment that does not meet the requirements of clause (i) or (ii) above",
+        "in the Collateral Manager's reasonable judgment, not voting in favor of such Maturity Amendment would have a material adverse effect",
+        "intends to sell the Collateral Obligation that is subject to such Maturity Amendment within 30 days"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 12.2(e) overriding both the Weighted Average Life Test (clause (i)) and the 2-year / 5% Long-Dated cap (clause (ii)) on the Collateral Manager's subjective material-adverse-effect judgment or 30-day sale intent."
+    }
+  ],
+  "interpretation": {
+    "position": "In a BDC balance-sheet CLO where the manager's parent fund owns the equity tranche and originates the underlying bilateral loans, pairing a 10%/15% WAL bypass with an uncapped 'reasonable judgment' material-adverse-effect override and a 65%-price Discount Obligation swap exemption lets the manager extend stressed loans past the Reinvestment Period and preserve 100%-par OC ratios rather than amortizing AAA notes.",
+    "strongest_counterargument": "Forcing a middle-market CLO to vote 'no' or dump an illiquid private-credit loan within 30 days when a sponsor seeks a consensual 2-year maturity extension would crystallize avoidable principal discounts for both senior and subordinated tranches.",
+    "response": "Workout flexibility is already accommodated inside the explicit 'insolvency, bankruptcy, reorganization, debt restructuring or workout' exclusion in the Section 1.1 definition of 'Maturity Amendment' plus the capped 10%/15% basket; adding a second uncapped 'material adverse effect' override on top removes any hard ceiling on post-reinvestment WAL extension without Class A consent.",
+    "outcome": "untested",
+    "source_refs": [
+      "golub-clo2-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "New York middle-market / BDC balance-sheet CLO indenture baseline (SEC Form 8-K EX-10.1, Sept.-Oct. 2025).",
+    "reviewed_sources": [
+      {
+        "id": "golub-clo2-2025",
+        "kind": "agreement",
+        "title": "Golub Capital Private Credit Fund Form 8-K Exhibit 10.1 (Indenture dated as of Sept. 18, 2025 between Golub Capital Private Credit Fund CLO 2 and Computershare Trust Company, N.A.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001930087, Acc. No. 0001104659-25-095588, EX-10.1",
+        "pin_cite": "§ 1.1 ('Adjusted Collateral Principal Amount', 'Discount Obligation', 'Maturity Amendment'), § 1.3(x) (p. 85) & § 12.2(e) (pp. 239-240)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1930087/000110465925095588/tm2527599d1_ex10-1.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Executed Sept. 18, 2025 (filed Oct. 1, 2025)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the interaction of Section 12.2(e) Maturity Amendment WAL overrides, Section 1.3(x) cumulative counter resets, and Section 1.1 Discount Obligation swap exemptions during and after the Reinvestment Period."
+    ],
+    "documents_not_reviewed": [
+      "Separate Class A-1L Credit Agreement and Collateral Management Agreement executed concurrently on September 18, 2025."
+    ],
+    "non_claims": [
+      "S&P-rated middle-market CLOs permit controlled workout Maturity Amendments so direct-lending managers are not forced into value-destructive fire sales at par cliffs, and uncompleted 30-day sales under clause (y) still take a Long-Dated Obligation haircut in Adjusted Collateral Principal Amount."
+    ]
+  },
+  "detection_prompt": "In middle-market and broadly syndicated CLO Indentures, trace (1) Section 12.2 Maturity Amendment provisos to see whether subjective 'material adverse effect' or '30-day intent-to-sell' exceptions bypass the Weighted Average Life Test above the 10%/15% cumulative cap (and whether Section 1.3 resets cumulative counters on Refinancing), and (2) the 'Discount Obligation' Proviso (y) floor (65% vs. 80%) allowing discounted swap purchases to carry at 100% par in Overcollateralization tests.",
+  "related_advisories": [
+    "LVE-2026-0151",
+    "LVE-2026-0153",
+    "LVE-2026-0157"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0185",
+  "revision": 1,
+  "pin": "LVE-2026-0185@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0185",
+  "json_url": "https://lve.litil.ai/LVE-2026-0185.json",
+  "legacy_aliases": [],
+  "title": "The D&O 'Loss' Restitution / Disgorgement Carve-Out & Final-Adjudication Defense-Cost Clawback",
+  "historical_tag": "(Palomar / Obsidian Public D&O Form & USVC 2026 Management Liability Policy, 2024 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1055@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York / Delaware",
+  "affected_instrument": "Palomar Excess & Surplus / Obsidian Specialty Public Company Management Liability Policy Common Definitions § H ('Damages') & Exclusions §§ A-B (Yerbae Brands Corp. Form 10-12G EX-10.10, filed July 2, 2024) paired with USVC Venture Capital Access Fund Management Liability Policy General Provisions §§ 2.F ('Loss'), 3.L-M & 9.B ('Defense Costs' Repayment) (Form 40-17G, filed Oct. 1, 2026) and CNA Form CNA105917XXC / CNA105914XXC § IV.4 (Form 40-17G, filed Dec. 17, 2026)",
+  "proposition": "Public-company and fund D&O policies carve 'restitution,' 'matters that are uninsurable pursuant to applicable law,' and 'the return of any fee, charge, commission, gain or other compensation paid to an Insured' out of covered 'Loss' / 'Damages' (letting carriers recharacterize regulatory settlements, IPO/follow-on offering recoveries absent an express Section 11/12/15 save, and executive clawbacks as uninsurable restitution without a final-adjudication gate), while simultaneously conditioning interim Defense Cost advancement on a mandatory clawback ('provided that the Insureds shall repay such Defense Costs if it is subsequently determined that such Defense Costs are not covered under this Policy') that exposes directors and officers to retroactive multi-million-dollar personal repayment upon an adverse underlying judgment.",
+  "mechanics": [
+    "Under Common Definition H ('Damages') of the Palomar / Obsidian Public Company Management Liability Policy (filed July 2, 2024 on Yerbae Form 10-12G EX-10.10), 'Damages shall not include: 1. taxes, civil fines, criminal fines, sanctions, fees, restitution or penalties imposed by law, statute, regulation or court rule ... 4. any amount not insurable under the law pursuant to which this Policy is construed ... 5. amounts that represent the return of any fee, charge, commission, gain or other compensation paid to an Insured.' Likewise, USVC's October 1, 2026 Policy (§ 2.F.2.e & g) excludes 'matters that are uninsurable pursuant to applicable law' and 'fees, charges, commissions or other compensation paid to any Insureds.'",
+    "Unlike Conduct Exclusions (which apply only upon a 'final non-appealable adjudication'), the 'Loss' / 'Damages' definition carve-out contains zero final-adjudication requirement: unless the policy includes BOTH an express Securities Act Sections 11, 12, and 15 affirmative Loss grant AND a most-favorable-jurisdiction insurability clause (which USVC § 2.F.1.a includes but unendorsed forms omit, and which still leaves SEC/FTC equitable disgorgement and fee-return settlements exposed under New York's own-ill-gotten-gains disgorgement bar (Vigilant v. Credit Suisse; J.P. Morgan v. Vigilant, 21 N.Y.3d 324)), insurers refuse to fund settlements characterized as restitutionary return of ill-gotten gains even when settled with a strict 'no admission or denial' order.",
+    "On top of settlement denials, General Provisions Section 9.B of the October 1, 2026 USVC Policy mandates that 'the Insureds shall repay such Defense Costs if it is subsequently determined that such Defense Costs are not covered under this Policy' (broader than CNA Form CNA105914XXC § IV.4, which waives repayment except for final non-appealable Illegal Profits / Deliberate Conduct adjudications): if a jury verdict or final judgment establishes a willful statutory violation or improper remuneration (Exclusions L & M), or if coverage is defeated on another non-conduct exclusion in a subsequent coverage suit, the insurer demands 100% personal repayment of years of already-spent defense fees."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "do-loss-restitution-defense-clawback",
+        "mode": "contract",
+        "class_pin": "LVC-1055@1",
+        "scenario_title": "Unadjudicated restitution settlement denial paired with § 9.B defense-cost clawback threat",
+        "premise": "Following $8M of advanced Defense Costs in parallel SEC and stockholder suits seeking $20M of 'disgorgement/restitution' of corporate revenues, outside directors and officers seek $20M settlement funding or face trial where an adverse statutory finding triggers § 9.B repayment.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "yerbae-damages-2024",
+          "usvc-repay-2026",
+          "teucrium-loss-2026"
+        ],
+        "record_outcome": "Operative clauses documented across Yerbae EX-10.10 § H (July 2, 2024), USVC Form 40-17G §§ 2.F & 9.B (Oct. 1, 2026), and Teucrium CNA § IV.4 (Dec. 17, 2026).",
+        "steps": [
+          {
+            "id": "restitution-settlement-refusal",
+            "actor": "D&O Insurer",
+            "clause_gate": "Common Definitions § H.1 / § 2.F.2.e ('Loss' / 'Damages')",
+            "move": "Refuses to fund the proposed $20M no-admit settlement on the ground that 'restitution' and 'uninsurable' disgorgement fall outside covered Damages/Loss even without a final adjudication.",
+            "effect": "Blocks no-admit settlement funding despite individual officers never personally receiving the disputed corporate revenue.",
+            "source_refs": [
+              "yerbae-damages-2024",
+              "usvc-repay-2026"
+            ]
+          },
+          {
+            "id": "defense-repayment-squeeze",
+            "actor": "D&O Insurer",
+            "clause_gate": "General Provisions § 9.B & Exclusion § 3.M",
+            "move": "Reserves right to claw back $8M+ of already-advanced Defense Costs personally from executives if trial results in an adverse willful-violation judgment or non-coverage ruling.",
+            "effect": "Creates severe personal bankruptcy risk for directors and officers defending through trial.",
+            "source_refs": [
+              "usvc-repay-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses cyber-war exclusions, excess exhaustion, and claims-made notice routing without reforming D&O 'Loss' definitions or Defense Cost clawbacks.",
+                "L2": "L2 addresses RWI Interim Breaches, crime wire sublimits, and Chapter 11 Entity-vs.-Insured carve-backs without barring entity-restitution imputation or § 9.B defense repayment."
+              },
+              "how_stopped": "L3 governs Loss insurability under most-favorable-jurisdiction law (e.g., Delaware), bars imputing entity restitution to non-profiting Insured Persons, locks 100% Securities Act §§ 11/12/15 coverage, and makes Side-A Defense Costs non-recourse absent a final, non-appealable underlying judgment of that specific officer's personal fraud."
+            }
+          },
+          {
+            "id": "personal-out-of-pocket-settlement",
+            "actor": "Insured Directors & Officers",
+            "clause_gate": "Recourse Advancement & Unfunded Settlement Gap",
+            "move": "Contribute personal assets or accept harsh consent decrees to avoid risking an $8M+ retroactive Defense Cost clawback at trial.",
+            "effect": "Carrier escapes $20M settlement indemnity while capping defense burn.",
+            "source_refs": [
+              "yerbae-damages-2024",
+              "usvc-repay-2026",
+              "teucrium-loss-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Executive D&O protection on $20M restitution-framed claim + $8M advanced Defense Costs",
+          "before_label": "Advertised Side-A / Side-B D&O",
+          "after_label": "Under § H.1 Carve-Out + § 9.B Clawback",
+          "closed_label": "Under L3 Most-Favorable-Law & Non-Recourse Rider",
+          "rows": [
+            {
+              "label": "Settlement coverage on non-profiting officer claim",
+              "before_text": "$20.0M covered absent final fraud judgment",
+              "after_text": "$0 on 'restitution / uninsurable' label pre-judgment",
+              "closed_text": "Covered unless officer personally pocketed illicit gain",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 10,
+              "closed_weight": 90
+            },
+            {
+              "label": "Executive exposure to retroactive $8M defense clawback",
+              "before_text": "Non-recourse defense protection",
+              "after_text": "Full repayment on any non-coverage determination",
+              "closed_text": "Waived except per-person final underlying fraud judgment",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 90,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Palomar/Obsidian D&O Policy § H (Yerbae EX-10.10, July 2, 2024), USVC Policy §§ 2.F & 9.B (Oct. 1, 2026), and CNA § IV.4 (Dec. 17, 2026).",
+          "source_refs": [
+            "yerbae-damages-2024",
+            "usvc-repay-2026",
+            "teucrium-loss-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-07-02"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-10-01"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2024-2026 SEC EDGAR D&O policy forms"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-07-02"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as to these 2024-2026 filed policy forms"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR policy audit"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active across 2024-2026 filed D&O policy wordings"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-07-02"
+          },
+          "description": "Yerbae Brands Corp. filed its Palomar / Obsidian Public Company D&O Policy carving restitution, uninsurable amounts, and fee/gain returns out of 'Damages' (with a partial Section 11/12/15 defense bar).",
+          "source_refs": [
+            "yerbae-damages-2024"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-01"
+          },
+          "description": "USVC Venture Capital Access Fund filed its 2026 Management Liability Policy pairing § 2.F.2 uninsurable/compensation 'Loss' exclusions with § 9.B broad Defense Costs repayment.",
+          "source_refs": [
+            "usvc-repay-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-17"
+          },
+          "description": "Teucrium filed CNA Forms CNA105917XXC / CNA105914XXC narrowing Defense Costs repayment strictly to final, non-appealable Exclusion A adjudications.",
+          "source_refs": [
+            "teucrium-loss-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public-company and fund directors and officers relying on D&O policies for regulatory/offering settlements and non-recourse defense advancement",
+      "moving_party": "D&O Underwriters invoking 'Loss' restitution/uninsurability carve-outs on settlements and § 9.B Defense Cost clawbacks after adverse rulings",
+      "protection_summary": "D&O indemnity for securities/regulatory settlements and contemporaneous advancement of Defense Costs.",
+      "protection_basis": "D&O Insuring Agreements A & B and Defense Cost Advancement Clauses.",
+      "holder_exposure": "Insurers invoke the 'Damages'/'Loss' definition (which lacks a final-adjudication gate) to refuse funding settlements labeled as restitution, disgorgement, or compensation return, while open-ended § 9.B repayment clauses ('if it is subsequently determined that such Defense Costs are not covered') turn multi-year defense advancement into a recourse personal loan.",
+      "mover_optionality": "Carrier bypasses the 'final non-appealable adjudication' conduct-exclusion shield by framing settlements as non-Loss restitution under New York law, and uses threatened post-trial Defense Cost clawbacks to force insured executives into low-dollar insurer-capped settlements before trial.",
+      "who": {
+        "value": "unilateral",
+        "detail": "D&O insurer refuses settlement consent on 'not covered Loss/Damages' grounds or demands Defense Cost reimbursement under § 9.B following an adverse coverage or merits ruling.",
+        "source_refs": [
+          "yerbae-damages-2024",
+          "usvc-repay-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Restitution carve-out triggers on any restitutionary settlement framing (without final adjudication); repayment triggers upon subsequent non-coverage determination or final adverse conduct adjudication.",
+        "source_refs": [
+          "yerbae-damages-2024",
+          "usvc-repay-2026",
+          "teucrium-loss-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Palomar/Obsidian § H.1/H.4/H.5 expressly excludes restitution, uninsurable amounts, and gain/compensation returns from 'Damages'; USVC § 9.B expressly requires repayment of uncovered Defense Costs.",
+        "source_refs": [
+          "yerbae-damages-2024",
+          "usvc-repay-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Reserved routinely in insurer initial reservation-of-rights letters upon claim tender.",
+        "source_refs": [
+          "usvc-repay-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Spent defense fees cannot be recovered from defense law firms once clawed back from individual executives, and insolvent corporate indemnitors cannot backfill personal repayment demands.",
+        "source_refs": [
+          "usvc-repay-2026",
+          "teucrium-loss-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Forfeiture of settlement indemnity on restitutionary claims and retroactive personal liability for 100% of advanced defense fees.",
+        "source_refs": [
+          "yerbae-damages-2024",
+          "usvc-repay-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Even when your D&O conduct exclusion requires a 'final non-appealable adjudication,' the 'Loss' definition lets the carrier deny no-admit disgorgement or restitution settlements immediately with no adjudication at all, while a broad 'not covered under this Policy' repayment clause turns years of advanced defense fees into a personal clawback debt."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "yerbae-damages-2024",
+      "locator": "Palomar / Obsidian Public Company D&O Policy (Yerbae EX-10.10), Common Definitions § H",
+      "text": "H. Damages means the monetary portion of any award, settlement or judgment, including pre-judgment and post-judgment interest, provided always that Damages shall not include: 1. taxes, civil fines, criminal fines, sanctions, fees, restitution or penalties imposed by law, statute, regulation or court rule ... 4. any amount not insurable under the law pursuant to which this Policy is construed ... 5. amounts that represent the return of any fee, charge, commission, gain or other compensation paid to an Insured;",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Damages shall not include: 1. taxes, civil fines, criminal fines, sanctions, fees, restitution or penalties",
+        "4. any amount not insurable under the law pursuant to which this Policy is construed",
+        "5. amounts that represent the return of any fee, charge, commission, gain or other compensation paid to an Insured;"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Public-company D&O 'Damages' definition excluding restitution, uninsurable amounts, and gain/compensation returns without a final-adjudication threshold."
+    },
+    {
+      "source_ref": "usvc-repay-2026",
+      "locator": "USVC Management Liability Policy (Oct. 1, 2026 Form 40-17G), General Provisions § 9.B & Endorsement IAP0109 § 3.M",
+      "text": "Defense Costs excess of the applicable Retention, provided that the Insureds shall repay such Defense Costs if it is subsequently determined that such Defense Costs are not covered under this Policy. ... M. of an Insured in connection with any Claim arising from, based upon, or attributable to any deliberately fraudulent or criminal act or omission or any willful violation of law by such Insured if established by a final non-appealable adjudication adverse to such Insured other than in a proceeding initiated by the Insurer.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the Insureds shall repay such Defense Costs if it is subsequently determined that such Defense Costs are not covered under this Policy.",
+        "if established by a final non-appealable adjudication adverse to such Insured other than in a proceeding initiated by the Insurer."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "USVC General Provisions § 9.B mandating repayment of advanced Defense Costs upon any subsequent non-coverage determination (including final conduct adjudication or non-conduct coverage defenses)."
+    }
+  ],
+  "interpretation": {
+    "position": "Excluding 'restitution' and 'gain or other compensation' inside the un-gated 'Loss'/'Damages' definition lets carriers refuse settlement funding on unadjudicated regulatory and fiduciary claims where the individual officer never personally pocketed corporate proceeds, while open-ended § 9.B Defense Cost repayment clauses chill an executive's ability to take defensible cases to trial.",
+    "strongest_counterargument": "Public policy prohibits allowing wrongdoers to use insurance proceeds to keep stolen money or unlawfully extracted compensation while shifting restitution onto an insurer.",
+    "response": "Restitution public policy applies only where a specific Insured Person was actually adjudicated to have received personal ill-gotten funds (as Delaware's RSUI v. Murdock / Sycamore precedent confirms), requiring most-favorable-jurisdiction insurability, non-imputation of entity restitution onto non-profiting officers, and non-recourse Side-A defense advancement.",
+    "outcome": "untested",
+    "source_refs": [
+      "yerbae-damages-2024",
+      "usvc-repay-2026",
+      "teucrium-loss-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "SEC EDGAR public-company and investment-company D&O policy forms (2024-2026) under New York and Delaware insurability rules.",
+    "reviewed_sources": [
+      {
+        "id": "yerbae-damages-2024",
+        "kind": "agreement",
+        "title": "Yerbae Brands Corp. Form 10-12G Exhibit 10.10 (Palomar / Obsidian Public Company Management Liability Policy)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001978133, Acc. No. 0001493152-24-025963, EX-10.10",
+        "pin_cite": "Common Definitions § H ('Damages' Excluding Restitution, Uninsurable Amounts & Gain/Compensation Return) & Exclusions §§ A-B",
+        "url": "https://www.sec.gov/Archives/edgar/data/1978133/000149315224025963/ex10-10.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed July 2, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usvc-repay-2026",
+        "kind": "agreement",
+        "title": "USVC Venture Capital Access Fund Form 40-17G (Management Liability Policy General Provisions §§ 2.F, 3.L-M & 9.B)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001858660, Acc. No. 0001999371-26-021848, Form 40-17G",
+        "pin_cite": "§ 2.F ('Loss' Exclusions), § 3.L-M (Final Non-Appealable Conduct Exclusions) & § 9.B ('Insureds shall repay such Defense Costs')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1858660/000199937126021848/usvc-4017g_100126.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Oct. 1, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "teucrium-loss-2026",
+        "kind": "agreement",
+        "title": "Teucrium ETF Solutions Series Trust Form 40-17G (CNA Forms CNA105917XXC & CNA105914XXC § IV.4)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002143883, Acc. No. 0001999371-26-027782, Form 40-17G",
+        "pin_cite": "Coverage Part p. 2 ('Loss' Carve-Outs & §§ 11/12/15 Clause) & Policy Conditions § IV.4 (Narrowed Defense Costs Repayment Waiver)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2143883/000199937126027782/tesst-4017g_121626.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Dec. 17, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Compares broad § 9.B Defense Cost repayment ('subsequently determined that such Defense Costs are not covered') and § H.1/H.5 restitution carve-outs against CNA § IV.4's narrowed repayment waiver and USVC § 2.F.1.a's 100% Insured-Person Section 11 allocation."
+    ],
+    "documents_not_reviewed": [
+      "Individual state statutory bars on insuring intentional criminal fines."
+    ],
+    "non_claims": [
+      "All three reviewed 2024-2026 forms include explicit Securities Act Sections 11, 12, and 15 save-backs preventing the carrier from claiming IPO/offering settlements are uninsurable restitution per se, though non-Securities-Act regulatory restitution and broad § 9.B Defense Cost repayment remain exposed."
+    ]
+  },
+  "detection_prompt": "Check three linked provisions in D&O forms: (1) whether 'Loss'/'Damages' excludes 'restitution,' 'disgorgement,' or 'uninsurable matters' without most-favorable-jurisdiction insurability (e.g., Delaware law) and without an express 100%-allocated Securities Act §§ 11/12/15 save-back, (2) whether corporate entity restitution can be imputed to non-profiting directors/officers, and (3) whether Defense Cost repayment is waived on Side-A claims or at minimum restricted strictly to a final, non-appealable underlying judgment of personal fraud (as in CNA § IV.4 rather than USVC § 9.B).",
+  "related_advisories": [
+    "LVE-2026-0096",
+    "LVE-2026-0182",
+    "LVE-2026-0186"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

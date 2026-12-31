@@ -1,0 +1,326 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0215",
+  "revision": 1,
+  "pin": "LVE-2026-0215@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0215",
+  "json_url": "https://lve.litil.ai/LVE-2026-0215.json",
+  "legacy_aliases": [],
+  "title": "The Wrap Technologies / Frenel & Kala / Virotek Quota-Miss Automatic Non-Exclusive Conversion Bypassing Termination & Prospect-Tail Protections",
+  "historical_tag": "(Wrap Technologies / Frenel, July 2026; Kala Bio / Virotek, Sept. 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1060@1",
+    "LVC-1008@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware / New York",
+  "affected_instrument": "Wrap Technologies, Inc. / Frenel Inc. Exclusive Distribution License Agreement §§ 2.4(vi), 3.1, 4.1-4.2, 13.2.2 & 13.3.2-13.3.3 (Form 8-K EX-10.3, July 13, 2026) & Kala Bio, Inc. / Virotek Inc. Exclusive Distribution and Reseller Agreement §§ 1.1-1.3 & Ex. B (Form 8-K EX-10.1, Sept. 10, 2026)",
+  "proposition": "In exclusive commercial distribution agreements such as Wrap Technologies' July 7, 2026 defense/law-enforcement Distribution License with Frenel Inc. (Form 8-K EX-10.3), termination without distributor breach triggers valuable exit protections (30-day termination notice under § 13.2.2 plus a 12-month post-termination 'Tail Period' Revenue Share on up to 10 'Advanced Prospects' engaged in proofs-of-concept under §§ 13.3.2-13.3.3); yet Section 4.2 provides that missing an annual milestone (including by 1% on Year 3's $3,000,000 cumulative Net Revenue target) automatically converts the distributor's license to non-exclusive for the remainder of the Term without terminating the contract, allowing the supplier to sell directly into the distributor's cultivated prospect accounts while paying $0 Tail Period Revenue Share and keeping the distributor locked under Section 2.4(vi)'s ongoing non-compete.",
+  "mechanics": [
+    "Under Sections 3.1 and 4.1 of the July 7, 2026 Exclusive Distribution License Agreement between Frenel Inc. and Wrap Technologies Inc. (filed July 13, 2026 on Form 8-K EX-10.3), Wrap receives four-year U.S. and NATO defense/law-enforcement exclusivity conditioned on achieving three annual milestones culminating in cumulative invoiced Net Revenues exceeding $3,000,000 by Month 36.",
+    "If Frenel elects to terminate the Agreement for a missed Minimum Commitment under Section 13.2.2 (available starting at the second anniversary on 30 days' written notice), Sections 13.3.2 and 13.3.3 protect Wrap's upfront market-building investment by paying Wrap its full Revenue Share during a 12-month post-termination 'Tail Period' on Customer Agreements signed with up to 10 'Advanced Prospects' that ran proofs-of-concept or substantial negotiations with Wrap.",
+    "Section 4.2 completely short-circuits Section 13.3.2: if Wrap misses any annual milestone past the cure window, 'the Exclusivity shall expire and the Distribution License granted to Wrap hereunder shall automatically convert to a non-exclusive Distribution License and remain in effect as such for the remainder of the Agreement Term' (paralleled in Kala Bio / Virotek EX-10.1 § 1.2, Sept. 10, 2026), letting the supplier decline to terminate, close direct sales with Wrap's active POC prospects during the live Term free of any 12-month Tail Period protection, and enforce Section 2.4(vi)'s ongoing ban on competing products."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "quota-miss-nonexclusive-conversion-tail-bypass",
+        "mode": "contract",
+        "class_pin": "LVC-1060@1",
+        "scenario_title": "Narrow Year-3 quota miss converts distributor to non-exclusive, letting supplier close 10 POC accounts direct with $0 Tail Share",
+        "premise": "Defense distributor reaches $2.95M cumulative Net Revenue at Month 36 (missing the $3.00M Third Annual Milestone by $50K due to government procurement delays) while holding 10 active DoD/NATO Advanced Prospect proofs-of-concept worth $8M.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "wrap-frenel-2026",
+          "kala-virotek-2026"
+        ],
+        "record_outcome": "Active market drafting baseline in Wrap / Frenel EX-10.3 (July 13, 2026) and Kala / Virotek EX-10.1 (Sept. 10, 2026); unlitigated as of Dec. 2026.",
+        "steps": [
+          {
+            "id": "miss-annual-quota-by-narrow-margin",
+            "actor": "Distributor (Wrap)",
+            "clause_gate": "Distribution Agmt §§ 4.1 & 4.2",
+            "move": "Closes $2.95M against the $3.00M Year-3 cumulative Net Revenue target with no contractual cash shortfall-top-up option after the 90-day cure period.",
+            "effect": "Automatically converts Wrap's Distribution License to non-exclusive for the remainder of the Term without terminating the Agreement.",
+            "source_refs": [
+              "wrap-frenel-2026"
+            ]
+          },
+          {
+            "id": "withhold-termination-notice-to-avoid-tail",
+            "actor": "Supplier (Frenel)",
+            "clause_gate": "Distribution Agmt §§ 13.2.2 vs. 13.3.2",
+            "move": "Declines to issue a Section 13.2.2 30-day termination notice, keeping the Agreement alive in non-exclusive status so Section 13.3.2's 12-month Tail Period never activates.",
+            "effect": "Avoids triggering Wrap's 10-prospect Advanced Prospect protection list while keeping Wrap bound under Section 2.4(vi)'s non-compete.",
+            "source_refs": [
+              "wrap-frenel-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 closes royalty and Bayh-Dole gaps without aligning distribution non-exclusivity conversions with termination-tail protections."
+              },
+              "how_stopped": "L2 automatically triggers the 12-month Advanced Prospect Revenue-Share protection list (and releases distributor non-compete restrictions or grants a cash shortfall-cure option) upon any conversion to non-exclusive status."
+            }
+          },
+          {
+            "id": "close-distributor-poc-pipeline-direct",
+            "actor": "Supplier (Frenel)",
+            "clause_gate": "Non-Exclusive Status under § 4.2",
+            "move": "Contracts directly (or through a lower-commission agent) with the 10 government customers where Wrap funded Year-3 proofs-of-concept.",
+            "effect": "Captures 100% of the $8M follow-on subscription revenue while paying Wrap $0 Revenue Share.",
+            "source_refs": [
+              "wrap-frenel-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Distributor Revenue Share on $8M active POC prospect pipeline",
+          "before_label": "If Terminated (§ 13.2.2)",
+          "after_label": "Non-Exclusive (§ 4.2)",
+          "closed_label": "With LVC-1060@1 L2 Rider",
+          "rows": [
+            {
+              "label": "Distributor 12-month Tail Revenue Share on 10 POC prospects",
+              "before_text": "100% protected for 12 mos + freed from non-compete",
+              "after_text": "$0 protected (Supplier sells direct) + non-compete locked",
+              "closed_text": "100% 12-mo Advanced Prospect Tail + shortfall buyout",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Supplier capture of distributor-cultivated POC pipeline",
+              "before_text": "Must pay Wrap full Revenue Share across 12-mo Tail",
+              "after_text": "100% direct capture during live non-exclusive Term",
+              "closed_text": "Must honor 10-prospect Tail upon exclusivity conversion",
+              "polarity": "mover-gain",
+              "before_weight": 35,
+              "after_weight": 100,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "Modeled on Wrap Technologies / Frenel EX-10.3 §§ 2.4(vi), 4.1-4.2, 13.2.2 & 13.3.2-13.3.3 (July 13, 2026).",
+          "source_refs": [
+            "wrap-frenel-2026",
+            "kala-virotek-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-07-07"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-07-07"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "First Annual Milestone evaluation occurs 12 months post-Effective Date (July 7, 2027)"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-07-13"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2026 SEC EDGAR commercial distribution filings"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in exclusive distribution agreements separating automatic non-exclusivity from termination tails"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-07-07"
+          },
+          "description": "Wrap Technologies and Frenel Inc. executed Exclusive Distribution License Agreement pairing § 4.2 automatic non-exclusive conversion with § 13.3.2 termination-only 12-month Advanced Prospect Tail protections.",
+          "source_refs": [
+            "wrap-frenel-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-09-10"
+          },
+          "description": "Kala Bio filed its September 3, 2026 Exclusive Distribution and Reseller Agreement with Virotek Inc. (EX-10.1 § 1.2) featuring an identical automatic non-exclusive conversion upon a cumulative 12-month milestone miss.",
+          "source_refs": [
+            "kala-virotek-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Exclusive distributor / commercialization partner (Wrap Technologies / Kala Bio) funding U.S. salesforce mobilization, regulatory onboarding, and customer proof-of-concept trials",
+      "moving_party": "Product supplier / licensor (Frenel Inc. / Virotek Inc.) keeping the contract alive in non-exclusive status after a narrow quota miss to harvest the distributor's pipeline direct",
+      "protection_summary": "Four-year territorial exclusivity plus a 12-month post-termination Revenue-Share Tail Period covering up to 10 active proof-of-concept 'Advanced Prospects.'",
+      "protection_basis": "Wrap / Frenel Exclusive Distribution License §§ 3.1, 4.1-4.2, 13.2.2 & 13.3.2-13.3.3 (July 13, 2026); Kala / Virotek Agreement § 1.2 (Sept. 10, 2026).",
+      "holder_exposure": "Missing the $3,000,000 cumulative Year-3 Net Revenue milestone by even $1 strips exclusivity automatically under § 4.2 while leaving the contract un-terminated, depriving Wrap of § 13.3.2's 12-month Advanced Prospect Tail protection as Frenel sells directly to Wrap's government POC accounts.",
+      "mover_optionality": "Supplier avoids serving a § 13.2.2 termination notice (which would activate Wrap's 10-prospect 12-month Revenue Share tail and release Wrap from § 2.4(vi) non-compete duties) and instead competes directly against its locked-in non-exclusive distributor.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Conversion under § 4.2 is self-executing upon milestone miss while Supplier unilaterally decides whether to withhold a § 13.2.2 termination notice and sell direct.",
+        "source_refs": [
+          "wrap-frenel-2026",
+          "kala-virotek-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered upon missing any annual milestone (e.g., 10 meetings/1 pilot/1 RFQ in Year 1 or >$3.0M cumulative Net Revenue in Year 3) past the 90-to-120-day cure period.",
+        "source_refs": [
+          "wrap-frenel-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 4.2 converts the license to non-exclusive 'for the remainder of the Agreement Term,' whereas Section 13.3.2 triggers the 12-month Tail Period only 'upon termination or expiration of this Agreement.'",
+        "source_refs": [
+          "wrap-frenel-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Wrap § 4.2 converts automatically upon expiration of the Cure Period without requiring a termination election.",
+        "source_refs": [
+          "wrap-frenel-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once converted under § 4.2 (or Kala § 1.2), exclusivity is permanently lost for the remainder of the Term unless re-granted in writing.",
+        "source_refs": [
+          "wrap-frenel-2026",
+          "kala-virotek-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Forfeits territorial exclusivity and bypasses 12-month post-termination prospect-tail commissions while keeping distributor non-compete covenants active.",
+        "source_refs": [
+          "wrap-frenel-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because Section 13.3.2's 12-month Revenue-Share Tail on 10 active proof-of-concept prospects triggers only 'upon termination or expiration' while Section 4.2 automatically converts Wrap to a non-exclusive distributor 'for the remainder of the Agreement Term' upon a quota miss, Frenel can decline to terminate, sell direct to Wrap's POC prospects at $0 commission, and keep Wrap bound to Section 2.4's non-compete."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "wrap-frenel-2026",
+      "locator": "Wrap Technologies / Frenel Exclusive Distribution License § 4.2 (Automatic Conversion to Non-Exclusive License for Remainder of Term)",
+      "text": "4.2. In the event that Wrap fails to achieve the Minimum Commitment until the respective Deadline and is not able to remedy such failure to achieve the Minimum Commitment within: (i) 120 calendar days following the First Annual Milestone; and (ii) 90 days following each of the Second Annual Milestone or Third Annual Milestone thereafter (\" Cure Period \"), the Exclusivity shall expire and the Distribution License granted to Wrap hereunder shall automatically convert to a non-exclusive Distribution License and remain in effect as such for the remainder of the Agreement Term.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "fails to achieve the Minimum Commitment",
+        "automatically convert to a non-exclusive Distribution License and remain in effect as such for the remainder of the Agreement Term."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 4.2 converting Wrap automatically to non-exclusive status while keeping the Agreement in effect for the remainder of the Term."
+    },
+    {
+      "source_ref": "wrap-frenel-2026",
+      "locator": "Wrap Technologies / Frenel Exclusive Distribution License §§ 13.3.2-13.3.3 (12-Month Advanced-Prospect Revenue-Share Tail Gated Solely on Termination)",
+      "text": "13.3.2. Except in case of termination of this Agreement by Company for Wrap's breach, upon termination or expiration of this Agreement, Wrap shall be entitled to continue to receive its Revenue Share portion, in connection with a respective Customer Agreement executed during the 12-month period following the date of termination of this Agreement (\" Tail Period \"). 13.3.3. Within 30 days as of the termination of the Agreement, Wrap shall provide the Company a list of up to 10 prospects that are engaged in advanced negotiations with Wrap",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "upon termination or expiration of this Agreement, Wrap shall be entitled to continue to receive its Revenue Share portion",
+        "12-month period following the date of termination of this Agreement",
+        "up to 10 prospects that are engaged in advanced negotiations with Wrap"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Sections 13.3.2 and 13.3.3 gating the 12-month Advanced Prospect Revenue Share tail on 'termination or expiration' rather than conversion to non-exclusivity."
+    }
+  ],
+  "interpretation": {
+    "position": "Automatic non-exclusivity conversion clauses act as a stealth bypass around distributor termination protections: when post-termination pipeline tails, inventory buybacks, or non-compete releases fire only upon 'termination,' a supplier following a near-miss quota year is economically rewarded for refusing to terminate and instead harvesting the distributor's active POC accounts directly during a live non-exclusive Term.",
+    "strongest_counterargument": "Converting a sluggish exclusive distributor to non-exclusive rather than terminating outright is framed as a gentler intermediate remedy that lets the distributor continue selling existing accounts.",
+    "response": "Without extending Advanced Prospect account protection, shortfall cash-cure buyout rights, and mutual termination/non-compete release options to an automatic non-exclusivity conversion, 'staying alive as non-exclusive' leaves the distributor undercut by its own supplier on the very government pilots the distributor funded.",
+    "outcome": "untested",
+    "source_refs": [
+      "wrap-frenel-2026",
+      "kala-virotek-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "July and September 2026 SEC Form 8-K exclusive distribution and reseller agreements.",
+    "reviewed_sources": [
+      {
+        "id": "wrap-frenel-2026",
+        "kind": "agreement",
+        "title": "Wrap Technologies, Inc. Form 8-K Exhibit 10.3 (Exclusive Distribution License Agreement with Frenel Inc.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001702924, Acc. No. 0001493152-26-033073, EX-10.3",
+        "pin_cite": "§§ 2.4(vi) (Non-Compete), 3.1, 4.1-4.2 ($3M Milestone & Auto-Conversion to Non-Exclusive) & 13.2.2, 13.3.2-13.3.3 (12-Month Tail Period)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1702924/000149315226033073/ex10-3.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Executed July 7, 2026 (filed July 13, 2026)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "kala-virotek-2026",
+        "kind": "agreement",
+        "title": "Kala Bio, Inc. Form 8-K Exhibit 10.1 (Exclusive Distribution and Reseller Agreement with Virotek Inc.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001479419, Acc. No. 0001829126-26-009999, EX-10.1",
+        "pin_cite": "§§ 1.1-1.3 & Exhibit B (12-Month Evaluation Date & Automatic Conversion to Non-Exclusive Appointment, pp. 4, 17)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1479419/000182912626009999/kalabio_ex10-1.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Executed Sept. 3, 2026 (filed Sept. 10, 2026)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the express textual gap between Section 4.2 non-terminating conversion to non-exclusive status and Section 13.3.2 termination-gated Advanced Prospect Tail protections."
+    ],
+    "documents_not_reviewed": [
+      "Omitted Exhibit A (Excluded Relationships) and Exhibit B (base-course checklist) to Wrap / Frenel EX-10.3, and redacted Exhibit B test-volume thresholds in Kala / Virotek EX-10.1."
+    ],
+    "non_claims": [
+      "Neither Wrap's First Annual Milestone (July 2027) nor Kala's 12-month Evaluation Date (September 2027) has elapsed as of December 2026."
+    ]
+  },
+  "detection_prompt": "In exclusive distribution, franchise, or co-promotion agreements containing Minimum Purchase or Revenue Quotas, check whether missing a quota triggers non-terminating conversion to non-exclusive status, and verify whether (1) post-termination prospect-tail commissions and inventory buybacks apply equally upon loss of exclusivity, (2) the distributor can cure a narrow shortfall via a margin-shortfall payment, and (3) loss of exclusivity releases the distributor's non-compete or grants a walk-away termination right.",
+  "related_advisories": [
+    "LVE-2026-0013",
+    "LVE-2026-0020",
+    "LVE-2026-0212",
+    "LVE-2026-0218"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0199",
+  "revision": 1,
+  "pin": "LVE-2026-0199@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0199",
+  "json_url": "https://lve.litil.ai/LVE-2026-0199.json",
+  "legacy_aliases": [],
+  "title": "The Driven Brands WBS Priority #4 Weekly Management-Fee Seniority, Non-Automatic 1.20x DSCR Rapid Amortization & Non-Competing Brand Carve-Out",
+  "historical_tag": "(Driven Brands Funding Second A&R Base Indenture, Oct. 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1058@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Driven Brands Funding, LLC & Driven Brands Canada Funding Corporation Second Amended and Restated Base Indenture §§ 5.11(a), 8.30(a) & 9.1 (dated Oct. 20, 2025; filed Oct. 21, 2025 on Form 8-K EX-4.2)",
+  "proposition": "Under Driven Brands' October 20, 2025 Second Amended and Restated Base Indenture, the corporate-parent U.S. and Canadian Managers collect their full Weekly Management Fee (plus all previously accrued unpaid management fees) every week at Priority (iv) of the Section 5.11(a) Priority of Payments ahead of Senior Notes Quarterly Interest at Priority (vi) and Scheduled Principal at Priority (x) even during 50%/100% Cash Trapping (<1.75x/<1.50x DSCR) or sub-1.20x DSCR distress, while Section 9.1(a) makes a <1.20x DSCR Rapid Amortization Event non-automatic unless affirmatively declared by the Control Party and Section 8.30(a) lets parent Non-Securitization Entities hold newly acquired Future Brands outside the collateral pool unless the Manager determines in good faith that the brand competes with an existing securitized brand.",
+  "mechanics": [
+    "On every Weekly Allocation Date under Section 5.11(a) ('Priority of Payments'), after reimbursing servicing/manager advances and transition fees at Priorities (i) through (iii), the Trustee must pay the U.S. Manager and Canadian Manager their full Weekly Management Fee (together with any previously accrued and unpaid Weekly Management Fee) at Priority (iv), two rungs senior to Senior Notes Accrued Quarterly Interest and Class A-1 Commitment Fees at Priority (vi) and six rungs senior to Senior Notes Accrued Scheduled Principal at Priority (x), with only the Supplemental Management Fee deferred to Priority (xi).",
+    "Even if franchise royalties deteriorate past the 1.75:1.00 Cash Trapping DSCR Threshold (50% trap) or 1.50:1.00 DSCR threshold (100% trap) and plunge below the 1.20:1.00 Rapid Amortization DSCR floor in Section 9.1(a), Rapid Amortization does not occur automatically (unlike an Anticipated Repayment Date miss under clause (d)): it takes effect only 'as declared by the Control Party (at the direction of the Controlling Class Representative) by written notice,' and Section 9.1(e) further specifies that after the System-Wide Sales Trigger Date, Control Party approval of Co-Issuer reductions to the $1.50 billion System-Wide Sales floor requires no further review and is automatically deemed consistent with the Servicing Standard.",
+    "Simultaneously, Section 8.30(a) ('Future Brands') permits parent Driven Brands to house newly acquired franchise brand subsidiaries (including international subsidiaries and adjacent domestic automotive verticals) outside the Securitization Entities unless the brand, 'in the good faith determination of the applicable Manager in accordance with the applicable Managing Standard, is intended to compete against any Driven Securitization Brand in the United States or Canada.'"
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "drvn-wbs-fee-dscr-inversion",
+        "mode": "contract",
+        "class_pin": "LVC-1058@1",
+        "scenario_title": "Parent Weekly Management-Fee extraction ahead of Class A-2 interest during undeclared sub-1.20x DSCR breach",
+        "premise": "Franchise royalty collections decline below the 1.50x 100% Cash Trapping threshold and breach the 1.20x DSCR floor while parent Driven Brands acquires an adjacent non-competing service brand outside the Securitization Entities.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "drvn-wbs-2025"
+        ],
+        "record_outcome": "Active governing structure in Driven Brands' October 20, 2025 Second Amended and Restated Base Indenture (Form 8-K EX-4.2).",
+        "steps": [
+          {
+            "id": "senior-weekly-fee-sweep",
+            "actor": "U.S. & Canadian Managers",
+            "clause_gate": "2nd A&R Base Indenture § 5.11(a)(iv)",
+            "move": "Deliver Weekly Manager's Certificates sweeping full Weekly Management Fees (plus any accrued unpaid amounts) at Priority (iv) ahead of Priority (vi) Senior Notes Quarterly Interest.",
+            "effect": "Corporate parent extracts unreduced weekly cash off gross securitized collections before bond interest or principal is funded.",
+            "source_refs": [
+              "drvn-wbs-2025"
+            ]
+          },
+          {
+            "id": "non-automatic-rapid-amortization",
+            "actor": "Control Party & Co-Issuers",
+            "clause_gate": "2nd A&R Base Indenture § 9.1(a) & (e)",
+            "move": "Withhold written declaration of a Rapid Amortization Event despite DSCR falling below 1.20:1.00 (and approve a System-Wide Sales floor reduction deemed compliant with the Servicing Standard).",
+            "effect": "100% principal rapid-amortization sweep at Priority (xiv) stays inactive while cash sits in Cash Trap Reserve or covers senior fees.",
+            "source_refs": [
+              "drvn-wbs-2025"
+            ]
+          },
+          {
+            "id": "non-competing-brand-silo",
+            "actor": "Parent & Managers",
+            "clause_gate": "2nd A&R Base Indenture § 8.30(a)",
+            "move": "Acquire an adjacent or international franchise brand inside a Non-Securitization Entity based on Manager's good-faith determination that it does not compete with existing securitized brands.",
+            "effect": "New brand growth and royalties remain permanently outside the WBS collateral pool.",
+            "source_refs": [
+              "drvn-wbs-2025"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 subordinates 50% of the Weekly Management Fee during DSCR Cash Trapping and makes two-quarter <1.20x DSCR Rapid Amortization automatic, leaving non-competing Future Brand acquisitions outside the WBS collateral estate.",
+                "L2": "L2 hardens tax-equity, ABS commingling, and CLO post-reinvestment WAL gates without requiring collateral contribution or shared-platform royalties from parent-held Future Brands."
+              },
+              "how_stopped": "L3 pairs the L1 50% management-fee subordination and automatic <1.20x DSCR Rapid Amortization trigger with mandatory WBS contribution (or arm's-length shared-platform royalty payments) for any Future Brand utilizing shared Manager corporate infrastructure."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Waterfall cash priority & Future-Brand collateral capture during sub-1.20x DSCR stress",
+          "before_label": "Expected WBS Bondholder Protection",
+          "after_label": "Under Oct. 2025 Base Indenture",
+          "closed_label": "Under L3 Fee-Split & Brand Rider",
+          "rows": [
+            {
+              "label": "Class A-2 priority & rapid-amortization paydown",
+              "before_text": "100% excess cash sweeps principal at <1.20x DSCR",
+              "after_text": "Parent fee paid 4th; Rapid Amort requires declaration",
+              "closed_text": "50% fee subordinated + auto 2-qtr Rapid Amort + brand royalty",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 35,
+              "closed_weight": 85
+            },
+            {
+              "label": "Parent Manager cash extraction & brand ring-fencing",
+              "before_text": "Subordinated behind bond coupon in distress",
+              "after_text": "Full Priority (iv) fee + unencumbered Future Brands",
+              "closed_text": "50% fee deferred below coupon; shared brands pay in",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 90,
+              "closed_weight": 30
+            }
+          ],
+          "footnote": "Driven Brands Second Amended and Restated Base Indenture §§ 5.11(a), 8.30(a) & 9.1 (Oct. 20, 2025).",
+          "source_refs": [
+            "drvn-wbs-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-10-20"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-10-20"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "No DSCR <1.20x Rapid Amortization declaration or contested Future Brand exclusion reported as of December 2026"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-10-21"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated active whole-business securitization Base Indenture"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "No judicial ruling as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active governing Base Indenture in Driven Brands' multi-billion-dollar WBS platform"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-10-20"
+          },
+          "description": "Driven Brands Funding, LLC, Driven Brands Canada Funding Corporation, and Citibank, N.A. executed the Second Amended and Restated Base Indenture.",
+          "source_refs": [
+            "drvn-wbs-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-10-21"
+          },
+          "description": "Driven Brands Holdings Inc. filed the executed Second Amended and Restated Base Indenture publicly on SEC Form 8-K Exhibit 4.2.",
+          "source_refs": [
+            "drvn-wbs-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Class A-2 Senior Noteholders and Senior Subordinated Noteholders relying on whole-business royalty lockboxes and 1.20x DSCR rapid-amortization paydowns",
+      "moving_party": "Corporate-parent U.S. and Canadian Managers (Driven Brands affiliates), Co-Issuers, and Control Party",
+      "protection_summary": "Whole-business royalty lockbox waterfall with 1.75x/1.50x DSCR Cash Trapping, 1.20x DSCR Rapid Amortization, and Future Brand collateral contribution rules.",
+      "protection_basis": "Second Amended and Restated Base Indenture §§ 5.11(a), 8.30(a) & 9.1 (Oct. 20, 2025).",
+      "holder_exposure": "During severe systemwide-sales compression, the corporate parent continues extracting multi-million-dollar Weekly Management Fees off the top at Priority (iv) ahead of Class A-2 bond interest while sub-1.20x DSCR Rapid Amortization stays dormant unless declared by the Control Party, and newly acquired non-competing automotive brands can remain unencumbered outside the securitization ring-fence.",
+      "mover_optionality": "Parent Manager preserves senior weekly cash upstreaming ahead of bondholders even during DSCR Cash Trapping, negotiates System-Wide Sales threshold reductions deemed pre-compliant with the Servicing Standard, and retains optionality to finance adjacent Future Brands outside the WBS trust.",
+      "who": {
+        "value": "coalition",
+        "detail": "Weekly Management Fee seniority and Manager Future-Brand determinations operate unilaterally for the parent Manager, while withholding Rapid Amortization or lowering System-Wide Sales triggers acts through Control Party consent.",
+        "source_refs": [
+          "drvn-wbs-2025"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Priority (iv) Weekly Management Fee extraction runs on every Weekly Allocation Date without a DSCR step-down gate; Future Brand non-competition rests on Manager good-faith judgment.",
+        "source_refs": [
+          "drvn-wbs-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 5.11(a)(iv) expressly ranks Weekly Management Fees ahead of Priority (vi) Senior Notes Interest, Section 9.1 requires written Control Party declaration for DSCR Rapid Amortization, and Section 8.30(a) limits mandatory brand contributions to competing U.S./Canadian brands.",
+        "source_refs": [
+          "drvn-wbs-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Allocations execute weekly per the Weekly Manager's Certificate delivered to the Trustee.",
+        "source_refs": [
+          "drvn-wbs-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Weekly Management Fees disbursed at Priority (iv) to parent Non-Securitization Entities leave the Indenture collateral estate permanently with no clawback.",
+        "source_refs": [
+          "drvn-wbs-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Waterfall seniority of parent Weekly Management Fees over Class A-2 Senior Notes coupon and principal paydowns plus collateral leakage of non-competing Future Brands.",
+        "source_refs": [
+          "drvn-wbs-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Driven Brands' WBS Base Indenture pays the corporate parent's Weekly Management Fee at Priority (iv) ahead of Senior Notes interest at Priority (vi) even while DSCR breaches trap bondholder cash, makes sub-1.20x DSCR Rapid Amortization non-automatic unless declared by the Control Party, and lets the parent keep newly acquired brands outside the collateral pool whenever the Manager deems them non-competing."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "drvn-wbs-2025",
+      "locator": "Driven Brands Second A&R Base Indenture (EX-4.2), § 5.11(a)(iv) (p. 55)",
+      "text": "(iv) fourth, from the U.S. Collection Accounts, to pay the portion of the Weekly Management Fee allocable to the U.S. Manager and, on and after the 2022 Springing Amendments Implementation Date, together with any previously accrued and unpaid Weekly Management Fee allocable to the U.S. Manager and from the Canadian Collection Accounts, to pay the portion of the Weekly Management Fee allocable to the Canadian Manager",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "fourth, from the U.S. Collection Accounts, to pay the portion of the Weekly Management Fee allocable to the U.S. Manager",
+        "together with any previously accrued and unpaid Weekly Management Fee"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 5.11(a)(iv) paying current and accrued Weekly Management Fees to the corporate-parent Managers two rungs ahead of Senior Notes Accrued Quarterly Interest at Priority (vi)."
+    },
+    {
+      "source_ref": "drvn-wbs-2025",
+      "locator": "Driven Brands Second A&R Base Indenture (EX-4.2), § 9.1 (p. 101)",
+      "text": "The Notes will be subject to rapid amortization in whole and not in part following the occurrence of any of the following events as declared by the Control Party (at the direction of the Controlling Class Representative) by written notice to the Co-Issuers (with a copy to the Managers, the Back-Up Manager and the Trustee) (each, a “Rapid Amortization Event”); provided that a Rapid Amortization Event described in clause (d) will occur automatically without any declaration thereof by the Control Party",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "as declared by the Control Party (at the direction of the Controlling Class Representative) by written notice",
+        "a Rapid Amortization Event described in clause (d) will occur automatically without any declaration"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 9.1 making Anticipated Repayment Date failures under clause (d) automatic while conditioning sub-1.20x DSCR and System-Wide Sales Rapid Amortization on affirmative Control Party declaration."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining senior Priority (iv) Weekly Management Fees with non-automatic sub-1.20x DSCR Rapid Amortization and a Manager-determined 'intended to compete' gate on Future Brands lets a levered corporate parent continue pulling unsubordinated weekly cash out of securitized royalties during severe DSCR erosion while financing new domestic or international franchise acquisitions outside the bondholders' collateral ring-fence.",
+    "strongest_counterargument": "Rating agencies require WBS indentures to fund an arm's-length Weekly Management Fee near the top of the waterfall so the Back-Up Manager or a replacement servicer can operate the franchise system if the parent files Chapter 11, while the Control Party (acting under the Servicing Standard) prevents hair-trigger liquidations on transient single-quarter DSCR dips.",
+    "response": "Funding actual third-party Successor Manager costs justifies a senior fee only after a Manager Termination Event; while an affiliated parent remains Manager during a Cash Trapping or sub-1.20x DSCR breach, subordinating 50% of the Weekly Management Fee below Class A-2 interest and making two-quarter sub-1.20x DSCR Rapid Amortization automatic aligns parent incentives without impairing back-up servicing.",
+    "outcome": "untested",
+    "source_refs": [
+      "drvn-wbs-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "New York whole-business securitization master indenture baseline (SEC Form 8-K EX-4.2, Oct. 2025).",
+    "reviewed_sources": [
+      {
+        "id": "drvn-wbs-2025",
+        "kind": "agreement",
+        "title": "Driven Brands Holdings Inc. Form 8-K Exhibit 4.2 (Second Amended and Restated Base Indenture dated Oct. 20, 2025 among Driven Brands Funding, LLC, Driven Brands Canada Funding Corp., and Citibank, N.A.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001804745, Acc. No. 0001804745-25-000083, EX-4.2",
+        "pin_cite": "§ 5.11(a)(iv) & (vi) (pp. 55-58), § 8.30(a) (p. 99), § 9.1(a)-(e) (pp. 101-102) & Annex A (p. A-21)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1804745/000180474525000083/ex42secondarbaseindentur.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Executed Oct. 20, 2025 (filed Oct. 21, 2025)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the Priority of Payments, DSCR Rapid Amortization declaration mechanics, and Future Brand contribution boundaries on the face of the October 20, 2025 Second Amended and Restated Base Indenture."
+    ],
+    "documents_not_reviewed": [
+      "Unfiled Series Supplements setting series-specific Anticipated Repayment Dates and the separate Management Agreements specifying the exact dollar base and store-count formula of the Weekly Management Fee."
+    ],
+    "non_claims": [
+      "Positioning a base Weekly Management Fee ahead of Senior Notes Interest is standard across rated WBS structures to ensure a replacement third-party manager could be compensated if the sponsor Manager were terminated, and Supplemental Management Fees remain subordinated at Priority (xi)."
+    ]
+  },
+  "detection_prompt": "In whole-business securitization Base Indentures, verify (1) whether the Weekly Management Fee at Priority #3/#4 steps down or partially subordinates below Senior Notes Quarterly Interest when DSCR enters Cash Trapping (<1.75x/<1.50x) or <1.20x distress, (2) whether <1.20x DSCR Rapid Amortization triggers automatically or requires discretionary Control Party declaration, and (3) whether newly acquired Future Brands using shared parent infrastructure can be held in Non-Securitization Entities whenever the Manager deems them non-competing.",
+  "related_advisories": [
+    "LVE-2026-0006",
+    "LVE-2026-0153",
+    "LVE-2026-0203"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

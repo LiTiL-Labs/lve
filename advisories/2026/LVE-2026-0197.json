@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0197",
+  "revision": 1,
+  "pin": "LVE-2026-0197@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0197",
+  "json_url": "https://lve.litil.ai/LVE-2026-0197.json",
+  "legacy_aliases": [],
+  "title": "The Boardwalk Pipeline FERC Tax Call, 180-Day Trailing-Price Crash & 'Opinion-on-an-Opinion' Exculpation Shield",
+  "historical_tag": "(Boardwalk Pipeline Partners, LP v. Bandera Master Fund LP, Del. 2022 to 2025)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1056@1",
+    "LVC-1029@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Boardwalk Pipeline Partners, LP Third Amended and Restated Agreement of Limited Partnership §§ 15.1(b), 7.8(a) & 7.10(b) (adjudicated in Boardwalk Pipeline Partners, LP v. Bandera Master Fund LP, 288 A.3d 1083, Del. Dec. 19, 2022, and Bandera Master Fund LP v. Boardwalk Pipeline Partners, LP, No. 439, 2024, Del. Dec. 10, 2025; summarized in FY2025 Form 10-K p. 58, filed Feb. 10, 2026)",
+  "proposition": "After publicly teasing a potential call exercise on April 30, 2018 that crashed Boardwalk Pipeline's common units and dragged down Section 15.1(b)'s 180-Trading-Day trailing average buyout formula to $12.06/unit, controller Loews obtained a contrived Baker Botts FERC tax-rate opinion (which Chancery held failed Section 15.1(b) and triggered $690.0 million in damages plus $166.0 million interest) and had Skadden advise GP sole member BPHC that accepting Baker Botts's opinion was 'within the reasonable judgment' of BPHC; reversing 5-0 in 288 A.3d 1083 (Del. 2022), the Delaware Supreme Court held that BPHC's reliance on Skadden's second-order advice triggered Section 7.10(b)'s conclusive good-faith presumption and exculpated Boardwalk GP from all $690 million of contract damages, a GP immunity shield that survived even when the Supreme Court subsequently held on December 10, 2025 that the call breached the LP Agreement.",
+  "mechanics": [
+    "Under Section 15.1(b) of Boardwalk's Third Amended and Restated LP Agreement, while the standard clean-up call required >80% GP ownership, the GP (>50% owned by Loews) could compulsorily call 100% of public units at a 180-consecutive-Trading-Day trailing average price upon receiving an 'Opinion of Counsel' that pass-through tax status 'has or will reasonably likely in the future have a material adverse effect on the maximum applicable rate that can be charged to customers.'",
+    "Following FERC's March 15, 2018 revised policy statement on MLP income-tax allowances (before FERC finalized ADIT treatment that largely protected or raised Boardwalk's recourse rates), Loews publicly announced on April 30, 2018 that it was 'seriously considering' exercising the call right (crashing unit prices over the ensuing two months and pulling the 180-day trailing average down to $12.06/unit for the June 29 / July 18, 2018 squeeze-out), procured a syllabus-driven opinion from Baker Botts analyzing hypothetical recourse rates rather than actual rates, and then retained Skadden to advise GP sole member BPHC's board that 'it would be within the reasonable judgment of [BPHC] to find' the Baker Botts opinion acceptable.",
+    "Although Vice Chancellor Laster awarded $690.0 million in contract damages (plus ~$166.0 million pre-judgment interest) after trial on November 12, 2021 by imputing Baker Botts's contrived opinion failure and bad faith to the GP, the Delaware Supreme Court reversed 5-0 on December 19, 2022 (288 A.3d 1083), holding that BPHC was the proper decision-maker and that BPHC's reliance on Skadden's 'opinion about an opinion' triggered Section 7.10(b)'s conclusive good-faith presumption to exculpate Boardwalk GP from monetary damages under Section 7.8(a), so completely that even when the Supreme Court later held on December 10, 2025 (No. 439, 2024, per Boardwalk FY2025 Form 10-K p. 58) that Boardwalk GP had in fact breached the LP Agreement, GP remained 100% exculpated from contract damages, leaving unitholders solely to litigate remanded tortious-interference and unjust-enrichment claims against non-GP affiliates."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "boardwalk-opinion-layering-exculpation",
+        "mode": "contract",
+        "class_pin": "LVC-1056@1",
+        "scenario_title": "Pre-notice call teaser crashes 180-day price while second-order counsel opinion triggers GP damages exculpation",
+        "premise": "FERC announces a non-final MLP tax-allowance policy shift; 51% parent Loews seeks to buy out Boardwalk's 49% minority float below intrinsic value under Section 15.1(b).",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "boardwalk-del-2022",
+          "boardwalk-del-2025",
+          "bwp-10k-2026"
+        ],
+        "record_outcome": "Chancery $690M (+$166M interest) judgment reversed 5-0 on GP exculpation (288 A.3d 1083, Dec. 19, 2022); LPA breach found Dec. 10, 2025 while preserving GP exculpation and remanding non-GP tort claims.",
+        "steps": [
+          {
+            "id": "pre-call-public-signaling-crash",
+            "actor": "Loews & Boardwalk GP",
+            "clause_gate": "LPA § 15.1(b) 180-Trading-Day Average Formula",
+            "move": "Announce publicly on April 30, 2018 that GP is 'seriously considering' exercising the tax call right, then wait until June 29, 2018 to give formal notice.",
+            "effect": "Two months of call overhang drag the 180-day trailing average purchase price down to $12.06/unit.",
+            "source_refs": [
+              "boardwalk-del-2022",
+              "bwp-10k-2026"
+            ]
+          },
+          {
+            "id": "opinion-on-opinion-layering",
+            "actor": "Baker Botts, Skadden & Sole Member BPHC",
+            "clause_gate": "LPA § 15.1(b) & § 7.10(b) Counsel Reliance",
+            "move": "Baker Botts delivers a hypothetical-rate tax opinion (later held in breach of § 15.1(b)), and Skadden advises BPHC that accepting it is 'within reasonable judgment.'",
+            "effect": "Triggers Section 7.10(b)'s conclusive presumption that BPHC and Boardwalk GP acted in good faith.",
+            "source_refs": [
+              "boardwalk-del-2022",
+              "boardwalk-del-2025"
+            ]
+          },
+          {
+            "id": "gp-exculpation-wipes-690m-award",
+            "actor": "Delaware Supreme Court",
+            "clause_gate": "LPA § 7.8(a) Monetary Damages Exculpation",
+            "move": "Applies Section 7.10(b) conclusive good faith to hold Boardwalk GP exculpated under Section 7.8(a) from all contract damages.",
+            "effect": "Wipes out Chancery's $690M (+$166M interest) award against the GP even after the Dec. 2025 ruling confirming § 15.1(b) breach.",
+            "source_refs": [
+              "boardwalk-del-2022",
+              "boardwalk-del-2025",
+              "bwp-10k-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 floors the call price at the pre-announcement April 29, 2018 unaffected closing price, mitigating the two-month teaser drop but still allowing an improper sub-80% forced buyout shielded from GP damages.",
+                "L2": "L2 requires Conflicts Committee Special Approval, a fairness opinion, and a primary-merits opinion on final agency rules, but if breached in reliance on counsel, Section 7.8(a)/7.10(b) can still block monetary damages against the GP."
+              },
+              "how_stopped": "L3 pairs majority-of-the-minority unitholder approval below 90% GP ownership with an express carve-out excluding Section 15.1 call-prerequisite breaches from Section 7.8(a) monetary exculpation and Section 7.10(b) conclusive good-faith presumptions."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Minority unitholder contract-damages recovery on breached $12.06/unit tax call",
+          "before_label": "Chancery Trial Award ($690M + Interest)",
+          "after_label": "Under 288 A.3d 1083 § 7.10(b) Shield",
+          "closed_label": "Under L3 Non-Exculpable Call Rider",
+          "rows": [
+            {
+              "label": "Direct contract damages enforceable against breaching GP",
+              "before_text": "$690.0M + $166.0M pre-judgment interest",
+              "after_text": "$0 against GP (exculpated; only non-GP torts left)",
+              "closed_text": "Full unaffected-value contract damages + minority vote",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 15,
+              "closed_weight": 90
+            },
+            {
+              "label": "GP ability to insulate breached call via second-firm advice",
+              "before_text": "Opinion failure = unexculpated contract breach",
+              "after_text": "Skadden meta-advice triggers § 7.10(b) GP immunity",
+              "closed_text": "§ 7.8(a) & § 7.10(b) expressly inapplicable to § 15.1",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Boardwalk Pipeline Partners, LP v. Bandera Master Fund LP, 288 A.3d 1083 (Del. 2022); No. 439, 2024 (Del. Dec. 10, 2025); FY2025 Form 10-K p. 58.",
+          "source_refs": [
+            "boardwalk-del-2022",
+            "boardwalk-del-2025",
+            "bwp-10k-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2008-06-17"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2008-06-17"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2018-06-29"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-04-30"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2018-05-25"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2022-12-19"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "GP contract-damages exculpation final under 288 A.3d 1083; non-GP tort/unjust-enrichment claims remanded Dec. 10, 2025"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-06-29"
+          },
+          "description": "After signaling a potential call on April 30, 2018, Boardwalk GP exercised Section 15.1(b) on June 29, 2018 (closing July 18, 2018 at $12.06/unit) in reliance on Baker Botts's opinion and Skadden's advice to BPHC.",
+          "source_refs": [
+            "boardwalk-del-2022",
+            "bwp-10k-2026"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-12-19"
+          },
+          "description": "Delaware Supreme Court (288 A.3d 1083, Seitz, C.J.) reversed Chancery's $690.0M damages award 5-0, holding BPHC's reliance on Skadden's advice triggered Section 7.10(b) conclusive good faith and Section 7.8(a) GP exculpation.",
+          "source_refs": [
+            "boardwalk-del-2022",
+            "bwp-10k-2026"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-12-10"
+          },
+          "description": "On subsequent appeal (No. 439, 2024), the Delaware Supreme Court held Boardwalk GP breached the LP Agreement in exercising the call right, while leaving GP exculpated under the 2022 ruling and remanding tortious-interference and unjust-enrichment claims against non-GP defendants.",
+          "source_refs": [
+            "boardwalk-del-2025",
+            "bwp-10k-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Public minority Common Unitholders of Boardwalk Pipeline Partners, LP squeezed out at $12.06/unit",
+      "moving_party": "Boardwalk GP, LP, sole member BPHC, and controlling parent Loews Corporation",
+      "protection_summary": "Objective Section 15.1(b) Opinion-of-Counsel prerequisite (actual/likely material adverse effect on maximum customer rates) before any sub-80% GP tax call.",
+      "protection_basis": "Boardwalk Third Amended and Restated Agreement of Limited Partnership § 15.1(b).",
+      "holder_exposure": "Publicly teasing a potential call crashes the unit price into a trailing 180-day lookback window without violating literal notice clauses, while stacking Section 7.10(b)'s conclusive good-faith counsel-reliance clause onto Section 7.8(a) GP exculpation lets a controller launder a defective primary tax opinion through a second law firm's 'within reasonable judgment' advice, wiping out $690M of contract damages against the GP even when the call actually breaches Section 15.1(b).",
+      "mover_optionality": "Controller acquires the 49% public float for ~$1.5 billion at a depressed post-announcement $12.06 average and insulates the GP from $690M+ in contract damages behind second-order counsel reliance.",
+      "who": {
+        "value": "coalition",
+        "detail": "Executed across parent Loews, GP sole member BPHC, opinion counsel Baker Botts, and second-order advising counsel Skadden.",
+        "source_refs": [
+          "boardwalk-del-2022",
+          "bwp-10k-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Gated on receipt of an Opinion of Counsel accepted by the GP/Sole Member, which Section 7.10(b) shields with a conclusive good-faith presumption upon counsel consultation.",
+        "source_refs": [
+          "boardwalk-del-2022"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Section 15.1(b)'s strict substantive Opinion-of-Counsel gate collided with Section 7.10(b)'s conclusive good-faith presumption and Section 7.8(a)'s monetary damages exculpation.",
+        "source_refs": [
+          "boardwalk-del-2022",
+          "boardwalk-del-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "April 30, 2018 public 'seriously considering' teaser depressed units for two months prior to the June 29, 2018 formal Purchase Right notice.",
+        "source_refs": [
+          "boardwalk-del-2022",
+          "bwp-10k-2026"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Squeeze-out closed irreversibly July 18, 2018; GP contract damages ($690M) permanently barred by 288 A.3d 1083, with only non-GP tort/restitution claims surviving on Dec. 10, 2025 remand.",
+        "source_refs": [
+          "boardwalk-del-2022",
+          "boardwalk-del-2025",
+          "bwp-10k-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "$690.0M (plus $166.0M interest) in lost minority unit value and loss of direct contract-breach damages against the General Partner.",
+        "source_refs": [
+          "boardwalk-del-2022",
+          "bwp-10k-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Even though the Delaware Supreme Court ultimately agreed in December 2025 that Boardwalk GP breached Section 15.1(b) when Loews bought out minority unitholders at a teaser-depressed $12.06 trailing average, its landmark 2022 ruling (288 A.3d 1083) held that having a second law firm advise GP's sole member that accepting the first firm's flawed tax opinion was 'within reasonable judgment' triggered Section 7.10(b)'s conclusive good-faith presumption and wiped out the entire $690 million damages judgment against the GP."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "boardwalk-del-2022",
+      "locator": "Boardwalk Pipeline Partners, LP v. Bandera Master Fund LP, 288 A.3d 1083, 1118 (Del. 2022) (quoting LPA § 7.10(b))",
+      "text": "[T]he General Partner may consult with legal counsel, accountants, appraisers, management consultants, investment bankers and other consultants and advisers selected by it, and any act taken or omitted to be taken in reliance upon the advice or opinion (including an Opinion of Counsel) of such Persons as to matters that the General Partner reasonably believes to be within such Person's professional or expert competence shall be conclusively presumed to have been done or omitted in good faith and in accordance with such advice or opinion.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "any act taken or omitted to be taken in reliance upon the advice or opinion (including an Opinion of Counsel)",
+        "conclusively presumed to have been done or omitted in good faith",
+        "in accordance with such advice or opinion"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 7.10(b)'s conclusive good-faith reliance shield, which the Delaware Supreme Court applied to Skadden's second-order advice on Baker Botts's flawed tax opinion to wipe out $690M in GP damages."
+    }
+  ],
+  "interpretation": {
+    "position": "Allowing a general partner's controller to satisfy a strict call-right Opinion-of-Counsel condition (or at minimum immunize the GP from all contract damages for breaching it) by hiring a second law firm to opine that accepting a flawed primary opinion lies 'within reasonable judgment' turns Section 7.10(b) conclusive good-faith reliance into a self-executing damages shield for underpriced squeeze-outs.",
+    "strongest_counterargument": "Alternative-entity investors bargain for explicit exculpation and counsel-reliance safe harbors (§§ 7.8(a) and 7.10(b)) under DRULPA § 17-1101, and lay GP boards must be able to rely conclusively on nationally recognized counsel when navigating complex FERC ratemaking shifts.",
+    "response": "Conclusive good-faith reliance protects operational board governance against hindsight tort liability, not a unilateral parent cash squeeze-out where public call signaling depresses the 180-day trailing purchase price and Section 7.8(a) leaves unitholders with $0 contract damages against the breaching counterparty.",
+    "outcome": "mixed",
+    "source_refs": [
+      "boardwalk-del-2022",
+      "boardwalk-del-2025",
+      "bwp-10k-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware Supreme Court MLP contractarian, opinion-condition, and conclusive-good-faith exculpation jurisprudence (288 A.3d 1083, Del. 2022; No. 439, 2024, Del. Dec. 10, 2025).",
+    "reviewed_sources": [
+      {
+        "id": "boardwalk-del-2022",
+        "kind": "opinion",
+        "title": "Boardwalk Pipeline Partners, LP v. Bandera Master Fund LP, 288 A.3d 1083 (Del. Dec. 19, 2022)",
+        "publisher": "Supreme Court of Delaware",
+        "citation": "No. 1, 2022, 288 A.3d 1083",
+        "pin_cite": "288 A.3d at 1106-1124 (Seitz, C.J., Reversing $690M Chancery Judgment Under LPA §§ 15.1(b), 7.8(a) & 7.10(b))",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=341590",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided Dec. 19, 2022",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "boardwalk-del-2025",
+        "kind": "opinion",
+        "title": "Bandera Master Fund LP v. Boardwalk Pipeline Partners, LP, No. 439, 2024 (Del. Dec. 10, 2025)",
+        "publisher": "Supreme Court of Delaware",
+        "citation": "No. 439, 2024",
+        "pin_cite": "Slip op. (Finding LPA Breach on Purchase Right While Preserving 2022 GP Exculpation & Remanding Non-GP Claims)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=390280",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided Dec. 10, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "bwp-10k-2026",
+        "kind": "filing",
+        "title": "Boardwalk Pipeline Partners, LP FY2025 Form 10-K (Note on Mishal, Berger & Bandera Litigation)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001336047, Acc. No. 0001336047-26-000004",
+        "pin_cite": "Item 3 / Note on Litigation, p. 58 ($690.0M + $166.0M Award Reversed Dec. 19, 2022; Dec. 10, 2025 Breach & Non-GP Remand)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1336047/000133604726000004/bwp-20251231.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Feb. 10, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Synthesizes both the December 19, 2022 Delaware Supreme Court opinion (288 A.3d 1083) and the December 10, 2025 remand appeal ruling as officially reported in Boardwalk Pipeline Partners' February 10, 2026 Form 10-K (p. 58)."
+    ],
+    "documents_not_reviewed": [
+      "Post-December 2025 Court of Chancery remand briefing on tortious-interference and unjust-enrichment counts against non-Boardwalk GP defendants."
+    ],
+    "non_claims": [
+      "Justice Valihura filed a concurring opinion in 288 A.3d 1083 agreeing on GP exculpation under Sections 7.8(a) and 7.10(b) while questioning whether Baker Botts's opinion satisfied Section 15.1(b), a breach question later resolved in plaintiffs' favor on December 10, 2025 alongside remand of non-GP claims."
+    ]
+  },
+  "detection_prompt": "In MLP and alternative-entity LP Agreements, test the interaction of three separate clauses: (1) Section 15.1 compulsory call pricing (trailing multi-month average susceptible to pre-notice 'considering a call' announcements) and Opinion-of-Counsel triggers, (2) Section 7.10(b) conclusive good-faith reliance on counsel advice ('opinion-on-an-opinion' layering), and (3) Section 7.8(a) GP monetary-damages exculpation failing to carve out improper call-right exercises.",
+  "related_advisories": [
+    "LVE-2026-0057",
+    "LVE-2026-0044",
+    "LVE-2026-0195",
+    "LVE-2026-0191"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

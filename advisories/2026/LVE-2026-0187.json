@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0187",
+  "revision": 1,
+  "pin": "LVE-2026-0187@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0187",
+  "json_url": "https://lve.litil.ai/LVE-2026-0187.json",
+  "legacy_aliases": [],
+  "title": "The Merck $1.4B NotPetya All-Risk 'Hostile/Warlike Action' Exclusion Bid & Non-Military Cyber Spillover Rejection",
+  "historical_tag": "(Merck & Co., Inc. v. Ace American Ins. Co., N.J. App. Div. 2023)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1055@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New Jersey",
+  "affected_instrument": "Merck & Co., Inc. $1.75 Billion All-Risk Commercial Property Program 'Hostile/Warlike Action' Exclusion (adjudicated in Merck & Co., Inc. v. Ace American Insurance Co., 475 N.J. Super. 420, 293 A.3d 535, N.J. Super. Ct. App. Div. May 1, 2023, No. A-1879-21)",
+  "proposition": "After the June 2017 NotPetya wiper malware (injected via Ukrainian M.E.Doc tax software and attributed by U.S. and UK governments to Russian military intelligence) infected 40,000+ Merck computers worldwide and inflicted over $1.4 billion in manufacturing, R&D, and business-interruption losses, Merck's all-risk property insurers invoked a standard 'hostile or warlike action in time of peace or war ... by any government or sovereign power ... or by an agent of such government' exclusion to deny $700 million+ in disputed tower layers; the New Jersey Appellate Division unanimously rejected the denial in 475 N.J. Super. 420, holding that 'hostile or warlike action' requires traditional military action rather than non-military commercial cyber malware spillover, a landmark policyholder victory that directly catalyzed Lloyd's mandatory LMA5564A-LMA5567A cyber-operation exclusions.",
+  "mechanics": [
+    "Prior to June 2017, Merck purchased $1.75 billion of 'all-risk' property and business-interruption insurance that affirmatively covered physical and electronic data/software loss or destruction while retaining a decades-old legacy War Exclusion barring 'Loss or damage caused by hostile or warlike action in time of peace or war ... (a) by any government or sovereign power (de jure or de facto) or by any authority maintaining or using military, naval, or air forces; (b) or by military, naval, or air forces; (c) or by an agent of such government, power, authority, or forces.'",
+    "When NotPetya propagated automatically through Merck's Ukrainian subsidiary's M.E.Doc accounting software on June 27, 2017 to cripple 40,000+ Merck machines globally ($1.4B+ loss), Ace American and excess tower carriers seized on Clause (c) ('in time of peace or war ... by an agent of such government'), arguing that because Western intelligence attributed NotPetya to Russia's GRU military intelligence agency targeting Ukraine, every global private-sector spillover victim suffered an excluded 'hostile or warlike action.'",
+    "Affirming summary judgment for Merck on May 1, 2023 (475 N.J. Super. 420, 439, 293 A.3d 535, 546), the New Jersey Appellate Division held that insurers knew for years how to write explicit cyber exclusions yet failed to modify legacy war language, and that under plain-meaning construction and decades of war-exclusion precedent, 'The exclusion of damages caused by hostile or warlike action by a government or sovereign power in times of war or peace requires the involvement of military action' rather than malware deployed against accounting software impacting a non-combatant pharmaceutical manufacturer (leading insurers to settle ahead of New Jersey Supreme Court oral argument while overhauling global market forms via Lloyd's Y5381 and LMA5564A-LMA5567A)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "merck-notpetya-war-exclusion-rejection",
+        "mode": "contract",
+        "class_pin": "LVC-1055@1",
+        "scenario_title": "Insurer invocation of legacy 'Hostile/Warlike Action' exclusion on $1.4B NotPetya spillover rejected on appeal",
+        "premise": "State-linked wiper malware deployed via Ukrainian tax software infects 40,000+ global computers of a U.S. pharmaceutical company ($1.4B loss), and all-risk insurers deny $700M+ in limits under a legacy War Exclusion.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "merck-njapp-2023",
+          "lloyds-y5381-merck"
+        ],
+        "record_outcome": "Summary judgment for Merck affirmed in 475 N.J. Super. 420, 293 A.3d 535 (May 1, 2023); settled prior to NJ Supreme Court argument; prompted Lloyd's Y5381 / LMA5564A-LMA5567A rewrite.",
+        "steps": [
+          {
+            "id": "notpetya-spillover-tender",
+            "actor": "Merck & Co., Inc.",
+            "clause_gate": "$1.75B All-Risk Property & Affirmative Data Coverage",
+            "move": "Suffers $1.4B+ in manufacturing and R&D disruption across 40,000+ workstations from NotPetya M.E.Doc update spillover and tenders proof of loss.",
+            "effect": "Triggers affirmative non-physical electronic data and business-interruption grants across the $1.75B tower.",
+            "source_refs": [
+              "merck-njapp-2023"
+            ]
+          },
+          {
+            "id": "insurer-hostile-action-denial",
+            "actor": "Ace American & Excess All-Risk Insurers",
+            "clause_gate": "Hostile/Warlike Action Exclusion Clause (c)",
+            "move": "Deny coverage by citing U.S./UK attribution of NotPetya to Russian military intelligence as 'hostile or warlike action in time of peace or war ... by an agent of such government.'",
+            "effect": "Withholds $700M+ of disputed tower limits for five years of coverage litigation (and inspires post-2023 LMA5564A rewrites).",
+            "source_refs": [
+              "merck-njapp-2023",
+              "lloyds-y5381-merck"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "Matched by the NJ Appellate Division as to legacy war clauses and locked prospectively at L1 across post-2023 renewals by confining cyber-war exclusions strictly to armed kinetic war or formally attributed Impacted-State collapse while writing back all non-impacted-state systems."
+            }
+          },
+          {
+            "id": "nj-appdiv-military-action-ruling",
+            "actor": "New Jersey Appellate Division",
+            "clause_gate": "Contra Proferentem & Military-Action Construction (475 N.J. Super. at 439)",
+            "move": "Affirms summary judgment for Merck, holding 'hostile or warlike action' requires traditional military action rather than commercial malware spillover.",
+            "effect": "Insurers' war-exclusion defense collapses, forcing a pre-argument settlement while shifting the arms race to LMA5564A-LMA5567A.",
+            "source_refs": [
+              "merck-njapp-2023",
+              "lloyds-y5381-merck"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "All-risk / cyber tower recovery on $1.4B state-attributed NotPetya commercial malware spillover",
+          "before_label": "Affirmative $1.75B All-Risk Program",
+          "after_label": "Insurers' War-Exclusion Denial Bid",
+          "closed_label": "NJ App. Div. Holding + L1 Bystander Rider",
+          "rows": [
+            {
+              "label": "Policyholder recovery on global NotPetya spillover",
+              "before_text": "Full $1.75B all-risk tower limits available",
+              "after_text": "$0 on disputed $700M+ excess layers under War clause",
+              "closed_text": "Summary judgment affirmed; protected post-2023 via L1 write-back",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 90
+            },
+            {
+              "label": "Insurer power to equate state-attributed malware with war",
+              "before_text": "Confined to armed military hostilities",
+              "after_text": "Claimed on any peacetime sovereign-agent malware",
+              "closed_text": "Rejected in 475 N.J. Super. 420; fenced by L1 rider",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 90,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Merck & Co., Inc. v. Ace American Insurance Co., 475 N.J. Super. 420, 293 A.3d 535 (App. Div. 2023); Lloyd's Market Bulletin Y5381.",
+          "source_refs": [
+            "merck-njapp-2023",
+            "lloyds-y5381-merck"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2017-06-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2017-06-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2017-06-27"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-08-02"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2018-08-02"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2023-05-01"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2023-05-01"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-06-27"
+          },
+          "description": "NotPetya wiper malware infected 40,000+ Merck computers via M.E.Doc accounting software, causing $1.4B+ in global losses; all-risk insurers denied coverage under the Hostile/Warlike Action exclusion.",
+          "source_refs": [
+            "merck-njapp-2023"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-08-02"
+          },
+          "description": "Merck filed coverage litigation in New Jersey Superior Court (Union County, Docket No. UNN-L-2682-18) against Ace American and excess all-risk insurers.",
+          "source_refs": [
+            "merck-njapp-2023"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-05-01"
+          },
+          "description": "New Jersey Appellate Division affirmed summary judgment for Merck (475 N.J. Super. 420, 293 A.3d 535), holding the Hostile/Warlike Action exclusion inapplicable to non-military cyber spillover; insurers subsequently settled prior to NJ Supreme Court argument while Lloyd's rolled out Y5381.",
+          "source_refs": [
+            "merck-njapp-2023",
+            "lloyds-y5381-merck"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Global commercial enterprise policyholder (Merck & Co., Inc.) holding $1.75B in affirmative all-risk property/data coverage",
+      "moving_party": "All-risk property and excess tower insurers (Ace American Insurance Co. et al.) stretching legacy kinetic War Exclusions to peacetime malware",
+      "protection_summary": "$1.75B all-risk commercial property tower including affirmative electronic data, software, and business-interruption grants.",
+      "protection_basis": "All-Risk Property Policy Affirmative Data/Software Coverage & Narrow Construction of Exclusions.",
+      "holder_exposure": "If 'hostile or warlike action in time of peace or war ... by an agent of such government' encompassed any malware attributed to a foreign state intelligence service, affirmative cyber and all-risk data coverage would evaporate across nearly every major global wiper or supply-chain incident.",
+      "mover_optionality": "All-risk insurers attempted to erase $700M+ of disputed tower limits retrogressively by stretching a mid-20th-century kinetic war clause rather than writing an explicit state-cyber endorsement (which failed in court, prompting the prospective LMA5564A-LMA5567A rewrite).",
+      "who": {
+        "value": "unilateral",
+        "detail": "All-risk tower carriers unilaterally issued war-exclusion coverage denials following public governmental attribution of NotPetya to Russian actors.",
+        "source_refs": [
+          "merck-njapp-2023"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Insurers argued mere sovereign-agent attribution ('in time of peace or war') satisfied the Hostile/Warlike Action exclusion without kinetic military combat.",
+        "source_refs": [
+          "merck-njapp-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "ambiguity",
+        "detail": "Insurers exploited the phrase 'hostile or warlike action in time of peace or war ... by an agent of such government' while ignoring the military-forces context of subclauses (a)-(b).",
+        "source_refs": [
+          "merck-njapp-2023"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Insurers renewed Merck's policy with affirmative data coverage without ever adding available cyber-war endorsements, then asserted the legacy war clause post-loss.",
+        "source_refs": [
+          "merck-njapp-2023"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Trial court and Appellate Division entered and affirmed summary judgment for Merck, rejecting the war-exclusion defense and driving a pre-Supreme-Court insurer settlement.",
+        "source_refs": [
+          "merck-njapp-2023"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Attempted forfeiture of $700M+ in remaining tower limits on a $1.4B+ global pharmaceutical manufacturing interruption.",
+        "source_refs": [
+          "merck-njapp-2023"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Merck's property insurers tried to stretch a legacy 'hostile or warlike action in time of peace or war' clause to deny $1.4 billion in NotPetya malware damage, lost unanimously because war exclusions require traditional military action, and triggered Lloyd's industry-wide rollout of explicit LMA5564A-LMA5567A cyber-operation exclusions."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "merck-njapp-2023",
+      "locator": "Merck & Co., Inc. v. Ace American Ins. Co., 475 N.J. Super. 420, 426-27, 439, 293 A.3d 535, 538-39, 546 (App. Div. 2023)",
+      "text": "Loss or damage caused by hostile or warlike action in time of peace or war, including action in hindering, combating, or defending against an actual, impending, or expected attack: (a) by any government or sovereign power (de jure or de facto) or by any authority maintaining or using military, naval, or air forces; (b) or by military, naval, or air forces; (c) or by an agent of such government, power, authority, or forces ... The exclusion of damages caused by hostile or warlike action by a government or sovereign power in times of war or peace requires the involvement of military action.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "hostile or warlike action in time of peace or war",
+        "or by an agent of such government, power, authority, or forces",
+        "requires the involvement of military action."
+      ],
+      "highlight_role": "patch",
+      "caption": "New Jersey Appellate Division holding that legacy 'hostile or warlike action' exclusions require military action and do not strip coverage for non-military commercial cyber malware spillover."
+    }
+  ],
+  "interpretation": {
+    "position": "Allowing all-risk underwriters to repurpose legacy kinetic-war clauses against commercial malware spillover would defeat policyholders' reasonable expectations on affirmatively insured electronic-data coverage; equally important, because insurers closed their loss in Merck by rolling out explicit post-2023 LMA5564A-LMA5567A exclusions, policyholders can no longer rely on Merck alone without negotiating non-impacted-state bystanding-asset write-backs.",
+    "strongest_counterargument": "NotPetya was engineered and deployed by Russian military intelligence (the GRU) as an instrument of state conflict against Ukraine, fitting the literal words 'hostile ... action in time of peace or war ... by an agent of such government.'",
+    "response": "As the Appellate Division held at 475 N.J. Super. at 439-44, pairing 'hostile' with 'warlike' and 'military, naval, or air forces' across nearly a century of case law confines the clause to traditional military hostilities rather than malware infecting commercial accounting software at a civilian pharmaceutical firm.",
+    "outcome": "rejected",
+    "source_refs": [
+      "merck-njapp-2023",
+      "lloyds-y5381-merck"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "New Jersey Appellate Division commercial property and war-exclusion precedent (475 N.J. Super. 420, May 1, 2023) and post-NotPetya Lloyd's market response.",
+    "reviewed_sources": [
+      {
+        "id": "merck-njapp-2023",
+        "kind": "opinion",
+        "title": "Merck & Co., Inc. v. Ace American Insurance Co., 475 N.J. Super. 420, 293 A.3d 535 (N.J. Super. Ct. App. Div. May 1, 2023)",
+        "publisher": "Superior Court of New Jersey, Appellate Division",
+        "citation": "Docket Nos. A-1879-21 & A-1882-21, 475 N.J. Super. 420, 293 A.3d 535",
+        "pin_cite": "475 N.J. Super. at 426-27, 438-45, 293 A.3d at 538-39, 545-49 (Haas, J.A.D., Affirming Summary Judgment for Merck on Hostile/Warlike Action Exclusion)",
+        "url": "https://www.njcourts.gov/court-opinion/merck-co-inc-et-al-vs-ace-american-insurance-company-et-al-l-2682-18-union-county-and",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided May 1, 2023",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lloyds-y5381-merck",
+        "kind": "regulation",
+        "title": "Lloyd's Market Bulletin Y5381: State backed cyber-attack exclusions",
+        "publisher": "Lloyd's of London",
+        "citation": "Market Bulletin Ref: Y5381 (Aug. 16, 2022)",
+        "pin_cite": "p. 2 ('state backed attacks may occur outside of a war involving physical force')",
+        "url": "https://assets.lloyds.com/media/35926dc8-c885-497b-aed8-6d2f87c1415d/Y5381%20Market%20Bulletin%20-%20Cyber-attack%20exclusions.pdf",
+        "retrieved_date": "2026-12-31",
+        "version": "Dated Aug. 16, 2022",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Reflects the published May 1, 2023 Appellate Division precedent, which remained the final appellate ruling following the parties' pre-argument settlement before the New Jersey Supreme Court."
+    ],
+    "documents_not_reviewed": [
+      "Confidential 2024 settlement payment terms resolving the New Jersey Supreme Court appeal."
+    ],
+    "non_claims": [
+      "Merck's holding construes unamended legacy 'hostile or warlike action' property exclusions and does not invalidate post-2023 policies explicitly incorporating LMA5564A-LMA5567A cyber-operation exclusions (analyzed in LVE-2026-0179)."
+    ]
+  },
+  "detection_prompt": "On all-risk property, Tech E&O, and standalone cyber policies, verify both sides of the Merck divide: (1) confirm legacy 'War / Hostile or Warlike Action' exclusions have not been expanded to add 'cyber operations, whether or not part of armed conflict,' and (2) where post-2023 Y5381/LMA endorsements appear, verify an LMA5567A-plus non-impacted-state bystanding-asset write-back is attached rather than LMA5564A.",
+  "related_advisories": [
+    "LVE-2026-0179",
+    "LVE-2026-0183"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

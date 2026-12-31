@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0191",
+  "revision": 1,
+  "pin": "LVE-2026-0191@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0191",
+  "json_url": "https://lve.litil.ai/LVE-2026-0191.json",
+  "legacy_aliases": [],
+  "title": "The XPLR Infrastructure Complete Fiduciary-Duty Elimination, Bad-Faith-Exempt Non-Referral Shield & Indefinite 100% Distribution Cut",
+  "historical_tag": "(XPLR Infrastructure, LP, f/k/a NextEra Energy Partners, LP, 2025 to 2026)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1057@1",
+    "LVC-1029@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "XPLR Infrastructure, LP Third Amended and Restated Agreement of Limited Partnership § 7.9(a)-(f) (Form 8-K EX-3.1, dated Jan. 23, 2025, filed Jan. 28, 2025) paired with Indefinite Distribution Suspension Announcement (Form 8-K EX-99.1, Jan. 28, 2025) and Q3 2026 Form 10-Q (filed Nov. 3, 2026)",
+  "proposition": "Invoking DRULPA § 17-1101(d), XPLR Infrastructure's (formerly NextEra Energy Partners') January 23, 2025 Limited Partnership Agreement eliminates all common-law fiduciary duties of the General Partner and Board, makes referral of NextEra affiliate conflicts to the Conflicts Committee purely optional, and expressly declares that whenever the GP or Board decides not to seek Special Approval or a unitholder vote it acts 'free of any duty or obligation whatsoever' and 'shall not, to the fullest extent permitted by law, be required to act in good faith,' a shield behind which XPLR five days later indefinitely suspended 100% of common-unit distributions ($0.00 payout) to redirect cash toward convertible equity portfolio financing buyouts.",
+  "mechanics": [
+    "Under Section 7.9(e)-(f) of XPLR Infrastructure's Third Amended and Restated Agreement of Limited Partnership (EX-3.1, dated Jan. 23, 2025), all common-law and equitable fiduciary duties of the General Partner, its NextEra affiliates, and the Board of Directors are eliminated and replaced solely by narrow contractual standards under 6 Del. C. § 17-1101(d).",
+    "Crucially, Section 7.9(a) provides that the Board is 'authorized but not required' to refer potential GP or NextEra affiliate conflicts to the Conflicts Committee for Special Approval or to unitholders, that the GP and Board 'may also each adopt a resolution or course of action that has not received Special Approval or Unitholder approval,' and that in deciding not to seek Special Approval or Unitholder approval they act 'free of any duty or obligation whatsoever to the Partnership or any Limited Partner, and ... shall not, to the fullest extent permitted by law, be required to act in good faith,' coupled with a Section 7.9(b) conclusive good-faith presumption on operational decisions.",
+    "Five days after executing the restated LPA, on January 28, 2025 (Form 8-K EX-99.1), XPLR rebranded from NextEra Energy Partners and unilaterally suspended 100% of common-unit distributions 'for an indefinite period' (zeroing out a yield vehicle marketed for a decade on growing quarterly distributions, sending common units down more than 50%) so retained cash flow could fund multi-billion-dollar convertible equity portfolio financing buyouts and reinvestments in NextEra-managed renewable projects without common unitholder consent, a zero-distribution freeze remaining active through Q3 2026 (Form 10-Q, Nov. 3, 2026)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "xplr-fiduciary-strip-zero-distribution",
+        "mode": "contract",
+        "class_pin": "LVC-1057@1",
+        "scenario_title": "Optional Conflicts Committee bypass free of good faith paired with indefinite 100% distribution cut",
+        "premise": "Facing billions in upcoming convertible equity portfolio financing (CEPF) buyouts alongside NextEra-operated project obligations, the yield partnership restructures capital allocation without issuing sponsor-dilutive equity.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "xplr-lpa-2025",
+          "xplr-ex99-2025",
+          "xplr-10q-2026"
+        ],
+        "record_outcome": "Third A&R LPA executed Jan. 23, 2025; 100% of common-unit distributions suspended indefinitely on Jan. 28, 2025 and still $0.00 through Q3 2026.",
+        "steps": [
+          {
+            "id": "drulpa-fiduciary-elimination",
+            "actor": "General Partner & Partnership",
+            "clause_gate": "Third A&R LPA § 7.9(e)-(f) & 6 Del. C. § 17-1101(d)",
+            "move": "Eliminate all common-law and equitable fiduciary duties of the GP, NextEra affiliates, and Directors.",
+            "effect": "Extinguishes corporate entire-fairness and loyalty review over capital-allocation and sponsor-related decisions.",
+            "source_refs": [
+              "xplr-lpa-2025"
+            ]
+          },
+          {
+            "id": "optional-nonreferral-shield",
+            "actor": "Board of Directors & General Partner",
+            "clause_gate": "Third A&R LPA § 7.9(a)-(b)",
+            "move": "Reserve sole and absolute discretion not to refer potential conflicts for Special Approval or Unitholder vote 'free of any duty' and without a contractual good-faith requirement.",
+            "effect": "Neutralizes Conflicts Committee oversight whenever the Board elects direct approval under conclusive good-faith presumptions.",
+            "source_refs": [
+              "xplr-lpa-2025"
+            ]
+          },
+          {
+            "id": "indefinite-distribution-zero-out",
+            "actor": "XPLR Board & Management",
+            "clause_gate": "Jan. 28, 2025 Policy Shift (EX-99.1)",
+            "move": "Suspend 100% of common-unit cash distributions indefinitely to redirect 100% of free cash flow into CEPF buyouts and NextEra-operated assets.",
+            "effect": "Public yield unitholders suffer >50% market repricing and zero cash yield into 2026 with no governance trigger.",
+            "source_refs": [
+              "xplr-ex99-2025",
+              "xplr-10q-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 restores a contractual good-faith floor on conflict non-referral decisions, which still permits a good-faith board decision to retain 100% of cash indefinitely.",
+                "L2": "L2 mandates Special Approval on >5% affiliate transactions, but an internal distribution freeze to fund third-party CEPF buyouts still leaves common unitholders with $0 yield and no independent board turn-over."
+              },
+              "how_stopped": "L3 pairs mandatory Special Approval on material affiliate dealings with a hard unitholder governance trigger entitling unaffiliated Common Unitholders to elect two independent Directors whenever common distributions remain suspended for four consecutive quarters."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Public common unitholder yield & conflict-review protection",
+          "before_label": "Corporate Fiduciary / Marketed Yield Baseline",
+          "after_label": "Under XPLR § 7.9 & Jan. 2025 Freeze",
+          "closed_label": "Under L3 Special-Approval & 4-Quarter Vote Rider",
+          "rows": [
+            {
+              "label": "Common unitholder cash distribution & board recourse",
+              "before_text": "Quarterly CAD payout + fiduciary loyalty review",
+              "after_text": "$0.00 indefinite suspension + zero fiduciary claim",
+              "closed_text": "4 zero-yield quarters trigger unaffiliated board seats",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 10,
+              "closed_weight": 75
+            },
+            {
+              "label": "GP / Sponsor immunity on unreferred conflicts",
+              "before_text": "Entire fairness unless independent committee approves",
+              "after_text": "Non-referral free of all duties & good faith (§ 7.9(a))",
+              "closed_text": "Mandatory Special Approval on >5% affiliate actions",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 95,
+              "closed_weight": 30
+            }
+          ],
+          "footnote": "XPLR Infrastructure, LP Form 8-K EX-3.1 & EX-99.1 (Jan. 28, 2025) and Q3 2026 Form 10-Q (Nov. 3, 2026).",
+          "source_refs": [
+            "xplr-lpa-2025",
+            "xplr-ex99-2025",
+            "xplr-10q-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-01-23"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-01-23"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2025-01-28"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-01-28"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "No final Delaware judgment invalidating § 7.9 or the distribution suspension as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Enacted and exercised under 6 Del. C. § 17-1101(d) contractual safe harbors"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "100% common distribution suspension and § 7.9 shield remain active in Q3 2026 Form 10-Q"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-01-23"
+          },
+          "description": "NextEra Energy Partners executed its Third Amended and Restated Agreement of Limited Partnership renaming the partnership XPLR Infrastructure, LP and restating Section 7.9 fiduciary elimination and conflict shields.",
+          "source_refs": [
+            "xplr-lpa-2025"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-01-28"
+          },
+          "description": "XPLR filed EX-3.1 and simultaneously announced on EX-99.1 an indefinite 100% suspension of all common-unit distributions to redirect free cash flow to CEPF buyouts.",
+          "source_refs": [
+            "xplr-lpa-2025",
+            "xplr-ex99-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-03"
+          },
+          "description": "XPLR Q3 2026 Form 10-Q confirmed continued indefinite zero-distribution status on common units approaching two full years post-cut.",
+          "source_refs": [
+            "xplr-10q-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Public common unitholders of XPLR Infrastructure, LP holding yield-oriented LP units without plenary corporate fiduciary protections",
+      "moving_party": "General Partner (XPLR Infrastructure Partners GP, Inc.), sponsor NextEra Energy, Inc. affiliates, and Board of Directors",
+      "protection_summary": "Conflicts Committee 'Special Approval' process and quarterly cash distributions of Cash Available for Distribution.",
+      "protection_basis": "XPLR Third Amended and Restated Agreement of Limited Partnership § 7.9 & historical distribution policy.",
+      "holder_exposure": "Because Section 7.9 eliminates all fiduciary duties and expressly excuses the GP and Board even from acting in good faith when choosing not to refer a conflict to the Conflicts Committee, public unitholders have zero fiduciary or voting recourse when management zeroes out 100% of common distributions indefinitely while continuing NextEra management/service fee flows and funding CEPF buyouts.",
+      "mover_optionality": "GP and sponsor NextEra affiliates can bypass the Conflicts Committee entirely in 'sole and absolute discretion' free of good-faith review and retain 100% of partnership operating cash flow indefinitely without issuing dilutive sponsor equity.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Board and General Partner act unilaterally to suspend common distributions indefinitely and decide in sole and absolute discretion whether to bypass Special Approval.",
+        "source_refs": [
+          "xplr-lpa-2025",
+          "xplr-ex99-2025"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Section 7.9(a) imposes zero financial-distress or materiality gate on bypassing Special Approval or halting common distributions.",
+        "source_refs": [
+          "xplr-lpa-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 7.9(a) and (e)-(f) expressly eliminate fiduciary duties and disclaim any good-faith requirement on non-referral decisions to the fullest extent permitted by DRULPA § 17-1101.",
+        "source_refs": [
+          "xplr-lpa-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed via Form 8-K (EX-3.1 and EX-99.1) on January 28, 2025 with immediate indefinite suspension of distributions.",
+        "source_refs": [
+          "xplr-lpa-2025",
+          "xplr-ex99-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Common unitholders cannot compel distribution resumption or invoke common-law entire-fairness review under DRULPA § 17-1101(d).",
+        "source_refs": [
+          "xplr-lpa-2025",
+          "xplr-10q-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "100% indefinite elimination of common-unit cash yield and bypassable Conflicts Committee oversight on NextEra affiliate dealings.",
+        "source_refs": [
+          "xplr-lpa-2025",
+          "xplr-ex99-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "XPLR Infrastructure's restated Delaware LP agreement eliminates every common-law fiduciary duty and explicitly states that when the Board or GP chooses not to send a NextEra conflict to the Conflicts Committee, it 'shall not, to the fullest extent permitted by law, be required to act in good faith,' letting XPLR zero out 100% of public common distributions indefinitely five days later."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "xplr-lpa-2025",
+      "locator": "XPLR Infrastructure Third A&R LP Agreement (EX-3.1), § 7.9(a) Non-Referral Free of Good Faith",
+      "text": "whenever the Board of Directors makes a determination to refer or not to refer any potential conflict of interest to the Conflicts Committee for Special Approval, or whenever the General Partner, for itself and its Affiliates, or the Board of Directors, as applicable, determines to seek or not to seek Unitholder approval, the General Partner or the Board of Directors, as applicable, shall be entitled, to the fullest extent permitted by law, to make such determination or to take or decline to take such other action free of any duty or obligation whatsoever to the Partnership or any Limited Partner...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "makes a determination to refer or not to refer any potential conflict of interest to the Conflicts Committee for Special Approval",
+        "determines to seek or not to seek Unitholder approval",
+        "free of any duty or obligation whatsoever to the Partnership or any Limited Partner"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 7.9(a) making Conflicts Committee Special Approval optional and stripping all duties (and in the next clause, good faith itself) from the decision not to refer a conflict."
+    }
+  ],
+  "interpretation": {
+    "position": "Marketing a publicly traded yield partnership around a Conflicts Committee 'Special Approval' safeguard while drafting Section 7.9(a) so the GP and Board owe zero duty and not even contractual good faith when choosing to bypass that committee renders conflict review illusory and leaves common unitholders defenseless against indefinite 100% distribution freezes.",
+    "strongest_counterargument": "DRULPA § 17-1101(d) expressly authorizes alternative entities to eliminate fiduciary duties so capital-intensive infrastructure partnerships can retain operating cash flow to retire maturing CEPF obligations without facing derivative entire-fairness injunctions.",
+    "response": "Retaining cash during a refinancing crunch does not require immunizing bad-faith refusals to refer sponsor-affiliate conflicts to the Conflicts Committee or locking out unitholder governance after multi-year zero-distribution freezes.",
+    "outcome": "untested",
+    "source_refs": [
+      "xplr-lpa-2025",
+      "xplr-ex99-2025",
+      "xplr-10q-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware Revised Uniform Limited Partnership Act (6 Del. C. § 17-1101(d)) and SEC Form 8-K / Form 10-Q filings (2025-2026).",
+    "reviewed_sources": [
+      {
+        "id": "xplr-lpa-2025",
+        "kind": "agreement",
+        "title": "XPLR Infrastructure, LP Form 8-K Exhibit 3.1 (Third Amended and Restated Agreement of Limited Partnership, dated January 23, 2025)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001603145, Acc. No. 0001603145-25-000003, EX-3.1",
+        "pin_cite": "§ 7.9(a)-(f) (Resolution of Conflicts of Interest; Elimination of Fiduciary Duties & Non-Referral Discretion)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1603145/000160314525000003/exhibit31toxplrdated01x23x.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Jan. 28, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "xplr-ex99-2025",
+        "kind": "filing",
+        "title": "XPLR Infrastructure, LP Form 8-K Exhibit 99.1 (Indefinite Suspension of Common Unit Distributions, January 28, 2025)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001603145, Acc. No. 0001603145-25-000003, EX-99.1",
+        "pin_cite": "Bullet 2 & Capital Allocation Commentary (Suspending distributions to common unitholders for an indefinite period)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1603145/000160314525000003/nepq42024exhibit99.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Jan. 28, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "xplr-10q-2026",
+        "kind": "filing",
+        "title": "XPLR Infrastructure, LP Q3 2026 Form 10-Q (For the Period Ended September 30, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001603145, Acc. No. 0001603145-26-000039",
+        "pin_cite": "Part I Financial Statements & MD&A (Continued Common Unit Distribution Suspension)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1603145/000160314526000039/xplr-20260930.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Nov. 3, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Section 7.9(f) preserves the non-waivable statutory implied contractual covenant of good faith and fair dealing under 6 Del. C. § 17-1101(d), though Delaware Supreme Court precedent construes the implied covenant narrowly where an LPA expressly grants 'sole and absolute discretion' free of fiduciary and contractual good-faith duties."
+    ],
+    "documents_not_reviewed": [
+      "Separate NextEra Management Services Agreement fee schedules and private CEPF buyout closing notices."
+    ],
+    "non_claims": [
+      "Unlike traditional MLPs where the GP elects 100% of directors with zero public vote, XPLR adopted partial proxy-access/board election mechanics in prior governance revisions, though NextEra's block voting, GP consent vetoes (§ 7.10), and complete § 7.9 fiduciary elimination insulate capital-allocation and affiliate decisions."
+    ]
+  },
+  "detection_prompt": "In publicly listed Delaware LP and LLC agreements, read the Conflicts of Interest section (typically § 7.9) past the headline 'Special Approval' definition to check whether referral to the Conflicts Committee is optional, whether non-referral is declared free of contractual good faith, and whether common unitholders gain any board or liquidity trigger if distributions are suspended to $0.",
+  "related_advisories": [
+    "LVE-2026-0057",
+    "LVE-2026-0195",
+    "LVE-2026-0197",
+    "LVE-2026-0198"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

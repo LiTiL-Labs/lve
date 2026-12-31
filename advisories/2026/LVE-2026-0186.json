@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0186",
+  "revision": 1,
+  "pin": "LVE-2026-0186@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0186",
+  "json_url": "https://lve.litil.ai/LVE-2026-0186.json",
+  "legacy_aliases": [],
+  "title": "The DGCL § 145(g) Balance-Sheet Captive D&O Derivative-Settlement Loop & Insolvency Depletion Trap",
+  "historical_tag": "(8 Del. C. § 145(g) & Coinbase / Hemab / Sun Country Captive D&O Charters, 2022 to 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1055@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "Delaware (8 Del. C. § 145(b) & § 145(g))",
+  "affected_instrument": "8 Del. C. § 145(g) (as amended by 83 Del. Laws, c. 279 / SB 203, eff. Feb. 7, 2022) implemented in Sun Country Airlines Holdings, Inc. Amended and Restated Bylaws Art. VIII, § 8 (Form 8-K EX-3.2, filed May 13, 2026), Hemab Therapeutics Holdings, Inc. Amended and Restated Certificate of Incorporation Art. EIGHTH, § 12 (Form 8-K EX-3.1, filed May 4, 2026), and Coinbase Global, Inc. Schedule 14C Definitive Information Statement (filed Nov. 24, 2025)",
+  "proposition": "Following Delaware's 2022 amendment to DGCL Section 145(g), public corporations increasingly authorize wholly owned captive insurance subsidiaries funded purely with corporate balance-sheet cash to insure directors and officers against non-indemnifiable derivative judgments and settlements that Section 145(b) forbids the corporation from indemnifying directly, creating two reciprocal structural hazards: for public stockholders, a derivative settlement paid by a 100%-owned corporate captive simply recycles the corporation's own cash back into its treasury minus plaintiff attorneys' fees with zero third-party risk transfer; and for independent directors, replacing unaffiliated commercial Side-A insurers with an un-ring-fenced corporate captive leaves Side-A protection vulnerable to parent liquidity crunches, intercompany underfunding, and bankruptcy-estate consolidation or priority-of-payments depletion during insolvency.",
+  "mechanics": [
+    "Under 8 Del. C. § 145(b), a Delaware corporation is prohibited from indemnifying directors or officers for judgments or amounts paid in settlement in actions brought 'by or in the right of the corporation' (derivative suits), because letting a corporation reimburse an officer for damages the officer owes to the corporation is circular. Historically, third-party commercial Side-A D&O insurers bridged that gap with external risk-transfer capital.",
+    "Effective February 7, 2022 (SB 203), amended 8 Del. C. § 145(g) expressly defined 'insurance' (which may cover liabilities 'whether or not the corporation would have the power to indemnify such person against such liability under this section') to include 'any insurance provided directly or indirectly (including pursuant to any fronting or reinsurance arrangement) by or through a captive insurance company,' subject only to (1) final-adjudication exclusions for illegal personal profit and deliberate fraud/crime, (2) payment approval by an independent claims administrator or § 145(d) committee, and (3) disclosure in stockholder derivative settlement notices. Live 2025-2026 SEC filings (Coinbase Global DEF 14C, Nov. 24, 2025; Hemab Therapeutics EX-3.1, May 4, 2026; Sun Country Airlines EX-3.2, May 13, 2026) embed this § 145(g) captive authorization straight into public charters and bylaws.",
+    "When a corporation replaces commercial Side-A towers with a wholly owned § 145(g) captive capitalized from parent cash: (a) in solvent derivative settlements, parent cash injected into the captive pays the derivative settlement back to the parent minus 20%-30% plaintiff legal fees, delivering negative net cash recovery to the corporation while releasing fiduciary claims; and (b) in Chapter 11 insolvency (the exact moment corporate indemnification fails and directors need true Side-A protection), a captive backed by parent promissory notes, parent securities, or unsegregated intercompany receivables (or lacking an unaffiliated commercial Side-A DIC excess drop-down layer) can fail or be drained by entity defense costs and creditor challenges."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "dgcl-145g-captive-derivative-insolvency-loop",
+        "mode": "contract",
+        "class_pin": "LVC-1055@1",
+        "scenario_title": "Circular balance-sheet derivative payout and parent-insolvency Side-A gap under un-backstopped § 145(g) captive",
+        "premise": "A Delaware public company replaces commercial Side-A D&O layers with a wholly owned § 145(g) captive capitalized with $30M of parent balance-sheet cash and intercompany obligations, then settles a $20M stockholder derivative suit (paying $5M in plaintiff legal fees) before entering financial distress.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "dgcl-145g",
+          "suncountry-bylaws-2026",
+          "hemab-charter-2026",
+          "coinbase-14c-2025"
+        ],
+        "record_outcome": "Statutory authority enacted in 8 Del. C. § 145(g) (eff. Feb. 7, 2022) and incorporated across May 2026 Sun Country (EX-3.2), May 2026 Hemab (EX-3.1), and November 2025 Coinbase (DEF 14C) governance records.",
+        "steps": [
+          {
+            "id": "captive-substitution",
+            "actor": "Delaware Corporation Board",
+            "clause_gate": "8 Del. C. § 145(g) & Charter/Bylaw Captive Clause",
+            "move": "Funds a wholly owned captive D&O insurer with $30M of corporate capital in lieu of unaffiliated commercial Side-A D&O underwriters.",
+            "effect": "Eliminates third-party risk transfer while unlocking § 145(g) power to pay non-indemnifiable § 145(b) derivative settlements.",
+            "source_refs": [
+              "dgcl-145g",
+              "suncountry-bylaws-2026",
+              "hemab-charter-2026"
+            ]
+          },
+          {
+            "id": "circular-derivative-settlement",
+            "actor": "Independent Claims Administrator & Defendants",
+            "clause_gate": "8 Del. C. § 145(g)(2)-(3) Settlement Approval",
+            "move": "Approves a $20M captive payout settling derivative fiduciary claims: $15M cycles back to Parent while $5M exits to derivative plaintiffs' counsel.",
+            "effect": "Consolidated corporate enterprise suffers a -$5M net cash drain while insiders obtain full fiduciary releases without contributing personal funds.",
+            "source_refs": [
+              "dgcl-145g"
+            ]
+          },
+          {
+            "id": "insolvency-side-a-shortfall",
+            "actor": "Independent Directors (Upon Subsequent Chapter 11)",
+            "clause_gate": "Depleted / Parent-Correlated Captive Reserves",
+            "move": "Tender follow-on bankruptcy-trustee and securities defense claims against the remaining captive balance without commercial Side-A DIC excess.",
+            "effect": "Remaining captive limits are depleted or tied up in parent-estate/collateral disputes when corporate indemnification is unavailable.",
+            "source_refs": [
+              "dgcl-145g",
+              "coinbase-14c-2025"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses cyber-war attribution, excess exhaustion, and claims-made notice routing without regulating captive D&O collateral or Side-A DIC rings.",
+                "L2": "L2 addresses RWI Interim Breaches, crime wire sublimits, and Chapter 11 Entity-vs.-Insured carve-backs without adding third-party Side-A DIC drop-down above § 145(g) captives."
+              },
+              "how_stopped": "L3 requires any DGCL § 145(g) captive D&O layer to hold segregated statutory trust or bank LOC collateral insulated from parent operating accounts and pairs it with an unaffiliated third-party commercial Side-A DIC excess policy that drops down automatically upon captive depletion or insolvency."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Consolidated corporate cash & independent-director Side-A solvency on $20M derivative + insolvency cycle",
+          "before_label": "Third-Party Commercial Side-A Tower",
+          "after_label": "Un-Ring-Fenced § 145(g) Captive",
+          "closed_label": "Under L3 Segregated Trust + Side-A DIC Ring",
+          "rows": [
+            {
+              "label": "Net external cash added to corporation on $20M derivative deal",
+              "before_text": "+$15.0M external insurer cash (net of $5M fee)",
+              "after_text": "-$5.0M net consolidated cash drain (circular loop)",
+              "closed_text": "External Side-A DIC / reinsured risk transfer preserved",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 10,
+              "closed_weight": 80
+            },
+            {
+              "label": "Independent director Side-A insulation in Chapter 11",
+              "before_text": "Unaffiliated A-rated commercial Side-A carrier",
+              "after_text": "Exposed to captive depletion & parent-estate friction",
+              "closed_text": "Segregated trust/LOC + commercial Side-A DIC drop-down",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 25,
+              "closed_weight": 95
+            }
+          ],
+          "footnote": "8 Del. C. § 145(g) (SB 203, eff. Feb. 7, 2022), Sun Country EX-3.2 (May 13, 2026), Hemab EX-3.1 (May 4, 2026), and Coinbase DEF 14C (Nov. 24, 2025).",
+          "source_refs": [
+            "dgcl-145g",
+            "suncountry-bylaws-2026",
+            "hemab-charter-2026",
+            "coinbase-14c-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2022-02-07"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2022-02-07"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2025-11-24"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2022-02-07"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "No merits judgment invalidating a compliant post-2022 DGCL § 145(g) captive payout as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Enacted Delaware statutory safe harbor actively deployed in 2025-2026 public charters and bylaws"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in 8 Del. C. § 145(g) and 2025-2026 Delaware public-company SEC filings"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-02-07"
+          },
+          "description": "Delaware enacted SB 203 (83 Del. Laws, c. 279), amending 8 Del. C. § 145(g) to authorize captive D&O insurance covering non-indemnifiable § 145(b) derivative settlements.",
+          "source_refs": [
+            "dgcl-145g"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-11-24"
+          },
+          "description": "Coinbase Global, Inc. filed its Definitive Information Statement (DEF 14C) detailing DGCL § 145(g) captive D&O self-insurance mechanics alongside Texas TBOC trust/surety arrangements.",
+          "source_refs": [
+            "coinbase-14c-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-05-13"
+          },
+          "description": "Hemab Therapeutics (May 4, 2026 EX-3.1) and Sun Country Airlines (May 13, 2026 EX-3.2) adopted express DGCL § 145(g) direct-and-fronting captive D&O provisions in their public charter and bylaws.",
+          "source_refs": [
+            "hemab-charter-2026",
+            "suncountry-bylaws-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Public minority stockholders (on circular derivative settlements) and Independent Directors (relying on captive Side-A coverage during parent insolvency)",
+      "moving_party": "Corporate insiders / boards substituting parent-funded DGCL § 145(g) captives for third-party commercial D&O risk transfer",
+      "protection_summary": "DGCL § 145(b) ban on circular corporate indemnification of derivative settlements, and bankruptcy-remote Side-A D&O protection for independent directors.",
+      "protection_basis": "8 Del. C. § 145(b) & § 145(g)(1)-(3); public-company charter/bylaw D&O insurance covenants.",
+      "holder_exposure": "Minority stockholders see derivative fiduciary claims settled via cash routed from the parent's own wholly owned captive minus plaintiff fee awards (zero external cash inflow), while independent directors discover in a parent Chapter 11 that a lightly capitalized or parent-asset-collateralized captive lacks third-party solvency when commercial Side-A DIC layers were skipped.",
+      "mover_optionality": "Management bypasses commercial D&O underwriting scrutiny and § 145(b)'s derivative-settlement indemnification prohibition using corporate treasury cash, needing only an independent claims administrator sign-off and a sentence in the Rule 23.1 settlement notice.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Board establishes and capitalizes a wholly owned § 145(g) captive insurer under charter/bylaw authority without a separate stockholder vote.",
+        "source_refs": [
+          "dgcl-145g",
+          "suncountry-bylaws-2026",
+          "hemab-charter-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires captive licensing, § 145(g)(1) final-adjudication conduct exclusions, § 145(g)(2) independent claims administrator or § 145(d) sign-off, and § 145(g)(3) Rule 23.1 settlement-notice disclosure.",
+        "source_refs": [
+          "dgcl-145g"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "8 Del. C. § 145(g) expressly permits captive insurance 'whether or not the corporation would have the power to indemnify such person against such liability under this section.'",
+        "source_refs": [
+          "dgcl-145g",
+          "coinbase-14c-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Section 145(g)(3) mandates disclosure to stockholders only when notice of a proposed derivative dismissal or compromise is already sent.",
+        "source_refs": [
+          "dgcl-145g"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Court-approved derivative settlements extinguish corporate claims permanently; if parent insolvency hits an under-collateralized captive without commercial Side-A DIC excess, commercial market backdating is impossible.",
+        "source_refs": [
+          "dgcl-145g",
+          "coinbase-14c-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Net cash depletion on circular captive-funded derivative settlements and loss of unaffiliated third-party Side-A insolvency protection.",
+        "source_refs": [
+          "dgcl-145g",
+          "suncountry-bylaws-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "DGCL Section 145(g) lets a Delaware company put its own balance-sheet cash into a wholly owned captive to pay derivative settlements that Section 145(b) forbids the company from paying directly, recycling corporate cash minus plaintiff legal fees while leaving independent directors without third-party risk transfer if the company goes bankrupt."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "dgcl-145g",
+      "locator": "8 Del. C. § 145(g) (Delaware General Corporation Law)",
+      "text": "(g) A corporation shall have power to purchase and maintain insurance on behalf of any person who is or was a director, officer, employee or agent of the corporation ... against any liability asserted against such person and incurred by such person in any such capacity, or arising out of such person’s status as such, whether or not the corporation would have the power to indemnify such person against such liability under this section. For purposes of this subsection, insurance shall include any insurance provided directly or indirectly (including pursuant to any fronting or reinsurance arrangement) by or through a captive insurance company",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "whether or not the corporation would have the power to indemnify such person against such liability under this section.",
+        "by or through a captive insurance company"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Enacted 8 Del. C. § 145(g) empowering Delaware corporations to use wholly owned captive insurers to fund non-indemnifiable § 145(b) derivative liabilities."
+    },
+    {
+      "source_ref": "coinbase-14c-2025",
+      "locator": "Coinbase Global, Inc. Definitive Information Statement (DEF 14C, Nov. 24, 2025), Indemnification & Insurance",
+      "text": "The DGCL also authorizes a Delaware corporation to self-insure its directors, officers, employees or agents through captive insurance, subject to certain requirements and limitations. The DGCL does not prohibit a Delaware corporation from establishing and maintaining arrangements, other than insurance, to protect such persons, including a trust fund or surety arrangement.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "authorizes a Delaware corporation to self-insure its directors, officers, employees or agents through captive insurance",
+        "including a trust fund or surety arrangement."
+      ],
+      "highlight_role": "documentary",
+      "caption": "Coinbase November 2025 DEF 14C summarizing DGCL § 145(g) captive D&O self-insurance authority."
+    }
+  ],
+  "interpretation": {
+    "position": "Using a 100% parent-funded captive without external reinsurance converts § 145(g)'s insurance exception into synthetic self-indemnification of derivative settlements at a net cash loss to the corporation while exposing independent directors to parent-correlated credit and bankruptcy depletion risk.",
+    "strongest_counterargument": "Delaware enacted SB 203 during an acute commercial D&O hard market where IPO and crypto/tech issuers faced punitive premiums or outright commercial capacity refusals, and licensed captives hold regulated statutory reserves separate from parent operating accounts.",
+    "response": "Captives work cleanly for high-attachment retention layers or Side-B reimbursement, whereas independent directors require segregated statutory trust or letter-of-credit collateral plus an unaffiliated third-party Side-A DIC layer above any § 145(g) captive.",
+    "outcome": "untested",
+    "source_refs": [
+      "dgcl-145g",
+      "suncountry-bylaws-2026",
+      "hemab-charter-2026",
+      "coinbase-14c-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware General Corporation Law § 145(g) (2022-2026) and 2025-2026 SEC EDGAR charter, bylaw, and Schedule 14C filings.",
+    "reviewed_sources": [
+      {
+        "id": "dgcl-145g",
+        "kind": "statute",
+        "title": "Delaware General Corporation Law, 8 Del. C. § 145(g) (Captive D&O Insurance Authorization)",
+        "publisher": "State of Delaware",
+        "citation": "8 Del. C. § 145(g) (83 Del. Laws, c. 279, eff. Feb. 7, 2022)",
+        "pin_cite": "§ 145(g)(1)-(3) (Captive Coverage of Non-Indemnifiable Liabilities, Final-Adjudication Exclusions & Derivative Notice)",
+        "url": "https://delcode.delaware.gov/title8/c001/sc04/index.html",
+        "retrieved_date": "2026-12-31",
+        "version": "Current through 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "suncountry-bylaws-2026",
+        "kind": "agreement",
+        "title": "Sun Country Airlines Holdings, Inc. Form 8-K Exhibit 3.2 (Amended and Restated Bylaws Art. VIII, § 8)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001743907, Acc. No. 0001140361-26-021071, EX-3.2",
+        "pin_cite": "Art. VIII, § 8 (Direct, Fronting, or Reinsurance Captive D&O Authorization Under DGCL § 145(g))",
+        "url": "https://www.sec.gov/Archives/edgar/data/1743907/000114036126021071/ef20073188_ex3-2.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed May 13, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hemab-charter-2026",
+        "kind": "agreement",
+        "title": "Hemab Therapeutics Holdings, Inc. Form 8-K Exhibit 3.1 (Amended and Restated Certificate of Incorporation Art. EIGHTH)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002114044, Acc. No. 0001193125-26-203988, EX-3.1",
+        "pin_cite": "Art. EIGHTH, § 12 (Captive Insurance Company Authorization Under DGCL § 145(g))",
+        "url": "https://www.sec.gov/Archives/edgar/data/2114044/000119312526203988/d149100dex31.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed May 4, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "coinbase-14c-2025",
+        "kind": "filing",
+        "title": "Coinbase Global, Inc. Schedule 14C Definitive Information Statement (DGCL Captive Self-Insurance Analysis)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001679788, Acc. No. 0001679788-25-000227, DEF 14C",
+        "pin_cite": "Comparison of DGCL § 145(g) Captive Self-Insurance vs. TBOC Trust/Surety Indemnification",
+        "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978825000227/coin-def14cinformationstat.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Nov. 24, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Audits wholly owned § 145(g) captives capitalized with parent cash without external commercial reinsurance or unaffiliated third-party Side-A DIC excess towers."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Delaware Department of Insurance Chapter 69 captive capital-and-surplus filings for private captive subsidiaries."
+    ],
+    "non_claims": [
+      "Under 8 Del. C. § 145(g)(3), Delaware Court of Chancery judges retain oversight of derivative settlements under Rule 23.1 and can weigh the lack of external third-party cash inflow when evaluating settlement fairness and plaintiff fee requests."
+    ]
+  },
+  "detection_prompt": "When reviewing a Delaware company's Indemnification Agreement, Bylaws, or D&O renewal program authorizing DGCL § 145(g) captive insurance, check (1) whether the captive holds cash/Treasuries in a bankruptcy-remote statutory trust or third-party bank LOC rather than parent notes/intercompany receivables, (2) whether Priority of Payments locks Side-A individual defense ahead of entity claims, and (3) whether an unaffiliated commercial Side-A Difference-in-Conditions (DIC) excess policy sits above the captive with automatic insolvency drop-down.",
+  "related_advisories": [
+    "LVE-2026-0096",
+    "LVE-2026-0184",
+    "LVE-2026-0185"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

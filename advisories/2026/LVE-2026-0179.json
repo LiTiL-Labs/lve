@@ -1,0 +1,369 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0179",
+  "revision": 1,
+  "pin": "LVE-2026-0179@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0179",
+  "json_url": "https://lve.litil.ai/LVE-2026-0179.json",
+  "legacy_aliases": [],
+  "title": "The Lloyd's LMA5564A / LMA5567A Mandatory Cyber-Operation Exclusion & Non-War State-Attribution Coverage Strip",
+  "historical_tag": "(Lloyd's Market Bulletin Y5381 & LMA5564A / LMA5567A, 2023 to 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1055@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "England and Wales / New York (Lloyd's CY and CZ Standalone Cyber Risk Codes)",
+  "affected_instrument": "Lloyd's Market Association Model Clauses LMA5564A (War and Cyber Operation Exclusion No. 1, Jan. 18, 2023) and LMA5567A (War and Cyber Operation Exclusion No. 4, Jan. 18, 2023), mandated under Lloyd's Market Bulletin Y5381 (dated Aug. 16, 2022; mandatory inception/renewal eff. Mar. 31, 2023) and LMA Bulletin LMA23-002-PD (Jan. 20, 2023)",
+  "proposition": "Enacted directly after Merck's NotPetya litigation defeated traditional kinetic 'Hostile/Warlike Action' exclusions, Lloyd's Market Bulletin Y5381 and LMA Model Clauses LMA5564A through LMA5567A force standalone cyber policies to exclude state-backed 'cyber operations' outside of declared or physical war: under Tier-1 LMA5564A, any loss 'arising from a cyber operation' used 'by, at the direction of, or under the control of a state' is excluded outright with zero severity threshold and zero collateral-bystander write-back, while even the broadest standard variant (LMA5567A) strips coverage inside any 'impacted state' suffering 'major detrimental impact' to essential services and lets insurers establish state attribution using 'such objectively reasonable evidence that is available to them' even without a formal sovereign declaration.",
+  "mechanics": [
+    "Under Lloyd's Market Bulletin Y5381 (issued Aug. 16, 2022, mandatory from Mar. 31, 2023 across all standalone cyber policies under risk codes CY and CZ), syndicates must incorporate a robust clause excluding cyber-attack losses arising 'outside of a war involving physical force' and dealing explicitly with state attribution inside the exclusion itself.",
+    "Under LMA5564A ('War and Cyber Operation Exclusion No. 1', published Jan. 18, 2023), Paragraph 1.2 excludes any loss, damage, liability, cost, or expense 'arising from a cyber operation' defined in Paragraph 4 as 'the use of a computer system by, at the direction of, or under the control of a state to: 4.1. disrupt, deny access to or degrade functionality of a computer system, and/or 4.2. copy, remove, manipulate, deny access to or destroy information in a computer system,' containing zero 'impacted state' threshold and zero write-back for collateral private-sector victims.",
+    "Even where a policyholder negotiates up to LMA5567A ('War and Cyber Operation Exclusion No. 4'), Paragraph 1.3 still excludes loss 'arising from a cyber operation that causes a state to become an impacted state' (a 'major detrimental impact' on financial, health, or utility 'essential services' or state security/defence) for all computer systems physically located within that impacted state (meaning a domestic U.S. or UK enterprise loses coverage if its own home state suffers systemic essential-service disruption), while Paragraph 2 permits attribution via 'objectively reasonable evidence' beyond formal host-government attribution."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "lma-cyber-operation-attribution-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1055@1",
+        "scenario_title": "Peacetime state-proxy supply-chain malware excluded under LMA5564A without kinetic war",
+        "premise": "A software-update supply-chain wiper linked by private threat researchers and intelligence advisories to a foreign state intelligence proxy encrypts 20,000 corporate workstations in the United States during peacetime without disrupting U.S. national essential services.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "lloyds-y5381",
+          "lma-5564a-text",
+          "lma-5567a-text"
+        ],
+        "record_outcome": "Mandatory across Lloyd's CY/CZ standalone cyber renewals from March 31, 2023 under Market Bulletin Y5381; LMA5564A excludes all state-backed cyber operations outright whereas LMA5567A preserves non-impacted-state bystanding assets.",
+        "steps": [
+          {
+            "id": "peacetime-state-proxy-wiper",
+            "actor": "State-Linked Threat Proxy",
+            "clause_gate": "LMA5564A § 4 ('Cyber Operation' Definition)",
+            "move": "Pushes destructive wiper code through a commercial software vendor at the direction of a foreign sovereign outside any armed physical conflict.",
+            "effect": "Qualifies as 'use of a computer system by, at the direction of, or under the control of a state' to degrade functionality or destroy information.",
+            "source_refs": [
+              "lma-5564a-text"
+            ]
+          },
+          {
+            "id": "insurer-attribution-invocation",
+            "actor": "Lloyd's Cyber Syndicate",
+            "clause_gate": "LMA5564A §§ 1.2 & 2",
+            "move": "Cites public CISA/NCSC advisories and private forensic reports as 'objectively reasonable evidence' of state direction to invoke Paragraph 1.2.",
+            "effect": "Excludes 100% of restoration and business-interruption loss under LMA5564A despite zero kinetic warfare and zero failure of U.S. national essential services.",
+            "source_refs": [
+              "lloyds-y5381",
+              "lma-5564a-text"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 replaces LMA5564A with an LMA5567A-plus rider requiring formal host-government attribution of a major detrimental impact to an Impacted State's essential services or national defence and preserving full coverage for all systems outside any Impacted State."
+            }
+          },
+          {
+            "id": "policyholder-uninsured-absorption",
+            "actor": "Insured Enterprise",
+            "clause_gate": "LMA5564A § 1 Preamble ('Notwithstanding any provision')",
+            "move": "Tenders business-interruption and system-rebuild proof of loss under affirmative ransomware/malware insuring agreements.",
+            "effect": "Preamble overrides affirmative malware grants, leaving $0 tower recovery on the state-attributed attack.",
+            "source_refs": [
+              "lma-5564a-text",
+              "lma-5567a-text"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Standalone cyber tower recovery on peacetime state-proxy wiper spillover",
+          "before_label": "Pre-2023 Kinetic War Exclusion",
+          "after_label": "Under LMA5564A Endorsement",
+          "closed_label": "Under L1 LMA5567A+ Rider",
+          "rows": [
+            {
+              "label": "Enterprise cyber tower payout on non-war spillover",
+              "before_text": "100% covered under Merck kinetic-war rule",
+              "after_text": "$0 (excluded as state-directed cyber operation)",
+              "closed_text": "100% covered outside formally attributed Impacted State",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 85
+            },
+            {
+              "label": "Insurer ability to deny peacetime state-linked malware",
+              "before_text": "Barred absent military kinetic hostilities",
+              "after_text": "Triggered by any objectively reasonable state link",
+              "closed_text": "Confined to war or Impacted State essential-service collapse",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Compares LMA5564A (War and Cyber Operation Exclusion No. 1) against LMA5567A (No. 4) under Lloyd's Market Bulletin Y5381.",
+          "source_refs": [
+            "lloyds-y5381",
+            "lma-5564a-text",
+            "lma-5567a-text"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2022-08-16"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2023-03-31"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2023-03-31"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-01-20"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated post-2023 LMA5564A-LMA5567A state-attribution wording as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "No merits appellate ruling construing LMA5564A or LMA5567A Paragraph 2 attribution as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Mandatory baseline across Lloyd's CY/CZ standalone cyber renewals through 2026"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-08-16"
+          },
+          "description": "Lloyd's issued Market Bulletin Y5381 mandating non-war state-backed cyber-attack exclusions across all standalone cyber policies from March 31, 2023.",
+          "source_refs": [
+            "lloyds-y5381"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-01-20"
+          },
+          "description": "LMA published updated compliant clauses LMA5564A through LMA5567A under Bulletin LMA23-002-PD.",
+          "source_refs": [
+            "lma-23-002-pd",
+            "lma-5564a-text",
+            "lma-5567a-text"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-03-31"
+          },
+          "description": "Y5381 mandate took effect at inception or renewal across Lloyd's standalone cyber programs.",
+          "source_refs": [
+            "lloyds-y5381",
+            "lma-23-002-pd"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Model Form Baseline",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Commercial enterprise policyholders purchasing standalone cyber-attack and business-interruption towers",
+      "moving_party": "Lloyd's syndicates and commercial cyber underwriters invoking state-backed 'cyber operation' exclusions",
+      "protection_summary": "Standalone affirmative cyber-attack coverage for ransomware, wiper malware, network interruption, and data destruction.",
+      "protection_basis": "Commercial cyber insuring agreements written under Lloyd's risk codes CY and CZ.",
+      "holder_exposure": "Whenever threat-intelligence reports link widespread ransomware or supply-chain wiper malware (such as SolarWinds, Hafnium, Volt Typhoon, or a domestic NotPetya equivalent) to state-directed proxies, LMA5564A strips 100% of coverage without any war or systemic-scale threshold, and LMA5567A strips coverage for all domestic systems inside any state whose financial, health, or utility infrastructure suffers a 'major detrimental impact.'",
+      "mover_optionality": "Underwriters shed correlated systemic nation-state cyber losses in peacetime without proving kinetic warfare or waiting for a formal diplomatic war declaration, relying on 'objectively reasonable evidence' of state direction.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Insurer invokes Paragraph 1.2 (LMA5564A) or Paragraph 1.3 (LMA5567A) upon claim tender based on state-proxy threat-intelligence evidence.",
+        "source_refs": [
+          "lma-5564a-text",
+          "lma-5567a-text"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered by any state-directed computer use under LMA5564A, or by 'major detrimental impact' to an impacted state's essential services or security under LMA5567A.",
+        "source_refs": [
+          "lma-5564a-text",
+          "lma-5567a-text"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly drafted under Y5381 to override Merck's kinetic-war limitation and exclude peacetime state-backed cyber operations.",
+        "source_refs": [
+          "lloyds-y5381",
+          "lma-5564a-text",
+          "lma-5567a-text"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Attached by mandatory endorsement at policy inception or annual renewal from March 31, 2023 onward.",
+        "source_refs": [
+          "lloyds-y5381",
+          "lma-23-002-pd"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once bound on LMA5564A (or hit inside an impacted domestic state under LMA5567A), excluded systemic business-interruption and restoration losses fall entirely on the corporate balance sheet.",
+        "source_refs": [
+          "lma-5564a-text",
+          "lma-5567a-text"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Full policy-limit forfeiture on state-attributed wiper, supply-chain, or critical-infrastructure cyberattacks.",
+        "source_refs": [
+          "lloyds-y5381",
+          "lma-5564a-text",
+          "lma-5567a-text"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Post-Merck Lloyd's cyber policies bound on LMA5564A exclude any peacetime cyberattack conducted at the direction of a foreign state regardless of scale or collateral target status, while even LMA5567A wipes out coverage for domestic servers inside any country whose financial, healthcare, or utility services suffer major disruption."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "lma-5564a-text",
+      "locator": "LMA5564A (War and Cyber Operation Exclusion No. 1), §§ 1 & 2",
+      "text": "1. Notwithstanding any provision to the contrary in this insurance, this insurance does not cover that part of any loss, damage, liability, cost or expense of any kind: 1.1. directly or indirectly arising from a war, and/or 1.2. arising from a cyber operation. ... 2. Notwithstanding the insurer's burden of proof, which shall remain unchanged by this clause, in determining attribution of a cyber operation to a state, the insured and insurer will consider such objectively reasonable evidence that is available to them.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "1.2. arising from a cyber operation.",
+        "in determining attribution of a cyber operation to a state, the insured and insurer will consider such objectively reasonable evidence that is available to them."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "LMA5564A excluding every state-directed peacetime cyber operation outright without any impacted-state severity floor or collateral-bystander write-back."
+    },
+    {
+      "source_ref": "lma-5567a-text",
+      "locator": "LMA5567A (War and Cyber Operation Exclusion No. 4), §§ 1.3 & 6",
+      "text": "1.3. arising from a cyber operation that causes a state to become an impacted state. Paragraph 1.3 shall not apply to the direct or indirect effect of a cyber operation on a computer system used by the insured or its third party service providers that is not physically located in an impacted state but is affected by a cyber operation. ... 6. Impacted state means any state where a cyber operation has had a major detrimental impact on: 6.1. the functioning of that state due to disruption to the availability, integrity or delivery of an essential service in that state",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "arising from a cyber operation that causes a state to become an impacted state",
+        "not physically located in an impacted state",
+        "major detrimental impact on: 6.1. the functioning of that state"
+      ],
+      "highlight_role": "patch",
+      "caption": "LMA5567A adding the non-impacted-state bystanding-asset write-back while still stripping coverage for computer systems physically located inside an impacted state."
+    }
+  ],
+  "interpretation": {
+    "position": "Replacing kinetic-war exclusions with LMA5564A turns routine nation-state proxy espionage or ransomware spillover into an uninsurable peacetime loss, and even LMA5567A leaves domestic enterprises uncovered if a state-linked attack simultaneously disrupts domestic financial, healthcare, or utility infrastructure.",
+    "strongest_counterargument": "Global systemic wiper attacks orchestrated by sovereign intelligence services pose correlated multi-billion-dollar accumulation risk exceeding private syndicate solvency, which Lloyd's Y5381 requires syndicates to ring-fence transparently.",
+    "response": "Systemic accumulation concerns justify excluding kinetic war or nationwide sovereign-infrastructure collapse, not deploying LMA5564A's zero-threshold ban on every state-proxy intrusion or letting insurers invoke private threat-intelligence attribution where no host government has formally attributed the incident.",
+    "outcome": "untested",
+    "source_refs": [
+      "lloyds-y5381",
+      "lma-5564a-text",
+      "lma-5567a-text"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Lloyd's of London standalone cyber market mandate (Y5381) and LMA5564A-LMA5567A model exclusions (2023-2026).",
+    "reviewed_sources": [
+      {
+        "id": "lloyds-y5381",
+        "kind": "regulation",
+        "title": "Lloyd's Market Bulletin Y5381: State backed cyber-attack exclusions",
+        "publisher": "Lloyd's of London",
+        "citation": "Market Bulletin Ref: Y5381 (Aug. 16, 2022)",
+        "pin_cite": "pp. 1-3 (Mandatory CY/CZ Standalone Cyber Exclusion Requirements Eff. Mar. 31, 2023)",
+        "url": "https://assets.lloyds.com/media/35926dc8-c885-497b-aed8-6d2f87c1415d/Y5381%20Market%20Bulletin%20-%20Cyber-attack%20exclusions.pdf",
+        "retrieved_date": "2026-12-31",
+        "version": "Dated Aug. 16, 2022",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lma-23-002-pd",
+        "kind": "model-form",
+        "title": "LMA Bulletin LMA23-002-PD: Cyber War & Cyber Operation Clauses Updated (LMA5564A-LMA5567B)",
+        "publisher": "Lloyd's Market Association",
+        "citation": "LMA23-002-PD (Jan. 20, 2023)",
+        "pin_cite": "Compliance with Market Bulletin Y5381 & 'A' vs. 'B' Attribution Clauses",
+        "url": "https://lmalloyds.com/cyber-war-cyber-operation-clauses-updated/",
+        "retrieved_date": "2026-12-31",
+        "version": "Published Jan. 20, 2023",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lma-5564a-text",
+        "kind": "model-form",
+        "title": "LMA5564A: War and Cyber Operation Exclusion No. 1",
+        "publisher": "Lloyd's Market Association (via AlgoPolis LMA Comparator)",
+        "citation": "LMA5564A (Jan. 18, 2023)",
+        "pin_cite": "§§ 1.1-1.2, 2 & 4 (Blanket Cyber Operation Exclusion & Evidentiary Attribution)",
+        "url": "https://algopolis.eu/en/tools/comparateur-lma/lma-5564a",
+        "retrieved_date": "2026-12-31",
+        "version": "18 January 2023",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lma-5567a-text",
+        "kind": "model-form",
+        "title": "LMA5567A: War and Cyber Operation Exclusion No. 4",
+        "publisher": "Lloyd's Market Association (via AlgoPolis LMA Comparator)",
+        "citation": "LMA5567A (Jan. 18, 2023)",
+        "pin_cite": "§§ 1.3, 2, 5 & 6 (Impacted State Major Detrimental Impact & Bystanding Write-Back)",
+        "url": "https://algopolis.eu/en/tools/comparateur-lma/lma-5567a",
+        "retrieved_date": "2026-12-31",
+        "version": "18 January 2023",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates standalone commercial cyber towers written on LMA5564A or LMA5567A without bespoke manuscript sovereign-conviction or domestic-asset buy-back riders."
+    ],
+    "documents_not_reviewed": [
+      "Proprietary U.S. domestic carrier cyber-war endorsements (such as Chubb Cyber War/Widespread Event or Beazley war-only wordings) diverging from LMA5564A-LMA5567A."
+    ],
+    "non_claims": [
+      "Under LMA5564A and LMA5567A Paragraph 2, the insurer retains the legal burden of proving state attribution."
+    ]
+  },
+  "detection_prompt": "Check standalone and blended cyber towers for LMA5564A, LMA5565A, LMA5566A, or LMA5567A (or equivalent Y5381 endorsements): verify whether the form uses LMA5564A's blanket zero-threshold exclusion, whether collateral computer systems outside (and inside) an 'impacted state' retain business-interruption sublimits, and whether state attribution requires formal host-government attribution rather than open-ended 'objectively reasonable evidence.'",
+  "related_advisories": [
+    "LVE-2026-0187",
+    "LVE-2026-0183"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0213",
+  "revision": 1,
+  "pin": "LVE-2026-0213@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0213",
+  "json_url": "https://lve.litil.ai/LVE-2026-0213.json",
+  "legacy_aliases": [],
+  "title": "The DFARS 252.227-7013 / 252.227-7014 Omitted-Legend Trap Converting Proprietary Software & Model Artifacts Into Perpetual DoD Unlimited Rights",
+  "historical_tag": "(48 C.F.R. §§ 252.227-7013/7014 & Voyager / Lockheed NGI Flowdown, 2024 to 2025)",
+  "historical_event": "firstPublicDate",
+  "class_pins": [
+    "LVC-1060@1",
+    "LVC-1039@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Corporate Governance"
+  ],
+  "governing_law": "United States Federal Procurement Law (48 C.F.R. Chapter 2 / DFARS)",
+  "affected_instrument": "48 C.F.R. §§ 252.227-7013(b)(1), (f) & 252.227-7014(b)(1), (f) (MAR 2023), 48 C.F.R. §§ 227.7103-10(c) & 227.7203-10(c), and Voyager Technologies, Inc. / Lockheed Martin NGI Prime Flowdown Contract Clauses H-36 & H-37 (Form S-1 EX-10.9, May 16, 2025)",
+  "proposition": "Under DFARS 252.227-7013(f) and 252.227-7014(f), 48 C.F.R. §§ 227.7103-10(c) and 227.7203-10(c), and live defense-prime flowdowns such as Lockheed Martin's Next Generation Interceptor subcontract with Voyager Technologies (Form S-1 EX-10.9, May 16, 2025), commercial 'Proprietary' headers are legally non-conforming markings and delivering a single software build, technical dataset, or AI model weight artifact without both pre-award listing on the contract assertion attachment and the exact multi-line DFARS restrictive legend vests the U.S. Government with perpetual, royalty-free, worldwide Unlimited Rights (including full authority to hand the code or weights to competing defense contractors), subject only to a 6-month post-delivery administrative petition requiring a full government liability release.",
+  "mechanics": [
+    "Under 48 C.F.R. §§ 252.227-7013(f) and 252.227-7014(f), a defense prime or subcontractor 'may only assert restrictions on the Government's rights to use, modify, reproduce, release, perform, display, or disclose' technical data or noncommercial computer software by affixing one of the exact verbatim legends prescribed in paragraphs (f)(2)-(4) onto both the transmittal/container and every restricted deliverable; as Lockheed Martin's NGI flowdown with Voyager Technologies explicitly warns, '\"proprietary\" is a non-conforming marking' and the contractor 'agrees that the Government has Unlimited Rights as defined by DFARS 252.227-7013 and 252.227-7014 in any deliverable technical data or computer software... not listed in the Attachment.'",
+    "Under 48 C.F.R. §§ 227.7103-10(c)(1) and 227.7203-10(c)(1), any technical data or computer software delivered without an authorized DFARS restrictive legend 'shall be presumed to have been delivered with unlimited rights and may be released or disclosed without restriction,' empowering the Department of Defense under §§ 252.227-7013(b)(1) and 252.227-7014(b)(1) to share unmarked source code, container images, training datasets, or model parameters with competing contractors for re-competition.",
+    "To rescue an unmarked deliverable under §§ 227.7103-10(c)(2) and 227.7203-10(c)(2), the contractor must submit a written petition within 6 months after delivery (or any Contracting Officer extension), prove the omission was inadvertent alongside pre-delivery written marking procedures, verify the Government has not already distributed the artifact externally without restriction, and sign a formal written release absolving the Government of all liability for any prior disclosure or use."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "dfars-unmarked-software-unlimited-rights-forfeiture",
+        "mode": "contract",
+        "class_pin": "LVC-1060@1",
+        "scenario_title": "CI/CD delivery of AI software build with commercial 'Proprietary' header forfeits Restricted Rights into DoD Unlimited Rights",
+        "premise": "Defense-AI subcontractor delivers privately funded perception software and model parameters to a DoD prime/program office under a subcontract incorporating DFARS 252.227-7013 and 252.227-7014.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "voyager-lm-2025",
+          "dfars-7014-2024",
+          "dfars-7203-10-2024"
+        ],
+        "record_outcome": "Enacted regulatory and prime-flowdown baseline verified in 48 C.F.R. §§ 252.227-7014(f), 227.7203-10(c), and Voyager / Lockheed Martin EX-10.9 (May 16, 2025).",
+        "steps": [
+          {
+            "id": "incorporate-dfars-attachment-and-legend-exclusivity",
+            "actor": "DoD Prime & Subcontractor",
+            "clause_gate": "Flowdown H-36 & DFARS 252.227-7014(f)",
+            "move": "Executes subcontract declaring 'Proprietary' a non-conforming marking and stipulating Government Unlimited Rights in any deliverable omitted from the pre-award assertion Attachment.",
+            "effect": "Invalidates standard commercial confidentiality headers across all CDRL and electronic software transmissions.",
+            "source_refs": [
+              "voyager-lm-2025",
+              "dfars-7014-2024"
+            ]
+          },
+          {
+            "id": "transmit-build-without-prescribed-dfars-legend",
+            "actor": "Subcontractor Engineering Team",
+            "clause_gate": "48 C.F.R. § 227.7203-10(c)(1)",
+            "move": "Pushes container build and model weights stamped only with commercial 'CONFIDENTIAL / PROPRIETARY' metadata rather than the prescribed 4-field DFARS Restricted Rights block.",
+            "effect": "Triggers the § 227.7203-10(c)(1) presumption that the build was delivered with perpetual royalty-free Unlimited Rights.",
+            "source_refs": [
+              "voyager-lm-2025",
+              "dfars-7014-2024",
+              "dfars-7203-10-2024"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses commercial royalty and Bayh-Dole clauses without governing DFARS pre-award assertion schedules or CI/CD legend enforcement.",
+                "L2": "L2 reforms commercial supply and IP security riders without preventing unmarked electronic deliveries under mandatory DFARS flowdowns."
+              },
+              "how_stopped": "L3 locks pre-award DFARS 252.227-7017 attachment coverage, blocks CI/CD transmission of any artifact lacking the verbatim DFARS (f)(3) Restricted/Limited Rights legend, and triggers <60-day automated omission-cure filings."
+            }
+          },
+          {
+            "id": "expire-six-month-window-and-share-as-gfi",
+            "actor": "DoD Program Office",
+            "clause_gate": "48 C.F.R. § 227.7203-10(c)(2)-(3)",
+            "move": "Distributes the unmarked software/weights as Government-Furnished Information to a competing contractor for Phase 2 re-competition or rejects a >6-month correction request.",
+            "effect": "Extinguishes the vendor's exclusive commercial and defense moat permanently without royalty compensation.",
+            "source_refs": [
+              "dfars-7014-2024",
+              "dfars-7203-10-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Vendor IP exclusivity on privately funded software/AI deliverables",
+          "before_label": "Intended Restricted Rights",
+          "after_label": "Omitted / 'Proprietary' Stamp",
+          "closed_label": "With LVC-1060@1 L3 Gate",
+          "rows": [
+            {
+              "label": "Protection against DoD sharing code/weights with rival primes",
+              "before_text": "100% Restricted Rights (no competitor GFI release)",
+              "after_text": "0% after 6 mos or external release (Unlimited Rights)",
+              "closed_text": "100% preserved via Attachment lock + CI/CD legend gate",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Government / Prime royalty-free re-competition license",
+              "before_text": "Internal Government run-only Restricted Rights",
+              "after_text": "Perpetual worldwide Unlimited Rights + rival sharing",
+              "closed_text": "Confined strictly to Restricted / Special License Rights",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 100,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Verified from 48 C.F.R. §§ 252.227-7014(b),(f) and 227.7203-10(c) and Voyager Technologies Form S-1 EX-10.9 (May 16, 2025).",
+          "source_refs": [
+            "voyager-lm-2025",
+            "dfars-7014-2024",
+            "dfars-7203-10-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2023-03-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2023-03-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-06-11"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-05-16"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Enacted DFARS regulatory and defense-subcontract flowdown baseline"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Enacted regulatory record; Federal Circuit strictly enforces § 252.227-7013(f) authorized-legend exclusivity"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains active across DoD noncommercial software, data, and AI subcontracts"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-03-01"
+          },
+          "description": "Current MAR 2023 versions of DFARS 252.227-7013 and 252.227-7014 took effect alongside 48 C.F.R. §§ 227.7103-10(c) and 227.7203-10(c) 6-month unmarked-omission rules.",
+          "source_refs": [
+            "dfars-7014-2024",
+            "dfars-7203-10-2024"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-05-16"
+          },
+          "description": "Voyager Technologies filed its Form S-1 Exhibit 10.9 (Lockheed Martin NGI Flowdown Contract HQ0856-21-C-0001) rejecting 'Proprietary' markings and conferring automatic Unlimited Rights on any deliverable omitted from the assertion attachment.",
+          "source_refs": [
+            "voyager-lm-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Venture-backed AI, autonomy, or defense-software vendor delivering privately funded software builds, weights, or technical data under a DoD prime or OTA/FAR flowdown",
+      "moving_party": "Department of Defense Contracting Officer (and prime/competing defense contractors receiving Government-Furnished Information under Unlimited Rights)",
+      "protection_summary": "Privately funded IP ownership (10 U.S.C. § 3771) expected to restrict DoD deliverables to Limited Rights (data) or Restricted Rights (software).",
+      "protection_basis": "48 C.F.R. §§ 252.227-7013(f), 252.227-7014(f), 227.7103-10(c) & 227.7203-10(c); Voyager / Lockheed NGI Flowdown EX-10.9 (May 16, 2025).",
+      "holder_exposure": "A single engineer pushing an unmarked Docker container, model checkpoint, or technical ICD (or stamping standard commercial 'CONFIDENTIAL & PROPRIETARY' text instead of the multi-field DFARS (f)(3) block, or omitting the module from the pre-award assertion table) forfeits perpetual worldwide Unlimited Rights to the Government after 6 months.",
+      "mover_optionality": "DoD acquires a royalty-free, irrevocable, worldwide license to reproduce, modify, and hand the unmarked codebase or model weights as GFI to a rival defense contractor for follow-on production.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Government Contracting Officer acquires presumptive Unlimited Rights upon unmarked delivery and may distribute GFI externally unless halted within 6 months.",
+        "source_refs": [
+          "dfars-7014-2024",
+          "dfars-7203-10-2024",
+          "voyager-lm-2025"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered immediately upon delivery of any unmarked/non-conformingly marked artifact or omission from the pre-award assertion attachment; 6-month petition cutoff under § 227.7203-10(c)(2)(i).",
+        "source_refs": [
+          "dfars-7014-2024",
+          "dfars-7203-10-2024",
+          "voyager-lm-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "DFARS 252.227-7014(f) authorizes ONLY prescribed legends, § 227.7203-10(c)(1) presumes Unlimited Rights on unmarked deliveries, and Flowdown H-36 grants Unlimited Rights on unattached items.",
+        "source_refs": [
+          "dfars-7014-2024",
+          "dfars-7203-10-2024",
+          "voyager-lm-2025"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "No Contracting Officer warning is required before treating unmarked deliverables as Unlimited Rights data/software.",
+        "source_refs": [
+          "dfars-7203-10-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Irreversible once 6 months lapse after delivery or once the Government distributes the unmarked software outside the Government without restriction (§ 227.7203-10(c)(2)-(3)).",
+        "source_refs": [
+          "dfars-7203-10-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Permanent loss of trade-secret and exclusive commercial-competition moat across DoD re-competitions.",
+        "source_refs": [
+          "dfars-7014-2024",
+          "dfars-7203-10-2024",
+          "voyager-lm-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under DFARS 252.227-7013(f), 252.227-7014(f), and 48 C.F.R. § 227.7203-10(c), stamping a privately funded software build or AI model artifact 'Proprietary' or omitting it from the pre-award assertion table hands the Pentagon presumptive Unlimited Rights to share it royalty-free with competing defense primes unless cured by formal petition within six months."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "voyager-lm-2025",
+      "locator": "Voyager / Lockheed Martin NGI Subcontract EX-10.9 (Automatic Unlimited Rights on Deliverables Omitted From Pre-Award Attachment)",
+      "text": "The Contractor agrees that the Government has Unlimited Rights as defined by DFARS 252.227-7013 and 252.227-7014 in any deliverable technical data or computer software or computer software documentation not listed in the Attachment and that such data or software will not be subject to any restrictive markings or legends.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the Government has Unlimited Rights as defined by DFARS 252.227-7013 and 252.227-7014",
+        "not listed in the Attachment and that such data or software will not be subject to any restrictive markings"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Lockheed Martin NGI prime flowdown converting any deliverable omitted from the pre-award assertion attachment into automatic Government Unlimited Rights."
+    },
+    {
+      "source_ref": "dfars-7203-10-2024",
+      "locator": "48 C.F.R. § 227.7203-10(c)(1) (Presumption of Perpetual Government Unlimited Rights Upon Unmarked Software Delivery)",
+      "text": "(c) Unmarked computer software or computer software documentation. (1) Computer software or computer software documentation delivered or otherwise provided under a contract without restrictive markings shall be presumed to have been delivered with unlimited rights and may be released or disclosed without restriction. To the extent practicable, if a contractor has requested permission (see paragraph (c)(2) of this subsection) to correct an inadvertent omission of markings, do not release or disclose the software or documentation pending evaluation of the request.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "without restrictive markings shall be presumed to have been delivered with unlimited rights",
+        "may be released or disclosed without restriction.",
+        "correct an inadvertent omission of markings"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "48 C.F.R. § 227.7203-10(c)(1) presuming Unlimited Rights and permitting unrestricted external disclosure of unmarked software builds."
+    }
+  ],
+  "interpretation": {
+    "position": "Modern DevSecOps and AI delivery workflows collide head-on with DFARS 252.227-7013/7014: pushing a single container registry build, fine-tuned weight file, or API schema via CI/CD without both pre-listing it on the DFARS 252.227-7017 attachment and embedding the exact multi-line contract/contractor Restricted Rights legend forfeits Unlimited Rights if unpetitioned past six months or already shared as GFI.",
+    "strongest_counterargument": "Strict uniform DFARS marking rules prevent contractors from slapping blanket 'Proprietary' stamps onto taxpayer-funded deliverables and stalling weapon-system sustainment.",
+    "response": "Treating an inadvertent omission or a standard commercial copyright/proprietary header on 100% privately funded software as a permanent dedication of Unlimited Rights to competitors after 180 days imposes an enterprise-fatal forfeiture disproportionate to administrative legend verification.",
+    "outcome": "untested",
+    "source_refs": [
+      "voyager-lm-2025",
+      "dfars-7014-2024",
+      "dfars-7203-10-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Enacted 48 C.F.R. Part 227 / Part 252 (DFARS) and May 16, 2025 SEC Form S-1 defense prime-subcontract flowdown filing.",
+    "reviewed_sources": [
+      {
+        "id": "voyager-lm-2025",
+        "kind": "agreement",
+        "title": "Voyager Technologies, Inc. Form S-1 Exhibit 10.9 (Lockheed Martin Cost-Plus Subcontract & NGI Prime Contract HQ0856-21-C-0001 Flowdowns)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001788060, Acc. No. 0001628280-25-026244, EX-10.9",
+        "pin_cite": "Flowdown Clauses on DFARS 252.227-7013 / 252.227-7014 Non-Conforming 'Proprietary' Markings & Clause H-36/H-37 Attachment Gate (p. 12)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828025026244/exhibit109-sx1.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed May 16, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dfars-7014-2024",
+        "kind": "regulation",
+        "title": "48 C.F.R. § 252.227-7014 (Rights in Other Than Commercial Computer Software and Other Than Commercial Computer Software Documentation)",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "citation": "48 C.F.R. § 252.227-7014 (MAR 2023)",
+        "pin_cite": "Paragraphs (b)(1) (Unlimited Rights) & (f)(1)-(4) (Exclusive Authorized Restrictive Legends)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title48-vol3/xml/CFR-2024-title48-vol3-sec252-227-7014.xml",
+        "retrieved_date": "2026-12-31",
+        "version": "2024 CFR Title 48 Vol. 3",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dfars-7203-10-2024",
+        "kind": "regulation",
+        "title": "48 C.F.R. § 227.7203-10 (Contractor Identification and Marking of Computer Software to Be Furnished With Restrictive Markings)",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "citation": "48 C.F.R. § 227.7203-10",
+        "pin_cite": "Paragraph (c)(1)-(3) (Unmarked Software Unlimited-Rights Presumption & 6-Month Correction Gate)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title48-vol3/xml/CFR-2024-title48-vol3-sec227-7203-10.xml",
+        "retrieved_date": "2026-12-31",
+        "version": "2024 CFR Title 48 Vol. 3",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates noncommercial computer software, model artifacts, and technical data delivered under contracts incorporating DFARS 252.227-7013 and 252.227-7014 rather than pure FAR/DFARS 252.227-7015 commercial-off-the-shelf licenses."
+    ],
+    "documents_not_reviewed": [
+      "Classified or redacted CDRL Attachment tables in Voyager Technologies' Lockheed Martin subcontract."
+    ],
+    "non_claims": [
+      "Bona fide commercial computer software licensed exclusively under standard commercial terms without DFARS 252.227-7014 incorporation is governed by DFARS 227.7202 rather than § 252.227-7014."
+    ]
+  },
+  "detection_prompt": "In every DoD prime contract, OTA, or defense-prime flowdown incorporating DFARS 252.227-7013 or 252.227-7014, verify (1) whether every privately funded software repository, weight checkpoint, and technical ICD is explicitly enumerated on the pre-award assertion attachment, (2) whether CI/CD artifact pipelines reject standard 'Proprietary' headers and inject the exact § 252.227-7013(f)(3) / § 252.227-7014(f)(3) legend block, and (3) whether delivery logs trigger automated <60-day audit checks ahead of the 6-month § 227.7203-10(c)(2) cliff.",
+  "related_advisories": [
+    "LVE-2026-0090",
+    "LVE-2026-0122",
+    "LVE-2026-0214",
+    "LVE-2026-0218"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

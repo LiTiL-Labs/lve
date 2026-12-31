@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0198",
+  "revision": 1,
+  "pin": "LVE-2026-0198@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0198",
+  "json_url": "https://lve.litil.ai/LVE-2026-0198.json",
+  "legacy_aliases": [],
+  "title": "The Cantor Fitzgerald Partner 'Forfeiture-for-Competition' Capital Strip Without Common-Law Reasonableness Review",
+  "historical_tag": "(Cantor Fitzgerald, L.P. v. Ainslie, Del. 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1057@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Cantor Fitzgerald, L.P. Amended and Restated Agreement of Limited Partnership Art. XI (§§ 11.02-11.04 Conditioned Payment / Competitive Activity Provisions) under DRULPA 6 Del. C. § 17-1101(c) (adjudicated in Cantor Fitzgerald, L.P. v. Ainslie, 312 A.3d 674, Del. Jan. 29, 2024, reversing 2023 WL 106924, Del. Ch. Jan. 4, 2023)",
+  "proposition": "Reversing the Court of Chancery 5-0 under DRULPA § 17-1101(c)'s mandate to give 'maximum effect to the principle of freedom of contract,' the Delaware Supreme Court in Cantor Fitzgerald, L.P. v. Ainslie (312 A.3d 674, Del. Jan. 29, 2024) held that limited-partnership 'forfeiture-for-competition' provisions withholding four-year installment payouts of former partners' capital accounts and earned partnership units upon post-departure 'Competitive Activity' are enforceable strictly as contractual conditions precedent under the employee-choice doctrine with zero common-law non-compete reasonableness review, zero geographic or customer-harm tailoring requirement, and zero liquidated-damages penalty scrutiny.",
+  "mechanics": [
+    "Under Article XI of Cantor Fitzgerald, L.P.'s Limited Partnership Agreement, when a partner withdraws, Cantor redeems the partner's capital account and holds back earned 'Conditioned Amounts' (Grant Units and High Distribution Units payable in four equal annual installments over four years), conditioned on the former partner refraining from any 'Competitive Activity' (defined sweepingly across global brokerage, solicitation, or employment with any competing financial-services firm) during the four-year payout window.",
+    "Six former Hong Kong-based Cantor Fitzgerald partners voluntarily resigned in 2010-2011 and joined rival brokerage firms, prompting Cantor Fitzgerald to forfeit roughly $12.5 million in unpaid Conditioned Amounts (ranging from ~$100,000 to over $5 million per partner); on January 4, 2023 (2023 WL 106924), Vice Chancellor Zurn invalidated the forfeitures on summary judgment, holding that forfeiture-for-competition clauses operate as restraints of trade subject to common-law reasonableness review and failed because Cantor's four-year global Competitive Activity definition was facially overbroad.",
+    "On January 29, 2024 (312 A.3d 674, Traynor, J.), the Delaware Supreme Court reversed unanimously, holding that unlike an injunctive non-competition covenant that bars a former worker from earning a livelihood, a partnership Conditioned Payment clause is a financial condition precedent governed by DRULPA § 17-1101(c) and the employee-choice doctrine: even if the Competitive Activity trigger would fail employment-law non-compete reasonableness scrutiny, sophisticated LP/LLC agreements may strip 100% of contingent deferred partner payouts upon competition without any judicial reasonableness or balancing-of-equities review absent unconscionability or bad faith."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "ainslie-drulpa-forfeiture-condition-precedent",
+        "mode": "contract",
+        "class_pin": "LVC-1057@1",
+        "scenario_title": "Four-year global Competitive Activity condition strips ~$12.5M in deferred partner payouts without reasonableness review",
+        "premise": "Financial-services LP structures departing partner capital/unit redemptions as four-year installments conditioned on non-competition; six partners resign and join rival brokerages.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "ainslie-del-2024",
+          "ainslie-ch-2023",
+          "drulpa-17-1101"
+        ],
+        "record_outcome": "Chancery summary judgment for partners (2023 WL 106924) reversed 5-0 by the Delaware Supreme Court (312 A.3d 674, Jan. 29, 2024), enforcing the forfeitures in full.",
+        "steps": [
+          {
+            "id": "condition-precedent-drafting",
+            "actor": "Partnership & Admitted Partners",
+            "clause_gate": "LPA Art. XI Conditioned Amounts & 6 Del. C. § 17-1101(c)",
+            "move": "Hold back departing partners' capital/unit payouts across four annual installments framed as a condition precedent requiring zero global 'Competitive Activity.'",
+            "effect": "Shifts restriction out of injunctive restrictive-covenant doctrine into DRULPA § 17-1101(c) contractarian conditions.",
+            "source_refs": [
+              "ainslie-del-2024",
+              "drulpa-17-1101"
+            ]
+          },
+          {
+            "id": "partner-departure-and-withholding",
+            "actor": "Cantor Fitzgerald General Partner",
+            "clause_gate": "LPA Art. XI Competitive Activity Trigger",
+            "move": "Determines six departed Hong Kong partners joined rival firms and forfeits ~$12.5M of unpaid four-year Conditioned Amounts.",
+            "effect": "Former partners lose $100K to $5M+ each despite facial overbreadth that defeated the clause in Chancery.",
+            "source_refs": [
+              "ainslie-del-2024",
+              "ainslie-ch-2023"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 protects FMV on vested profits interests outside a 12-month direct-competitor scope, but still exposes paid-in or earned LP capital accounts to forfeiture if a departing partner joins a direct competitor inside 12 months."
+              },
+              "how_stopped": "L2 expressly segregates and exempts paid-in and already-earned partner capital accounts from post-departure competition forfeiture (confining any 12-month direct-competitor condition strictly to unvested or supplemental bonus carry)."
+            }
+          },
+          {
+            "id": "supreme-court-employee-choice-enforcement",
+            "actor": "Delaware Supreme Court",
+            "clause_gate": "Employee-Choice Doctrine & 6 Del. C. § 17-1101(c) (312 A.3d at 688-693)",
+            "move": "Reverses Chancery 5-0, holding LP forfeiture-for-competition conditions precedent are not restraints of trade and receive zero reasonableness review.",
+            "effect": "100% forfeiture enforced according to literal LPA text with zero geographic, temporal, or actual-harm tailoring.",
+            "source_refs": [
+              "ainslie-del-2024",
+              "drulpa-17-1101"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Departing partner recovery of ~$12.5M deferred Conditioned Amounts",
+          "before_label": "Chancery Restraint-of-Trade Review",
+          "after_label": "Under Ainslie (312 A.3d 674) Rule",
+          "closed_label": "Under L2 Earned-Capital Segregation Rider",
+          "rows": [
+            {
+              "label": "Former partner recovery of earned capital / unit payouts",
+              "before_text": "100% paid (overbroad 4-yr global ban voided)",
+              "after_text": "$0 (100% forfeited with zero reasonableness review)",
+              "closed_text": "Earned capital paid 100%; bonus carry <=12-mo direct rival",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 0,
+              "closed_weight": 85
+            },
+            {
+              "label": "GP ability to enforce untailored global forfeiture locks",
+              "before_text": "Struck down unless narrowly tailored to real harm",
+              "after_text": "Enforced verbatim under DRULPA § 17-1101(c)",
+              "closed_text": "Barred on earned capital; bounded to 12-mo direct rivals",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 100,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Cantor Fitzgerald, L.P. v. Ainslie, 312 A.3d 674 (Del. Jan. 29, 2024), rev'g 2023 WL 106924 (Del. Ch. Jan. 4, 2023).",
+          "source_refs": [
+            "ainslie-del-2024",
+            "ainslie-ch-2023",
+            "drulpa-17-1101"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2010-01-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2010-01-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2011-06-01"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-01-04"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2014-03-13"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-01-29"
+      },
+      "closed_date": {
+        "precision": "day",
+        "value": "2024-01-29"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2011-06-01"
+          },
+          "description": "Following 2010-2011 partner resignations in Hong Kong, Cantor Fitzgerald invoked LPA Article XI Competitive Activity conditions to forfeit ~$12.5M in four-year Conditioned Amounts.",
+          "source_refs": [
+            "ainslie-del-2024",
+            "ainslie-ch-2023"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-01-04"
+          },
+          "description": "Court of Chancery (2023 WL 106924, Zurn, V.C.) ruled for the six former partners, subjecting LP forfeiture-for-competition provisions to common-law non-compete reasonableness review and holding them unenforceable.",
+          "source_refs": [
+            "ainslie-ch-2023"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-01-29"
+          },
+          "description": "Delaware Supreme Court (312 A.3d 674, Traynor, J.) reversed 5-0 under 6 Del. C. § 17-1101(c), enforcing the forfeiture-for-competition clauses as conditions precedent exempt from judicial reasonableness review.",
+          "source_refs": [
+            "ainslie-del-2024",
+            "drulpa-17-1101"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Withdrawing limited partners, fund principals, and LLC carry/unit holders owed multi-year deferred capital and earned unit redemptions",
+      "moving_party": "General Partner / Managing Member enforcing LPA or LLCA 'Competitive Activity' Conditioned Payment forfeitures",
+      "protection_summary": "Common-law restraint-of-trade reasonableness review (geographic, temporal, and legitimate-business-interest tailoring) and anti-penalty protections on earned partner capital.",
+      "protection_basis": "Delaware common-law restrictive-covenant doctrine rejected in the LP context by 312 A.3d 674 under 6 Del. C. § 17-1101(c).",
+      "holder_exposure": "By re-papering post-departure non-competes as 'conditions precedent' to four-year deferred payouts inside a Delaware LP or LLC agreement (rather than injunctive employment covenants), firms bypass Delaware's increasingly strict judicial invalidation of overbroad non-competes and strip millions in accrued partner payouts upon any global industry employment without proving a dollar of competitive harm.",
+      "mover_optionality": "Partnership retains 100% of departing partners' deferred multi-million-dollar payouts across a four-year global lock without surviving non-compete reasonableness scrutiny.",
+      "who": {
+        "value": "unilateral",
+        "detail": "General Partner unilaterally determines that a former partner engaged in 'Competitive Activity' and withholds all remaining Conditioned Payment installments.",
+        "source_refs": [
+          "ainslie-del-2024",
+          "ainslie-ch-2023"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered whenever a former partner works for or assists any competing enterprise anywhere globally during the four-year installment period.",
+        "source_refs": [
+          "ainslie-del-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "LPA Article XI expressly frames non-competition during the four-year payout schedule as a condition precedent to Cantor Fitzgerald's payment obligation, backed by 6 Del. C. § 17-1101(c).",
+        "source_refs": [
+          "ainslie-del-2024",
+          "drulpa-17-1101"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Agreed upon partner admission into the Delaware Limited Partnership Agreement.",
+        "source_refs": [
+          "ainslie-del-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Unanimously upheld 5-0 by the Delaware Supreme Court (312 A.3d 674) as controlling Delaware law.",
+        "source_refs": [
+          "ainslie-del-2024"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "100% forfeiture of ~$12.5M in deferred partner capital/unit installments with zero common-law reasonableness review.",
+        "source_refs": [
+          "ainslie-del-2024",
+          "ainslie-ch-2023"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Even if a four-year worldwide non-compete would be struck down instantly as an overbroad restraint of trade in an employment injunction suit, Ainslie holds 5-0 under DRULPA § 17-1101(c) that drafting the exact same restriction inside a Delaware LP agreement as a 'condition precedent' to four-year deferred partner payouts lets the firm confiscate millions in accrued payouts with zero judicial reasonableness review."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ainslie-del-2024",
+      "locator": "Cantor Fitzgerald, L.P. v. Ainslie, 312 A.3d 674, 691 (Del. Jan. 29, 2024)",
+      "text": "The distinction between a restrictive non-competition covenant that precludes a former employee from earning a living in his chosen field and an agreement that allows a former partner to compete but at the cost of relinquishing a contingent benefit is, in our observation, significant. ... This gives rise to the strong policy interest that justifies the review of unambiguous contract provisions for reasonableness and a balancing of the equities, two exercises typically foreign to judicial review in contract actions.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "allows a former partner to compete but at the cost of relinquishing a contingent benefit",
+        "review of unambiguous contract provisions for reasonableness and a balancing of the equities",
+        "two exercises typically foreign to judicial review in contract actions"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Delaware Supreme Court exempting LP forfeiture-for-competition clauses from the reasonableness and equity-balancing scrutiny applied to injunctive non-competes."
+    }
+  ],
+  "interpretation": {
+    "position": "Ainslie opens a decisive structural arbitrage across private-equity, hedge-fund, and professional partnerships: while Delaware courts routinely strike down overbroad non-compete injunctions, recasting the exact same four-year worldwide competition ban inside a Delaware LP or LLC agreement as a 'condition precedent' to multi-year capital or carry payouts renders it per se enforceable with zero reasonableness review.",
+    "strongest_counterargument": "Sophisticated partners admitted to a financial-services partnership under DRULPA § 17-1101(c) are free to practice their profession immediately at a rival firm and simply forego supplemental post-withdrawal installments expressly conditioned on not competing against their former partners.",
+    "response": "When deferred 'Conditioned Amounts' sweep in millions of dollars of already-earned capital and retained compensation over four years across any global financial-services role, eliminating all proportionality and geographic/temporal reasonableness checks requires incoming partners to negotiate explicit contractual carve-outs upfront because Delaware courts will supply none ex post.",
+    "outcome": "upheld",
+    "source_refs": [
+      "ainslie-del-2024",
+      "ainslie-ch-2023",
+      "drulpa-17-1101"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware Supreme Court DRULPA § 17-1101(c) freedom-of-contract and forfeiture-for-competition doctrine (312 A.3d 674, Del. Jan. 29, 2024).",
+    "reviewed_sources": [
+      {
+        "id": "ainslie-del-2024",
+        "kind": "opinion",
+        "title": "Cantor Fitzgerald, L.P. v. Ainslie, 312 A.3d 674 (Del. Jan. 29, 2024)",
+        "publisher": "Supreme Court of Delaware",
+        "citation": "No. 162, 2023, 312 A.3d 674",
+        "pin_cite": "312 A.3d at 676-693 (Traynor, J., Reversing Chancery & Enforcing LP Forfeiture-for-Competition Clauses Without Reasonableness Review)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=359170",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided Jan. 29, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ainslie-ch-2023",
+        "kind": "opinion",
+        "title": "Ainslie v. Cantor Fitzgerald, L.P., C.A. No. 9436-VCZ, 2023 WL 106924 (Del. Ch. Jan. 4, 2023)",
+        "publisher": "Delaware Court of Chancery",
+        "citation": "C.A. No. 9436-VCZ, 2023 WL 106924",
+        "pin_cite": "Slip op. (Zurn, V.C., Applying Restraint-of-Trade Reasonableness Review; Reversed 312 A.3d 674)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=342230",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided Jan. 4, 2023",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "drulpa-17-1101",
+        "kind": "statute",
+        "title": "Delaware Revised Uniform Limited Partnership Act, 6 Del. C. § 17-1101(c)-(d)",
+        "publisher": "State of Delaware",
+        "citation": "6 Del. C. § 17-1101(c)",
+        "pin_cite": "§ 17-1101(c) ('maximum effect to the principle of freedom of contract and to the enforceability of partnership agreements')",
+        "url": "https://delcode.delaware.gov/title6/c017/sc11/index.html",
+        "retrieved_date": "2026-12-31",
+        "version": "Current through 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "In LKQ Corp. v. Rutledge (Dec. 2024), the Delaware Supreme Court later answered a certified Seventh Circuit question confirming Ainslie's reach while noting potential factual distinctions in broad rank-and-file corporate stock-clawback plans outside sophisticated DRULPA/DLLCA partnership agreements."
+    ],
+    "documents_not_reviewed": [
+      "Individual Hong Kong partner admission schedules and confidential installment-ledger calculations from the Chancery record."
+    ],
+    "non_claims": [
+      "Cantor Fitzgerald's LPA also contained a separate injunctive restrictive-covenant breach section (with shorter 1-to-2-year windows); Ainslie specifically adjudicated the four-year Article XI Conditioned Payment condition precedent rather than an injunctive bar on employment."
+    ]
+  },
+  "detection_prompt": "In Delaware LP and LLC agreements for asset managers, broker-dealers, and PE carry vehicles, check withdrawal/redemption waterfalls (e.g., Art. XI) for multi-year installment holdbacks conditioned on refraining from 'Competitive Activity': post-Ainslie (312 A.3d 674), assume zero judicial blue-penciling or overbreadth defense, and verify whether paid-in/earned capital accounts are segregated from contingent bonus units and whether 'Competitive Activity' is contractually bounded to direct <=12-month material rivals.",
+  "related_advisories": [
+    "LVE-2026-0192",
+    "LVE-2026-0191",
+    "LVE-2026-0057",
+    "LVE-2026-0104"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

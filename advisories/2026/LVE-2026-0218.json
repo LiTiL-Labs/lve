@@ -1,0 +1,397 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0218",
+  "revision": 1,
+  "pin": "LVE-2026-0218@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0218",
+  "json_url": "https://lve.litil.ai/LVE-2026-0218.json",
+  "legacy_aliases": [],
+  "title": "The FAR 52.249-2 Constructive Termination for Convenience Retroactive Breach Conversion & 100% Expectancy-Profit Wipeout",
+  "historical_tag": "(College Point Boat, 1925; Torncello, 1982; Krygoski Construction, 94 F.3d 1537, 1996; 48 C.F.R. § 52.249-2)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1060@1",
+    "LVC-1020@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "United States Federal Contract Law (48 C.F.R. Part 49 & Part 52)",
+  "affected_instrument": "48 C.F.R. §§ 52.249-2(a), (f)-(g), 52.249-8(g) & 49.202(a), Adjudicated in College Point Boat Corp. v. United States, 267 U.S. 12 (1925), Torncello v. United States, 681 F.2d 756 (Ct. Cl. 1982) & Krygoski Construction Co. v. United States, 94 F.3d 1537 (Fed. Cir. 1996)",
+  "proposition": "Under FAR 52.249-2, FAR 52.249-8(g), FAR 49.202(a), and Federal Circuit precedent culminating in Krygoski Construction Co. v. United States, 94 F.3d 1537 (Fed. Cir. 1996) (narrowing Torncello v. United States, 681 F.2d 756 (Ct. Cl. 1982)), the federal government (and commercial prime contractors copying unilateral Termination-for-Convenience clauses into subcontracts and enterprise MSAs) can terminate a fixed-price contract at any time without showing changed circumstances, or retroactively convert a wrongful default termination or outright breach post-suit into a 'Constructive Termination for Convenience' (even where the terminating official never knew the right existed, per College Point Boat Corp. v. United States, 267 U.S. 12 (1925)), wiping out 100% of the contractor's anticipatory lost profits on unperformed backlog unless the contractor overcomes the strong presumption of official good faith by proving specific bad-faith intent to injure.",
+  "mechanics": [
+    "Under 48 C.F.R. § 52.249-2(a) and (f)-(g), the Contracting Officer may terminate a fixed-price contract at any time 'in the Government's interest,' restricting recovery strictly to completed supplies, sunk costs incurred on terminated work, settlement expenses, and reasonable profit 'on work done' (or $0 profit and a proportional loss haircut if the overall contract was in a loss position), while 48 C.F.R. § 49.202(a) commands flatly: 'Anticipatory profits and consequential damages shall not be allowed.'",
+    "If the Government wrongfully terminates a contractor for default without legal justification (or cancels performance in a manner that would constitute ordinary common-law breach), 48 C.F.R. § 52.249-8(g) and the Supreme Court's Constructive Termination for Convenience doctrine (College Point Boat Corp., 267 U.S. at 15-16) retroactively convert the wrongful breach post-litigation into a valid Termination for Convenience, erasing 100% of common-law expectancy damages.",
+    "Although the en banc Court of Claims in Torncello (681 F.2d at 772) attempted to preserve contract consideration by limiting T4C to post-award 'changed circumstances' (when the Navy diverted pest-control work to a cheaper source), the Federal Circuit in Krygoski Construction (94 F.3d at 1541-1545) confined Torncello to cases where the Government entered the contract intending from day one never to honor it, reversing a $1.4M trial award and holding T4C valid absent clear and convincing proof of bad faith or clear abuse of discretion."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "constructive-t4c-retroactive-expectancy-wipeout",
+        "mode": "contract",
+        "class_pin": "LVC-1060@1",
+        "scenario_title": "Wrongful for-cause termination converts post-suit into Constructive T4C, wiping out $12M in backlog expectancy profits",
+        "premise": "Supplier signs a $50M fixed-price prime subcontract or commercial MSA ($10M performed; $40M remaining backlog carrying $12M expected profit) copying FAR 52.249-2 and 52.249-8(g); Buyer terminates 'for default' to switch to a lower-priced competitor and loses on default at trial.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "far-52-249-2",
+          "far-49-202",
+          "far-52-249-8",
+          "college-point-1925",
+          "army-mlr-t4c-2019"
+        ],
+        "record_outcome": "Controlling federal rule under College Point Boat (267 U.S. 12), Krygoski Construction (94 F.3d 1537, reversing $1.4M trial award), and 48 C.F.R. §§ 52.249-2, 52.249-8(g) & 49.202.",
+        "steps": [
+          {
+            "id": "copy-unconditioned-t4c-and-default-conversion",
+            "actor": "Prime Contractor / Enterprise Buyer",
+            "clause_gate": "FAR 52.249-2 & 52.249-8(g) Flowdown",
+            "move": "Incorporates unilateral T4C (without upstream-government-termination gating or break-fee) plus automatic conversion of any overturned default termination into a T4C.",
+            "effect": "Eliminates common-law expectancy damages across both convenience and wrongful-default terminations.",
+            "source_refs": [
+              "far-52-249-2",
+              "far-52-249-8",
+              "far-49-202"
+            ]
+          },
+          {
+            "id": "issue-unjustified-default-termination-mid-contract",
+            "actor": "Buyer / Contracting Officer",
+            "clause_gate": "Default Clause & Krygoski Good-Faith Presumption",
+            "move": "Terminates Supplier for alleged default after $10M performed and re-awards the remaining $40M scope; Supplier proves at trial that no default occurred.",
+            "effect": "Triggers automatic retroactive conversion into a Constructive Termination for Convenience rather than common-law breach damages.",
+            "source_refs": [
+              "far-52-249-8",
+              "college-point-1925",
+              "army-mlr-t4c-2019"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses biopharma royalty floors, sublicense carve-outs, and Bayh-Dole waiver filings without governing convenience-termination clauses.",
+                "L2": "L2 reforms batch-failure cover caps and non-exclusivity prospect tails without barring constructive default-to-T4C conversion."
+              },
+              "how_stopped": "L3 restricts subcontract T4C strictly to actual upstream U.S. Government prime-contract terminations, requires a negotiated break-fee plus a 24-month non-substitution bar on commercial convenience exits, and deletes retroactive conversion of wrongful for-cause terminations."
+            }
+          },
+          {
+            "id": "disallow-100-percent-of-anticipatory-backlog-profit",
+            "actor": "Court / Termination Contracting Officer",
+            "clause_gate": "48 C.F.R. §§ 52.249-2(g) & 49.202(a)",
+            "move": "Calculates settlement strictly on work performed prior to termination and disallows 100% of the $12M anticipatory profit on the $40M unperformed backlog.",
+            "effect": "Caps Supplier at sunk work-in-process costs while Buyer captures cheaper re-procurement penalty-free.",
+            "source_refs": [
+              "far-52-249-2",
+              "far-49-202",
+              "army-mlr-t4c-2019"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Damages recovered after Buyer loses wrongful-default trial",
+          "before_label": "Common-Law Breach Rule",
+          "after_label": "Constructive T4C (§ 52.249-8(g))",
+          "closed_label": "With LVC-1060@1 L3 Commercial Rider",
+          "rows": [
+            {
+              "label": "Supplier recovery on $40M wrongfully terminated backlog",
+              "before_text": "Sunk WIP costs + $12.0M lost expectancy profit",
+              "after_text": "Sunk WIP costs only; $0.0M backlog profit (0%)",
+              "closed_text": "Full expectancy damages on wrongful default; break-fee on T4C",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 90
+            },
+            {
+              "label": "Buyer downside penalty for pretextual default termination",
+              "before_text": "Full common-law lost-profit liability ($12.0M)",
+              "after_text": "$0 penalty (retroactively converted to T4C at trial)",
+              "closed_text": "24-mo vendor-swap bar + full breach liability on bad cause",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 100,
+              "closed_weight": 30
+            }
+          ],
+          "footnote": "Verified from 48 C.F.R. §§ 52.249-2, 52.249-8(g) & 49.202(a), College Point Boat Corp. v. United States, 267 U.S. 12 (1925), and Krygoski Constr. Co. v. United States, 94 F.3d 1537 (Fed. Cir. 1996).",
+          "source_refs": [
+            "far-52-249-2",
+            "far-49-202",
+            "far-52-249-8",
+            "college-point-1925",
+            "army-mlr-t4c-2019"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1925-01-19"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "1984-04-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "1982-06-16"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "1984-04-01"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "1924-11-17"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "1996-08-01"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Mandatory in direct federal contracts under Christian doctrine; contractually closable in commercial subcontracts and enterprise MSAs"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "1925-01-19"
+          },
+          "description": "Supreme Court decided College Point Boat Corp. v. United States, 267 U.S. 12, establishing retroactive Constructive Termination for Convenience wiping out anticipatory profits even when uninvoked at breach.",
+          "source_refs": [
+            "college-point-1925"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "1982-06-16"
+          },
+          "description": "Court of Claims decided Torncello v. United States, 681 F.2d 756, holding Navy breached a requirements contract by invoking T4C solely to switch to cheaper service without changed circumstances.",
+          "source_refs": [
+            "army-mlr-t4c-2019"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "1996-08-01"
+          },
+          "description": "Federal Circuit decided Krygoski Construction Co. v. United States, 94 F.3d 1537, rejecting Torncello's general 'changed circumstances' requirement and confining breach recovery to bad faith or pre-award intent not to honor the bargain.",
+          "source_refs": [
+            "army-mlr-t4c-2019",
+            "far-52-249-2",
+            "far-49-202"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Federal prime contractor, defense/aerospace subcontractor, or commercial supplier bound to a flowdown or copycat Termination-for-Convenience clause",
+      "moving_party": "Federal Contracting Officer or commercial prime/enterprise buyer invoking T4C (or retroactively converting an unjustified default termination into a Constructive T4C post-suit)",
+      "protection_summary": "Multi-year fixed-price contract backlog and common-law expectancy damages upon wrongful buyer default termination or mid-stream vendor swap.",
+      "protection_basis": "48 C.F.R. §§ 52.249-2(a),(f)-(g), 52.249-8(g) & 49.202(a); College Point Boat, 267 U.S. 12; Krygoski Constr., 94 F.3d 1537.",
+      "holder_exposure": "Wrongful mid-contract cancellation or baseless default termination yields $0 in lost profits on unperformed backlog (and a proportional loss-adjustment haircut under § 52.249-2(g)(2)(iii) if early R&D/tooling put the contract in an estimated loss position), leaving the supplier solely sunk-cost recovery unless it proves bad faith.",
+      "mover_optionality": "Government or commercial prime can walk away at will, re-compete the project, or fail in proving a for-cause default termination in court and still cap liability retroactively at sunk work-performed costs with zero expectancy damages.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Terminating buyer/Contracting Officer unilaterally issues T4C notice or invokes automatic post-suit § 52.249-8(g) constructive conversion.",
+        "source_refs": [
+          "far-52-249-2",
+          "far-52-249-8",
+          "college-point-1925"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Under Krygoski, no post-award 'changed circumstances' are required; solely bad faith or pre-award intent never to perform bars T4C.",
+        "source_refs": [
+          "far-52-249-2",
+          "army-mlr-t4c-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "48 C.F.R. § 49.202(a) bars anticipatory profits, and § 52.249-8(g) converts any unproved default termination into a T4C automatically.",
+        "source_refs": [
+          "far-52-249-2",
+          "far-52-249-8",
+          "far-49-202"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Effective immediately upon written Notice of Termination (or raised retroactively as an affirmative damages defense in breach litigation).",
+        "source_refs": [
+          "far-52-249-2",
+          "college-point-1925"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Expectancy-profit bar is irreversible absent clear and convincing proof of bad faith (or an express commercial break-fee rider in private subcontracts).",
+        "source_refs": [
+          "far-49-202",
+          "army-mlr-t4c-2019"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "100% wipeout of anticipated profit on unperformed contract backlog plus conversion of wrongful default terminations into no-breach settlements.",
+        "source_refs": [
+          "far-52-249-2",
+          "far-52-249-8",
+          "far-49-202"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Combining FAR 52.249-2 and 49.202(a) with FAR 52.249-8(g) and Krygoski Construction creates a heads-I-win-tails-you-lose termination shield: even when a buyer fires a contractor on a baseless default accusation and loses at trial, the wrongful default termination automatically converts into a Termination for Convenience that wipes out 100% of lost-profit damages."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "far-49-202",
+      "locator": "48 C.F.R. § 49.202(a) (Categorical Disallowance of Anticipatory Profits & Consequential Damages on Convenience Terminations)",
+      "text": "(a) The TCO shall allow profit on preparations made and work done by the contractor for the terminated portion of the contract but not on the settlement expenses. Anticipatory profits and consequential damages shall not be allowed (but see 49.108-5). Profit for the contractor's efforts in settling subcontractor proposals shall not be based on the dollar amount of the subcontract settlement agreements",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "allow profit on preparations made and work done by the contractor for the terminated portion",
+        "Anticipatory profits and consequential damages shall not be allowed"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "FAR 49.202(a) prohibiting recovery of any anticipatory profit on unperformed contract backlog."
+    },
+    {
+      "source_ref": "far-52-249-8",
+      "locator": "48 C.F.R. § 52.249-8(g) (Automatic Post-Suit Conversion of Wrongful Default Termination Into Termination for Convenience)",
+      "text": "(g) If, after termination, it is determined that the Contractor was not in default, or that the default was excusable, the rights and obligations of the parties shall be the same as if the termination had been issued for the convenience of the Government.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "determined that the Contractor was not in default",
+        "shall be the same as if the termination had been issued for the convenience of the Government."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "FAR 52.249-8(g) retroactively converting an unlawful or mistaken for-cause default termination into a zero-expectancy-profit T4C."
+    }
+  ],
+  "interpretation": {
+    "position": "While sovereign procurement policy explains FAR 52.249-2 in direct federal contracts, defense primes and Fortune 500 enterprise buyers routinely copy both unilateral T4C and § 52.249-8(g)'s automatic 'if Contractor was not in default, deemed terminated for convenience' sentence into commercial subcontracts and supply agreements, eliminating all buyer downside for fabricating a pretextual cause termination to switch vendors mid-contract.",
+    "strongest_counterargument": "Large system integrators and agencies need flexibility to cancel obsolete programs without paying decades of unearned profit on unbuilt units, while reimbursing 100% of sunk work-in-process costs.",
+    "response": "In commercial MSAs and prime subcontracts, legitimate program-cancellation risk is solved by conditioning prime T4C strictly on an actual upstream U.S. Government termination of the prime contract, requiring a percentage break-fee on private convenience exits, and deleting retroactive conversion of wrongful for-cause terminations.",
+    "outcome": "upheld",
+    "source_refs": [
+      "far-52-249-2",
+      "far-49-202",
+      "far-52-249-8",
+      "college-point-1925",
+      "army-mlr-t4c-2019"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Enacted 48 C.F.R. Parts 49 & 52 and controlling U.S. Supreme Court (267 U.S. 12) and Federal Circuit (94 F.3d 1537) precedent, plus commercial prime-subcontract flowdowns.",
+    "reviewed_sources": [
+      {
+        "id": "far-52-249-2",
+        "kind": "regulation",
+        "title": "48 C.F.R. § 52.249-2 (Termination for Convenience of the Government (Fixed-Price))",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "citation": "48 C.F.R. § 52.249-2 (APR 2012)",
+        "pin_cite": "Paragraphs (a), (f) & (g)(1)-(2) (Work-Performed Settlement & Loss-Contract Haircut)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title48-vol2/xml/CFR-2024-title48-vol2-sec52-249-2.xml",
+        "retrieved_date": "2026-12-31",
+        "version": "2024 CFR Title 48 Vol. 2",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "far-49-202",
+        "kind": "regulation",
+        "title": "48 C.F.R. § 49.202 (Profit Principles for Fixed-Price Contracts Terminated for Convenience)",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "citation": "48 C.F.R. § 49.202(a)",
+        "pin_cite": "Paragraph (a) ('Anticipatory profits and consequential damages shall not be allowed')",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title48-vol1/xml/CFR-2024-title48-vol1-sec49-202.xml",
+        "retrieved_date": "2026-12-31",
+        "version": "2024 CFR Title 48 Vol. 1",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "far-52-249-8",
+        "kind": "regulation",
+        "title": "48 C.F.R. § 52.249-8 (Default (Fixed-Price Supply and Service): Paragraph (g) Automatic Conversion to Termination for Convenience)",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "citation": "48 C.F.R. § 52.249-8(g)",
+        "pin_cite": "Paragraph (g) (Wrongful or Excusable Default Converted to Convenience Termination)",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title48-vol2/xml/CFR-2024-title48-vol2-sec52-249-8.xml",
+        "retrieved_date": "2026-12-31",
+        "version": "2024 CFR Title 48 Vol. 2",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "college-point-1925",
+        "kind": "opinion",
+        "title": "College Point Boat Corp. v. United States, 267 U.S. 12 (1925) (Official U.S. Reports Bound Volume)",
+        "publisher": "Supreme Court of the United States (Library of Congress U.S. Reports)",
+        "citation": "267 U.S. 12 (No. 121, Jan. 19, 1925)",
+        "pin_cite": "267 U.S. at 15-16 (Brandeis, J., Retroactive Constructive Cancellation Defeating Prospective Profits)",
+        "url": "https://tile.loc.gov/storage-services/service/ll/usrep/usrep267/usrep267012/usrep267012.pdf",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided Jan. 19, 1925",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "army-mlr-t4c-2019",
+        "kind": "staff-report",
+        "title": "Major Justin Hess, Keeping Commitments: A Balanced Approach to Termination for Convenience, 227 Mil. L. Rev. 252 (Analyzing Torncello & Krygoski Construction)",
+        "publisher": "The Judge Advocate General's Legal Center and School, U.S. Army",
+        "citation": "227 Mil. L. Rev. 252 (2019)",
+        "pin_cite": "pp. 253-271 (Analysis of Torncello v. United States, 681 F.2d 756 (Ct. Cl. 1982) & Krygoski Constr. Co. v. United States, 94 F.3d 1537 (Fed. Cir. 1996))",
+        "url": "https://tjaglcs.army.mil/Portals/0/Publications/Military%20Law%20Review/2019%20(Vol%20227)/Issue%203/2019-Issue-3-Keeping%20Commitments.pdf",
+        "retrieved_date": "2026-12-31",
+        "version": "Published 2019 (Vol. 227, Issue 3)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Distinguishes direct U.S. Government prime contracts (where FAR 52.249-2 is mandatory by law under G.L. Christian & Associates v. United States, 312 F.2d 418 (Ct. Cl. 1963)) from commercial prime-to-subcontract flowdowns and private MSAs where T4C and default-conversion clauses are negotiable."
+    ],
+    "documents_not_reviewed": [
+      "Underlying Court of Federal Claims asbestos-survey trial transcripts in Krygoski Construction."
+    ],
+    "non_claims": [
+      "Private contractual riders cannot override mandatory FAR 52.249-2 incorporation on direct U.S. Government prime contracts, whereas commercial subcontracts and private procurement MSAs can tie prime T4C exercise strictly to upstream government termination and delete constructive default-to-T4C conversion."
+    ]
+  },
+  "detection_prompt": "In commercial supply agreements, enterprise MSAs, and defense subcontracts, check for two paired clauses: (1) an unconditioned buyer Termination for Convenience clause lacking a break-fee or an explicit condition tying subcontractor T4C solely to an actual upstream Government T4C of the prime contract, and (2) a FAR 52.249-8(g)-style 'erroneous default converts to convenience' sentence that immunizes pretextual for-cause terminations from expectancy damages.",
+  "related_advisories": [
+    "LVE-2026-0027",
+    "LVE-2026-0122",
+    "LVE-2026-0212",
+    "LVE-2026-0213"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

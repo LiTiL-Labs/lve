@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0194",
+  "revision": 1,
+  "pin": "LVE-2026-0194@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0194",
+  "json_url": "https://lve.litil.ai/LVE-2026-0194.json",
+  "legacy_aliases": [],
+  "title": "The Oklahoma AI Ventures Pre-Lockout Deadlock Buy-Sell, 5-Day 5% Cash Deposit Cliff & Asymmetric Offeror Walk-Away",
+  "historical_tag": "(Comstock Holding Companies / Oklahoma AI Ventures LLC, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1057@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Limited Liability Company Agreement of Oklahoma AI Ventures LLC §§ 10.11(a)-(c) & 10.12 (dated June 4, 2026; filed as Comstock Holding Companies, Inc. Q2 2026 Form 10-Q EX-10.1, Aug. 13, 2026)",
+  "proposition": "In the June 2026 Oklahoma AI Ventures LLC data-center development joint venture, Section 10.11(a) lets either Member bypass the Lockout Date at any time via an unresolved Major Decision deadlock, name a property Value Amount in its sole discretion, force the Recipient within 30 days (plus 5 Business Days) to post an irrevocable 5% all-cash escrow deposit and close in cash within 60 days while paying off or clearing lender consents (§ 10.12), and imposes a lopsided deposit-default rule: if the Recipient misses the 5-Business-Day deposit wire it is compulsorily forced to sell 100% of its equity at the Offeror's price, whereas if the Offeror fails to wire the 5% deposit 'the Buy/Sell Notice shall be void,' granting a free walk-away option.",
+  "mechanics": [
+    "Under Section 10.11(a)(ii) of the Oklahoma AI Ventures LLC Operating Agreement (dated June 4, 2026, Form 10-Q EX-10.1, filed Aug. 13, 2026), any unresolved dispute or deadlock on a Major Decision after a brief Cooling Off Period unlocks the Russian-Roulette Buy/Sell 'whether before or after the Lockout Date,' allowing a cash-rich partner to manufacture a Major Decision veto during pre-development (power studies, utility negotiations, hyperscaler leasing) before data-center entitlements crystalize value.",
+    "Upon receiving a Buy/Sell Notice naming a 'Value Amount' chosen in the Offeror's 'sole and absolute discretion,' the Buy/Sell Recipient gets only 30 calendar days (45 days if Value Amount exceeds $100 million) to elect an all-cash buyout, must wire an irrevocable 5% cash escrow deposit ('Buy/Sell Deposit') within 5 Business Days after delivering its election notice, must close in immediately available cash within 60 days under Section 10.11(b), and must obtain lender consent or pay off all JV debt at closing under Section 10.12.",
+    "Crucially, the final two sentences of Section 10.11(a) destroy Russian-Roulette self-policing symmetry: if the Recipient elects to buy (or hesitates) and misses the 5-Business-Day 5% cash deposit wire, 'the Buy/Sell Recipient shall be deemed to have elected to sell to the Buy/Sell Offeror one hundred percent (100%) of the Buy/Sell Recipient's interests'; conversely, if the Recipient elects to sell and the Offeror fails to wire its 5% cash deposit within 5 Business Days, 'the Buy/Sell Notice shall be void,' letting an opportunistic Offeror fire a lowball bluff to test its partner's liquidity and walk away penalty-free if its bluff is called."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "oklahoma-ai-asymmetric-buysell-bluff",
+        "mode": "contract",
+        "class_pin": "LVC-1057@1",
+        "scenario_title": "Manufactured pre-Lockout deadlock + sub-$100M lowball Value Amount + risk-free Offeror deposit walk-away",
+        "premise": "Just before utility power commitments re-rate an AI data-center site above $100M, a liquid partner blocks a Major Decision to trigger pre-Lockout Buy/Sell against a capital-capped partner.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "oklahoma-ai-jv-2026"
+        ],
+        "record_outcome": "Active contractual terms in Oklahoma AI Ventures LLC Operating Agreement (Comstock Form 10-Q EX-10.1, filed Aug. 13, 2026).",
+        "steps": [
+          {
+            "id": "pre-lockout-deadlock-trigger",
+            "actor": "Liquid Buy/Sell Offeror",
+            "clause_gate": "LLCA § 10.11(a)(ii) Pre-Lockout Deadlock Bypass",
+            "move": "Withholds consent on a Major Decision through the Cooling Off Period and fires a Buy/Sell Notice naming a sub-$100M Value Amount without posting any upfront deposit.",
+            "effect": "Bypasses the Lockout Date and locks the Recipient into the compressed 30-day election / 60-day cash closing tier (instead of 45/180 days).",
+            "source_refs": [
+              "oklahoma-ai-jv-2026"
+            ]
+          },
+          {
+            "id": "five-day-cash-deposit-squeeze",
+            "actor": "Illiquid Buy/Sell Recipient",
+            "clause_gate": "LLCA § 10.11(a)-(b) & § 10.12 Lender Consent",
+            "move": "Must arrange all-cash buyout + JV debt payoff/consent within 30 days and wire a 5% irrevocable cash deposit within 5 Business Days.",
+            "effect": "If Recipient cannot wire the 5% deposit on time, Recipient is compulsorily deemed to have elected to sell 100% of its equity at the lowball price.",
+            "source_refs": [
+              "oklahoma-ai-jv-2026"
+            ]
+          },
+          {
+            "id": "asymmetric-offeror-void-escape",
+            "actor": "Liquid Buy/Sell Offeror",
+            "clause_gate": "LLCA § 10.11(a) Final Sentence",
+            "move": "If Recipient calls the bluff and elects to sell (or if Offeror reconsiders), Offeror simply omits wiring its 5% deposit within 5 Business Days so 'the Buy/Sell Notice shall be void.'",
+            "effect": "Offeror enjoys a zero-cost free option to squeeze out an illiquid partner while facing zero forced-sale flip if called.",
+            "source_refs": [
+              "oklahoma-ai-jv-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 penalizes an Offeror deposit default with a 24-month Buy/Sell bar and cost reimbursement, but still allows a pre-Lockout manufactured Major Decision deadlock to force a cash-strapped partner into a distress sale before entitlements mature."
+              },
+              "how_stopped": "L2 enforces the pre-Lockout Buy/Sell bar by routing pre-Lockout Major Decision deadlocks to expedited expert arbitration and extends post-Lockout Buy/Sell closing clocks to >=90 days alongside symmetric upfront deposit escrow."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Russian-Roulette pricing symmetry & pre-entitlement JV survival",
+          "before_label": "Symmetric Post-Lockout Buy/Sell",
+          "after_label": "Under Oklahoma AI § 10.11(a) Asymmetry",
+          "closed_label": "Under L2 Lockout-Arbitration & Symmetry Rider",
+          "rows": [
+            {
+              "label": "Minority / land partner protection against lowball bluff",
+              "before_text": "Lockout protected + Offeror bound by its own price",
+              "after_text": "Pre-Lockout deadlock + 30/60d squeeze + forced sell",
+              "closed_text": "Pre-Lockout expert arbitration + >=90d symmetric close",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 15,
+              "closed_weight": 85
+            },
+            {
+              "label": "Offeror free-option walk-away on deposit default",
+              "before_text": "Upfront Offeror escrow forfeited / flipped on default",
+              "after_text": "Offeror non-deposit simply voids Buy/Sell Notice ($0 cost)",
+              "closed_text": "Upfront deposit + 24-mo bar + symmetric flip penalty",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 95,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Limited Liability Company Agreement of Oklahoma AI Ventures LLC §§ 10.11(a)-(b) & 10.12 (filed Aug. 13, 2026).",
+          "source_refs": [
+            "oklahoma-ai-jv-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-06-04"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-06-04"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "No Buy/Sell Notice reported as of Q2 2026 Form 10-Q"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-08-13"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live AI data-center JV operating agreement"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated contractual deadlock and asymmetric buy-sell clause"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active governing agreement of Oklahoma AI Ventures LLC in August 2026 SEC filing"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-04"
+          },
+          "description": "CHCI Oklahoma Ventures LLC (Comstock subsidiary) and partner executed the Limited Liability Company Agreement of Oklahoma AI Ventures LLC to assemble and entitle AI data-center power and land tracts.",
+          "source_refs": [
+            "oklahoma-ai-jv-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-13"
+          },
+          "description": "Comstock Holding Companies, Inc. publicly filed the Oklahoma AI Ventures LLC Operating Agreement as Exhibit 10.1 to its Q2 2026 Form 10-Q.",
+          "source_refs": [
+            "oklahoma-ai-jv-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Land-rich or capital-capped minority/operating JV Member unable to syndicate all-cash acquisition and debt-payoff financing inside 30+5/60 days",
+      "moving_party": "Balance-sheet-liquid Buy/Sell Offeror manufacturing a pre-Lockout Major Decision deadlock",
+      "protection_summary": "Pre-Lockout development protection during AI data-center power/entitlement assembly and symmetric Russian-Roulette valuation honesty.",
+      "protection_basis": "Oklahoma AI Ventures LLC Operating Agreement §§ 3.3, 7.6 & 10.11(a) Lockout Date baseline.",
+      "holder_exposure": "Before hyperscaler power studies even finish, a liquid partner can veto any Major Decision to bypass the Lockout Date, name a depressed pre-entitlement Value Amount, and exploit the 30-day election + 5-Business-Day 5% cash deposit + 60-day all-cash closing + Section 10.12 debt-payoff squeeze, knowing that if its bluff is called, it can simply withhold its own 5% deposit to void the notice for $0.",
+      "mover_optionality": "Holds a costless asymmetric probe: either buy out the illiquid land/operating partner at a depressed pre-entitlement price when the Recipient cannot post cash in 35 days, or fail to post the Offeror's 5% deposit within 5 Business Days and walk away with a void notice.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Either Member can manufacture a Major Decision deadlock by withholding unanimous consent and unilaterally serve a Section 10.11(a) Buy/Sell Notice.",
+        "source_refs": [
+          "oklahoma-ai-jv-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Section 10.11(a)(ii) unlocks immediately upon any unresolved Major Decision deadlock after the Cooling Off Period, 'whether before or after the Lockout Date.'",
+        "source_refs": [
+          "oklahoma-ai-jv-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 10.11(a) expressly flips a non-depositing Recipient into a forced 100% seller while declaring that if the Offeror fails to make the deposit, 'the Buy/Sell Notice shall be void.'",
+        "source_refs": [
+          "oklahoma-ai-jv-2026"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "30-day election clock (45 days >$100M), 5-Business-Day 5% cash deposit cliff, and 60-day cash closing clock.",
+        "source_refs": [
+          "oklahoma-ai-jv-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Recipient's missed election or deposit triggers an irrevocable deemed election to sell 100% of its JV interest (whereas Offeror can unilaterally void by withholding deposit).",
+        "source_refs": [
+          "oklahoma-ai-jv-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Loss of 100% of AI data-center JV equity prior to power/entitlement value inflection and destruction of Russian-Roulette pricing honesty.",
+        "source_refs": [
+          "oklahoma-ai-jv-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Russian-Roulette buy-sell clauses only keep the initiating partner honest if naming a lowball price creates real risk of being bought out at that price; Oklahoma AI Ventures' Section 10.11(a) breaks that symmetry wide open by letting either partner bypass the Lockout Date via a Major Decision deadlock, force a 5% cash deposit in 30 days plus 5 Business Days, flip a non-depositing Recipient into a forced 100% seller, and let a non-depositing Offeror void its own notice for free."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "oklahoma-ai-jv-2026",
+      "locator": "Oklahoma AI Ventures LLC Operating Agreement (EX-10.1), § 10.11(a) Asymmetric Deposit Default",
+      "text": "Within five (5) Business Days following the Buy/Sell Recipient’s delivery of a Buy/Sell Election Notice ... the Buy/Sell Purchaser shall deliver into escrow ... an amount equal to five percent (5%) of the Buy/Sell Purchase Price ... If the Buy/Sell Recipient fails to make an election or make the Buy/Sell Deposit by the Buy/Sell Deposit Deadline, then the Buy/Sell Recipient shall be deemed to have elected to sell to the Buy/Sell Offeror one hundred percent (100%) of the Buy/Sell Recipient’s interests ... If the Buy/Sell Offeror fails to make the Buy/Sell Deposit by the Buy/Sell Deposit Deadline, the Buy/Sell Notice shall be void.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "an amount equal to five percent (5%) of the Buy/Sell Purchase Price",
+        "If the Buy/Sell Recipient fails to make an election or make the Buy/Sell Deposit by the Buy/Sell Deposit Deadline, then the Buy/Sell Recipient shall be deemed to have elected to sell",
+        "If the Buy/Sell Offeror fails to make the Buy/Sell Deposit by the Buy/Sell Deposit Deadline, the Buy/Sell Notice shall be void"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 10.11(a)'s two-sentence asymmetry: a Recipient missing the 5-day 5% cash wire is forced to sell 100%, whereas an Offeror missing the exact same wire voids its own notice."
+    }
+  ],
+  "interpretation": {
+    "position": "Allowing a Major Decision deadlock to override a pre-development Lockout Date, accelerating election/closing clocks to 30 and 60 days whenever the Offeror sets a sub-$100M Value Amount, and voiding the Buy/Sell Notice for free when the Offeror withholds the 5% deposit turns a deadlock resolver into a risk-free liquidity ambush.",
+    "strongest_counterargument": "Data-center land and utility interconnection windows are perishable; if 50/50 co-venturers deadlock on a Major Decision, an immediate all-cash buy-sell prevents project paralysis without protracted judicial dissolution under 6 Del. C. § 18-802.",
+    "response": "Preventing deadlock paralysis requires requiring the Offeror to post its 5% cash deposit into escrow simultaneously with serving the Buy/Sell Notice (and flipping a defaulting Offeror's price to the Recipient at a discount), while channeling pre-Lockout technical deadlocks to expedited expert determination.",
+    "outcome": "untested",
+    "source_refs": [
+      "oklahoma-ai-jv-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware AI data-center real-estate joint-venture LLC Agreement filed on SEC Form 10-Q (June-August 2026).",
+    "reviewed_sources": [
+      {
+        "id": "oklahoma-ai-jv-2026",
+        "kind": "agreement",
+        "title": "Comstock Holding Companies, Inc. Q2 2026 Form 10-Q Exhibit 10.1 (Limited Liability Company Agreement of Oklahoma AI Ventures LLC, dated June 4, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001299969, Acc. No. 0001628280-26-056511, EX-10.1",
+        "pin_cite": "§§ 10.11(a)-(c) (Pre-Lockout Deadlock Buy/Sell, 30-Day Election, 5-Day 5% Deposit Asymmetry & 60-Day Cash Close) & 10.12",
+        "url": "https://www.sec.gov/Archives/edgar/data/1299969/000162828026056511/exhibit101-comstock_jeri.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Aug. 13, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Certain confidential land-tract schedules and dollar thresholds unrelated to Section 10.11 were redacted under Item 601(b)(10)(iv) in the public EDGAR filing."
+    ],
+    "documents_not_reviewed": [
+      "Redacted Contribution Agreement schedules and unexecuted third-party project loan agreements referenced in Section 10.12."
+    ],
+    "non_claims": [
+      "If the Value Amount exceeds $100,000,000, Section 10.11(a)-(b) extends the election window from 30 to 45 days and the closing clock from 60 to 180 days, though a pre-entitlement lowball Value Amount set below $100,000,000 deliberately keeps the Recipient trapped inside the shorter 30-day / 60-day clock."
+    ]
+  },
+  "detection_prompt": "In JV Buy/Sell clauses, inspect (1) whether a Major Decision deadlock carves out the pre-stabilization Lockout Date, (2) whether setting a low Value Amount below a tier threshold (e.g., $100M) compresses the Recipient's election and financing clock to 30/60 days, and (3) whether the Offeror posts the 5% deposit upfront with the Buy/Sell Notice or can walk away with a 'void' notice if its lowball bluff is called.",
+  "related_advisories": [
+    "LVE-2026-0193",
+    "LVE-2026-0134",
+    "LVE-2026-0027"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

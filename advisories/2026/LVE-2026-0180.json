@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0180",
+  "revision": 1,
+  "pin": "LVE-2026-0180@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0180",
+  "json_url": "https://lve.litil.ai/LVE-2026-0180.json",
+  "legacy_aliases": [],
+  "title": "The No-Survival M&A RWI Sole-Recourse Walk, Pre-Closing Interim-Breach Exclusion & Retention Dead Zone",
+  "historical_tag": "(SM Energy / INNOVATE / CNH Industrial RWI Acquisitions, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1055@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "INNOVATE Corp. Transaction Agreement & Attached Representations and Warranties Insurance Policy §§ II(B), II(T)-(V) & III(C) (Form 8-K EX-1.1, filed Aug. 10, 2026) paired with SM Energy Company Purchase and Sale Agreement § 11.12 (Form 8-K EX-10.1, filed Dec. 7, 2026) and CNH Industrial N.V. Stock Purchase Agreement §§ 1.1, 6.9 & 12.1 (Form 8-K EX-2.1, filed Nov. 9, 2026)",
+  "proposition": "In private-target M&A deals structured as 'no-survival / RWI sole-recourse' walks, Seller's representations terminate immediately upon Closing with zero post-closing seller indemnification ('absent Fraud, the R&W Insurance Policy shall be the sole recourse of Purchaser'), while MAE-qualified closing conditions compel Buyer to close over any sub-MAE representation breach arising between signing and closing; yet standard buy-side R&W Insurance Policies (as filed verbatim in INNOVATE Corp.'s August 10, 2026 Form 8-K) flatly exclude every 'Interim Breach' of which any Buyer deal-team member obtains 'Actual Knowledge' prior to Closing without requiring the insurer to prove prejudice, stranding Buyer with $0 seller recourse and $0 RWI recovery on pre-closing discovered defects plus 100% of the RWI Retention.",
+  "mechanics": [
+    "Under public-style private acquisition agreements such as SM Energy Company's December 7, 2026 Purchase and Sale Agreement (EX-10.1) and CNH Industrial N.V.'s November 9, 2026 Stock Purchase Agreement (EX-2.1 § 12.1), Seller's business representations 'shall not survive and shall terminate immediately upon the Closing,' leaving 'the R&W Insurance Policy' as 'the sole recourse of Purchaser and its Affiliates' absent intentional Fraud.",
+    "Because the Buyer's bring-down closing condition is universally qualified by 'Material Adverse Effect' (typically requiring a >20%-to-40% long-term earnings collapse), Buyer cannot refuse to close when Seller discloses, or Buyer's integration team discovers during the signing-to-closing Interim Period, a $5 million to $30 million sub-MAE customer loss, tax defect, or contract breach.",
+    "Under the actual Representations and Warranties Insurance Policy filed verbatim on INNOVATE Corp.'s August 10, 2026 Form 8-K (EX-1.1, Policy §§ II(T) & III(C)), Section III(C)(ii) excludes any Loss 'for, based upon or arising out of ... (ii) an Interim Breach' (defined in § II(T) as any Breach whose underlying facts first occurred during the Interim Period and of which any Schedule A deal-team member first obtained Actual Knowledge during the Interim Period, with zero insurer-prejudice requirement unlike § III(C)(i) pre-signing knowledge), while defense and prosecution costs also erode the Policy Retention and Limit of Liability unless Buyer negotiates a bespoke Seller Interim-Breach indemnity carve-back like CNH Industrial's EX-2.1 § 1.1."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "rwi-no-survival-interim-breach-squeeze",
+        "mode": "contract",
+        "class_pin": "LVC-1055@1",
+        "scenario_title": "Pre-closing discovered sub-MAE breach stranded between SPA non-survival and RWI Interim-Breach exclusion",
+        "premise": "In a $400M no-survival private acquisition backed by a $40M RWI policy, a major customer terminates a $15M contract three weeks after signing (breaching the Material Contracts rep without causing a company-wide MAE) and notifies Buyer's integration lead prior to Closing.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "sm-bkv-psa-2026",
+          "innovate-rwi-2026",
+          "cnh-spa-2026"
+        ],
+        "record_outcome": "Operative mechanics documented across SM Energy EX-10.1 (Dec. 7, 2026 non-survival), INNOVATE EX-1.1 (Aug. 10, 2026 RWI § III(C)(ii) Interim Breach exclusion), and CNH Industrial EX-2.1 (Nov. 9, 2026 bespoke Interim Breach definition).",
+        "steps": [
+          {
+            "id": "sub-mae-forced-closing",
+            "actor": "Seller",
+            "clause_gate": "SPA MAE-Qualified Bring-Down & Non-Survival Clause",
+            "move": "Discloses the post-signing $15M contract breach on the Closing Certificate; compels Buyer to close because a $15M hit on a $400M target falls short of a Material Adverse Effect.",
+            "effect": "Closing occurs and Seller's representations terminate immediately with $0 post-closing Seller liability.",
+            "source_refs": [
+              "sm-bkv-psa-2026",
+              "cnh-spa-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses cyber-war exclusions, excess D&O exhaustion, and claims-made notice routing without closing the M&A RWI Interim-Breach dead zone."
+              },
+              "how_stopped": "L2 either deletes the RWI Interim-Breach exclusion via paid endorsement or preserves Seller post-closing indemnification up to an escrowed cap specifically for pre-closing known Interim Breaches excluded by the RWI Policy."
+            }
+          },
+          {
+            "id": "rwi-interim-breach-denial",
+            "actor": "R&W Insurance Carrier",
+            "clause_gate": "RWI Policy §§ II(T) & III(C)(ii) ('Interim Breach')",
+            "move": "Denies Buyer's post-closing $15M RWI claim because the underlying facts occurred during the Interim Period and a Schedule A deal-team member obtained Actual Knowledge prior to Closing.",
+            "effect": "Exclusion § III(C)(ii) bars 100% of the RWI claim without requiring the carrier to prove prejudice.",
+            "source_refs": [
+              "innovate-rwi-2026"
+            ]
+          },
+          {
+            "id": "buyer-dead-zone-loss",
+            "actor": "Acquiring Buyer",
+            "clause_gate": "SPA Sole-Recourse Bar & RWI Retention",
+            "move": "Absorbs the entire $15M post-signing valuation loss directly on its post-closing balance sheet.",
+            "effect": "Buyer recovers $0 from Seller and $0 from the $40M RWI Policy.",
+            "source_refs": [
+              "sm-bkv-psa-2026",
+              "innovate-rwi-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Buyer recovery on $15M sub-MAE signing-to-closing representation breach discovered pre-closing",
+          "before_label": "Traditional Indemnity SPA",
+          "after_label": "No-Survival SPA + Standard RWI",
+          "closed_label": "Under L2 Interim-Breach Rider",
+          "rows": [
+            {
+              "label": "Buyer recovery on known $15M Interim Breach",
+              "before_text": "Covered via Seller post-closing indemnity escrow",
+              "after_text": "$0 (SPA non-survival + RWI § III(C)(ii) bar)",
+              "closed_text": "Recovered via Seller Interim-Breach carve-back / RWI buy-back",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 0,
+              "closed_weight": 85
+            },
+            {
+              "label": "Combined Seller + RWI Carrier walk-away shield",
+              "before_text": "Seller bears post-signing pre-closing risk",
+              "after_text": "100% immunity across both Seller and RWI Carrier",
+              "closed_text": "Allocated explicitly to Seller escrow or RWI endorsement",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 100,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Synthesizes SM Energy EX-10.1 (Dec. 7, 2026), INNOVATE Corp. EX-1.1 R&W Policy (Aug. 10, 2026), and CNH Industrial EX-2.1 (Nov. 9, 2026).",
+          "source_refs": [
+            "innovate-rwi-2026",
+            "sm-bkv-psa-2026",
+            "cnh-spa-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-08-10"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-08-10"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2026 SEC EDGAR acquisition and RWI policy contract stacks"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-08-10"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2026 contract and RWI policy filings as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source EDGAR contract discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains standard baseline in unendorsed RWI-backed no-survival acquisitions"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-10"
+          },
+          "description": "INNOVATE Corp. filed its Transaction Agreement annexing a full verbatim Representations and Warranties Insurance Policy containing the Section II(T) / III(C)(ii) Interim Breach exclusion.",
+          "source_refs": [
+            "innovate-rwi-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-09"
+          },
+          "description": "CNH Industrial N.V. filed Stock Purchase Agreement EX-2.1 illustrating immediate closing non-survival (§ 12.1) paired with an explicit 'Interim Breach' definition addressing RWI knowledge exclusions.",
+          "source_refs": [
+            "cnh-spa-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-07"
+          },
+          "description": "SM Energy Company filed Purchase and Sale Agreement EX-10.1 terminating representations at Closing with the R&W Insurance Policy as Purchaser's sole recourse absent Fraud.",
+          "source_refs": [
+            "sm-bkv-psa-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Acquiring company (Buyer) relying on a buy-side R&W Insurance Policy in a no-survival private acquisition",
+      "moving_party": "Exiting Seller (walking away liability-free at Closing) and RWI Underwriter (enforcing the Section III(C)(ii) Interim Breach exclusion and Retention)",
+      "protection_summary": "Buy-side R&W Insurance Policy substituting for post-closing Seller indemnification on representation breaches.",
+      "protection_basis": "R&W Insurance Policy Insuring Agreement § I paired with Purchase Agreement bring-down representations.",
+      "holder_exposure": "If a material sub-MAE representation breach occurs after signing and Seller updates disclosures or Buyer discovers it during pre-closing integration, Buyer is forced to close under the MAE bring-down standard, cannot sue Seller due to immediate non-survival, and is excluded from RWI recovery under Section III(C)(ii) as a known Interim Breach.",
+      "mover_optionality": "Seller can dump pre-closing discovered interim defects onto the closing certificate knowing non-survival extinguishes post-closing Seller liability at Closing, while the RWI carrier denies coverage automatically because Buyer's deal team learned of the breach prior to executing the Closing Letter.",
+      "who": {
+        "value": "coalition",
+        "detail": "Interaction between Seller's non-survival walk-away in the SPA and the RWI Insurer's Section III(C)(ii) Interim Breach exclusion.",
+        "source_refs": [
+          "sm-bkv-psa-2026",
+          "innovate-rwi-2026",
+          "cnh-spa-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Operates across the 'Interim Period' between signing the acquisition agreement and executing the Closing Letter.",
+        "source_refs": [
+          "innovate-rwi-2026",
+          "cnh-spa-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "SPA MAE bring-down compels Closing over sub-MAE interim breaches while SPA non-survival bars Seller claims and RWI § III(C)(ii) excludes known Interim Breaches.",
+        "source_refs": [
+          "sm-bkv-psa-2026",
+          "innovate-rwi-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Ironically triggered by Seller's own pre-closing notice of an interim breach or Buyer's pre-closing integration diligence.",
+        "source_refs": [
+          "innovate-rwi-2026",
+          "cnh-spa-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once Closing occurs, Seller representations expire immediately and RWI Interim Breach exclusion permanently bars insurance recovery.",
+        "source_refs": [
+          "sm-bkv-psa-2026",
+          "innovate-rwi-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "100% uninsured buyer absorption of sub-MAE signing-to-closing representation breaches plus full RWI retention erosion.",
+        "source_refs": [
+          "innovate-rwi-2026",
+          "sm-bkv-psa-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "In a no-survival RWI deal, any sub-MAE representation breach that happens after signing and comes to the buyer's attention before closing falls into a complete dead zone: the buyer must close because it is not an MAE, cannot sue the seller because reps die at closing, and cannot collect from the RWI carrier because known Interim Breaches are flatly excluded."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sm-bkv-psa-2026",
+      "locator": "SM Energy / BKV Purchase and Sale Agreement (EX-10.1), Survival & Sole Recourse",
+      "text": "shall expire with the consummation of the sale of the Assets and shall not survive the Closing and neither Seller nor Purchaser shall have any liability whatsoever with respect to any such covenant thereafter. ... Subject to any remedies that may be available to Purchaser under this Agreement, absent Fraud, the R&W Insurance Policy shall be the sole recourse of Purchaser and its Affiliates for any claims against any other Person for a breach of a representation",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "shall not survive the Closing and neither Seller nor Purchaser shall have any liability whatsoever",
+        "absent Fraud, the R&W Insurance Policy shall be the sole recourse of Purchaser"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "December 2026 EX-10.1 extinguishing Seller liability at Closing and confining Buyer solely to the R&W Insurance Policy."
+    },
+    {
+      "source_ref": "innovate-rwi-2026",
+      "locator": "INNOVATE Corp. Annexed R&W Insurance Policy (EX-1.1), §§ II(T) & III(C)(ii)",
+      "text": "(T) \"Interim Breach\" means any Breach (1) in which all of the underlying material facts, conditions, circumstances and events each first occurred during the Interim Period and (2) of which any of the persons listed on Schedule A annexed hereto first obtained Actual Knowledge of such Breach during the Interim Period. ... (C) for, based upon or arising out of (i) any Breach or Tax Indemnity Claim of which any of the persons listed on Schedule A had Actual Knowledge of on or prior to the Inception Date ... or (ii) an Interim Breach;",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "first occurred during the Interim Period",
+        "first obtained Actual Knowledge of such Breach during the Interim Period",
+        "or (ii) an Interim Breach;"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "August 2026 filed R&W Insurance Policy flatly excluding any signing-to-closing Interim Breach discovered by Buyer's deal team prior to Closing."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining immediate closing non-survival and MAE-gated closing conditions with a standard RWI Interim Breach exclusion creates a pre-closing disclosure perverse incentive: Seller can disclose a newly arisen sub-MAE defect the day before Closing to immunize itself at Closing while simultaneously disqualifying Buyer's RWI claim.",
+    "strongest_counterargument": "RWI underwriters price unknown pre-signing diligence risk rather than known post-signing operational deterioration, which buyers and sellers can allocate explicitly between signing and closing.",
+    "response": "Because RWI policies refuse to cover pre-closing known Interim Breaches without an affirmative interim-breach endorsement, a no-survival SPA that omits a targeted Seller indemnity carve-back (such as CNH Industrial's EX-2.1 'Interim Breach' definition) silently strands Buyer with zero contractual or insurance remedy.",
+    "outcome": "untested",
+    "source_refs": [
+      "innovate-rwi-2026",
+      "sm-bkv-psa-2026",
+      "cnh-spa-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware M&A acquisition agreements and buy-side R&W Insurance Policy forms filed on SEC EDGAR (2026).",
+    "reviewed_sources": [
+      {
+        "id": "innovate-rwi-2026",
+        "kind": "agreement",
+        "title": "INNOVATE Corp. Form 8-K Exhibit 1.1 (Transaction Agreement & Annexed Representations and Warranties Insurance Policy)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001006837, Acc. No. 0001006837-26-000076, EX-1.1",
+        "pin_cite": "R&W Insurance Policy §§ II(B) (Actual Knowledge), II(T)-(V) (Interim Breach & Limit) & III(C)(ii) (Interim Breach Exclusion)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1006837/000100683726000076/a20260810ex11-transactio.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Aug. 10, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sm-bkv-psa-2026",
+        "kind": "agreement",
+        "title": "SM Energy Company Form 8-K Exhibit 10.1 (BKV Purchase and Sale Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000893538, Acc. No. 0000893538-26-000159, EX-10.1",
+        "pin_cite": "Non-Survival of Representations & R&W Insurance Policy Sole-Recourse Clause",
+        "url": "https://www.sec.gov/Archives/edgar/data/893538/000089353826000159/exhibit101-bkvpurchaseands.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Dec. 7, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cnh-spa-2026",
+        "kind": "agreement",
+        "title": "CNH Industrial N.V. Form 8-K Exhibit 2.1 (Stock Purchase Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001567094, Acc. No. 0001193125-26-452698, EX-2.1",
+        "pin_cite": "§§ 1.1 ('Interim Breach'), 6.9 (R&W Insurance Policy) & 12.1 (Immediate Non-Survival at Closing)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1567094/000119312526452698/d127826dex21.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Nov. 9, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the structural gap where an acquisition agreement adopts SM Energy-style zero-survival sole-RWI recourse alongside INNOVATE-style RWI Section III(C)(ii) Interim Breach exclusions without a CNH-style Seller Interim-Breach indemnity carve-back."
+    ],
+    "documents_not_reviewed": [
+      "Confidential RWI underwriting non-reliance closing letters and Schedule A deal-team rosters."
+    ],
+    "non_claims": [
+      "INNOVATE Corp.'s own Transaction Agreement (§ 10.01) preserved limited three-to-six-year survival, and CNH Industrial's SPA explicitly defined 'Interim Breach' to allocate uncovered pre-closing known interim breaches rather than leaving the gap silent."
+    ]
+  },
+  "detection_prompt": "Cross-check three clauses in every RWI-backed acquisition: (1) the SPA Survival/Exclusive-Remedy section (whether Seller reps terminate at Closing with RWI as sole recourse), (2) the SPA Buyer Closing Condition (whether MAE bring-down forces Buyer to close over sub-MAE post-signing breaches), and (3) the RWI Policy Exclusions and Closing No-Claims Declaration (whether 'Interim Breaches' discovered between signing and closing are excluded without a matching Seller indemnity escrow carve-back).",
+  "related_advisories": [
+    "LVE-2026-0177",
+    "LVE-2026-0096",
+    "LVE-2026-0181"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

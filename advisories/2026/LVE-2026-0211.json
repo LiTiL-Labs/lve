@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0211",
+  "revision": 1,
+  "pin": "LVE-2026-0211@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0211",
+  "json_url": "https://lve.litil.ai/LVE-2026-0211.json",
+  "legacy_aliases": [],
+  "title": "The Syndax / Royalty Pharma $350M Synthetic-Royalty Recharacterization Back-Up Lien, $822.5M (2.35x) Default Acceleration & Out-License Veto",
+  "historical_tag": "(Syndax Pharmaceuticals / Royalty Pharma, 2024 to 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1060@1",
+    "LVC-1024@1",
+    "LVC-1036@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Syndax Pharmaceuticals, Inc. / Royalty Pharma Development Funding, LLC Purchase and Sale Agreement §§ 2.1(a)-(b), 2.2, 6.8(a), 6.11 & 9.1-9.2 (FY2024 Form 10-K EX-10.43 & Item 1, Mar. 3, 2025)",
+  "proposition": "In its November 4, 2024 $350 million Niktimvo synthetic-royalty financing (13.8% of U.S. Net Sales subject to cumulative-sales rate adjustments up to an $822.5 million / 2.35x Royalty Cap), Syndax Pharmaceuticals purported to execute a bankruptcy-remote 'true, complete, absolute and irrevocable sale' waiving all Seller recharacterization defenses in bankruptcy (§ 2.1(b)), yet simultaneously granted Royalty Pharma a UCC 'Back-Up Security Interest' over Product Collateral securing the entire uncollected $822.5 million Royalty Cap, surrendered an absolute prior-written-consent veto over U.S. research, manufacturing, and out-licensing agreements (§ 6.8(a)), and agreed under Section 9.1 that an Event of Default (including bankruptcy or UCB in-license termination) immediately accelerates the full $822.5 million (2.35x) Royalty Cap.",
+  "mechanics": [
+    "Under Sections 2.1(a)-(b) and 2.2 of the November 4, 2024 Purchase and Sale Agreement (filed March 3, 2025 as FY2024 Form 10-K Exhibit 10.43), Syndax sold Royalty Pharma a 13.8% synthetic Revenue Participation Right on U.S. Net Sales of axatilimab (Niktimvo) for $350,000,000 upfront, subject to sales-threshold rate adjustments and capped at $822,500,000 (2.35x Purchase Price, disclosed in FY2024 Form 10-K Item 1, p. 10), while waiving 'to the maximum extent permitted by applicable law' any right in bankruptcy to contest true-sale treatment.",
+    "Recognizing that synthetic royalties created out of the seller's own future operating revenues (paired with sales-milestone rate step-ups, negative pledges under § 6.11, and default put-acceleration under § 9.1) face judicial recharacterization as disguised secured loans in Chapter 11, Section 2.1(b) immediately grants Royalty Pharma a 'Back-Up Security Interest' over Product Collateral and the Revenue Participation Right explicitly 'as security for the payment of amounts to the Buyer equal to the Royalty Cap less all Royalty Payments received by the Buyer.'",
+    "If an Event of Default occurs (including a Seller insolvency filing or UCB master-license termination event), Section 9.1 empowers Royalty Pharma upon written notice to accelerate and demand immediate cash payment of the full $822.5 million Royalty Cap (less prior royalties paid), converting a $350 million advance into an $822.5 million ($472.5 million instant make-whole multiple) secured claim while Section 6.8(a) blocks Syndax from entering U.S. out-licenses or research/manufacturing agreements without Buyer's prior written consent."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "syndax-synthetic-royalty-235x-acceleration",
+        "mode": "contract",
+        "class_pin": "LVC-1060@1",
+        "scenario_title": "Early insolvency or upstream license default accelerates $350M synthetic royalty into $822.5M (2.35x) secured claim",
+        "premise": "Biotech closes $350M U.S. synthetic-royalty financing (13.8% rate, $822.5M / 2.35x Royalty Cap) and suffers an Event of Default after remitting $50M in early commercial royalties.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "sndx-rp-2025",
+          "sndx-10k-2025"
+        ],
+        "record_outcome": "Closed Nov. 4, 2024 ($350M funded; $822.5M Royalty Cap disclosed in FY2024 Form 10-K Mar. 3, 2025); unlitigated active contract baseline.",
+        "steps": [
+          {
+            "id": "close-true-sale-with-full-cap-backup-lien",
+            "actor": "Syndax & Royalty Pharma",
+            "clause_gate": "PSA §§ 2.1(b), 2.2, 6.8(a) & 6.11",
+            "move": "Executes $350M Revenue Participation sale waiving Seller bankruptcy recharacterization challenges while granting a UCC Back-Up Security Interest over Product Collateral for the full $822.5M Royalty Cap and locking U.S. out-licenses.",
+            "effect": "Encumbers Product Collateral up to $822.5M (2.35x) and restricts alternative U.S. strategic partnering without Buyer consent.",
+            "source_refs": [
+              "sndx-rp-2025",
+              "sndx-10k-2025"
+            ]
+          },
+          {
+            "id": "trigger-event-of-default-repurchase",
+            "actor": "Royalty Pharma (Buyer)",
+            "clause_gate": "PSA § 9.1 Remedies upon Event of Default",
+            "move": "Upon an Event of Default (after $50M of cumulative royalties paid), delivers written notice accelerating repurchase of the Revenue Participation Right at the $822.5M Royalty Cap minus $50M paid.",
+            "effect": "Asserts an immediate $772.5M due-and-payable secured claim ($472.5M above the remaining $300M unrecouped cash advance).",
+            "source_refs": [
+              "sndx-rp-2025",
+              "sndx-10k-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 reforms Net Sales combination floors and sublicense-income definitions without capping synthetic-royalty Event-of-Default acceleration multiples."
+              },
+              "how_stopped": "L2 caps early Event-of-Default repurchase liability and Back-Up Security Interest recovery at unreturned Purchase Price plus a stated elapsed-time IRR yield rather than the lifetime 2.35x Royalty Cap."
+            }
+          },
+          {
+            "id": "sweep-product-collateral-ahead-of-estate",
+            "actor": "Royalty Pharma (Buyer)",
+            "clause_gate": "PSA § 2.1(b) & Acceptable Intercreditor Waterfall",
+            "move": "Enforces Back-Up Security Interest (or true-sale exclusion) against Product Collateral disposition proceeds up to the $772.5M unpaid Royalty Cap balance.",
+            "effect": "Wipes out junior/unsecured estate recoveries unless a bankruptcy court recharacterizes the deal and disallows unmatured multiple claims under 11 U.S.C. § 502(b)(2).",
+            "source_refs": [
+              "sndx-rp-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Secured default claim asserted after $50M repaid on $350M advance",
+          "before_label": "Unamortized Cash Basis",
+          "after_label": "Under PSA §§ 2.1(b) & 9.1",
+          "closed_label": "With LVC-1060@1 L2 Rider",
+          "rows": [
+            {
+              "label": "Remaining Seller / estate equity in Product Collateral",
+              "before_text": "Only $300.0M unreturned principal ahead of estate",
+              "after_text": "$772.5M accelerated secured claim (+$472.5M multiple)",
+              "closed_text": "Capped at $300.0M unreturned principal + accrued IRR",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 15,
+              "closed_weight": 80
+            },
+            {
+              "label": "Financier default claim & U.S. out-license control",
+              "before_text": "Commercial sales-volume risk; no acceleration",
+              "after_text": "Full $822.5M (2.35x) cap claim + § 6.8(a) veto",
+              "closed_text": "Elapsed-IRR default cap + objective licensee safe harbor",
+              "polarity": "mover-gain",
+              "before_weight": 35,
+              "after_weight": 95,
+              "closed_weight": 50
+            }
+          ],
+          "footnote": "Verified from Syndax FY2024 Form 10-K Item 1 (p. 10) and Exhibit 10.43 §§ 2.1(b), 6.8(a), and 9.1 (filed Mar. 3, 2025).",
+          "source_refs": [
+            "sndx-rp-2025",
+            "sndx-10k-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-11-04"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-11-04"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-11-04"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-03-03"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated active synthetic-royalty financing record"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in biopharma synthetic-royalty purchase agreements"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-11-04"
+          },
+          "description": "Syndax and Royalty Pharma executed and closed the $350M Niktimvo Purchase and Sale Agreement carrying a 13.8% U.S. Net Sales rate and $822.5M (2.35x) Royalty Cap.",
+          "source_refs": [
+            "sndx-rp-2025",
+            "sndx-10k-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-03"
+          },
+          "description": "Syndax filed the full Purchase and Sale Agreement as Exhibit 10.43 to its FY2024 Form 10-K alongside Item 1 disclosure of the $822.5M Royalty Cap and default repurchase acceleration.",
+          "source_refs": [
+            "sndx-rp-2025",
+            "sndx-10k-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Commercial-stage biotech seller (Syndax) and its unsecured creditors or strategic acquirers facing a $822.5M (2.35x) secured default claim and U.S. out-license consent veto on a $350M advance",
+      "moving_party": "Synthetic-royalty financier (Royalty Pharma Development Funding, LLC) holding dual true-sale title claims plus a Back-Up Security Interest sized to the full 2.35x Royalty Cap",
+      "protection_summary": "Non-recourse revenue-sharing financing advertised as debt-free equity-preserving capital capped at 2.35x only if Niktimvo achieves multi-year commercial scale.",
+      "protection_basis": "Purchase and Sale Agreement §§ 2.1(a)-(b), 2.3, 6.8(a) & 9.1 (Nov. 4, 2024; Form 10-K EX-10.43, Mar. 3, 2025).",
+      "holder_exposure": "Upon an early bankruptcy or upstream UCB-license default event, Section 9.1 accelerates the entire $822.5M (2.35x) Royalty Cap immediately (creating $472.5M of unamortized multiple claim overhang secured by Product Collateral under § 2.1(b), subject to 11 U.S.C. § 502(b)(2) unmatured-interest challenges), while Section 6.8(a) gives Buyer veto leverage over U.S. partnering.",
+      "mover_optionality": "Financier claims bankruptcy-estate exclusion as a 'true sale' when Niktimvo succeeds, yet falls back on a Product-Collateral lien for the full $822.5M Royalty Cap and exercises out-license/debt-incurrence vetoes if the seller stumbles.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Buyer unilaterally elects Section 9.1 full-Royalty-Cap acceleration upon an Event of Default and holds unilateral prior-written-consent veto rights under Section 6.8(a).",
+        "source_refs": [
+          "sndx-rp-2025",
+          "sndx-10k-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Section 6.8(a) out-license/R&D/manufacturing veto applies continuously; Section 9.1 2.35x acceleration triggers upon any Event of Default (including bankruptcy or UCB license termination).",
+        "source_refs": [
+          "sndx-rp-2025",
+          "sndx-10k-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 2.1(b) pledges the Back-Up Security Interest for 'the Royalty Cap less all Royalty Payments received,' and Section 9.1 accelerates that exact balance upon default.",
+        "source_refs": [
+          "sndx-rp-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in FY2024 Form 10-K Item 1 (p. 10) and Exhibit 10.43; Section 9.1 acceleration requires written notice to Seller.",
+        "source_refs": [
+          "sndx-rp-2025",
+          "sndx-10k-2025"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Debtor or unsecured creditors' committee must litigate true-sale recharacterization and 11 U.S.C. § 502(b)(2) disallowance of the $472.5M unmatured multiple in bankruptcy court.",
+        "source_refs": [
+          "sndx-rp-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Encumbers core drug IP/collateral with up to an $822.5M (2.35x) accelerated secured claim on $350M funded cash and locks U.S. out-licensing.",
+        "source_refs": [
+          "sndx-rp-2025",
+          "sndx-10k-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Although marketed as a non-recourse 'true sale' of future Niktimvo royalties, Syndax's $350 million Royalty Pharma agreement backs Buyer with a Product-Collateral security interest and a Section 9.1 Event-of-Default trigger that immediately accelerates the entire $822.5 million (2.35x) lifetime Royalty Cap upon insolvency or upstream license default while vetoing U.S. out-licenses."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "sndx-rp-2025",
+      "locator": "Syndax / Royalty Pharma Purchase and Sale Agreement § 2.1(b) (Recharacterization Back-Up Security Interest Sizing Lien to Full Royalty Cap, p. 21)",
+      "text": "Not in derogation of the foregoing statement of the intent of the parties hereto in this regard, and for the purposes of providing additional assurance to the Buyer in the event that, despite the intent of the parties hereto, the sale, transfer, assignment and conveyance contemplated hereby is hereafter held not to be a sale, the Seller does hereby grant to the Buyer, as security for the payment of amounts to the Buyer equal to the Royalty Cap less all Royalty Payments received by the Buyer pursuant to this Agreement, a security interest in and to all right, title and interest in, to and under (x) [***], the Product Collateral",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "in the event that, despite the intent of the parties hereto, the sale, transfer, assignment and conveyance contemplated hereby is hereafter held not to be a sale",
+        "as security for the payment of amounts to the Buyer equal to the Royalty Cap less all Royalty Payments received",
+        "a security interest in and to all right, title and interest in, to and under (x) [***], the Product Collateral"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 2.1(b) granting a protective UCC Back-Up Security Interest over Product Collateral sized to the full $822.5M Royalty Cap rather than $350M principal."
+    },
+    {
+      "source_ref": "sndx-rp-2025",
+      "locator": "Syndax / Royalty Pharma Purchase and Sale Agreement § 9.1 (Event of Default Acceleration of Full $822.5M Royalty Cap, p. 51)",
+      "text": "If an Event of Default has occurred and is continuing, the Buyer may, upon written notice to the Seller, accelerate and require the Seller to repurchase all, but not less than all, of the Revenue Participation Right for a payment equal to the Royalty Cap (less the aggregate of all of the Royalty Payments actually received by the Buyer prior to such date, plus any other Obligations payable by the Seller under this Agreement and the other Transaction Documents).",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "If an Event of Default has occurred and is continuing",
+        "accelerate and require the Seller to repurchase all, but not less than all, of the Revenue Participation Right for a payment equal to the Royalty Cap"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 9.1 accelerating the entire unpaid $822.5M (2.35x) Royalty Cap immediately upon an Event of Default."
+    },
+    {
+      "source_ref": "sndx-rp-2025",
+      "locator": "Syndax / Royalty Pharma Purchase and Sale Agreement § 6.8(a) (Prior Written Consent Veto on U.S. Out-Licenses & R&D/Manufacturing Contracts, p. 41)",
+      "text": "The Seller may not, without the Buyer's prior written consent, enter into any out-license (including any Out-License) with a Third Party in the Territory or enter into an agreement to research, develop or manufacture the Product in the Territory, except for any out-license (including any Out-License) (i) with a Distributor entered into in compliance with the Incyte Agreement or (ii) with a Qualified Licensee entered into after the termination of the Incyte Agreement by Incyte or as permitted hereunder",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "may not, without the Buyer's prior written consent, enter into any out-license",
+        "or enter into an agreement to research, develop or manufacture the Product in the Territory"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 6.8(a) granting Royalty Pharma a prior-written-consent veto over U.S. out-licenses and R&D or manufacturing agreements."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining a self-serving 'true sale' bankruptcy waiver with a Product-Collateral Back-Up Security Interest, negative debt/lien covenants, U.S. out-license consent vetoes, and a Section 9.1 default clause that accelerates the entire $822.5M (2.35x) Royalty Cap exhibits the classic hallmarks of debt recourse while claiming a day-two 135% liquidation premium over the $350M advance.",
+    "strongest_counterargument": "Absent an Event of Default, Royalty Pharma bears genuine commercial volume risk on U.S. Niktimvo sales with zero fixed principal amortization schedule, distinguishing synthetic royalties from conventional term loans.",
+    "response": "Adding full-cap Event-of-Default acceleration (§ 9.1) shifts downside default/insolvency recovery from commercial sales participation to an $822.5M secured claim against Product Collateral, priming junior creditors for $472.5M above funded cash unless capped by an IRR schedule or disallowed under Bankruptcy Code § 502(b)(2).",
+    "outcome": "untested",
+    "source_refs": [
+      "sndx-rp-2025",
+      "sndx-10k-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "New York synthetic-royalty Purchase and Sale Agreement executed Nov. 4, 2024 and filed Mar. 3, 2025 on SEC Form 10-K.",
+    "reviewed_sources": [
+      {
+        "id": "sndx-rp-2025",
+        "kind": "agreement",
+        "title": "Syndax Pharmaceuticals, Inc. FY2024 Form 10-K Exhibit 10.43 (Purchase and Sale Agreement with Royalty Pharma Development Funding, LLC)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001395937, Acc. No. 0000950170-25-030394, EX-10.43",
+        "pin_cite": "§§ 2.1(a)-(b) (True Sale & Back-Up Security Interest, p. 21), 2.2 ($350M Price, p. 22), 6.8(a) (Out-Licenses, p. 41) & 9.1-9.2 (p. 51)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1395937/000095017025030394/sndx-ex10_43.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Executed Nov. 4, 2024 (filed Mar. 3, 2025)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sndx-10k-2025",
+        "kind": "filing",
+        "title": "Syndax Pharmaceuticals, Inc. FY2024 Form 10-K (Item 1: Royalty Financing with Royalty Pharma $350M Upfront, 13.8% Rate & $822.5M Royalty Cap)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001395937, Acc. No. 0000950170-25-030394, Form 10-K",
+        "pin_cite": "Item 1 (p. 10)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1395937/000095017025030394/sndx-20241231.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Mar. 3, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the express contractual text of Sections 2.1(b), 6.8(a), and 9.1 alongside the unredacted $350M / 13.8% / $822.5M figures in Form 10-K Item 1."
+    ],
+    "documents_not_reviewed": [
+      "Redacted Change-of-Control Call Price schedule and redacted sales-milestone royalty adjustment sub-tiers in Exhibit 10.43."
+    ],
+    "non_claims": [
+      "In an actual Chapter 11 proceeding, a bankruptcy court recharacterizing the transaction as a secured loan could disallow unaccrued portions of the $822.5M Royalty Cap as unmatured interest under 11 U.S.C. § 502(b)(2)."
+    ]
+  },
+  "detection_prompt": "In synthetic-royalty or revenue-interest purchase agreements, inspect (1) whether the Back-Up Security Interest and Event-of-Default repurchase trigger secure the full lifetime Hard/Royalty Cap (1.85x to 2.50x) rather than unamortized Purchase Price plus accrued IRR, (2) whether bankruptcy or upstream in-license defaults trigger automatic full-cap acceleration, and (3) whether Buyer holds an unconditioned consent veto over out-licenses or CDMO agreements.",
+  "related_advisories": [
+    "LVE-2026-0042",
+    "LVE-2026-0078",
+    "LVE-2026-0209",
+    "LVE-2026-0217"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

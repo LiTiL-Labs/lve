@@ -1,0 +1,370 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0205",
+  "revision": 1,
+  "pin": "LVE-2026-0205@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0205",
+  "json_url": "https://lve.litil.ai/LVE-2026-0205.json",
+  "legacy_aliases": [],
+  "title": "The Argentina 2035 GDP-Linked Warrant 1993-Base-Year INDEC Rebasing Discontinuity & NY vs. English Indenture No-Action Split",
+  "historical_tag": "(Republic of Argentina 2035 GDP-Linked Securities & Form 18-K, 2005 to 2026)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1059@1",
+    "LVC-1034@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Securities & Derivatives",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York (USD Series) & England and Wales (EUR Series)",
+  "affected_instrument": "Republic of Argentina 2035 GDP-Linked Securities Global Security Terms § 1(e) ('Actual Real GDP', 'Base Case GDP' Adjustment Provision; SEC Post-Effective Amendment No. 3 EX-99.C.5, Sept. 24, 2010) & FY2025 Form 18-K EX-99.D pp. D-174 to D-175 (filed Oct. 27, 2026; tracking Palladian Partners LP v. Republic of Argentina [2023] EWHC 711 (Comm), aff'd [2024] EWCA Civ 641, and 2d Cir. July 16, 2025 affirmance in coordinated SDNY USD warrant suits)",
+  "proposition": "Argentina's 2005 and 2010 2035 GDP-Linked Securities required adjusting Base Case GDP upon any change from 1993 base prices by multiplying Base Case GDP by the ratio of Actual Real GDP for that Reference Year in new base prices over Actual Real GDP 'for such Reference Year measured in constant 1993 prices'; when Argentina's statistical agency (INDEC) switched from 1993 to 2004 base prices in March 2014 and simultaneously stopped publishing 2013 GDP in 1993 prices while reporting 2013 growth at 2.99% (below the 3.22% trigger), Argentina paid zero across all series, producing a stark transatlantic enforcement split: English courts entered a final €1.33 billion judgment (€1.5 billion with interest by 2025) on the Euro warrants in Palladian Partners [2023] EWHC 711 (Comm), whereas the Second Circuit on July 16, 2025 affirmed summary-judgment dismissal of six coordinated individual U.S. holder suits under the NY Trust Indenture's No-Action Clause.",
+  "mechanics": [
+    "Issued alongside par and discount bonds in Argentina's $62.3 billion 2005 Debt Exchange and $12.4 billion 2010 Debt Exchange, the 2035 GDP-Linked Securities pay 5% of Excess GDP whenever Actual Real GDP exceeds Base Case GDP AND Actual Real GDP Growth exceeds Base Case GDP Growth (3.22% for Reference Year 2013: 372,753.73M vs. 361,124.97M constant 1993 pesos). To protect holders against statistical rebasing, the Base Case GDP Adjustment Provision (POS AM No. 3 EX-99.C.5, p. R-2) mandated multiplying Base Case GDP by a fraction whose numerator is 'Actual Real GDP for such Reference Year measured in constant prices of the Year of Base Prices' and whose denominator is 'Actual Real GDP for such Reference Year measured in constant 1993 prices.'",
+    "After three quarters of 2013 INDEC data in 1993 prices pointed toward ~4.9% real growth and multi-billion-dollar payouts due December 15, 2014, INDEC announced on March 27, 2014 a switch to 2004 base prices, halted publication of 1993-price GDP after 2012 (deleting the literal 2013 denominator from official statistics), and reported 2013 real growth in 2004 prices at 2.99% (later revised to 2.4%), below the unadjusted 3.22% 1993-base growth hurdle, causing Argentina to pay $0 and €0.",
+    "Identical economic formulas then diverged sharply across governing indentures (documented in Argentina's October 27, 2026 Form 18-K EX-99.D, pp. D-174 to D-175): in London, the Commercial Court held in Palladian Partners LP v. Republic of Argentina [2023] EWHC 711 (Comm) (Apr. 5, 2023; aff'd [2024] EWCA Civ 641, June 12, 2024; UKSC permission refused Oct. 14, 2024) that Base Case GDP had to be rebased using the 2012 overlap fraction (raising 2013 growth above the rebased 1.35% hurdle) and awarded €1.33 billion across the entire Euro series (~€1.5 billion by June 2025); in New York, SDNY granted Argentina summary judgment on March 31, 2024 and the Second Circuit affirmed dismissal on July 16, 2025 across six coordinated 2013 USD individual-holder suits under the Trust Indenture's No-Action Clause (which exempted individual holder suits for 'principal' and 'interest' without naming contingent GDP payouts), forcing U.S. holders into renewed 2025-2026 trustee-intermediated actions."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "argentina-gdp-rebasing-noaction-split",
+        "mode": "contract",
+        "class_pin": "LVC-1059@1",
+        "scenario_title": "INDEC 1993-to-2004 base-year switch halting 1993 series and bifurcating NY No-Action dismissal vs. UK €1.33B recovery",
+        "premise": "Argentina's 2013 real growth tracks ~4.9% in 1993 constant prices (above the 3.22% payout hurdle), when INDEC switches to 2004 base prices in March 2014 and ceases publishing 2013 GDP in 1993 prices.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "arg-gdp-sec-2010",
+          "arg-18k-2026",
+          "palladian-ewhc-2023"
+        ],
+        "record_outcome": "English courts awarded €1.33B (~€1.5B with interest by June 2025) on Euro warrants ([2023] EWHC 711 (Comm), aff'd [2024] EWCA Civ 641); Second Circuit affirmed dismissal of six coordinated USD individual-holder suits on July 16, 2025 (Oct. 27, 2026 Form 18-K, pp. D-174 to D-175).",
+        "steps": [
+          {
+            "id": "indec-base-year-discontinuance",
+            "actor": "INDEC & Republic of Argentina",
+            "clause_gate": "GDP-Linked Security § 1(e) ('Base Case GDP')",
+            "move": "Switches Year of Base Prices from 1993 to 2004 in March 2014 while discontinuing 1993-price publication after 2012, reporting 2.99% (revised 2.4%) 2013 growth against the unadjusted 3.22% hurdle.",
+            "effect": "Deletes the literal 2013 constant-1993-peso denominator and declares $0 / €0 payable on December 15, 2014.",
+            "source_refs": [
+              "arg-gdp-sec-2010",
+              "palladian-ewhc-2023"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 mandates automatic chain-linking via the most recent published overlap calendar year (with an IMF WEO constant-price fallback if withheld) AND explicitly includes contingent GDP Payment Amounts in the Trust Indenture's unconditional individual-suit carve-out."
+            }
+          },
+          {
+            "id": "english-overlap-judgment",
+            "actor": "English Commercial Court & Court of Appeal",
+            "clause_gate": "English-Law Euro Trust Indenture ([2023] EWHC 711 (Comm))",
+            "move": "Holds Base Case GDP must be rebased using the 2012 overlap fraction (lowering the 2013 rebased growth hurdle to ~1.35%) and enters series-wide judgment for €1.33 billion plus interest.",
+            "effect": "Euro-series holders obtain final enforceable money judgment (~€1.5B by June 2025, now in D.D.C. recognition).",
+            "source_refs": [
+              "palladian-ewhc-2023",
+              "arg-18k-2026"
+            ]
+          },
+          {
+            "id": "ny-no-action-dismissal",
+            "actor": "SDNY & Second Circuit",
+            "clause_gate": "NY-Law USD Trust Indenture No-Action Clause",
+            "move": "Grants summary judgment on March 31, 2024 and affirms dismissal on July 16, 2025 across six coordinated USD individual-holder suits because contingent GDP payouts are neither 'principal' nor 'interest' exempt from the No-Action bar.",
+            "effect": "Individual U.S. suits for 2013 fail after six years of litigation, forcing renewed 2025-2026 Trustee-led actions.",
+            "source_refs": [
+              "arg-18k-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "2013 Reference Year recovery across USD (NY law) vs. EUR (English law) 2035 GDP-Linked Securities",
+          "before_label": "Expected Rebasing-Neutral Payout",
+          "after_label": "Actual 2014-2026 Split Outcome",
+          "closed_label": "Under L1 Chain-Link & Standing Rider",
+          "rows": [
+            {
+              "label": "Warrant holder 2013 payout enforcement",
+              "before_text": "5% Excess GDP paid across USD & EUR series",
+              "after_text": "EUR: €1.33B+ won; USD individual suits dismissed",
+              "closed_text": "Automatic overlap chain-link + direct NY & UK suit right",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 45,
+              "closed_weight": 90
+            },
+            {
+              "label": "Sovereign statistical & procedural deferral leverage",
+              "before_text": "Bound by rebasing-neutral growth trigger",
+              "after_text": "11+ yr payment deferral & NY No-Action dismissal",
+              "closed_text": "Eliminated by overlap fallback & explicit suit carve-out",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 80,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Republic of Argentina POS AM No. 3 EX-99.C.5 (Sept. 24, 2010); FY2025 Form 18-K EX-99.D pp. D-174 to D-175 (Oct. 27, 2026); Palladian Partners [2023] EWHC 711 (Comm).",
+          "source_refs": [
+            "arg-gdp-sec-2010",
+            "arg-18k-2026",
+            "palladian-ewhc-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2005-06-02"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2010-06-02"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2014-03-27"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2010-09-24"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2019-01-14"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2025-07-16"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "UK €1.5B judgment under D.D.C. enforcement + March 2026 UK 2014-2024 specific-performance claim; new NY Trustee & Jan. 2026 $1.3B SDNY suits pending per Oct. 27, 2026 Form 18-K"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2005-06-02"
+          },
+          "description": "Argentina issued the 2035 GDP-Linked Securities in USD, EUR, JPY, and ARS under its 2005 Debt Exchange (reopened in the 2010 Debt Exchange per Sept. 24, 2010 SEC POS AM No. 3 EX-99.C.5).",
+          "source_refs": [
+            "arg-gdp-sec-2010",
+            "arg-18k-2026"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2014-03-27"
+          },
+          "description": "INDEC switched GDP measurement from 1993 base prices to 2004 base prices without publishing 2013 constant-1993-peso GDP, reporting <3.22% growth and paying $0 / €0 for Reference Year 2013.",
+          "source_refs": [
+            "palladian-ewhc-2023",
+            "arg-18k-2026"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-04-05"
+          },
+          "description": "English High Court in Palladian Partners [2023] EWHC 711 (Comm) ordered €1.33B payment across Euro GDP warrants (affirmed [2024] EWCA Civ 641; UKSC appeal refused Oct. 14, 2024).",
+          "source_refs": [
+            "palladian-ewhc-2023",
+            "arg-18k-2026"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-07-16"
+          },
+          "description": "Second Circuit affirmed SDNY's March 31, 2024 summary-judgment dismissal of six coordinated USD individual-holder suits for Reference Year 2013; follow-on Trustee and Jan. 2026 $1.3B SDNY actions remain pending per Oct. 27, 2026 Form 18-K.",
+          "source_refs": [
+            "arg-18k-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Holders of USD- and Euro-denominated 2035 GDP-Linked Securities relying on Base Case GDP rebasing neutrality and direct payment-enforcement standing",
+      "moving_party": "Sovereign Issuer (Republic of Argentina) and national statistical office (INDEC)",
+      "protection_summary": "Base Case GDP Adjustment Provision neutralizing base-year price changes and Indenture right to sue for unpaid scheduled payouts.",
+      "protection_basis": "Form of Global GDP-Linked Security § 1(e) (POS AM No. 3 EX-99.C.5, p. R-2) & 2005/2010 Trust Indentures.",
+      "holder_exposure": "Because the Adjustment Provision's denominator referenced Actual Real GDP 'for such Reference Year measured in constant 1993 prices,' halting 1993-price publication in the switch year enabled the sovereign to refuse Base Case GDP adjustment; worse, omitting 'GDP-Linked Payment Amounts' from the NY Trust Indenture's principal-and-interest No-Action carve-out wiped out six years of individual USD holder litigation on summary judgment in 2024-2025 even while Euro holders won €1.33B in London.",
+      "mover_optionality": "Sovereign statistical agency controls timing of base-year switches and series discontinuance, while the sovereign invokes literal principal/interest No-Action bars to block individual U.S. holder suits.",
+      "who": {
+        "value": "unilateral",
+        "detail": "INDEC unilaterally switched base years from 1993 to 2004 and ceased publishing constant-1993-peso GDP; Ministry of Economy unilaterally determined $0 / €0 2013 payout.",
+        "source_refs": [
+          "arg-gdp-sec-2010",
+          "palladian-ewhc-2023"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered whenever the sovereign statistical office adopts a new Year of Base Prices prior to the November 1 Calculation Date for a Reference Year.",
+        "source_refs": [
+          "arg-gdp-sec-2010",
+          "palladian-ewhc-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "ambiguity",
+        "detail": "Adjustment Provision required a Reference-Year constant-1993-prices denominator that ceased to exist upon INDEC series discontinuance, while the NY Trust Indenture No-Action carve-out named principal and interest without naming contingent GDP Payment Amounts.",
+        "source_refs": [
+          "arg-gdp-sec-2010",
+          "arg-18k-2026",
+          "palladian-ewhc-2023"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Published via INDEC statistical releases in March 2014 and calculation certificates in November 2014.",
+        "source_refs": [
+          "palladian-ewhc-2023",
+          "arg-18k-2026"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Reversed for €1.33B+ damages in England on Euro warrants ([2023] EWHC 711 (Comm)), yet dismissed as to individual 2013 USD holder actions in SDNY/2d Cir. (July 16, 2025), requiring separate Trustee suits.",
+        "source_refs": [
+          "palladian-ewhc-2023",
+          "arg-18k-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Formula continuity across sovereign statistical rebasing and individual holder standing under NY Trust Indenture No-Action clauses for non-principal contingent payouts.",
+        "source_refs": [
+          "arg-gdp-sec-2010",
+          "arg-18k-2026",
+          "palladian-ewhc-2023"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "When Argentina's statistics agency switched GDP base years from 1993 to 2004 and stopped publishing 2013 GDP in 1993 prices, it deleted the literal denominator of the GDP warrants' adjustment fraction and skipped the 2013 payout, winning Second Circuit dismissal of six U.S. individual-holder suits under the NY Indenture's principal-and-interest No-Action bar even after English courts awarded Euro warrant holders €1.33 billion on the exact same formula."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "arg-gdp-sec-2010",
+      "locator": "Republic of Argentina Form of Global 2035 GDP-Linked Security (EX-99.C.5), § 1(e) ('Base Case GDP', p. R-2)",
+      "text": "provided that, if the Year of Base Prices employed by INDEC for determining Actual Real GDP shall at any time be a calendar year other than the year 1993, then the Base Case GDP for each Reference Year shall be adjusted to reflect any such change in the Year of Base Prices by ... multiplying the Base Case GDP for such Reference Year (as set forth in chart above) by a fraction, the numerator of which shall be the Actual Real GDP for such Reference Year measured in constant prices of the Year of Base Prices, and the denominator of which shall be the Actual Real GDP for such Reference Year measured in constant 1993 prices.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "if the Year of Base Prices employed by INDEC for determining Actual Real GDP shall at any time be a calendar year other than the year 1993",
+        "the denominator of which shall be the Actual Real GDP for such Reference Year measured in constant 1993 prices"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "EX-99.C.5 requiring a same-Reference-Year constant-1993-peso denominator that ceased to exist when INDEC halted the 1993-prices series upon switching to 2004 base prices."
+    },
+    {
+      "source_ref": "arg-18k-2026",
+      "locator": "Republic of Argentina FY2025 Form 18-K Exhibit 99.D, Legal Proceedings: GDP Warrant Litigation (p. D-174)",
+      "text": "On March 31, 2024, the New York District Court in the six coordinated U.S. GDP-linked warrants actions for the year 2013 granted the Republic’s summary judgment motion and closed the case. On April 29, 2024, plaintiffs filed their notice of appeal before the Second Circuit. Briefing was completed on January 31, 2025, and oral argument took place on June 9, 2025. On July 16, 2025, the Second Circuit entered a summary order and judgment affirming the New York District Court’s order of March 31, 2024, resulting in dismissal of the case.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "granted the Republic’s summary judgment motion and closed the case",
+        "On July 16, 2025, the Second Circuit entered a summary order and judgment affirming the New York District Court’s order of March 31, 2024, resulting in dismissal"
+      ],
+      "highlight_role": "documentary",
+      "caption": "Argentina's October 27, 2026 Form 18-K recording the Second Circuit's July 16, 2025 dismissal affirmance on the USD suits in sharp contrast to the €1.3B-€1.5B English Euro-warrant judgment."
+    }
+  ],
+  "interpretation": {
+    "position": "State-contingent sovereign instruments (GDP warrants, oil/commodity value-recovery rights) fail on two fronts when grafted onto standard bond boilerplate: (1) rebasing formulas that assume the debtor's own statistical bureau will keep publishing discontinued base-year series in perpetuity invite single-year splicing cliffs, and (2) standard Trust Indenture No-Action carve-outs covering only 'principal and interest' inadvertently strip individual holders of standing to sue for unpaid contingent payouts.",
+    "strongest_counterargument": "Updating national-accounts base years from 1993 to 2004 was an overdue macroeconomic reform recommended by international statistical standards rather than a pretext, and NY Trust Indenture No-Action clauses purposefully channel complex methodology disputes through a collective Trustee holding >=25% direction.",
+    "response": "Statistical modernization is completely compatible with chain-linking Base Case GDP via the most recent published overlap year (as Justice Picken ordered in [2023] EWHC 711 (Comm)), and once a Payment Date passes with $0 paid on a purely monetary contingent instrument, omitting 'Payment Amounts' from the Indenture's unconditional-payment suit carve-out creates an unintended procedural trap.",
+    "outcome": "mixed",
+    "source_refs": [
+      "arg-gdp-sec-2010",
+      "arg-18k-2026",
+      "palladian-ewhc-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "New York and English sovereign state-contingent debt indentures (2005/2010 Exchanges through Argentina's Oct. 27, 2026 SEC Form 18-K).",
+    "reviewed_sources": [
+      {
+        "id": "arg-gdp-sec-2010",
+        "kind": "agreement",
+        "title": "Republic of Argentina Registration Statement Post-Effective Amendment No. 3 Exhibit 99.C.5 (Form of Global 2035 GDP-Linked Security)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000914021, Acc. No. 0000903423-10-000538, EX-99.C.5",
+        "pin_cite": "Terms and Conditions § 1(e) ('Actual Real GDP', 'Actual Real GDP Growth', 'Base Case GDP' Adjustment Provision, pp. R-1 to R-2)",
+        "url": "https://www.sec.gov/Archives/edgar/data/914021/000090342310000538/roa-posam3exc5_0900.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Sept. 24, 2010",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "arg-18k-2026",
+        "kind": "filing",
+        "title": "Republic of Argentina FY2025 Annual Report on Form 18-K Exhibit 99.D (Public Sector Debt & Legal Proceedings: GDP Warrant Litigation)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000914021, Acc. No. 0001193125-26-433236, EX-99.D",
+        "pin_cite": "pp. D-145 & D-174 to D-175 (July 16, 2025 2d Cir. Affirmance, Sept. 29, 2025 & Jan. 14, 2026 SDNY Filings, and €1.5B UK Judgment Enforcement)",
+        "url": "https://www.sec.gov/Archives/edgar/data/914021/000119312526433236/d101941dex99d.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Oct. 27, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "palladian-ewhc-2023",
+        "kind": "opinion",
+        "title": "Palladian Partners LP & Ors v. The Republic of Argentina & Anor [2023] EWHC 711 (Comm) (aff'd [2024] EWCA Civ 641)",
+        "publisher": "High Court of Justice of England and Wales (Commercial Court) / The National Archives",
+        "citation": "[2023] EWHC 711 (Comm), Case No. CL-2019-000209",
+        "pin_cite": "Picken J. (Construing the Base Case GDP Adjustment Provision via 2012 Overlap Rebasing and Ordering €1.33B Series-Wide Payment)",
+        "url": "https://caselaw.nationalarchives.gov.uk/ewhc/comm/2023/711",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided Apr. 5, 2023 (aff'd June 12, 2024)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Synthesizes the primary warrant text on SEC EDGAR (EX-99.C.5), the English Commercial Court judgment ([2023] EWHC 711 (Comm)), and the procedural posture of U.S. and U.K. actions through October 27, 2026 per Form 18-K EX-99.D."
+    ],
+    "documents_not_reviewed": [
+      "Pending factual and expert witness disclosures in the March 13, 2026 English specific-performance application covering Reference Years 2014-2024 (scheduled through 2027)."
+    ],
+    "non_claims": [
+      "Trustee-prosecuted payment claims on the USD warrants for post-2016 Reference Years survived dismissal in SDNY on September 29, 2025, and a renewed January 14, 2026 $1.3 billion 2013 complaint remains pending on motion to dismiss as of October 27, 2026."
+    ]
+  },
+  "detection_prompt": "In sovereign GDP-linked warrants, value-recovery instruments (VRIs), and contingent-value indentures, check (1) whether base-year or index-methodology adjustment fractions still compute cleanly if the debtor's statistical agency halts old-base-year publication in the switch year (requiring an automatic overlap-year chain-link or IMF WEO fallback), (2) whether the Trust Indenture No-Action carve-out explicitly covers contingent 'Payment Amounts' alongside 'principal and interest,' and (3) whether Eurobond cross-default clauses exclude VRI/warrant non-payment.",
+  "related_advisories": [
+    "LVE-2026-0070",
+    "LVE-2026-0071",
+    "LVE-2026-0108"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

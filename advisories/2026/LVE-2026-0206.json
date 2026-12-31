@@ -1,0 +1,306 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0206",
+  "revision": 1,
+  "pin": "LVE-2026-0206@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0206",
+  "json_url": "https://lve.litil.ai/LVE-2026-0206.json",
+  "legacy_aliases": [],
+  "title": "The Chapter 9 / PROMESA §§ 922(d) & 928(a) Municipal 'Special Revenues' Permissive-Only Stay Freeze",
+  "historical_tag": "(Assured Guaranty Corp. v. Fin. Oversight & Mgmt. Bd. for P.R. / PRHTA, 1st Cir. 2019)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1059@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Credit & Indentures",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Federal (11 U.S.C. §§ 904, 922(d) & 928(a) / PROMESA Title III §§ 301 & 305)",
+  "affected_instrument": "Puerto Rico Highway and Transportation Authority (PRHTA) 1968 & 1998 Highway and Transportation Revenue Bond Resolutions (~$4.5B+ toll and excise-tax revenue bonds insured by Assured Guaranty, National Public Finance Guarantee, Ambac, and FGIC; adjudicated 919 F.3d 121, 1st Cir. Mar. 26, 2019, cert. denied, 140 S. Ct. 855, Jan. 13, 2020)",
+  "proposition": "Upending three decades of U.S. municipal-bond underwriting and multi-notch rating upgrades predicated on the 1988 Municipal Bankruptcy Amendments guaranteeing uninterrupted debt service on pledged 'special revenues' during Chapter 9, the First Circuit held in Assured Guaranty Corp. v. Financial Oversight & Management Board for Puerto Rico (919 F.3d 121) that 11 U.S.C. § 928(a) merely preserves prepetition liens on post-petition special revenues against § 552(a) invalidation without mandating turnover, and § 922(d) merely permits voluntary municipal payments (or creditor application of funds already in creditor possession) without lifting § 362(a)(4)'s stay on lien enforcement or § 904 / PROMESA § 305's bar against judicial interference with debtor-held revenues.",
+  "mechanics": [
+    "Under PRHTA's 1968 and 1998 Bond Resolutions (authorized by Puerto Rico Act No. 74-1965), over $4 billion of special-revenue bonds were secured by statutory gross pledges of highway tolls, gasoline/gas-oil taxes, and motor-vehicle license fees required to flow monthly into segregated Fiscal Agent Reserve Accounts; following the 1988 Municipal Bankruptcy Amendments (Pub. L. No. 100-597), rating agencies rated municipal special-revenue bonds multiple notches above general-obligation debt on the premise that §§ 922(d) and 928(a) compelled continuous post-petition payment.",
+    "When the Oversight Board placed the Commonwealth and PRHTA into PROMESA Title III in May 2017 (which incorporates Chapter 9 §§ 904, 922, and 928 via 48 U.S.C. §§ 2161 & 2165), the Commonwealth and PRHTA stopped remitting pledged highway tolls and excise taxes to the Fiscal Agent and instructed Bank of New York Mellon not to disburse existing Reserve Account balances upon PRHTA's July 1, 2017 default.",
+    "Monoline insurers Assured Guaranty, National, Ambac, and FGIC filed an adversary complaint to compel continuous post-petition application of PRHTA's pledged special revenues; Judge Swain dismissed under Rule 12(b)(6) (582 B.R. 579) and the First Circuit affirmed 3-0 in 919 F.3d 121 (Mar. 26, 2019, Torruella, J.; cert. denied, 140 S. Ct. 855, Jan. 13, 2020), holding that (1) § 928(a) simply negates § 552(a) so post-petition special revenues remain encumbered, without ordering payment, and (2) § 922(d) ('does not operate as a stay of application of pledged special revenues') only protects voluntary debtor payments and creditor application of revenues already in the creditor's possession from violating the stay, leaving § 362(a)(4) and § 904 / PROMESA § 305 fully operative to block any court order compelling turnover of debtor-collected revenues."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "prhta-special-revenue-stay-freeze",
+        "mode": "contract",
+        "class_pin": "LVC-1059@1",
+        "scenario_title": "Multi-year freeze of debtor-collected highway tolls and excise taxes under §§ 362(a)(4) & 904 despite surviving § 928(a) special-revenue lien",
+        "premise": "Public highway authority issues $4.5B+ of revenue bonds secured by pledged tolls and gasoline excise taxes that pass through authority/government accounts monthly before reaching the Fiscal Agent, then enters PROMESA Title III / Chapter 9.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "prhta-1stcir-2019"
+        ],
+        "record_outcome": "Rule 12(b)(6) dismissal of bond insurers' turnover suit affirmed 3-0 by the First Circuit (919 F.3d 121, Mar. 26, 2019); cert. denied, 140 S. Ct. 855 (Jan. 13, 2020).",
+        "steps": [
+          {
+            "id": "post-petition-remittance-halt",
+            "actor": "PRHTA & Oversight Board",
+            "clause_gate": "PROMESA Title III Petition & Fiscal Directive",
+            "move": "Halts monthly remittance of collected tolls and excise taxes to the Fiscal Agent and directs non-disbursement ahead of the July 1, 2017 bond payment date.",
+            "effect": "Current debt service freezes to $0 despite ongoing toll and excise-tax collections.",
+            "source_refs": [
+              "prhta-1stcir-2019"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses sovereign GDP-warrant rebasing and nominal-call exit consents without altering debtor possession of municipal special revenues prior to Trustee transfer."
+              },
+              "how_stopped": "L2 routes pledged special revenues by irrevocable statutory intercept directly from third-party collection agents into a segregated Trust Account under the exclusive dominion and possession of the Bond Trustee, allowing continuous self-executing § 922(d) debt-service application without seeking a § 904 court order against the debtor."
+            }
+          },
+          {
+            "id": "permissive-922d-928a-construction",
+            "actor": "Title III Court & First Circuit",
+            "clause_gate": "11 U.S.C. §§ 922(d) & 928(a) (919 F.3d at 127-132)",
+            "move": "Holds § 928(a) merely preserves post-petition lien attachment against § 552(a) cutoff while § 922(d) permits voluntary debtor payments and application of creditor-possessed funds without lifting § 362(a)(4) on enforcement suits.",
+            "effect": "Insurers have no statutory cause of action to compel turnover of debtor-held revenues.",
+            "source_refs": [
+              "prhta-1stcir-2019"
+            ]
+          },
+          {
+            "id": "section-904-judicial-bar",
+            "actor": "First Circuit",
+            "clause_gate": "11 U.S.C. § 904 / PROMESA § 305",
+            "move": "Enforces § 904 / PROMESA § 305 barring any court order interfering with debtor property or revenues absent Oversight Board consent or plan confirmation.",
+            "effect": "Special-revenue bondholders wait years without post-petition cash payments until final plan confirmation haircuts.",
+            "source_refs": [
+              "prhta-1stcir-2019"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Post-petition current debt service on pledged municipal special-revenue bonds in Chapter 9",
+          "before_label": "Pre-2019 Municipal Market Assumption",
+          "after_label": "Under PRHTA (919 F.3d 121) Debtor-Account Flow",
+          "closed_label": "Under L2 Statutory Trustee-Intercept Lockbox",
+          "rows": [
+            {
+              "label": "Post-petition special-revenue bond cash payments",
+              "before_text": "Continuous post-petition payment mandated",
+              "after_text": "$0 paid during multi-year case if debtor withholds",
+              "closed_text": "Trustee applies directly intercepted funds in possession",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 10,
+              "closed_weight": 85
+            },
+            {
+              "label": "Municipal debtor ability to freeze pledged revenues",
+              "before_text": "Assumed barred by §§ 922(d) & 928(a)",
+              "after_text": "Shielded by §§ 362(a)(4) & 904 on debtor-held cash",
+              "closed_text": "Preempted by statutory third-party collector intercept",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Assured Guaranty Corp. v. Financial Oversight & Management Board for Puerto Rico, 919 F.3d 121 (1st Cir. 2019), cert. denied, 140 S. Ct. 855 (2020).",
+          "source_refs": [
+            "prhta-1stcir-2019"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "1998-03-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2016-06-30"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2017-05-21"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2017-06-03"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2017-06-03"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2019-03-26"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Certiorari denied Jan. 13, 2020 (140 S. Ct. 855); governs the entire $2.5T+ U.S. municipal special-revenue bond market in Chapter 9"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-05-21"
+          },
+          "description": "Oversight Board commenced PRHTA's PROMESA Title III case and directed PRHTA and the Fiscal Agent to halt remittance and application of pledged toll and excise-tax special revenues ahead of the July 1, 2017 payment date.",
+          "source_refs": [
+            "prhta-1stcir-2019"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-06-03"
+          },
+          "description": "Monoline insurers sued under 11 U.S.C. §§ 922(d) and 928(a) to compel ongoing special-revenue debt service; Title III District Court dismissed under Rule 12(b)(6) on Jan. 30, 2018 (582 B.R. 579).",
+          "source_refs": [
+            "prhta-1stcir-2019"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-03-26"
+          },
+          "description": "First Circuit affirmed dismissal in 919 F.3d 121, holding §§ 922(d) and 928(a) permit voluntary payments and application of creditor-held funds without compelling debtor turnover; Supreme Court denied cert on Jan. 13, 2020.",
+          "source_refs": [
+            "prhta-1stcir-2019"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Municipal special-revenue bondholders and monoline bond insurers underwriting continuous post-petition toll, utility, and excise-tax debt service",
+      "moving_party": "Chapter 9 Municipal Debtor / PROMESA Financial Oversight and Management Board",
+      "protection_summary": "1988 Municipal Bankruptcy Amendments preserving post-petition special-revenue liens (§ 928(a)) and excepting special-revenue application from the automatic stay (§ 922(d)).",
+      "protection_basis": "11 U.S.C. §§ 922(d) & 928(a) and PRHTA 1968 & 1998 Revenue Bond Resolutions.",
+      "holder_exposure": "Whenever pledged tolls, water/sewer charges, or dedicated taxes pass through accounts owned or controlled by the municipal agency before reaching the Bond Trustee, a Chapter 9 municipality can freeze 100% of post-petition debt service for years under §§ 362(a)(4) and 904, eroding net present value and building coercive settlement leverage despite an unimpaired post-petition lien.",
+      "mover_optionality": "Municipality hoards pledged special revenues for general liquidity and restructuring leverage throughout multi-year Chapter 9 proceedings without court interference under 11 U.S.C. § 904.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Municipal debtor unilaterally withholds post-petition remittance of debtor-collected special revenues; § 904 bars judicial turnover orders absent debtor consent.",
+        "source_refs": [
+          "prhta-1stcir-2019"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Available immediately upon commencement of a Chapter 9 or PROMESA Title III case as to all special revenues not already in the direct possession of the Bond Trustee.",
+        "source_refs": [
+          "prhta-1stcir-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "Section 922(d) lifts the stay for 'application' of special revenues without ordering debtor turnover, exempting § 362(a)(4) enforcement suits, or carving out § 904's ban on court interference.",
+        "source_refs": [
+          "prhta-1stcir-2019"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Executed via fiscal instructions and Title III petition filing stopping monthly revenue transfers.",
+        "source_refs": [
+          "prhta-1stcir-2019"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Affirmed 3-0 by the First Circuit (919 F.3d 121) with certiorari denied by the U.S. Supreme Court (140 S. Ct. 855), triggering rating-agency methodology revisions across U.S. municipal revenue debt.",
+        "source_refs": [
+          "prhta-1stcir-2019"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Multi-year suspension of current post-petition cash debt service on $4.5B+ of pledged special-revenue bonds despite surviving § 928(a) liens.",
+        "source_refs": [
+          "prhta-1stcir-2019"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "After the municipal bond market spent thirty years pricing special-revenue bonds on the belief that Bankruptcy Code §§ 922(d) and 928(a) guaranteed uninterrupted payments through Chapter 9, the First Circuit held those sections merely let a willing municipality pay voluntarily (or let a trustee apply cash already in its own hands) while leaving § 904 intact to block any court order forcing a non-consenting municipality to turn over tolls and taxes it collects."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "prhta-1stcir-2019",
+      "locator": "Assured Guaranty Corp. v. Fin. Oversight & Mgmt. Bd. for Puerto Rico, 919 F.3d 121 (1st Cir. 2019) (Slip op. at 17-18)",
+      "text": "Section 922(d)'s plain language establishes that the application of pledged special revenues is not a violation of the automatic stay. It thus permits a debtor to pay creditors voluntarily during the pendency of the bankruptcy case and allows a secured claimholder to apply special revenues in its possession to pre-petition debt without violating the automatic stays of Sections 362 and 922(a). Nothing in the statute's plain language, however, addresses actions to enforce liens on special revenues, which are specifically stayed by Section 362(a)(4) of the Bankruptcy Code",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "permits a debtor to pay creditors voluntarily during the pendency of the bankruptcy case and allows a secured claimholder to apply special revenues in its possession",
+        "Nothing in the statute's plain language, however, addresses actions to enforce liens on special revenues, which are specifically stayed by Section 362(a)(4)"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "First Circuit holding that § 922(d) is strictly permissive for voluntary debtor payments and creditor-possessed funds while § 362(a)(4) and § 904 block judicial turnover orders."
+    }
+  ],
+  "interpretation": {
+    "position": "PRHTA turns physical cash-flow routing into the decisive fault line of U.S. municipal credit: because § 922(d) expressly allows a secured claimholder to apply special revenues 'in its possession' without violating the stay while § 904 blocks court orders against the debtor, special-revenue bonds only pay continuously through Chapter 9 if an enabling statute intercepts revenues directly from third-party collectors into the Bond Trustee's possession before they ever touch a municipal account.",
+    "strongest_counterargument": "Requiring financially collapsed municipalities to remit 100% of toll and utility revenues before restructuring under § 904 would strip elected officials and Title III boards of working cash needed to maintain essential public infrastructure and negotiate a feasible plan of adjustment.",
+    "response": "Congress already protected essential public services in 11 U.S.C. § 928(b) by subordinating project/system special-revenue liens to 'necessary operating expenses'; statutory third-party lockbox intercepts coupled with audited § 928(b) O&M waterfalls fund essential operations while honoring the continuous net-revenue pledge Congress enacted in 1988.",
+    "outcome": "upheld",
+    "source_refs": [
+      "prhta-1stcir-2019"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "First Circuit Chapter 9 / PROMESA Title III municipal special-revenue doctrine (919 F.3d 121, 1st Cir. 2019; cert. denied, 140 S. Ct. 855, 2020).",
+    "reviewed_sources": [
+      {
+        "id": "prhta-1stcir-2019",
+        "kind": "opinion",
+        "title": "In re Financial Oversight & Management Board for Puerto Rico (Assured Guaranty Corp. v. Financial Oversight & Management Board for Puerto Rico), 919 F.3d 121 (1st Cir. 2019)",
+        "publisher": "U.S. Court of Appeals for the First Circuit",
+        "citation": "No. 18-1165, 919 F.3d 121 (cert. denied, 140 S. Ct. 855, Jan. 13, 2020)",
+        "pin_cite": "Slip op. at 11-21 (Torruella, J., Construing 11 U.S.C. §§ 904, 922(d) & 928(a) and PROMESA § 305)",
+        "url": "https://media.ca1.uscourts.gov/pdf.opinions/18-1165P-01A.pdf",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided Mar. 26, 2019",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies wherever pledged municipal special revenues pass through debtor-owned accounts rather than flowing by statutory third-party intercept straight into the Bond Trustee's possession."
+    ],
+    "documents_not_reviewed": [
+      "Subsequent 2022 PRHTA Title III Plan of Adjustment confirmation papers settling ultimate claim recoveries."
+    ],
+    "non_claims": [
+      "The First Circuit expressly confirmed that § 928(a) preserves the prepetition lien on post-petition special revenues and that § 922(d) allows a secured claimholder to apply special revenues already in its possession to prepetition debt without violating the automatic stay."
+    ]
+  },
+  "detection_prompt": "When evaluating municipal special-revenue, utility, toll-road, or dedicated-tax bonds, trace the exact collection path between taxpayers/ratepayers and the Bond Trustee: verify whether revenues enter any municipality-owned bank account (where §§ 362(a)(4) and 904 let the debtor freeze remittances in Chapter 9 under PRHTA) or flow via an irrevocable statutory third-party collector intercept directly into an account in the Bond Trustee's exclusive possession (enabling self-executing § 922(d) application).",
+  "related_advisories": [
+    "LVE-2026-0076",
+    "LVE-2026-0103",
+    "LVE-2026-0205"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

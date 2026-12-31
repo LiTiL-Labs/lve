@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0217",
+  "revision": 1,
+  "pin": "LVE-2026-0217@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0217",
+  "json_url": "https://lve.litil.ai/LVE-2026-0217.json",
+  "legacy_aliases": [],
+  "title": "The Sanofi / Mallinckrodt Perpetual 1% Acthar Gel Royalty Chapter 11 Discharge & Outright-APA Unsecured Transfer Trap",
+  "historical_tag": "(Sanofi-Aventis U.S. LLC v. Mallinckrodt plc, 99 F.4th 617, 3d Cir. 2024)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1060@1",
+    "LVC-1032@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Mergers & Acquisitions",
+    "Credit & Indentures"
+  ],
+  "governing_law": "United States Bankruptcy Code (11 U.S.C. §§ 101(5)(A) & 1141(d)(1)(A))",
+  "affected_instrument": "2001 Acthar Gel Asset Purchase Agreement between Sanofi-Aventis Predecessor (Aventis) and Mallinckrodt Predecessor (Questcor) ($100,000 Upfront + Perpetual 1% Annual Net Sales Royalty Over $10M), Adjudicated in In re Mallinckrodt plc (Sanofi-Aventis U.S. LLC v. Mallinckrodt plc), 99 F.4th 617 (3d Cir. Apr. 2024)",
+  "proposition": "In In re Mallinckrodt plc (Sanofi-Aventis U.S. LLC v. Mallinckrodt plc), 99 F.4th 617 (3d Cir. 2024), the Third Circuit held that when a pharmaceutical seller conveys outright title to a drug's intellectual property under an Asset Purchase Agreement in exchange for a 'perpetual' Net Sales royalty (1% of Acthar Gel annual Net Sales above $10 million, worth nearly $10 million/year as Acthar approached $1 billion in sales) without retaining a perfected UCC Article 9 security interest in the transferred IP, an executory IP license, or joint-venture co-ownership, the entire future perpetual royalty stream is merely an unsecured prepetition contingent contract claim under 11 U.S.C. § 101(5)(A) that the buyer can discharge for pennies on the dollar under 11 U.S.C. § 1141(d)(1)(A) while continuing to sell the blockbuster drug 100% royalty-free post-bankruptcy.",
+  "mechanics": [
+    "Under the 2001 Acthar Gel Asset Purchase Agreement, Sanofi's predecessor sold all intellectual-property, trademark, and regulatory rights in Acthar Gel outright to Questcor Pharmaceuticals (later acquired by Mallinckrodt) for $100,000 upfront plus a perpetual annual royalty of 1% of Net Sales exceeding $10,000,000 per year; fatally, Sanofi took a security interest to secure the $100,000 upfront payment, while taking zero security interest or lien in the Acthar IP to secure the ongoing perpetual royalty.",
+    "When Mallinckrodt filed Chapter 11 in October 2020 amid opioid and Acthar pricing liabilities (after Acthar Gel sales had climbed near $1 billion annually), the contract was non-executory (blocking 11 U.S.C. § 365 cure-and-assumption protection) because Sanofi had already completed transferring outright IP title in 2001.",
+    "Affirming the Bankruptcy Court and District of Delaware, Judge Bibas held for a unanimous Third Circuit panel (99 F.4th at 620-622) that future post-confirmation sales royalties contemplated at the time of the 2001 APA constitute a prepetition 'contingent' 'right to payment' under 11 U.S.C. § 101(5)(A), discharging all future Acthar royalties forever under § 1141(d)(1)(A) and relegating Sanofi to Mallinckrodt's general unsecured claims pool while Reorganized Mallinckrodt kept full unencumbered title to Acthar Gel."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "mallinckrodt-apa-perpetual-royalty-discharge",
+        "mode": "contract",
+        "class_pin": "LVC-1060@1",
+        "scenario_title": "Outright drug-IP sale without UCC security interest allows Chapter 11 buyer to discharge perpetual 1% royalty and sell drug free and clear",
+        "premise": "Pharma seller conveys outright title to Acthar Gel IP for $100K upfront plus an unsecured perpetual 1% royalty on annual Net Sales above $10M; drug reaches ~$1B/yr sales (~$9.9M/yr royalty) before buyer files Chapter 11.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "mallinckrodt-3dcir-2024",
+          "usc-11-101-5"
+        ],
+        "record_outcome": "Third Circuit affirmed discharge on Apr. 25, 2024 (99 F.4th 617); Reorganized Mallinckrodt retained Acthar Gel free of all future royalties to Sanofi.",
+        "steps": [
+          {
+            "id": "transfer-outright-ip-title-without-royalty-lien",
+            "actor": "Sanofi Predecessor & Mallinckrodt",
+            "clause_gate": "2001 Acthar Gel APA",
+            "move": "Assigns 100% of Acthar Gel IP outright at closing while securing only the $100K upfront cash check and taking zero UCC security interest or retained license for the perpetual 1% royalty.",
+            "effect": "Renders Seller's performance complete (non-executory under 11 U.S.C. § 365) and leaves future royalties wholly unsecured.",
+            "source_refs": [
+              "mallinckrodt-3dcir-2024"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 closes Net Sales combination and sublicense-income definitions without perfecting collateral liens or executory license retention against buyer insolvency."
+              },
+              "how_stopped": "L2 retains a perfected first-priority UCC security interest in all transferred Product IP and NDAs/BLAs (or structures the grant as an executory bilateral exclusive license requiring § 365 cure-and-assumption)."
+            }
+          },
+          {
+            "id": "classify-future-royalties-as-prepetition-claim",
+            "actor": "Mallinckrodt (Chapter 11 Debtor)",
+            "clause_gate": "11 U.S.C. §§ 101(5)(A) & 1141(d)(1)(A)",
+            "move": "Files Chapter 11 and treats all future post-confirmation Acthar Gel royalties as a prepetition contingent contract claim arising at the 2001 APA signing.",
+            "effect": "Sweeps the entire perpetual royalty stream into the general unsecured claims class without forfeiting ownership of Acthar Gel.",
+            "source_refs": [
+              "mallinckrodt-3dcir-2024",
+              "usc-11-101-5"
+            ]
+          },
+          {
+            "id": "confirm-plan-and-sell-blockbuster-royalty-free",
+            "actor": "Bankruptcy Court & Third Circuit",
+            "clause_gate": "In re Mallinckrodt plc, 99 F.4th at 620-622",
+            "move": "Affirms confirmation discharge extinguishing all future royalty obligations while Reorganized Mallinckrodt continues selling ~$1B/yr Acthar Gel.",
+            "effect": "Wipes out 100% of ongoing post-confirmation royalties forever, leaving Seller a pennies-on-the-dollar unsecured recovery.",
+            "source_refs": [
+              "mallinckrodt-3dcir-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Ongoing post-Chapter 11 royalty recovery on ~$1B/yr Acthar Gel",
+          "before_label": "Pre-Bankruptcy APA Baseline",
+          "after_label": "Post-Mallinckrodt Discharge",
+          "closed_label": "With LVC-1060@1 L2 Lien / License",
+          "rows": [
+            {
+              "label": "Post-confirmation annual Acthar Gel royalty stream to Seller",
+              "before_text": "~$9.9M/yr perpetual cash royalty (1% > $10M)",
+              "after_text": "$0/yr forever (discharged prepetition unsecured claim)",
+              "closed_text": "100% secured claim on IP value or § 365 assumption cure",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 4,
+              "closed_weight": 95
+            },
+            {
+              "label": "Reorganized buyer unencumbered retention of blockbuster IP",
+              "before_text": "Burdened by perpetual 1% Net Sales royalty",
+              "after_text": "100% unencumbered ownership; sells drug royalty-free",
+              "closed_text": "Must satisfy secured IP lien or assume executory license",
+              "polarity": "mover-gain",
+              "before_weight": 40,
+              "after_weight": 100,
+              "closed_weight": 40
+            }
+          ],
+          "footnote": "Verified from In re Mallinckrodt plc (Sanofi-Aventis U.S. LLC v. Mallinckrodt plc), 99 F.4th 617, 619-622 (3d Cir. Apr. 2024).",
+          "source_refs": [
+            "mallinckrodt-3dcir-2024",
+            "usc-11-101-5"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2001-07-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2001-07-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2020-10-12"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2021-11-08"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2021-01-01"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-04-25"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Controlling Third Circuit law; closable solely via perfected IP security interest, retained license, or JV co-ownership"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2001-07-01"
+          },
+          "description": "Sanofi predecessor sold Acthar Gel IP outright to Mallinckrodt for $100K upfront (secured) plus an unsecured perpetual 1% royalty on annual Net Sales above $10M.",
+          "source_refs": [
+            "mallinckrodt-3dcir-2024"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2020-10-12"
+          },
+          "description": "Mallinckrodt filed Chapter 11 in Delaware and moved to discharge Sanofi's perpetual Acthar Gel royalty stream as a prepetition unsecured contingent claim while retaining Acthar Gel.",
+          "source_refs": [
+            "mallinckrodt-3dcir-2024",
+            "usc-11-101-5"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-04-25"
+          },
+          "description": "Third Circuit (99 F.4th 617, Bibas, J.) affirmed discharge of all future Acthar Gel royalties and outlined the three structural protections Sanofi omitted.",
+          "source_refs": [
+            "mallinckrodt-3dcir-2024"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Biopharma asset seller or M&A earnout/royalty recipient (Sanofi-Aventis U.S. LLC) conveying outright IP title in an Asset Purchase Agreement for deferred milestones or perpetual Net Sales royalties",
+      "moving_party": "Chapter 11 debtor-buyer and its senior secured creditors (Mallinckrodt plc) discharging the future royalty obligation while keeping unencumbered title to the blockbuster drug",
+      "protection_summary": "Express 'perpetual' 1% annual Net Sales royalty on all Acthar Gel sales above $10 million/year.",
+      "protection_basis": "2001 Acthar Gel Asset Purchase Agreement (outright IP assignment lacking a UCC security interest for ongoing royalties).",
+      "holder_exposure": "100% of post-confirmation perpetual royalties (~$9M to $10M/yr at ~$1B sales) are extinguished permanently under 11 U.S.C. § 1141(d)(1)(A), reduced to a fractional general-unsecured dividend while the reorganized debtor sells the drug royalty-free forever.",
+      "mover_optionality": "Debtor sheds tens of millions in lifetime future drug royalties without rejecting an IP license or forfeiting title to the underlying NDA, patents, or trademarks.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Chapter 11 debtor confirms plan under 11 U.S.C. § 1141(d)(1)(A) discharging prepetition contingent claims without seller consent.",
+        "source_refs": [
+          "mallinckrodt-3dcir-2024",
+          "usc-11-101-5"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered upon buyer filing a Chapter 11 reorganization petition after seller has fully performed outright IP title transfer.",
+        "source_refs": [
+          "mallinckrodt-3dcir-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "2001 APA transferred IP title outright and secured the $100K upfront payment while omitting any UCC security grant or retained license for the perpetual royalty.",
+        "source_refs": [
+          "mallinckrodt-3dcir-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Noticed through Chapter 11 plan confirmation and claims estimation proceedings.",
+        "source_refs": [
+          "mallinckrodt-3dcir-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Chapter 11 confirmation discharge under § 1141(d)(1)(A) permanently bars collection of all future post-confirmation royalties.",
+        "source_refs": [
+          "mallinckrodt-3dcir-2024",
+          "usc-11-101-5"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Demotes a perpetual drug-revenue share behind all secured debt into a dischargeable prepetition general unsecured claim.",
+        "source_refs": [
+          "mallinckrodt-3dcir-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "As Judge Bibas warned in affirming the wipeout of Sanofi's perpetual 1% Acthar Gel royalty in Mallinckrodt, selling drug IP outright under an Asset Purchase Agreement rather than licensing it or recording a UCC security interest against the IP turns every future milestone and royalty into a non-executory, unsecured prepetition claim that a bankrupt buyer can discharge while keeping the drug royalty-free."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "mallinckrodt-3dcir-2024",
+      "locator": "In re Mallinckrodt plc, 99 F.4th 617, 619-620 (3d Cir. 2024) (Slip op. p. 3: Outright Acthar Sale Without Royalty Security Interest)",
+      "text": "In 2001, Sanofi sold Mallinckrodt the rights to the drug outright. Mallinckrodt paid Sanofi $100,000 up front and promised a perpetual royalty of 1% of all net sales over $10 million per year. Sanofi took a security interest in the up-front payment but not the royalty. For years, the annual royalty was immense. By 2019, sales hit almost one billion dollars. But then Mallinckrodt filed for bankruptcy. Now it seeks to discharge all future royalty payments and to keep selling the drug royalty-free, leaving Sanofi with only an unsecured claim.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Sanofi sold Mallinckrodt the rights to the drug outright.",
+        "Sanofi took a security interest in the up-front payment but not the royalty.",
+        "discharge all future royalty payments and to keep selling the drug royalty-free"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Third Circuit recounting how Sanofi secured the $100,000 upfront check while leaving the perpetual 1% Acthar Gel royalty completely unsecured."
+    },
+    {
+      "source_ref": "mallinckrodt-3dcir-2024",
+      "locator": "In re Mallinckrodt plc, 99 F.4th 617, 622 (3d Cir. 2024) (Slip op. p. 8: Three Transactional Alternatives That Prevent Chapter 11 Discharge)",
+      "text": "To protect itself, Sanofi could have structured the deal differently. It could have licensed the rights to the drug, kept a security interest in the intellectual property, or set up a joint venture to keep part ownership. But it chose not to do so. Instead, it sold its rights outright, leaving itself with only a contingent, unsecured claim for money. And under the Bankruptcy Code, that claim is dischargeable.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "licensed the rights to the drug, kept a security interest in the intellectual property, or set up a joint venture to keep part ownership.",
+        "sold its rights outright, leaving itself with only a contingent, unsecured claim for money."
+      ],
+      "highlight_role": "patch",
+      "caption": "Judge Bibas's explicit roadmap for preventing Chapter 11 wipeouts of pharmaceutical asset-sale royalties."
+    }
+  ],
+  "interpretation": {
+    "position": "Mallinckrodt exposes a widespread life-sciences M&A blind spot: divesting clinical or commercial drug assets via an outright Asset Purchase Agreement (such as MeiraGTx / Janssen's April 2026 RPGR APA) in reliance on long-tail milestones and royalties leaves the seller vastly worse off in a buyer bankruptcy than an exclusive licensor, because a non-executory APA cannot force § 365 assumption and loses 100% of post-bankruptcy royalties absent a perfected first-lien IP security interest.",
+    "strongest_counterargument": "Buyers acquiring a drug asset often finance the acquisition with senior secured bank or synthetic-royalty debt whose lenders refuse to permit a first-priority seller lien on the acquired IP.",
+    "response": "Even a silent second-lien security interest in the transferred IP and NDA (or structuring the conveyance as an exclusive executory license with reciprocal ongoing patent/know-how covenants) elevates the seller above general unsecured claims or forces § 365 cure-and-assumption if the debtor wants to keep selling the drug.",
+    "outcome": "upheld",
+    "source_refs": [
+      "mallinckrodt-3dcir-2024",
+      "usc-11-101-5"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Precedential Third Circuit bankruptcy decision (99 F.4th 617, Apr. 2024) interpreting 11 U.S.C. §§ 101(5)(A) and 1141(d)(1)(A) on Delaware Chapter 11 appeals.",
+    "reviewed_sources": [
+      {
+        "id": "mallinckrodt-3dcir-2024",
+        "kind": "opinion",
+        "title": "In re Mallinckrodt plc (Sanofi-Aventis U.S. LLC v. Mallinckrodt plc), 99 F.4th 617 (3d Cir. 2024) (Official Precedential Slip Opinion)",
+        "publisher": "United States Court of Appeals for the Third Circuit",
+        "citation": "No. 23-1111, 99 F.4th 617 (3d Cir. filed Apr. 25, 2024)",
+        "pin_cite": "Slip op. pp. 3-8 (99 F.4th at 619-622, Bibas, J.)",
+        "url": "https://www2.ca3.uscourts.gov/opinarch/231111p.pdf",
+        "retrieved_date": "2026-12-31",
+        "version": "Precedential Opinion (Apr. 2024)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-101-5",
+        "kind": "statute",
+        "title": "11 U.S.C. § 101(5) (Bankruptcy Code Definition of 'Claim' Including Contingent and Unmatured Rights to Payment)",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "citation": "11 U.S.C. § 101(5)(A)",
+        "pin_cite": "Subsec. (5)(A) ('right to payment, whether or not such right is... contingent, matured, unmatured')",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title11/html/USCODE-2023-title11-chap1-sec101.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "2023 USCODE Title 11",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies to outright IP assignments (Asset Purchase Agreements) where the seller retains no ongoing material performance obligations (non-executory) and no perfected collateral lien."
+    ],
+    "documents_not_reviewed": [
+      "Confidential 2001 Acthar Gel Asset Purchase Agreement schedules filed under seal in Bankr. D. Del. Case No. 20-12522."
+    ],
+    "non_claims": [
+      "Executory bilateral exclusive patent licenses require a Chapter 11 debtor-licensee to assume and cure all royalty obligations in full under 11 U.S.C. § 365(b) if the debtor wishes to retain license rights."
+    ]
+  },
+  "detection_prompt": "Whenever an Asset Purchase Agreement transfers outright title to patents, NDAs/BLAs, or software IP in exchange for deferred milestones, earnouts, or royalties, verify whether Seller retains (1) a perfected UCC Article 9 and USPTO/FDA-recorded security interest in the transferred IP securing all contingent payments, or (2) an executory exclusive license structure requiring 11 U.S.C. § 365 assumption to continue post-petition sales.",
+  "related_advisories": [
+    "LVE-2026-0042",
+    "LVE-2026-0108",
+    "LVE-2026-0211",
+    "LVE-2026-0216"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0203",
+  "revision": 1,
+  "pin": "LVE-2026-0203@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0203",
+  "json_url": "https://lve.litil.ai/LVE-2026-0203.json",
+  "legacy_aliases": [],
+  "title": "The CNH Equipment Trust Monthly Unsegregated Servicer Commingling Window, Posted-Date Clock & Payment-Extension Delinquency Reset",
+  "historical_tag": "(CNH Equipment Trust 2026-B Sale & Servicing Agreement, May 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1058@1"
+  ],
+  "domains": [
+    "Securities & Derivatives",
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "CNH Equipment Trust 2026-B Sale and Servicing Agreement §§ 4.2, 4.6 & 5.3(a)-(b) (dated as of May 1, 2026 among CNH Equipment Trust 2026-B, CNH Capital Receivables LLC, and New Holland Credit Company, LLC; filed May 21, 2026 on Form 8-K EX-4.3)",
+  "proposition": "Under the May 1, 2026 CNH Equipment Trust 2026-B Sale and Servicing Agreement, affiliated Servicer New Holland Credit Company, LLC may retain 100% of monthly borrower collections unsegregated in its own corporate accounts and invest them 'at its own risk and for its own benefit' until the monthly Transfer Date (with any rating-downgrade switch to daily sweeps delayed until 'the first day of the first Collection Period that begins at least two Business Days following non-compliance' and even daily sweeps clocked from the Servicer's internal computer 'Posted Date' rather than cash receipt), while Section 4.2 lets the Servicer grant in-term payment extensions and deferrals that cure 61+-day delinquency aging without triggering a Modification Purchase Event.",
+  "mechanics": [
+    "Although Section 6.2 forbids the depositor Seller from commingling assets, Section 5.3(b) grants the affiliated operating Servicer (New Holland Credit Company, LLC) a full monthly commingling exemption so long as no Servicer Default is continuing and the Required Servicer Rating holds: 'Pending deposit into the Collection Account, collections may be invested by the Servicer at its own risk and for its own benefit and will not be segregated from funds of the Servicer,' and remittances occur net of Servicer/Administrator distributions once a month on the Transfer Date.",
+    "Two timing buffers widen commingling exposure under UCC § 9-315(d) if the Servicer suffers a sudden liquidity shock or rating downgrade: first, Section 5.3(b) delays mandatory two-Business-Day sweeps until 'the first day of the first Collection Period that begins at least two Business Days following non-compliance,' leaving up to an entire remaining calendar month of post-downgrade collections unsegregated; second, Section 5.3(a) starts the baseline two-Business-Day clock not upon borrower payment receipt, but from 'the date that the Servicer has identified and posted such amounts (which the Servicer shall use its reasonable best efforts to do promptly) to the Servicer's computer system (the \"Posted Date\").'",
+    "Simultaneously, Section 4.2 empowers the Servicer to 'grant extensions, rebates, refunds, deferrals, amendments, modifications or adjustments on a Receivable' without triggering a Section 4.6 repurchase ('Modification Purchase Event') unless the modification pushes the final payment past the Collection Period preceding the Final Scheduled Maturity Date or cuts the APR or aggregate Scheduled Payments, allowing mid-term payment deferrals that re-age delinquent accounts out of the 61+ Days Delinquent ARR Delinquency Trigger."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cnh-commingling-extension-evasion",
+        "mode": "contract",
+        "class_pin": "LVC-1058@1",
+        "scenario_title": "Post-downgrade remainder-of-month unsegregated commingling paired with in-term extension delinquency reset",
+        "premise": "Agricultural credit stress elevates borrower delinquencies while the captive Servicer suffers a rating downgrade below the Required Servicer Rating on Day 3 of a 30-day Collection Period.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "cnh-ssa-2026"
+        ],
+        "record_outcome": "Operative servicing terms in CNH Equipment Trust 2026-B Sale and Servicing Agreement (Form 8-K EX-4.3, May 21, 2026).",
+        "steps": [
+          {
+            "id": "in-term-extension-aging-reset",
+            "actor": "Servicer (New Holland Credit Company, LLC)",
+            "clause_gate": "Sale & Servicing Agmt §§ 4.2 & 4.6",
+            "move": "Grants in-term payment deferrals and extensions to 31-60 day past-due borrowers without extending final maturity past the Final Scheduled Maturity Date or cutting APR.",
+            "effect": "Avoids Modification Purchase Event buybacks while re-aging extended contracts out of the 61+ Days Delinquent ARR Delinquency Trigger.",
+            "source_refs": [
+              "cnh-ssa-2026"
+            ]
+          },
+          {
+            "id": "next-period-commingling-lag",
+            "actor": "Downgraded Servicer",
+            "clause_gate": "Sale & Servicing Agmt § 5.3(b)",
+            "move": "Following Day 3 breach of the Required Servicer Rating, continues holding and investing unsegregated borrower collections until the first day of the next Collection Period (~27 days later).",
+            "effect": "Nearly a full month of trust cash remains commingled inside the downgraded Servicer's corporate bank accounts.",
+            "source_refs": [
+              "cnh-ssa-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 targets WBS management fees, proposed-tax bond calls, and data-center affiliate lease releases without closing ABS Servicer commingling lags or extension re-aging."
+              },
+              "how_stopped": "L2 clocks two-Business-Day sweeps from actual lockbox receipt, activates immediate segregated daily sweeps upon any negative rating-watch placement without waiting for the next Collection Period, and keeps extended loans inside 61+-day delinquency numerators until three consecutive unextended payments clear."
+            }
+          },
+          {
+            "id": "posted-date-and-tracing-exposure",
+            "actor": "Servicer / Insolvency Estate",
+            "clause_gate": "Sale & Servicing Agmt § 5.3(a) & NY UCC § 9-315(d)",
+            "move": "Even after daily sweeps begin, clocks remittance from internal computer 'Posted Date'; if a liquidity freeze hits before transfer, unsegregated funds face lowest-intermediate-balance dissipation.",
+            "effect": "ABS Noteholders bear commingled-cash tracing loss on unremitted monthly collections.",
+            "source_refs": [
+              "cnh-ssa-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Trust cash isolation & 61+-day delinquency trigger accuracy under Servicer stress",
+          "before_label": "True-Sale Daily Lockbox Baseline",
+          "after_label": "Under May 2026 CNH Servicing Agmt",
+          "closed_label": "Under L2 Receipt-Lockbox & Aging Rider",
+          "rows": [
+            {
+              "label": "Post-downgrade commingled cash window",
+              "before_text": "Segregated lockbox or immediate <=2-day sweep",
+              "after_text": "Unsegregated until next Collection Period + Posted Date",
+              "closed_text": "Immediate segregated daily sweep from lockbox receipt",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 30,
+              "closed_weight": 90
+            },
+            {
+              "label": "Servicer float & trigger-smoothing latitude",
+              "before_text": "Zero unsegregated float; extensions counted past due",
+              "after_text": "Monthly unsegregated float + no-buyback extension reset",
+              "closed_text": "Float ended on watch; extended loans stay in trigger 3 mos",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 85,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "CNH Equipment Trust 2026-B Sale and Servicing Agreement §§ 4.2, 4.6 & 5.3(a)-(b) (May 1, 2026).",
+          "source_refs": [
+            "cnh-ssa-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-05-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-05-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-05-21"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-05-21"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated active equipment-loan ABS Sale and Servicing Agreement"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "No judicial ruling as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active across CNH Equipment Trust 2026-B securitization notes"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-05-01"
+          },
+          "description": "CNH Equipment Trust 2026-B, CNH Capital Receivables LLC, and New Holland Credit Company, LLC entered into the Sale and Servicing Agreement dated as of May 1, 2026.",
+          "source_refs": [
+            "cnh-ssa-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-05-21"
+          },
+          "description": "CNH Capital Receivables LLC filed the executed CNH Equipment Trust 2026-B Sale and Servicing Agreement on SEC Form 8-K Exhibit 4.3 upon deal closing.",
+          "source_refs": [
+            "cnh-ssa-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "ABS Senior and Subordinated Noteholders relying on bankruptcy-remote true-sale cash isolation and 61+-day delinquency early-warning triggers",
+      "moving_party": "Affiliated Captive-Finance Servicer (New Holland Credit Company, LLC)",
+      "protection_summary": "True-sale ABS trust isolation, two-Business-Day collection remittance rule, Modification Purchase Event repurchase obligation, and 61+-day ARR Delinquency Trigger.",
+      "protection_basis": "CNH Equipment Trust 2026-B Sale and Servicing Agreement §§ 4.2, 4.6 & 5.3(a)-(b) (May 1, 2026).",
+      "holder_exposure": "During a sudden captive-finance rating downgrade early in a calendar month, the Servicer keeps commingling unsegregated borrower collections until the first day of the next Collection Period (exposing commingled cash to UCC § 9-315(d)(2) lowest-intermediate-balance tracing loss in a Servicer bankruptcy), while in-term payment deferrals re-age troubled agricultural/construction loans below the 61+-day delinquency trigger without forcing a Servicer buyback.",
+      "mover_optionality": "Servicer enjoys interest-free working-capital float on a full month of unsegregated ABS collections, lags daily sweep activation until the next calendar month after a rating breach, and defers mid-term installments without booking Modification Purchase Event cash outflows.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Unsegregated monthly commingling, internal Posted-Date accounting, and in-term receivable extensions operate unilaterally under the Servicer's Servicing Procedures.",
+        "source_refs": [
+          "cnh-ssa-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Monthly commingling runs continuously while the Required Servicer Rating holds (plus the remainder of the breach month thereafter); in-term extensions require zero Noteholder or Trustee sign-off so long as final maturity and APR/total payments hold.",
+        "source_refs": [
+          "cnh-ssa-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 5.3(b) expressly waives segregation and defers post-breach daily sweeps to the next Collection Period; Section 5.3(a) keys two-day sweeps to 'Posted Date'; Section 4.2 permits extensions short of Final Scheduled Maturity Date.",
+        "source_refs": [
+          "cnh-ssa-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Reported in aggregate monthly Servicer's Certificates after the end of each Collection Period.",
+        "source_refs": [
+          "cnh-ssa-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Under UCC § 9-315(d) and Bankruptcy Code § 541, unsegregated commingled cash dissipated prior to remittance converts trust property claims into general unsecured claims against an insolvent Servicer.",
+        "source_refs": [
+          "cnh-ssa-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Trust-estate cash segregation ahead of Servicer unsecured creditors and integrity of 61+-day delinquency trigger ratios.",
+        "source_refs": [
+          "cnh-ssa-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "CNH Equipment Trust 2026-B lets its captive Servicer hold a full month of borrower payments unsegregated in corporate accounts for its own benefit, waits until the first day of the next calendar month after a rating downgrade to require daily sweeps clocked from internal computer posting, and permits in-term payment deferrals that reset 61+-day delinquency aging without a buyback."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cnh-ssa-2026",
+      "locator": "CNH Equipment Trust 2026-B Sale and Servicing Agreement (EX-4.3), § 5.3(b) (p. 17)",
+      "text": "for so long as (1) NH Credit remains the Servicer, (2) no Servicer Default shall have occurred and be continuing and (3) the Required Servicer Rating is satisfied. Pending deposit into the Collection Account, collections may be invested by the Servicer at its own risk and for its own benefit and will not be segregated from funds of the Servicer. Commencing with the first day of the first Collection Period that begins at least two Business Days following non-compliance with any of clause (1) , (2) or (3) above and for so long as such condition continues to exist, all collections then held by the Servicer",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "collections may be invested by the Servicer at its own risk and for its own benefit and will not be segregated from funds of the Servicer",
+        "Commencing with the first day of the first Collection Period that begins at least two Business Days following non-compliance"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 5.3(b) authorizing unsegregated corporate investment of trust collections and delaying post-downgrade daily sweeps until the start of the next monthly Collection Period."
+    }
+  ],
+  "interpretation": {
+    "position": "Delaying post-downgrade daily sweeps until the first day of the next Collection Period, rather than sweeping commingled cash within two Business Days of the rating breach itself, opens up to a 30-day window of unsegregated cash exposure right when a captive Servicer loses its Required Servicer Rating, while unrestricted in-term deferrals mask rising borrower stress.",
+    "strongest_counterargument": "Captive equipment and auto servicers process tens of thousands of ACH and dealer lockbox payments across shared ERP systems; switching mid-month from net monthly settlement to gross daily sweeps requires batch cutover at a Collection Period boundary, and seasonal agricultural deferrals maximize ultimate borrower recovery.",
+    "response": "Using a zero-balance third-party lockbox swept daily into a segregated Collection Account eliminates Servicer corporate-account commingling without ERP disruption, and counting extended loans in 61+-day delinquency triggers until three consecutive unextended payments clear preserves early-warning accuracy without banning bona fide workouts.",
+    "outcome": "untested",
+    "source_refs": [
+      "cnh-ssa-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "New York SEC-registered equipment/auto ABS Sale and Servicing Agreement baseline (Form 8-K EX-4.3, May 2026) and NY UCC § 9-315(d) commingled-proceeds rules.",
+    "reviewed_sources": [
+      {
+        "id": "cnh-ssa-2026",
+        "kind": "agreement",
+        "title": "CNH Capital Receivables LLC Form 8-K Exhibit 4.3 (CNH Equipment Trust 2026-B Sale and Servicing Agreement dated as of May 1, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001115252, Acc. No. 0001104659-26-065025, EX-4.3",
+        "pin_cite": "§ 4.2 (p. 10), § 4.6 (p. 12), § 5.3(a)-(b) (p. 17) & Monthly Report Delinquency Schedule",
+        "url": "https://www.sec.gov/Archives/edgar/data/1115252/000110465926065025/tm2612481d4_ex4-3.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Dated May 1, 2026 (filed May 21, 2026)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the interaction of Section 5.3(a)-(b) unsegregated commingling and next-Collection-Period downgrade lag with Section 4.2 in-term extension authority."
+    ],
+    "documents_not_reviewed": [
+      "Internal New Holland Credit Company Servicing Procedures manual governing borrower hardship deferral frequency."
+    ],
+    "non_claims": [
+      "Monthly Servicer commingling conditioned on investment-grade Required Servicer Ratings is a longstanding rating-agency-accepted convention across prime captive-finance auto and equipment shelves while the captive sponsor maintains strong investment-grade liquidity."
+    ]
+  },
+  "detection_prompt": "In auto, equipment, and consumer-loan ABS Sale and Servicing Agreements, check (1) whether Servicer collections are commingled unsegregated during the month and whether a Required Servicer Rating breach triggers immediate two-Business-Day sweeps or waits until the next Collection Period, (2) whether two-day sweeps run from cash receipt or internal computer 'Posted Date,' and (3) whether in-term payment extensions cure 61+-day delinquency trigger buckets without triggering a Modification Purchase Event.",
+  "related_advisories": [
+    "LVE-2026-0078",
+    "LVE-2026-0153",
+    "LVE-2026-0199"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0182",
+  "revision": 1,
+  "pin": "LVE-2026-0182@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0182",
+  "json_url": "https://lve.litil.ai/LVE-2026-0182.json",
+  "legacy_aliases": [],
+  "title": "The D&O 'Interrelated Wrongful Acts' Prior-Policy Relation-Back & Prior-Notice Exclusion Squeeze",
+  "historical_tag": "(CNA / Teucrium D&O Form & Strategy Inc. Excluded-Claims Carve-Out, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1055@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware / Virginia / New York",
+  "affected_instrument": "Columbia Casualty Company (CNA) Policy Form CNA105914XXC §§ II ('Interrelated Wrongful Acts'), III.C-D ('Prior Notice' & 'Prior or Pending') & VI.C ('Interrelatedness') (Teucrium ETF Solutions Series Trust Form 40-17G, eff. Nov. 25, 2026, filed Dec. 17, 2026) paired with Strategy Inc. (f/k/a MicroStrategy Incorporated) Q1 2026 Form 10-Q Related-Party D&O Tail Disclosure (filed May 6, 2026) and Yerbae Brands Corp. Public Company D&O Policy (Form 10-12G EX-10.10, filed July 2, 2024)",
+  "proposition": "Commercial D&O policies define 'Interrelated Wrongful Acts' expansively to capture any acts 'causally connected by reason of any common fact, circumstance, situation, transaction, or event, or series of common facts' and deem all related claims a single Claim first made on the earliest claim or notice date, allowing current-year D&O underwriters to push a blockbuster securities class action back into an expired, exhausted, or unnotified prior tower (or carve out all 'future interrelated wrongful acts' at renewal, as Strategy Inc.'s commercial D&O insurers did in 2023-2026, forcing Strategy Inc. to pay its Executive Chairman personally under a bespoke Tail Agreement to self-insure excluded interrelated claims).",
+  "mechanics": [
+    "Under Columbia Casualty / CNA Policy Form CNA105914XXC (effective Nov. 25, 2026, filed Dec. 17, 2026 on Teucrium Form 40-17G), 'Interrelated Wrongful Acts' encompass 'any Wrongful Acts that are causally connected by reason of any common fact, circumstance, situation, transaction, or event, or series of common facts, circumstances, situations, transactions, or events,' while Condition VI.C.1 deems all such Claims 'one Claim that was first made on the earlier of: a. the date on which the earliest such Claim was first made; or b. the earliest date valid notice was given by an Insured and accepted by the Insurer, under this Policy or under any prior policy.'",
+    "That relation-back engine pairs directly with General Exclusions III.C ('Prior Notice') and III.D ('Prior or Pending'), which exclude any Claim 'based upon or arising out of, or attributable to the same facts, circumstances, situations, transactions, or events ... underlying or alleged in any written demand, inquiry, investigation, request, action, proceeding, or Claim commenced against any Insured on or prior to the Prior or Pending Date.' When a company changes D&O carriers or steps up limits after an early regulatory inquiry or demand letter, the new tower invokes relation-back and Prior-or-Pending to push years-later securities suits back to the earlier date (where the old tower is either exhausted or barred for late reporting if the early inquiry was not tendered).",
+    "Strategy Inc.'s Q1 2026 Form 10-Q (filed May 6, 2026) documents the real-world renewal squeeze: when binding commercial D&O policies, underwriters excluded all pre-June 24, 2022 demands, investigations, and proceedings 'and (iii) future interrelated wrongful acts (collectively, the \"Excluded Claims\"),' leaving a gaping hole in commercial D&O coverage that forced Strategy Inc. to contract directly with Executive Chairman Michael Saylor ($157,000/year 2023 Tail Agreement, extended in 2024) to indemnify the Excluded Claims."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "do-interrelated-relation-back-squeeze",
+        "mode": "contract",
+        "class_pin": "LVC-1055@1",
+        "scenario_title": "Post-IPO securities class action telescoped back into expired pre-IPO policy via informal inquiry",
+        "premise": "In Year 1 (under a $5M private-company D&O policy with Carrier A), the company receives an informal regulatory document request that it resolves without tendering; in Year 3 (under a $50M public-company D&O tower with Carrier B), stockholders file a $40M securities class action touching overlapping accounting facts.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "teucrium-cna-2026",
+          "strategy-10q-2026",
+          "yerbae-do-2024"
+        ],
+        "record_outcome": "Operative relation-back and inquiry-cutoff clauses verified in CNA Form CNA105914XXC (Dec. 17, 2026) and Yerbae EX-10.10 (July 2, 2024); market renewal carve-out documented in Strategy Inc. Q1 2026 Form 10-Q.",
+        "steps": [
+          {
+            "id": "early-unnotified-inquiry",
+            "actor": "Regulator & Pre-IPO Company",
+            "clause_gate": "Year 1 Policy Period & Prior-or-Pending Cutoff",
+            "move": "Company receives a Year 1 written inquiry or subpoena touching revenue practices; because Defense Costs stay below retention, Company does not tender notice before Year 1 policy expires.",
+            "effect": "Year 1 Carrier A's claims-made reporting window closes permanently.",
+            "source_refs": [
+              "teucrium-cna-2026",
+              "yerbae-do-2024"
+            ]
+          },
+          {
+            "id": "year3-relation-back-push",
+            "actor": "Year 3 Public D&O Carrier B",
+            "clause_gate": "Condition VI.C.1 ('Interrelatedness') & Exclusion III.D ('Prior or Pending')",
+            "move": "Deems the Year 3 $40M securities class action 'one Claim' interrelated with the Year 1 inquiry ('any common fact, circumstance, situation') first made in Year 1.",
+            "effect": "Pushes the entire $40M securities suit out of the $50M Year 3 public D&O tower.",
+            "source_refs": [
+              "teucrium-cna-2026",
+              "strategy-10q-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 fixes excess exhaustion and primary-to-excess notice routing within a single policy year without narrowing multi-year Interrelated Wrongful Acts relation-back.",
+                "L2": "L2 closes RWI Interim Breaches, crime wire sublimits, and Chapter 11 liquidating-trust carve-backs without restricting D&O relation-back to formal noticed Claims."
+              },
+              "how_stopped": "L3 restricts Interrelated Wrongful Acts relation-back strictly to prior formal Claims sharing direct proximate operative transactions, barring carriers from using unnotified informal regulatory inquiries to push later securities suits out of the current tower."
+            }
+          },
+          {
+            "id": "expired-year1-forfeiture",
+            "actor": "Expired Year 1 Carrier A",
+            "clause_gate": "Year 1 Claims-Made Reporting Cutoff ($5M Limit)",
+            "move": "Denies the pushed-back Year 3 tender as untimely by two years (and capped at $5M even if timely).",
+            "effect": "Company and officers recover $0 across both the $50M Year 3 tower and the expired $5M Year 1 policy.",
+            "source_refs": [
+              "teucrium-cna-2026",
+              "yerbae-do-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "D&O tower recovery on $40M Year 3 securities class action overlapping Year 1 inquiry",
+          "before_label": "Expected $50M Year 3 Public Tower",
+          "after_label": "Under Relation-Back Squeeze",
+          "closed_label": "Under L3 Proximate-Claim Cutoff",
+          "rows": [
+            {
+              "label": "Available D&O coverage for $40M securities suit",
+              "before_text": "$40.0M covered under $50M Year 3 tower",
+              "after_text": "$0 (pushed to expired Year 1 policy & time-barred)",
+              "closed_text": "$40.0M stays in Year 3 tower absent prior accepted notice",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 0,
+              "closed_weight": 90
+            },
+            {
+              "label": "Current D&O carrier ability to telescope to old inquiries",
+              "before_text": "Limited to identical previously litigated claims",
+              "after_text": "Sweeps any 'common fact, circumstance, or situation'",
+              "closed_text": "Confined to formal noticed Claims on identical transactions",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Reflects CNA Form CNA105914XXC Conditions § C.1 & Exclusion § D (Dec. 17, 2026) and Strategy Inc. Q1 2026 Form 10-Q (May 6, 2026).",
+          "source_refs": [
+            "teucrium-cna-2026",
+            "strategy-10q-2026",
+            "yerbae-do-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2023-06-12"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-11-25"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2023-06-12"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-07-02"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live SEC EDGAR D&O policy forms and 10-Q excluded-claims disclosures as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Exercised contractually at underwriting renewal without court judgment"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in December 2026 CNA D&O form and May 2026 Strategy Inc. Form 10-Q"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-06-12"
+          },
+          "description": "Commercial D&O carriers bound MicroStrategy's renewal policies carving out pre-June 24, 2022 investigations and all 'future interrelated wrongful acts,' prompting the 2023 Tail Agreement with Michael Saylor.",
+          "source_refs": [
+            "strategy-10q-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-07-02"
+          },
+          "description": "Yerbae Brands Corp. filed its Public Company Management Liability Policy (EX-10.10) deeming all Interrelated Wrongful Acts a single Claim first made on the earliest Claim date.",
+          "source_refs": [
+            "yerbae-do-2024"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-25"
+          },
+          "description": "CNA Form CNA105914XXC took effect (filed Dec. 17, 2026 on Form 40-17G), pairing broad 'series of common facts' Interrelatedness relation-back with Prior Notice and Prior-or-Pending inquiry exclusions.",
+          "source_refs": [
+            "teucrium-cna-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Public companies and directors/officers scaling D&O limits or rotating carriers after early regulatory inquiries or strategy shifts",
+      "moving_party": "Current-year D&O Underwriters invoking Interrelatedness / Prior-or-Pending relation-back (and renewal underwriters carving out future interrelated acts)",
+      "protection_summary": "Current-year claims-made D&O tower limits covering newly filed securities class actions and derivative suits.",
+      "protection_basis": "Public Company D&O Insuring Agreements A, B, and C.",
+      "holder_exposure": "An informal SEC inquiry, state tax dispute, or pre-IPO demand letter years earlier lets the current $50M-$100M D&O tower telescope a newly filed securities class action back into an expired or tiny pre-IPO policy year (or deny coverage entirely if the early inquiry was never noticed under that expired policy, or if renewal carriers carved out 'future interrelated wrongful acts').",
+      "mover_optionality": "D&O carriers argue narrow relatedness when policyholders want two claims under one retention in an open tower, yet argue sweeping 'series of common facts' interrelatedness to push new high-severity claims back into an expired or lower-limit prior policy period.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Current-period D&O carrier unilaterally invokes Condition VI.C.1 and Exclusions III.C-D upon tender of a new lawsuit, or imposes an Excluded-Claims endorsement at renewal.",
+        "source_refs": [
+          "teucrium-cna-2026",
+          "strategy-10q-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered whenever any prior written demand, inquiry, or investigation shares 'any common fact, circumstance, situation, transaction, or event.'",
+        "source_refs": [
+          "teucrium-cna-2026",
+          "yerbae-do-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "CNA105914XXC Condition VI.C.1 and Exclusion III.D expressly telescope related Claims back to the earliest Claim or pre-cutoff inquiry.",
+        "source_refs": [
+          "teucrium-cna-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Embedded in standard D&O general conditions and expanded via specific prior-act/interrelated-act endorsements at renewal.",
+        "source_refs": [
+          "teucrium-cna-2026",
+          "strategy-10q-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once pushed back into an expired policy year whose 60-to-90-day reporting window closed years ago (or whose lower limit is spent), commercial tower recovery is permanently lost.",
+        "source_refs": [
+          "teucrium-cna-2026",
+          "strategy-10q-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Loss of current-year D&O tower limits on major securities and fiduciary suits tied to earlier inquiries or core corporate strategies.",
+        "source_refs": [
+          "teucrium-cna-2026",
+          "strategy-10q-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Broad 'any common fact, circumstance, or situation' Interrelated Wrongful Acts clauses let your current D&O carrier push a newly filed securities class action back into an expired prior policy year triggered by an old regulatory inquiry, stranding the claim in an exhausted or late-notice dead zone."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "teucrium-cna-2026",
+      "locator": "CNA Policy Form CNA105914XXC (Dec. 17, 2026 Form 40-17G), Policy Conditions § C.1",
+      "text": "1. With respect to any Claims involving the same Wrongful Act or Interrelated Wrongful Acts, such Claims are deemed one Claim that was first made on the earlier of: a. the date on which the earliest such Claim was first made; or b. the earliest date valid notice was given by an Insured and accepted by the Insurer, under this Policy or under any prior policy, of any Wrongful Act or any fact, circumstance, situation, event, or transaction that underlies any such Claim.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "deemed one Claim that was first made on the earlier of",
+        "the date on which the earliest such Claim was first made",
+        "any fact, circumstance, situation, event, or transaction that underlies any such Claim"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "December 2026 CNA D&O Condition C.1 telescoping all causally connected Claims back to the date of the earliest Claim or prior-policy circumstance notice."
+    },
+    {
+      "source_ref": "strategy-10q-2026",
+      "locator": "Strategy Inc. Q1 2026 Form 10-Q (May 6, 2026), Commercial D&O Excluded Claims & Tail Agreement",
+      "text": "demands, investigations, suits or other proceedings entered against an insured prior to June 24, 2022, and (iii) future interrelated wrongful acts (collectively, the \"Excluded Claims\"). Concurrently, the Company entered into a new indemnification agreement with Mr. Saylor (the \"2023 Tail Agreement\"), pursuant to which he agreed to cover the Excluded Claims for $ 157,000 for an initial one-year term, with options to extend for additional one-year periods.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "entered against an insured prior to June 24, 2022, and (iii) future interrelated wrongful acts (collectively, the \"Excluded Claims\")",
+        "entered into a new indemnification agreement with Mr. Saylor (the \"2023 Tail Agreement\")"
+      ],
+      "highlight_role": "documentary",
+      "caption": "Strategy Inc. Q1 2026 Form 10-Q showing commercial D&O carriers excluding all 'future interrelated wrongful acts' tied to pre-June 2022 proceedings."
+    }
+  ],
+  "interpretation": {
+    "position": "Defining Interrelated Wrongful Acts across 'any common fact, circumstance, situation, transaction, or event' lets a newly bound D&O tower disclaim major securities litigation by pointing to an unnotified pre-IPO subpoena or older regulatory inquiry, or strip ongoing strategy risks at renewal via 'future interrelated wrongful acts' exclusions.",
+    "strongest_counterargument": "Without interrelatedness and prior-notice clauses, an insured already under SEC investigation could buy a $100M limit increase at renewal and dump the predictable follow-on class action onto new underwriters ('burning-building' adverse selection).",
+    "response": "Preventing adverse selection on known pending enforcement targets justifies excluding specifically noticed formal proceedings, not sweeping every loosely connected multi-year business decision back into an expired or low-limit policy year.",
+    "outcome": "untested",
+    "source_refs": [
+      "teucrium-cna-2026",
+      "strategy-10q-2026",
+      "yerbae-do-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "SEC EDGAR commercial D&O policy forms (2024-2026) and Strategy Inc. Form 10-Q D&O coverage disclosures (May 2026).",
+    "reviewed_sources": [
+      {
+        "id": "teucrium-cna-2026",
+        "kind": "agreement",
+        "title": "Teucrium ETF Solutions Series Trust Form 40-17G (Columbia Casualty / CNA Policy Form CNA105914XXC)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002143883, Acc. No. 0001999371-26-027782, Form 40-17G",
+        "pin_cite": "Definitions ('Interrelated Wrongful Acts'), Exclusions §§ III.C-D ('Prior Notice' & 'Prior or Pending') & Conditions § VI.C ('Interrelatedness')",
+        "url": "https://www.sec.gov/Archives/edgar/data/2143883/000199937126027782/tesst-4017g_121626.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Dec. 17, 2026 (Eff. Nov. 25, 2026)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "strategy-10q-2026",
+        "kind": "filing",
+        "title": "Strategy Inc (f/k/a MicroStrategy Incorporated) Q1 2026 Form 10-Q",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001050446, Acc. No. 0001050446-26-000031, Form 10-Q",
+        "pin_cite": "Commercial D&O Excluded Claims ('future interrelated wrongful acts') & Michael Saylor Tail Agreement Disclosure",
+        "url": "https://www.sec.gov/Archives/edgar/data/1050446/000105044626000031/mstr-20260331.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed May 6, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "yerbae-do-2024",
+        "kind": "agreement",
+        "title": "Yerbae Brands Corp. Form 10-12G Exhibit 10.10 (Palomar / Obsidian Public Company Management Liability Policy)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001978133, Acc. No. 0001493152-24-025963, EX-10.10",
+        "pin_cite": "Common Conditions § VI.A (Single-Claim Relation-Back to Earliest Interrelated Claim Date)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1978133/000149315224025963/ex10-10.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed July 2, 2024",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates relation-back and prior-inquiry exclusions across carrier rotations, IPO limit step-ups, and renewal exclusions."
+    ],
+    "documents_not_reviewed": [
+      "Confidential commercial D&O policies bound by Strategy Inc. in June 2023 and June 2025 underlying its Form 10-Q summary."
+    ],
+    "non_claims": [
+      "Where a policyholder timely notices a broad circumstance to an incumbent carrier with ample remaining limits before rotating carriers, relation-back can preserve coverage under the prior tower rather than forfeiting it."
+    ]
+  },
+  "detection_prompt": "When rotating D&O carriers, stepping up D&O limits at an IPO/de-SPAC, or accepting prior-act renewal endorsements, audit (1) the 'Interrelated Wrongful Acts' definition ('any common fact/situation' vs. direct proximate transaction), (2) whether 'Prior or Pending' sweeps in informal non-Claim 'inquiries' or 'requests' that were never reportable under the expired policy, and (3) whether renewal endorsements exclude 'future interrelated wrongful acts.'",
+  "related_advisories": [
+    "LVE-2026-0188",
+    "LVE-2026-0096",
+    "LVE-2026-0185"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

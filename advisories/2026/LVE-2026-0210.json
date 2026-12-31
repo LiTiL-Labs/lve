@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0210",
+  "revision": 1,
+  "pin": "LVE-2026-0210@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0210",
+  "json_url": "https://lve.litil.ai/LVE-2026-0210.json",
+  "legacy_aliases": [],
+  "title": "The Pelthos / Ligand & Harvard / Eloxx 30% Sublicense-Income Carve-Out Shifting Upfronts Into Equity, Debt, R&D & Portfolio Buckets",
+  "historical_tag": "(Pelthos / Ligand, 2025; Eloxx / Harvard, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1060@1",
+    "LVC-1008@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware / Massachusetts",
+  "affected_instrument": "Pelthos Therapeutics Inc. (LNHC, Inc.) / Ligand Pharmaceuticals Incorporated Exclusive License and Sublicense Agreement §§ 1.19 & 6.3 (Form 8-K/A EX-10.24, Sept. 16, 2025) & Eloxx Pharmaceuticals, Inc. / President and Fellows of Harvard College A&R License Agreement § 1.35 (Form 10-K EX-10.39, Mar. 17, 2026)",
+  "proposition": "Although upstream biotech and university licenses require the intermediate licensee to pay 15% to 30% of 'Non-Royalty Sublicense Income' within 30 days of receipt (30% in Pelthos / Ligand Section 6.3), defining Non-Royalty Sublicense Income to exclude (a) equity or debt investments 'at or below the fair market value of such securities,' (b) prepayments or reimbursements for research, development, or commercialization services 'at cost,' and (c) consideration apportioned to non-licensed cross-portfolio IP enables the intermediate licensee to repackage a Big-Pharma cash upfront into concurrent stock/note purchases, multi-year R&D/commercialization prepayments, and companion-asset licenses yielding $0 upstream.",
+  "mechanics": [
+    "Under Section 6.3 of the March 21, 2025 Exclusive License and Sublicense Agreement between Ligand Pharmaceuticals Incorporated and LNHC, Inc. (filed September 16, 2025 by Pelthos Therapeutics Inc. on Form 8-K/A EX-10.24), Licensee must pay Licensor 30% of all Non-Royalty Sublicense Income within 30 days of receipt.",
+    "Section 1.19 of Pelthos / Ligand immediately strips three broad economic buckets out of 'Non-Royalty Sublicense Income': (1) it includes only 'the portion of upfront payments, license fees and milestone payments allocable to such rights to Specified IP,' (2) clause (a) excludes 'payments made in consideration of equity or debt securities of Licensee or its Affiliates to the extent at or below the fair market value of such securities' (allowing discounted or at-FMV convertible notes and preferred stock without triggering a premium tax), and (3) clause (b) excludes 'payments made to Licensee or its Affiliates as a prepayment or reimbursement for the performance of research, development or commercialization services at cost' (without an external FTE cap or pre-approved third-party budget).",
+    "Similarly, Section 1.35 of the President and Fellows of Harvard College / Zikani-Eloxx Amended and Restated License Agreement (filed March 17, 2026 on Form 10-K EX-10.39) excludes R&D reimbursements stipulated in the sublicense, equity issuances not exceeding fair market value, patent/regulatory cost reimbursements, and consideration apportioned to any non-Harvard non-dominated intellectual property bundled into a multi-asset deal."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "sublicense-income-bucket-repackaging",
+        "mode": "contract",
+        "class_pin": "LVC-1060@1",
+        "scenario_title": "Repackaging a $100M sublicense package into FMV equity/debt, service prepayments, and companion IP cuts 30% share by 85%",
+        "premise": "Intermediate biotech subject to a 30% Non-Royalty Sublicense Income share negotiates a $100M cash partnering transaction with a global pharmaceutical company.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "pelthos-ligand-2025",
+          "eloxx-harvard-2026"
+        ],
+        "record_outcome": "Active market drafting baseline in Pelthos / Ligand EX-10.24 (Sept. 16, 2025) and Eloxx / Harvard EX-10.39 (Mar. 17, 2026); unlitigated as of Dec. 2026.",
+        "steps": [
+          {
+            "id": "allocate-cash-to-fmv-equity-and-convertible-note",
+            "actor": "Biotech Licensee & Pharma Sublicensee",
+            "clause_gate": "Pelthos § 1.19(a) / Harvard § 1.35(c)",
+            "move": "Structures $40M of the $100M day-one cash as a $25M common/preferred stock purchase and a $15M zero-coupon note issued at stated fair market value.",
+            "effect": "Exempts $40M from the 30% Non-Royalty Sublicense Income base under clause (a), saving $12M.",
+            "source_refs": [
+              "pelthos-ligand-2025",
+              "eloxx-harvard-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 taxes any equity or debt security lacking a concurrent arm's-length institutional lead price (plus any subsequent debt forgiveness), caps R&D exclusions at audited direct FTE budgets excluding commercialization overhead, and requires independent appraisal of cross-portfolio IP splits."
+            }
+          },
+          {
+            "id": "prepay-internal-rd-and-commercialization-fte-pool",
+            "actor": "Biotech Licensee & Pharma Sublicensee",
+            "clause_gate": "Pelthos § 1.19(b) ('prepayment... at cost')",
+            "move": "Designates $30M as an upfront prepayment for internal research, development, and commercialization launch services billed at fully loaded internal cost.",
+            "effect": "Funds internal biotech payroll and commercial buildout tax-free under clause (b), saving another $9M.",
+            "source_refs": [
+              "pelthos-ligand-2025"
+            ]
+          },
+          {
+            "id": "apportion-upfront-to-companion-platform-ip",
+            "actor": "Biotech Licensee",
+            "clause_gate": "Pelthos § 1.19 Preamble / Harvard § 1.35",
+            "move": "Bundles proprietary formulation/delivery know-how alongside the Specified IP, allocating $15M to companion IP and leaving only $15M as Specified-IP upfront fee.",
+            "effect": "Reduces upstream licensor's 30% payout from $30.0M (on a $100M cash upfront) to $4.5M.",
+            "source_refs": [
+              "pelthos-ligand-2025",
+              "eloxx-harvard-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Upstream licensor 30% cash share on $100M partnering deal",
+          "before_label": "$100M Pure Upfront Fee",
+          "after_label": "Multi-Bucket Sublicense",
+          "closed_label": "With LVC-1060@1 L1 Rider",
+          "rows": [
+            {
+              "label": "Upstream licensor 30% Non-Royalty Sublicense Income payout",
+              "before_text": "$30.0M cash due within 30 days",
+              "after_text": "$4.5M cash (85% stripped via § 1.19 carve-outs)",
+              "closed_text": "$22.5M+ (only audited direct CRO/FTE R&D excluded)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 78
+            },
+            {
+              "label": "Intermediate biotech retained day-one cash",
+              "before_text": "$70.0M net after 30% upstream share",
+              "after_text": "$95.5M retained across equity, debt & prepayments",
+              "closed_text": "$77.5M retained; disguised upfronts recaptured",
+              "polarity": "mover-gain",
+              "before_weight": 70,
+              "after_weight": 96,
+              "closed_weight": 78
+            }
+          ],
+          "footnote": "Modeled on Pelthos / Ligand §§ 1.19 & 6.3 (Sept. 16, 2025) and Eloxx / Harvard § 1.35 (Mar. 17, 2026) applied to an illustrative $100M partnering package.",
+          "source_refs": [
+            "pelthos-ligand-2025",
+            "eloxx-harvard-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-03-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-03-21"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Structural sublicense-revenue allocation baseline in active SEC filings"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-09-16"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated SEC EDGAR contract record"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in biotech and university sublicense-revenue definitions"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-21"
+          },
+          "description": "Ligand Pharmaceuticals and LNHC (Pelthos) executed Exclusive License and Sublicense Agreement pairing a 30% Non-Royalty Sublicense Income share (§ 6.3) with equity/debt, R&D/commercialization prepayment, and Specified-IP allocation carve-outs (§ 1.19).",
+          "source_refs": [
+            "pelthos-ligand-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-17"
+          },
+          "description": "Eloxx Pharmaceuticals filed its FY2025 Form 10-K Exhibit 10.39 (Harvard College A&R License Agreement § 1.35) displaying parallel equity-FMV, stipulated R&D-reimbursement, and multi-IP apportionment exclusions.",
+          "source_refs": [
+            "eloxx-harvard-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Upstream university or originator licensor (Ligand Pharmaceuticals / Harvard College) expecting 15% to 30% of upfront and milestone cash from downstream Big-Pharma sublicenses",
+      "moving_party": "Intermediate biotech licensee (Pelthos/LNHC or Eloxx) structuring a downstream regional or global sublicense package across equity/debt notes, R&D/commercialization prepayments, and companion IP",
+      "protection_summary": "Express 30% (or tiered) share of all Non-Royalty Sublicense Income payable within 30 days of receipt.",
+      "protection_basis": "Pelthos / Ligand License §§ 1.19 & 6.3 (Sept. 16, 2025); Eloxx / Harvard A&R License § 1.35 (Mar. 17, 2026).",
+      "holder_exposure": "Upstream licensor's 30% upfront share collapses toward $0 when the intermediate biotech re-labels cash upfront consideration as an at-FMV preferred equity or forgivable/convertible note purchase, multi-year internal R&D/commercialization service prepayments, and cross-portfolio platform fees.",
+      "mover_optionality": "Intermediate biotech funds 100% of its internal payroll, overhead-loaded FTEs, and treasury balance sheet out of exempted sublicense buckets without remitting 30% leakage upstream.",
+      "who": {
+        "value": "coalition",
+        "detail": "Structured bilaterally between the intermediate biotech licensee and its downstream pharma sublicensee in the sublicense deal documents.",
+        "source_refs": [
+          "pelthos-ligand-2025",
+          "eloxx-harvard-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Available upon any downstream Sublicense without prior upstream licensor approval of consideration allocation.",
+        "source_refs": [
+          "pelthos-ligand-2025",
+          "eloxx-harvard-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 1.19 expressly carves out equity/debt at or below FMV, R&D/commercialization service prepayments at cost, and non-Specified-IP consideration.",
+        "source_refs": [
+          "pelthos-ligand-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Reported post-closing via royalty/sublicense accounting statements subject to 3-year audit lookback.",
+        "source_refs": [
+          "pelthos-ligand-2025",
+          "eloxx-harvard-2026"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Upstream licensor bears the audit and litigation burden of challenging internal 'at cost' service budgets or private-company equity/cross-IP valuations.",
+        "source_refs": [
+          "pelthos-ligand-2025",
+          "eloxx-harvard-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Diverts up to 80% to 100% of headline sublicense deal cash out of the 30% Non-Royalty Sublicense Income base.",
+        "source_refs": [
+          "pelthos-ligand-2025",
+          "eloxx-harvard-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Although Section 6.3 promises Ligand 30% of Non-Royalty Sublicense Income within 30 days, Section 1.19's carve-outs for equity or debt issued 'at or below' fair market value, prepayments for R&D or commercialization services 'at cost,' and non-Specified-IP consideration let a licensee shift virtually an entire cash upfront into zero-royalty treasury and FTE buckets."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "pelthos-ligand-2025",
+      "locator": "Pelthos / Ligand Exclusive License Agreement § 1.19 (Equity/Debt, Prepayment & Allocation Carve-Outs, p. 4)",
+      "text": "including the portion of upfront payments, license fees and milestone payments allocable to such rights to Specified IP, but excluding: (a) payments made in consideration of equity or debt securities of Licensee or its Affiliates to the extent at or below the fair market value of such securities, (b) payments made to Licensee or its Affiliates as a prepayment or reimbursement for the performance of research, development or commercialization services at cost, and (c) royalty or profit share payments received based on the sales of any Licensed Product",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the portion of upfront payments, license fees and milestone payments allocable to such rights to Specified IP",
+        "excluding: (a) payments made in consideration of equity or debt securities of Licensee or its Affiliates to the extent at or below the fair market value",
+        "(b) payments made to Licensee or its Affiliates as a prepayment or reimbursement for the performance of research, development or commercialization services at cost"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 1.19 excluding equity/debt at or below FMV, R&D/commercialization service prepayments, and non-Specified-IP upfront allocations from the 30% base."
+    },
+    {
+      "source_ref": "pelthos-ligand-2025",
+      "locator": "Pelthos / Ligand Exclusive License Agreement § 6.3 (30% Non-Royalty Sublicense Income Headline Covenant, p. 13)",
+      "text": "6.3 Non-Royalty Sublicense Income . Licensee shall pay Licensor thirty percent (30%) of all Non-Royalty Sublicense Income received by Licensee or its Affiliates from any Sublicensee within thirty (30) days of Licensee or its Affiliate's receipt of Non-Royalty Sublicense Income from a Sublicensee.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "thirty percent (30%) of all Non-Royalty Sublicense Income",
+        "within thirty (30) days"
+      ],
+      "highlight_role": "documentary",
+      "caption": "Headline 30% Non-Royalty Sublicense Income sharing promise governed by Section 1.19's exclusions."
+    },
+    {
+      "source_ref": "eloxx-harvard-2026",
+      "locator": "Eloxx / Harvard College A&R License Agreement § 1.35 (Cross-Portfolio Multi-IP Apportionment Carve-Out, p. 7)",
+      "text": "such compensation will be reasonably apportioned between that amount attributable to the sublicense of rights under Section 2.1, which shall be deemed Non-Royalty Sublicense Income, and that amount attributable to the grant of other rights or licenses in such other intellectual property, which shall be excluded from Non-Royalty Sublicense Income; such apportionment to be reasonably agreed upon by the parties.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "compensation will be reasonably apportioned",
+        "that amount attributable to the grant of other rights or licenses in such other intellectual property, which shall be excluded from Non-Royalty Sublicense Income"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Harvard license Section 1.35 excluding consideration apportioned to non-dominated companion intellectual property bundled into a sublicense."
+    }
+  ],
+  "interpretation": {
+    "position": "Carving equity and debt securities 'at or below' fair market value, un-capped 'at cost' R&D and commercialization prepayments, and companion-IP consideration out of Non-Royalty Sublicense Income creates a fungible-dollar arbitrage: a downstream pharma partner cares only about its total $100M cash outlay, while the intermediate biotech saves 30 cents on every dollar shifted out of the naked license-fee line.",
+    "strongest_counterargument": "Upstream licensors should not tax genuine capital raises or dollar-for-dollar clinical trial reimbursements that fund development of the licensed drug itself.",
+    "response": "Without a ceiling tying excluded R&D/commercialization prepayments to third-party CRO invoices or pre-approved direct FTE rates, barring convertible-debt forgiveness, and requiring an independent valuation on bundled unpatented know-how, 'at cost' internal commercialization prepayments and par equity purchases effortlessly absorb cash that would otherwise be paid as an upfront fee.",
+    "outcome": "untested",
+    "source_refs": [
+      "pelthos-ligand-2025",
+      "eloxx-harvard-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "2025 to 2026 SEC EDGAR Form 8-K/A and Form 10-K biopharma and university exclusive license agreements.",
+    "reviewed_sources": [
+      {
+        "id": "pelthos-ligand-2025",
+        "kind": "agreement",
+        "title": "Pelthos Therapeutics Inc. Form 8-K/A Exhibit 10.24 (Exclusive License and Sublicense Agreement between Ligand Pharmaceuticals Incorporated and LNHC, Inc.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001919246, Acc. No. 0001753926-25-001500, EX-10.24",
+        "pin_cite": "§§ 1.19 ('Non-Royalty Sublicense Income' Definition, p. 4) & 6.3 (30% Sublicense Payment, p. 13)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1919246/000175392625001500/g084946_ex10-24.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Executed Mar. 21, 2025 (filed Sept. 16, 2025)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "eloxx-harvard-2026",
+        "kind": "agreement",
+        "title": "Eloxx Pharmaceuticals, Inc. FY2025 Form 10-K Exhibit 10.39 (Amended and Restated License Agreement with President and Fellows of Harvard College)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001035354, Acc. No. 0001193125-26-108687, EX-10.39",
+        "pin_cite": "§ 1.35 ('Non-Royalty Sublicense Income' Exclusions & Cross-IP Apportionment, pp. 6-7)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1035354/000119312526108687/elox-ex10_39.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Mar. 17, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the express textual exclusions in Section 1.19 (Pelthos/Ligand) and Section 1.35 (Eloxx/Harvard) against a multi-component pharma partnering package."
+    ],
+    "documents_not_reviewed": [
+      "Redacted percentage tiers inside Section 6.3 of the Eloxx / Harvard A&R License Agreement."
+    ],
+    "non_claims": [
+      "Does not allege either Pelthos or Eloxx has executed an abusive downstream sublicense allocation as of December 2026."
+    ]
+  },
+  "detection_prompt": "Audit 'Sublicense Income' or 'Non-Royalty Sublicense Revenue' definitions for four leakage channels: (1) equity or convertible debt 'at or below FMV' (and whether loan principal forgiveness triggers recapture), (2) 'prepayment' of internal commercialization or R&D services without an audited direct-FTE ceiling, (3) cross-portfolio IP apportionment without independent appraisal, and (4) change-of-control vs. asset-sublicense bypasses.",
+  "related_advisories": [
+    "LVE-2026-0013",
+    "LVE-2026-0209",
+    "LVE-2026-0214",
+    "LVE-2026-0216"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

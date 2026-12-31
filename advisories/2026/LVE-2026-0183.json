@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0183",
+  "revision": 1,
+  "pin": "LVE-2026-0183@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0183",
+  "json_url": "https://lve.litil.ai/LVE-2026-0183.json",
+  "legacy_aliases": [],
+  "title": "The Commercial Crime 'Computer Fraud' Authorized-Entry Exclusion & 91.7% Social-Engineering Wire Sublimit Cliff",
+  "historical_tag": "(Capital Southwest Travelers Bond & Argan BEC Wire Loss, 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1055@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "Texas / Maryland (Commercial Crime and Investment Company Fidelity Bonds)",
+  "affected_instrument": "Capital Southwest Corporation Travelers Casualty and Surety Investment Company Bond No. 106620088 (Form IVBB-16001 §§ II.I.1, IV.G & V.T.1 paired with Endorsement IVBB-19003 'Social Engineering Fraud Insuring Agreement', Form 40-17G, filed Dec. 2, 2025) alongside Argan, Inc. FY2025 Form 10-K Note 18 ('Other Loss' on Fraudulently-Induced Outbound Wire Transfers, filed Mar. 27, 2025)",
+  "proposition": "Commercial crime and fidelity policies advertise multi-million-dollar 'Computer Fraud' limits ($3,000,000 in Capital Southwest Corporation's December 2025 Travelers Bond) while defining 'Computer Fraud' strictly as an unauthorized direct system entry 'by a natural person or entity other than an Employee' and excluding under Section V.T.1 any loss 'resulting directly or indirectly from entries or changes made by an individual authorized to have access to a Computer System, who acts in good faith on instructions or advices received' from an impersonator, shunting business-email-compromise (BEC) and spoofed-vendor wire transfers into a $250,000 'Social Engineering Fraud' sublimit (a 91.7% coverage cliff leaving multi-million-dollar wire victims like Argan, Inc. absorbing $2.7 million in net balance-sheet losses).",
+  "mechanics": [
+    "In Capital Southwest Corporation's Travelers Bond No. 106620088 (filed Dec. 2, 2025 on Form 40-17G), Declarations Item 4 schedules a $3,000,000 Single Loss Limit ($10,000 deductible) for Insuring Agreement I.1 ('Computer Fraud'). However, Definition IV.G restricts 'Computer Fraud' strictly to 'an intentional, unauthorized, and fraudulent entry of data or computer instructions directly into ... a Computer System by a natural person or entity other than an Employee.'",
+    "Whenever an external attacker spoofs a vendor, client, or senior executive via email or voice deepfake to trick an accounts-payable employee into initiating a wire transfer, Exclusion V.T.1 bars full-limit Insuring Agreement I.1 recovery because the loss resulted 'directly or indirectly from entries or changes made by an individual authorized to have access to a Computer System, who acts in good faith on instructions or advices received by telegraph, teletype, human voice over a telephone, or by any other means' (and Insuring Agreement I.2 'Fraudulent Instructions' protects only external bank/customer instructions subject to mandatory 'Callback Verification').",
+    "Instead, employee-initiated BEC wires drop into Endorsement IVBB-19003 ('Social Engineering Fraud Insuring Agreement'), which covers 'the Insured having, in good faith, caused a transfer of funds from its own account as a result of Social Engineering Fraud' (misleading an Employee via instructions purporting to be from a Vendor, Client, or Employee), but slashes both the Single Loss Limit and Aggregate Limit by 91.7% from $3,000,000 down to $250,000, explaining why public operating companies hit by BEC schemes (such as Argan, Inc.'s $2.7 million net loss on 'fraudulently-induced outbound wire transfers' reported in FY2025 Form 10-K Note 18) routinely absorb >90% of stolen wire principal."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "crime-computer-fraud-social-engineering-cliff",
+        "mode": "contract",
+        "class_pin": "LVC-1055@1",
+        "scenario_title": "Spoofed vendor ACH/wire instruction routed from $3.0M Computer Fraud limit into $250K Social Engineering sublimit",
+        "premise": "Threat actors compromise a construction vendor's email thread, send spoofed bank-account change instructions for a $3.0M progress payment, and an authorized treasury analyst initiates the $3.0M wire in good faith.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "cswc-bond-2025",
+          "argan-10k-2025"
+        ],
+        "record_outcome": "$3.0M Computer Fraud vs. $250K Social Engineering sublimit structure verified in Capital Southwest Form 40-17G (Dec. 2, 2025); $2.7M net outbound wire-fraud hit documented in Argan FY2025 Form 10-K Note 18.",
+        "steps": [
+          {
+            "id": "spoofed-vendor-wire-release",
+            "actor": "Authorized Treasury Employee",
+            "clause_gate": "Banking Portal Wire Initiation",
+            "move": "Enters and releases a $3.0M outbound wire to a fraudulent account in good-faith reliance on an impersonated vendor invoice change.",
+            "effect": "$3.0M leaves the corporate treasury account and is swept overseas.",
+            "source_refs": [
+              "cswc-bond-2025",
+              "argan-10k-2025"
+            ]
+          },
+          {
+            "id": "authorized-entry-exclusion-bar",
+            "actor": "Crime / Fidelity Insurer",
+            "clause_gate": "Definition IV.G & Exclusion V.T.1",
+            "move": "Denies $3.0M Computer Fraud (I.1) claim because data entry into the Insured's Computer System was made by an authorized Employee acting in good faith on external instructions.",
+            "effect": "Eliminates the entire $3.0M Computer Fraud insuring agreement.",
+            "source_refs": [
+              "cswc-bond-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses cyber-war attribution, excess D&O exhaustion, and claims-made notice routing without lifting commercial crime Social Engineering wire sublimits."
+              },
+              "how_stopped": "L2 raises dedicated Social Engineering / Fraudulent Instruction wire coverage to at least 50% of the Computer Fraud limit ($1.5M+) whenever documented out-of-band callback or dual-authorization controls are executed."
+            }
+          },
+          {
+            "id": "sublimit-cliff-payout",
+            "actor": "Crime / Fidelity Insurer",
+            "clause_gate": "Endorsement IVBB-19003 ($250,000 Aggregate Sublimit)",
+            "move": "Routes claim exclusively into the Social Engineering Fraud endorsement capped at $250,000.",
+            "effect": "Insured absorbs $2.75M (91.7%) of the $3.0M stolen wire on its income statement.",
+            "source_refs": [
+              "cswc-bond-2025",
+              "argan-10k-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Crime bond indemnity on $3.0M BEC / spoofed-vendor outbound wire loss",
+          "before_label": "Headline Computer Fraud Limit",
+          "after_label": "Under § V.T.1 + IVBB-19003 Cliff",
+          "closed_label": "Under L2 >=50% Callback Rider",
+          "rows": [
+            {
+              "label": "Crime policy wire-fraud recovery",
+              "before_text": "$2.99M ($3.0M limit net of $10K deductible)",
+              "after_text": "$250K maximum sublimit (91.7% haircut)",
+              "closed_text": ">=$1.50M dedicated Fraudulent Instruction limit",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 8,
+              "closed_weight": 60
+            },
+            {
+              "label": "Uninsured corporate treasury loss absorbed",
+              "before_text": "$10K deductible only",
+              "after_text": "$2.75M net earnings charge (cf. Argan $2.7M)",
+              "closed_text": "Capped via harmonized callback-verified wire tier",
+              "polarity": "mover-gain",
+              "before_weight": 5,
+              "after_weight": 92,
+              "closed_weight": 40
+            }
+          ],
+          "footnote": "Travelers Bond No. 106620088 (Capital Southwest Form 40-17G, Dec. 2, 2025) and Argan, Inc. FY2025 Form 10-K Note 18 (Mar. 27, 2025).",
+          "source_refs": [
+            "cswc-bond-2025",
+            "argan-10k-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-12-02"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-12-02"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-01-31"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-03-27"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as to Capital Southwest's December 2025 policy and Argan's Note 18 accounting loss"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR policy and 10-K filings"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "90%+ Social Engineering sublimit gap remains standard across 2025-2026 commercial crime filings"
+      },
+      "history": [
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-01-31"
+          },
+          "description": "Argan, Inc. suffered fraudulently-induced outbound wire transfers to a third-party account, recognizing a $2.7M net loss after recovery efforts and forensic costs.",
+          "source_refs": [
+            "argan-10k-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-27"
+          },
+          "description": "Argan, Inc. reported the $2.7M net wire-fraud loss in Item 1A, Item 1C, and Note 18 of its FY2025 Form 10-K.",
+          "source_refs": [
+            "argan-10k-2025"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-12-02"
+          },
+          "description": "Capital Southwest Corporation filed Travelers Bond No. 106620088 pairing a $3.0M Computer Fraud limit and Exclusion V.T.1 authorized-entry bar with a $250,000 Social Engineering Fraud sublimit.",
+          "source_refs": [
+            "cswc-bond-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Corporate treasuries, BDCs, and funds purchasing multi-million-dollar commercial crime and cyber wire-theft coverage",
+      "moving_party": "Commercial Crime / Fidelity Underwriters enforcing authorized-entry Computer Fraud exclusions and $100K-$250K Social Engineering sublimits",
+      "protection_summary": "$3,000,000 headline Computer Systems / Computer Fraud commercial crime coverage.",
+      "protection_basis": "Travelers Form IVBB-16001 Insuring Agreement II.I.1 ($3,000,000 Single Loss Limit).",
+      "holder_exposure": "Because >85% of modern corporate wire-theft losses occur via spoofed vendor or executive payment instructions keyed into banking portals by an authorized treasury employee rather than direct hacker execution of Fedwire commands, Exclusion V.T.1 strips the $3,000,000 limit and caps recovery at $250,000.",
+      "mover_optionality": "Underwriter collects premium on a headline $3,000,000 Computer Systems limit while capping its real-world payout on the most common corporate wire-fraud vector at 8.3% of the headline limit ($250,000).",
+      "who": {
+        "value": "unilateral",
+        "detail": "Crime insurer classifies any employee-keyed wire under Exclusion V.T.1 and Endorsement IVBB-19003 upon proof-of-loss review.",
+        "source_refs": [
+          "cswc-bond-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered whenever an authorized employee enters the wire instruction in good faith reliance on spoofed vendor, client, or executive communications.",
+        "source_refs": [
+          "cswc-bond-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Definition IV.G ('other than an Employee'), Exclusion V.T.1 ('individual authorized to have access ... who acts in good faith on instructions'), and Endorsement IVBB-19003 ($250,000 sublimit) operate expressly in tandem.",
+        "source_refs": [
+          "cswc-bond-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed across separate Declarations schedules, Section V exclusions, and back-of-policy Social Engineering endorsements.",
+        "source_refs": [
+          "cswc-bond-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once outbound wires clear intermediate correspondent banks, uninsured losses above the $250,000 sublimit hit earnings directly.",
+        "source_refs": [
+          "cswc-bond-2025",
+          "argan-10k-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "91.7% reduction in crime-bond wire-theft indemnity ($3,000,000 down to $250,000).",
+        "source_refs": [
+          "cswc-bond-2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Because an accounts-payable clerk is 'authorized to have access' to the company's banking portal, clicking 'send' on a $3 million wire to a spoofed vendor account voids your $3 million Computer Fraud limit under Exclusion V.T.1 and drops recovery by 91.7% into a $250,000 Social Engineering sublimit."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "cswc-bond-2025",
+      "locator": "Travelers Bond No. 106620088 (Capital Southwest Form 40-17G), § V.T.1 & Endorsement IVBB-19003",
+      "text": "T. This bond does not cover under Insuring Agreement I, in addition to all of the other exclusions, loss: 1. resulting directly or indirectly from entries or changes made by an individual authorized to have access to a Computer System, who acts in good faith on instructions or advices received by telegraph, teletype, human voice over a telephone, or by any other means ... Aggregate Limit of Insurance - Social Engineering Fraud Insuring Agreement $250,000 ... Loss resulting directly from the Insured having, in good faith, caused a transfer of funds from its own account as a result of Social Engineering Fraud.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "entries or changes made by an individual authorized to have access to a Computer System, who acts in good faith on instructions",
+        "Aggregate Limit of Insurance - Social Engineering Fraud Insuring Agreement $250,000",
+        "caused a transfer of funds from its own account as a result of Social Engineering Fraud"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Travelers Bond § V.T.1 barring $3.0M Computer Fraud coverage whenever an authorized employee keys a wire on spoofed instructions, dropping recovery to a $250,000 Social Engineering sublimit."
+    },
+    {
+      "source_ref": "argan-10k-2025",
+      "locator": "Argan, Inc. FY2025 Form 10-K (Mar. 27, 2025), Note 18 (Other Loss)",
+      "text": "Other Loss During Fiscal 2024, the Company determined that it had been a victim of a complex criminal scheme, which resulted in fraudulently-induced outbound wire transfers to a third-party account. The Company retained specialized legal counsel and a cybersecurity services firm to assist in an independent forensic investigation of the incident and the efforts to recover the funds. The total amount of the fraud loss and the professional fees, net with funds recovered, of approximately $ 2.7 million is reflected in other income as a loss in the consolidated statement of earnings.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "fraudulently-induced outbound wire transfers to a third-party account",
+        "net with funds recovered, of approximately $ 2.7 million is reflected in other income as a loss"
+      ],
+      "highlight_role": "documentary",
+      "caption": "Argan, Inc. Note 18 recording a $2.7M net earnings loss from fraudulently-induced outbound wire transfers."
+    }
+  ],
+  "interpretation": {
+    "position": "Even when an attacker hacks a vendor's email server to inject spoofed wire routing instructions into an active invoice thread, Exclusion V.T.1 breaks the causal link to $3M Computer Fraud coverage at the final click of the Insured's accounts-payable clerk, converting a headline crime bond into a $250,000 sublimit.",
+    "strongest_counterargument": "External network hacking beyond the Insured's firewall cannot be underwritten by the Insured's crime carrier, whereas internal wire-release discipline (mandatory out-of-band phone verification to pre-registered vendor numbers) lies entirely within the Insured's treasury controls.",
+    "response": "Conditioning higher limits on documented out-of-band callback verification aligns incentives cleanly, whereas imposing a hard $250,000 ceiling even when employees execute callback procedures (e.g., defeated by AI voice-cloning or compromised vendor phone lines) leaves treasury wire exposure 90% uninsured.",
+    "outcome": "untested",
+    "source_refs": [
+      "cswc-bond-2025",
+      "argan-10k-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "SEC Form 40-17G commercial crime/fidelity bond wordings and Form 10-K BEC wire-fraud loss disclosures (2025).",
+    "reviewed_sources": [
+      {
+        "id": "cswc-bond-2025",
+        "kind": "agreement",
+        "title": "Capital Southwest Corporation Form 40-17G (Travelers Investment Company Bond No. 106620088, Forms IVBB-16001 & IVBB-19003)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000017313, Acc. No. 0000017313-25-000156, Form 40-17G",
+        "pin_cite": "Item 4 ($3M Computer Fraud Limit), § IV.G, § V.T.1 (Authorized-User Good-Faith Instruction Exclusion) & Endorsement IVBB-19003 ($250K Social Engineering Sublimit)",
+        "url": "https://www.sec.gov/Archives/edgar/data/17313/000001731325000156/a202540-17ga.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Dec. 2, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "argan-10k-2025",
+        "kind": "filing",
+        "title": "Argan, Inc. FY2025 Form 10-K (Item 1A & Note 18: Fraudulently-Induced Outbound Wire Transfers)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000100591, Acc. No. 0001558370-25-003819, Form 10-K",
+        "pin_cite": "Item 1C (p. 25) & Note 18 (p. 82: $2.7M Net Loss on Fraudulently-Induced Outbound Wire Transfers)",
+        "url": "https://www.sec.gov/Archives/edgar/data/100591/000155837025003819/agx-20250131x10k.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Mar. 27, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates employee-initiated outbound vendor/executive impersonation wires (Authorized Push Payment / BEC) as distinguished from direct external hacker execution inside the Insured's banking session."
+    ],
+    "documents_not_reviewed": [
+      "Argan, Inc.'s private commercial crime policy declarations underlying its $2.7M net loss accounting entry."
+    ],
+    "non_claims": [
+      "If an external hacker compromises the Insured's network and directly transmits an unauthorized wire instruction without any Employee entering or approving the transfer, Insuring Agreement I.1 ($3,000,000 Computer Fraud) remains triggered."
+    ]
+  },
+  "detection_prompt": "Compare the commercial crime / fidelity policy's 'Computer Fraud' and 'Funds Transfer Fraud' limits against (1) authorized-user / voluntary-parting exclusions (such as Travelers § V.T.1 excluding good-faith entries by authorized personnel), (2) the 'Social Engineering Fraud / Fraudulent Impersonation' sublimit ($100K-$250K vs. $3M-$10M headline limit), and (3) whether 'Callback Verification' is a hard condition precedent that voids even the sublimit if an employee calls a number printed on the spoofed email.",
+  "related_advisories": [
+    "LVE-2026-0179",
+    "LVE-2026-0187"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

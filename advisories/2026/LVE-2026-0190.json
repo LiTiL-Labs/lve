@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0190",
+  "revision": 1,
+  "pin": "LVE-2026-0190@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0190",
+  "json_url": "https://lve.litil.ai/LVE-2026-0190.json",
+  "legacy_aliases": [],
+  "title": "The Legence $350.9M TRA Subsidiary-Divestiture Deemed-Sale Acceleration & Non-Clawback Asymmetric Ratchet",
+  "historical_tag": "(Legence Corp. / Blackstone, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1056@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Legence Corp. Tax Receivable Agreement §§ 3.1(b) & 7.11(b) (Form 8-K EX-10.2, dated Sept. 15, 2025) paired with Q3 2026 Form 10-Q Note 14 & Condensed Consolidated Balance Sheet (filed Nov. 12, 2026)",
+  "proposition": "Legence Corp.'s September 2025 Tax Receivable Agreement with Blackstone affiliates treats any transfer of Reference Assets outside PubCo's consolidated tax group or any subsidiary deconsolidation as a synthetic 'fully Taxable transaction' priced at fair market value plus 100% of encumbering debt to accelerate TRA payouts even on tax-free spin-offs or deleveraging sales, while Section 3.1(b)'s strict non-return proviso bars any clawback of prior payouts after subsequent NOLs, IRS disallowances, or corporate tax-rate cuts, leaving $350.9 million of related-party TRA liabilities on Legence's Q3 2026 balance sheet against just $171.9 million of net deferred tax assets.",
+  "mechanics": [
+    "Under Section 7.11(b) of Legence Corp.'s Tax Receivable Agreement (Form 8-K EX-10.2, Sept. 15, 2025), if PubCo or any consolidated group member transfers any Reference Asset to a non-group corporation or deconsolidates an entity holding OpCo equity, then unless waived by the Blackstone TRA Party Representative, the transferor 'shall be treated as having disposed of such Reference Asset in a fully Taxable transaction on the date of such transfer' for deemed consideration equal to fair market value plus the full face amount of any debt to which the asset is subject.",
+    "Because Section 7.11(b) imputes a fully taxable grossed-up sale (including encumbering debt) regardless of whether the divestiture qualifies for nonrecognition (such as an IRC § 355 spin-off or § 351 contribution) or yields zero net cash proceeds after debt payoff, divesting a leveraged business unit accelerates immediate cash Tax Benefit Payments to pre-IPO insiders out of surviving corporate liquidity.",
+    "Compounding the divestiture trap, Section 3.1(b) mandates that 'no such recipient shall be required to return any portion of any previously made Tax Benefit Payment,' creating a one-way ratchet where pre-IPO TRA Members keep 100% of accelerated payouts even if Legence subsequently incurs net operating losses, faces IRS audit disallowances, or experiences a federal corporate tax-rate reduction; by September 30, 2026 (Q3 2026 Form 10-Q Note 14), secondary unit exchanges had already swelled Legence's recorded related-party TRA liability to $350.9 million ($342.7 million long-term plus $8.2 million current) against only $171.9 million of net deferred tax assets."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "legence-divestiture-nonclawback-ratchet",
+        "mode": "contract",
+        "class_pin": "LVC-1056@1",
+        "scenario_title": "Leveraged subsidiary divestiture triggers debt-grossed-up TRA cash payout with zero post-loss clawback",
+        "premise": "Carrying $350.9M of related-party TRA debt against $171.9M of net DTAs, PubCo deconsolidates or spins off an encumbered subsidiary holding Reference Assets and later suffers a tax-rate cut or operating loss.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "lgn-tra-2025",
+          "lgn-10q-2026",
+          "lgn-424b4-2025"
+        ],
+        "record_outcome": "April 2026 secondary exchanges pushed recorded related-party TRA liability to $350.9M vs. $171.9M net DTAs as of Q3 2026; §§ 7.11(b) and 3.1(b) remain active.",
+        "steps": [
+          {
+            "id": "secondary-exchange-dta-gap",
+            "actor": "Blackstone TRA Members & PubCo",
+            "clause_gate": "Exchange Agmt & TRA Note 14",
+            "move": "Execute 2025 IPO and Jan./Apr. 2026 secondary unit exchanges adding $143.6M of TRA liabilities.",
+            "effect": "Recorded related-party TRA liability reaches $350.9M against only $171.9M of net deferred tax assets after valuation allowances.",
+            "source_refs": [
+              "lgn-10q-2026",
+              "lgn-424b4-2025"
+            ]
+          },
+          {
+            "id": "deemed-taxable-divestiture",
+            "actor": "TRA Party Representative",
+            "clause_gate": "TRA § 7.11(b) Transfers of Corporate Assets",
+            "move": "Treats any external corporate transfer or subsidiary deconsolidation as a 'fully Taxable transaction' for FMV plus 100% of encumbering debt.",
+            "effect": "Accelerates immediate cash Tax Benefit Payments even on a tax-free spin-off or zero-net-cash debt-deleveraging divestiture.",
+            "source_refs": [
+              "lgn-tra-2025"
+            ]
+          },
+          {
+            "id": "one-way-non-return-lock",
+            "actor": "TRA Recipients",
+            "clause_gate": "TRA § 3.1(b) No-Return Proviso",
+            "move": "Retain 100% of prior and accelerated Tax Benefit Payments when subsequent NOLs, audit disallowances, or federal tax-rate cuts erase actual tax savings.",
+            "effect": "PubCo absorbs 100% of the asymmetric tax shortfall with zero reimbursement or clawback recourse.",
+            "source_refs": [
+              "lgn-tra-2025",
+              "lgn-10q-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 restricts Section 7.11(b) divestiture acceleration to actual recognized taxable gain, but leaves prior annual Tax Benefit Payments immune from clawback when later NOLs or rate cuts hit.",
+                "L2": "L2 holds a 15% rolling 36-month reserve against IRS audit disallowances, which still expires before long-cycle valuation allowances ($350.9M TRA vs. $171.9M net DTA) or federal tax-rate cuts reconcile."
+              },
+              "how_stopped": "L3 caps cumulative lifetime TRA payouts at 85% of verified actual cash income taxes saved on filed returns (with transferee pay-as-you-go assumption on spin-offs and bilateral audit/loss reconciliation)."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "PubCo balance-sheet TRA exposure & divestiture cash leakage ($350.9M Q3 2026 liability)",
+          "before_label": "Symmetric 85% Realized Tax Share",
+          "after_label": "Under §§ 7.11(b) & 3.1(b) Ratchet",
+          "closed_label": "Under L3 Realized-Cash Cap Rider",
+          "rows": [
+            {
+              "label": "PubCo protection against phantom / reversed tax benefits",
+              "before_text": "Payments track net realized cash tax reductions",
+              "after_text": "$350.9M TRA debt vs $171.9M DTA + zero clawback",
+              "closed_text": "Capped at 85% of verified filed-return tax savings",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 25,
+              "closed_weight": 85
+            },
+            {
+              "label": "Sponsor TRA extraction on leveraged unit spin-offs",
+              "before_text": "Transferee assumes realized tax-sharing slice",
+              "after_text": "Immediate deemed taxable sale at FMV + 100% debt",
+              "closed_text": "Taxed solely on actual recognized cash tax gain",
+              "polarity": "mover-gain",
+              "before_weight": 30,
+              "after_weight": 90,
+              "closed_weight": 30
+            }
+          ],
+          "footnote": "Legence Corp. Form 8-K EX-10.2 (Sept. 15, 2025) and Q3 2026 Form 10-Q Note 14 (Nov. 12, 2026).",
+          "source_refs": [
+            "lgn-tra-2025",
+            "lgn-10q-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-09-15"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-09-15"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-04-09"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-09-15"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "No judicial challenge filed as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated live SEC EDGAR Up-C contract stack"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active with $350.9M recorded TRA liability per Nov. 12, 2026 Form 10-Q"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-09-15"
+          },
+          "description": "Legence Corp. closed its Up-C IPO and executed the Tax Receivable Agreement (EX-10.2) with Blackstone-affiliated Legence Parent and Legence Parent II ($274.6M initial discounted / $413.1M undiscounted early-termination estimate).",
+          "source_refs": [
+            "lgn-tra-2025",
+            "lgn-424b4-2025"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-09"
+          },
+          "description": "January and April 2026 secondary exchanges added $143.6M of incremental TRA liabilities ($9.8M overallotment + $133.8M April secondary) exceeding net deferred tax asset additions.",
+          "source_refs": [
+            "lgn-10q-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-12"
+          },
+          "description": "Q3 2026 Form 10-Q reported $350.9M total recorded related-party TRA liability ($342.7M long-term + $8.2M current) against $171.9M of net deferred tax assets.",
+          "source_refs": [
+            "lgn-10q-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Legence Corp. public Class A stockholders and corporate treasury executing subsidiary divestitures or absorbing future tax-rate/NOL shifts",
+      "moving_party": "Blackstone-affiliated TRA Members (Legence Parent and Legence Parent II) and TRA Party Representative",
+      "protection_summary": "Sharing 85% of actual realized U.S. federal, state, and local cash income-tax savings while retaining 15% inside PubCo.",
+      "protection_basis": "Legence Corp. Tax Receivable Agreement § 3.1(a)-(b) & Q3 2026 Form 10-Q Note 14.",
+      "holder_exposure": "Selling, spinning off, or deconsolidating an encumbered subsidiary triggers an immediate synthetic 'fully Taxable' TRA cash payout measured on fair market value plus assumed debt (even on a tax-free or zero-net-cash transaction), and zero dollars can ever be clawed back when subsequent losses, valuation allowances ($350.9M TRA debt vs. $171.9M net DTA), or corporate tax cuts wipe out PubCo's actual tax savings.",
+      "mover_optionality": "TRA Party Representative holds unilateral consent leverage over subsidiary restructurings and locks in irreversible cash payouts immune from future tax-rate cuts, NOLs, or audit reversals.",
+      "who": {
+        "value": "unilateral",
+        "detail": "TRA Party Representative retains unilateral veto/waiver authority over Section 7.11(b) deconsolidation accelerations and collects irreversible Section 3.1(b) payouts.",
+        "source_refs": [
+          "lgn-tra-2025"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered upon any external corporate transfer of Reference Assets or subsidiary deconsolidation, alongside annual exchanges already expanding TRA debt to $350.9M.",
+        "source_refs": [
+          "lgn-tra-2025",
+          "lgn-10q-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 7.11(b) expressly imputes a fully taxable disposition at FMV plus encumbering debt, while Section 3.1(b) expressly bars returning any prior Tax Benefit Payment.",
+        "source_refs": [
+          "lgn-tra-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Filed in Sept. 15, 2025 Form 8-K EX-10.2 and tracked in Q3 2026 Form 10-Q Note 14.",
+        "source_refs": [
+          "lgn-tra-2025",
+          "lgn-10q-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Section 3.1(b) prohibits requiring any TRA Party to return any portion of previously paid Tax Benefit Payments.",
+        "source_refs": [
+          "lgn-tra-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Portfolio-divestiture cash retention and balance-sheet solvency ($350.9M related-party TRA liability vs. $171.9M net deferred tax assets).",
+        "source_refs": [
+          "lgn-tra-2025",
+          "lgn-10q-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "If Legence spins off or deconsolidates a leveraged subsidiary, Section 7.11(b) of its TRA forces it to pay Blackstone affiliates as though it sold the assets in a fully taxable cash deal for fair market value plus 100% of the debt, and Section 3.1(b) bars clawing back a cent even when valuation allowances already leave Legence carrying $350.9 million of TRA debt against only $171.9 million of net deferred tax assets."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "lgn-tra-2025",
+      "locator": "Legence Corp. Tax Receivable Agreement (EX-10.2), § 7.11(b) Transfers of Corporate Assets",
+      "text": "If the Corporate Taxpayer or any member of a group described in Section 7.11(a) transfers (or is deemed to transfer) one or more Reference Assets to a corporation ... other than a member of a group described in Section 7.11(a) ... such entity ... shall be treated as having disposed of such Reference Asset in a fully Taxable transaction on the date of such transfer. The consideration deemed to be received by such entity shall be equal to the fair market value of the transferred Reference Assets plus the amount of any debt to which such Reference Assets is subject.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "treated as having disposed of such Reference Asset in a fully Taxable transaction on the date of such transfer",
+        "fair market value of the transferred Reference Assets",
+        "plus the amount of any debt to which such Reference Assets is subject"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 7.11(b) imputing a synthetic fully taxable sale at fair market value plus 100% of encumbering debt whenever Reference Assets leave the consolidated group."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining Section 7.11(b)'s synthetic debt-grossed-up deemed-taxable-sale rule on subsidiary transfers with Section 3.1(b)'s absolute non-clawback ratchet forces PubCo to pay real cash for phantom or unrecoverable tax benefits while carrying a $350.9 million related-party TRA liability more than double its $171.9 million net deferred tax assets.",
+    "strongest_counterargument": "Without Section 7.11(b), PubCo could drop high-basis Reference Assets into an unconsolidated corporate subsidiary or spinco and strand the TRA Parties' step-up deductions outside the consolidated return.",
+    "response": "Anti-stranding protection requires either having a transferee corporation assume its allocable pay-as-you-go TRA slice or taxing only actual recognized cash tax savings, rather than imputing phantom debt-inclusive taxable gain with zero clawback on subsequent losses or rate cuts.",
+    "outcome": "untested",
+    "source_refs": [
+      "lgn-tra-2025",
+      "lgn-10q-2026",
+      "lgn-424b4-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware Up-C Tax Receivable Agreement and SEC Form 8-K / Form 10-Q disclosures (2025-2026).",
+    "reviewed_sources": [
+      {
+        "id": "lgn-tra-2025",
+        "kind": "agreement",
+        "title": "Legence Corp. Form 8-K Exhibit 10.2 (Tax Receivable Agreement, dated September 15, 2025)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002052568, Acc. No. 0001193125-25-203770, EX-10.2",
+        "pin_cite": "§ 3.1(b) (No-Return Proviso), § 4.1 & § 7.11(b) (Transfers of Corporate Assets & Deconsolidation)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2052568/000119312525203770/d942093dex102.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Sept. 15, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lgn-10q-2026",
+        "kind": "filing",
+        "title": "Legence Corp. Q3 2026 Form 10-Q (For the Period Ended September 30, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002052568, Acc. No. 0002052568-26-000036",
+        "pin_cite": "Condensed Consolidated Balance Sheet (p. 5) & Note 14 (p. 35: $350.9M TRA Liability vs. $171.9M Net DTA)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2052568/000205256826000036/lgn-20260930.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Nov. 12, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lgn-424b4-2025",
+        "kind": "filing",
+        "title": "Legence Corp. Rule 424(b)(4) Final IPO Prospectus",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002052568, Acc. No. 0001193125-25-202469",
+        "pin_cite": "Risk Factors & Unaudited Pro Forma Financial Information ($413.1M Undiscounted / $274.6M Discounted TRA Estimate)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2052568/000119312525202469/d833270d424b4.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Sept. 15, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Balance-sheet figures reflect Legence Corp.'s unaudited Condensed Consolidated Balance Sheet as of September 30, 2026 ($342.729M noncurrent + $8.150M current TRA liability = $350.879M; $171.9M net deferred tax assets)."
+    ],
+    "documents_not_reviewed": [
+      "Underlying OpCo Exchange Agreement schedules and private valuation-allowance tax projections behind the $171.9M net DTA mark."
+    ],
+    "non_claims": [
+      "Future upward remeasurement or release of deferred-tax valuation allowances could narrow the gap between Legence's $171.9M net DTA and $350.9M TRA liability if future consolidated taxable earnings expand substantially."
+    ]
+  },
+  "detection_prompt": "Inspect Tax Receivable Agreement 'Transfers of Corporate Assets' / deconsolidation clauses (typically § 7.11(b)) alongside § 3.1(b) non-return provisos and balance-sheet Note disclosures comparing recorded TRA liabilities against net deferred tax assets after valuation allowances.",
+  "related_advisories": [
+    "LVE-2026-0189",
+    "LVE-2026-0132",
+    "LVE-2026-0133",
+    "LVE-2026-0155"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

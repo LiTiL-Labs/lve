@@ -1,0 +1,293 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0200",
+  "revision": 1,
+  "pin": "LVE-2026-0200@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0200",
+  "json_url": "https://lve.litil.ai/LVE-2026-0200.json",
+  "legacy_aliases": [],
+  "title": "The Lincoln National 100%/102% Tax-Proposal & Rating-Criteria Par-Call Strip Bypassing Treasury + 40 Bps Make-Whole Protection",
+  "historical_tag": "(Lincoln National Third Supplemental Subordinated Indenture, June 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1058@1",
+    "LVC-1024@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Lincoln National Corporation Third Supplemental Subordinated Indenture §§ 1.1 & 3.1(a) (dated June 29, 2026 with The Bank of New York Mellon, as Trustee; filed June 29, 2026 on Form 8-K EX-4.2)",
+  "proposition": "While Section 3.1(a)(ii) of Lincoln National's June 29, 2026 Third Supplemental Subordinated Indenture promises holders a Treasury Rate + 40 bps Make-Whole Amount on any optional redemption prior to the July 15, 2036 Par Call Period, Sections 3.1(a)(iii)-(iv) and 1.1 allow the Company to redeem the entire issue at 100% of par upon a 'Tax Event' triggered merely by an 'officially announced proposed change' in tax rules or a written audit challenge threatened against any unrelated taxpayer on substantially similar securities, or at 102% of par upon any rating-agency equity-credit clarification ('Rating Agency Event'), stripping above-par call protection whenever falling rates coincide with routine tax or rating proposals.",
+  "mechanics": [
+    "Under Section 3.1(a)(i)-(ii), Lincoln National cannot call the Subordinated Notes at par until the three-month Par Call Period preceding July 15, 2036 (or subsequent Interest Reset Dates); any earlier optional redemption must pay the greater of 100% of principal and the Make-Whole Amount (present value of remaining principal and interest to the next Interest Reset Date discounted semi-annually at Treasury Rate + 40 basis points).",
+    "Sections 3.1(a)(iii) and (iv) carve two whole-issue special-redemption overrides out of that 10-year Make-Whole lock: within 90 days after a 'Tax Event' or 'Regulatory Capital Event,' Lincoln National may redeem the Subordinated Notes in whole at 100% of principal, and within 90 days after a 'Rating Agency Event,' it may redeem them in whole at 102% of principal.",
+    "Section 1.1 defines both triggers with hair-trigger breadth: a 'Tax Event' requires no enacted statute and no IRS audit of Lincoln National, firing instead upon an independent counsel opinion citing '(i) ... any officially announced proposed change' in U.S. tax laws or regulations, '(ii) ... any notice or announcement of intent to issue or adopt any such official pronouncement,' or '(iii) ... a threatened challenge asserted in writing against any taxpayer that has raised capital through the issuance of securities that are substantially similar to the Subordinated Notes'; meanwhile, a 'Rating Agency Event' fires whenever any NRSRO publishing a rating for Lincoln National 'amends, clarifies or changes the criteria it uses to assign equity credit' so as to shorten equity-credit duration or lower assigned equity credit by any increment."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "lnc-tax-proposal-par-call-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1058@1",
+        "scenario_title": "100% par redemption of premium hybrid notes via proposed tax notice or peer-audit opinion",
+        "premise": "Long-term Treasury yields decline 150 bps prior to 2036, pushing the Subordinated Notes to 114% of par (with a ~116% Treasury + 40 bps Make-Whole price), when Treasury announces a proposed hybrid-interest regulation or an unrelated issuer receives a written IRS audit challenge.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "lnc-supp-2026"
+        ],
+        "record_outcome": "Operative redemption terms in Lincoln National's June 29, 2026 Third Supplemental Subordinated Indenture (Form 8-K EX-4.2).",
+        "steps": [
+          {
+            "id": "rate-drop-premium-build",
+            "actor": "Secondary Bond Market",
+            "clause_gate": "3rd Supp. Indenture § 3.1(a)(ii)",
+            "move": "Prices the Subordinated Notes well above par in reliance on Treasury + 40 bps Make-Whole protection through the 2036 Par Call Period.",
+            "effect": "Optional refinancing under § 3.1(a)(ii) would require paying full Make-Whole premium to bondholders.",
+            "source_refs": [
+              "lnc-supp-2026"
+            ]
+          },
+          {
+            "id": "proposed-tax-opinion-trigger",
+            "actor": "Lincoln National & Tax Counsel",
+            "clause_gate": "3rd Supp. Indenture § 1.1 ('Tax Event' prongs (i)-(iii))",
+            "move": "Obtains an independent counsel opinion based on an officially announced proposed tax change or a written challenge threatened against an unrelated taxpayer on similar hybrid notes.",
+            "effect": "Establishes a contractual 'Tax Event' despite zero enacted statute and zero IRS audit of Lincoln National.",
+            "source_refs": [
+              "lnc-supp-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 restricts Tax Event 100% par redemptions solely to enacted statutory or final regulatory amendments or binding administrative determinations directly applicable to the Company, excluding proposed announcements and third-party taxpayer audits."
+            }
+          },
+          {
+            "id": "par-call-execution",
+            "actor": "Lincoln National Corporation",
+            "clause_gate": "3rd Supp. Indenture § 3.1(a)(iii) & (c)",
+            "move": "Delivers 10-to-60-day redemption notice within 90 days of the Tax Event to redeem 100% of the Subordinated Notes at 100% of principal.",
+            "effect": "Retires above-par notes at 100 cents on the dollar, bypassing the entire Make-Whole Amount.",
+            "source_refs": [
+              "lnc-supp-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Redemption payout on $100 par Subordinated Notes trading at 114% prior to 2036",
+          "before_label": "§ 3.1(a)(ii) Make-Whole Baseline",
+          "after_label": "Under § 3.1(a)(iii) Proposed-Tax Call",
+          "closed_label": "Under L1 Enacted-Law Rider",
+          "rows": [
+            {
+              "label": "Bondholder redemption realization",
+              "before_text": "100% par + Treasury+40bps Make-Whole (~116%)",
+              "after_text": "100% par ($0 Make-Whole; ~14-16 pt loss)",
+              "closed_text": "Make-Whole preserved unless enacted law hits issuer",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 20,
+              "closed_weight": 90
+            },
+            {
+              "label": "Issuer opportunistic below-market call savings",
+              "before_text": "Locked out of par call until Apr.-July 2036",
+              "after_text": "100% par call on proposed tax rule / 102% rating tweak",
+              "closed_text": "Blocked on unpassed proposals or third-party audits",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Lincoln National Corporation Third Supplemental Subordinated Indenture §§ 1.1 & 3.1(a) (June 29, 2026).",
+          "source_refs": [
+            "lnc-supp-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-06-29"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-06-29"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "No Tax Event or Rating Agency Event special redemption exercised as of December 2026"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-06-29"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated active June 2026 supplemental subordinated indenture"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "No judicial ruling as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active through final maturity in 2066/2067 unless earlier redeemed"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-29"
+          },
+          "description": "Lincoln National Corporation and The Bank of New York Mellon executed the Third Supplemental Subordinated Indenture governing Subordinated Notes due 2066/2067.",
+          "source_refs": [
+            "lnc-supp-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-29"
+          },
+          "description": "Lincoln National filed the Third Supplemental Subordinated Indenture publicly on SEC Form 8-K Exhibit 4.2.",
+          "source_refs": [
+            "lnc-supp-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Institutional bondholders purchasing 40-year subordinated hybrid notes priced for 10 years of Treasury + 40 bps Make-Whole call protection through 2036",
+      "moving_party": "Issuer (Lincoln National Corporation)",
+      "protection_summary": "Ten-year Make-Whole redemption protection (Treasury Rate + 40 bps) prior to the July 15, 2036 Par Call Period.",
+      "protection_basis": "Third Supplemental Subordinated Indenture §§ 1.1 & 3.1(a)(ii) (June 29, 2026).",
+      "holder_exposure": "If benchmark yields fall and the notes trade at 110%-120% of par, an unpassed Treasury Greenbook/proposed regulation notice, a peer insurer's IRS audit challenge, or a minor rating-agency hybrid-methodology clarification lets the issuer call the entire issue at 100% or 102% of par, wiping out up to 18-20 points of market premium.",
+      "mover_optionality": "Issuer holds a free 90-day option to refinance high-coupon notes at 100% or 102% whenever tax proposals or rating-agency criteria updates arrive during a lower-rate environment, while simply declining to exercise the option if rates have risen.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Redemption within 90 days of a Tax Event (via issuer-commissioned counsel opinion) or Rating Agency Event rests solely at the Company's option.",
+        "source_refs": [
+          "lnc-supp-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered within a 90-day window following any proposed tax change, peer-taxpayer audit threat, or rating-criteria equity-credit clarification.",
+        "source_refs": [
+          "lnc-supp-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 3.1(a)(iii)-(iv) expressly sets 100% and 102% redemption prices and Section 1.1 expressly includes 'any officially announced proposed change,' 'threatened challenge ... against any taxpayer,' and rating-criteria clarifications.",
+        "source_refs": [
+          "lnc-supp-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Redeemable on 10 to 60 days' notice to Holders without bondholder consent (subject only to applicable Capital Regulator approval if treated as Tier 2 capital).",
+        "source_refs": [
+          "lnc-supp-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once redemption funds are deposited on 10-60 days' notice, interest ceases to accrue and the notes are retired at 100% or 102%.",
+        "source_refs": [
+          "lnc-supp-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Elimination of Treasury + 40 bps Make-Whole premium and seizure of secondary-market price appreciation above 100%/102% of par.",
+        "source_refs": [
+          "lnc-supp-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Lincoln National's June 2026 subordinated indenture promises Treasury + 40 bps Make-Whole protection until 2036, yet lets the insurer wipe out that Make-Whole and call the entire bond at 100% of par on a mere proposed tax announcement or an audit threat against a different taxpayer, or at 102% whenever a rating agency tweaks its equity-credit rules."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "lnc-supp-2026",
+      "locator": "Lincoln National Third Supplemental Subordinated Indenture (EX-4.2), § 3.1(a)(ii)-(iv) (p. 8)",
+      "text": "(ii) in whole or in part, on any date that is not within a Par Call Period, at a redemption price equal to the greater of (i) the principal amount of the Subordinated Notes being redeemed and (ii) the Make-Whole Amount; (iii) in whole, but not in part, within 90 days after the occurrence of a Tax Event or a Regulatory Capital Event at a redemption price equal to 100% of the principal amount of the Subordinated Notes being redeemed; or (iv) in whole, but not in part, within 90 days after the occurrence of a Rating Agency Event at a redemption price equal to 102% of the principal amount",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the greater of (i) the principal amount of the Subordinated Notes being redeemed and (ii) the Make-Whole Amount",
+        "within 90 days after the occurrence of a Tax Event or a Regulatory Capital Event at a redemption price equal to 100% of the principal amount",
+        "within 90 days after the occurrence of a Rating Agency Event at a redemption price equal to 102% of the principal amount"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 3.1(a) juxtaposing the pre-2036 Make-Whole redemption price directly against the 100% Tax/Regulatory Event and 102% Rating Agency Event whole-issue par calls."
+    }
+  ],
+  "interpretation": {
+    "position": "Keying a 100% par-call Tax Event to unpassed proposed tax changes or audit threats against unrelated third-party issuers, alongside a 102% call on any rating-criteria equity-credit adjustment, converts asymmetric tax and methodology protection into an opportunistic refinancing option when market yields fall.",
+    "strongest_counterargument": "Issuers issue 40-year subordinated hybrid notes instead of common or preferred equity specifically for tax-deductible coupon treatment and rating-agency equity credit; waiting until an adverse proposed tax rule is enacted with retroactive effective dates could trap the insurer before it can refinance.",
+    "response": "Retroactivity risk justifies calling upon actual legislative committee passage or a direct IRS notice to the issuer, whereas allowing a 100% par strip on unpassed Treasury proposals or third-party taxpayer audits (which routinely lapse without affecting the issuer) lets the issuer capture 15+ points of bondholder duration value for a tax loss that never materializes.",
+    "outcome": "untested",
+    "source_refs": [
+      "lnc-supp-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "New York corporate and insurance hybrid-subordinated indenture market baseline (SEC Form 8-K EX-4.2, June 2026).",
+    "reviewed_sources": [
+      {
+        "id": "lnc-supp-2026",
+        "kind": "agreement",
+        "title": "Lincoln National Corporation Form 8-K Exhibit 4.2 (Third Supplemental Subordinated Indenture dated as of June 29, 2026 with The Bank of New York Mellon, as Trustee)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000059558, Acc. No. 0001193125-26-288480, EX-4.2",
+        "pin_cite": "§ 1.1 ('Make-Whole Amount', 'Rating Agency Event', 'Tax Event', pp. 3-5) & § 3.1(a)(i)-(iv) (p. 8)",
+        "url": "https://www.sec.gov/Archives/edgar/data/59558/000119312526288480/d146146dex42.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Dated & filed June 29, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the contractual interaction between the Section 3.1(a)(ii) Make-Whole clause and the Section 1.1 / Section 3.1(a)(iii)-(iv) Tax Event and Rating Agency Event 100%/102% special-call clauses."
+    ],
+    "documents_not_reviewed": [
+      "Base Subordinated Indenture Article XI mechanical notice boilerplate incorporated by reference into Section 3.1."
+    ],
+    "non_claims": [
+      "Hybrid subordinated notes are priced in the institutional insurance-capital market with disclosed 100% Tax Event and 102% Rating Agency Event call provisions designed to satisfy S&P, Moody's, and Fitch intermediate equity-credit permanence guidelines."
+    ]
+  },
+  "detection_prompt": "In corporate, utility, and hybrid subordinated indentures containing Make-Whole protection, inspect every Special, Extraordinary, Tax Event, and Rating Agency Event redemption definition to determine whether 100%-102% par calls can be triggered by unpassed proposed tax announcements, audit threats against unrelated third-party taxpayers, or incremental rating-methodology clarifications.",
+  "related_advisories": [
+    "LVE-2026-0042",
+    "LVE-2026-0043",
+    "LVE-2026-0159"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

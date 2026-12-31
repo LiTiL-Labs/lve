@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0188",
+  "revision": 1,
+  "pin": "LVE-2026-0188@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0188",
+  "json_url": "https://lve.litil.ai/LVE-2026-0188.json",
+  "legacy_aliases": [],
+  "title": "The Harvard $15M Excess D&O 90-Day Claims-Made Reporting Cutoff & Actual-Knowledge / No-Prejudice Forfeiture",
+  "historical_tag": "(President & Fellows of Harvard College v. Zurich American Ins. Co., 1st Cir. 2023)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1055@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "Massachusetts",
+  "affected_instrument": "Zurich American Insurance Company $15,000,000 Follow-Form Excess Claims-Made-and-Reported Policy (excess of AIG / National Union $25,000,000 Primary Policy, Policy Period Nov. 1, 2014 to Nov. 1, 2015), adjudicated in President and Fellows of Harvard College v. Zurich American Insurance Company, 77 F.4th 33 (1st Cir. Aug. 9, 2023) (No. 22-1938)",
+  "proposition": "Although Harvard notified its $25 million primary insurer (AIG) within two days of being sued by Students for Fair Admissions on November 17, 2014 and contended that its $15 million follow-form excess insurer (Zurich) possessed actual contemporaneous knowledge of the nationally publicized affirmative-action lawsuit well before the reporting cutoff, Harvard did not send direct formal written notice to Zurich until May 23, 2017 (missing the January 30, 2016 90-day post-policy-expiration reporting deadline); in 77 F.4th 33, the First Circuit affirmed total forfeiture of the $15 million excess policy without allowing discovery into Zurich's actual knowledge, holding under Massachusetts law that claims-made-and-reported cutoffs are strictly enforced with zero notice-prejudice protection and zero actual-notice exception.",
+  "mechanics": [
+    "For the November 1, 2014 to November 1, 2015 policy year, Harvard purchased a $25,000,000 primary claims-made liability policy from AIG (National Union) and a $15,000,000 secondary follow-form excess policy from Zurich. The AIG primary policy deferred reporting until class-action certification or 50% retention erosion, 'provided, however, that in all events, all Claims ... must be reported to the Insurer no later than ninety (90) days after the end of the Policy Period' (January 30, 2016). Zurich's excess policy separately required, 'As a condition precedent to exercising any rights under this policy,' that Harvard give 'the Underwriter [Zurich] written notice of any claim ... in the same manner required by the terms and conditions of the [AIG] Policy.'",
+    "When Students for Fair Admissions sued Harvard on November 17, 2014 (launching nearly a decade of litigation culminating in the U.S. Supreme Court, exhausting AIG's $25,000,000 primary layer), Harvard gave timely written notice to AIG on November 19, 2014, but neglected to transmit separate formal written notice to excess carrier Zurich until May 23, 2017. Zurich denied the entire $15,000,000 excess layer for missing the January 30, 2016 90-day cutoff.",
+    "Writing for a unanimous First Circuit panel on August 9, 2023 (77 F.4th 33, 38-40), Judge Selya affirmed summary judgment for Zurich and denied Rule 56(d) discovery into whether Zurich already knew of the front-page SFFA lawsuit through media coverage or underwriting files, labeling Harvard's actual-knowledge argument 'little more than gaslighting' because equating actual notice with compliance is 'simply another way of arguing that Zurich was not prejudiced by the lack of timely written notice,' which would 'impermissibly collapse the critical distinction that the SJC has made between occurrence-based and claims-made policies.'"
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "harvard-zurich-90-day-excess-notice-forfeiture",
+        "mode": "contract",
+        "class_pin": "LVC-1055@1",
+        "scenario_title": "Timely noticed $25M primary claim forfeiting $15M excess layer after missing 90-day post-expiration excess notice cutoff",
+        "premise": "Policyholder timely notifies its $25M primary D&O/liability carrier two days after a landmark lawsuit is filed during the 2014-2015 policy year, but sends formal written notice to its $15M follow-form excess carrier in May 2017 as appellate defense costs burn toward $25M.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "harvard-1stcir-2023"
+        ],
+        "record_outcome": "Summary judgment for Zurich affirmed by the First Circuit in 77 F.4th 33 (Aug. 9, 2023); $15,000,000 excess layer forfeited in full.",
+        "steps": [
+          {
+            "id": "primary-only-timely-tender",
+            "actor": "Harvard Risk Management",
+            "clause_gate": "AIG Primary Policy ($25M) vs. Zurich Excess Policy ($15M)",
+            "move": "Delivers written notice of the Nov. 17, 2014 SFFA lawsuit to Primary Insurer AIG on Nov. 19, 2014, but omits separate written notice to Excess Insurer Zurich before the Jan. 30, 2016 (90-day post-expiration) cutoff.",
+            "effect": "Primary $25M layer responds in full, while Zurich's separate 90-day written-notice window closes silently.",
+            "source_refs": [
+              "harvard-1stcir-2023"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 endorses follow-form excess layers so timely written notice delivered to the Primary Insurer satisfies excess reporting conditions (or bars late-transmittal forfeiture absent actual material prejudice to the Excess Insurer)."
+            }
+          },
+          {
+            "id": "excess-condition-precedent-denial",
+            "actor": "Zurich American Insurance Co.",
+            "clause_gate": "Excess Notice Condition Precedent (90-Day Hard Cutoff)",
+            "move": "Denies Harvard's May 23, 2017 tender of the $15M excess layer strictly for missing the Jan. 30, 2016 written-notice deadline without alleging prejudice.",
+            "effect": "Disclaims the entire $15,000,000 excess limit as SFFA litigation costs exhaust AIG's $25M primary layer.",
+            "source_refs": [
+              "harvard-1stcir-2023"
+            ]
+          },
+          {
+            "id": "first-circuit-no-prejudice-affirmance",
+            "actor": "U.S. Court of Appeals for the First Circuit",
+            "clause_gate": "Massachusetts Claims-Made Strict-Compliance Rule (77 F.4th at 38-40)",
+            "move": "Affirms summary judgment for Zurich and denies discovery into Zurich's actual contemporaneous knowledge, holding notice-prejudice immunity absolute on claims-made-and-reported policies.",
+            "effect": "Harvard permanently forfeits $15,000,000 in excess coverage.",
+            "source_refs": [
+              "harvard-1stcir-2023"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Follow-form excess coverage ($15M Zurich layer above $25M AIG primary layer on SFFA litigation)",
+          "before_label": "Expected $40M Combined Tower",
+          "after_label": "Under 77 F.4th 33 Excess Forfeiture",
+          "closed_label": "Under L1 Primary-Notice Routing Rider",
+          "rows": [
+            {
+              "label": "Excess layer payout above exhausted $25M primary",
+              "before_text": "$15.0M excess defense & settlement coverage",
+              "after_text": "$0 (100% forfeited for late direct written notice)",
+              "closed_text": "$15.0M preserved via Day-2 Primary notice routing",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Excess carrier forfeiture windfall without prejudice",
+              "before_text": "Bound alongside timely noticed Primary tower",
+              "after_text": "Total $15.0M release despite alleged actual awareness",
+              "closed_text": "Barred absent actual material prejudice",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "President and Fellows of Harvard College v. Zurich American Insurance Company, 77 F.4th 33 (1st Cir. Aug. 9, 2023).",
+          "source_refs": [
+            "harvard-1stcir-2023"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2014-11-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2014-11-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2017-05-23"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2021-09-01"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2021-09-01"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2023-08-09"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Strict claims-made excess reporting forfeiture rule remains binding Massachusetts / First Circuit law"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2014-11-01"
+          },
+          "description": "Harvard incepted its Nov. 1, 2014 to Nov. 1, 2015 $25M AIG primary and $15M Zurich follow-form excess claims-made policies (90-day hard cutoff expiring Jan. 30, 2016); SFFA sued on Nov. 17, 2014 and Harvard notified AIG alone on Nov. 19, 2014.",
+          "source_refs": [
+            "harvard-1stcir-2023"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-05-23"
+          },
+          "description": "Harvard transmitted formal written notice of the SFFA suit to Zurich 16 months past the January 30, 2016 cutoff; Zurich disclaimed the entire $15M excess policy.",
+          "source_refs": [
+            "harvard-1stcir-2023"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-08-09"
+          },
+          "description": "First Circuit affirmed summary judgment for Zurich in 77 F.4th 33, enforcing complete forfeiture of the $15M excess layer without requiring prejudice and rejecting any actual-knowledge exception.",
+          "source_refs": [
+            "harvard-1stcir-2023"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Corporate, university, and fund policyholders managing multi-carrier excess D&O / E&O towers across multi-year litigation",
+      "moving_party": "Claims-made-and-reported Excess Insurer (Zurich American Insurance Co.) enforcing independent excess notice conditions precedent",
+      "protection_summary": "$15,000,000 follow-form excess defense and indemnity layer sitting directly above a timely noticed $25,000,000 primary policy.",
+      "protection_basis": "Zurich Follow-Form Excess Policy Insuring Agreement.",
+      "holder_exposure": "When risk managers or brokers notify the primary carrier on Day 2 of a lawsuit assuming excess layers need not be notified until defense costs approach the $25M primary attachment years later, missing the excess policy's independent 60-to-90-day post-expiration written notice cutoff forfeits 100% of every unnotified excess layer even if the lawsuit was front-page national news and caused zero prejudice to the excess underwriter.",
+      "mover_optionality": "Excess underwriter retains 100% of the policy premium and escapes a certain $15,000,000 full-limit defense-cost payout without showing a shred of prejudice or denying actual awareness of the underlying litigation.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Excess carrier unilaterally disclaims the entire $15M excess limit upon receipt of post-cutoff written notice.",
+        "source_refs": [
+          "harvard-1stcir-2023"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Hard 90-day post-Policy-Period written reporting cutoff (closing January 30, 2016 on the 2014-2015 tower) operating independently at each excess carrier's notice address.",
+        "source_refs": [
+          "harvard-1stcir-2023"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Excess policy expressly made written notice to 'the Underwriter' in the same manner as the Primary Policy (no later than 90 days post-Policy-Period) a 'condition precedent to exercising any rights under this policy.'",
+        "source_refs": [
+          "harvard-1stcir-2023"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Even an excess carrier with actual contemporaneous awareness of a high-profile lawsuit has zero duty to remind the insured before the 90-day window closes.",
+        "source_refs": [
+          "harvard-1stcir-2023"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Summary judgment affirmed on appeal; notice-prejudice statutes and common-law occurrence rules provide zero relief on claims-made-and-reported policies.",
+        "source_refs": [
+          "harvard-1stcir-2023"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Complete $15,000,000 forfeiture of excess coverage due to non-simultaneous primary-to-excess notice transmittal.",
+        "source_refs": [
+          "harvard-1stcir-2023"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Harvard notified its $25 million primary insurer two days after SFFA sued over affirmative action, forgot to cc its $15 million excess carrier Zurich before the 90-day post-policy cutoff, and lost the entire $15 million excess policy in the First Circuit because claims-made reporting cutoffs require zero prejudice and forgive zero missed deadlines even if the insurer read about the lawsuit in the newspaper."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "harvard-1stcir-2023",
+      "locator": "President & Fellows of Harvard College v. Zurich American Ins. Co., 77 F.4th 33, 36 (1st Cir. 2023) (slip op. at 3)",
+      "text": "provided, however, that in all events, all Claims, including Claims described in (i)-(ii) above, must be reported to the Insurer no later than ninety (90) days after the end of the Policy Period or the Discovery Period (if applicable). ... In its reporting and notice conditions, the excess policy provided: \"As a condition precedent to exercising any rights under this policy, the Policyholder shall give the Underwriter written notice of any claim or any potential claim under this policy or any Underlying Insurance in the same manner required by the terms and conditions of the [AIG] Policy.\"",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "must be reported to the Insurer no later than ninety (90) days after the end of the Policy Period",
+        "As a condition precedent to exercising any rights under this policy, the Policyholder shall give the Underwriter written notice"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Follow-form incorporation turning the primary policy's 90-day post-expiration hard cutoff into a separate direct written-notice condition precedent at the excess carrier."
+    },
+    {
+      "source_ref": "harvard-1stcir-2023",
+      "locator": "President & Fellows of Harvard College v. Zurich American Ins. Co., 77 F.4th 33, 39 (1st Cir. 2023) (slip op. at 9-10)",
+      "text": "But this is little more than gaslighting. Arguing that the policy's notice requirement should not be enforced because Zurich may have had actual notice of the claim is simply another way of arguing that Zurich was not prejudiced by the lack of timely written notice. To honor such an argument would impermissibly collapse the critical distinction that the SJC has made between occurrence-based and claims-made policies.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Arguing that the policy's notice requirement should not be enforced because Zurich may have had actual notice of the claim is simply another way of arguing that Zurich was not prejudiced",
+        "impermissibly collapse the critical distinction that the SJC has made between occurrence-based and claims-made policies."
+      ],
+      "highlight_role": "documentary",
+      "caption": "Judge Selya rejecting actual insurer awareness as a substitute for direct written notice within a claims-made-and-reported excess policy's 90-day cutoff."
+    }
+  ],
+  "interpretation": {
+    "position": "Follow-form excess policies that incorporate the primary policy's 'in all events within 90 days of Policy Period expiration' cutoff as a separate direct condition precedent to 'the Underwriter' create a silent administrative cliff whenever a claim initially looks below the $25M primary limit and explodes years later on appeal.",
+    "strongest_counterargument": "Claims-made-and-reported pricing depends on closing the underwriting books promptly 60 to 90 days after policy expiration so excess carriers can set renewal rates and release reserves without open-ended tail uncertainty.",
+    "response": "Closing books cleanly justifies requiring timely written notice to the tower's lead Primary Insurer, whereas forfeiting $15M when the Primary Insurer received notice on Day 2 and the Excess Insurer suffered zero prejudice can be prevented cleanly via single-point tower notice-routing or Risk-Manager knowledge-and-prejudice safe harbors.",
+    "outcome": "upheld",
+    "source_refs": [
+      "harvard-1stcir-2023"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "First Circuit diversity adjudication applying Massachusetts Supreme Judicial Court claims-made-and-reported doctrine (77 F.4th 33, Aug. 9, 2023).",
+    "reviewed_sources": [
+      {
+        "id": "harvard-1stcir-2023",
+        "kind": "opinion",
+        "title": "President and Fellows of Harvard College v. Zurich American Insurance Company, 77 F.4th 33 (1st Cir. Aug. 9, 2023)",
+        "publisher": "U.S. Court of Appeals for the First Circuit",
+        "citation": "No. 22-1938, 77 F.4th 33 (slip op. pp. 1-16)",
+        "pin_cite": "77 F.4th at 36-41 (slip op. at 3-12, Selya, J., Enforcing 90-Day Claims-Made Excess Cutoff Without Prejudice or Actual-Notice Exception)",
+        "url": "https://www.ca1.uscourts.gov/sites/ca1/files/opnfiles/22-1938P-01A.pdf",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided Aug. 9, 2023",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies to claims-made-and-reported primary and follow-form excess policies requiring written notice within a fixed post-expiration window (e.g., 60 or 90 days), as distinguished from pure claims-made policies lacking a fixed reporting cutoff or occurrence-based policies."
+    ],
+    "documents_not_reviewed": [
+      "Broker notice-transmittal correspondence between Harvard and Marsh/underwriting intermediaries."
+    ],
+    "non_claims": [
+      "A minority of jurisdictions with statutory notice-prejudice mandates reaching certain claims-made policies may diverge if the policy lacks an explicit fixed-day 'and reported' cutoff, though the overwhelming U.S. majority follows Chas. T. Main and Harvard on claims-made-and-reported towers."
+    ]
+  },
+  "detection_prompt": "In every excess D&O, E&O, and fiduciary tower, inspect the Excess Notice Condition: flag any requirement that direct written notice be delivered separately to each Excess Underwriter within 60 or 90 days after Policy Period expiration ('in the same manner required by the Primary Policy'), and verify whether (1) written notice to the Primary Insurer is deemed notice to all follow-form excess layers, or (2) late direct transmittal to an excess carrier on a timely noticed primary Claim requires the excess carrier to prove actual material prejudice.",
+  "related_advisories": [
+    "LVE-2026-0181",
+    "LVE-2026-0182",
+    "LVE-2026-0096"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

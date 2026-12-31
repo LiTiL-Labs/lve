@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0214",
+  "revision": 1,
+  "pin": "LVE-2026-0214@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0214",
+  "json_url": "https://lve.litil.ai/LVE-2026-0214.json",
+  "legacy_aliases": [],
+  "title": "The Bayh-Dole Section 204 Foreign-CDMO Manufacturing Waiver Gap, Discretionary University Petition Gate & Confirmatory Government License",
+  "historical_tag": "(35 U.S.C. §§ 202(c)(4), 203(a)(4) & 204; Tonix / UMass Chan, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1060@1",
+    "LVC-1035@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "United States Federal Patent Law (35 U.S.C. §§ 200-212) / Massachusetts",
+  "affected_instrument": "35 U.S.C. §§ 202(c)(4), 203(a)(4) & 204 (Bayh-Dole Act) and Tonix Pharmaceuticals, Inc. / University of Massachusetts Chan Medical School Exclusive License Agreement §§ 2.3(b) & 3.2(c) (FY2025 Form 10-K EX-10.51, Mar. 12, 2026)",
+  "proposition": "Under 35 U.S.C. § 204 and live university-to-biotech exclusive patent licenses such as the June 26, 2025 UMass Chan / Tonix Pharmaceuticals monoclonal-antibody Exclusive License Agreement (filed March 12, 2026 as Form 10-K Exhibit 10.51), no university may validly grant an exclusive right to use or sell a federally funded invention in the United States unless commercial product sold in the U.S. is 'manufactured substantially in the United States'; yet only the university titleholder (not the biotech licensee) has statutory standing under § 204 to petition the federal funding agency for an offshore-CDMO waiver, Tonix Section 3.2(c) makes UMass Chan's filing purely discretionary ('UMass Chan may seek a waiver'), unwaived offshore manufacturing triggers statutory federal march-in sublicensing under 35 U.S.C. § 203(a)(4) and contractual invalidity under Section 2.3(b), and 35 U.S.C. § 202(c)(4) independently reserves a worldwide royalty-free U.S. Government license.",
+  "mechanics": [
+    "Under 35 U.S.C. § 204, 'no small business firm or nonprofit organization which receives title to any subject invention... shall grant to any person the exclusive right to use or sell any subject invention in the United States unless such person agrees that any products embodying the subject invention or produced through the use of the subject invention will be manufactured substantially in the United States,' subject to an agency waiver 'upon a showing by the small business firm, nonprofit organization, or assignee' that domestic manufacture is commercially infeasible.",
+    "In the June 26, 2025 Exclusive License Agreement between UMass Chan Medical School and Tonix Pharmaceuticals for human monoclonal antibodies to OspA (filed March 12, 2026 as EX-10.51), Section 2.3(b) subordinates the entire exclusive grant to 35 U.S.C. §§ 201-211 (declaring any non-conforming term invalid) while Section 3.2(c) binds Tonix to substantial U.S. manufacturing and states merely that 'UMass Chan may seek a waiver of this requirement from the relevant federal agency on behalf of Company' without obligating UMass Chan to apply or setting a SLA.",
+    "If a biotech shifts commercial biologics fill-finish or drug-substance manufacturing to a European or Asian CDMO without an approved agency § 204 waiver in hand, 35 U.S.C. § 203(a)(4) expressly empowers the funding agency to exercise march-in rights compelling licensing to competitors ('because the agreement required by section 204 has not been obtained or waived or because a licensee... is in breach of its agreement obtained pursuant to section 204'), on top of the federal government's irrevocable, paid-up worldwide license under 35 U.S.C. § 202(c)(4) to practice or have contractors practice the invention 'for or on behalf of the United States.'"
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "bayh-dole-204-foreign-cdmo-waiver-gap",
+        "mode": "contract",
+        "class_pin": "LVC-1060@1",
+        "scenario_title": "Offshore commercial CDMO scale-up without pre-cleared § 204 university waiver exposes U.S. exclusivity to § 203(a)(4) march-in",
+        "premise": "Biotech holds an exclusive university mAb license funded by an NIH/DoD grant (containing permissive 'University may seek a waiver' text) and contracts commercial drug-substance manufacturing to an overseas CDMO ahead of U.S. BLA launch.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "tonix-umass-2026",
+          "usc-35-204",
+          "usc-35-202-203"
+        ],
+        "record_outcome": "Enacted statutory baseline (35 U.S.C. §§ 202(c)(4), 203(a)(4) & 204) and active SEC filing record in Tonix / UMass Chan EX-10.51 (Mar. 12, 2026).",
+        "steps": [
+          {
+            "id": "sign-exclusive-license-with-permissive-waiver-clause",
+            "actor": "University Licensor & Biotech Licensee",
+            "clause_gate": "License §§ 2.3(b) & 3.2(c); 35 U.S.C. § 204",
+            "move": "Executes exclusive worldwide license requiring substantial U.S. manufacturing for U.S. sales while leaving § 204 agency waiver petitions solely at the University's permissive discretion ('may seek').",
+            "effect": "Denies the biotech direct statutory or contractual power to compel a timely § 204 agency filing.",
+            "source_refs": [
+              "tonix-umass-2026",
+              "usc-35-204"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 converts permissive 'may seek' text into a mandatory 30-day university filing and cooperation covenant ('shall promptly submit and prosecute') and gates non-U.S. commercial CDMO commitments on prior § 204 waiver clearance or U.S. dual-sourcing."
+            }
+          },
+          {
+            "id": "scale-commercial-biologics-supply-at-foreign-cdmo",
+            "actor": "Biotech Licensee",
+            "clause_gate": "35 U.S.C. § 204 Domestic Manufacture Covenant",
+            "move": "Validates commercial BLA drug-substance batches at a European or Asian CDMO and begins U.S. commercial sales before securing a formal funding-agency § 204 waiver.",
+            "effect": "Places the exclusive U.S. sales license in facial breach of 35 U.S.C. § 204 and License Section 3.2(c).",
+            "source_refs": [
+              "tonix-umass-2026",
+              "usc-35-204"
+            ]
+          },
+          {
+            "id": "invoke-section-203a4-march-in-or-202c4-gov-license",
+            "actor": "Federal Funding Agency / Rival Applicant",
+            "clause_gate": "35 U.S.C. §§ 203(a)(4) & 202(c)(4)",
+            "move": "Petitions funding agency for compulsory § 203(a)(4) march-in sublicensing based on unwaived § 204 breach (while federal agencies procure stockpile doses royalty-free under § 202(c)(4)).",
+            "effect": "Threatens U.S. commercial exclusivity and impairs M&A or synthetic-royalty collateral value.",
+            "source_refs": [
+              "tonix-umass-2026",
+              "usc-35-202-203"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Enforceability of U.S. commercial patent exclusivity",
+          "before_label": "Assumed Worldwide Exclusive",
+          "after_label": "Unwaived Foreign CDMO Supply",
+          "closed_label": "With LVC-1060@1 L1 Rider",
+          "rows": [
+            {
+              "label": "Immunity of U.S. exclusive sales grant from § 203(a)(4) march-in",
+              "before_text": "100% assumed exclusive U.S. commercial rights",
+              "after_text": "Breach of § 204; exposed to § 203(a)(4) march-in",
+              "closed_text": "Protected via mandatory § 204 waiver gate / U.S. CDMO",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 95
+            },
+            {
+              "label": "Agency / competitor leverage over U.S. commercialization",
+              "before_text": "Confined to § 202(c)(4) direct government use",
+              "after_text": "§ 203(a)(4) third-party commercial march-in + § 2.3(b)",
+              "closed_text": "March-in foreclosed once § 204 waiver / U.S. site active",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 90,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Verified from Tonix / UMass Chan EX-10.51 §§ 2.3(b) & 3.2(c) (Mar. 12, 2026) and 35 U.S.C. §§ 202(c)(4), 203(a)(4) & 204.",
+          "source_refs": [
+            "tonix-umass-2026",
+            "usc-35-204",
+            "usc-35-202-203"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-06-26"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-06-26"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Active university-biotech exclusive licensing baseline"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-03-12"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated Tonix / UMass Chan SEC filing; NIH/DoD § 204 waiver reviews active in 2024 to 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of December 2026"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in university licenses using permissive 'may seek a waiver' clauses"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "1981-07-01"
+          },
+          "description": "Bayh-Dole Act (Pub. L. 96-517) enacted 35 U.S.C. §§ 202(c)(4), 203(a)(4), and 204 conditioning U.S. exclusive sales grants on substantial domestic manufacturing or an agency-approved titleholder waiver.",
+          "source_refs": [
+            "usc-35-204",
+            "usc-35-202-203"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-12"
+          },
+          "description": "Tonix Pharmaceuticals filed its June 26, 2025 UMass Chan Exclusive License Agreement (EX-10.51) pairing mandatory § 204 compliance and § 2.3(b) federal subordination with permissive 'UMass Chan may seek a waiver' language.",
+          "source_refs": [
+            "tonix-umass-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Biotech exclusive licensee (or its pharma acquirer / royalty financier) commercializing a federally funded biologic manufactured at a European or Asian CDMO for U.S. sale",
+      "moving_party": "Federal funding agency exercising § 203(a)(4) march-in or § 202(c)(4) royalty-free federal procurement, or university licensor withholding/delaying a discretionary § 204 waiver petition",
+      "protection_summary": "Worldwide exclusive patent license under Section 2.1 to make, have made, use, and sell Licensed Products in the United States.",
+      "protection_basis": "Tonix / UMass Chan Exclusive License §§ 2.1, 2.3(b) & 3.2(c) (Mar. 12, 2026); 35 U.S.C. §§ 202(c)(4), 203(a)(4) & 204.",
+      "holder_exposure": "Shifting commercial mAb/gene-therapy manufacturing offshore without a pre-approved § 204 waiver places the licensee in breach of § 204 and Section 3.2(c), exposes U.S. exclusivity to § 203(a)(4) compulsory march-in licensing (without licensee standing to file the § 204 petition directly), and leaves federal stockpile/government-program purchases 100% royalty-free under § 202(c)(4).",
+      "mover_optionality": "University retains discretionary leverage ('may seek') over § 204 waiver submissions, while federal agencies hold statutory § 203(a)(4) march-in authority on unwaived foreign manufacturing plus a paid-up § 202(c)(4) procurement license.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Federal funding agency controls § 204 waiver approval, § 203(a)(4) march-in, and § 202(c)(4) government-use procurement; university controls § 204 petition submission.",
+        "source_refs": [
+          "tonix-umass-2026",
+          "usc-35-204",
+          "usc-35-202-203"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Section 203(a)(4) exposure triggers whenever U.S.-sold product is manufactured outside the U.S. without an agency § 204 waiver; § 202(c)(4) applies automatically to any federally funded subject invention.",
+        "source_refs": [
+          "tonix-umass-2026",
+          "usc-35-204",
+          "usc-35-202-203"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "35 U.S.C. § 204 requires titleholder waiver petitions, § 203(a)(4) authorizes march-in for § 204 breach, and Tonix § 3.2(c) says only that 'UMass Chan may seek a waiver.'",
+        "source_refs": [
+          "tonix-umass-2026",
+          "usc-35-204",
+          "usc-35-202-203"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Requires formal prior federal funding-agency waiver determination upon a documented infeasibility showing by the nonprofit titleholder.",
+        "source_refs": [
+          "tonix-umass-2026",
+          "usc-35-204"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Curable prior to march-in only by repatriating substantial U.S. manufacturing or compelling the university to obtain a retroactive agency § 204 waiver.",
+        "source_refs": [
+          "tonix-umass-2026",
+          "usc-35-204"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Impairs U.S. commercial patent exclusivity (via § 203(a)(4) compulsory competitor sublicenses and § 2.3(b) invalidity) plus royalty economics on U.S. Government procurement (§ 202(c)(4)).",
+        "source_refs": [
+          "tonix-umass-2026",
+          "usc-35-204",
+          "usc-35-202-203"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because 35 U.S.C. § 204 empowers only the university patent owner to request a domestic-manufacturing waiver while Tonix's UMass Chan license says merely that 'UMass Chan may seek a waiver,' outsourcing commercial biologics production to an overseas CDMO without a pre-cleared waiver exposes U.S. patent exclusivity to compulsory federal march-in licensing under § 203(a)(4)."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "tonix-umass-2026",
+      "locator": "Tonix / UMass Chan Exclusive License Agreement § 3.2(c) (Mandatory U.S. Manufacture vs. Discretionary 'May Seek' University Waiver, p. 7)",
+      "text": "If any invention claimed in the Patent Rights has been funded by the United States government, and only to the extent required by applicable laws and regulations, Company agrees that any Licensed Products used or sold in the United States will be manufactured substantially in the United States or its territories. Current law provides that if domestic manufacture is not commercially feasible under the circumstances, UMass Chan may seek a waiver of this requirement from the relevant federal agency on behalf of Company.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "any Licensed Products used or sold in the United States will be manufactured substantially in the United States",
+        "UMass Chan may seek a waiver of this requirement from the relevant federal agency on behalf of Company."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 3.2(c) binding Tonix to U.S. manufacturing while leaving UMass Chan's agency waiver petition purely permissive ('may seek')."
+    },
+    {
+      "source_ref": "usc-35-204",
+      "locator": "35 U.S.C. § 204 (Statutory Prohibition on Exclusive U.S. Sales Grants Without Substantial Domestic Manufacture)",
+      "text": "Notwithstanding any other provision of this chapter, no small business firm or nonprofit organization which receives title to any subject invention and no assignee of any such small business firm or nonprofit organization shall grant to any person the exclusive right to use or sell any subject invention in the United States unless such person agrees that any products embodying the subject invention or produced through the use of the subject invention will be manufactured substantially in the United States.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "no small business firm or nonprofit organization",
+        "shall grant to any person the exclusive right to use or sell any subject invention in the United States",
+        "manufactured substantially in the United States."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Enacted 35 U.S.C. § 204 conditioning valid U.S. patent exclusivity on substantial domestic manufacture (subject only to a titleholder-petitioned agency waiver)."
+    }
+  ],
+  "interpretation": {
+    "position": "In M&A and synthetic-royalty diligence on university-licensed biologics, counsel routinely check patent-term expiration while overlooking two Bayh-Dole landmines: (1) executing an overseas commercial CDMO supply agreement (e.g., in Switzerland, South Korea, or China) before compelling the university to obtain an agency § 204 waiver triggers statutory § 203(a)(4) march-in vulnerability, and (2) for biodefense or vaccine assets (like Lyme/biodefense mAbs), § 202(c)(4) already entitles the U.S. Government to procure competing supply 'for or on behalf of the United States' royalty-free.",
+    "strongest_counterargument": "Federal agencies have historically exercised § 203 march-in restraint on drug pricing petitions, and universities routinely cooperate with reasonable § 204 waiver requests.",
+    "response": "Unlike drug-pricing march-in theories (which lack express text in § 203(a)(1)-(3)), § 203(a)(4) explicitly names unwaived § 204 domestic-manufacturing breaches as a standalone statutory march-in ground while NIH/DoD § 204 waiver scrutiny tightened sharply in 2024 to 2026, making a binding university filing covenant and pre-BLA CDMO waiver condition essential.",
+    "outcome": "untested",
+    "source_refs": [
+      "tonix-umass-2026",
+      "usc-35-204",
+      "usc-35-202-203"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Enacted 35 U.S.C. §§ 202-204 and June 26, 2025 University-to-Biotech Exclusive License Agreement filed Mar. 12, 2026 on SEC Form 10-K.",
+    "reviewed_sources": [
+      {
+        "id": "tonix-umass-2026",
+        "kind": "agreement",
+        "title": "Tonix Pharmaceuticals Holding Corp. FY2025 Form 10-K Exhibit 10.51 (Exclusive License Agreement with University of Massachusetts Chan Medical School)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001430306, Acc. No. 0001999371-26-005730, EX-10.51",
+        "pin_cite": "§§ 2.3(b) (Federal Government Retained License & § 204 Subordination, p. 4) & 3.2(c) ('UMass Chan may seek a waiver,' p. 7)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1430306/000199937126005730/ex10-51.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Executed June 26, 2025 (filed Mar. 12, 2026)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-35-204",
+        "kind": "statute",
+        "title": "35 U.S.C. § 204 (Preference for United States Industry)",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "citation": "35 U.S.C. § 204 (Pub. L. 96-517, § 6(a), 94 Stat. 3023)",
+        "pin_cite": "Full Section (Substantial U.S. Manufacture Mandate & Nonprofit Titleholder Waiver Showing)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title35/html/USCODE-2023-title35-partII-chap18-sec204.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "2023 USCODE Title 35",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-35-202-203",
+        "kind": "statute",
+        "title": "35 U.S.C. §§ 202(c)(4) & 203(a)(4) (Paid-Up Worldwide Federal Government License & March-In Rights for Section 204 Breach)",
+        "publisher": "U.S. Government Publishing Office (GovInfo)",
+        "citation": "35 U.S.C. §§ 202(c)(4) & 203(a)(4)",
+        "pin_cite": "§ 202(c)(4) (Confirmatory Federal License) & § 203(a)(4) (Section 204 March-In Trigger)",
+        "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title35/html/USCODE-2023-title35-partII-chap18-sec203.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "2023 USCODE Title 35",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies to Patent Rights covering inventions conceived or reduced to practice with U.S. federal grant funding as addressed in Sections 2.3(b) and 3.2(c)."
+    ],
+    "documents_not_reviewed": [
+      "Redacted Exhibit A patent docket numbers and federal grant acknowledgments inside EX-10.51."
+    ],
+    "non_claims": [
+      "Does not claim Tonix manufactures OspA monoclonal antibodies outside the United States or lacks federal compliance as of December 2026."
+    ]
+  },
+  "detection_prompt": "In every university or nonprofit exclusive license involving federally funded Patent Rights, verify (1) whether the university is contractually obligated ('shall promptly submit and prosecute' within 30 days) rather than merely permitted ('may seek') to file a 35 U.S.C. § 204 waiver petition, (2) whether any offshore drug-substance or drug-product CDMO contract is conditioned on prior § 204 agency waiver approval, and (3) whether revenue models account for the U.S. Government's paid-up § 202(c)(4) confirmatory license on federal stockpile procurements.",
+  "related_advisories": [
+    "LVE-2026-0074",
+    "LVE-2026-0122",
+    "LVE-2026-0210",
+    "LVE-2026-0213"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

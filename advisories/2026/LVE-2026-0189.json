@@ -1,0 +1,341 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0189",
+  "revision": 1,
+  "pin": "LVE-2026-0189@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0189",
+  "json_url": "https://lve.litil.ai/LVE-2026-0189.json",
+  "legacy_aliases": [],
+  "title": "The SOLV Energy $521.5M Change-of-Control TRA Acceleration & Section 382-Blind 100%-Income Assumption",
+  "historical_tag": "(SOLV Energy, Inc., 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1056@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "SOLV Energy, Inc. Tax Receivable Agreement §§ 1.1, 4.1(c) & 4.3 (Form 8-K EX-10.2, dated Feb. 10, 2026, filed Feb. 12, 2026) and Rule 424(b)(4) Final IPO Prospectus (filed Feb. 11, 2026)",
+  "proposition": "SOLV Energy's February 2026 Up-C Tax Receivable Agreement automatically accelerates 85% of all unutilized IPO and exchange tax attributes upon any Change of Control into an immediate lump-sum cash wire due within five business days ($521.5 million at the $25.00 IPO price, exceeding the entire net IPO proceeds), discounted at the lesser of 6.5% or SOFR plus 100 bps under synthetic Valuation Assumptions mandating that PubCo assume perpetual 100% taxable income 'without regard to any limitations under Section 382 of the Code' even though a Change of Control is the exact statutory event that triggers IRC § 382 utilization caps.",
+  "mechanics": [
+    "Under Section 4.1(c) of SOLV Energy's February 10, 2026 Tax Receivable Agreement (EX-10.2), any Change of Control automatically accelerates all future TRA obligations as if PubCo had delivered a voluntary Early Termination Notice on the closing date, requiring a lump-sum wire transfer within five Business Days after the schedule becomes final under Section 4.3(a).",
+    "Section 1.1 defines 'Early Termination Rate' as the lesser of 6.5% per annum (compounded annually) and SOFR plus 100 basis points (4.66% at IPO), pricing pre-IPO sponsor American Securities' ($376.8 million) and Management Holdings' ($124.5 million) unsecured contingent tax stream like near-risk-free senior credit to produce a $521.5 million immediate Change-of-Control lump sum disclosed in the February 11, 2026 Rule 424(b)(4) prospectus.",
+    "Most aggressively, clause (i) of Section 1.1's 'Valuation Assumptions' mandates assuming that in every post-closing taxable year PubCo 'will have taxable income sufficient to fully utilize, and will fully utilize (for the avoidance of doubt, without regard to any limitations under Section 382 of the Code), the Tax items arising from the Tax Attributes,' forcing a third-party buyer to pay $521.5 million upfront in cash for tax deductions even if PubCo has insufficient earnings or IRC § 382 severely caps post-acquisition utilization."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "solv-tra-coc-382-acceleration",
+        "mode": "contract",
+        "class_pin": "LVC-1056@1",
+        "scenario_title": "Change-of-Control M&A bid triggers $521.5M § 382-blind lump-sum TRA extraction",
+        "premise": "A strategic buyer bids to acquire SOLV Energy in a Change-of-Control merger that triggers IRC § 382 annual tax-attribute utilization limits.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "solv-tra-2026",
+          "solv-424b4-2026"
+        ],
+        "record_outcome": "Active contractual baseline in Feb. 12, 2026 EX-10.2; $521.5M Early Termination estimate disclosed in Feb. 11, 2026 Rule 424(b)(4) prospectus.",
+        "steps": [
+          {
+            "id": "coc-merger-trigger",
+            "actor": "Third-Party Acquirer & PubCo",
+            "clause_gate": "TRA § 4.1(c) Change of Control",
+            "move": "Execute a Change-of-Control merger acquiring SOLV Energy Class A shares.",
+            "effect": "Automatically accelerates all unexchanged and unamortized TRA obligations as of the closing date.",
+            "source_refs": [
+              "solv-tra-2026"
+            ]
+          },
+          {
+            "id": "synthetic-382-blind-valuation",
+            "actor": "TRA Party Representative",
+            "clause_gate": "TRA § 1.1 Valuation Assumptions & Early Termination Rate",
+            "move": "Computes present value at 4.66% (lesser of 6.5% or SOFR + 100 bps) assuming 100% perpetual taxable income while explicitly ignoring IRC § 382 caps.",
+            "effect": "Inflates contingent future tax deductions into a ~$521.5M immediate cash claim ($376.8M to American Securities; $124.5M to Management Holdings).",
+            "source_refs": [
+              "solv-tra-2026",
+              "solv-424b4-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 incorporates IRC § 382 limits, 3-year historical earnings, and a SOFR + 350 bps discount rate, but still forces an upfront lump-sum cash wire at closing rather than actual realization."
+              },
+              "how_stopped": "L2 eliminates mandatory Change-of-Control lump-sum acceleration so the acquirer continues paying 85% of actual realized annual cash tax savings (subject to an optional capped buyer buyout ceiling)."
+            }
+          },
+          {
+            "id": "five-day-cash-wire-drain",
+            "actor": "PubCo / Acquirer",
+            "clause_gate": "TRA § 4.3(a) & § 3.3 Non-Return",
+            "move": "Wires the Early Termination Payment in cash within 5 Business Days with zero post-closing clawback.",
+            "effect": "Buyer deducts the $521.5M cash outflow directly from equity consideration available to public Class A stockholders.",
+            "source_refs": [
+              "solv-tra-2026",
+              "solv-424b4-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "M&A tax-attribute payout timing & valuation ($521.5M IPO baseline)",
+          "before_label": "Realized Tax-Sharing Baseline",
+          "after_label": "Under § 4.1(c) & § 382-Blind Assumptions",
+          "closed_label": "Under L2 Pay-As-You-Go Continuation Rider",
+          "rows": [
+            {
+              "label": "Public Class A M&A equity value retention",
+              "before_text": "TRA paid solely out of future realized tax savings",
+              "after_text": "$521.5M upfront cash drain off merger equity value",
+              "closed_text": "Survives on realized-savings schedule (optional cap)",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 20,
+              "closed_weight": 85
+            },
+            {
+              "label": "Pre-IPO Sponsor & Management upfront cash extraction",
+              "before_text": "15-yr contingent payout subject to § 382 & income",
+              "after_text": "100% cash wire in 5 days ignoring § 382 at 4.66%",
+              "closed_text": "85% of actual post-merger cash tax reductions",
+              "polarity": "mover-gain",
+              "before_weight": 35,
+              "after_weight": 95,
+              "closed_weight": 40
+            }
+          ],
+          "footnote": "Reflects SOLV Energy, Inc. Form 8-K EX-10.2 (Feb. 12, 2026) and Rule 424(b)(4) Prospectus (Feb. 11, 2026).",
+          "source_refs": [
+            "solv-tra-2026",
+            "solv-424b4-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-02-10"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-02-12"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "No Change-of-Control early-termination event triggered as of December 2026"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-02-11"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated live Up-C Tax Receivable Agreement in 2026 SEC filings"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated contractual M&A poison-pill mechanics"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains operative in SOLV Energy's post-IPO governance stack"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-10"
+          },
+          "description": "SOLV Energy, Inc. executed its Tax Receivable Agreement with OpCo, American Securities aggregator vehicles, and Management Holdings upon pricing its $25.00/share Up-C IPO.",
+          "source_refs": [
+            "solv-tra-2026",
+            "solv-424b4-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-11"
+          },
+          "description": "Rule 424(b)(4) Final Prospectus disclosed an estimated $521.5 million immediate Early Termination lump-sum payout ($376.8M to American Securities; $124.5M to Management Holdings) at a 4.66% discount rate.",
+          "source_refs": [
+            "solv-424b4-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-12"
+          },
+          "description": "Executed Tax Receivable Agreement filed publicly on Form 8-K Exhibit 10.2 upon IPO closing.",
+          "source_refs": [
+            "solv-tra-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Public Class A stockholders and prospective third-party M&A acquirers of SOLV Energy, Inc.",
+      "moving_party": "Pre-IPO private-equity sponsor (American Securities aggregator entities) and Management Holdings TRA Parties",
+      "protection_summary": "Pay-as-you-go 85%/15% sharing of actual cash income-tax reductions realized on PubCo returns over a 15-year amortization window.",
+      "protection_basis": "SOLV Energy, Inc. Tax Receivable Agreement §§ 3.1 & 4.1(c) baseline tax-sharing structure.",
+      "holder_exposure": "Any third-party takeover triggers an immediate $521.5 million cash tax-payout poison pill paid off the top of enterprise value at a 4.66% (SOFR + 100 bps) discount rate, assuming 100% perpetual taxable income and expressly ignoring IRC § 382 post-merger deduction limits, depressing the per-share merger price public Class A holders can receive.",
+      "mover_optionality": "Pre-IPO insiders either block unwelcome takeovers or monetize 15+ years of uncertain, § 382-impaired tax deductions immediately in cash at closing with zero ongoing earnings or tax-law risk.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Triggered automatically upon any third-party Change of Control without requiring separate TRA Party validation of future taxable income.",
+        "source_refs": [
+          "solv-tra-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Fires automatically upon consummation of a Change of Control under Section 4.1(c) with wire payment due 5 Business Days after schedule finalization.",
+        "source_refs": [
+          "solv-tra-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 1.1 expressly mandates assuming sufficient taxable income 'without regard to any limitations under Section 382 of the Code' and discounts at the lesser of 6.5% or SOFR + 100 bps.",
+        "source_refs": [
+          "solv-tra-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed in Form 8-K EX-10.2 and Rule 424(b)(4) prospectus ($521.5M estimated lump sum).",
+        "source_refs": [
+          "solv-tra-2026",
+          "solv-424b4-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Section 3.3 bars any return of previously paid Early Termination Payments once wired.",
+        "source_refs": [
+          "solv-tra-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "$521.5M off-the-top M&A enterprise-value extraction priced on unachievable § 382-blind tax utilization assumptions.",
+        "source_refs": [
+          "solv-tra-2026",
+          "solv-424b4-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "SOLV Energy's February 2026 Tax Receivable Agreement turns any future sale of the company into an immediate $521.5 million cash wire to pre-IPO insiders discounted at SOFR plus 100 bps, explicitly forcing the buyer to assume 100% infinite taxable income 'without regard to any limitations under Section 382 of the Code' even though a Change of Control is the exact event that triggers Section 382 caps."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "solv-tra-2026",
+      "locator": "SOLV Energy Tax Receivable Agreement (EX-10.2), § 1.1 Definition of 'Valuation Assumptions'",
+      "text": "“Valuation Assumptions” means, as of an Early Termination Date, the assumptions that in each Taxable Year ending on or after such Early Termination Date: (i) the PubCo Group Members will have taxable income sufficient to fully utilize, and will fully utilize (for the avoidance of doubt, without regard to any limitations under Section 382 of the Code), the Tax items arising from the Tax Attributes (other than any items addressed in clause (ii) below) during such Taxable Year or future Taxable Years...",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "taxable income sufficient to fully utilize, and will fully utilize",
+        "without regard to any limitations under Section 382 of the Code",
+        "the Tax items arising from the Tax Attributes"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 1.1 compelling Change-of-Control lump-sum calculations to assume 100% immediate tax utilization while expressly disregarding IRC § 382 ownership-change limits."
+    },
+    {
+      "source_ref": "solv-tra-2026",
+      "locator": "SOLV Energy Tax Receivable Agreement (EX-10.2), § 4.1(c) Change of Control Acceleration",
+      "text": "In the event of a Change of Control, all obligations hereunder shall be accelerated and such obligations shall be calculated as if an Early Termination Notice had been delivered on the date of such Change of Control and utilizing the Valuation Assumptions by substituting in each case the terms “the closing date (or the date of effectiveness or occurrence (as the context implies)) of a Change of Control” in each place where the phrase “Early Termination Date” appears.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "In the event of a Change of Control, all obligations hereunder shall be accelerated",
+        "as if an Early Termination Notice had been delivered",
+        "utilizing the Valuation Assumptions"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 4.1(c) automatically accelerating 15+ years of contingent tax-sharing installments into an immediate closing-date lump sum upon any Change of Control."
+    }
+  ],
+  "interpretation": {
+    "position": "Mandating that Change-of-Control TRA acceleration ignore IRC § 382 limitations while assuming infinite taxable income and discounting at SOFR plus 100 bps transforms an 85% realized-tax-savings share into a $521.5 million senior M&A toll booth that transfers public merger premium to pre-IPO sponsors even when the acquirer cannot legally utilize the deductions on that schedule.",
+    "strongest_counterargument": "Without Change-of-Control acceleration under standardized Valuation Assumptions, an acquirer with heavy consolidated leverage or competing tax shields could starve post-merger taxable income and deprive pre-IPO sellers of basis step-ups delivered at the IPO.",
+    "response": "Protecting pre-IPO holders against post-merger tax-shield crowding justifies continuing the TRA across the acquirer's consolidated group on a with-and-without basis, not forcing an immediate cash wire priced as if statutory IRC § 382 limits do not exist.",
+    "outcome": "untested",
+    "source_refs": [
+      "solv-tra-2026",
+      "solv-424b4-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware Up-C corporate/tax contract stack and SEC Form 8-K / Rule 424(b)(4) IPO filings (February 2026).",
+    "reviewed_sources": [
+      {
+        "id": "solv-tra-2026",
+        "kind": "agreement",
+        "title": "SOLV Energy, Inc. Form 8-K Exhibit 10.2 (Tax Receivable Agreement, dated February 10, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002065636, Acc. No. 0001193125-26-048814, EX-10.2",
+        "pin_cite": "§ 1.1 ('Early Termination Rate' & 'Valuation Assumptions'), § 3.3, § 4.1(c) & § 4.3",
+        "url": "https://www.sec.gov/Archives/edgar/data/2065636/000119312526048814/d189834dex102.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Feb. 12, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "solv-424b4-2026",
+        "kind": "filing",
+        "title": "SOLV Energy, Inc. Rule 424(b)(4) Final IPO Prospectus",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002065636, Acc. No. 0001193125-26-046879",
+        "pin_cite": "Risk Factors & Certain Relationships ($521.5M Early Termination Estimate at $25.00/sh & 4.66% Rate)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2065636/000119312526046879/d12408d424b4.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Feb. 11, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Dollar figures reflect SOLV Energy's final IPO pricing disclosure ($25.00 per Class A share and 4.66% Early Termination Rate as of February 11, 2026); actual Change-of-Control payouts scale with future unit exchange prices and prevailing SOFR."
+    ],
+    "documents_not_reviewed": [
+      "Confidential pre-IPO blocker-entity tax basis schedules and internal Section 704(c) depreciation workpapers."
+    ],
+    "non_claims": [
+      "Pre-IPO TRA Parties routinely negotiate haircut amendments during friendly take-private sales when an unamended lump-sum TRA payout would otherwise kill deal economics, though TRA Parties hold unilateral holdout leverage to extract that consent."
+    ]
+  },
+  "detection_prompt": "In Up-C Tax Receivable Agreements, check Section 4.1(c) and Section 1.1 ('Valuation Assumptions' and 'Early Termination Rate') for (1) automatic lump-sum acceleration upon Change of Control, (2) express exclusion of IRC § 382 limitations alongside perpetual sufficient-income assumptions, and (3) discount rates pegged at SOFR + 100 bps (or capped at 6.5%) well below the issuer's unsecured cost of capital.",
+  "related_advisories": [
+    "LVE-2026-0190",
+    "LVE-2026-0132",
+    "LVE-2026-0133",
+    "LVE-2026-0155"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

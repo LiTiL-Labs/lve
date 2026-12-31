@@ -1,0 +1,308 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0208",
+  "revision": 1,
+  "pin": "LVE-2026-0208@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0208",
+  "json_url": "https://lve.litil.ai/LVE-2026-0208.json",
+  "legacy_aliases": [],
+  "title": "The Crystallex / PDVSA Bancec Sovereign Alter-Ego Piercing & U.S. CITGO Parent-Share Attachment",
+  "historical_tag": "(Crystallex Int'l Corp. v. Bolivarian Republic of Venezuela, 3d Cir. 2019)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1059@1",
+    "LVC-1033@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Credit & Indentures",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Federal Common Law (Bancec Alter-Ego Doctrine) & Foreign Sovereign Immunities Act (28 U.S.C. §§ 1609-1610)",
+  "affected_instrument": "Petróleos de Venezuela, S.A. (PDVSA) 100% Equity Ownership of Delaware Subsidiary PDV Holding, Inc. (PDVH, indirect parent of CITGO Petroleum Corp.) vs. $1.2B ($1.386B confirmed) ICSID Arbitration Judgment against the Bolivarian Republic of Venezuela (adjudicated 932 F.3d 126, 3d Cir. July 29, 2019, cert. denied, 140 S. Ct. 2762, May 18, 2020)",
+  "proposition": "Although state oil company Petróleos de Venezuela, S.A. (PDVSA) never signed Crystallex's gold-mining contract and issued billions of dollars of its own corporate bonds underwritten on PDVSA's separate corporate personality and structural claim over U.S. refining subsidiary CITGO, the Third Circuit held in Crystallex International Corp. v. Bolivarian Republic of Venezuela (932 F.3d 126) that under Bancec's 'extensive control' test, a sovereign creditor need prove neither fraud nor any nexus between the instrumentality and the underlying sovereign expropriation to pierce the instrumentality's veil, extending the sovereign's FSIA immunity loss and § 1610(a) commercial-use attachment exception directly onto PDVSA's Delaware shares of CITGO parent PDVH.",
+  "mechanics": [
+    "In 2002, Canadian miner Crystallex contracted with Venezuelan state metals corporation CVG to develop the Las Cristinas gold deposits; after Venezuela nationalized the mines in 2011 without paying, Crystallex won a $1.202 billion ICSID Additional Facility award ($1.386 billion confirmed judgment in D.D.C. under FSIA § 1605(a)(6)) strictly against the Bolivarian Republic of Venezuela in a proceeding to which state oil company PDVSA was never a party.",
+    "To satisfy its sovereign judgment, Crystallex registered the judgment in the District of Delaware and moved under Fed. R. Civ. P. 69 and 28 U.S.C. § 1610(a) for a writ of attachment fieri facias against PDVSA's 100% certificated shares in Delaware holding company PDV Holding, Inc. (PDVH), the parent of CITGO Holding, Inc. and CITGO Petroleum Corp. PDVSA and its own institutional PDVSA bondholders (appearing as amici because unsecured PDVSA notes relied structurally on PDVSA's unencumbered ownership of PDVH equity) objected that (1) Peacock v. Thomas required an independent FSIA subject-matter basis over third-party PDVSA, (2) Bancec veil-piercing required PDVSA's involvement in the mining expropriation or fraud, and (3) piercing destroyed third-party PDVSA bondholders' reliance expectations.",
+    "Affirming Chief Judge Stark (333 F. Supp. 3d 380) in 932 F.3d 126 (July 29, 2019, Ambro, J.; cert. denied, 140 S. Ct. 2762, May 18, 2020), the Third Circuit rejected every defense: (1) Bancec's 'extensive control' prong is disjunctive from fraud/injustice and requires zero nexus between PDVSA and the sovereign's mining expropriation; (2) proven by a preponderance of the evidence as of the writ-motion date (Venezuela's constitutional oil-revenue mandates, dismissal of thousands of employees, OPEC production edicts, subsidized domestic fuel decrees, and PDVSA payment of sovereign arbitration debts), extensive control collapses Venezuela and PDVSA into a single legal identity for both FSIA jurisdiction and § 1610(a) execution; and (3) PDVSA's commercial use of PDVH shares (appointing directors, approving dividends, and pledging CITGO-tier equity for PDVSA's 2020 bond swap) rendered the shares attachable by sovereign award creditors ahead of unperfected PDVSA unsecured bondholders."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "crystallex-bancec-pdvh-attachment",
+        "mode": "contract",
+        "class_pin": "LVC-1059@1",
+        "scenario_title": "Non-party sovereign mining creditor pierces SOE veil under Bancec to prime unsecured SOE bondholders on U.S. holding-company shares",
+        "premise": "Institutional bondholders lend billions unsecured to state oil company PDVSA relying on its unpledged 100% ownership of Delaware refining parent PDVH (CITGO), while Venezuela defaults on a $1.2B mining arbitration award in a dispute unrelated to PDVSA.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "crystallex-3dcir-2019"
+        ],
+        "record_outcome": "Writ of attachment fieri facias against PDVSA's Delaware PDVH shares affirmed 3-0 by the Third Circuit (932 F.3d 126, July 29, 2019); cert. denied, 140 S. Ct. 2762 (May 18, 2020).",
+        "steps": [
+          {
+            "id": "sovereign-extensive-control-build",
+            "actor": "Bolivarian Republic of Venezuela",
+            "clause_gate": "Bancec Five-Factor Control Test (932 F.3d at 140-152)",
+            "move": "Directs PDVSA oil production, sets subsidized fuel prices, dismisses employees politically, and uses PDVSA funds to pay sovereign obligations while leaving PDVH shares unpledged as to unsecured PDVSA notes.",
+            "effect": "Satisfies Bancec's extensive-control principal-agent threshold as of the attachment motion date.",
+            "source_refs": [
+              "crystallex-3dcir-2019"
+            ]
+          },
+          {
+            "id": "zero-nexus-bancec-piercing",
+            "actor": "Crystallex & D. Del. / Third Circuit",
+            "clause_gate": "Bancec Disjunctive Rule & FSIA § 1605(a)(6)",
+            "move": "Holds Bancec requires zero nexus between PDVSA and the Las Cristinas mining expropriation, extending D.D.C.'s FSIA jurisdiction over Venezuela directly onto alter-ego PDVSA.",
+            "effect": "Collapses PDVSA's separate juridical personality despite PDVSA never signing the mining contract.",
+            "source_refs": [
+              "crystallex-3dcir-2019"
+            ]
+          },
+          {
+            "id": "pdvh-share-writ-priming",
+            "actor": "Crystallex (Followed by Sovereign Creditors)",
+            "clause_gate": "28 U.S.C. § 1610(a) & Del. Writ Fieri Facias",
+            "move": "Levies judicial writ of attachment against 100% of PDVSA's Delaware-situs PDVH shares used in commercial activity.",
+            "effect": "Sovereign judgment lien attaches directly to PDVH equity ahead of unperfected unsecured PDVSA bondholders.",
+            "source_refs": [
+              "crystallex-3dcir-2019"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses sovereign GDP-warrant rebasing and nominal-call exit consents without granting SOE bondholders a perfected security interest in U.S. subsidiary shares."
+              },
+              "how_stopped": "L2 secures SOE notes with a perfected first-priority UCC Article 8/9 pledge and certificated delivery of U.S. holding-subsidiary shares (akin to the lower-tier 50.1% CITGO Holding pledge), priming any subsequent judicial attachment writ levied by sovereign Bancec creditors."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Priority over U.S. PDVH / CITGO holding-company equity between SOE bondholders and sovereign award creditors",
+          "before_label": "Expected SOE Structural Seniority",
+          "after_label": "Under Crystallex (932 F.3d 126) Unpledged Shares",
+          "closed_label": "Under L2 Perfected First-Lien Share Pledge",
+          "rows": [
+            {
+              "label": "SOE bondholder claim priority on U.S. subsidiary equity",
+              "before_text": "Structurally senior to sovereign shareholder",
+              "after_text": "Primed by sovereign Bancec attachment writs on PDVH",
+              "closed_text": "Prior perfected UCC share pledge primes judicial writs",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 15,
+              "closed_weight": 85
+            },
+            {
+              "label": "Non-party sovereign creditor reach into SOE assets",
+              "before_text": "Blocked by Bancec separate-entity presumption",
+              "after_text": "Direct § 1610(a) PDVH share attachment with zero nexus",
+              "closed_text": "Subordinated behind prior perfected SOE collateral lien",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Crystallex International Corp. v. Bolivarian Republic of Venezuela, 932 F.3d 126 (3d Cir. 2019), cert. denied, 140 S. Ct. 2762 (2020).",
+          "source_refs": [
+            "crystallex-3dcir-2019"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2016-04-04"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2017-03-25"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2017-08-14"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-08-09"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2017-08-14"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2019-07-29"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Certiorari denied May 18, 2020 (140 S. Ct. 2762); triggered $20B+ multi-creditor Delaware PDVH court-supervised auction waterfall"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2016-04-04"
+          },
+          "description": "ICSID tribunal awarded Crystallex $1.202B plus interest against the Bolivarian Republic of Venezuela for expropriation of Las Cristinas; D.D.C. confirmed judgment on Mar. 25, 2017.",
+          "source_refs": [
+            "crystallex-3dcir-2019"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-08-14"
+          },
+          "description": "Crystallex moved in D. Del. to attach non-party PDVSA's shares of Delaware subsidiary PDVH under Bancec; Chief Judge Stark granted the writ on Aug. 9 & 23, 2018 (333 F. Supp. 3d 380).",
+          "source_refs": [
+            "crystallex-3dcir-2019"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-07-29"
+          },
+          "description": "Third Circuit affirmed the PDVH writ of attachment in 932 F.3d 126 over objections of Venezuela, PDVSA, and amicus PDVSA bondholders; Supreme Court denied cert on May 18, 2020.",
+          "source_refs": [
+            "crystallex-3dcir-2019"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Unsecured bondholders and trade creditors of state-owned enterprises (PDVSA) underwriting separate corporate personality and structural priority over operating-subsidiary (PDVH / CITGO) equity",
+      "moving_party": "Sovereign arbitration/bond judgment creditors (Crystallex & follow-on sovereign judgment holders) leveraging sovereign extensive control over the SOE",
+      "protection_summary": "Bancec presumption of separate juridical status for state-owned corporate instrumentalities and FSIA § 1609 execution immunity.",
+      "protection_basis": "First National City Bank v. Banco Para el Comercio Exterior de Cuba (Bancec), 462 U.S. 611 (1983), and 28 U.S.C. §§ 1609-1610.",
+      "holder_exposure": "Investors buying unsecured bonds of a state-owned oil, utility, or mining giant assume structural seniority over the sovereign shareholder as to the SOE's foreign operating subsidiaries; under Crystallex, if the home government politicizes day-to-day SOE operations, sovereign creditors with zero relationship to the SOE can attach the SOE's U.S. holding-company shares directly and prime unsecured SOE creditors via judicial execution liens.",
+      "mover_optionality": "Sovereign award and sovereign bond creditors bypass judgment-proof sovereign embassy/central-bank assets and execute directly against billion-dollar U.S. commercial subsidiaries owned by the sovereign's flagship state enterprise.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Executed by third-party judgment creditors of the foreign sovereign attaching U.S.-situs shares owned by the sovereign's extensively controlled instrumentality.",
+        "source_refs": [
+          "crystallex-3dcir-2019"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires preponderance proof of Bancec extensive-control factors as of the writ motion plus commercial use of the U.S.-situs shares under FSIA § 1610(a) (and OFAC license to consummate judicial sale).",
+        "source_refs": [
+          "crystallex-3dcir-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "FSIA § 1610(a) does not codify veil-piercing limits, leaving federal common law under Bancec to collapse sovereign and instrumentality identity without requiring any nexus between the SOE and the sovereign's underlying wrong.",
+        "source_refs": [
+          "crystallex-3dcir-2019"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Adjudicated on noticed Rule 69 writ-of-attachment motion under FSIA § 1610(c).",
+        "source_refs": [
+          "crystallex-3dcir-2019"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Affirmed by the Third Circuit (932 F.3d 126, cert. denied, 140 S. Ct. 2762), unleashing a multi-billion-dollar wave of copycat sovereign attachments against PDVH shares in Delaware.",
+        "source_refs": [
+          "crystallex-3dcir-2019"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Structural priority of unsecured PDVSA bondholders over unpledged PDVH holding-company shares, subordinated behind judicial attachment liens of sovereign award creditors.",
+        "source_refs": [
+          "crystallex-3dcir-2019"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Even though state oil company PDVSA had nothing to do with Venezuela's seizure of Crystallex's gold mine and had billions of its own unsecured bondholders counting on its U.S. CITGO parent shares, the Third Circuit held under Bancec that Venezuela's day-to-day political control collapsed PDVSA into the Republic's alter ego with zero nexus required, letting sovereign creditors attach PDVH's Delaware stock ahead of unsecured PDVSA debt."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "crystallex-3dcir-2019",
+      "locator": "Crystallex Int'l Corp. v. Bolivarian Republic of Venezuela, 932 F.3d 126 (3d Cir. 2019) (Slip op. at 5)",
+      "text": "Under federal common law first recognized by the Supreme Court in First National City Bank v. Banco Para El Comercio Exterior de Cuba (“Bancec”), 462 U.S. 611 (1983), a judgment creditor of a foreign sovereign may look to the sovereign’s instrumentality for satisfaction when it is “so extensively controlled by its owner that a relationship of principal and agent is created.” Id. at 629. Interpreting Bancec, the District Court, per Chief Judge Stark, concluded that Venezuela’s control over PDVSA was sufficient to allow Crystallex to attach PDVSA’s shares of PDVH in satisfaction of its judgment against the country.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "a judgment creditor of a foreign sovereign may look to the sovereign’s instrumentality for satisfaction",
+        "so extensively controlled by its owner that a relationship of principal and agent is created",
+        "allow Crystallex to attach PDVSA’s shares of PDVH in satisfaction of its judgment against the country"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Third Circuit affirming Bancec extensive-control alter-ego attachment of PDVSA's Delaware PDVH shares to satisfy an arbitration judgment solely against the Republic of Venezuela."
+    }
+  ],
+  "interpretation": {
+    "position": "Crystallex proves that corporate structural seniority is fragile whenever a foreign sovereign owns 100% of a state enterprise: because Bancec requires no nexus between the SOE and the sovereign's underlying debt or expropriation, unsecured SOE bondholders cannot rely on the SOE's corporate veil to protect unpledged U.S. subsidiary equity once political interference crosses the extensive-control threshold; only a prior perfected asset- or subsidiary-share security interest (like the PDVSA 2020 Notes' 50.1% CITGO Holding pledge) ranks ahead of subsequent sovereign attachment writs.",
+    "strongest_counterargument": "Allowing a foreign state to commandeer an SOE's revenues, fire its workforce, and pay sovereign debts out of SOE coffers while hiding behind the SOE's Delaware holding-company veil to stiff expropriation victims would turn Bancec's corporate form into an asymmetric sovereign judgment shelter.",
+    "response": "Preventing sovereign judgment shelters explains why equity veil-piercing works against the Republic, yet underscores why private creditors lending directly to an SOE must take perfected first-priority UCC Article 8/9 pledges over foreign holding-company shares and tight sovereign non-interference default triggers rather than lending unsecured at the parent SOE level.",
+    "outcome": "upheld",
+    "source_refs": [
+      "crystallex-3dcir-2019"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Third Circuit federal common-law Bancec sovereign alter-ego and FSIA § 1610(a) execution jurisprudence (932 F.3d 126, 3d Cir. 2019; cert. denied, 140 S. Ct. 2762, 2020).",
+    "reviewed_sources": [
+      {
+        "id": "crystallex-3dcir-2019",
+        "kind": "opinion",
+        "title": "Crystallex International Corp. v. Bolivarian Republic of Venezuela, 932 F.3d 126 (3d Cir. 2019)",
+        "publisher": "U.S. Court of Appeals for the Third Circuit",
+        "citation": "Nos. 18-2797, 18-2889 & 18-3124, 932 F.3d 126 (cert. denied, 140 S. Ct. 2762, May 18, 2020)",
+        "pin_cite": "Slip op. at 5-6 & 16-47 (Ambro, J., Applying Bancec Extensive-Control Prong Without Nexus Requirement and Enforcing FSIA § 1610(a) PDVH Share Attachment)",
+        "url": "https://www2.ca3.uscourts.gov/opinarch/182797p.pdf",
+        "retrieved_date": "2026-12-31",
+        "version": "Decided July 29, 2019",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Contrasts unsecured SOE bondholders (whose structural claim on unpledged PDVH shares was primed by Crystallex's judicial writ of attachment) against PDVSA 2020 Senior Secured Bondholders (who took a direct 50.1% perfected pledge at the lower CITGO Holding, Inc. tier)."
+    ],
+    "documents_not_reviewed": [
+      "Subsequent 2023-2026 D. Del. Special Master auction priority schedules and OFAC Venezuela sanctions licensing orders."
+    ],
+    "non_claims": [
+      "Bancec continues to accord a strong baseline presumption of separate juridical status to commercially autonomous state-owned enterprises (such as Norway's Equinor or Singapore's Temasek companies) where the sovereign acts purely as a conventional corporate shareholder."
+    ]
+  },
+  "detection_prompt": "When underwriting unsecured bonds or loans of a state-owned oil, utility, or infrastructure enterprise (SOE) backed economically by foreign or U.S. operating subsidiaries, assess (1) whether sovereign cabinet decrees, uncompensated social/fiscal transfers, or political board control risk crossing Bancec's extensive-control threshold (which requires zero nexus to the SOE), and (2) whether SOE creditors hold a perfected first-priority UCC share pledge at the foreign/U.S. subsidiary holding tier to prime subsequent sovereign judgment attachments.",
+  "related_advisories": [
+    "LVE-2026-0069",
+    "LVE-2026-0070",
+    "LVE-2026-0205"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

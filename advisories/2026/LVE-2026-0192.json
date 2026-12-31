@@ -1,0 +1,292 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0192",
+  "revision": 1,
+  "pin": "LVE-2026-0192@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0192",
+  "json_url": "https://lve.litil.ai/LVE-2026-0192.json",
+  "legacy_aliases": [],
+  "title": "The Medline Aggregator 'Lesser of Fair Market Value and Cost' ($0.00) Vested Profits-Interest Call & Post-Departure Covenant Forfeiture",
+  "historical_tag": "(Medline Inc. / Mozart Management Aggregator LLC, 2025)",
+  "historical_event": "firstPublicDate",
+  "class_pins": [
+    "LVC-1057@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Mozart Management Aggregator LLC Class B Incentive Unit Subscription Agreement §§ 4.1(a), 4.2(a), 4.2(d) & Exhibit I (filed as Medline Inc. Form S-1 EX-10.34, Oct. 28, 2025)",
+  "proposition": "In the Blackstone-, Carlyle-, and Hellman & Friedman-sponsored Medline management aggregator (Mozart Management Aggregator LLC), Section 4.2(a) empowers the Aggregator (or the three private-equity Sponsors directly) for 12 months after actual knowledge of any post-departure 'Restrictive Covenant Violation' or Cause event to compulsorily repurchase 100% of an executive's already-Vested Class B Incentive Units at 'the lesser of (x) Fair Market Value ... and (y) Cost; provided, that such purchase price shall not be less than zero,' where Exhibit I defines 'Cost' as the amount paid per zero-basis profits-interest unit ($0.00), confiscating years of vested equity appreciation for zero dollars without common-law non-compete reasonableness review under Delaware alternative-entity law.",
+  "mechanics": [
+    "Executives of Medline hold carried-interest management equity as Class B profits-interest Incentive Units in Mozart Management Aggregator LLC, a Delaware limited liability company formed in connection with the October 2021 buyout led by Blackstone, Carlyle, and Hellman & Friedman, paying $0.00 upfront purchase price per Class B Unit.",
+    "Under Section 4.2(a) of the Class B Incentive Unit Subscription Agreement (Form S-1 EX-10.34, filed Oct. 28, 2025), upon a termination for Cause, voluntary resignation when grounds for Cause exist, or any 'Restrictive Covenant Violation' (whether committed during or years after employment), the Aggregator holds a 12-month Call Option running from the later of the violation or the date the General Partner acquires actual knowledge thereof (and assignable directly to the Blackstone, Carlyle, and H&F Limited Partners pro rata under Section 4.2(d)) to buy all Vested Incentive Units at 'the lesser of (x) Fair Market Value (measured as of the date of the election to purchase such units is delivered ...) and (y) Cost; provided, that such purchase price shall not be less than zero,' while Section 4.1(a) simultaneously extinguishes the executive's interim liquidity Put Right.",
+    "Because Exhibit I defines 'Cost' as 'the amount paid by Executive per Incentive Unit, if any, as proportionately adjusted for all subsequent distributions on Incentive Units ... provided, that \"Cost\" may not be less than zero,' every zero-basis profits interest carries a $0.00 Cost ceiling (and unlike Sections 4.2(b) and 4.2(c), which sunset upon an initial Public Offering under Section 4.2(e)(ii), Section 4.2(a)'s $0.00 bad-leaver/covenant-breach Call Option expressly survives post-IPO!), allowing the Sponsors to confiscate 100% of fully vested post-IPO management equity for $0.00 upon any restrictive-covenant foot-fault."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "medline-zero-cost-vested-miu-call",
+        "mode": "contract",
+        "class_pin": "LVC-1057@1",
+        "scenario_title": "Post-IPO restrictive-covenant dispute triggers $0.00 confiscation of fully vested Class B profits interests",
+        "premise": "An executive vests into multi-million-dollar Class B Incentive Units ($0.00 initial Cost) through Medline's IPO, departs amicably, and later triggers an alleged post-departure Restrictive Covenant Violation.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "medline-miu-2025"
+        ],
+        "record_outcome": "Active contractual terms in Medline Inc. Form S-1 EX-10.34 (filed Oct. 28, 2025), where § 4.2(e)(ii) sunsets §§ 4.2(b)-(c) at IPO but preserves § 4.2(a).",
+        "steps": [
+          {
+            "id": "zero-cost-profits-interest-grant",
+            "actor": "Mozart Management Aggregator & Executive",
+            "clause_gate": "EX-10.34 Exhibit I ('Cost') & § 4.2(e)(ii)",
+            "move": "Issue zero-purchase-price Class B profits interests where 'Cost' equals $0.00 and exclude § 4.2(a) from the IPO call-option sunset.",
+            "effect": "Vested Class B Units remain perpetually exposed post-IPO to a $0.00 Cost ceiling until an all-cash Sale Transaction.",
+            "source_refs": [
+              "medline-miu-2025"
+            ]
+          },
+          {
+            "id": "post-departure-covenant-trigger",
+            "actor": "Aggregator GP / Sponsors (Blackstone, Carlyle, H&F)",
+            "clause_gate": "EX-10.34 §§ 4.1(a), 4.2(a) & 4.2(d)",
+            "move": "Assert a post-departure Restrictive Covenant Violation within 12 months of GP actual knowledge, cancelling any Put Right and serving a 30-day Call Notice.",
+            "effect": "Aggregator (or the three Sponsors directly) exercises compulsory call over 100% of Vested Incentive Units at lesser of FMV and $0.00 Cost.",
+            "source_refs": [
+              "medline-miu-2025"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 restricts sub-FMV ($0 Cost) repurchases of Vested Incentive Units strictly to proven Cause fraud or breach of a narrowly tailored 12-month direct-competitor restriction (and sunsets bad-leaver calls on seasoned vested units post-IPO)."
+            }
+          },
+          {
+            "id": "zero-dollar-closing-wipeout",
+            "actor": "Aggregator / Sponsor Designees",
+            "clause_gate": "EX-10.34 § 4.2(d) & Delaware LLC Act § 18-1101",
+            "move": "Close the repurchase within 30 days at $0.00 per unit without common-law non-compete reasonableness scrutiny.",
+            "effect": "100% of the executive's earned, vested equity appreciation reverts to the Aggregator/Sponsors for zero consideration.",
+            "source_refs": [
+              "medline-miu-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Executive retention of vested Class B profits-interest value upon post-departure dispute",
+          "before_label": "Vested Post-IPO Equity Baseline",
+          "after_label": "Under § 4.2(a) Lesser-of-FMV-or-Cost Call",
+          "closed_label": "Under L1 Seasoned-Vested FMV Floor Rider",
+          "rows": [
+            {
+              "label": "Vested management equity realization",
+              "before_text": "100% of vested post-IPO market value",
+              "after_text": "$0.00 (lesser of FMV and $0 Cost survives IPO)",
+              "closed_text": "FMV floor (except proven fraud / 12-mo direct rival)",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 0,
+              "closed_weight": 85
+            },
+            {
+              "label": "Sponsor recapture of vested management carry",
+              "before_text": "Vested units non-forfeitable post-IPO",
+              "after_text": "100% recapture for $0.00 up to 12 mos post-discovery",
+              "closed_text": "Limited to actual damages / narrow 12-mo rival call",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 100,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Mozart Management Aggregator LLC Class B Subscription Agreement, Medline Inc. Form S-1 EX-10.34 (Oct. 28, 2025).",
+          "source_refs": [
+            "medline-miu-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2021-10-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2021-10-21"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Individual private executive call-option exercises not separately itemized in Form S-1"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-10-28"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated in public dockets as of December 2026; reinforced by Ainslie (312 A.3d 674)"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated live SEC Form S-1 exhibit"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Section 4.2(a) expressly survives Medline's initial Public Offering under Section 4.2(e)(ii)"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-10-21"
+          },
+          "description": "Mozart Management Aggregator LLC formed upon closing of the Blackstone, Carlyle, and Hellman & Friedman buyout of Medline to issue Class B profits-interest Incentive Units.",
+          "source_refs": [
+            "medline-miu-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-10-28"
+          },
+          "description": "Medline Inc. publicly filed the Mozart Management Aggregator LLC Class B Incentive Unit Subscription Agreement as Form S-1 Exhibit 10.34, revealing survival of Section 4.2(a)'s $0.00 Call Option past an IPO.",
+          "source_refs": [
+            "medline-miu-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Portfolio-company executives and management holders of Vested Class B profits-interest Incentive Units",
+      "moving_party": "Mozart Management Aggregator LLC General Partner and private-equity Sponsors (Blackstone, Carlyle, and Hellman & Friedman Limited Partners)",
+      "protection_summary": "Time- and performance-vested Class B profits-interest equity participation in multi-year Medline enterprise appreciation.",
+      "protection_basis": "Class B Incentive Unit Subscription Agreement §§ 2, 3 & 4.1-4.2 (Form S-1 EX-10.34).",
+      "holder_exposure": "Because 'Cost' on zero-paid profits interests is $0.00 (further reduced by prior distributions to a $0 floor) and Section 4.2(e)(ii) sunsets only Sections 4.2(b)-(c) at IPO while keeping Section 4.2(a) alive indefinitely until an all-cash company sale, any alleged post-departure non-compete, non-solicit, or confidentiality breach lets the Sponsors seize 100% of an executive's fully vested equity for $0.00 within 12 months of discovery.",
+      "mover_optionality": "Aggregator or Sponsors directly (§ 4.2(d)) recapture 100% of vested management carry for $0.00 post-IPO without proving actual competitive damages or surviving employment-law non-compete reasonableness review under Delaware LLC contractarian doctrine.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Aggregator GP (or Blackstone, Carlyle, and H&F Limited Partners directly under § 4.2(d)) delivers a unilateral 30-day Call Notice.",
+        "source_refs": [
+          "medline-miu-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered by Cause termination, resignation when Cause grounds exist, or any Restrictive Covenant Violation (running 12 months from GP actual knowledge).",
+        "source_refs": [
+          "medline-miu-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 4.2(a) sets price at 'lesser of (x) Fair Market Value ... and (y) Cost' ($0.00 under Exhibit I), and Section 4.2(e)(ii) omits Section 4.2(a) from the IPO sunset.",
+        "source_refs": [
+          "medline-miu-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "30-day written Call Notice delivered post-violation; publicly filed in Oct. 28, 2025 Form S-1 EX-10.34.",
+        "source_refs": [
+          "medline-miu-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Compulsory sale closes within 30 days at $0.00 per unit under Delaware LLC freedom-of-contract enforcement.",
+        "source_refs": [
+          "medline-miu-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "100% forfeiture of fully vested multi-year equity appreciation at a $0.00 repurchase price.",
+        "source_refs": [
+          "medline-miu-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Medline's management aggregator lets Blackstone, Carlyle, and H&F call 100% of an executive's already-vested Class B profits interests at 'the lesser of Fair Market Value and Cost' ($0.00) for 12 months after learning of any post-departure restrictive-covenant breach, and deliberately leaves Section 4.2(a) out of Section 4.2(e)(ii)'s IPO sunset so the $0.00 wipeout survives even after Medline goes public."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "medline-miu-2025",
+      "locator": "Medline / Mozart Management Aggregator Class B Subscription Agreement (EX-10.34), § 4.2(a)",
+      "text": "If Executive’s employment with the Employer and its Affiliates is terminated by the Employer or its Affiliates for Cause ... or in the event of a Restrictive Covenant Violation, the Aggregator shall have the right, for 12 months following ... the date on which the General Partner has actual knowledge thereof ... to purchase ... all or any portion of the Vested Incentive Units ... at a purchase price per Vested Incentive Unit equal to the lesser of (x) Fair Market Value ... and (y) Cost; provided, that such purchase price shall not be less than zero.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "or in the event of a Restrictive Covenant Violation",
+        "all or any portion of the Vested Incentive Units",
+        "equal to the lesser of (x) Fair Market Value ... and (y) Cost; provided, that such purchase price shall not be less than zero"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 4.2(a) pricing compulsory repurchase of already-Vested Class B profits interests at the lesser of Fair Market Value and $0.00 Cost upon any Restrictive Covenant Violation."
+    }
+  ],
+  "interpretation": {
+    "position": "Importing 'lesser of Fair Market Value and Cost' bad-leaver formulas from paid-in Class A rollover equity onto zero-cost Class B profits interests, while carving Section 4.2(a) out of the IPO call sunset, converts minor post-departure restrictive-covenant disputes into a 100% ($0.00) confiscation of vested multi-year executive equity.",
+    "strongest_counterargument": "Zero-basis Class B profits interests represent sponsor-granted upside contingent on loyal non-competitive stewardship, and executives who remain compliant with their negotiated restrictive covenants keep full vested value.",
+    "response": "Once time and MOIC performance hurdles have vested and the company has completed its initial Public Offering, sweeping 100% of vested equity for $0.00 on any technical non-solicit or confidentiality breach (rather than calling at FMV or limiting clawback to proven competitive harm) imposes a punitive forfeiture disproportionate to any injury.",
+    "outcome": "untested",
+    "source_refs": [
+      "medline-miu-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "Delaware LLC profits-interest management equity aggregator contract filed on SEC Form S-1 (October 28, 2025).",
+    "reviewed_sources": [
+      {
+        "id": "medline-miu-2025",
+        "kind": "agreement",
+        "title": "Medline Inc. Form S-1 Exhibit 10.34 (Incentive Unit Subscription Agreement for Class B Units of Mozart Management Aggregator LLC)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002046386, Acc. No. 0001193125-25-253020, EX-10.34",
+        "pin_cite": "§§ 4.1(a), 4.2(a)-(e) (Call Option at Lesser of FMV and Cost & Post-IPO Survival) & Exhibit I ('Cost')",
+        "url": "https://www.sec.gov/Archives/edgar/data/2046386/000119312525253020/d932091dex1034.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Oct. 28, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the CEO/executive form Class B Incentive Unit Subscription Agreement filed as Exhibit 10.34 to Medline Inc.'s October 28, 2025 Form S-1."
+    ],
+    "documents_not_reviewed": [
+      "Individual executive employment agreements defining 'Cause' and unfiled October 21, 2021 Mozart Management Aggregator LLC Agreement schedules."
+    ],
+    "non_claims": [
+      "For post-departure competition that does not breach Appendix A restrictive covenants, Section 4.2(c) provides a Fair Market Value call prior to an IPO, though Section 4.2(c) expressly authorizes the Aggregator to elect Section 4.2(a)'s $0.00 call instead whenever a Restrictive Covenant Violation exists."
+    ]
+  },
+  "detection_prompt": "When reviewing PE management aggregator LLC and Class B/P profits-interest subscription agreements, check (1) whether 'lesser of Cost and FMV' call formulas apply to vested zero-cost profits interests (making the repurchase price $0.00), (2) whether post-departure non-solicit/confidentiality breaches trigger the $0.00 call alongside fraud-level Cause, and (3) whether the IPO sunset clause (§ 4.2(e)) quietly leaves § 4.2(a) alive post-IPO.",
+  "related_advisories": [
+    "LVE-2026-0198",
+    "LVE-2026-0094",
+    "LVE-2026-0104"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

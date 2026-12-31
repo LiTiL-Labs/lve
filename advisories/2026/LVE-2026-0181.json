@@ -1,0 +1,324 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0181",
+  "revision": 1,
+  "pin": "LVE-2026-0181@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0181",
+  "json_url": "https://lve.litil.ai/LVE-2026-0181.json",
+  "legacy_aliases": [],
+  "title": "The Follow-Form Excess Tower 'Solely by Actual Payment of Loss' Below-Limit Settlement Wipeout",
+  "historical_tag": "(PIMCO Funds & Cohen & Steers Follow-Form Excess Policies, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1055@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York / California (Commercial D&O and Financial-Institution Follow-Form Excess Towers)",
+  "affected_instrument": "PIMCO Funds Follow-Form Excess Policy § I.B ('Reduction/Exhaustion of Underlying Limit(s)', Form 40-17G, filed Aug. 24, 2026) and Cohen & Steers Real Estate Opportunities & Income Fund Excess Follow-Form Bond § 4 ('Exhaustion of Underlying Limit(s)', Form 40-17G, filed Mar. 4, 2026)",
+  "proposition": "Unendorsed follow-form excess policies filed on SEC EDGAR in 2026 condition excess attachment 'in the event and only in the event of the reduction or exhaustion of the Aggregate Limit(s) of Liability of the Underlying Insurance solely as the result of actual payment of loss covered thereunder' (and 'solely as the result of actual payment of loss thereunder by the applicable Underwriters'), overriding the classic Zeig gap-fill rule so that settling a disputed $10 million primary layer for $8.5 million (even where the insured pays the $1.5 million gap out of its own pocket toward a $60 million settlement) permanently forfeits the entire excess insurance tower above it.",
+  "mechanics": [
+    "Under Section I.B ('Reduction/Exhaustion of Underlying Limit(s)') of the Follow-Form Excess Policy filed by PIMCO Funds on August 24, 2026 (Form 40-17G), excess coverage attaches 'In the event and only in the event of the reduction or exhaustion of the Aggregate Limit(s) of Liability of the Underlying Insurance solely as the result of actual payment of loss covered thereunder,' paired with an express anti-drop-down bar stating the policy 'shall not drop down for any reason including, but not limited to, uncollectibility (in whole or in part) of any Underlying Insurance.'",
+    "Similarly, Section 4 ('Exhaustion of Underlying Limit(s)') of the Excess Follow-Form Bond filed by Cohen & Steers Real Estate Opportunities & Income Fund on March 4, 2026 (Form 40-17G) conditions attachment 'Upon the exhaustion of the limit(s) of liability of the Underlying Bond solely as the result of actual payment of loss thereunder by the applicable Underwriters.'",
+    "Absent a 'Shaving of Limits' or Zeig gap-fill credit endorsement permitting underlying limits to be eroded by Insured or co-defendant cash payments, a primary or lower-tier excess carrier holding a colorable coverage defense gains massive holdup leverage: the policyholder cannot compromise with that single recalcitrant carrier for $1 below its full limit to fund a global securities or derivative settlement without extinguishing every higher excess layer in the tower."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "excess-actual-payment-below-limit-wipeout",
+        "mode": "contract",
+        "class_pin": "LVC-1055@1",
+        "scenario_title": "Discounted primary settlement forfeiting entire follow-form excess tower above it",
+        "premise": "Facing a $45M class-action settlement above a $10M Primary layer and $40M of Follow-Form Excess layers, the Primary carrier raises coverage defenses and offers $8.5M; the Insured pays the $1.5M primary gap in cash to close the mediation and tenders the remaining $35M to the Excess tower.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "pimco-excess-2026",
+          "cohen-excess-2026"
+        ],
+        "record_outcome": "Strict 'solely as the result of actual payment of loss thereunder by the applicable Underwriters' language active in March and August 2026 SEC Form 40-17G filings.",
+        "steps": [
+          {
+            "id": "primary-below-limit-compromise",
+            "actor": "Policyholder & Primary Carrier",
+            "clause_gate": "Primary Settlement Release ($8.5M of $10M Limit)",
+            "move": "Settle disputed primary coverage for $8.5M cash from Primary Carrier plus $1.5M cash gap-fill paid directly by Policyholder.",
+            "effect": "Full $10M underlying attachment layer is economically satisfied toward the $45M plaintiff settlement, but Primary Underwriter paid only $8.5M.",
+            "source_refs": [
+              "cohen-excess-2026"
+            ]
+          },
+          {
+            "id": "excess-attachment-disclaimer",
+            "actor": "Follow-Form Excess Insurers",
+            "clause_gate": "Excess Policy § I.B & Condition 4",
+            "move": "Disclaim attachment because Underlying Limits were not exhausted 'solely as the result of actual payment of loss thereunder by the applicable Underwriters.'",
+            "effect": "Entire $40M Follow-Form Excess tower refuses to attach despite total covered loss reaching $45M.",
+            "source_refs": [
+              "pimco-excess-2026",
+              "cohen-excess-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 endorses every excess layer with a Zeig / Shaving-of-Limits rider recognizing underlying exhaustion via underlying insurer payments, insured cash gap-fill payments, or below-limit settlement credits while keeping excess insurers strictly above their $10M attachment point."
+            }
+          },
+          {
+            "id": "tower-forfeiture-absorption",
+            "actor": "Insured Corporation & Directors",
+            "clause_gate": "Anti-Drop-Down & Condition Precedent Bar",
+            "move": "Seek $35M excess indemnity above the $10M primary attachment point.",
+            "effect": "Recover $0 from the $40M excess tower, absorbing $36.5M out of pocket for accepting a $1.5M primary compromise.",
+            "source_refs": [
+              "pimco-excess-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Excess tower recovery ($35M excess claim above $10M primary layer on $45M settlement)",
+          "before_label": "Expected $40M Excess Tower",
+          "after_label": "After $8.5M Primary Settlement",
+          "closed_label": "Under L1 Zeig Gap-Fill Rider",
+          "rows": [
+            {
+              "label": "Excess tower payout above $10M attachment",
+              "before_text": "$35.0M paid by Follow-Form Excess tower",
+              "after_text": "$0 (entire $40M excess tower forfeited)",
+              "closed_text": "$35.0M paid by Excess (Insured absorbs $1.5M gap only)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 95
+            },
+            {
+              "label": "Excess insurer windfall from $1.5M primary discount",
+              "before_text": "Attaches cleanly at $10.0M loss threshold",
+              "after_text": "100% release from $35.0M excess liability",
+              "closed_text": "Zero windfall release; attaches strictly above $10.0M",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 100,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Modeled on operative Section I.B (PIMCO Funds Form 40-17G, Aug. 24, 2026) and Section 4 (Cohen & Steers Form 40-17G, Mar. 4, 2026).",
+          "source_refs": [
+            "pimco-excess-2026",
+            "cohen-excess-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-03-04"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-08-24"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2026 SEC Form 40-17G follow-form excess policies"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-03-04"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2026 filed policy records; identical 'actual payment' wording enforced in Qualcomm line of authority"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated as to these 2026 SEC-filed policy forms"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains open in unendorsed 2026 follow-form excess policies"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-04"
+          },
+          "description": "Cohen & Steers Real Estate Opportunities & Income Fund filed its 2026 Excess Follow-Form policy requiring exhaustion 'solely as the result of actual payment of loss thereunder by the applicable Underwriters.'",
+          "source_refs": [
+            "cohen-excess-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-24"
+          },
+          "description": "PIMCO Funds filed its 2026 Follow-Form Excess Policy conditioning attachment 'in the event and only in the event' of exhaustion 'solely as the result of actual payment of loss covered thereunder.'",
+          "source_refs": [
+            "pimco-excess-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Insured directors, officers, and corporate policyholders settling multi-layer litigation across a $50M-$200M excess tower",
+      "moving_party": "Upper-layer Follow-Form Excess Insurers (and recalcitrant Primary/1st-Excess carriers exploiting settlement holdup)",
+      "protection_summary": "Stacked follow-form excess liability limits sitting above a primary policy to fund multi-layer settlements and defense costs.",
+      "protection_basis": "Follow-Form Excess Insuring Agreement § I.A-B.",
+      "holder_exposure": "Compromising a coverage dispute with the primary or first-excess carrier for any discount below 100% cash payment of that carrier's full dollar limit permanently relieves every higher excess carrier in the tower from paying a cent, even if the insured pays the shortfall in cash and total loss exceeds the entire tower.",
+      "mover_optionality": "Upper-layer excess carriers walk away from $50M+ of excess exposure whenever the insured settles below limits with an underlying carrier (or an underlying carrier becomes insolvent), while underlying carriers extract aggressive defense-cost or settlement concessions knowing the insured cannot settle around them.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Excess insurer unilaterally disclaims attachment as soon as any underlying layer settles for less than 100% cash payment by the underlying underwriter.",
+        "source_refs": [
+          "pimco-excess-2026",
+          "cohen-excess-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered whenever an underlying insurer pays less than 100% of its stated aggregate limit, whether via compromised settlement or insolvency.",
+        "source_refs": [
+          "pimco-excess-2026",
+          "cohen-excess-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section I.B ('in the event and only in the event ... solely as the result of actual payment of loss') and Section 4 ('by the applicable Underwriters') expressly defeat constructive Zeig exhaustion.",
+        "source_refs": [
+          "pimco-excess-2026",
+          "cohen-excess-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Operates automatically as a condition precedent to attachment without requiring prior excess-carrier warning during primary mediation.",
+        "source_refs": [
+          "pimco-excess-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Executing a below-limit release with an underlying carrier permanently extinguishes the condition precedent for upper-tier excess attachment.",
+        "source_refs": [
+          "pimco-excess-2026",
+          "cohen-excess-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Attachment of all excess layers sitting above a compromised or insolvent underlying insurance layer.",
+        "source_refs": [
+          "pimco-excess-2026",
+          "cohen-excess-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "If your excess policy says underlying limits are exhausted 'solely as the result of actual payment of loss by the applicable Underwriters,' settling with a $10 million primary carrier for $9 million and paying the $1 million gap yourself permanently forfeits every dollar of your $100 million excess tower."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "pimco-excess-2026",
+      "locator": "PIMCO Funds Follow-Form Excess Policy (Form 40-17G), § I.B",
+      "text": "In the event and only in the event of the reduction or exhaustion of the Aggregate Limit(s) of Liability of the Underlying Insurance solely as the result of actual payment of loss covered thereunder, this policy shall (i) in the event of reduction, pay excess of the reduced Aggregate Limit(s) of Liability ... Notwithstanding any of the terms of this policy which might be constructed otherwise, this policy shall not drop down for any reason including, but not limited to, uncollectibility (in whole or in part) of any Underlying Insurance.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "In the event and only in the event of the reduction or exhaustion",
+        "solely as the result of actual payment of loss covered thereunder",
+        "this policy shall not drop down for any reason including, but not limited to, uncollectibility (in whole or in part)"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "August 2026 Follow-Form Excess Policy § I.B conditioning excess attachment strictly on 100% actual payment of covered loss under the Underlying Insurance."
+    },
+    {
+      "source_ref": "cohen-excess-2026",
+      "locator": "Cohen & Steers Excess Follow-Form Bond (Form 40-17G), § 4",
+      "text": "4. EXHAUSTION OF UNDERLYING LIMIT(S) Upon the exhaustion of the limit(s) of liability of the Underlying Bond solely as the result of actual payment of loss thereunder by the applicable Underwriters, this bond shall, subject to the limit of liability of the Underwriter and to the other terms, conditions and limitations of this bond, continue to apply to losses as excess coverage over the amount of coverage remaining under such Underlying Bond.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "solely as the result of actual payment of loss thereunder by the applicable Underwriters"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "March 2026 Excess Follow-Form § 4 locking attachment strictly to cash payment 'by the applicable Underwriters' rather than insured gap-fill payments."
+    }
+  ],
+  "interpretation": {
+    "position": "Requiring exhaustion 'solely as the result of actual payment of loss thereunder by the applicable Underwriters' hands a windfall forfeiture to upper-tier excess insurers who still never pay a dollar below their attachment point when the policyholder fills a compromised primary gap in cash.",
+    "strongest_counterargument": "Excess underwriters price upper layers on the assumption that primary carriers with full limits at risk will litigate vigorously rather than cutting quick discount deals that push unvetted settlement exposure onto excess layers.",
+    "response": "Modern courts (following Qualcomm, Inc. v. Certain Underwriters at Lloyd's, London, 161 Cal. App. 4th 184) enforce plain 'actual payment by underwriters' clauses literally against policyholders, making a Zeig / Shaving-of-Limits gap-fill endorsement essential across every layer of a commercial tower.",
+    "outcome": "untested",
+    "source_refs": [
+      "pimco-excess-2026",
+      "cohen-excess-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "SEC Form 40-17G commercial and financial-institution follow-form excess policies (2026) under U.S. excess-exhaustion doctrine.",
+    "reviewed_sources": [
+      {
+        "id": "pimco-excess-2026",
+        "kind": "agreement",
+        "title": "PIMCO Funds Form 40-17G (Follow-Form Excess Policy § I.B: Reduction/Exhaustion of Underlying Limit(s))",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000810893, Acc. No. 0001193125-26-363806, Form 40-17G",
+        "pin_cite": "§ I.B (Exhaustion 'solely as the result of actual payment of loss covered thereunder' & Anti-Drop-Down Clause)",
+        "url": "https://www.sec.gov/Archives/edgar/data/810893/000119312526363806/d151122d4017g.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Aug. 24, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cohen-excess-2026",
+        "kind": "agreement",
+        "title": "Cohen & Steers Real Estate Opportunities & Income Fund Form 40-17G (Excess Follow-Form Bond § 4)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001866874, Acc. No. 0001193125-26-090845, Form 40-17G",
+        "pin_cite": "Condition 4 (Exhaustion 'solely as the result of actual payment of loss thereunder by the applicable Underwriters')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1866874/000119312526090845/d35028d4017g.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Mar. 4, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Audits the operative attachment and exhaustion clauses in the 2026 PIMCO Funds and Cohen & Steers follow-form excess filings absent a separate shaving-of-limits endorsement."
+    ],
+    "documents_not_reviewed": [
+      "Separate Side-A Difference-in-Conditions (DIC) policies that may carry explicit drop-down clauses above non-paying underlying layers."
+    ],
+    "non_claims": [
+      "Excess carriers under this wording never become liable below their stated attachment point even when a Zeig gap-fill rider is added."
+    ]
+  },
+  "detection_prompt": "Inspect the 'Exhaustion / Attachment of Underlying Limits' clause in every layer of an excess D&O, E&O, cyber, or crime tower: flag any wording requiring exhaustion 'solely by actual payment of loss by the Underlying Insurers' without an express shaving-of-limits / gap-fill credit permitting exhaustion via payments by the Insured, an indemnitor, or a below-limit settlement credit.",
+  "related_advisories": [
+    "LVE-2026-0188",
+    "LVE-2026-0096",
+    "LVE-2026-0182"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

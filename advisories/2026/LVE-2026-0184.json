@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2026-0184",
+  "revision": 1,
+  "pin": "LVE-2026-0184@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2026-0184",
+  "json_url": "https://lve.litil.ai/LVE-2026-0184.json",
+  "legacy_aliases": [],
+  "title": "The D&O 'Entity vs. Insured' Exclusion vs. Untrusteed Chapter 11 DIP & Liquidating-Trust Assignee Gap",
+  "historical_tag": "(USVC / ICI Mutual 2026 D&O Forms & Bowflex Ch. 11 Liquidating Trust, 2024 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1055@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware / New Jersey / Federal Bankruptcy Code (11 U.S.C. §§ 1101(1), 1107 & 1123(b)(3)(B))",
+  "affected_instrument": "USVC Venture Capital Access Fund Management Liability Policy Endorsement ME7540 00 03 26 § 3 Exclusion F.b(i)-(ii) (Form 40-17G, filed Oct. 1, 2026) and Prudential Jennison Blend Fund / ICI Mutual D&O Policy No. 90143126D § V.H ('Insured versus Insured', Form 40-17G, eff. Aug. 1, 2026, filed Oct. 8, 2026) paired with Bowflex Inc. Confirmed Chapter 11 Liquidating Plan (Form 8-K, Bankr. D.N.J. Case No. 24-12364 Doc. 614, filed Aug. 21, 2024)",
+  "proposition": "While Chapter 11 debtors almost universally operate as untrusteed Debtors in Possession under 11 U.S.C. §§ 1101(1) and 1107 and assign estate fiduciary claims at plan confirmation to a Liquidating Trust under § 1123(b)(3)(B) (as in Bowflex Inc.'s August 2024 Confirmed Plan), live 2026 D&O policies either omit bankruptcy carve-backs from the Insured-vs.-Insured exclusion altogether (ICI Mutual Policy § V.H) or carve back a Debtor in Possession solely 'after the appointment of a trustee, examiner, receiver, conservator, liquidator, or rehabilitator' while omitting DIP assignees (Endorsement ME7540 § 3 Exclusion F.b(ii)), creating a statutory catch-22 because appointing a Chapter 11 trustee terminates Debtor-in-Possession status by definition and 95%+ of Chapter 11 plans confirm without any pre-confirmation trustee or examiner.",
+  "mechanics": [
+    "Under 11 U.S.C. § 1101(1), '\"debtor in possession\" means debtor except when a person that has qualified under section 322 of this title is serving as trustee in the case.' In the vast majority of corporate Chapter 11 restructurings and liquidations (such as Bowflex Inc.'s Chapter 11 Plan confirmed Aug. 19, 2024 and filed Aug. 21, 2024 on Form 8-K), no Chapter 11 trustee or examiner is ever appointed; instead, the Debtor in Possession transfers Retained D&O Causes of Action directly into a post-confirmation Liquidating Trust under 11 U.S.C. § 1123(b)(3)(B) to pursue insurance proceeds on behalf of unsecured creditors.",
+    "Under ICI Mutual D&O/E&O Policy No. 90143126D (effective Aug. 1, 2026, filed Oct. 8, 2026 on Form 40-17G), Section V.H excludes any Claim 'Made by or at the behest of one Insured against another,' carving back only shareholder derivative suits, joint-counsel compulsion claims, and third-party contribution claims, with zero bankruptcy trustee, Debtor-in-Possession, Official Committee, or Liquidating Trust exception.",
+    "Even more subtly, March 2026 Endorsement ME7540 00 03 26 (filed Oct. 1, 2026 by USVC Venture Capital Access Fund on Form 40-17G) replaces Entity-vs.-Insured Exclusion F ('any Claim by or on behalf of any Insured Organization') with a two-prong bankruptcy carve-back: Clause F.b(i) covers 'any bankruptcy or insolvency trustee, examiner, receiver, conservator, administrator, liquidator, rehabilitator, creditors committee or similar official ... or any assignee of any of the foregoing,' whereas Clause F.b(ii) covers 'an Insured Organization as a Debtor in Possession after the appointment of a trustee, examiner, receiver, conservator, liquidator, or rehabilitator' (with no 'or any assignee' tail). Whenever a Chapter 11 case confirms without appointing a pre-confirmation trustee or examiner, both the untrusteed Debtor in Possession and any post-confirmation Liquidating Trust taking direct assignment from that Debtor in Possession fall outside Clauses F.b(i) and F.b(ii)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "do-entity-vs-insured-liquidating-trust-gap",
+        "mode": "contract",
+        "class_pin": "LVC-1055@1",
+        "scenario_title": "Post-confirmation Chapter 11 Liquidating Trust D&O suit challenged as excluded DIP-assigned Entity claim",
+        "premise": "An insolvent corporation confirms an untrusteed Chapter 11 Liquidating Plan (without ever appointing a § 1104 trustee or examiner) transferring the Debtor-in-Possession's prepetition breach-of-duty claims against former officers into a Liquidating Trust.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "usvc-do-2026",
+          "ici-do-2026",
+          "bowflex-ch11-2024"
+        ],
+        "record_outcome": "Textual gap documented in October 2026 USVC Endorsement ME7540 § 3 Exclusion F.b(ii) and ICI Mutual Policy § V.H when paired with standard Chapter 11 Liquidating Trust vesting orders (Bowflex Form 8-K, Aug. 21, 2024).",
+        "steps": [
+          {
+            "id": "untrusteed-ch11-plan-assignment",
+            "actor": "Chapter 11 Debtor in Possession",
+            "clause_gate": "11 U.S.C. §§ 1101(1) & 1123(b)(3)(B) Plan Confirmation",
+            "move": "Confirms a Chapter 11 Plan without any § 1104 trustee or examiner and assigns the estate's Retained D&O Causes of Action directly from the DIP to a Liquidating Trust.",
+            "effect": "Liquidating Trustee takes title as statutory estate successor/assignee of the untrusteed Debtor in Possession.",
+            "source_refs": [
+              "bowflex-ch11-2024"
+            ]
+          },
+          {
+            "id": "insurer-entity-exclusion-denial",
+            "actor": "D&O Liability Insurer",
+            "clause_gate": "Exclusion F.b(i)-(ii) / Section V.H",
+            "move": "Denies coverage because the claim is brought 'on behalf of any Insured Organization' (the estate), no § 1104 trustee or examiner was ever appointed to trigger F.b(ii), and F.b(ii) omits DIP assignees (while V.H has zero bankruptcy carve-back).",
+            "effect": "Former officers face personal uninsured defense and judgment exposure while creditor recovery from D&O proceeds stalls in coverage litigation.",
+            "source_refs": [
+              "usvc-do-2026",
+              "ici-do-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses cyber-war attribution, excess exhaustion, and claims-made notice routing without amending the D&O Entity-vs.-Insured bankruptcy carve-back."
+              },
+              "how_stopped": "L2 expands the Entity-vs.-Insured bankruptcy exception to cover any Claim brought or maintained by or on behalf of a Chapter 11 Debtor in Possession (whether or not a trustee or examiner was appointed), an Official Committee, a Liquidating Trust, a Litigation Trustee, or any § 1123(b)(3)(B) estate assignee."
+            }
+          },
+          {
+            "id": "side-a-and-estate-depletion",
+            "actor": "Former Officers & Liquidating Trustee",
+            "clause_gate": "Coverage Litigation / Uninsured Personal Assets",
+            "move": "Litigate whether a post-confirmation Liquidating Trust qualifies as a 'liquidator or similar official' under F.b(i) despite taking assignment from an untrusteed DIP.",
+            "effect": "Defense costs burn estate and personal liquidity or force steep settlement discounts.",
+            "source_refs": [
+              "usvc-do-2026",
+              "bowflex-ch11-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "D&O coverage availability for post-confirmation Chapter 11 Liquidating Trust fiduciary claims",
+          "before_label": "Expected Side-A / Estate D&O Protection",
+          "after_label": "Under ME7540 § F.b(ii) / ICI § V.H",
+          "closed_label": "Under L2 Estate-Assignee Carve-Back",
+          "rows": [
+            {
+              "label": "Coverage for untrusteed-DIP Liquidating Trust suit",
+              "before_text": "Full D&O tower responds to estate fiduciary suit",
+              "after_text": "Disclaimed under Entity-vs.-Insured DIP gap",
+              "closed_text": "Expressly covered across DIP & § 1123(b)(3) Trusts",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 10,
+              "closed_weight": 95
+            },
+            {
+              "label": "D&O insurer technical bankruptcy forfeiture leverage",
+              "before_text": "Barred only on collusive solvent-management suits",
+              "after_text": "Exploits untrusteed-DIP / assignee drafting seam",
+              "closed_text": "Eliminated for all court-confirmed estate trusts",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "USVC Form 40-17G Endorsement ME7540 § 3 Exclusion F (Oct. 1, 2026), ICI Mutual Policy § V.H (Oct. 8, 2026), and Bowflex Form 8-K (Aug. 21, 2024).",
+          "source_refs": [
+            "usvc-do-2026",
+            "ici-do-2026",
+            "bowflex-ch11-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-03-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-08-01"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live October 2026 SEC-filed D&O forms audited against standard Chapter 11 Liquidating Trust plans"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-10-01"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as to the October 2026 USVC and ICI Mutual filings as of December 2026"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR policy discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in October 2026 SEC Form 40-17G filings"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-08-21"
+          },
+          "description": "Bowflex Inc. filed its Confirmed Chapter 11 Liquidating Plan transferring Insured Litigation Claims and estate causes of action from the untrusteed Debtor in Possession to a Liquidating Trust.",
+          "source_refs": [
+            "bowflex-ch11-2024"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-01"
+          },
+          "description": "ICI Mutual Policy No. 90143126D took effect (filed Oct. 8, 2026), containing Section V.H Insured-vs.-Insured wording without a bankruptcy or Liquidating Trust carve-back.",
+          "source_refs": [
+            "ici-do-2026"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-01"
+          },
+          "description": "USVC Venture Capital Access Fund filed Endorsement ME7540 00 03 26 containing Exclusion F.b(ii)'s 'Debtor in Possession after the appointment of a trustee, examiner, receiver' catch-22.",
+          "source_refs": [
+            "usvc-do-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2026-12-31",
+      "published_date": "2026-12-31",
+      "last_modified_date": "2026-12-31"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Former directors and officers facing post-bankruptcy estate suits (and Chapter 11 unsecured creditor trusts relying on D&O proceeds)",
+      "moving_party": "D&O Liability Insurers invoking Entity-vs.-Insured / Insured-vs.-Insured exclusions against untrusteed DIPs and post-confirmation Liquidating Trusts",
+      "protection_summary": "Side-A and Side-B D&O coverage for breach-of-fiduciary-duty and insolvency-zone claims asserted on behalf of a bankrupt estate.",
+      "protection_basis": "D&O Insuring Agreements A & B and Entity-vs.-Insured Bankruptcy Carve-Back.",
+      "holder_exposure": "When a post-confirmation Liquidating Trustee sues former directors and officers for prepetition fiduciary breaches after taking assignment of estate claims from an untrusteed Chapter 11 Debtor in Possession, the D&O carrier invokes Exclusion F / V.H ('by or on behalf of any Insured Organization') to strip both indemnity and personal Side-A defense coverage.",
+      "mover_optionality": "D&O insurer markets an apparent 'bankruptcy carve-back' in Clause F.b while conditioning Debtor-in-Possession coverage on prior appointment of a trustee/examiner (which almost never occurs in Chapter 11) and omitting DIP assignees.",
+      "who": {
+        "value": "unilateral",
+        "detail": "D&O carrier asserts Exclusion F or Section V.H upon tender of a Chapter 11 DIP or post-confirmation Liquidating Trust complaint.",
+        "source_refs": [
+          "usvc-do-2026",
+          "ici-do-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered during Chapter 11 reorganization or post-confirmation Liquidating Trust enforcement where no pre-confirmation § 1104 trustee or examiner was appointed.",
+        "source_refs": [
+          "usvc-do-2026",
+          "bowflex-ch11-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "ME7540 Exclusion F.b(ii) expressly requires 'after the appointment of a trustee, examiner, receiver' for DIP claims and omits 'or any assignee' from prong (ii), while ICI Mutual § V.H omits bankruptcy successors entirely.",
+        "source_refs": [
+          "usvc-do-2026",
+          "ici-do-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Contained in standard Entity-vs.-Insured amendatory endorsements filed publicly on Form 40-17G.",
+        "source_refs": [
+          "usvc-do-2026",
+          "ici-do-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once the Chapter 11 Confirmation Order vests Debtor-in-Possession causes of action in the Liquidating Trust, post-confirmation re-routing through a statutory § 1104 Chapter 11 trustee is legally unavailable.",
+        "source_refs": [
+          "bowflex-ch11-2024",
+          "usvc-do-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Loss of D&O policy tower limits for both defendant executives (personal Side-A exposure) and estate creditor recoveries.",
+        "source_refs": [
+          "usvc-do-2026",
+          "ici-do-2026",
+          "bowflex-ch11-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Carving back Chapter 11 Debtor-in-Possession claims from the Entity-vs.-Insured exclusion only 'after the appointment of a trustee or examiner' is a bankruptcy trap: under 11 U.S.C. § 1101(1) appointing a trustee ends DIP status, and when an untrusteed DIP assigns D&O claims to a post-confirmation Liquidating Trust, the insurer argues the trust stands in the excluded DIP's shoes."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "usvc-do-2026",
+      "locator": "USVC Management Liability Policy Endorsement ME7540 00 03 26 (Oct. 1, 2026 Form 40-17G), § 3 Exclusion F",
+      "text": "F. in connection with any Claim by or on behalf of any Insured Organization, provided that this exclusion shall not apply to a Claim: a. that is a Derivative Demand or Derivative Suit; b. by (i) any bankruptcy or insolvency trustee, examiner, receiver, conservator, administrator, liquidator, rehabilitator, creditors committee or similar official for any Insured Organization or any assignee of any of the foregoing; or (ii) an Insured Organization as a Debtor in Possession after the appointment of a trustee, examiner, receiver, conservator, liquidator, or rehabilitator;",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "any Claim by or on behalf of any Insured Organization",
+        "or any assignee of any of the foregoing",
+        "an Insured Organization as a Debtor in Possession after the appointment of a trustee, examiner, receiver, conservator, liquidator, or rehabilitator"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "March 2026 Endorsement ME7540 § 3 Exclusion F conditioning Debtor-in-Possession carve-back status on prior appointment of a trustee/examiner and omitting DIP assignees."
+    },
+    {
+      "source_ref": "ici-do-2026",
+      "locator": "ICI Mutual D&O/E&O Policy No. 90143126D (Oct. 8, 2026 Form 40-17G), § V.H",
+      "text": "H. Made by or at the behest of one Insured against another; however, this exclusion shall not apply to (1) any Claim made derivatively by the shareholders of the Company in the name of and for the benefit of such Company, or (2) any Claim made by one Insured against another if, in the opinion of an independent counsel selected jointly by the Insured and the Insurer, failure to make such Claim would result in liability upon such Insured for such failure",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Made by or at the behest of one Insured against another",
+        "any Claim made derivatively by the shareholders of the Company"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "August 2026 ICI Mutual D&O Policy § V.H omitting bankruptcy trustees, Debtors in Possession, Official Committees, and post-confirmation Liquidating Trusts from its Insured-vs.-Insured carve-backs."
+    }
+  ],
+  "interpretation": {
+    "position": "Requiring prior appointment of a trustee or examiner before a Debtor in Possession qualifies for the Entity-vs.-Insured carve-back (and omitting post-confirmation Liquidating Trusts assigned claims by an untrusteed DIP) manufactures a coverage defense against the exact fiduciary-duty litigation structure used in modern Chapter 11 plans.",
+    "strongest_counterargument": "Entity-vs.-Insured exclusions exist to prevent a debtor still controlled by incumbent management from collusively suing its own officers to turn a D&O liability policy into corporate working-capital cash.",
+    "response": "A post-confirmation Liquidating Trustee appointed under a court-confirmed Chapter 11 Plan on behalf of arms-length creditors poses zero incumbent-management collusion risk, yet falls straight into the textual gap between 'trustee/committee assignee' and 'untrusteed Debtor-in-Possession assignee.'",
+    "outcome": "untested",
+    "source_refs": [
+      "usvc-do-2026",
+      "ici-do-2026",
+      "bowflex-ch11-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2026-12-31",
+    "jurisdiction_and_vintage": "October 2026 SEC Form 40-17G D&O policies and Chapter 11 Liquidating Trust confirmation structures under Title 11 U.S.C. (2024-2026).",
+    "reviewed_sources": [
+      {
+        "id": "usvc-do-2026",
+        "kind": "agreement",
+        "title": "USVC Venture Capital Access Fund Form 40-17G (Management Liability Policy Endorsement ME7540 00 03 26, § 3 Exclusion F)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001858660, Acc. No. 0001999371-26-021848, Form 40-17G",
+        "pin_cite": "Endorsement ME7540 00 03 26, p. 4, § 3 Exclusion F.b(i)-(ii) (Entity-vs.-Insured Bankruptcy & DIP Carve-Back)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1858660/000199937126021848/usvc-4017g_100126.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Oct. 1, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ici-do-2026",
+        "kind": "agreement",
+        "title": "Advanced Series Trust / Prudential Jennison Blend Fund, Inc. Form 40-17G (ICI Mutual D&O/E&O Policy No. 90143126D)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000814679, Acc. No. 0001193125-26-417795, Form 40-17G",
+        "pin_cite": "§ V.H ('Made by or at the behest of one Insured against another' Without Bankruptcy Carve-Back)",
+        "url": "https://www.sec.gov/Archives/edgar/data/814679/000119312526417795/f46380d1.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Oct. 8, 2026 (Eff. Aug. 1, 2026)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "bowflex-ch11-2024",
+        "kind": "docket",
+        "title": "Bowflex Inc. Form 8-K (Confirmed Chapter 11 Plan of Liquidation, Bankr. D.N.J. Case No. 24-12364 Doc. 614)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001078207, Acc. No. 0001078207-24-000095, Form 8-K",
+        "pin_cite": "p. 46 (Vesting of Insured Litigation Claims & Self-Insured Retention Treatment in Post-Confirmation Liquidating Trust)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1078207/000107820724000095/docket614njb24-12364614x.htm",
+        "retrieved_date": "2026-12-31",
+        "version": "Filed Aug. 21, 2024",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the textual intersection of Exclusion F.b(i)-(ii) and Section V.H with a standard untrusteed Chapter 11 plan assigning estate D&O claims to a post-confirmation Liquidating Trust."
+    ],
+    "documents_not_reviewed": [
+      "Bowflex Inc.'s private underlying commercial D&O policies."
+    ],
+    "non_claims": [
+      "If an Official Committee of Unsecured Creditors obtains derivative standing during Chapter 11 and directly assigns its Committee-prosecuted claim under Clause F.b(i) (or if a court construes a post-confirmation Liquidating Trustee as a 'liquidator ... or similar official' under F.b(i) following In re Indian Harbor / Biltmore splits), coverage may survive litigation despite Clause F.b(ii)'s defect."
+    ]
+  },
+  "detection_prompt": "Inspect the D&O policy's 'Entity vs. Insured' or 'Insured vs. Insured' exclusion: verify (1) whether a bankruptcy carve-back exists at all, (2) whether 'Debtor in Possession' coverage is conditioned on the impossible/rare requirement 'after the appointment of a trustee or examiner,' and (3) whether 'any post-confirmation Liquidating Trust, Litigation Trust, Plan Administrator, or estate assignee under 11 U.S.C. § 1123(b)(3)(B)' is expressly carved back regardless of whether an Official Committee or DIP assigned the claim.",
+  "related_advisories": [
+    "LVE-2026-0156",
+    "LVE-2026-0096",
+    "LVE-2026-0186"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}
