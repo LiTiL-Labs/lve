@@ -20,7 +20,7 @@
     "Credit & Indentures"
   ],
   "governing_law": "New York",
-  "affected_instrument": "iHeartCommunications, Inc. Term Loan Credit Agreement §§ 1.01 ('Consolidated EBITDA' clause (p), 'Excluded Subsidiary') & 7.05 (EX-10.1, May 2, 2019) & Nov. 6, 2024 Exchange Amendment (EX-10.2) / Q3 2026 Form 10-Q",
+  "affected_instrument": "iHeartCommunications, Inc. Term Loan Credit Agreement §§ 1.01 ('Consolidated EBITDA' clause (p), 'Excluded Subsidiary') & 7.05 (EX-10.7, May 1, 2019) & Nov. 6, 2024 Exchange Amendment (EX-10.2) / Q3 2026 Form 10-Q",
   "proposition": "In iHeartCommunications' ~$5.02 billion debt stack (~8.5x leverage), Consolidated EBITDA clause (p) caps management-certified projected 'New Contracts' revenue and cost-saving add-backs at 5% of Consolidated EBITDA ONLY for contracts 'in respect of which no revenues have been received during such period,' uncapping projected run-rate EBITDA upon receipt of $1 of initial revenue, while debt secured by real-estate or cost-benefit Excluded Assets counts as 'Permitted Unsecured Ratio Debt' under a 2.00x coverage prong and <=$50M equity transfers fall below Section 7.05's 'Disposition' floor.",
   "mechanics": [
     "Consolidated EBITDA clause (p) lets Holdings add back projected net cash flow from 'New Contracts' certified in good faith by management to be realized within 12 months, subject to a trailing 5% EBITDA cap restricted strictly to 'New Contracts in respect of which no revenues have been received during such period.' Once a new advertising or podcast contract generates $1 of initial revenue during the four-quarter test period, the 5% cap ceases to apply.",
@@ -110,7 +110,7 @@
               "closed_weight": 20
             }
           ],
-          "footnote": "Weights reflect verbatim Consolidated EBITDA clause (p) in iHeartCommunications EX-10.1.",
+          "footnote": "Weights reflect verbatim Consolidated EBITDA clause (p) in iHeartCommunications EX-10.7.",
           "source_refs": [
             "ihrt-ca-2019",
             "ihrt-10q-2026"
@@ -270,13 +270,13 @@
       {
         "id": "ihrt-ca-2019",
         "kind": "agreement",
-        "title": "iHeartCommunications, Inc. Form 8-K Exhibit 10.1 (Term Loan Credit Agreement, May 2, 2019)",
+        "title": "iHeartCommunications, Inc. Form 8-K12G3 Exhibit 10.7 (Term Loan Credit Agreement, May 1, 2019)",
         "publisher": "SEC EDGAR",
-        "citation": "CIK 0001400891, Acc. No. 0001193125-19-135182, EX-10.1",
+        "citation": "CIK 0001400891, Acc. No. 0001193125-19-135182, EX-10.7",
         "pin_cite": "§ 1.01 ('Consolidated EBITDA' clause (p), 'Disposition', 'Excluded Assets') & § 7.05",
-        "url": "https://www.sec.gov/Archives/edgar/data/1400891/000119312519135182/",
+        "url": "https://www.sec.gov/Archives/edgar/data/1400891/000119312519135182/d723957dex107.htm",
         "retrieved_date": "2026-12-29",
-        "version": "Executed May 2, 2019",
+        "version": "Executed May 1, 2019",
         "redistribution": "reference-only"
       },
       {

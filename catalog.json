@@ -40039,11 +40039,11 @@
           {
             "id": "somni-merger-2026",
             "kind": "agreement",
-            "title": "Somnigroup International Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with Leggett & Platt, Inc.)",
+            "title": "Leggett & Platt, Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with Somnigroup International Inc.)",
             "publisher": "SEC EDGAR",
-            "citation": "CIK 0001206264, Acc. No. 0001193125-26-148622, EX-2.1",
+            "citation": "CIK 0000058492, Acc. No. 0001193125-26-151966, EX-2.1",
             "pin_cite": "§§ 8.02, 9.10(d), 9.12",
-            "url": "https://www.sec.gov/Archives/edgar/data/1206264/000119312526148622/d88435dex21.htm",
+            "url": "https://www.sec.gov/Archives/edgar/data/58492/000119312526151966/d38467dex21.htm",
             "retrieved_date": "2026-12-29",
             "version": "Filed Apr. 13, 2026",
             "redistribution": "reference-only"
@@ -40348,7 +40348,7 @@
             "publisher": "SEC EDGAR",
             "citation": "CIK 0000885725, Acc. No. 0000947871-26-000037, EX-2.1",
             "pin_cite": "§§ 8.01(b), (c), (h), 8.03(b)(iv)",
-            "url": "https://www.sec.gov/Archives/edgar/data/885725/000094787126000037/",
+            "url": "https://www.sec.gov/Archives/edgar/data/885725/000094787126000037/ss5822815_ex0201.htm",
             "retrieved_date": "2026-12-29",
             "version": "Filed 2026",
             "redistribution": "reference-only"
@@ -44267,7 +44267,7 @@
             "publisher": "SEC EDGAR",
             "citation": "CIK 0001810019, Acc. No. 0001193125-21-034506, EX-4.1",
             "pin_cite": "§ 9.02 (66.67% Collateral Release)",
-            "url": "https://www.sec.gov/Archives/edgar/data/1810019/000119312521034506/",
+            "url": "https://www.sec.gov/Archives/edgar/data/1810019/000119312521034506/d29348dex41.htm",
             "retrieved_date": "2026-12-29",
             "version": "Executed Feb. 9, 2021",
             "redistribution": "reference-only"
@@ -44314,7 +44314,7 @@
         "Credit & Indentures"
       ],
       "governing_law": "New York",
-      "affected_instrument": "iHeartCommunications, Inc. Term Loan Credit Agreement §§ 1.01 ('Consolidated EBITDA' clause (p), 'Excluded Subsidiary') & 7.05 (EX-10.1, May 2, 2019) & Nov. 6, 2024 Exchange Amendment (EX-10.2) / Q3 2026 Form 10-Q",
+      "affected_instrument": "iHeartCommunications, Inc. Term Loan Credit Agreement §§ 1.01 ('Consolidated EBITDA' clause (p), 'Excluded Subsidiary') & 7.05 (EX-10.7, May 1, 2019) & Nov. 6, 2024 Exchange Amendment (EX-10.2) / Q3 2026 Form 10-Q",
       "proposition": "In iHeartCommunications' ~$5.02 billion debt stack (~8.5x leverage), Consolidated EBITDA clause (p) caps management-certified projected 'New Contracts' revenue and cost-saving add-backs at 5% of Consolidated EBITDA ONLY for contracts 'in respect of which no revenues have been received during such period,' uncapping projected run-rate EBITDA upon receipt of $1 of initial revenue, while debt secured by real-estate or cost-benefit Excluded Assets counts as 'Permitted Unsecured Ratio Debt' under a 2.00x coverage prong and <=$50M equity transfers fall below Section 7.05's 'Disposition' floor.",
       "mechanics": [
         "Consolidated EBITDA clause (p) lets Holdings add back projected net cash flow from 'New Contracts' certified in good faith by management to be realized within 12 months, subject to a trailing 5% EBITDA cap restricted strictly to 'New Contracts in respect of which no revenues have been received during such period.' Once a new advertising or podcast contract generates $1 of initial revenue during the four-quarter test period, the 5% cap ceases to apply.",
@@ -44404,7 +44404,7 @@
                   "closed_weight": 20
                 }
               ],
-              "footnote": "Weights reflect verbatim Consolidated EBITDA clause (p) in iHeartCommunications EX-10.1.",
+              "footnote": "Weights reflect verbatim Consolidated EBITDA clause (p) in iHeartCommunications EX-10.7.",
               "source_refs": [
                 "ihrt-ca-2019",
                 "ihrt-10q-2026"
@@ -44564,13 +44564,13 @@
           {
             "id": "ihrt-ca-2019",
             "kind": "agreement",
-            "title": "iHeartCommunications, Inc. Form 8-K Exhibit 10.1 (Term Loan Credit Agreement, May 2, 2019)",
+            "title": "iHeartCommunications, Inc. Form 8-K12G3 Exhibit 10.7 (Term Loan Credit Agreement, May 1, 2019)",
             "publisher": "SEC EDGAR",
-            "citation": "CIK 0001400891, Acc. No. 0001193125-19-135182, EX-10.1",
+            "citation": "CIK 0001400891, Acc. No. 0001193125-19-135182, EX-10.7",
             "pin_cite": "§ 1.01 ('Consolidated EBITDA' clause (p), 'Disposition', 'Excluded Assets') & § 7.05",
-            "url": "https://www.sec.gov/Archives/edgar/data/1400891/000119312519135182/",
+            "url": "https://www.sec.gov/Archives/edgar/data/1400891/000119312519135182/d723957dex107.htm",
             "retrieved_date": "2026-12-29",
-            "version": "Executed May 2, 2019",
+            "version": "Executed May 1, 2019",
             "redistribution": "reference-only"
           },
           {
@@ -45202,7 +45202,7 @@
             "publisher": "SEC EDGAR",
             "citation": "CIK 0001991792, Acc. No. 0001193125-24-009621, EX-3.1",
             "pin_cite": "Art. IV.A, IV.B.1, IV.B.2(a)-(b), (f), IV.B.4(d)",
-            "url": "https://www.sec.gov/Archives/edgar/data/1991792/000119312524009621/",
+            "url": "https://www.sec.gov/Archives/edgar/data/1991792/000119312524009621/d551455dex31.htm",
             "retrieved_date": "2026-12-29",
             "version": "Filed Jan. 18, 2024",
             "redistribution": "reference-only"
@@ -45491,7 +45491,7 @@
             "publisher": "SEC EDGAR",
             "citation": "CIK 0001699350, Acc. No. 0001628280-25-035833, EX-3.1",
             "pin_cite": "Art. IV.A Subsecs. 1(a), 2(e), 3(a)-(g), 4(n)(i)-(ii)",
-            "url": "https://www.sec.gov/Archives/edgar/data/1699350/000162828025035833/",
+            "url": "https://www.sec.gov/Archives/edgar/data/1699350/000162828025035833/exhibit31-s1a2.htm",
             "retrieved_date": "2026-12-29",
             "version": "Filed July 24, 2025",
             "redistribution": "reference-only"
@@ -45775,7 +45775,7 @@
             "publisher": "SEC EDGAR",
             "citation": "CIK 0002088082, Acc. No. 0001193125-26-389755, EX-3.1",
             "pin_cite": "Art. IV.A §§ 1(a), 2(a)-(c), 4(b)(i), 4A.1",
-            "url": "https://www.sec.gov/Archives/edgar/data/2088082/000119312526389755/",
+            "url": "https://www.sec.gov/Archives/edgar/data/2088082/000119312526389755/d61940dex31.htm",
             "retrieved_date": "2026-12-29",
             "version": "Filed Sept. 14, 2026",
             "redistribution": "reference-only"
@@ -46068,7 +46068,7 @@
             "publisher": "SEC EDGAR",
             "citation": "CIK 0000912728, Acc. No. 0001628280-26-072131, EX-10.1",
             "pin_cite": "§§ 4.01(c)(i)-(ii), 14.02(b)(ii)-(iv)",
-            "url": "https://www.sec.gov/Archives/edgar/data/912728/000162828026072131/",
+            "url": "https://www.sec.gov/Archives/edgar/data/912728/000162828026072131/exhibit101-amendedandresta.htm",
             "retrieved_date": "2026-12-29",
             "version": "Filed Nov. 9, 2026",
             "redistribution": "reference-only"
@@ -46362,7 +46362,7 @@
             "publisher": "SEC EDGAR",
             "citation": "CIK 0002110029, Acc. No. 0001193125-26-269880, EX-10.1",
             "pin_cite": "§§ 2.1(c)(iii), 3.1(b), 3.2(a), 3.2(d)(i)-(ii), 3.2(e)",
-            "url": "https://www.sec.gov/Archives/edgar/data/2110029/000119312526269880/",
+            "url": "https://www.sec.gov/Archives/edgar/data/2110029/000119312526269880/d124671dex101.htm",
             "retrieved_date": "2026-12-29",
             "version": "Filed June 15, 2026",
             "redistribution": "reference-only"
@@ -46643,7 +46643,7 @@
             "publisher": "SEC EDGAR",
             "citation": "CIK 0000837465, Acc. No. 0000837465-26-000003, EX-10.1",
             "pin_cite": "§§ 6.9(g)(i)-(iii)(A), 7.2(a)",
-            "url": "https://www.sec.gov/Archives/edgar/data/837465/000083746526000003/",
+            "url": "https://www.sec.gov/Archives/edgar/data/837465/000083746526000003/exhibt101topgolfllcagreeme.htm",
             "retrieved_date": "2026-12-29",
             "version": "Filed 2026",
             "redistribution": "reference-only"
@@ -47642,7 +47642,7 @@
             "publisher": "Anthropic Legal Center",
             "citation": "Supplemental Credit Terms (Mar. 4, 2024)",
             "pin_cite": "§ B (Non-refundable 1-year expiring Usage Credits)",
-            "url": "https://www.anthropic.com/legal/supplemental-credit-terms",
+            "url": "https://www.anthropic.com/legal/credit-terms",
             "retrieved_date": "2026-12-29",
             "version": "Effective Mar. 4, 2024",
             "redistribution": "reference-only"
