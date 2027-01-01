@@ -22,34 +22,34 @@
   ],
   "closure": {
     "L1": {
-      "title": "Exclude contemplation issuances from numerator and denominator",
-      "requirement": "Disregard obligations issued in contemplation of a proposed amendment or consent from both sides of the vote.",
+      "title": "Exclude contemplation issuances and denominator-shrinking prepayments across all holder actions",
+      "requirement": "Disregard obligations issued or selectively prepaid in contemplation of any amendment, consent, waiver, request, or direction.",
       "criteria": [
-        "Excludes obligations issued in contemplation of an amendment or consent from both the numerator and denominator of the voting calculation."
+        "Excludes obligations issued in contemplation of any amendment, consent, waiver, request, demand, or direction from both numerator and denominator, and freezes voting denominators against selective or outside-debt-funded prepayments executed in contemplation thereof."
       ],
-      "rider": "For any proposed amendment or consent, obligations issued in contemplation of that amendment or consent shall be excluded from both the numerator and denominator of the applicable voting calculation.",
-      "residual_risk": "Unfunded revolving commitments or issuances spaced ahead of the formal solicitation can invite disputes over subjective contemplation."
+      "rider": "For any proposed amendment, consent, waiver, request, demand, or direction, obligations issued in contemplation thereof shall be excluded from both the numerator and denominator, and selective or outside-debt-funded prepayments, redemptions, or repurchases executed in contemplation thereof shall be disregarded so as not to reduce the voting denominator.",
+      "residual_risk": "Unfunded revolving commitments or transactions spaced ahead of the formal solicitation can invite disputes over subjective contemplation."
     },
     "L2": {
-      "title": "Cover unfunded commitments, lookback windows, and pre-issuance record dates",
-      "requirement": "Satisfy L1, extend the exclusion to additional notes, incremental loans, and funded or unfunded revolving commitments created within 90 days or in a related series, and fix voting eligibility prior to the first issuance.",
+      "title": "Cover unfunded commitments, prepayments, and lookback windows through the close of voting",
+      "requirement": "Satisfy L1, extend the freeze to additional notes, incremental loans, revolving commitments, and selective prepayments from 90 days before solicitation through the close of voting, and fix voting eligibility prior to the first step.",
       "criteria": [
-        "Excludes obligations issued in contemplation of an amendment or consent from both the numerator and denominator of the voting calculation.",
-        "Applies the exclusion to additional notes, incremental loans, and funded or unfunded revolving commitments created within 90 days before solicitation or in a related transaction series, measuring eligibility immediately before the first related issuance."
+        "Excludes obligations issued in contemplation of any amendment, consent, waiver, request, demand, or direction from both numerator and denominator, and freezes voting denominators against selective or outside-debt-funded prepayments executed in contemplation thereof.",
+        "Applies the freeze across additional notes, incremental loans, funded or unfunded revolving commitments, and non-pro-rata or outside-debt-funded prepayments occurring from 90 days before solicitation through the close of voting (or in a related transaction series), measuring eligibility immediately before the first related issuance or prepayment."
       ],
-      "rider": "For any proposed amendment or consent, obligations issued in contemplation of that amendment or consent shall be excluded from both the numerator and denominator of the applicable voting calculation. The exclusion applies to additional notes, incremental loans and funded or unfunded revolving commitments created within ninety days before the solicitation or as part of a related series of transactions. The voting calculation shall use the eligible interests outstanding immediately before the first related issuance.",
-      "residual_risk": "An unentrenched eligibility rule could be modified first if newly created commitments are allowed to vote on deleting the exclusion."
+      "rider": "For any proposed amendment, consent, waiver, request, demand, or direction, obligations issued in contemplation thereof shall be excluded from both the numerator and denominator, and selective or outside-debt-funded prepayments, redemptions, or repurchases executed in contemplation thereof shall be disregarded so as not to reduce the voting denominator. The foregoing exclusion and denominator freeze apply to additional notes, incremental loans, funded or unfunded revolving commitments, and non-pro-rata or outside-debt-funded prepayments, redemptions, or repurchases occurring from ninety days before solicitation through the close of voting or as part of a series of related transactions. Voting thresholds shall be measured across the eligible obligations outstanding immediately before the first related issuance, commitment, or prepayment.",
+      "residual_risk": "An unentrenched eligibility rule could be modified first if newly created or post-prepayment majorities are allowed to vote on deleting the exclusion."
     },
     "L3": {
       "title": "Entrench the denominator rule against excluded-interest voting",
-      "requirement": "Satisfy L1 and L2 and require any modification of the voting-eligibility rule, record date, or consent threshold to clear the underlying threshold calculated without excluded interests.",
+      "requirement": "Satisfy L1 and L2 and require any modification or waiver of the voting-eligibility rule, record date, or consent threshold to clear the pre-transaction threshold calculated without excluded issuances or prepayments.",
       "criteria": [
-        "Excludes obligations issued in contemplation of an amendment or consent from both the numerator and denominator of the voting calculation.",
-        "Applies the exclusion to additional notes, incremental loans, and funded or unfunded revolving commitments created within 90 days before solicitation or in a related transaction series, measuring eligibility immediately before the first related issuance.",
-        "Requires amendments to the voting-eligibility rule, record date, related-transaction definition, or consent threshold to obtain the underlying approval calculated without excluded interests."
+        "Excludes obligations issued in contemplation of any amendment, consent, waiver, request, demand, or direction from both numerator and denominator, and freezes voting denominators against selective or outside-debt-funded prepayments executed in contemplation thereof.",
+        "Applies the freeze across additional notes, incremental loans, funded or unfunded revolving commitments, and non-pro-rata or outside-debt-funded prepayments occurring from 90 days before solicitation through the close of voting (or in a related transaction series), measuring eligibility immediately before the first related issuance or prepayment.",
+        "Requires amendments or waivers affecting the voting-eligibility rule, record date, related-transaction definition, or consent threshold to obtain the underlying approval calculated on the frozen pre-transaction denominator."
       ],
-      "rider": "For any proposed amendment or consent, obligations issued in contemplation of that amendment or consent shall be excluded from both the numerator and denominator of the applicable voting calculation. The exclusion applies to additional notes, incremental loans and funded or unfunded revolving commitments created within ninety days before the solicitation or as part of a related series of transactions. The voting calculation shall use the eligible interests outstanding immediately before the first related issuance. Any amendment or waiver of the voting eligibility rule, record date, related transaction definition or applicable consent threshold requires the approval otherwise required for the underlying action, calculated without the excluded interests.",
-      "residual_risk": "Bona fide standalone financings completed outside the negotiated lookback window legitimately alter the creditor base over time."
+      "rider": "For any proposed amendment, consent, waiver, request, demand, or direction, obligations issued in contemplation thereof shall be excluded from both the numerator and denominator, and selective or outside-debt-funded prepayments, redemptions, or repurchases executed in contemplation thereof shall be disregarded so as not to reduce the voting denominator. The foregoing exclusion and denominator freeze apply to additional notes, incremental loans, funded or unfunded revolving commitments, and non-pro-rata or outside-debt-funded prepayments, redemptions, or repurchases occurring from ninety days before solicitation through the close of voting or as part of a series of related transactions. Voting thresholds shall be measured across the eligible obligations outstanding immediately before the first related issuance, commitment, or prepayment. Any amendment, modification, or waiver of these voting-calculation rules, the pre-transaction measurement date, or the applicable consent threshold requires the approval otherwise required for the underlying action, calculated on the pre-transaction denominator without giving effect to any excluded issuance, commitment, or prepayment.",
+      "residual_risk": "Bona fide standalone financings or scheduled amortizations completed outside the negotiated lookback window legitimately alter the creditor base over time."
     }
   }
 }

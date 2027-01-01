@@ -41,12 +41,12 @@
       "residual_risk": "Requires L3 sacred-right protection so 50.1% holders cannot delete the restriction immediately prior to an exchange."
     },
     "L3": {
-      "title": "Entrench purchase restriction and anti-subordination",
-      "requirement": "Satisfy L1 and L2 and require each affected lender's consent to modify borrower-purchase rules or subordinate liens or payment priority.",
+      "title": "Entrench purchase restriction, anti-subordination, and enforcement standing",
+      "requirement": "Satisfy L1 and L2 and require each affected lender's consent to modify borrower-purchase or no-action and standing-to-sue rules, or to subordinate liens or payment priority.",
       "criteria": [
-        "Satisfies L1 and L2 and locks both the purchase clause and lien/payment priority as each-affected-Lender sacred rights."
+        "Satisfies L1 and L2 and locks the purchase restriction, no-action and standing-to-sue rules, and lien and payment priority as each-affected-Lender sacred rights."
       ],
-      "rider": "Neither the Borrower nor any Affiliate may purchase, cancel, or exchange Loans except via a pro-rata Dutch Auction or unborrowed-cash secondary broker-dealer trade, nor issue replacement Indebtedness in exchange therefor unless offered ratably on identical terms to all Lenders. No amendment, waiver, or transaction may modify this provision or subordinate the Obligations in payment or Lien priority without the written consent of each affected Lender.",
+      "rider": "Neither the Borrower nor any Affiliate may purchase, cancel, or exchange Loans except through a pro-rata Dutch Auction or an unborrowed-cash secondary broker-dealer trade without any cashless rollover, nor issue replacement Indebtedness in exchange therefor unless offered ratably on identical terms to all Lenders. No amendment, waiver, or transaction may modify this provision, restrict any Lender's individual standing to sue for breach of sacred rights, or subordinate the Obligations in payment or Lien priority without the written consent of each affected Lender.",
       "residual_risk": "Forecloses non-consensual majority uptier exchanges."
     }
   }

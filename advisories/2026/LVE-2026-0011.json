@@ -69,7 +69,7 @@
               "why_lower_levels_fail": {
                 "L1": "Adding a 'commercially reasonable efforts' qualifier or bare legal-compliance carve-out at L1 protects government-ordered shutdowns, yet discretionary liquidity and staffing cuts exceeding legal mandates remain vulnerable without importing MAE exclusions and fast consent rules."
               },
-              "how_stopped": "L2 permits good-faith responses to MAE-excluded events on prompt notice and deems buyer consent granted if not reasonably withheld within 48 hours."
+              "how_stopped": "L2 permits good-faith responses to MAE-excluded events after prior consultation where practicable (or prompt written notice when immediate action is required) and deems buyer consent granted if not reasonably withheld within 48 hours."
             }
           },
           {
@@ -262,7 +262,7 @@
     "assumptions": [],
     "documents_not_reviewed": [],
     "non_claims": [
-      "Does not imply buyer consent could lawfully have been withheld had the seller sought consent prior to closing the hotels; the seller acted before requesting consent."
+      "Does not imply buyer consent could lawfully have been withheld had the seller sought consent prior to closing the hotels; the seller acted before requesting consent, and the Court of Chancery also found an independent title-insurance closing-condition failure."
     ]
   },
   "detection_prompt": "Compare the Agreement's Material Adverse Effect exclusions against Section 5.1 / Conduct of Business and Closing Bring-Down conditions under LVC-1006@1. Check for strict 'shall', 'consistent with past practice', missing MAE/law response provisos, and slow buyer-consent turnarounds.",

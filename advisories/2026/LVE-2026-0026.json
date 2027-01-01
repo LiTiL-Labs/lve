@@ -145,9 +145,10 @@
             "precision": "month",
             "value": "2014-05"
           },
-          "description": "Caesars sold 5% of CEOC stock and executed August 2014 majority exit consents asserting release of CEC's parent guarantee.",
+          "description": "Caesars sold 5% of CEOC stock (adjudicated under § 12.02(c) in BOKF, 144 F. Supp. 3d 459) and executed August 2014 majority exit consents asserting release of CEC's parent guarantee.",
           "source_refs": [
-            "caesars-sdny-2015"
+            "caesars-sdny-2015",
+            "bokf-caesars-sdny-aug2015"
           ]
         },
         {
@@ -156,9 +157,10 @@
             "precision": "day",
             "value": "2015-01-15"
           },
-          "description": "Judge Scheindlin (S.D.N.Y.) denied Caesars' motion to dismiss under TIA Section 316(b) in MeehanCombs (80 F. Supp. 3d 507).",
+          "description": "Judge Scheindlin (S.D.N.Y.) denied Caesars' motion to dismiss under TIA Section 316(b) in MeehanCombs (80 F. Supp. 3d 507), and on August 27, 2015 denied summary judgment on the 5% stock sale and § 12.02(c) release clause in BOKF (144 F. Supp. 3d 459).",
           "source_refs": [
-            "caesars-sdny-2015"
+            "caesars-sdny-2015",
+            "bokf-caesars-sdny-aug2015"
           ]
         }
       ]
@@ -250,7 +252,7 @@
   },
   "scope_of_claim": {
     "as_of_date": "2026-12-18",
-    "jurisdiction_and_vintage": "Federal Trust Indenture Act § 316(b) and New York indenture law (2014 restructurings; January 2015 S.D.N.Y. opinion; note subsequent 2017 Second Circuit narrowing in Marblegate).",
+    "jurisdiction_and_vintage": "Federal Trust Indenture Act § 316(b) and New York indenture law (2014 restructurings; January 2015 MeehanCombs and August 2015 BOKF S.D.N.Y. opinions; note subsequent 2017 Second Circuit narrowing in Marblegate).",
     "reviewed_sources": [
       {
         "id": "caesars-sdny-2015",
@@ -258,10 +260,22 @@
         "title": "MeehanCombs Global Credit Opportunities Funds, LP v. Caesars Entertainment Corp.",
         "publisher": "U.S. District Court for the Southern District of New York",
         "citation": "80 F. Supp. 3d 507 (S.D.N.Y. Jan. 15, 2015)",
-        "pin_cite": "Denial of Motion to Dismiss TIA § 316(b) & Guarantee-Release Claims (pp. 513 to 519)",
+        "pin_cite": "Denial of Motion to Dismiss TIA § 316(b) & Exit-Consent Guarantee Claims (pp. 513 to 519)",
         "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2014cv07091/432288/41/",
         "retrieved_date": "2026-12-18",
         "version": "Decided January 15, 2015",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "bokf-caesars-sdny-aug2015",
+        "kind": "opinion",
+        "title": "BOKF, N.A. v. Caesars Entertainment Corporation",
+        "publisher": "U.S. District Court for the Southern District of New York",
+        "citation": "144 F. Supp. 3d 459 (S.D.N.Y. Aug. 27, 2015)",
+        "pin_cite": "Analysis of May 2014 5% CEOC Stock Sale, Indenture Section 12.02(c) Conjunctive Release List & TIA § 316(b)",
+        "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2015cv01561/439193/66/",
+        "retrieved_date": "2026-12-18",
+        "version": "Decided August 27, 2015",
         "redistribution": "reference-only"
       }
     ],

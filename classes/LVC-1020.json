@@ -22,13 +22,13 @@
   ],
   "closure": {
     "L1": {
-      "title": "Clear hierarchy preserving pre-termination specific performance",
-      "requirement": "Remove 'subject to' subordination on specific performance and limit the reverse breakup fee cap strictly to post-termination monetary claims.",
+      "title": "Clear hierarchy preserving pre-termination specific performance over fee caps",
+      "requirement": "Remove 'subject to' subordination on specific performance, expressly override exclusive-remedy and monetary-cap clauses prior to termination, and limit the reverse breakup fee cap strictly to post-termination monetary claims.",
       "criteria": [
-        "Grants specific performance to enforce buyer covenants without subordinating the clause to the termination-fee cap.",
-        "Clarifies that the Reverse Termination Fee is exclusive only if the Target elects to terminate the Merger Agreement rather than seek specific performance."
+        "Grants specific performance to enforce buyer covenants notwithstanding any exclusive-remedy or monetary-cap section.",
+        "Clarifies that the Reverse Termination Fee is exclusive only after valid termination of the Merger Agreement."
       ],
-      "rider": "Prior to a valid termination of this Agreement, the Company shall be entitled to specific performance of Parent's obligations, and the Reverse Termination Fee exclusive-remedy limitation shall apply only following a valid termination of this Agreement.",
+      "rider": "Notwithstanding any exclusive-remedy or monetary-liability cap provision in this Agreement to the contrary, prior to a valid termination of this Agreement the Company shall be entitled to specific performance of Parent's obligations, and any limitation of remedies to the Reverse Termination Fee shall apply solely after valid termination.",
       "residual_risk": "In a leveraged buyout, specific performance to draw equity may still lack teeth unless tied explicitly to the equity commitment letter and debt funding readiness."
     },
     "L2": {
@@ -38,7 +38,7 @@
         "Satisfies L1 and makes the Target an express third-party beneficiary of the Sponsor's Equity Commitment Letter.",
         "Compels Parent to draw equity and close whenever mutual and buyer conditions are satisfied, debt financing is available to be funded, and Target confirms readiness to close."
       ],
-      "rider": "Prior to a valid termination of this Agreement, the Company shall be entitled to specific performance of Parent's obligations, and the Reverse Termination Fee exclusive-remedy limitation shall apply only following a valid termination of this Agreement. The Company is an express third-party beneficiary of the Equity Commitment Letter entitled to compel equity funding and Closing when conditions are satisfied and Debt Financing is available to fund.",
+      "rider": "Notwithstanding any exclusive-remedy or monetary-liability cap provision in this Agreement to the contrary, prior to a valid termination of this Agreement the Company shall be entitled to specific performance of Parent's obligations, and any limitation of remedies to the Reverse Termination Fee shall apply solely after valid termination. The Company is an express third-party beneficiary of the Equity Commitment Letter entitled to compel equity funding and Closing when conditions are satisfied and Debt Financing is available to fund.",
       "residual_risk": "Buyer could delay or sabotage its own debt financing to keep the debt-funded condition unsatisfied unless financing-enforcement and anti-prevention rules apply."
     },
     "L3": {
@@ -48,7 +48,7 @@
         "Satisfies L1 and L2.",
         "Entitles Target to specific performance forcing Buyer to enforce its Debt Commitment Letters (including by litigation) and deems the debt-availability condition satisfied if Buyer's breach prevented funding."
       ],
-      "rider": "Prior to a valid termination of this Agreement, the Company shall be entitled to specific performance of Parent's obligations, and the Reverse Termination Fee exclusive-remedy limitation shall apply only following a valid termination of this Agreement. The Company is an express third-party beneficiary of the Equity Commitment Letter entitled to compel equity funding and Closing when conditions are satisfied and Debt Financing is available to fund, to compel Parent to enforce the Debt Commitment Letters, and to enforce Closing notwithstanding any Debt Financing failure caused by Parent's breach.",
+      "rider": "Notwithstanding any exclusive-remedy or monetary-liability cap provision in this Agreement to the contrary, prior to a valid termination of this Agreement the Company shall be entitled to specific performance of Parent's obligations, and any limitation of remedies to the Reverse Termination Fee shall apply solely after valid termination. The Company is an express third-party beneficiary of the Equity Commitment Letter entitled to compel equity funding and Closing when conditions are satisfied and Debt Financing is available to fund, to compel Parent to enforce the Debt Commitment Letters, and to enforce Closing notwithstanding any Debt Financing failure caused by Parent's breach.",
       "residual_risk": "Independent third-party lender insolvency unrelated to any buyer breach remains allocated to the Reverse Termination Fee."
     }
   }

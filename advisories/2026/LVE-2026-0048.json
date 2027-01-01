@@ -302,7 +302,7 @@
       "Sealed D.D.C. antitrust trial transcripts on national-accounts health-plan pricing."
     ],
     "non_claims": [
-      "VC Laster did not disqualify Cigna's $1.85B fee under Section 7.3(e)(A)'s Willful-Breach causation proviso; rather, Cigna lost the fee because Anthem validly terminated first under Section 7.1(i), leaving no contract to terminate under Section 7.1(b)."
+      "VC Laster did not disqualify Cigna's $1.85B fee under Section 7.3(e)(A)'s Willful-Breach causation proviso; rather, Cigna lost the fee because Anthem validly terminated first under Section 7.1(i), leaving no contract to terminate under Section 7.1(b). The filed 2015 Merger Agreement also contained two separate drafting defects not adjudicated in the fee ruling: Section 7.1(k) allowed termination for uncured no-shop breaches without a post-stockholder-vote sunset, and Section 8.13 omitted 'not' from 'Business Day,' defining it as 'any day on which banks are required or authorized by law to close.'"
     ]
   },
   "detection_prompt": "Check whether the Reverse Termination Fee clause preserves the target's fee right whenever a regulatory fee trigger exists concurrently at the time the buyer terminates under another subsection (such as a general covenant-breach termination).",

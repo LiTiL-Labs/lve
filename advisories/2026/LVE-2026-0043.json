@@ -24,9 +24,9 @@
   "affected_instrument": "The Hertz Corporation Senior Notes Base & Supplemental Indentures (2022, 2024, 2026 & Nov. 25, 2019 6.000% due 2028 Notes, ~$2.7B aggregate)",
   "proposition": "Emerging solvent from Chapter 11 in June 2021, Hertz paid ~$1.1 billion to existing stockholders while attempting to label ~$2.7 billion of unsecured bondholders 'unimpaired' by paying par plus 0.15% federal judgment interest and $0 of >$270 million in make-whole premiums and contract-rate interest, an exploit the Third Circuit reversed under the absolute priority rule and solvent-debtor exception.",
   "mechanics": [
-    "Hertz filed Chapter 11 in May 2020 with ~$2.7 billion of Senior Notes (due 2022, 2024, 2026, and 2028), triggering automatic acceleration of principal and accrued interest under Base Indenture Section 602, while Supplemental Indenture Section 6 triggered the Applicable Premium upon redemption prior to stated calendar call dates (e.g., January 15, 2023 on the 2028 Notes) 'and prior to maturity thereof.'",
-    "After used-car prices surged, Hertz emerged solvent on June 30, 2021: its confirmed plan distributed ~$1.1 billion in cash, stock, and 30-year warrants to pre-petition equity holders while paying bondholders par plus ~0.15% federal judgment interest, asserting 11 U.S.C. § 502(b)(2) disallowed ~$147 million in make-whole premiums and ~$125 million+ in post-petition contract interest as 'unmatured interest.'",
-    "On September 10, 2024 (In re The Hertz Corp., 120 F.4th 1181; U.S. Supreme Court cert. denied Jan. 12, 2026, No. 24-1062), the Third Circuit held (1) the ~$147 million redemption premiums were contractually triggered because 'prior to maturity thereof' referred to Stated Maturity, and (2) although make-wholes are unmatured interest under § 502(b)(2) in an insolvent case, the absolute priority rule bars a solvent debtor from handing ~$1.1 billion to equity without first paying creditors' full >$270 million contract make-whole and contract-rate interest."
+    "Hertz filed Chapter 11 in May 2020 with ~$2.7 billion of Senior Notes (due 2022, 2024, 2026, and 2028), triggering automatic acceleration of principal and accrued interest under Base Indenture Section 602; Supplemental Indenture Section 6 triggered an early-redemption flat fee on the 2024 Notes only if redeemed 'after October 15, 2019 and prior to maturity thereof,' whereas the 2026 and 2028 Notes triggered the Applicable Premium upon redemption prior to stated calendar call dates (e.g., January 15, 2023 on the 2028 Notes).",
+    "After used-car prices surged, Hertz emerged solvent on June 30, 2021: its confirmed plan distributed ~$1.1 billion in cash, stock, and 30-year warrants to pre-petition equity holders while paying bondholders par plus ~0.15% federal judgment interest, asserting 11 U.S.C. § 502(b)(2) disallowed early-redemption and make-whole premiums (~$147 million claimed across the 2024 flat fee and the 2026 and 2028 Applicable Premiums) and ~$125 million+ in post-petition contract interest as 'unmatured interest.'",
+    "On September 10, 2024 (In re The Hertz Corp., 120 F.4th 1181; U.S. Supreme Court cert. denied Jan. 12, 2026, No. 24-1062), the Third Circuit (1) affirmed denial of the 2024 Notes' flat fee because lowercase 'maturity' (unlike defined 'Stated Maturity') was accelerated by the bankruptcy filing, while holding the 2026 and 2028 Notes' Applicable Premiums were contractually triggered prior to their calendar call dates, and (2) held that although make-wholes are unmatured interest under § 502(b)(2) in an insolvent case, the absolute priority rule bars a solvent debtor from handing ~$1.1 billion to equity without first paying creditors' >$270 million in triggered 2026/2028 make-wholes and contract-rate post-petition interest."
   ],
   "poc": {
     "version": 1,
@@ -60,8 +60,8 @@
             "id": "contractual-redemption-trigger-confirmed",
             "actor": "Third Circuit (Contract Prong)",
             "clause_gate": "Supplemental Indenture § 6 Calendar Call Window",
-            "move": "Holds 'prior to maturity thereof' in § 6(a) refers to Stated Maturity, so Hertz's June 2021 reorganization cash payoff prior to the 2022/2023 par-call dates contractually triggered ~$147M in redemption premiums.",
-            "effect": "Distinguishes Momentive on the indenture text while classifying the make-whole as § 502(b)(2) unmatured interest.",
+            "move": "Denies the 2024 Notes' flat fee ('prior to maturity thereof' ended at bankruptcy acceleration) while holding the 2026 and 2028 Notes' fixed calendar-date call clauses triggered their Applicable Premiums upon the June 2021 payoff.",
+            "effect": "Distinguishes Momentive and the 2024 Notes on the 2026/2028 indenture text while classifying make-wholes as § 502(b)(2) unmatured interest.",
             "source_refs": [
               "hertz-3cir-2024",
               "hertz-indenture-2019"
@@ -317,7 +317,7 @@
     "assumptions": [],
     "documents_not_reviewed": [],
     "non_claims": [
-      "No make-whole applied to Hertz's 2022 Notes because their par-call window had already opened prior to the June 2021 payoff; the ~$147M make-whole recovery derived from the 2024 Notes early-redemption fee and the 2026 and 2028 Notes Applicable Premiums."
+      "No make-whole applied to Hertz's 2022 Notes (already inside their par-call window), and the Third Circuit affirmed denial of the 2024 Notes' post-call flat fee because their redemption clause used undefined lowercase 'prior to maturity thereof' rather than defined 'Stated Maturity'; the >$270M solvent-debtor recovery comprised the triggered 2026 and 2028 Notes Applicable Premiums plus contract-rate post-petition interest across the notes."
     ]
   },
   "detection_prompt": "Check both prongs of LVC-1024@1: (1) does Section 6.02 / Section 602 expressly trigger the Applicable Premium upon automatic bankruptcy acceleration prior to the par-call date, and (2) does the indenture preserve full contract-rate post-petition interest across solvent-debtor restructurings?",

@@ -293,7 +293,7 @@
       "Chancellor Chandler found the clash between Sections 9.10 and 8.2(e) textually ambiguous before resolving it via extrinsic bargaining history and the forthright-negotiator principle."
     ]
   },
-  "detection_prompt": "Compare the Specific Performance section and the Reverse Termination Fee / Effect of Termination section word for word. Flag any 'subject to' cross-reference or 'no equitable relief' sentence that applies prior to valid termination.",
+  "detection_prompt": "Compare the Specific Performance section (e.g., Section 9.10) word for word against both the Effect of Termination clause (Section 8.2(a)) and the Reverse Termination Fee and Exclusive Remedy clause (Section 8.2(e)). Flag any 'subject to' cross-reference on specific performance, priority override in Section 8.2(a) or (e), or 'no equitable relief' or maximum-liability sentence in Section 8.2(e) that applies prior to valid termination.",
   "related_advisories": [
     "LVE-2026-0010",
     "LVE-2026-0028",

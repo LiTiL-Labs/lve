@@ -28,7 +28,7 @@
   "mechanics": [
     "Majority lenders amend the credit agreements to authorize three super-priority tranches (first-out, second-out, and third-out) without modifying the stated coupon, maturity, or principal of non-participating minority loans, pushing excluded first-lien lenders to fourth place in the waterfall.",
     "Participating lenders assign their existing loans back to the borrower under Section 9.04's unrestricted 'purchase' permission (free of Serta's 'open market' qualifier), cancel them, and receive newly issued super-priority loans.",
-    "The First Department dismissed minority lenders' contract claims, ruling that slotting senior debt ahead of unchanged loans affects minority holders only indirectly under Section 9.08(b)(i) and that borrower purchase-and-replacement was not an amendment of loan terms."
+    "The First Department dismissed minority lenders' contract claims, ruling that slotting senior debt ahead of unchanged loans affects minority holders only indirectly under Section 9.08(b)(i), that executing a new ranking agreement within the credit agreement's broad 'Intercreditor Agreement' definition did not amend Section 7.02 under Section 9.08(b)(iv), and that borrower purchase-and-replacement was not an amendment of loan terms."
   ],
   "poc": {
     "version": 1,
@@ -341,7 +341,7 @@
     ],
     "assumptions": [],
     "documents_not_reviewed": [
-      "Subsequent Mitel Chapter 11 restructuring filings in 2025."
+      "Unfiled full text of the 2018 MLN US HoldCo credit agreements beyond passages quoted by the First Department, and subsequent Mitel Chapter 11 restructuring filings in 2025."
     ],
     "non_claims": [
       "Evaluates the 2018 MLN Topco credit-agreement clauses addressed by the First Department; does not apply to agreements containing an express anti-subordination sacred right."

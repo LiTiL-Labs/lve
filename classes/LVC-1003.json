@@ -24,12 +24,12 @@
   ],
   "closure": {
     "L1": {
-      "title": "Express lien and payment priority sacred right",
-      "requirement": "Require affected-lender consent for express lien or payment subordination.",
+      "title": "Express lien, payment, and collateral-release sacred right",
+      "requirement": "Require affected-lender consent for express lien or payment subordination or releasing substantially all collateral or guarantees.",
       "criteria": [
-        "Adds subordination of Obligations in right of payment or subordination of Liens on any Collateral to the affected-lender consent list."
+        "Adds subordination of Obligations in right of payment, subordination of Liens on any Collateral, and release of all or substantially all Collateral or Guarantees to the affected-lender consent list."
       ],
-      "rider": "No amendment, waiver, or consent shall subordinate the Obligations in right of payment, or subordinate the Liens securing the Obligations on any Collateral, to any other Indebtedness without the written consent of each Lender.",
+      "rider": "No amendment, waiver, or consent shall subordinate the Obligations in right of payment, subordinate the Liens securing the Obligations on any Collateral to any other Indebtedness, or release all or substantially all Collateral or Guarantees without the written consent of each affected Lender.",
       "residual_risk": "Counterparties may argue that issuing a new facility through an unrestricted purchase-and-cancellation step or new intercreditor agreement affects unchanged loans only indirectly."
     },
     "L2": {
@@ -38,16 +38,16 @@
       "criteria": [
         "Satisfies L1, strikes 'directly' as a limiting qualifier, and covers any intercreditor arrangement, roll-up, or series of transactions placing other debt ahead in payment or lien priority."
       ],
-      "rider": "No amendment, waiver, intercreditor agreement, or linked transaction (whether in one step or a series of steps) shall subordinate, in right of payment or Lien priority, any Obligations or Liens securing the Loans to any other Indebtedness, or authorize Indebtedness ranking senior in payment or Lien priority, without the written consent of each affected Lender (regardless of whether such Lender's stated loan terms are directly modified).",
-      "residual_risk": "Majority holders could still attempt to amend the voting threshold of the sacred-right paragraph unless entrenched at L3."
+      "rider": "No amendment, waiver, intercreditor agreement, or linked transaction, whether in one step or a series of steps, shall subordinate any Obligations in right of payment or any Liens securing the Loans in Lien priority to any other Indebtedness, authorize Indebtedness ranking senior in payment or Lien priority, or release all or substantially all Collateral or Guarantees without the written consent of each affected Lender, whether or not such Lender's stated loan terms are directly modified.",
+      "residual_risk": "Majority holders could still attempt to amend pre-enforcement pro-rata sharing, no-action and standing-to-sue rules, or the voting threshold unless entrenched at L3."
     },
     "L3": {
-      "title": "Entrench anti-subordination and its voting rule",
-      "requirement": "Satisfy L1 and L2 and bar any amendment to the anti-subordination clause, pro-rata sharing, or voting denominator without each affected lender's consent.",
+      "title": "Entrench anti-subordination, pre- and post-default sharing, and right to sue",
+      "requirement": "Satisfy L1 and L2 and bar any amendment or waiver to anti-subordination, pre- or post-enforcement pro-rata sharing, individual standing to sue, or the voting denominator without each affected lender's consent.",
       "criteria": [
-        "Satisfies L1 and L2 and entrenches the sacred-right paragraph, defined terms, and pro-rata waterfall against majority modification."
+        "Satisfies L1 and L2, retaining express bars on senior-debt authorization and indirect priority impairment, and entrenches pre-enforcement pro-rata payment and prepayment sharing, post-enforcement waterfalls, no-action and right-to-sue clauses, and related defined terms against majority modification."
       ],
-      "rider": "No amendment, waiver, intercreditor agreement, or linked transaction (in one or multiple steps) shall subordinate, in right of payment or Lien priority, any Obligations or Liens securing the Loans to any other Indebtedness, alter the application of proceeds waterfall, or modify this consent requirement or any defined term used herein without the written consent of each affected Lender.",
+      "rider": "No amendment, waiver, intercreditor agreement, or linked transaction, whether in one step or a series of steps, shall subordinate any Obligations in right of payment or any Liens securing the Loans in Lien priority to any other Indebtedness, authorize Indebtedness ranking senior in payment or Lien priority, release all or substantially all Collateral or Guarantees, or alter pre-enforcement pro-rata payment or prepayment sharing or the post-enforcement application-of-proceeds waterfall without the written consent of each affected Lender, whether or not such Lender's stated loan terms are directly modified. No amendment, waiver, or no-action restriction shall impair any Lender's individual right or standing to institute suit to enforce these protections, and no amendment or waiver shall modify this consent requirement or any defined term used herein, without the written consent of each affected Lender.",
       "residual_risk": "Requires unanimous or affected-class support (or DIP financing in Chapter 11) for emergency super-priority rescue capital."
     }
   }

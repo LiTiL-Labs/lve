@@ -50,23 +50,23 @@
         },
         "L2": {
           "title": "Indirect conduit transfers and exclusive licenses",
-          "requirement": "Extend L1 to cover indirect transfers, non-guarantor restricted subsidiaries, exclusive licenses, and designation reclassification.",
+          "requirement": "Extend L1 to cover indirect transfers, any non-Loan-Party recipient (including non-guarantor subsidiaries, parents, affiliates, and joint ventures), exclusive licenses, and designation reclassification.",
           "criteria": [
-            "Satisfies L1 and extends the prohibition to any Subsidiary that is not a Guarantor.",
+            "Satisfies L1 and extends the prohibition to any Person that is not a Loan Party (including any non-Guarantor Subsidiary, Parent Entity, Affiliate, or unconsolidated Joint Venture).",
             "Covers exclusive licenses and any series of related Investments, Dispositions, Restricted Payments, or designations.",
             "Expressly overrides all other negative-covenant baskets."
           ],
-          "rider": "No Loan Party shall, directly or indirectly, transfer Material Intellectual Property to any Subsidiary that is not a Guarantor, grant such Subsidiary an exclusive license of Material Intellectual Property, or designate any Subsidiary holding Material Intellectual Property as an Unrestricted Subsidiary. This restriction applies to any series of related transactions and prevails over every investment, disposition, restricted payment, and reclassification permission in the Loan Documents.",
+          "rider": "No Loan Party shall, directly or indirectly, transfer Material Intellectual Property to any Person that is not a Loan Party (including any Unrestricted Subsidiary, non-Guarantor Restricted Subsidiary, Parent Entity, Affiliate, or Joint Venture), grant any such Person an exclusive license of Material Intellectual Property, or designate any Subsidiary holding Material Intellectual Property as an Unrestricted Subsidiary. This restriction applies to any series of related transactions and prevails over every investment, disposition, restricted payment, and reclassification permission in the Loan Documents.",
           "residual_risk": "Non-IP operating assets remain transferable up to basket caps, and a Required-Lender majority can waive the blocker unless L3 entrenchment applies."
         },
         "L3": {
           "title": "All-material-asset perimeter and sacred-right entrenchment",
-          "requirement": "Extend L2 to all material assets and require each affected lender's consent to amend or waive the blocker.",
+          "requirement": "Extend L2 to all material assets across all non-Loan-Party recipients and require each affected lender's consent to amend or waive the blocker.",
           "criteria": [
-            "Satisfies L1 and L2 across all Material Assets rather than IP alone.",
+            "Satisfies L1 and L2, expanding coverage from Material Intellectual Property to all Material Assets across all non-Loan-Party recipients.",
             "Prohibits any amendment, waiver, or consent modifying the restriction or its voting threshold without each affected Lender's written consent."
           ],
-          "rider": "No Loan Party shall, directly or indirectly, transfer any Material Asset to a Subsidiary that is not a Guarantor, grant such Subsidiary an exclusive license of any Material Asset, or designate a Subsidiary holding any Material Asset as an Unrestricted Subsidiary. The foregoing applies to any series of related transactions and prevails over all contrary permissions in the Loan Documents. No amendment, waiver, or consent that limits this restriction or alters its consent requirement shall become effective without the written consent of each affected Lender.",
+          "rider": "No Loan Party shall, directly or indirectly, transfer any Material Asset to any Person that is not a Loan Party (including any Unrestricted Subsidiary, non-Guarantor Restricted Subsidiary, Parent Entity, Affiliate, or Joint Venture), grant any such Person an exclusive license of any Material Asset, or designate a Subsidiary holding any Material Asset as an Unrestricted Subsidiary. The foregoing applies to any series of related transactions and prevails over all contrary permissions in the Loan Documents. No amendment, waiver, or consent that limits this restriction or alters its consent requirement shall become effective without the written consent of each affected Lender.",
           "residual_risk": "Restricts future borrower joint-venture and foreign-subsidiary structuring unless specific commercial carve-outs are scheduled at signing."
         }
       }
@@ -117,13 +117,13 @@
           "residual_risk": "Remains amendable by simple majority unless the buyback restriction itself is added to the affected-lender consent list."
         },
         "L3": {
-          "title": "Sacred-right entrenchment of sharing and buyback rules",
-          "requirement": "Satisfy L1 and L2 and protect both ratable sharing and all buyback limits against amendment without each affected lender's consent.",
+          "title": "Sacred-right entrenchment of sharing, standing, and buyback rules",
+          "requirement": "Satisfy L1 and L2 and protect ratable sharing, individual lender enforcement standing, and all buyback limits against amendment without each affected lender's consent.",
           "criteria": [
-            "Satisfies L1 and L2.",
-            "Requires each affected Lender's written consent to amend pro-rata sharing, borrower/affiliate assignment rules, or the definition of open market purchase."
+            "Satisfies L1 and L2 and expressly excludes cashless rollovers and deemed-cash exchanges from permitted cash purchases.",
+            "Requires each affected Lender's written consent to amend pro-rata sharing, borrower/affiliate assignment rules, collective-action or individual standing-to-sue provisions, or the definition of open market purchase."
           ],
-          "rider": "Any non-pro-rata purchase of Loans by the Borrower or any Affiliated Lender outside a pro-rata Dutch Auction shall be settled solely in unborrowed cash through an unaffiliated broker-dealer in ordinary secondary market trading open to any willing seller, and never in connection with any debt exchange, roll-up, amendment, or issuance of priming or pari passu Indebtedness unless offered ratably on identical terms to all Lenders. No amendment, waiver, or modification of Section 2.18, this buyback restriction, or any related definition shall take effect without the written consent of each affected Lender.",
+          "rider": "Any non-pro-rata purchase of Loans by the Borrower or any Affiliated Lender outside a pro-rata Dutch Auction shall be settled solely in unborrowed cash, without any cashless rollover or deemed-cash exchange, through an unaffiliated broker-dealer in ordinary secondary market trading open to any willing seller, and not in connection with any debt exchange, roll-up, amendment, or issuance of priming or pari passu Indebtedness unless offered ratably on identical terms to all Lenders. No amendment, waiver, or modification of Section 2.18, this buyback restriction, any no-action, collective-enforcement, or standing-to-sue provision, or any related definition shall take effect without the written consent of each affected Lender.",
           "residual_risk": "Requires broad lender consensus for distressed liability-management exchanges outside Chapter 11."
         }
       }
@@ -173,12 +173,12 @@
           "residual_risk": "Amendment section must still guard the definition against simple-majority modification."
         },
         "L3": {
-          "title": "Entrench definition and sharing cross-reference",
-          "requirement": "Satisfy L1 and L2 and lock the definition and assignment exception under affected-lender sacred rights.",
+          "title": "Entrench definition, sharing cross-reference, and enforcement standing",
+          "requirement": "Satisfy L1 and L2 and lock the definition, assignment exception, and individual lender standing to sue under affected-lender sacred rights.",
           "criteria": [
-            "Satisfies L1 and L2 and adds the Open Market Purchase definition and Section 9.05 buyback conditions to the each-affected-Lender amendment list."
+            "Satisfies L1 and L2 across both capitalized and lowercase uses of 'open market purchase,' bars cashless rollovers, and adds the Open Market Purchase definition, Section 9.05 buyback conditions, and no-action and standing-to-sue rules to the each-affected-Lender consent list."
           ],
-          "rider": "\"Open Market Purchase\" means an unborrowed-cash purchase of Loans in the established secondary syndicated loan market executed through an unaffiliated broker-dealer at prevailing market quotations open to any willing seller, excluding any privately negotiated transaction, non-cash exchange, roll-up, or purchase linked to any amendment, waiver, or incurrence of Indebtedness. Neither this definition nor the pro-rata sharing or borrower-assignment provisions cross-referencing it may be amended or waived without the written consent of each affected Lender.",
+          "rider": "\"Open Market Purchase\" (and any lowercase reference to an \"open market purchase\") means an unborrowed-cash purchase of Loans in the established secondary syndicated loan market executed through an unaffiliated broker-dealer at prevailing market quotations open to any willing seller, excluding any privately negotiated transaction, cashless rollover, deemed-cash or non-cash exchange, roll-up, or purchase linked to any amendment, waiver, or incurrence of Indebtedness. No amendment, waiver, or modification of this definition, the pro-rata sharing or borrower-assignment provisions referencing it, or any no-action, collective-enforcement, or individual standing-to-sue provision shall take effect without the written consent of each affected Lender.",
           "residual_risk": "Precludes non-ratable discounted debt exchanges without unanimous or affected-lender participation."
         }
       }
@@ -226,12 +226,12 @@
           "residual_risk": "Requires L3 sacred-right protection so 50.1% holders cannot delete the restriction immediately prior to an exchange."
         },
         "L3": {
-          "title": "Entrench purchase restriction and anti-subordination",
-          "requirement": "Satisfy L1 and L2 and require each affected lender's consent to modify borrower-purchase rules or subordinate liens or payment priority.",
+          "title": "Entrench purchase restriction, anti-subordination, and enforcement standing",
+          "requirement": "Satisfy L1 and L2 and require each affected lender's consent to modify borrower-purchase or no-action and standing-to-sue rules, or to subordinate liens or payment priority.",
           "criteria": [
-            "Satisfies L1 and L2 and locks both the purchase clause and lien/payment priority as each-affected-Lender sacred rights."
+            "Satisfies L1 and L2 and locks the purchase restriction, no-action and standing-to-sue rules, and lien and payment priority as each-affected-Lender sacred rights."
           ],
-          "rider": "Neither the Borrower nor any Affiliate may purchase, cancel, or exchange Loans except via a pro-rata Dutch Auction or unborrowed-cash secondary broker-dealer trade, nor issue replacement Indebtedness in exchange therefor unless offered ratably on identical terms to all Lenders. No amendment, waiver, or transaction may modify this provision or subordinate the Obligations in payment or Lien priority without the written consent of each affected Lender.",
+          "rider": "Neither the Borrower nor any Affiliate may purchase, cancel, or exchange Loans except through a pro-rata Dutch Auction or an unborrowed-cash secondary broker-dealer trade without any cashless rollover, nor issue replacement Indebtedness in exchange therefor unless offered ratably on identical terms to all Lenders. No amendment, waiver, or transaction may modify this provision, restrict any Lender's individual standing to sue for breach of sacred rights, or subordinate the Obligations in payment or Lien priority without the written consent of each affected Lender.",
           "residual_risk": "Forecloses non-consensual majority uptier exchanges."
         }
       }
@@ -262,12 +262,12 @@
       ],
       "closure": {
         "L1": {
-          "title": "Express lien and payment priority sacred right",
-          "requirement": "Require affected-lender consent for express lien or payment subordination.",
+          "title": "Express lien, payment, and collateral-release sacred right",
+          "requirement": "Require affected-lender consent for express lien or payment subordination or releasing substantially all collateral or guarantees.",
           "criteria": [
-            "Adds subordination of Obligations in right of payment or subordination of Liens on any Collateral to the affected-lender consent list."
+            "Adds subordination of Obligations in right of payment, subordination of Liens on any Collateral, and release of all or substantially all Collateral or Guarantees to the affected-lender consent list."
           ],
-          "rider": "No amendment, waiver, or consent shall subordinate the Obligations in right of payment, or subordinate the Liens securing the Obligations on any Collateral, to any other Indebtedness without the written consent of each Lender.",
+          "rider": "No amendment, waiver, or consent shall subordinate the Obligations in right of payment, subordinate the Liens securing the Obligations on any Collateral to any other Indebtedness, or release all or substantially all Collateral or Guarantees without the written consent of each affected Lender.",
           "residual_risk": "Counterparties may argue that issuing a new facility through an unrestricted purchase-and-cancellation step or new intercreditor agreement affects unchanged loans only indirectly."
         },
         "L2": {
@@ -276,16 +276,16 @@
           "criteria": [
             "Satisfies L1, strikes 'directly' as a limiting qualifier, and covers any intercreditor arrangement, roll-up, or series of transactions placing other debt ahead in payment or lien priority."
           ],
-          "rider": "No amendment, waiver, intercreditor agreement, or linked transaction (whether in one step or a series of steps) shall subordinate, in right of payment or Lien priority, any Obligations or Liens securing the Loans to any other Indebtedness, or authorize Indebtedness ranking senior in payment or Lien priority, without the written consent of each affected Lender (regardless of whether such Lender's stated loan terms are directly modified).",
-          "residual_risk": "Majority holders could still attempt to amend the voting threshold of the sacred-right paragraph unless entrenched at L3."
+          "rider": "No amendment, waiver, intercreditor agreement, or linked transaction, whether in one step or a series of steps, shall subordinate any Obligations in right of payment or any Liens securing the Loans in Lien priority to any other Indebtedness, authorize Indebtedness ranking senior in payment or Lien priority, or release all or substantially all Collateral or Guarantees without the written consent of each affected Lender, whether or not such Lender's stated loan terms are directly modified.",
+          "residual_risk": "Majority holders could still attempt to amend pre-enforcement pro-rata sharing, no-action and standing-to-sue rules, or the voting threshold unless entrenched at L3."
         },
         "L3": {
-          "title": "Entrench anti-subordination and its voting rule",
-          "requirement": "Satisfy L1 and L2 and bar any amendment to the anti-subordination clause, pro-rata sharing, or voting denominator without each affected lender's consent.",
+          "title": "Entrench anti-subordination, pre- and post-default sharing, and right to sue",
+          "requirement": "Satisfy L1 and L2 and bar any amendment or waiver to anti-subordination, pre- or post-enforcement pro-rata sharing, individual standing to sue, or the voting denominator without each affected lender's consent.",
           "criteria": [
-            "Satisfies L1 and L2 and entrenches the sacred-right paragraph, defined terms, and pro-rata waterfall against majority modification."
+            "Satisfies L1 and L2, retaining express bars on senior-debt authorization and indirect priority impairment, and entrenches pre-enforcement pro-rata payment and prepayment sharing, post-enforcement waterfalls, no-action and right-to-sue clauses, and related defined terms against majority modification."
           ],
-          "rider": "No amendment, waiver, intercreditor agreement, or linked transaction (in one or multiple steps) shall subordinate, in right of payment or Lien priority, any Obligations or Liens securing the Loans to any other Indebtedness, alter the application of proceeds waterfall, or modify this consent requirement or any defined term used herein without the written consent of each affected Lender.",
+          "rider": "No amendment, waiver, intercreditor agreement, or linked transaction, whether in one step or a series of steps, shall subordinate any Obligations in right of payment or any Liens securing the Loans in Lien priority to any other Indebtedness, authorize Indebtedness ranking senior in payment or Lien priority, release all or substantially all Collateral or Guarantees, or alter pre-enforcement pro-rata payment or prepayment sharing or the post-enforcement application-of-proceeds waterfall without the written consent of each affected Lender, whether or not such Lender's stated loan terms are directly modified. No amendment, waiver, or no-action restriction shall impair any Lender's individual right or standing to institute suit to enforce these protections, and no amendment or waiver shall modify this consent requirement or any defined term used herein, without the written consent of each affected Lender.",
           "residual_risk": "Requires unanimous or affected-class support (or DIP financing in Chapter 11) for emergency super-priority rescue capital."
         }
       }
@@ -318,29 +318,29 @@
       "closure": {
         "L1": {
           "title": "Lookback freeze on supermajority voting denominator",
-          "requirement": "Disregard contemporaneously issued Additional Notes when measuring supermajority consent.",
+          "requirement": "Disregard contemporaneously issued Additional Notes across all supermajority consents, directions, and waivers.",
           "criteria": [
-            "Excludes Additional Notes or Incremental Loans issued in connection with, or within a stated window prior to, a collateral release from both numerator and denominator."
+            "Excludes Additional Notes or Incremental Loans issued in connection with, or within a stated window prior to, any supermajority collateral release, subordination, or Security Document modification from both numerator and denominator."
           ],
-          "rider": "In determining whether Holders of the required 66 2/3% aggregate principal amount of Notes have consented to any release of Collateral, any Additional Notes issued within 90 days prior to, or in contemplation of, such amendment or release shall be disregarded in both numerator and denominator.",
+          "rider": "In determining whether Holders of the required 66 2/3% aggregate principal amount of Notes have approved any release or subordination of Collateral, any adverse modification of the Security Documents or Intercreditor Agreements, or any other supermajority consent, direction, or waiver, any Additional Notes issued within 90 days prior to, or in contemplation of, such action shall be disregarded in both numerator and denominator.",
           "residual_risk": "A simple majority may still amend the lookback itself unless the calculation rule is protected."
         },
         "L2": {
-          "title": "Step-transaction aggregation across baskets, issuances, and releases",
-          "requirement": "Satisfy L1 and collapse linked basket amendments, note issuances, and lien releases into a single supermajority vote.",
+          "title": "Step-transaction aggregation across baskets, issuances, and security changes",
+          "requirement": "Satisfy L1 and collapse linked basket amendments, note issuances, and lien or security-document modifications into a single supermajority vote.",
           "criteria": [
-            "Satisfies L1 with a 180-day lookback and treats any linked debt/lien basket expansion and subsequent release or subordination as a single transaction requiring 66 2/3% pre-issuance consent."
+            "Satisfies L1 with a 180-day lookback and treats any linked debt/lien basket expansion and subsequent release, subordination, or adverse Security Document modification as a single transaction requiring 66 2/3% pre-issuance consent."
           ],
-          "rider": "In measuring Holders of at least 66 2/3% in aggregate principal amount of Notes then outstanding for any release or subordination of Collateral, all Additional Notes issued within 180 days prior to, or as part of a related series of transactions with, such action shall be disregarded, and any amendment to debt or lien covenants facilitating such issuance shall itself require 66 2/3% consent of pre-existing Notes.",
-          "residual_risk": "Requires L3 protection on the definition of 'Outstanding' and Section 9.02 itself."
+          "rider": "In measuring Holders of at least 66 2/3% in aggregate principal amount of Notes then outstanding for any release or subordination of Collateral, any adverse modification of the Security Documents or Intercreditor Agreements, or any other supermajority consent, direction, or waiver, all Additional Notes issued from 180 days prior to solicitation through the close of voting on such action, or as part of a related series of transactions, shall be disregarded in both numerator and denominator, and any amendment to debt or lien covenants facilitating such issuance shall itself require 66 2/3% consent of pre-existing Notes.",
+          "residual_risk": "Requires L3 protection against both amendment and waiver on the definition of 'Outstanding' and Section 9.02 itself."
         },
         "L3": {
-          "title": "Entrench supermajority denominator and 'Outstanding' definition",
-          "requirement": "Satisfy L1 and L2 and require affected-holder or supermajority consent to alter the denominator rule or Additional Notes conditions.",
+          "title": "Entrench supermajority denominator and 'Outstanding' definition against amendment or waiver",
+          "requirement": "Satisfy L1 and L2 and require affected-holder or pre-issuance supermajority consent to amend or waive the denominator rule or Additional Notes conditions.",
           "criteria": [
-            "Satisfies L1 and L2 and bars simple-majority modification of the 'Outstanding' definition, Additional Notes mechanics, or Section 9.02 supermajority protections."
+            "Satisfies L1 and L2 and bars simple-majority amendment or waiver of the 'Outstanding' definition, disregarded-notes rules, Additional Notes mechanics, or Section 9.02 supermajority protections."
           ],
-          "rider": "In measuring the required 66 2/3% aggregate principal amount of Notes for any release or subordination of Collateral, all Additional Notes issued within 180 days prior to, or in any series of related transactions with, such action shall be disregarded in numerator and denominator. Neither this calculation rule, the definition of \"Outstanding\", nor any covenant governing Additional Notes may be amended to facilitate a release or subordination without the consent of each affected Holder (or at least 66 2/3% of pre-issuance Notes excluding participating coalition issuances).",
+          "rider": "In measuring the required 66 2/3% aggregate principal amount of Notes for any release or subordination of Collateral, any adverse modification of the Security Documents or Intercreditor Agreements, or any other supermajority consent, direction, or waiver, all Additional Notes issued from 180 days prior to solicitation through the close of voting on such action, or in any series of related transactions, shall be disregarded in both numerator and denominator. Neither this calculation rule, any disregarded-notes provision, the definition of \"Outstanding\", nor any covenant governing Additional Notes may be amended, waived, or modified to facilitate such action without the consent of each affected Holder or of Holders of at least 66 2/3% in aggregate principal amount of pre-issuance Notes excluding any Additional Notes disregarded hereunder.",
           "residual_risk": "Holders of more than one third can block a two-thirds release while their share is protected."
         }
       }
@@ -389,12 +389,12 @@
           "residual_risk": "Parent liability caps, reverse-break-fee exclusivity clauses, or unfunded shell Merger Subs can still cap recovery unless reconciled at L3."
         },
         "L3": {
-          "title": "Reconcile liability caps, sponsor guarantees, and post-termination survival",
-          "requirement": "Satisfy L1 and L2 and align equity-commitment or guarantee caps and survival clauses so the corporate lost-premium claim remains collectable after termination.",
+          "title": "Reconcile all liability caps, sponsor guarantees, and post-termination survival",
+          "requirement": "Satisfy L1 and L2 and override both non-willful and willful-breach monetary liability caps (or explicitly schedule the lost-premium cap) alongside sponsor guarantees and survival clauses.",
           "criteria": [
-            "Satisfies L1 and L2, ensures lost-premium payment liability to the Company survives termination outside non-willful reverse-fee caps, and backs the obligation with a solvent Parent or Sponsor guarantee."
+            "Satisfies L1 and L2, overrides both Reverse Termination Fee caps and general monetary damages caps (including caps on Knowing and Intentional or Willful Breach), and backs the obligation with a solvent Parent or Sponsor guarantee."
           ],
-          "rider": "Upon a Willful Breach by Parent that results in the failure to consummate the Merger, Parent shall pay the Company an amount determined by reference to the premium the Company's stockholders would have received upon consummation. The Company may enforce this payment obligation, which survives termination outside any non-willful Reverse Termination Fee cap and constitutes a Guaranteed Obligation under the Parent or Sponsor Guarantee, and retain the proceeds pursuant to 8 Del. C. § 261(a)(1).",
+          "rider": "Upon a Willful Breach by Parent that results in the failure to consummate the Merger, Parent shall pay the Company an amount determined by reference to the premium the Company's stockholders would have received upon consummation. Notwithstanding any Reverse Termination Fee cap or any monetary liability cap on Willful or Knowing and Intentional Breach elsewhere in this Agreement, this payment obligation shall survive termination, constitute a Guaranteed Obligation under the Parent or Sponsor Guarantee, and be enforceable by the Company, which may retain the proceeds pursuant to 8 Del. C. § 261(a)(1).",
           "residual_risk": "For non-Delaware mergers lacking a statutory equivalent to DGCL § 261(a)(1), common-law anti-penalty scrutiny still requires careful damages-cap calibration."
         }
       }
@@ -435,9 +435,9 @@
           "title": "Align interim conduct with MAE exclusions and reasonableness standards",
           "requirement": "Satisfy L1, shift to commercially reasonable efforts, drop 'consistent with past practice', and cross-reference MAE exclusions.",
           "criteria": [
-            "Satisfies L1, uses 'commercially reasonable efforts to conduct in the ordinary course', omits 'consistent with past practice', and requires buyer consent not to be unreasonably withheld, conditioned, or delayed."
+            "Satisfies L1, uses 'commercially reasonable efforts to conduct in the ordinary course', omits 'consistent with past practice', excuses good-faith crisis measures after prior consultation where practicable (or prompt notice thereafter when immediate action is required), and requires buyer consent not to be unreasonably withheld, conditioned, or delayed."
           ],
-          "rider": "The Company shall use commercially reasonable efforts to conduct its business in the ordinary course in all material respects; provided that no action or omission taken reasonably and in good faith in response to Applicable Law or any event excluded from the definition of Material Adverse Effect (following prior consultation with Parent where practicable) shall breach this Section, and Parent's consent under this Section shall not be unreasonably withheld, conditioned, or delayed (and shall be deemed granted if Parent fails to respond within 48 hours).",
+          "rider": "The Company shall use commercially reasonable efforts to conduct its business in the ordinary course in all material respects; provided that no action or omission taken reasonably and in good faith in response to Applicable Law or any event excluded from the definition of Material Adverse Effect, following prior consultation with Parent where practicable or prompt written notice thereafter where immediate action is required, shall breach this Section; provided, further, that Parent's consent under this Section shall not be unreasonably withheld, conditioned, or delayed and shall be deemed granted if Parent fails to respond within 48 hours after written request.",
           "residual_risk": "Specific negative sub-bullets (debt draws, capex pauses, furloughs) may still override the general lead-in unless the proviso governs the entire section."
         },
         "L3": {
@@ -446,7 +446,7 @@
           "criteria": [
             "Satisfies L1 and L2, applies the proviso across both the affirmative lead-in and enumerated negative sub-clauses, and aligns the closing covenant bring-down threshold."
           ],
-          "rider": "Notwithstanding anything in the lead-in or enumerated clauses of this Section 5.01, the Company's obligation is to use commercially reasonable efforts to operate in the ordinary course, and no good-faith measure responsive to Applicable Law or an MAE-excluded event (after practicable consultation with Parent, with consent deemed given after 48 hours' silence) shall breach any clause of Section 5.01 or fail the closing covenant bring-down unless resulting in a Material Adverse Effect.",
+          "rider": "Notwithstanding anything in the lead-in or enumerated clauses of this Section 5.01, the Company's obligation is to use commercially reasonable efforts to operate in the ordinary course, Parent's consent under Section 5.01 shall not be unreasonably withheld, conditioned, or delayed and shall be deemed granted if Parent fails to respond within 48 hours after written request, and no good-faith measure responsive to Applicable Law or any event excluded from the definition of Material Adverse Effect, following prior consultation with Parent where practicable or prompt written notice thereafter where immediate action is required, shall breach any clause of Section 5.01 or fail the closing covenant bring-down unless it results in a Material Adverse Effect.",
           "residual_risk": "Shifts greater interim operational latitude to the seller between signing and closing."
         }
       }
@@ -631,33 +631,33 @@
       ],
       "closure": {
         "L1": {
-          "title": "Enact an explicit ministerial subdivision ordinance",
-          "requirement": "Amend the enacted subdivision code to exempt qualifying state-law maps from hearings and discretionary findings.",
+          "title": "Enact an explicit ministerial subdivision ordinance across tentative, parcel, and final maps",
+          "requirement": "Amend the enacted subdivision code to exempt qualifying state-law tentative, parcel, and final maps from hearings and discretionary findings within the statutory 60-day clock.",
           "criteria": [
-            "Adds an enacted subdivision-title carve-out routing qualifying maps (such as Cal. Gov. Code §§ 66499.41 and 66411.7) to ministerial staff approval or denial within any applicable statutory decision clock."
+            "Adds an enacted subdivision-title carve-out routing qualifying tentative, parcel, and final maps (such as Cal. Gov. Code §§ 66499.41 and 66411.7) to ministerial staff approval or denial within the 60-day statutory decision clock."
           ],
-          "rider": "Notwithstanding any public-hearing or discretionary-finding requirement in this Title, any tentative subdivision map or tentative parcel map qualifying under California Government Code Section 66499.41 or Section 66411.7 shall be considered and approved or denied ministerially by the Director without discretionary review or a public hearing, and within 60 days of receipt of a completed application for maps governed by Section 66499.41.",
+          "rider": "Notwithstanding any public-hearing or discretionary-finding requirement in this Title, any tentative subdivision map, tentative parcel map, parcel map, or final map qualifying under California Government Code Section 66499.41 or Section 66411.7 shall be considered and approved or denied ministerially by the Director without discretionary review or a public hearing within 60 days of receipt of a completed application.",
           "residual_risk": "Applicants at the planning counter still encounter friction if public application packets, online portals, and fee schedules continue demanding hearing deposits and 500-foot mailing labels."
         },
         "L2": {
           "title": "Align public intake forms, online portals, and ministerial fee schedules",
           "requirement": "Satisfy L1 and publish a dedicated ministerial application packet and ministerial fee line waiving 500-foot notices, neighborhood meetings, and discretionary findings.",
           "criteria": [
-            "Adds an enacted subdivision-title carve-out routing qualifying maps (such as Cal. Gov. Code §§ 66499.41 and 66411.7) to ministerial staff approval or denial within any applicable statutory decision clock.",
+            "Adds an enacted subdivision-title carve-out routing qualifying tentative, parcel, and final maps (such as Cal. Gov. Code §§ 66499.41 and 66411.7) to ministerial staff approval or denial within the 60-day statutory decision clock.",
             "Publishes an applicant-facing ministerial checklist and portal category, and establishes a ministerial staff-review fee line waiving discretionary hearing prerequisites."
           ],
-          "rider": "Notwithstanding any public-hearing or discretionary-finding requirement in this Title, any tentative subdivision map or tentative parcel map qualifying under California Government Code Section 66499.41 or Section 66411.7 shall be considered and approved or denied ministerially by the Director without discretionary review or a public hearing, and within 60 days of receipt of a completed application for maps governed by Section 66499.41. The Department shall publish a dedicated Ministerial Subdivision Application and Fee Schedule tier waiving CEQA review, public-hearing noticing radii, neighborhood Zoom meetings, and discretionary findings for qualifying applications.",
-          "residual_risk": "Incorporating general tentative-map guides by cross-reference (such as legacy flowcharts showing Planning Commission hearings) can leave residual intake ambiguity unless reconciled at L3."
+          "rider": "Notwithstanding any public-hearing or discretionary-finding requirement in this Title, any tentative subdivision map, tentative parcel map, parcel map, or final map qualifying under California Government Code Section 66499.41 or Section 66411.7 shall be considered and approved or denied ministerially by the Director without discretionary review or a public hearing within 60 days of receipt of a completed application. The Department shall publish a dedicated Ministerial Subdivision Application and Fee Schedule tier waiving CEQA review, public-hearing noticing radii, neighborhood Zoom meetings, and discretionary findings for qualifying applications.",
+          "residual_risk": "Incorporating general map guides by cross-reference (such as legacy flowcharts showing Planning Commission hearings) can leave residual intake ambiguity unless reconciled at L3."
         },
         "L3": {
-          "title": "Reconcile cross-referenced guides, completeness clocks, and collateral permits",
-          "requirement": "Satisfy L1 and L2, strip conflicting hearing flowcharts from incorporated guides, calculate the 60-day Section 66499.41 decision period from receipt of a completed application, and bar collateral-permit call-up vetoes.",
+          "title": "Reconcile cross-referenced guides, receipt-based 60-day clocks, and collateral permits",
+          "requirement": "Satisfy L1 and L2, strip conflicting hearing flowcharts from incorporated guides, calculate the 60-day decision period for both Section 66499.41 and Section 66411.7 maps from receipt of a completed application, and bar collateral-permit call-up vetoes.",
           "criteria": [
-            "Adds an enacted subdivision-title carve-out routing qualifying maps (such as Cal. Gov. Code §§ 66499.41 and 66411.7) to ministerial staff approval or denial within any applicable statutory decision clock.",
+            "Adds an enacted subdivision-title carve-out routing qualifying tentative, parcel, and final maps (such as Cal. Gov. Code §§ 66499.41 and 66411.7) to ministerial staff approval or denial within the 60-day statutory decision clock.",
             "Publishes an applicant-facing ministerial checklist and portal category, and establishes a ministerial staff-review fee line waiving discretionary hearing prerequisites.",
-            "Supersedes conflicting diagrams in cross-referenced map guides, records the date a completed application is received to approve or deny within the 60-day statutory decision clock under Section 66499.41, and separates ministerial map decisions from discretionary appeal call-ups."
+            "Supersedes conflicting diagrams in cross-referenced map guides, logs the date a completed tentative, parcel, or final map application is received so the 60-day statutory decision clock under Sections 66499.41 and 66411.7 runs from receipt, and bars discretionary appeal call-ups."
           ],
-          "rider": "Notwithstanding any public-hearing or discretionary-finding requirement in this Title, any tentative subdivision map or tentative parcel map qualifying under California Government Code Section 66499.41 or Section 66411.7 shall be considered and approved or denied ministerially by the Director without discretionary review or a public hearing, and within 60 days of receipt of a completed application for maps governed by Section 66499.41. The Department shall publish a dedicated Ministerial Subdivision Application and Fee Schedule tier waiving CEQA review, public-hearing noticing radii, neighborhood Zoom meetings, and discretionary findings for qualifying applications. Any public-hearing or Commission-appeal step in incorporated subdivision guides is inapplicable to qualifying ministerial maps, the Department shall record the date it receives a completed application and approve or deny Section 66499.41 maps within the 60-day statutory decision period calculated from that date (a later written acknowledgment shall not extend the period), and ministerial decisions are not subject to Commission or Council discretionary call-up.",
+          "rider": "Notwithstanding any public-hearing or discretionary-finding requirement in this Title, any tentative subdivision map, tentative parcel map, parcel map, or final map qualifying under California Government Code Section 66499.41 or Section 66411.7 shall be considered and approved or denied ministerially by the Director without discretionary review or a public hearing within 60 days of receipt of a completed application. The Department shall publish a dedicated Ministerial Subdivision Application and Fee Schedule tier waiving CEQA review, public-hearing noticing radii, neighborhood Zoom meetings, and discretionary findings for qualifying applications. Any public-hearing or Commission-appeal step in an incorporated subdivision guide is inapplicable to qualifying ministerial tentative, parcel, or final maps. The Department shall record the date it receives a completed application and calculate the 60-day decision period under Sections 66499.41 and 66411.7 from that receipt date; no later written acknowledgment shall restart or extend that period, and ministerial map decisions shall not be subject to Commission or Council appeal or discretionary call-up.",
           "residual_risk": "Objective health-and-safety building/fire code standards and statutorily excluded hazard/coastal zones remain independently verifiable at intake."
         }
       }
@@ -789,33 +789,33 @@
       ],
       "closure": {
         "L1": {
-          "title": "Make regulatory End-Date extensions self-executing",
-          "requirement": "Extend the End Date automatically without written notice when regulatory approvals remain pending and other closing conditions are satisfied.",
+          "title": "Make regulatory End-Date extensions and closing-window carryforwards self-executing",
+          "requirement": "Extend each End-Date tier automatically without written notice when regulatory approvals remain pending, and carry the End Date through any triggered multi-Business-Day closing or marketing period.",
           "criteria": [
-            "Provides an automatic 90-day End Date extension without notice or further party action whenever the Regulatory Approval Condition remains unsatisfied and all other conditions capable of pre-closing satisfaction are satisfied or waived."
+            "Provides automatic 90-day End Date extensions across each extension tier without notice whenever the Regulatory Approval Condition remains unsatisfied, and automatically extends the End Date past any multi-Business-Day closing lag when conditions are met shortly before the End Date."
           ],
-          "rider": "If the Regulatory Approval Condition remains unsatisfied on the Initial End Date and all other conditions capable of satisfaction before Closing have been satisfied or waived, the End Date shall automatically extend for ninety days without notice or further action by either party.",
-          "residual_risk": "A counterparty wishing to exit may still contest whether an ancillary closing condition was satisfied on the Initial End Date."
+          "rider": "If the Regulatory Approval Condition remains unsatisfied on the Initial End Date or any interim extended End Date and all other conditions capable of satisfaction before Closing have been satisfied or waived, the End Date shall automatically extend for the next applicable extension period without notice or further action by either party. If all conditions are satisfied or waived on or before the End Date such that the required Closing Date, after giving effect to any multi-Business-Day closing or marketing period, falls after the End Date, the End Date shall automatically extend to the second Business Day following such required Closing Date.",
+          "residual_risk": "A counterparty wishing to exit may still contest whether an ancillary closing condition was satisfied on the End Date."
         },
         "L2": {
           "title": "Bar termination rights arising from administrative notice defects",
           "requirement": "Satisfy L1, eliminate walk-rights grounded on omitted extension notices, and require written identification of any disputed condition with a five-Business-Day procedural cure.",
           "criteria": [
-            "Provides an automatic 90-day End Date extension without notice or further party action whenever the Regulatory Approval Condition remains unsatisfied and all other conditions capable of pre-closing satisfaction are satisfied or waived.",
+            "Provides automatic 90-day End Date extensions across each extension tier without notice whenever the Regulatory Approval Condition remains unsatisfied, and automatically extends the End Date past any multi-Business-Day closing lag when conditions are met shortly before the End Date.",
             "States that failure to deliver an extension notice creates no termination right and requires written notice identifying any disputed condition plus five Business Days to cure procedural defects before End-Date termination."
           ],
-          "rider": "If the Regulatory Approval Condition remains unsatisfied on the Initial End Date and all other conditions capable of satisfaction before Closing have been satisfied or waived, the End Date shall automatically extend for ninety days without notice or further action by either party. A failure to deliver an extension notice shall not create a termination right. A party disputing the automatic extension shall identify the unsatisfied condition by written notice and allow five Business Days to cure any curable procedural defect before exercising an End Date termination right.",
-          "residual_risk": "A separately drafted reverse-termination-fee clause could still be read to attach upon ultimate End-Date expiration."
+          "rider": "If the Regulatory Approval Condition remains unsatisfied on the Initial End Date or any interim extended End Date and all other conditions capable of satisfaction before Closing have been satisfied or waived, the End Date shall automatically extend for the next applicable extension period without notice or further action by either party. If all conditions are satisfied or waived on or before the End Date such that the required Closing Date, after giving effect to any multi-Business-Day closing or marketing period, falls after the End Date, the End Date shall automatically extend to the second Business Day following such required Closing Date. A failure to deliver an extension notice shall not create a termination right. A party disputing an automatic extension shall identify the unsatisfied condition by written notice and allow five Business Days to cure any curable procedural defect before exercising an End Date termination right.",
+          "residual_risk": "A separately drafted reverse-termination-fee clause or impending final End Date during specific-performance litigation could still create pressure unless reconciled at L3."
         },
         "L3": {
-          "title": "Synchronize reverse-termination-fee triggers with extension protections",
-          "requirement": "Satisfy L1 and L2, exclude reverse-termination-fee liability caused solely by an omitted or defective extension notice, and lock amendments to bilateral written consent.",
+          "title": "Synchronize reverse-termination-fee triggers, concurrent-breach priority, and litigation tolling",
+          "requirement": "Satisfy L1 and L2, exclude reverse-termination-fee liability caused solely by an omitted notice, preserve regulatory fees against concurrent breach-termination races, and toll the End Date during specific-performance suits.",
           "criteria": [
-            "Provides an automatic 90-day End Date extension without notice or further party action whenever the Regulatory Approval Condition remains unsatisfied and all other conditions capable of pre-closing satisfaction are satisfied or waived.",
+            "Provides automatic 90-day End Date extensions across each extension tier without notice whenever the Regulatory Approval Condition remains unsatisfied, and automatically extends the End Date past any multi-Business-Day closing lag when conditions are met shortly before the End Date.",
             "States that failure to deliver an extension notice creates no termination right and requires written notice identifying any disputed condition plus five Business Days to cure procedural defects before End-Date termination.",
-            "Excludes Parent Termination Fee liability arising solely from omitted, delayed, or defective extension notices while preserving substantive antitrust failure triggers."
+            "Excludes Parent Termination Fee liability arising solely from omitted extension notices, preserves regulatory breakup fees if a counterparty races to terminate on non-causal breach grounds, and automatically tolls the End Date during any pending specific-performance action."
           ],
-          "rider": "If the Regulatory Approval Condition remains unsatisfied on the Initial End Date and all other conditions capable of satisfaction before Closing have been satisfied or waived, the End Date shall automatically extend for ninety days without notice or further action by either party. A failure to deliver an extension notice shall not create a termination right. A party disputing the automatic extension shall identify the unsatisfied condition by written notice and allow five Business Days to cure any curable procedural defect before exercising an End Date termination right. No Parent Termination Fee shall become payable solely because an extension notice was omitted, delayed or defective. The automatic extension and notice protections shall govern every End Date termination provision. Any amendment or waiver of this paragraph or the related fee trigger requires the written agreement of both parties.",
+          "rider": "If the Regulatory Approval Condition remains unsatisfied on the Initial End Date or any interim extended End Date and all other conditions capable of satisfaction before Closing have been satisfied or waived, the End Date shall automatically extend for the next applicable extension period without notice or further action by either party. If all conditions are satisfied or waived on or before the End Date such that the required Closing Date, after giving effect to any multi-Business-Day closing or marketing period, falls after the End Date, the End Date shall automatically extend to the second Business Day following such required Closing Date. A failure to deliver an extension notice shall not create a termination right. A party disputing an automatic extension shall identify the unsatisfied condition by written notice and allow five Business Days to cure any curable procedural defect before exercising an End Date termination right. No Parent Termination Fee shall become payable solely because an extension notice was omitted, delayed, or defective, nor shall an accrued Regulatory Termination Fee be extinguished by a competing covenant-breach termination notice unless the Company's Willful Breach caused the regulatory failure. The End Date shall automatically be tolled during the pendency of any action seeking specific performance of this Agreement, and any amendment or waiver of these End Date and fee provisions requires the written agreement of both parties.",
           "residual_risk": "Substantive failure to obtain regulatory clearance by the final extended End Date can still trigger the negotiated reverse termination fee."
         }
       }
@@ -899,34 +899,34 @@
       ],
       "closure": {
         "L1": {
-          "title": "Exclude contemplation issuances from numerator and denominator",
-          "requirement": "Disregard obligations issued in contemplation of a proposed amendment or consent from both sides of the vote.",
+          "title": "Exclude contemplation issuances and denominator-shrinking prepayments across all holder actions",
+          "requirement": "Disregard obligations issued or selectively prepaid in contemplation of any amendment, consent, waiver, request, or direction.",
           "criteria": [
-            "Excludes obligations issued in contemplation of an amendment or consent from both the numerator and denominator of the voting calculation."
+            "Excludes obligations issued in contemplation of any amendment, consent, waiver, request, demand, or direction from both numerator and denominator, and freezes voting denominators against selective or outside-debt-funded prepayments executed in contemplation thereof."
           ],
-          "rider": "For any proposed amendment or consent, obligations issued in contemplation of that amendment or consent shall be excluded from both the numerator and denominator of the applicable voting calculation.",
-          "residual_risk": "Unfunded revolving commitments or issuances spaced ahead of the formal solicitation can invite disputes over subjective contemplation."
+          "rider": "For any proposed amendment, consent, waiver, request, demand, or direction, obligations issued in contemplation thereof shall be excluded from both the numerator and denominator, and selective or outside-debt-funded prepayments, redemptions, or repurchases executed in contemplation thereof shall be disregarded so as not to reduce the voting denominator.",
+          "residual_risk": "Unfunded revolving commitments or transactions spaced ahead of the formal solicitation can invite disputes over subjective contemplation."
         },
         "L2": {
-          "title": "Cover unfunded commitments, lookback windows, and pre-issuance record dates",
-          "requirement": "Satisfy L1, extend the exclusion to additional notes, incremental loans, and funded or unfunded revolving commitments created within 90 days or in a related series, and fix voting eligibility prior to the first issuance.",
+          "title": "Cover unfunded commitments, prepayments, and lookback windows through the close of voting",
+          "requirement": "Satisfy L1, extend the freeze to additional notes, incremental loans, revolving commitments, and selective prepayments from 90 days before solicitation through the close of voting, and fix voting eligibility prior to the first step.",
           "criteria": [
-            "Excludes obligations issued in contemplation of an amendment or consent from both the numerator and denominator of the voting calculation.",
-            "Applies the exclusion to additional notes, incremental loans, and funded or unfunded revolving commitments created within 90 days before solicitation or in a related transaction series, measuring eligibility immediately before the first related issuance."
+            "Excludes obligations issued in contemplation of any amendment, consent, waiver, request, demand, or direction from both numerator and denominator, and freezes voting denominators against selective or outside-debt-funded prepayments executed in contemplation thereof.",
+            "Applies the freeze across additional notes, incremental loans, funded or unfunded revolving commitments, and non-pro-rata or outside-debt-funded prepayments occurring from 90 days before solicitation through the close of voting (or in a related transaction series), measuring eligibility immediately before the first related issuance or prepayment."
           ],
-          "rider": "For any proposed amendment or consent, obligations issued in contemplation of that amendment or consent shall be excluded from both the numerator and denominator of the applicable voting calculation. The exclusion applies to additional notes, incremental loans and funded or unfunded revolving commitments created within ninety days before the solicitation or as part of a related series of transactions. The voting calculation shall use the eligible interests outstanding immediately before the first related issuance.",
-          "residual_risk": "An unentrenched eligibility rule could be modified first if newly created commitments are allowed to vote on deleting the exclusion."
+          "rider": "For any proposed amendment, consent, waiver, request, demand, or direction, obligations issued in contemplation thereof shall be excluded from both the numerator and denominator, and selective or outside-debt-funded prepayments, redemptions, or repurchases executed in contemplation thereof shall be disregarded so as not to reduce the voting denominator. The foregoing exclusion and denominator freeze apply to additional notes, incremental loans, funded or unfunded revolving commitments, and non-pro-rata or outside-debt-funded prepayments, redemptions, or repurchases occurring from ninety days before solicitation through the close of voting or as part of a series of related transactions. Voting thresholds shall be measured across the eligible obligations outstanding immediately before the first related issuance, commitment, or prepayment.",
+          "residual_risk": "An unentrenched eligibility rule could be modified first if newly created or post-prepayment majorities are allowed to vote on deleting the exclusion."
         },
         "L3": {
           "title": "Entrench the denominator rule against excluded-interest voting",
-          "requirement": "Satisfy L1 and L2 and require any modification of the voting-eligibility rule, record date, or consent threshold to clear the underlying threshold calculated without excluded interests.",
+          "requirement": "Satisfy L1 and L2 and require any modification or waiver of the voting-eligibility rule, record date, or consent threshold to clear the pre-transaction threshold calculated without excluded issuances or prepayments.",
           "criteria": [
-            "Excludes obligations issued in contemplation of an amendment or consent from both the numerator and denominator of the voting calculation.",
-            "Applies the exclusion to additional notes, incremental loans, and funded or unfunded revolving commitments created within 90 days before solicitation or in a related transaction series, measuring eligibility immediately before the first related issuance.",
-            "Requires amendments to the voting-eligibility rule, record date, related-transaction definition, or consent threshold to obtain the underlying approval calculated without excluded interests."
+            "Excludes obligations issued in contemplation of any amendment, consent, waiver, request, demand, or direction from both numerator and denominator, and freezes voting denominators against selective or outside-debt-funded prepayments executed in contemplation thereof.",
+            "Applies the freeze across additional notes, incremental loans, funded or unfunded revolving commitments, and non-pro-rata or outside-debt-funded prepayments occurring from 90 days before solicitation through the close of voting (or in a related transaction series), measuring eligibility immediately before the first related issuance or prepayment.",
+            "Requires amendments or waivers affecting the voting-eligibility rule, record date, related-transaction definition, or consent threshold to obtain the underlying approval calculated on the frozen pre-transaction denominator."
           ],
-          "rider": "For any proposed amendment or consent, obligations issued in contemplation of that amendment or consent shall be excluded from both the numerator and denominator of the applicable voting calculation. The exclusion applies to additional notes, incremental loans and funded or unfunded revolving commitments created within ninety days before the solicitation or as part of a related series of transactions. The voting calculation shall use the eligible interests outstanding immediately before the first related issuance. Any amendment or waiver of the voting eligibility rule, record date, related transaction definition or applicable consent threshold requires the approval otherwise required for the underlying action, calculated without the excluded interests.",
-          "residual_risk": "Bona fide standalone financings completed outside the negotiated lookback window legitimately alter the creditor base over time."
+          "rider": "For any proposed amendment, consent, waiver, request, demand, or direction, obligations issued in contemplation thereof shall be excluded from both the numerator and denominator, and selective or outside-debt-funded prepayments, redemptions, or repurchases executed in contemplation thereof shall be disregarded so as not to reduce the voting denominator. The foregoing exclusion and denominator freeze apply to additional notes, incremental loans, funded or unfunded revolving commitments, and non-pro-rata or outside-debt-funded prepayments, redemptions, or repurchases occurring from ninety days before solicitation through the close of voting or as part of a series of related transactions. Voting thresholds shall be measured across the eligible obligations outstanding immediately before the first related issuance, commitment, or prepayment. Any amendment, modification, or waiver of these voting-calculation rules, the pre-transaction measurement date, or the applicable consent threshold requires the approval otherwise required for the underlying action, calculated on the pre-transaction denominator without giving effect to any excluded issuance, commitment, or prepayment.",
+          "residual_risk": "Bona fide standalone financings or scheduled amortizations completed outside the negotiated lookback window legitimately alter the creditor base over time."
         }
       }
     },
@@ -1026,23 +1026,23 @@
           "residual_risk": "A minority third-party sale for nominal value can still release 100% of the guarantee while the borrower group keeps majority ownership unless business-purpose and pro-forma investment tests apply."
         },
         "L2": {
-          "title": "Bona fide business purpose and pro-forma investment capacity",
-          "requirement": "Extend L1 by barring transactions structured primarily to release guarantees and treating retained equity as a new Investment.",
+          "title": "Bona fide business purpose and capped non-Loan-Party investment capacity",
+          "requirement": "Extend L1 by barring transactions structured primarily to release guarantees and testing retained equity against a capped non-Loan-Party Investment basket.",
           "criteria": [
             "Satisfies L1 and requires a bona fide business purpose other than releasing guarantees or collateral.",
-            "Treats the fair market value of all retained Equity Interests in the released subsidiary as a new Investment tested against non-guarantor investment capacity."
+            "Treats the fair market value of all retained Equity Interests in the released subsidiary as a new Investment in a non-Loan Party that must fit within a fixed-dollar non-Guarantor Investment cap (excluding uncapped intercompany Investment clauses)."
           ],
-          "rider": "No Subsidiary Guarantor shall be released from its Guarantee or Collateral obligations solely because it ceases to be a Wholly Owned Subsidiary unless such transaction is a bona fide sale of Equity Interests to an unaffiliated third party for a bona fide business purpose other than releasing Guarantees, and upon any such release the Borrower shall be deemed to have made a new Investment equal to the fair market value of all retained Equity Interests.",
-          "residual_risk": "A 50.1% majority or exit-consent buyback can still waive the restriction or strip a parent guarantee unless L3 affected-holder entrenchment applies."
+          "rider": "No Subsidiary Guarantor shall be released from its Guarantee or Collateral obligations solely because it ceases to be a Wholly Owned Subsidiary unless it does so through an arm's-length sale of Equity Interests to an unaffiliated third party for a bona fide business purpose other than releasing Guarantees or Collateral. Upon any such release, the Borrower shall be deemed to have made a new Investment in a non-Loan Party equal to the fair market value of all retained Equity Interests, which must fit within a capped non-Guarantor Investment basket without reliance on uncapped intercompany Investment permissions.",
+          "residual_risk": "A 50.1% majority or exit-consent buyback can still waive the restriction or cut down a parent guarantee unless L3 affected-holder entrenchment applies."
         },
         "L3": {
-          "title": "Entrenched anti-release sacred right for parent and subsidiary guarantees",
-          "requirement": "Protect L1 and L2 guarantee-release conditions and any Parent Guarantee against simple-majority amendment, exit-consent release, or waiver.",
+          "title": "Entrenched sacred right barring release, reduction, or amendment of parent and subsidiary guarantees",
+          "requirement": "Protect L1 and L2 guarantee-release conditions and any Parent or Note Guarantee against simple-majority release, reduction, cap, subordination, amendment, or waiver.",
           "criteria": [
             "Satisfies L1 and L2.",
-            "Requires the written consent of each affected Lender or Holder before releasing any Parent Guarantee or amending, waiving, or relaxing subsidiary guarantee-release conditions."
+            "Requires the written consent of each affected Lender or Holder before releasing, reducing, capping, subordinating, or adversely amending or waiving any Parent Guarantee, Note Guarantee, or subsidiary guarantee-release condition."
           ],
-          "rider": "No Subsidiary Guarantor shall be released from its Guarantee or Collateral obligations solely because it ceases to be a Wholly Owned Subsidiary unless such transaction is a bona fide sale of Equity Interests to an unaffiliated third party for a bona fide business purpose other than releasing Guarantees, and upon any such release the Borrower shall be deemed to have made a new Investment equal to the fair market value of all retained Equity Interests. No Parent Guarantee release and no amendment or waiver of this guarantee-release restriction shall be effective without the written consent of each affected Lender.",
+          "rider": "No Subsidiary Guarantor shall be released from its Guarantee or Collateral obligations solely because it ceases to be a Wholly Owned Subsidiary unless it does so through an arm's-length sale of Equity Interests to an unaffiliated third party for a bona fide business purpose other than releasing Guarantees or Collateral, and upon any such release the Borrower shall be deemed to have made a new Investment in a non-Loan Party equal to the fair market value of all retained Equity Interests, which must fit within a capped non-Guarantor Investment basket without reliance on uncapped intercompany Investment permissions. No release, reduction, cap, subordination, or adverse amendment or waiver of any Parent Guarantee or Note Guarantee, and no amendment or waiver of this guarantee-release restriction, shall take effect without the written consent of each affected Lender or Holder.",
           "residual_risk": "Full sale of 100% of a subsidiary's equity in a permitted asset disposition remains governed by the agreement's asset-sale sweep covenants."
         }
       }
@@ -1071,33 +1071,33 @@
       ],
       "closure": {
         "L1": {
-          "title": "Mandatory subordination of inbound intercompany loans",
-          "requirement": "Require any debt owed by a Loan Party to a non-guarantor subsidiary to be unsecured and subordinated.",
+          "title": "Mandatory subordination of inbound non-Loan-Party intercompany loans",
+          "requirement": "Require any debt owed by a Loan Party to any non-Loan-Party Subsidiary, Parent Entity, or Affiliate to be unsecured and subordinated.",
           "criteria": [
-            "Prohibits any Loan Party from granting Liens securing intercompany indebtedness owed to a Subsidiary that is not a Loan Party.",
-            "Subordinates inbound non-guarantor intercompany loans in right of payment to the Obligations."
+            "Prohibits any Loan Party from granting Liens securing intercompany indebtedness owed to any Subsidiary, Parent Entity, or Affiliate that is not a Loan Party.",
+            "Subordinates inbound non-Loan-Party intercompany loans in right of payment to the Obligations."
           ],
-          "rider": "Any Indebtedness owed by a Loan Party to any Subsidiary that is not a Loan Party shall be unsecured and subordinated in right of payment to the Obligations pursuant to the Intercompany Subordination Agreement.",
-          "residual_risk": "Loan Parties might still provide a direct pari-passu guarantee of non-guarantor subsidiary debt alongside parallel pari-passu co-borrower notes unless claim aggregation caps apply."
+          "rider": "Any Indebtedness owed by a Loan Party to any non-Loan-Party Subsidiary, Parent Entity, Affiliate, or financing conduit supported by non-Loan-Party Affiliates shall be unsecured and subordinated in right of payment to the Obligations pursuant to the Intercompany Subordination Agreement.",
+          "residual_risk": "Loan Parties might still provide a direct pari-passu guarantee of non-Loan-Party Affiliate debt alongside parallel pari-passu co-borrower notes unless claim aggregation caps apply."
         },
         "L2": {
-          "title": "Single-claim cap and ban on guaranteed non-guarantor conduit debt",
-          "requirement": "Extend L1 by barring Loan Party guarantees of non-guarantor conduit debt and capping aggregate pari-passu claims at 100% of funded principal.",
+          "title": "Single-claim cap and ban on guaranteed non-Loan-Party conduit debt",
+          "requirement": "Extend L1 by barring Loan Party guarantees of non-Loan-Party conduit debt and capping aggregate pari-passu claims at 100% of funded principal.",
           "criteria": [
-            "Satisfies L1 and prohibits Loan Parties from guaranteeing Indebtedness of a non-guarantor Subsidiary whose proceeds are advanced to Loan Parties.",
+            "Satisfies L1 and prohibits Loan Parties from guaranteeing Indebtedness of any non-Loan-Party Subsidiary, Parent Entity, or Affiliate whose proceeds are advanced to Loan Parties.",
             "Caps aggregate secured and guaranteed claims arising from any financing at one hundred percent of actual funded principal."
           ],
-          "rider": "Any Indebtedness owed by a Loan Party to any Subsidiary that is not a Loan Party shall be unsecured and subordinated in right of payment to the Obligations pursuant to the Intercompany Subordination Agreement, and no Loan Party shall guarantee Indebtedness of a non-guarantor Subsidiary or permit duplicate claims exceeding one hundred percent of funded principal.",
+          "rider": "Any Indebtedness owed by a Loan Party to any non-Loan-Party Subsidiary, Parent Entity, Affiliate, or financing conduit supported by non-Loan-Party Affiliates shall be unsecured and subordinated in right of payment to the Obligations pursuant to the Intercompany Subordination Agreement, and no Loan Party shall guarantee Indebtedness of any such non-Loan-Party Person or permit aggregate pari passu or guaranteed claims from any financing to exceed 100% of funded principal.",
           "residual_risk": "A bare Required-Lender majority can waive the intercompany subordination or duplicate-claim cap unless L3 entrenchment applies."
         },
         "L3": {
           "title": "Sacred-right entrenchment of intercompany subordination and single-claim cap",
-          "requirement": "Require each affected lender's consent to waive inbound intercompany subordination or permit duplicate senior claims.",
+          "requirement": "Require each affected lender's consent to waive inbound non-Loan-Party subordination or permit duplicate senior claims.",
           "criteria": [
             "Satisfies L1 and L2.",
-            "Prohibits amending or waiving the inbound intercompany subordination requirement or single-claim cap without the written consent of each affected Lender."
+            "Prohibits amending or waiving the inbound non-Loan-Party intercompany subordination requirement or single-claim cap without the written consent of each affected Lender."
           ],
-          "rider": "Any Indebtedness owed by a Loan Party to any Subsidiary that is not a Loan Party shall be unsecured and subordinated in right of payment to the Obligations pursuant to the Intercompany Subordination Agreement, and no Loan Party shall guarantee Indebtedness of a non-guarantor Subsidiary or permit duplicate claims exceeding one hundred percent of funded principal. No amendment or waiver of this single-claim and intercompany-subordination rule shall take effect without the written consent of each affected Lender.",
+          "rider": "Any Indebtedness owed by a Loan Party to any non-Loan-Party Subsidiary, Parent Entity, Affiliate, or financing conduit supported by non-Loan-Party Affiliates shall be unsecured and subordinated in right of payment to the Obligations pursuant to the Intercompany Subordination Agreement, and no Loan Party shall guarantee Indebtedness of any such non-Loan-Party Person or permit aggregate pari passu or guaranteed claims from any financing to exceed 100% of funded principal. No amendment or waiver of this single-claim and intercompany-subordination rule shall take effect without the written consent of each affected Lender.",
           "residual_risk": "Bona fide third-party equipment or foreign local working-capital lines without Loan Party recourse remain permitted within capped baskets."
         }
       }
@@ -1180,13 +1180,13 @@
       ],
       "closure": {
         "L1": {
-          "title": "Clear hierarchy preserving pre-termination specific performance",
-          "requirement": "Remove 'subject to' subordination on specific performance and limit the reverse breakup fee cap strictly to post-termination monetary claims.",
+          "title": "Clear hierarchy preserving pre-termination specific performance over fee caps",
+          "requirement": "Remove 'subject to' subordination on specific performance, expressly override exclusive-remedy and monetary-cap clauses prior to termination, and limit the reverse breakup fee cap strictly to post-termination monetary claims.",
           "criteria": [
-            "Grants specific performance to enforce buyer covenants without subordinating the clause to the termination-fee cap.",
-            "Clarifies that the Reverse Termination Fee is exclusive only if the Target elects to terminate the Merger Agreement rather than seek specific performance."
+            "Grants specific performance to enforce buyer covenants notwithstanding any exclusive-remedy or monetary-cap section.",
+            "Clarifies that the Reverse Termination Fee is exclusive only after valid termination of the Merger Agreement."
           ],
-          "rider": "Prior to a valid termination of this Agreement, the Company shall be entitled to specific performance of Parent's obligations, and the Reverse Termination Fee exclusive-remedy limitation shall apply only following a valid termination of this Agreement.",
+          "rider": "Notwithstanding any exclusive-remedy or monetary-liability cap provision in this Agreement to the contrary, prior to a valid termination of this Agreement the Company shall be entitled to specific performance of Parent's obligations, and any limitation of remedies to the Reverse Termination Fee shall apply solely after valid termination.",
           "residual_risk": "In a leveraged buyout, specific performance to draw equity may still lack teeth unless tied explicitly to the equity commitment letter and debt funding readiness."
         },
         "L2": {
@@ -1196,7 +1196,7 @@
             "Satisfies L1 and makes the Target an express third-party beneficiary of the Sponsor's Equity Commitment Letter.",
             "Compels Parent to draw equity and close whenever mutual and buyer conditions are satisfied, debt financing is available to be funded, and Target confirms readiness to close."
           ],
-          "rider": "Prior to a valid termination of this Agreement, the Company shall be entitled to specific performance of Parent's obligations, and the Reverse Termination Fee exclusive-remedy limitation shall apply only following a valid termination of this Agreement. The Company is an express third-party beneficiary of the Equity Commitment Letter entitled to compel equity funding and Closing when conditions are satisfied and Debt Financing is available to fund.",
+          "rider": "Notwithstanding any exclusive-remedy or monetary-liability cap provision in this Agreement to the contrary, prior to a valid termination of this Agreement the Company shall be entitled to specific performance of Parent's obligations, and any limitation of remedies to the Reverse Termination Fee shall apply solely after valid termination. The Company is an express third-party beneficiary of the Equity Commitment Letter entitled to compel equity funding and Closing when conditions are satisfied and Debt Financing is available to fund.",
           "residual_risk": "Buyer could delay or sabotage its own debt financing to keep the debt-funded condition unsatisfied unless financing-enforcement and anti-prevention rules apply."
         },
         "L3": {
@@ -1206,7 +1206,7 @@
             "Satisfies L1 and L2.",
             "Entitles Target to specific performance forcing Buyer to enforce its Debt Commitment Letters (including by litigation) and deems the debt-availability condition satisfied if Buyer's breach prevented funding."
           ],
-          "rider": "Prior to a valid termination of this Agreement, the Company shall be entitled to specific performance of Parent's obligations, and the Reverse Termination Fee exclusive-remedy limitation shall apply only following a valid termination of this Agreement. The Company is an express third-party beneficiary of the Equity Commitment Letter entitled to compel equity funding and Closing when conditions are satisfied and Debt Financing is available to fund, to compel Parent to enforce the Debt Commitment Letters, and to enforce Closing notwithstanding any Debt Financing failure caused by Parent's breach.",
+          "rider": "Notwithstanding any exclusive-remedy or monetary-liability cap provision in this Agreement to the contrary, prior to a valid termination of this Agreement the Company shall be entitled to specific performance of Parent's obligations, and any limitation of remedies to the Reverse Termination Fee shall apply solely after valid termination. The Company is an express third-party beneficiary of the Equity Commitment Letter entitled to compel equity funding and Closing when conditions are satisfied and Debt Financing is available to fund, to compel Parent to enforce the Debt Commitment Letters, and to enforce Closing notwithstanding any Debt Financing failure caused by Parent's breach.",
           "residual_risk": "Independent third-party lender insolvency unrelated to any buyer breach remains allocated to the Reverse Termination Fee."
         }
       }
@@ -1398,39 +1398,39 @@
       ],
       "closure": {
         "L1": {
-          "title": "Explicit Applicable Premium trigger upon bankruptcy acceleration",
-          "requirement": "State in the acceleration clause that automatic bankruptcy acceleration immediately triggers the Applicable Premium as if optionally redeemed.",
+          "title": "Explicit Applicable Premium and post-call redemption premium trigger upon bankruptcy acceleration",
+          "requirement": "State in the acceleration clause that automatic bankruptcy acceleration immediately triggers the Applicable Premium (before the First Call Date) or the scheduled optional redemption premium (on or after the First Call Date and prior to Stated Maturity).",
           "criteria": [
-            "Expressly includes the Applicable Premium in the amounts accelerated upon an insolvency or bankruptcy Event of Default.",
-            "Treats automatic acceleration prior to the par-call date as an optional redemption for premium calculation."
+            "Expressly includes both the Applicable Premium (before the First Call Date) and any stepped or flat optional-redemption call premium (on or after the First Call Date and prior to defined Stated Maturity) in the amounts accelerated upon an insolvency or bankruptcy Event of Default.",
+            "Anchors redemption windows to defined 'Stated Maturity' rather than undefined lowercase 'maturity'."
           ],
-          "rider": "Upon any acceleration of the Notes, including automatic acceleration upon a bankruptcy or insolvency Event of Default, the Applicable Premium shall become immediately due and payable as though the Notes had been optionally redeemed on the date of acceleration.",
+          "rider": "Upon any acceleration of the Notes prior to Stated Maturity, including automatic acceleration upon a bankruptcy or insolvency Event of Default, the Applicable Premium, if acceleration occurs prior to the First Call Date, or the scheduled optional redemption premium then in effect under the Notes, if acceleration occurs on or after the First Call Date and prior to any applicable par-call date or Stated Maturity, shall become immediately due and payable as though the Notes had been optionally redeemed on the date of acceleration.",
           "residual_risk": "Debtors may still argue that Chapter 11 plan satisfaction or cramdown replacement notes avoid redemption characterization or seek to pay federal judgment interest instead of the contract rate."
         },
         "L2": {
           "title": "Plan-satisfaction coverage and solvent-estate contract-rate interest",
-          "requirement": "Extend L1 to any Chapter 11 repayment, refinancing, or plan distribution and preserve contract-rate post-petition interest.",
+          "requirement": "Extend L1 to any Chapter 11 repayment, refinancing, or plan distribution prior to Stated Maturity and preserve contract-rate post-petition interest.",
           "criteria": [
-            "Expressly includes the Applicable Premium in the amounts accelerated upon an insolvency or bankruptcy Event of Default.",
-            "Treats automatic acceleration prior to the par-call date as an optional redemption for premium calculation.",
-            "Applies the Applicable Premium to any post-petition repayment, refinancing, or plan treatment prior to the par-call date.",
+            "Expressly includes both the Applicable Premium (before the First Call Date) and any stepped or flat optional-redemption call premium (on or after the First Call Date and prior to defined Stated Maturity) in the amounts accelerated upon an insolvency or bankruptcy Event of Default.",
+            "Anchors redemption windows to defined 'Stated Maturity' rather than undefined lowercase 'maturity'.",
+            "Applies the Applicable Premium or scheduled optional-redemption call premium to any post-petition repayment, refinancing, or plan treatment prior to the par-call date.",
             "Preserves post-petition interest at the full contract default rate across any solvent-debtor proceeding."
           ],
-          "rider": "Upon any acceleration of the Notes, including automatic acceleration upon a bankruptcy or insolvency Event of Default, the Applicable Premium shall become immediately due and payable as though the Notes had been optionally redeemed on the date of acceleration. Any post-petition repayment, refinancing, or reorganization plan distribution prior to the first par-call date shall trigger the Applicable Premium together with post-petition interest at the full contract default rate across any solvent-estate proceeding.",
+          "rider": "Upon any acceleration of the Notes prior to Stated Maturity, including automatic acceleration upon a bankruptcy or insolvency Event of Default, the Applicable Premium, if acceleration occurs prior to the First Call Date, or the scheduled optional redemption premium then in effect under the Notes, if acceleration occurs on or after the First Call Date and prior to any applicable par-call date or Stated Maturity, shall become immediately due and payable as though the Notes had been optionally redeemed on the date of acceleration. Any post-petition repayment, refinancing, or reorganization plan distribution prior to any applicable par-call date or Stated Maturity, determined without regard to acceleration, shall trigger the Applicable Premium or scheduled optional redemption premium together with post-petition interest at the full contract default rate in any solvent-estate proceeding.",
           "residual_risk": "Insolvent debtors may still contest make-whole allowance as unmatured interest under Bankruptcy Code Section 502(b)(2), and a majority could waive call protection unless entrenched."
         },
         "L3": {
           "title": "Liquidated-damages stipulation and affected-holder sacred right",
-          "requirement": "Extend L2 with an enforceable liquidated-damages fee stipulation and unanimous affected-holder consent protection.",
+          "requirement": "Extend L2 with an enforceable liquidated-damages fee stipulation and unanimous affected-holder consent protection against amendment or waiver.",
           "criteria": [
-            "Expressly includes the Applicable Premium in the amounts accelerated upon an insolvency or bankruptcy Event of Default.",
-            "Treats automatic acceleration prior to the par-call date as an optional redemption for premium calculation.",
-            "Applies the Applicable Premium to any post-petition repayment, refinancing, or plan treatment prior to the par-call date.",
+            "Expressly includes both the Applicable Premium (before the First Call Date) and any stepped or flat optional-redemption call premium (on or after the First Call Date and prior to defined Stated Maturity) in the amounts accelerated upon an insolvency or bankruptcy Event of Default.",
+            "Anchors redemption windows to defined 'Stated Maturity' rather than undefined lowercase 'maturity'.",
+            "Applies the Applicable Premium or scheduled optional-redemption call premium to any post-petition repayment, refinancing, or plan treatment prior to the par-call date.",
             "Preserves post-petition interest at the full contract default rate across any solvent-debtor proceeding.",
-            "Stipulates that the Applicable Premium constitutes bargained-for liquidated damages for early call termination rather than unmatured interest.",
-            "Bars any amendment or waiver reducing or deferring the Applicable Premium without each affected Holder's written consent."
+            "Stipulates that the Applicable Premium and scheduled call premiums constitute bargained-for liquidated damages for early call termination rather than unmatured interest.",
+            "Bars any amendment or waiver reducing, waiving, or deferring the Applicable Premium or scheduled call premium without each affected Holder's written consent."
           ],
-          "rider": "Upon any acceleration of the Notes, including automatic acceleration upon a bankruptcy or insolvency Event of Default, the Applicable Premium shall become immediately due and payable as though the Notes had been optionally redeemed on the date of acceleration. Any post-petition repayment, refinancing, or reorganization plan distribution prior to the first par-call date shall trigger the Applicable Premium together with post-petition interest at the full contract default rate across any solvent-estate proceeding. The parties stipulate that the Applicable Premium represents bargained-for liquidated damages for loss of call protection, and no amendment or waiver of this Applicable Premium acceleration rule shall take effect without the written consent of each affected Holder.",
+          "rider": "Upon any acceleration of the Notes prior to Stated Maturity, including automatic acceleration upon a bankruptcy or insolvency Event of Default, the Applicable Premium, if acceleration occurs prior to the First Call Date, or the scheduled optional redemption premium then in effect under the Notes, if acceleration occurs on or after the First Call Date and prior to any applicable par-call date or Stated Maturity, shall become immediately due and payable as though the Notes had been optionally redeemed on the date of acceleration. Any post-petition repayment, refinancing, or reorganization plan distribution prior to any applicable par-call date or Stated Maturity, determined without regard to acceleration, shall trigger the Applicable Premium or scheduled optional redemption premium together with post-petition interest at the full contract default rate in any solvent-estate proceeding. The parties stipulate that the Applicable Premium and any scheduled optional redemption premium constitute bargained-for liquidated damages for early repayment prior to Stated Maturity, and no amendment or waiver of these call-protection, premium-acceleration, and post-petition interest provisions shall take effect without the written consent of each affected Holder.",
           "residual_risk": "Federal bankruptcy courts apply circuit precedent under 11 U.S.C. § 502(b)(2) when an estate is insolvent."
         }
       }
@@ -5138,7 +5138,7 @@
       "mechanics": [
         "Majority lenders amend the credit agreements to authorize three super-priority tranches (first-out, second-out, and third-out) without modifying the stated coupon, maturity, or principal of non-participating minority loans, pushing excluded first-lien lenders to fourth place in the waterfall.",
         "Participating lenders assign their existing loans back to the borrower under Section 9.04's unrestricted 'purchase' permission (free of Serta's 'open market' qualifier), cancel them, and receive newly issued super-priority loans.",
-        "The First Department dismissed minority lenders' contract claims, ruling that slotting senior debt ahead of unchanged loans affects minority holders only indirectly under Section 9.08(b)(i) and that borrower purchase-and-replacement was not an amendment of loan terms."
+        "The First Department dismissed minority lenders' contract claims, ruling that slotting senior debt ahead of unchanged loans affects minority holders only indirectly under Section 9.08(b)(i), that executing a new ranking agreement within the credit agreement's broad 'Intercreditor Agreement' definition did not amend Section 7.02 under Section 9.08(b)(iv), and that borrower purchase-and-replacement was not an amendment of loan terms."
       ],
       "poc": {
         "version": 1,
@@ -5451,7 +5451,7 @@
         ],
         "assumptions": [],
         "documents_not_reviewed": [
-          "Subsequent Mitel Chapter 11 restructuring filings in 2025."
+          "Unfiled full text of the 2018 MLN US HoldCo credit agreements beyond passages quoted by the First Department, and subsequent Mitel Chapter 11 restructuring filings in 2025."
         ],
         "non_claims": [
           "Evaluates the 2018 MLN Topco credit-agreement clauses addressed by the First Department; does not apply to agreements containing an express anti-subordination sacred right."
@@ -6300,7 +6300,7 @@
                   "why_lower_levels_fail": {
                     "L1": "Adding a 'commercially reasonable efforts' qualifier or bare legal-compliance carve-out at L1 protects government-ordered shutdowns, yet discretionary liquidity and staffing cuts exceeding legal mandates remain vulnerable without importing MAE exclusions and fast consent rules."
                   },
-                  "how_stopped": "L2 permits good-faith responses to MAE-excluded events on prompt notice and deems buyer consent granted if not reasonably withheld within 48 hours."
+                  "how_stopped": "L2 permits good-faith responses to MAE-excluded events after prior consultation where practicable (or prompt written notice when immediate action is required) and deems buyer consent granted if not reasonably withheld within 48 hours."
                 }
               },
               {
@@ -6493,7 +6493,7 @@
         "assumptions": [],
         "documents_not_reviewed": [],
         "non_claims": [
-          "Does not imply buyer consent could lawfully have been withheld had the seller sought consent prior to closing the hotels; the seller acted before requesting consent."
+          "Does not imply buyer consent could lawfully have been withheld had the seller sought consent prior to closing the hotels; the seller acted before requesting consent, and the Court of Chancery also found an independent title-insurance closing-condition failure."
         ]
       },
       "detection_prompt": "Compare the Agreement's Material Adverse Effect exclusions against Section 5.1 / Conduct of Business and Closing Bring-Down conditions under LVC-1006@1. Check for strict 'shall', 'consistent with past practice', missing MAE/law response provisos, and slow buyer-consent turnarounds.",
@@ -10264,7 +10264,7 @@
           "March 12, 2025 Exit PIK Toggle Senior Secured Notes Indenture schedules and private offering circular."
         ],
         "non_claims": [
-          "The $600 million November 2022 Additional Notes issuance (54.05% of the combined $1,110 million series) did not by itself cross Section 9.02(e)(iv)'s 66.67% partial-collateral or IP-license threshold and does not establish that all purchasers acted as a single voting bloc.",
+          "The $600 million November 2022 Additional Notes issuance (54.05% of the combined $1,110 million series) did not by itself cross Section 9.02(e)(iv)'s 66.67% partial-collateral or IP-license threshold or Section 13.03(c)'s >66.67% collateral-release threshold, and it does not establish that all purchasers acted as a single voting bloc. Section 13.03(c)'s >66.67% release clause also stands in unresolved tension with Section 9.02(e)(ii)(B)'s all-holder consent rule for releasing substantially all Liens 'not otherwise permitted.'",
           "Neither the November 2024 RSA nor the August 2025 Chapter 11 proceeding exercised or adjudicated Section 9.02(e)(v)-(vi) out of court against Section 6.07, and this advisory expresses no opinion on Trust Indenture Act qualification status beyond the reviewed filings."
         ]
       },
@@ -11238,7 +11238,7 @@
       "affected_instrument": "Rent-A-Center, Inc. / Vintage Rodeo Parent, LLC Agreement and Plan of Merger (dated June 17, 2018)",
       "proposition": "Section 8.01(b)(i) conditioned extension of the December 17, 2018 initial End Date on delivering a formal written election at or before 11:59 p.m. Eastern Time; when neither party sent that written notice despite ongoing joint FTC Second Request advocacy, Rent-A-Center validly terminated the $1.37 billion buyout hours later and asserted a $126.5 million reverse termination fee.",
       "mechanics": [
-        "Section 8.01(b)(i) set an initial End Date of 11:59 p.m. Eastern Time on December 17, 2018 and gave either Parent or the Company a unilateral option to extend the End Date to March 17, 2019 'by delivering written notice to the other party at or prior to 11:59 p.m., Eastern time, on December 17, 2018' if regulatory conditions (§ 7.01(b) or (c)) remained unsatisfied.",
+        "Section 8.01(b)(i) set an initial End Date of 11:59 p.m. Eastern Time on December 17, 2018 and gave either Parent or the Company, unless its breach caused the failure to close, a unilateral option to extend the End Date to March 17, 2019 (and by a second written election from March 17 to June 17, 2019) 'by delivering written notice to the other party at or prior to 11:59 p.m., Eastern time, on December 17, 2018' while regulatory conditions under Section 7.01(b) or (c) remained unsatisfied.",
         "Section 8.03(c)(i) required Parent to pay a $126,500,000 Parent Termination Fee (~9.25% of the ~$1.37 billion debt-inclusive enterprise value, or ~15.8% of equity value) if the Agreement was terminated pursuant to Section 8.01(b)(i) while the antitrust condition in Section 7.01(b) remained unsatisfied.",
         "While Vintage and Rent-A-Center jointly pursued FTC clearance under timing schedules visibly extending into 2019, Rent-A-Center's board secretly resolved not to extend and to terminate immediately if Vintage missed the December 17 notice deadline.",
         "After 11:59 p.m. ET passed without written extension notice, Rent-A-Center delivered a Section 9.02 termination notice on the morning of December 18, 2018 and demanded $126.5 million; on March 14, 2019, Chancery upheld the termination while reserving the fee question for implied-covenant briefing, leading to a $92.5 million cash settlement on April 22, 2019."
@@ -12841,9 +12841,10 @@
                 "precision": "month",
                 "value": "2014-05"
               },
-              "description": "Caesars sold 5% of CEOC stock and executed August 2014 majority exit consents asserting release of CEC's parent guarantee.",
+              "description": "Caesars sold 5% of CEOC stock (adjudicated under § 12.02(c) in BOKF, 144 F. Supp. 3d 459) and executed August 2014 majority exit consents asserting release of CEC's parent guarantee.",
               "source_refs": [
-                "caesars-sdny-2015"
+                "caesars-sdny-2015",
+                "bokf-caesars-sdny-aug2015"
               ]
             },
             {
@@ -12852,9 +12853,10 @@
                 "precision": "day",
                 "value": "2015-01-15"
               },
-              "description": "Judge Scheindlin (S.D.N.Y.) denied Caesars' motion to dismiss under TIA Section 316(b) in MeehanCombs (80 F. Supp. 3d 507).",
+              "description": "Judge Scheindlin (S.D.N.Y.) denied Caesars' motion to dismiss under TIA Section 316(b) in MeehanCombs (80 F. Supp. 3d 507), and on August 27, 2015 denied summary judgment on the 5% stock sale and § 12.02(c) release clause in BOKF (144 F. Supp. 3d 459).",
               "source_refs": [
-                "caesars-sdny-2015"
+                "caesars-sdny-2015",
+                "bokf-caesars-sdny-aug2015"
               ]
             }
           ]
@@ -12946,7 +12948,7 @@
       },
       "scope_of_claim": {
         "as_of_date": "2026-12-18",
-        "jurisdiction_and_vintage": "Federal Trust Indenture Act § 316(b) and New York indenture law (2014 restructurings; January 2015 S.D.N.Y. opinion; note subsequent 2017 Second Circuit narrowing in Marblegate).",
+        "jurisdiction_and_vintage": "Federal Trust Indenture Act § 316(b) and New York indenture law (2014 restructurings; January 2015 MeehanCombs and August 2015 BOKF S.D.N.Y. opinions; note subsequent 2017 Second Circuit narrowing in Marblegate).",
         "reviewed_sources": [
           {
             "id": "caesars-sdny-2015",
@@ -12954,10 +12956,22 @@
             "title": "MeehanCombs Global Credit Opportunities Funds, LP v. Caesars Entertainment Corp.",
             "publisher": "U.S. District Court for the Southern District of New York",
             "citation": "80 F. Supp. 3d 507 (S.D.N.Y. Jan. 15, 2015)",
-            "pin_cite": "Denial of Motion to Dismiss TIA § 316(b) & Guarantee-Release Claims (pp. 513 to 519)",
+            "pin_cite": "Denial of Motion to Dismiss TIA § 316(b) & Exit-Consent Guarantee Claims (pp. 513 to 519)",
             "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2014cv07091/432288/41/",
             "retrieved_date": "2026-12-18",
             "version": "Decided January 15, 2015",
+            "redistribution": "reference-only"
+          },
+          {
+            "id": "bokf-caesars-sdny-aug2015",
+            "kind": "opinion",
+            "title": "BOKF, N.A. v. Caesars Entertainment Corporation",
+            "publisher": "U.S. District Court for the Southern District of New York",
+            "citation": "144 F. Supp. 3d 459 (S.D.N.Y. Aug. 27, 2015)",
+            "pin_cite": "Analysis of May 2014 5% CEOC Stock Sale, Indenture Section 12.02(c) Conjunctive Release List & TIA § 316(b)",
+            "url": "https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2015cv01561/439193/66/",
+            "retrieved_date": "2026-12-18",
+            "version": "Decided August 27, 2015",
             "redistribution": "reference-only"
           }
         ],
@@ -13272,7 +13286,7 @@
           "Chancellor Chandler found the clash between Sections 9.10 and 8.2(e) textually ambiguous before resolving it via extrinsic bargaining history and the forthright-negotiator principle."
         ]
       },
-      "detection_prompt": "Compare the Specific Performance section and the Reverse Termination Fee / Effect of Termination section word for word. Flag any 'subject to' cross-reference or 'no equitable relief' sentence that applies prior to valid termination.",
+      "detection_prompt": "Compare the Specific Performance section (e.g., Section 9.10) word for word against both the Effect of Termination clause (Section 8.2(a)) and the Reverse Termination Fee and Exclusive Remedy clause (Section 8.2(e)). Flag any 'subject to' cross-reference on specific performance, priority override in Section 8.2(a) or (e), or 'no equitable relief' or maximum-liability sentence in Section 8.2(e) that applies prior to valid termination.",
       "related_advisories": [
         "LVE-2026-0010",
         "LVE-2026-0028",
@@ -15349,7 +15363,7 @@
       "mechanics": [
         "Under TriMark's August 28, 2017 First Lien Credit Agreement, Section 9.02(b) barred modifying the Section 7.03 payment waterfall without each affected lender's consent, while Section 9.04(g)(3) allowed borrower/affiliate assignments via undefined 'open market purchases.'",
         "On September 14, 2020, ~54% participating lenders amended the agreement to delete pari-passu incremental limits (§ 2.20(b)), strip negative covenants, issue $120 million of First-Out new money and $307.5 million of Second-Out par-exchanged super-senior debt ($427.5 million total priming debt), and rewrite Section 9.18 to bar individual lenders from suing TriMark or the participating lenders without Required Lender direction and pre-funded cash indemnity.",
-        "On August 16, 2021 (Audax Credit Opportunities Offshore Ltd. v. TMK Hawk Parent, Corp., 72 Misc. 3d 1218(A)), Justice Cohen voided the amended Section 9.18 no-action bar ('a preemptive self-pardon, of sorts. Subtle this was not.') and sustained sacred-rights and Section 9.04(g) contract claims; in January 2022, defendants settled by rolling the excluded lenders up at par into the Second-Out Super-Senior tranche."
+        "On August 16, 2021 (Audax Credit Opportunities Offshore Ltd. v. TMK Hawk Parent, Corp., 72 Misc. 3d 1218(A)), Justice Cohen refused to enforce the amended Section 9.18 no-action bar ('a preemptive self-pardon, of sorts. Subtle this was not.') and sustained plaintiffs' Section 9.02(b) sacred-rights claims; in January 2022, defendants settled by rolling the excluded lenders up at par into the Second-Out Super-Senior tranche."
       ],
       "poc": {
         "version": 1,
@@ -17698,7 +17712,7 @@
           },
           "undo": {
             "value": "irreversible",
-            "detail": "Automatic stay barred bondholders' 50.1% rescission notice; make-whole wipeout affirmed (874 F.3d 787).",
+            "detail": "Automatic stay barred bondholders' majority rescission notice under § 6.02; disallowance of the ~$200M make-whole (per debtors' estimate) affirmed, 874 F.3d 787.",
             "source_refs": [
               "momentive-2cir-2017"
             ]
@@ -17801,9 +17815,9 @@
       "affected_instrument": "The Hertz Corporation Senior Notes Base & Supplemental Indentures (2022, 2024, 2026 & Nov. 25, 2019 6.000% due 2028 Notes, ~$2.7B aggregate)",
       "proposition": "Emerging solvent from Chapter 11 in June 2021, Hertz paid ~$1.1 billion to existing stockholders while attempting to label ~$2.7 billion of unsecured bondholders 'unimpaired' by paying par plus 0.15% federal judgment interest and $0 of >$270 million in make-whole premiums and contract-rate interest, an exploit the Third Circuit reversed under the absolute priority rule and solvent-debtor exception.",
       "mechanics": [
-        "Hertz filed Chapter 11 in May 2020 with ~$2.7 billion of Senior Notes (due 2022, 2024, 2026, and 2028), triggering automatic acceleration of principal and accrued interest under Base Indenture Section 602, while Supplemental Indenture Section 6 triggered the Applicable Premium upon redemption prior to stated calendar call dates (e.g., January 15, 2023 on the 2028 Notes) 'and prior to maturity thereof.'",
-        "After used-car prices surged, Hertz emerged solvent on June 30, 2021: its confirmed plan distributed ~$1.1 billion in cash, stock, and 30-year warrants to pre-petition equity holders while paying bondholders par plus ~0.15% federal judgment interest, asserting 11 U.S.C. § 502(b)(2) disallowed ~$147 million in make-whole premiums and ~$125 million+ in post-petition contract interest as 'unmatured interest.'",
-        "On September 10, 2024 (In re The Hertz Corp., 120 F.4th 1181; U.S. Supreme Court cert. denied Jan. 12, 2026, No. 24-1062), the Third Circuit held (1) the ~$147 million redemption premiums were contractually triggered because 'prior to maturity thereof' referred to Stated Maturity, and (2) although make-wholes are unmatured interest under § 502(b)(2) in an insolvent case, the absolute priority rule bars a solvent debtor from handing ~$1.1 billion to equity without first paying creditors' full >$270 million contract make-whole and contract-rate interest."
+        "Hertz filed Chapter 11 in May 2020 with ~$2.7 billion of Senior Notes (due 2022, 2024, 2026, and 2028), triggering automatic acceleration of principal and accrued interest under Base Indenture Section 602; Supplemental Indenture Section 6 triggered an early-redemption flat fee on the 2024 Notes only if redeemed 'after October 15, 2019 and prior to maturity thereof,' whereas the 2026 and 2028 Notes triggered the Applicable Premium upon redemption prior to stated calendar call dates (e.g., January 15, 2023 on the 2028 Notes).",
+        "After used-car prices surged, Hertz emerged solvent on June 30, 2021: its confirmed plan distributed ~$1.1 billion in cash, stock, and 30-year warrants to pre-petition equity holders while paying bondholders par plus ~0.15% federal judgment interest, asserting 11 U.S.C. § 502(b)(2) disallowed early-redemption and make-whole premiums (~$147 million claimed across the 2024 flat fee and the 2026 and 2028 Applicable Premiums) and ~$125 million+ in post-petition contract interest as 'unmatured interest.'",
+        "On September 10, 2024 (In re The Hertz Corp., 120 F.4th 1181; U.S. Supreme Court cert. denied Jan. 12, 2026, No. 24-1062), the Third Circuit (1) affirmed denial of the 2024 Notes' flat fee because lowercase 'maturity' (unlike defined 'Stated Maturity') was accelerated by the bankruptcy filing, while holding the 2026 and 2028 Notes' Applicable Premiums were contractually triggered prior to their calendar call dates, and (2) held that although make-wholes are unmatured interest under § 502(b)(2) in an insolvent case, the absolute priority rule bars a solvent debtor from handing ~$1.1 billion to equity without first paying creditors' >$270 million in triggered 2026/2028 make-wholes and contract-rate post-petition interest."
       ],
       "poc": {
         "version": 1,
@@ -17837,8 +17851,8 @@
                 "id": "contractual-redemption-trigger-confirmed",
                 "actor": "Third Circuit (Contract Prong)",
                 "clause_gate": "Supplemental Indenture § 6 Calendar Call Window",
-                "move": "Holds 'prior to maturity thereof' in § 6(a) refers to Stated Maturity, so Hertz's June 2021 reorganization cash payoff prior to the 2022/2023 par-call dates contractually triggered ~$147M in redemption premiums.",
-                "effect": "Distinguishes Momentive on the indenture text while classifying the make-whole as § 502(b)(2) unmatured interest.",
+                "move": "Denies the 2024 Notes' flat fee ('prior to maturity thereof' ended at bankruptcy acceleration) while holding the 2026 and 2028 Notes' fixed calendar-date call clauses triggered their Applicable Premiums upon the June 2021 payoff.",
+                "effect": "Distinguishes Momentive and the 2024 Notes on the 2026/2028 indenture text while classifying make-wholes as § 502(b)(2) unmatured interest.",
                 "source_refs": [
                   "hertz-3cir-2024",
                   "hertz-indenture-2019"
@@ -18094,7 +18108,7 @@
         "assumptions": [],
         "documents_not_reviewed": [],
         "non_claims": [
-          "No make-whole applied to Hertz's 2022 Notes because their par-call window had already opened prior to the June 2021 payoff; the ~$147M make-whole recovery derived from the 2024 Notes early-redemption fee and the 2026 and 2028 Notes Applicable Premiums."
+          "No make-whole applied to Hertz's 2022 Notes (already inside their par-call window), and the Third Circuit affirmed denial of the 2024 Notes' post-call flat fee because their redemption clause used undefined lowercase 'prior to maturity thereof' rather than defined 'Stated Maturity'; the >$270M solvent-debtor recovery comprised the triggered 2026 and 2028 Notes Applicable Premiums plus contract-rate post-petition interest across the notes."
         ]
       },
       "detection_prompt": "Check both prongs of LVC-1024@1: (1) does Section 6.02 / Section 602 expressly trigger the Applicable Premium upon automatic bankruptcy acceleration prior to the par-call date, and (2) does the indenture preserve full contract-rate post-petition interest across solvent-debtor restructurings?",
@@ -19684,7 +19698,7 @@
           "Sealed D.D.C. antitrust trial transcripts on national-accounts health-plan pricing."
         ],
         "non_claims": [
-          "VC Laster did not disqualify Cigna's $1.85B fee under Section 7.3(e)(A)'s Willful-Breach causation proviso; rather, Cigna lost the fee because Anthem validly terminated first under Section 7.1(i), leaving no contract to terminate under Section 7.1(b)."
+          "VC Laster did not disqualify Cigna's $1.85B fee under Section 7.3(e)(A)'s Willful-Breach causation proviso; rather, Cigna lost the fee because Anthem validly terminated first under Section 7.1(i), leaving no contract to terminate under Section 7.1(b). The filed 2015 Merger Agreement also contained two separate drafting defects not adjudicated in the fee ruling: Section 7.1(k) allowed termination for uncured no-shop breaches without a post-stockholder-vote sunset, and Section 8.13 omitted 'not' from 'Business Day,' defining it as 'any day on which banks are required or authorized by law to close.'"
         ]
       },
       "detection_prompt": "Check whether the Reverse Termination Fee clause preserves the target's fee right whenever a regulatory fee trigger exists concurrently at the time the buyer terminates under another subsection (such as a general covenant-breach termination).",
