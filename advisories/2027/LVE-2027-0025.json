@@ -1,0 +1,355 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0025",
+  "revision": 1,
+  "pin": "LVE-2027-0025@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0025",
+  "json_url": "https://lve.litil.ai/LVE-2027-0025.json",
+  "legacy_aliases": [],
+  "title": "The 24/7 Weekend-Fedwire Liquidation LTV Cliff, Retroactive 9-Hour Urgent Margin Call & Rehypothecation Title Strip",
+  "historical_tag": "(Bit Digital / Galaxy Digital, Hut 8 / Coinbase $200M BTC Facility & Avalanche Treasury Carve-Out, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1063@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Securities & Derivatives",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Bit Digital, Inc. / Galaxy Digital LLC Master Digital Currency Loan Agreement § IV(b) ('Margin Calls' & Retroactive 9-Hour 'Urgent Margin Call'), § IV(e) ('Partial Liquidation Right') & § IV(g) ('Rehypothecation') (dated Mar. 27, 2026; Form 8-K EX-10.1, filed May 27, 2026) paired with Hut 8 Mining Corp. / Coinbase Credit, Inc. $200,000,000 Fourth Amended and Restated Credit Agreement §§ 1.01, 2.03(f) & 2.06(a) (dated Dec. 22, 2025; Form 8-K EX-10.1, filed Dec. 31, 2025) and contrasted with Avalanche Treasury Company LLC / Galaxy Digital LLC No-Rehypothecation Loan Term Sheet (dated Dec. 10, 2026; Form 8-K EX-10.1, filed Dec. 16, 2026)",
+  "proposition": "Corporate digital-asset treasury margin facilities combine three compounding liquidation and insolvency traps: (1) continuous 24/7 spot-exchange LTV triggers requiring full USD loan prepayment within 24 hours 'whether or not it is a Business Day or within normal business hours' (a physical impossibility for USD treasury cash trapped behind closed Saturday-through-holiday Fedwire rails); (2) retroactive 'Urgent Margin Call' timers requiring top-up or full payoff 'within nine (9) hours from the time that Lender initially sent the Margin Call Notice' (leaving minutes or zero time remaining if collateral slips past the urgent band 8.5+ hours after a routine 24-hour notice delivered via Telegram, WhatsApp, or email) followed by notice-free Partial Liquidation; and (3) unfettered Section IV(g) rehypothecation empowering the lender to 'sell, pledge, rehypothecate, assign, invest, use, commingle or otherwise dispose of... any Collateral it holds, free from any claim or right of any nature whatsoever of the Borrower, including any equity or right of redemption,' stripping the over-collateralized borrower down to an unsecured general creditor for its 40%-to-70% excess collateral cushion if the dealer fails.",
+  "mechanics": [
+    "Under Hut 8 Mining Corp.'s December 22, 2025 $200,000,000 Fourth Amended and Restated Credit Agreement with Coinbase Credit, Inc. (Form 8-K EX-10.1, §§ 1.01, 2.03(f) & 2.06(a)), Bitcoin LTV is monitored 24/7/365: if 'at any time (whether or not it is a Business Day or within normal business hours)' Actual LTV reaches Top Up LTV, Borrower must post Additional Collateral within 24 hours ('whether or not it is a Business Day or within normal business hours'), and if Actual LTV reaches 'Liquidation LTV' (70%, dropping to 65% during a Deleveraging Trigger Period), Section 2.03(f) requires Borrower 'within 24 hours of receipt of such notice [by e-mail] [to] prepay in full the then outstanding and unpaid principal amount of the Loan' in USD, even on a Saturday night or three-day bank holiday weekend when commercial-bank Fedwire USD wires cannot settle.",
+    "Under Bit Digital, Inc.'s March 27, 2026 Master Digital Currency Loan Agreement with Galaxy Digital LLC (Form 8-K EX-10.1, § IV(b) & (e)), routine Margin Call Notices (deliverable 'via email, telephone, Telegram, WhatsApp') start a 24-hour clock based on Coinbase Advanced Trade / Kraken spot ticks; however, if collateral subsequently touches the 'Urgent Margin Call Rate,' 'even where a Margin Call Notice has already been sent pursuant to the procedures above, then Lender shall have the right to require Borrower to contribute Additional Collateral, or elect to pay back the outstanding principal amount remaining on the Loan, within nine (9) hours from the time that Lender initially sent the Margin Call Notice.' If spot declines further at Hour 8:50 (or Hour 9:05) after the initial email/WhatsApp notice, the retroactive 9-hour deadline expires virtually on arrival, authorizing Galaxy under § IV(e) 'in its sole discretion and without further notice or demand' to execute a 'Partial Liquidation' into thin weekend order books without even terminating the loan.",
+    "Simultaneously, Bit Digital § IV(g) ('Rehypothecation') grants Galaxy the right to 'sell, pledge, rehypothecate, assign, invest, use, commingle or otherwise dispose of, or otherwise use in its business any Collateral it holds, free from any claim or right of any nature whatsoever of the Borrower, including any equity or right of redemption by the Borrower,' converting Borrower's posted 150%-to-170% collateral into a mere unsecured contractual promise to return 'fungible' tokens, replicating the exact Celsius/FTX/BlockFi insolvency trap that Avalanche Treasury Company LLC explicitly closed in its December 10, 2026 Loan Term Sheet with Galaxy Digital LLC (EX-10.1: 'Neither Lender nor Custodian shall rehypothecate, pledge, lend, sell, transfer or otherwise dispose of the Collateral')."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "weekend-retroactive-urgent-call-and-rehypothecation-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1063@1",
+        "scenario_title": "Saturday-night spot drop expires retroactive 9-hour Urgent Margin Call instantly, while § IV(g) strips title to rehypothecated excess collateral",
+        "premise": "A corporate borrower posts $170M of digital-asset Collateral with a dealer lender against a $100M USD loan ($70M borrower equity cushion); dealer rehypothecates the $170M Collateral into its own trading operations under § IV(g), or during a Saturday selloff sends an initial 24-hour Margin Call at 1:00 p.m. Saturday followed by a further dip past Urgent Margin Call Rate at 10:15 p.m. Saturday.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "bitdigital-galaxy-2026",
+          "hut8-coinbase-2025",
+          "avat-galaxy-2026"
+        ],
+        "record_outcome": "Active in Bit Digital / Galaxy EX-10.1 (May 27, 2026) and Hut 8 / Coinbase EX-10.1 (Dec. 31, 2025); rehypothecation closed in Avalanche Treasury / Galaxy EX-10.1 (Dec. 16, 2026).",
+        "steps": [
+          {
+            "id": "unfettered-collateral-rehypothecation",
+            "actor": "Digital-Asset Lender (Galaxy Digital Style)",
+            "clause_gate": "§ IV(g) Rehypothecation ('Free From Any Claim or Equity of Redemption')",
+            "move": "Pledges and commingles Borrower's $170M Collateral to fund Lender's own business free of any Borrower property right.",
+            "effect": "Extinguishes Borrower's in rem property title to its $70M over-collateralization cushion, leaving an unsecured general-creditor return claim in any dealer insolvency.",
+            "source_refs": [
+              "bitdigital-galaxy-2026",
+              "avat-galaxy-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 fixes prospective urgent-notice clocks and tolls weekend Fedwire USD deadlines, which stops unfair Saturday fire-sales without preventing title loss once Collateral is rehypothecated under § IV(g)."
+              },
+              "how_stopped": "L2 pairs L1's prospective Fedwire-tolled margin clock with an Avalanche-style tri-party control covenant barring Lender and Custodian from rehypothecating, pledging, or commingling Collateral."
+            }
+          },
+          {
+            "id": "saturday-retroactive-nine-hour-cliff",
+            "actor": "Spot Price Feed & Lender",
+            "clause_gate": "§ IV(b) Urgent Margin Call ('Within Nine Hours From Initial Margin Call Notice') & Hut 8 § 2.03(f)",
+            "move": "After a 1:00 p.m. Saturday routine Margin Call Notice, spot dips below Urgent Margin Call Rate at 10:15 p.m. Saturday (9 hours 15 minutes after the 1:00 p.m. notice) while USD Fedwire is shut until Monday.",
+            "effect": "Retroactive 9-hour cure window has already expired the second Urgent Margin Call Rate is crossed (and any 24-hour USD full-payoff demand expires Sunday night before Fedwire opens).",
+            "source_refs": [
+              "bitdigital-galaxy-2026",
+              "hut8-coinbase-2025"
+            ]
+          },
+          {
+            "id": "notice-free-weekend-partial-liquidation",
+            "actor": "Lender",
+            "clause_gate": "§ IV(e) Partial Liquidation Right ('Without Further Notice or Demand')",
+            "move": "Liquidates Collateral immediately into illiquid Saturday-night order books to restore Initial Collateral Level and deducts Liquidation Costs.",
+            "effect": "Locks in permanent bottom-tick collateral slippage while keeping the remaining loan and Borrower liability alive.",
+            "source_refs": [
+              "bitdigital-galaxy-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Borrower cure window & $70M excess-collateral property protection on $170M Collateral / $100M Loan",
+          "before_label": "Expected Segregated 24-Hr Margin Line",
+          "after_label": "Under § IV(b)/(e)/(g) & Non-Bank-Day Clause",
+          "closed_label": "Under L1+L2 Fedwire Tolling & Tri-Party Control",
+          "rows": [
+            {
+              "label": "Remaining cure window when Urgent band hits at Hour 9.25",
+              "before_text": "Full 9 hours from Urgent Notice (plus Monday Fedwire)",
+              "after_text": "0 minutes (retroactive 9-hr clock expired; instant sale)",
+              "closed_text": "Prospective notice clock tolled to 2 p.m. next Fedwire day",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 0,
+              "closed_weight": 90
+            },
+            {
+              "label": "Borrower status on $70M excess equity in dealer bankruptcy",
+              "before_text": "100% segregated property owner",
+              "after_text": "Unsecured general creditor (title stripped under § IV(g))",
+              "closed_text": "100% bankruptcy-remote property in tri-party custody",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 100
+            }
+          ],
+          "footnote": "Synthesizes Bit Digital / Galaxy EX-10.1 § IV(b), (e), (g) (May 27, 2026), Hut 8 / Coinbase EX-10.1 § 2.03(f) (Dec. 31, 2025), and Avalanche Treasury / Galaxy EX-10.1 no-rehypothecation patch (Dec. 16, 2026).",
+          "source_refs": [
+            "bitdigital-galaxy-2026",
+            "hut8-coinbase-2025",
+            "avat-galaxy-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-12-22"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-03-27"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2025-2026 SEC EDGAR corporate digital-asset credit and master loan agreements"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-12-31"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2025-2026 Hut 8 / Bit Digital / Avalanche Treasury contracts as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR contract discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Unendorsed baseline in dealer Master Digital Currency Loan Agreements unless overridden via bespoke tri-party Term Sheet"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-12-22"
+          },
+          "description": "Hut 8 Mining Corp. executed its $200,000,000 Fourth A&R Credit Agreement with Coinbase Credit, Inc. (filed Dec. 31, 2025), mandating 24-hour full USD loan prepayment upon a 70%/65% Liquidation LTV breach 'whether or not it is a Business Day or within normal business hours.'",
+          "source_refs": [
+            "hut8-coinbase-2025"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-27"
+          },
+          "description": "Bit Digital, Inc. executed its Master Digital Currency Loan Agreement with Galaxy Digital LLC (filed May 27, 2026), embedding the retroactive 9-hour Urgent Margin Call clock, notice-free Partial Liquidation Right, and § IV(g) unfettered Rehypothecation title strip.",
+          "source_refs": [
+            "bitdigital-galaxy-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-16"
+          },
+          "description": "Avalanche Treasury Company LLC filed its December 10, 2026 Loan Term Sheet with Galaxy Digital LLC (EX-10.1), illustrating a negotiated tri-party control and no-rehypothecation override of Galaxy's baseline Master Agreement.",
+          "source_refs": [
+            "avat-galaxy-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public corporate digital-asset treasury borrowers posting 145%-to-200% over-collateralized BTC/digital-currency reserves",
+      "moving_party": "Institutional Digital-Asset Lenders and Prime Dealers (Galaxy Digital LLC, Coinbase Credit, Inc.)",
+      "protection_summary": "24-hour margin-cure notice window and full return of over-collateralized treasury assets upon loan repayment.",
+      "protection_basis": "Master Loan Agreement § IV(b) 24-hour Margin Call cure & § IV(f) Return of Collateral; Credit Agreement § 2.06(a).",
+      "holder_exposure": "On the downside, a Saturday-night flash crash compresses an active 24-hour Margin Call onto a retroactive 9-hour clock (already expired at Hour 10!) or demands $200M of USD payoff within 24 hours while Sunday Fedwire is shut, forcing fire-sale liquidation at the weekend bottom; on the upside, § IV(g) rehypothecation extinguishes Borrower's equity of redemption, leaving Borrower an unsecured creditor for its 50%+ over-collateralization if the lender enters Chapter 11.",
+      "mover_optionality": "Dealer finances its own loan book for free by rehypothecating and commingling Borrower's 170% collateral free of any Borrower property claim while retaining instant weekend liquidation rights without waiting for banking hours.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Lender rehypothecates Collateral at will under § IV(g) and liquidates without further notice or demand under § IV(e) upon Urgent Margin Call expiry.",
+        "source_refs": [
+          "bitdigital-galaxy-2026",
+          "hut8-coinbase-2025"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Operates 24/7 across weekend/holiday Fedwire closures on continuous single-exchange spot feeds, with Urgent Margin Calls back-dated to the initial Margin Call timestamp.",
+        "source_refs": [
+          "bitdigital-galaxy-2026",
+          "hut8-coinbase-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express 'within nine (9) hours from the time that Lender initially sent the Margin Call Notice' (§ IV(b)), 'free from any claim or right... including any equity or right of redemption' (§ IV(g)), and 'whether or not it is a Business Day' (§ 2.03(f)).",
+        "source_refs": [
+          "bitdigital-galaxy-2026",
+          "hut8-coinbase-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Margin notices deliverable via email, telephone, Telegram, or WhatsApp; Partial Liquidation executes 'without further notice or demand' once the retroactive 9-hour timer lapses.",
+        "source_refs": [
+          "bitdigital-galaxy-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Weekend market-bottom collateral sales and third-party rehypothecation transfers cut off Borrower's property title permanently.",
+        "source_refs": [
+          "bitdigital-galaxy-2026",
+          "hut8-coinbase-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Subordinates Borrower's over-collateralized equity cushion to general unsecured creditor status via § IV(g) title strip and forces weekend fire-sale liquidations.",
+        "source_refs": [
+          "bitdigital-galaxy-2026",
+          "hut8-coinbase-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Bit Digital's March 2026 Galaxy loan lets the lender commingle and rehypothecate 100% of pledged collateral 'free from any claim or equity of redemption' while measuring a nine-hour Urgent Margin Call retroactively from an earlier 24-hour WhatsApp or email notice, and Hut 8's $200M Coinbase loan demands full USD payoff within 24 hours on a Sunday even when Fedwire is closed."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "bitdigital-galaxy-2026",
+      "locator": "Bit Digital / Galaxy Digital Master Digital Currency Loan Agreement (EX-10.1), § IV(b) & § IV(g)",
+      "text": "Notwithstanding the above procedures, if at any time the value of the Borrowed Asset changes relative to the Collateral, such that the Collateral becomes valued at a rate less than the Urgent Margin Call Rate indicated on the Loan Term Sheet, even where a Margin Call Notice has already been sent pursuant to the procedures above , then Lender shall have the right to require Borrower to contribute Additional Collateral, or elect to pay back the outstanding principal amount remaining on the Loan, within nine (9) hours from the time that Lender initially sent the Margin Call Notice pursuant to the procedures above. ... (g) Rehypothecation Lender shall have the right to sell, pledge, rehypothecate, assign, invest, use, commingle or otherwise dispose of, or otherwise use in its business any Collateral it holds, free from any claim or right of any nature whatsoever of the Borrower, including any equity or right of redemption by the Borrower",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "within nine (9) hours from the time that Lender initially sent the Margin Call Notice pursuant to the procedures above.",
+        "Lender shall have the right to sell, pledge, rehypothecate, assign, invest, use, commingle or otherwise dispose of, or otherwise use in its business any Collateral it holds, free from any claim or right of any nature whatsoever of the Borrower, including any equity or right of redemption by the Borrower"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Retroactive 9-hour Urgent Margin Call clock measured from the earlier routine notice timestamp, paired with § IV(g) stripping Borrower's property claim and equity of redemption via rehypothecation."
+    },
+    {
+      "source_ref": "hut8-coinbase-2025",
+      "locator": "Hut 8 / Coinbase $200M Fourth A&R Credit Agreement (EX-10.1), § 2.03(f)",
+      "text": "(f) If at any time (whether or not it is a Business Day or within normal business hours) the Actual LTV Ratio is equal to or in excess of the Liquidation LTV, the Administrative Agent may deliver an LTV Breach Notice to the Borrower (which may be by e-mail), with a copy to each party hereto and the Borrower shall within 24 hours of receipt of such notice prepay in full the then outstanding and unpaid principal amount of the Loan plus any other amounts owing to the Lender under the Loan Documents.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "If at any time (whether or not it is a Business Day or within normal business hours) the Actual LTV Ratio is equal to or in excess of the Liquidation LTV",
+        "within 24 hours of receipt of such notice prepay in full the then outstanding and unpaid principal amount of the Loan"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 2.03(f) requiring full $200M USD loan prepayment within 24 hours of an email notice even on a Saturday or bank holiday when USD Fedwire rails are closed."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining 24/7 weekend USD prepayment clocks and back-dated 9-hour Urgent Margin Call timers with unfettered collateral rehypothecation exposes corporate treasury borrowers to asymmetric loss in both tails: forced weekend liquidation when USD bank wires cannot move, and unsecured-creditor subordination of excess collateral equity if the lender becomes insolvent.",
+    "strongest_counterargument": "Digital currencies trade 24/7/365 with 15%-to-25% weekend drawdowns that can wipe out a 30% collateral cushion long before Monday morning Fedwire opens, and prime-lending spreads reflect the funding benefit of rehypothecating collateral.",
+    "response": "24/7 market risk is solved by permitting pre-staged stablecoin/on-chain collateral cures or tolling fiat USD wire payoffs until 2:00 p.m. on the next Fedwire Business Day while running urgent clocks prospectively (L1), and Avalanche Treasury's own December 2026 Term Sheet with Galaxy demonstrates that institutional borrowers can eliminate § IV(g) rehypothecation completely via segregated tri-party custody (L2).",
+    "outcome": "untested",
+    "source_refs": [
+      "bitdigital-galaxy-2026",
+      "hut8-coinbase-2025",
+      "avat-galaxy-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York digital-asset credit and master loan agreements filed on SEC EDGAR (December 2025 to December 2026).",
+    "reviewed_sources": [
+      {
+        "id": "bitdigital-galaxy-2026",
+        "kind": "agreement",
+        "title": "Bit Digital, Inc. Form 8-K Exhibit 10.1 (Master Digital Currency Loan Agreement with Galaxy Digital LLC)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001710350, Acc. No. 0001213900-26-061574, EX-10.1",
+        "pin_cite": "§ IV(b) ('Margin Calls' & Retroactive 9-Hour 'Urgent Margin Call'), § IV(e) ('Partial Liquidation Right' Without Further Notice) & § IV(g) ('Rehypothecation' Free of Equity of Redemption)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1710350/000121390026061574/ea029203101ex10-1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Mar. 27, 2026; filed May 27, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hut8-coinbase-2025",
+        "kind": "agreement",
+        "title": "Hut 8 Corp. Form 8-K Exhibit 10.1 ($200,000,000 Fourth Amended and Restated Credit Agreement between Hut 8 Mining Corp. and Coinbase Credit, Inc.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001964789, Acc. No. 0001104659-25-125613, EX-10.1",
+        "pin_cite": "§§ 1.01 ('Liquidation LTV' 70%/65%, 'Margin Funding Deadline' 24 Hours), 2.03(f) (24-Hour Full USD Prepayment 'Whether or Not It Is a Business Day') & 2.06(a)(i)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1964789/000110465925125613/hut-20251222xex10d1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Dec. 22, 2025; filed Dec. 31, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "avat-galaxy-2026",
+        "kind": "agreement",
+        "title": "Avalanche Treasury Corp Form 8-K Exhibit 10.1 (Loan Term Sheet between Avalanche Treasury Company LLC and Galaxy Digital LLC)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002092446, Acc. No. 0001104659-26-137508, EX-10.1",
+        "pin_cite": "Tri-Party Control & Express Rehypothecation Prohibition Overriding Galaxy Master Digital Currency Loan Agreement",
+        "url": "https://www.sec.gov/Archives/edgar/data/2092446/000110465926137508/tm2631994d1_ex10-1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Dec. 10, 2026; filed Dec. 16, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates unamended Bit Digital / Galaxy baseline Master Agreement terms where an Urgent Margin Call Rate is specified on the Loan Term Sheet without an Avalanche-style tri-party no-rehypothecation override."
+    ],
+    "documents_not_reviewed": [
+      "Individual Bit Digital Loan Term Sheets specifying exact Margin Call Rate and Urgent Margin Call Rate percentages."
+    ],
+    "non_claims": [
+      "Hut 8's Coinbase facility holds BTC in a dedicated Collateral Account without Bit Digital § IV(g)'s broad rehypothecation grant (and allows BTC collateral top-ups on § 2.06(a) Margin Call Events, whereas § 2.03(f) Liquidation LTV demands full USD loan prepayment), while Avalanche Treasury's December 2026 Term Sheet proves Galaxy will waive § IV(g) rehypothecation when negotiated."
+    ]
+  },
+  "detection_prompt": "In every digital-asset, margin, or prime-brokerage loan agreement, check three clauses immediately: (1) does a 'Liquidation LTV' or 'Margin Call' require USD cash wire settlement within 24 hours 'whether or not it is a Business Day' (across weekend/holiday Fedwire closures); (2) does an 'Urgent Margin Call' measure its response window retroactively from an earlier initial Margin Call Notice rather than from delivery of the urgent notice itself; and (3) does a 'Rehypothecation' clause permit the lender to commingle, pledge, or sell Collateral 'free from any equity or right of redemption,' rather than locking Collateral in a segregated tri-party control account?",
+  "related_advisories": [
+    "LVE-2026-0168",
+    "LVE-2027-0026",
+    "LVE-2027-0027"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

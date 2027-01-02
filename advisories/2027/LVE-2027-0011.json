@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0011",
+  "revision": 1,
+  "pin": "LVE-2027-0011@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0011",
+  "json_url": "https://lve.litil.ai/LVE-2027-0011.json",
+  "legacy_aliases": [],
+  "title": "The Ooma Change-in-Control 'Good Reason' Subsidiary-Demotion Carve-Out & Stacked Notice-Cure-Resignation Forfeiture Cliff",
+  "historical_tag": "(Ooma EX-10.15 vs. RxSight EX-10.31 CIC Severance Agreements, Feb. to Apr. 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1062@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "California / Delaware",
+  "affected_instrument": "Ooma, Inc. Amended and Restated Change in Control Agreement § 6(d) ('Good Reason', FY2026 Form 10-K EX-10.15, filed Apr. 3, 2026) contrasted against RxSight, Inc. Change in Control Severance Agreement § 7(i) ('Good Reason' & 5-Gate 90/30/30-Day Procedural Cliff, FY2025 Form 10-K EX-10.31, filed Feb. 25, 2026)",
+  "proposition": "Executive Change-in-Control severance agreements ostensibly protect C-suite officers against post-acquisition constructive discharge via double-trigger 'Good Reason' vesting and cash severance, yet Ooma, Inc.'s April 3, 2026 Change in Control Agreement explicitly carves out of Good Reason BOTH '(A) a reduction in such duties, authority or responsibilities solely by virtue of the Company being acquired and made part of a larger entity' AND '(B) a change in your reporting duties made on account of the Change in Control' (stripping a public-company CFO or General Counsel of SEC reporting, Board access, and capital-markets authority with $0 severance when absorbed as a subsidiary division), while even agreements that preserve parent-level officer status (such as RxSight, Inc.'s February 25, 2026 EX-10.31) stack a five-gate 90-day notice, mandatory good-faith cure cooperation, 30-day cure, and strict 30-day post-cure termination deadline that forfeits 100% of double-trigger severance if notice is sent 1 day late or separation occurs on Day 31 post-cure.",
+  "mechanics": [
+    "In Ooma, Inc.'s Amended and Restated Change in Control Agreement with its Chief Financial Officer (filed Apr. 3, 2026 on FY2026 Form 10-K EX-10.15), Good Reason nominally covers 'a material reduction of your duties, authority or responsibilities with respect to the core aspects of your job,' but immediately neutralizes the protection in the exact event the agreement exists to address: 'provided, however, that the following shall not constitute Good Reason: (A) a reduction in such duties, authority or responsibilities solely by virtue of the Company being acquired and made part of a larger entity (as, for example, when such duties, authority and responsibility for the business of the Company remain materially the same following a Change in Control but such duties, authority and responsibility do not extend to the larger entity); or (B) a change in your reporting duties made on account of the Change in Control.'",
+    "Because every strategic acquisition and multi-company sponsor roll-up absorbs the public target into a larger corporate group, Clauses (A) and (B) allow the buyer to strip a public-company CFO, CEO, or General Counsel of Section 16 officer status, audit-committee/board reporting, treasury control, and public-company governance, re-titling the executive as a division controller reporting to a regional VP without triggering Good Reason.",
+    "By contrast, RxSight, Inc.'s February 25, 2026 Change in Control Severance Agreement (EX-10.31) illustrates the exact substantive flip ('including where such material reduction results solely by virtue of the Company being acquired and made part of a larger entity (as, for example, when the Chief Financial Officer of the Company remains as such following a Change in Control but is not made the Chief Financial Officer of the acquiring corporation)'), yet immediately surrounds that right with five cumulative forfeiture gates: (1) written notice within 90 days of 'initial existence' of the condition (letting an acquiror argue gradual pre-formal-demotion sidelining started the 90-day clock months earlier), (2) 30-day Board Cure Period, (3) affirmative executive 'cooperat[ion] in good faith' with cure efforts, (4) continued uncured existence, and (5) 'the date of termination of employment occurs no more than thirty (30) days after the end of the Cure Period' plus an absolute 12-month outer drop-dead bar."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "ooma-good-reason-subsidiary-demotion-strip",
+        "mode": "contract",
+        "class_pin": "LVC-1062@1",
+        "scenario_title": "Public-company CFO converted into acquiror division controller with $0 double-trigger severance",
+        "premise": "A large strategic buyer acquires Ooma, Inc., keeps the target CFO's base salary unchanged, strips all SEC reporting, capital-markets, treasury, and Board Audit Committee duties, and reassigns her to report to a divisional VP of Finance overseeing only the legacy Ooma business unit.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "ooma-cic-2026",
+          "rxst-cic-2026"
+        ],
+        "record_outcome": "Carved out of Good Reason verbatim under Ooma EX-10.15 Clauses i(A) and i(B) (filed Apr. 3, 2026), whereas RxSight EX-10.31 Clause (ii) (filed Feb. 25, 2026) treats the exact same non-appointment as acquiring-corporation CFO as Good Reason.",
+        "steps": [
+          {
+            "id": "strategic-subsidiary-absorption",
+            "actor": "Strategic Acquiror",
+            "clause_gate": "CIC Agreement § 6(d)(i)(A)-(B) Carve-Outs",
+            "move": "Folds Ooma into a wholly owned subsidiary, eliminates public-company CFO governance duties, and directs the CFO to report to an acquiror divisional VP while keeping legacy Ooma-unit P&L accounting intact.",
+            "effect": "Triggers both Clause (A) ('solely by virtue of the Company being acquired and made part of a larger entity') and Clause (B) ('change in your reporting duties made on account of the Change in Control').",
+            "source_refs": [
+              "ooma-cic-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 adopts the RxSight-plus rule: Good Reason expressly includes ceasing to hold equivalent C-suite authority and parent-Board/CEO reporting at the ultimate publicly traded parent entity, with a 90-day knowledge-based notice clock and 90-day post-cure termination window."
+            }
+          },
+          {
+            "id": "good-reason-notice-rejection",
+            "actor": "Surviving Company / Acquiror",
+            "clause_gate": "30-Day Employer Cure & Good Reason Gate",
+            "move": "Rejects the CFO's Good Reason notice during the 30-day cure window, citing Clauses i(A) and i(B) to assert no Good Reason condition exists.",
+            "effect": "Denies eligibility for double-trigger cash severance and 100% unvested equity acceleration.",
+            "source_refs": [
+              "ooma-cic-2026"
+            ]
+          },
+          {
+            "id": "voluntary-resignation-equity-forfeiture",
+            "actor": "Demoted Target CFO",
+            "clause_gate": "Double-Trigger Qualifying Termination Gate",
+            "move": "Resigns rather than remain a mid-level subsidiary division controller; treated as a voluntary resignation without Good Reason.",
+            "effect": "Forfeits 100% of unvested Equity Awards and 100% of CIC cash severance.",
+            "source_refs": [
+              "ooma-cic-2026",
+              "rxst-cic-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Double-trigger CIC cash severance & 100% equity acceleration upon post-merger subsidiary demotion",
+          "before_label": "Expected C-Suite Double-Trigger",
+          "after_label": "Under Ooma EX-10.15 Carve-Out",
+          "closed_label": "Under L1 Parent-Authority Rider",
+          "rows": [
+            {
+              "label": "Target CFO double-trigger equity & severance payout",
+              "before_text": "100% unvested equity acceleration + full CIC severance",
+              "after_text": "$0 upon resignation (excluded under Clauses A & B)",
+              "closed_text": "100% acceleration + CIC severance (matches RxSight + 90d exit)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 100
+            },
+            {
+              "label": "Acquiror power to demote C-suite into subsidiary unit cost-free",
+              "before_text": "Triggers constructive-discharge Good Reason payout",
+              "after_text": "Expressly immunized across duties & reporting lines",
+              "closed_text": "Foreclosed whenever parent C-suite status is lost",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Compares Ooma, Inc. FY2026 Form 10-K EX-10.15 (filed Apr. 3, 2026) against RxSight, Inc. FY2025 Form 10-K EX-10.31 (filed Feb. 25, 2026).",
+          "source_refs": [
+            "ooma-cic-2026",
+            "rxst-cic-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-01-13"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-04-03"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2026 SEC EDGAR executive CIC severance agreements"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-02-25"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2026 executive CIC agreements as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in Ooma FY2026 10-K EX-10.15 and RxSight FY2025 10-K EX-10.31"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-01-13"
+          },
+          "description": "RxSight, Inc. executed its Change in Control Severance Agreement (filed Feb. 25, 2026 as EX-10.31) preserving parent-entity CFO Good Reason while imposing a 5-gate 90/30/30-day notice-cure-termination cliff.",
+          "source_refs": [
+            "rxst-cic-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-03"
+          },
+          "description": "Ooma, Inc. filed its Amended and Restated Change in Control Agreement (EX-10.15) carving out both larger-entity subsidiary absorption and CIC reporting-line demotions from Good Reason.",
+          "source_refs": [
+            "ooma-cic-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public-company C-suite executives relying on double-trigger Change-in-Control cash severance and 100% equity acceleration",
+      "moving_party": "Strategic Acquiror or Sponsor Platform Buyer absorbing the public target as an operating subsidiary or business unit",
+      "protection_summary": "100% unvested equity acceleration and cash CIC severance upon constructive demotion ('Good Reason') after a takeover.",
+      "protection_basis": "Change in Control Severance Agreement double-trigger Qualifying Termination clauses.",
+      "holder_exposure": "Under Ooma's Clause (A)-(B) carve-out, a public-company CFO stripped of SEC reporting, treasury, and Board reporting and reassigned to report to an acquiror mid-level officer has zero Good Reason right and forfeits 100% of unvested equity and CIC severance if she resigns; under RxSight's 5-gate clock, waiting more than 90 days after incremental post-closing duty erosion or staying 31 days post-cure to assist transition likewise forfeits 100% of CIC severance.",
+      "mover_optionality": "Acquiror retains redundant target C-suite officers during messy post-merger integration without paying CIC severance or accelerating unvested equity, inducing voluntary zero-cost resignations once public-company authority and reporting lines are removed.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Post-closing acquiror unilaterally restructures reporting lines and confines executive authority to the legacy target business unit.",
+        "source_refs": [
+          "ooma-cic-2026",
+          "rxst-cic-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Operates during the Change-in-Control protection window combined with strict 90-day initial-existence notice, 30-day cure, and 30-day resignation cutoffs.",
+        "source_refs": [
+          "ooma-cic-2026",
+          "rxst-cic-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Ooma EX-10.15 expressly excludes larger-entity absorption (Clause A) and CIC reporting-duty changes (Clause B) from Good Reason.",
+        "source_refs": [
+          "ooma-cic-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Executive bears a strict condition-precedent burden to serve written notice within 90 days of 'initial existence' and terminate within 30 days (RxSight) or 90 days (Ooma) post-cure.",
+        "source_refs": [
+          "ooma-cic-2026",
+          "rxst-cic-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Resigning under an excluded subsidiary-level demotion or 1 day outside the notice/termination window permanently forfeits 100% of CIC severance and equity acceleration.",
+        "source_refs": [
+          "ooma-cic-2026",
+          "rxst-cic-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Total loss of double-trigger cash severance and 100% unvested equity acceleration.",
+        "source_refs": [
+          "ooma-cic-2026",
+          "rxst-cic-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Ooma's April 2026 CIC Agreement lets an acquiror strip a public-company CFO of parent-level authority and Board reporting line without triggering Good Reason so long as she still oversees the acquired division, turning double-trigger equity acceleration into an empty promise in virtually every strategic takeover."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ooma-cic-2026",
+      "locator": "Ooma, Inc. Amended and Restated Change in Control Agreement (EX-10.15), Good Reason Clauses i(A)-(B)",
+      "text": "i. a material reduction of your duties, authority or responsibilities with respect to the core aspects of your job, relative to such duties, authority or responsibilities in effect immediately prior to such reduction; provided, however, that the following shall not constitute Good Reason: (A) a reduction in such duties, authority or responsibilities solely by virtue of the Company being acquired and made part of a larger entity (as, for example, when such duties, authority and responsibility for the business of the Company remain materially the same following a Change in Control but such duties, authority and responsibility do not extend to the larger entity); or (B) a change in your reporting duties made on account of the Change in Control;",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the following shall not constitute Good Reason: (A) a reduction in such duties, authority or responsibilities solely by virtue of the Company being acquired and made part of a larger entity",
+        "or (B) a change in your reporting duties made on account of the Change in Control;"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "April 2026 EX-10.15 carving out both subsidiary-level absorption into a larger acquiror and post-merger reporting-line demotions from Good Reason."
+    },
+    {
+      "source_ref": "rxst-cic-2026",
+      "locator": "RxSight, Inc. Change in Control Severance Agreement (EX-10.31), Good Reason Clause (ii) & Provisos (1)-(5)",
+      "text": "(ii) a material reduction of the Executive's duties, authorities, or responsibilities relative to the Executive's duties, authorities, or responsibilities in effect immediately prior to the reduction, including where such material reduction results solely by virtue of the Company being acquired and made part of a larger entity (as, for example, when the Chief Financial Officer of the Company remains as such following a Change in Control but is not made the Chief Financial Officer of the acquiring corporation); ... provided, however, that no condition described herein will constitute “Good Reason\" for purposes of this Agreement unless (1) the Executive will have first provided written notice to the Board of the existence of the condition within ninety (90) days of the initial existence of such Good Reason condition; (2) the Board will have failed to remedy the condition within thirty (30) days following the receipt of such notice (the “Cure Period”); (3) the Executive must cooperate in good faith with any efforts by the Company to remedy the Good Reason condition; (4) the Good Reason condition must continue to exist upon completion of the Cure Period; and (5) the date of termination of employment occurs no more than thirty (30) days after the end of the Cure Period.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "including where such material reduction results solely by virtue of the Company being acquired and made part of a larger entity",
+        "not made the Chief Financial Officer of the acquiring corporation",
+        "the date of termination of employment occurs no more than thirty (30) days after the end of the Cure Period."
+      ],
+      "highlight_role": "patch",
+      "caption": "February 2026 RxSight EX-10.31 reversing the subsidiary-demotion carve-out to protect parent-level CFO status while still imposing a strict 30-day post-cure termination cliff."
+    }
+  ],
+  "interpretation": {
+    "position": "Inserting 'solely by virtue of the Company being acquired and made part of a larger entity' and 'a change in your reporting duties' as exclusions from Good Reason hollows out double-trigger severance for public-company C-suite officers, whose defining authority (SEC certifications, Board reporting, capital allocation) disappears automatically when folded into a buyer's subsidiary.",
+    "strongest_counterargument": "Strategic buyers acquiring a $500M public company cannot make the target's CEO and CFO the CEO and CFO of a $50B parent corporation, and want target leaders to run the acquired business unit post-closing rather than cashing out on Day 1.",
+    "response": "If a strategic buyer wants post-closing transition service from a former public-company C-suite officer whose parent-level role is eliminated, it can negotiate a dedicated paid transition window rather than disguising a permanent subsidiary demotion as non-diminution and forcing unpaid forfeiture of unvested equity.",
+    "outcome": "untested",
+    "source_refs": [
+      "ooma-cic-2026",
+      "rxst-cic-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Public-company executive Change in Control Severance Agreements filed on SEC EDGAR in February and April 2026.",
+    "reviewed_sources": [
+      {
+        "id": "ooma-cic-2026",
+        "kind": "agreement",
+        "title": "Ooma, Inc. FY2026 Form 10-K Exhibit 10.15 (Amended and Restated Change in Control Agreement with Namrata Sabharwal)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001327688, Acc. No. 0001327688-26-000009, EX-10.15",
+        "pin_cite": "Good Reason Definition Clauses i(A)-(B) (Larger-Entity & Reporting-Duty Carve-Outs) & 90/30/90-Day Notice-Cure Procedure",
+        "url": "https://www.sec.gov/Archives/edgar/data/1327688/000132768826000009/ooma-ex10_15.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Apr. 3, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "rxst-cic-2026",
+        "kind": "agreement",
+        "title": "RxSight, Inc. FY2025 Form 10-K Exhibit 10.31 (Change in Control Severance Agreement with Mark Wilterding, eff. Jan. 13, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001111485, Acc. No. 0001193125-26-071775, EX-10.31",
+        "pin_cite": "Good Reason Clause (ii) (Acquiring-Corporation CFO Preservation) & Provisos (1)-(5) (90/30/30-Day & 12-Month Forfeiture Clocks)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1111485/000119312526071775/rxst-ex10_31.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Feb. 25, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Assumes post-closing base salary is kept within 10% of pre-closing base salary so salary-reduction prongs are not independently triggered."
+    ],
+    "documents_not_reviewed": [
+      "Separate offer letters or annual bonus plans not superseded by the CIC Severance Agreement."
+    ],
+    "non_claims": [
+      "A direct >=10% base-salary cut or >25-to-50-mile forced office relocation remains an independent Good Reason trigger under both Ooma EX-10.15 and RxSight EX-10.31."
+    ]
+  },
+  "detection_prompt": "Compare every executive CIC Severance Agreement's 'Good Reason' definition against the Ooma vs. RxSight polarity: (1) check whether 'solely by virtue of the Company being acquired and made part of a larger entity' follows 'excluding / shall not constitute' (Ooma vulnerability) or 'including' (RxSight protection), (2) check whether changes in reporting line (ceasing to report directly to the ultimate parent CEO or Board) are carved out, and (3) check whether notice runs from 'initial existence' (rather than actual executive knowledge) with a <=30-day post-cure termination cliff.",
+  "related_advisories": [
+    "LVE-2027-0010",
+    "LVE-2027-0012",
+    "LVE-2027-0015"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

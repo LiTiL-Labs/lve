@@ -1,0 +1,378 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0012",
+  "revision": 1,
+  "pin": "LVE-2027-0012@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0012",
+  "json_url": "https://lve.litil.ai/LVE-2027-0012.json",
+  "legacy_aliases": [],
+  "title": "The Integra LifeSciences & Hormel IRC § 280G 'Best-Net' Conclusive Accounting-Firm Lock, Zeroed Non-Compete Credit & Cash-First Severance Cutback",
+  "historical_tag": "(Integra LifeSciences, Hormel Foods & Middleby CIC Severance Plans, 2026 to 2027)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1062@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Delaware / Federal Tax (26 U.S.C. §§ 280G & 4999)",
+  "affected_instrument": "Integra LifeSciences Holdings Corporation Change in Control Severance Program §§ 3(g)(i)-(iii), 4 & 6.1 (eff. Jan. 1, 2027; Form 8-K EX-10.1, filed Dec. 11, 2026), Hormel Foods Corporation Executive Severance Plan §§ 5(a)-(c) & 8 (eff. Jan. 31, 2026; Form 8-K EX-10.5, filed Feb. 2, 2026), and The Middleby Corporation Executive Severance Plan §§ 2.01, 4.03(a)-(d) & 7.03(e) (eff. May 20, 2026; Form 8-K EX-10.1, filed May 26, 2026) under 26 U.S.C. § 280G",
+  "proposition": "After eliminating IRC Section 4999 excise-tax gross-ups in favor of 'best-net / valley' cutbacks (reducing Change-in-Control payments to 2.99x Base Amount whenever the executive nets more after tax than paying the 20% Section 4999 excise tax), 2026-2027 public-company severance plans hand unilateral control over both the cutback trigger and the forfeiture hierarchy to a Company-selected Accounting Firm whose determinations are 'binding' with zero executive audit or dispute mechanism: under Integra LifeSciences' January 1, 2027 Program and Hormel Foods' January 31, 2026 Plan, when a cutback triggers, the Company cuts 100% liquid lump-sum cash severance dollar-for-dollar first before touching full-value (100%-ratio) performance or illiquid rollover equity under Treas. Reg. § 1.280G-1 Q&A-24(a) or Black-Scholes stock options under Rev. Proc. 2003-68 (whose 280G parachute value exceeds intrinsic spread, so cutting <$1 of intrinsic spread clears $1 of parachute value), while the Company-retained Accounting Firm holds sole authority to decide how much post-closing Section 4 non-compete value to credit as Section 280G(b)(4) 'reasonable compensation' to preserve the buyer's corporate tax deduction.",
+  "mechanics": [
+    "Under 26 U.S.C. §§ 280G and 4999, if an executive's aggregate Change-in-Control parachute value equals or exceeds 3.00x her five-year average W-2 'base amount,' ALL excess parachute payments above 1.00x base amount (rather than solely the increment above 2.99x) incur a non-deductible corporate penalty to the buyer (§ 280G(a)) and a 20% personal excise tax on the executive (§ 4999), creating a steep 'valley' between 3.00x and ~3.60x base amount where cutting payments down to 2.99x leaves the executive higher net after-tax proceeds AND restores 100% of the buyer's 21% corporate tax deduction.",
+    "Under Integra LifeSciences' Change in Control Severance Program (eff. Jan. 1, 2027, EX-10.1 § 3(g)(ii)) and Hormel Foods' Executive Severance Plan (eff. Jan. 31, 2026, EX-10.5 § 5(b)), whenever a reduction to 2.99x applies, payments MUST be reduced in a fixed cash-first order: Integra mandates '(A) reduction of any cash severance payments otherwise payable to the Participant that are exempt from Code Section 409A, (B) reduction of any other cash payments or benefits ... excluding any payments attributable to the acceleration of vesting or payments with respect to any equity award,' reaching equity acceleration last in Tier (D); Hormel similarly cuts '(i) any cash payments and Bonus payments' ahead of '(ii)-(iii) payments (including any acceleration of vesting or payments) under equity incentive awards.' While time-vesting equity under Treas. Reg. § 1.280G-1 Q&A-24(c) carries only a fractional parachute charge (20% to 45% of share value, making it inefficient to cut), accelerated near-the-money stock options valued via Black-Scholes under Rev. Proc. 2003-68 carry a parachute charge exceeding intrinsic spread (>100% ratio) and Q&A-24(a) performance or private-buyer rollover equity carries a 100% parachute charge; forcing a rigid cash-first cutback confiscates $1.00 of guaranteed liquid cash severance to trim $1.00 of parachute value ahead of higher-ratio options or contingent/illiquid full-value equity.",
+    "Simultaneously, Integra § 3(g)(iii), Hormel § 5(b), and Middleby § 4.03(c) empower an Accounting Firm 'selected by the Company' (whose determinations are 'binding on the parties absent manifest error' alongside 'final, conclusive and binding' Committee administration) to opine unilaterally on how much post-closing non-compete covenant value qualifies as exempt 'reasonable compensation' under IRC § 280G(b)(4)(B), giving the post-closing buyer leverage to lowball non-compete exemptions (forcing larger executive cash-severance cuts to protect the buyer's corporate deduction at zero cash cost to buyer) without giving the executive independent tax-counsel review (contrast Middleby § 4.03(d), which at least orders reductions to maximize the Participant's after-tax proceeds)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "section-280g-cash-first-cutback-squeeze",
+        "mode": "contract",
+        "class_pin": "LVC-1062@1",
+        "scenario_title": "Buyer-picked Accounting Firm assigns $0 to post-closing non-compete and cuts $420K of cash severance to reach 2.99x",
+        "premise": "An executive with a $700,000 Section 280G Base Amount (2.99x safe harbor = $2,093,000) is entitled upon double-trigger termination to $1,500,000 cash severance plus $1,600,000 of accelerated unvested rollover equity carrying a $1,013,000 parachute value ($2,513,000 total parachute value = 3.59x Base Amount), while bound by a 12-month post-closing non-compete.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "iart-cic-2027",
+          "hrl-sev-2026",
+          "midd-sev-2026",
+          "irc-280g"
+        ],
+        "record_outcome": "Cash-first reduction waterfall and binding Company-selected Accounting Firm authority enacted verbatim in Integra LifeSciences EX-10.1 (eff. Jan. 1, 2027) and Hormel Foods EX-10.5 (eff. Jan. 31, 2026).",
+        "steps": [
+          {
+            "id": "conservative-noncompete-zeroing",
+            "actor": "Buyer-Selected Accounting Firm",
+            "clause_gate": "Integra § 3(g)(iii) / Hormel § 5(b) Binding Determination",
+            "move": "Declines to commission an independent non-compete valuation under § 280G(b)(4)(B) (crediting $0 despite the mandatory Section 4 non-compete), leaving Total Parachute Payments at $2,513,000 ($420,000 above the $2,093,000 2.99x cliff).",
+            "effect": "Triggers mandatory 'best-net' cutback to $2,093,000 with binding finality and zero executive audit recourse.",
+            "source_refs": [
+              "iart-cic-2027",
+              "hrl-sev-2026",
+              "irc-280g"
+            ]
+          },
+          {
+            "id": "tier-a-cash-severance-slash",
+            "actor": "Surviving Company",
+            "clause_gate": "Integra § 3(g)(ii)(A) / Hormel § 5(b)(i) Cash-First Waterfall",
+            "move": "Applies the entire $420,000 parachute reduction against Tier (A)/(i) lump-sum cash severance (slashing cash severance from $1,500,000 to $1,080,000) before touching any equity award.",
+            "effect": "Buyer saves $420,000 in immediate closing cash AND unlocks its full 21% corporate tax deduction on the remaining $2.093M.",
+            "source_refs": [
+              "iart-cic-2027",
+              "hrl-sev-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 ensures liquid public-stock substitution and Good Reason eligibility but does not alter the Section 280G Accounting Firm governance or the cash-first reduction waterfall."
+              },
+              "how_stopped": "L2 grants the executive a 15-business-day company-funded tax-counsel audit right requiring appraisal of post-closing non-compete reasonable compensation (eliminating or shrinking the $420K excess) and reverses any residual cutback to forfeit highest-parachute-ratio equity ahead of cash."
+            }
+          },
+          {
+            "id": "executive-binding-lockout",
+            "actor": "Departing Executive",
+            "clause_gate": "Hormel § 5(b) / Integra § 6.1 Finality Clause",
+            "move": "Presents an independent appraisal showing the 12-month non-compete is worth $450,000 of exempt § 280G(b)(4)(B) reasonable compensation (which would drop parachute payments to $2,063,000 with $0 cutback).",
+            "effect": "Rejected as barred by the Accounting Firm's 'binding' determination absent manifest mathematical error.",
+            "source_refs": [
+              "iart-cic-2027",
+              "hrl-sev-2026",
+              "midd-sev-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Executive CIC package ($1.50M cash severance + $1.60M equity economic value; $2.093M 2.99x 280G safe harbor)",
+          "before_label": "Pre-280G Gross Package ($3.10M)",
+          "after_label": "Under Integra / Hormel Cash-First Cutback",
+          "closed_label": "Under L2 Audited Non-Compete & Equity-First Rider",
+          "rows": [
+            {
+              "label": "Guaranteed lump-sum cash severance retained",
+              "before_text": "$1,500,000 lump-sum cash severance",
+              "after_text": "$1,080,000 ($420,000 cash wiped out first)",
+              "closed_text": "$1,500,000 preserved in full (0% excise tax via § 280G(b)(4))",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 72,
+              "closed_weight": 100
+            },
+            {
+              "label": "Buyer cash-wire savings + preserved § 280G tax deduction",
+              "before_text": "Lost 21% deduction above 1x Base Amount if uncapped",
+              "after_text": "$420,000 direct cash savings + 100% tax deduction",
+              "closed_text": "100% tax deduction preserved without confiscating executive cash",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 95,
+              "closed_weight": 50
+            }
+          ],
+          "footnote": "Grounded in Integra LifeSciences EX-10.1 (§ 3(g), eff. Jan. 1, 2027), Hormel Foods EX-10.5 (§ 5, eff. Jan. 31, 2026), Middleby EX-10.1 (§ 4.03, eff. May 20, 2026), and 26 U.S.C. § 280G.",
+          "source_refs": [
+            "iart-cic-2027",
+            "hrl-sev-2026",
+            "midd-sev-2026",
+            "irc-280g"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-01-31"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2027-01-01"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2026-2027 public-company executive severance plan baseline"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-02-02"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2026-2027 Section 280G plan filings as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Effective January 31, 2026 (Hormel), May 20, 2026 (Middleby), and January 1, 2027 (Integra LifeSciences)"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-02"
+          },
+          "description": "Hormel Foods Corporation filed its Executive Severance Plan (EX-10.5, eff. Jan. 31, 2026) mandating binding Company-selected Accounting Firm 280G determinations and Tier-(i) cash-and-bonus-first reductions.",
+          "source_refs": [
+            "hrl-sev-2026"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-05-26"
+          },
+          "description": "The Middleby Corporation filed its Executive Severance Plan (EX-10.1, eff. May 20, 2026) delegating post-CIC reasonable-compensation evaluations to a Company-designated Accounting Firm while contrasting largest-after-tax-proceeds reduction ordering.",
+          "source_refs": [
+            "midd-sev-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2027-01-01"
+          },
+          "description": "Integra LifeSciences Holdings Corporation's Change in Control Severance Program (filed Dec. 11, 2026 as EX-10.1) took effect on January 1, 2027 with mandatory Tier-(A) cash-severance-first reductions ahead of Tier-(D) equity awards.",
+          "source_refs": [
+            "iart-cic-2027"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public-company executives subject to IRC § 280G 'best-net' parachute cutbacks upon a Change in Control",
+      "moving_party": "Acquiring Buyer & Company-Selected Accounting Firm controlling post-signing 280G parachute and non-compete valuations",
+      "protection_summary": "Retention of maximum economic and after-tax value across CIC cash severance and accelerated equity awards.",
+      "protection_basis": "Executive Severance Plan 'best-net' cutback proviso and IRC § 280G(b)(4) reasonable-compensation exemptions.",
+      "holder_exposure": "When parachute value lands in the 3.00x-3.55x 'valley,' Company-selected advisors conservatively credit $0 to post-closing non-competes (pushing totals over 3.00x to trigger the cutback) and then wipe out hundreds of thousands of dollars of 100%-liquid lump-sum cash severance first under Tier (A)/(i) rather than trimming high-parachute-ratio or illiquid rollover equity.",
+      "mover_optionality": "Buyer simultaneously eliminates 100% of its lost IRC § 280G(a) corporate tax deduction AND directly pockets the reduced cash severance dollar-for-dollar off its closing wire while still enforcing the executive's Section 4 non-compete.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Accounting Firm is unilaterally selected and instructed by the Company/Buyer, with determinations binding on the Participant absent manifest error.",
+        "source_refs": [
+          "iart-cic-2027",
+          "hrl-sev-2026",
+          "midd-sev-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered upon a Change in Control whenever calculated Total Payments exceed 2.99x Base Amount inside the Section 4999 net-after-tax cutback valley.",
+        "source_refs": [
+          "iart-cic-2027",
+          "hrl-sev-2026",
+          "irc-280g"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Integra § 3(g)(ii)(A)-(D) and Hormel § 5(b)(i)-(iv) expressly mandate reducing cash severance and bonuses before touching equity awards.",
+        "source_refs": [
+          "iart-cic-2027",
+          "hrl-sev-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Supporting calculations are delivered to the Participant after completion without any contractual pre-finalization dispute or counter-valuation right.",
+        "source_refs": [
+          "hrl-sev-2026",
+          "midd-sev-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Binding Accounting Firm cutback permanently extinguishes the forfeited cash severance with zero gross-up or post-audit upward true-up.",
+        "source_refs": [
+          "iart-cic-2027",
+          "hrl-sev-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Direct forfeiture of 100%-liquid lump-sum cash severance ahead of higher-parachute-ratio options, full-value illiquid rollover equity, or a § 280G(b)(4) non-compete-credited calculation.",
+        "source_refs": [
+          "iart-cic-2027",
+          "hrl-sev-2026",
+          "irc-280g"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Under Integra LifeSciences' January 2027 and Hormel's January 2026 CIC plans, a buyer-picked accounting firm decides conclusively whether an executive lands in the Section 280G cutback zone and then cuts guaranteed cash severance dollar-for-dollar before touching accelerated equity, handing the buyer both a preserved corporate tax deduction and a direct cash-severance discount."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "iart-cic-2027",
+      "locator": "Integra LifeSciences CIC Severance Program (EX-10.1, eff. Jan. 1, 2027), § 3(g)(ii)-(iii)",
+      "text": "the Total Payments shall be reduced by the Company in the following order: (A) reduction of any cash severance payments otherwise payable to the Participant that are exempt from Code Section 409A, (B) reduction of any other cash payments or benefits otherwise payable to the Participant that are exempt from Code Section 409A, but excluding any payments attributable to the acceleration of vesting or payments with respect to any equity award with respect to the Company’s common stock that is exempt from Code Section 409A ... and (D) reduction of any payments attributable to the acceleration of vesting or payments with respect to any other equity award with respect to the Company’s common stock that are exempt from Code Section 409A. (iii) All determinations regarding the application of this Section 3(g) shall be made by an accounting firm with experience in performing calculations regarding the applicability of Code Section 280G and the Excise Tax selected by the Company (“ Independent Advisors ”).",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "(A) reduction of any cash severance payments otherwise payable to the Participant",
+        "excluding any payments attributable to the acceleration of vesting or payments with respect to any equity award",
+        "selected by the Company (“ Independent Advisors ”)."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "January 1, 2027 CIC Severance Program locking executives into a cash-severance-first Section 280G cutback administered by Company-selected advisors."
+    },
+    {
+      "source_ref": "hrl-sev-2026",
+      "locator": "Hormel Foods Executive Severance Plan (EX-10.5, eff. Jan. 31, 2026), § 5(b)",
+      "text": "Unless the Company and the Participant otherwise agree in writing, any determination required under this Section 5 shall be made in good faith by the Accounting Firm in a timely manner and shall be binding on the parties absent manifest error. ... In the event that any payment or benefit intended to be provided under this Plan or otherwise is required to be reduced pursuant to this Section 5 , the Company will reduce the Participant’s payment and/or benefits, to the extent required, in the following order (but, in each case, only the portion thereof, if any, that has been determined by the Accounting Firm to be an “ Excess Parachute Payment ” within the meaning of Code Section 280G): (i) any cash payments and Bonus payments; (ii) payments (including any acceleration of vesting or payments) under equity incentive awards where the full amount of such payments is treated as a parachute payment",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "shall be binding on the parties absent manifest error.",
+        "in the following order",
+        "(i) any cash payments and Bonus payments;"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "February 2026 EX-10.5 making the Company-selected Accounting Firm's 280G calculation binding and slashing cash and bonus payments ahead of equity awards."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining unilateral Company-selected Accounting Firm finality with a mandatory cash-first cutback hierarchy turns a nominally executive-protective 'best-net' clause into a post-signing buyer cost-recovery tool: the buyer saves both its 21% corporate tax deduction under Section 280G(a) and 100 cents on the dollar of reduced lump-sum cash severance.",
+    "strongest_counterargument": "Fixed, non-discretionary reduction waterfalls prevent IRS arguments under Code Section 409A that the executive exercised a taxable election between Section 409A-deferred and non-deferred payments, and cash is mathematically simplest to trim.",
+    "response": "Section 409A requires an objective, non-discretionary rule, not a cash-destroying one: ordering reductions objectively by highest ratio of Section 280G parachute value to economic value (or requiring independent valuation of Section 4 post-closing non-competes under Section 280G(b)(4)(B), as Middleby § 4.03(c)-(d) partially mandates) satisfies Section 409A while protecting executive cash.",
+    "outcome": "untested",
+    "source_refs": [
+      "iart-cic-2027",
+      "hrl-sev-2026",
+      "midd-sev-2026",
+      "irc-280g"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "U.S. public-company executive CIC severance plans filed on SEC EDGAR (2026-2027) governed by 26 U.S.C. §§ 280G, 409A, and 4999.",
+    "reviewed_sources": [
+      {
+        "id": "iart-cic-2027",
+        "kind": "agreement",
+        "title": "Integra LifeSciences Holdings Corporation Form 8-K Exhibit 10.1 (Change in Control Severance Program, eff. Jan. 1, 2027)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000917520, Acc. No. 0000917520-26-000081, EX-10.1",
+        "pin_cite": "§§ 3(g)(i)-(iii) (280G Cutback & Cash-First Reduction Order), 4 (Restrictive Covenants) & 6.1 (Final, Conclusive & Binding Decisions)",
+        "url": "https://www.sec.gov/Archives/edgar/data/917520/000091752026000081/ex101_cicseveranceprogramx.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Dec. 11, 2026 (Eff. Jan. 1, 2027)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hrl-sev-2026",
+        "kind": "agreement",
+        "title": "Hormel Foods Corporation Form 8-K Exhibit 10.5 (Executive Severance Plan, eff. Jan. 31, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000048465, Acc. No. 0000048465-26-000006, EX-10.5",
+        "pin_cite": "§§ 5(a)-(c) (Company-Selected Accounting Firm Binding 280G Cutback & Cash-First Tier (i) Order) & 8 (Conclusive Committee Authority)",
+        "url": "https://www.sec.gov/Archives/edgar/data/48465/000004846526000006/exhibit105-severanceplan.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Feb. 2, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "midd-sev-2026",
+        "kind": "agreement",
+        "title": "The Middleby Corporation Form 8-K Exhibit 10.1 (Executive Severance Plan, eff. May 20, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000769520, Acc. No. 0001193125-26-239449, EX-10.1",
+        "pin_cite": "§§ 2.01 ('Accounting Firm'), 4.03(a)-(d) (Reasonable-Compensation Mandate & Largest After-Tax Proceeds Order) & 7.03(e)",
+        "url": "https://www.sec.gov/Archives/edgar/data/769520/000119312526239449/d91692dex101.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed May 26, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "irc-280g",
+        "kind": "statute",
+        "title": "Internal Revenue Code § 280G (Golden Parachute Payments)",
+        "publisher": "Office of the Law Revision Counsel (via Cornell LII)",
+        "citation": "26 U.S.C. § 280G(a), (b)(2)-(4)",
+        "pin_cite": "3x Base-Amount Threshold & § 280G(b)(4)(A)-(B) Reasonable Compensation Exemptions",
+        "url": "https://www.law.cornell.edu/uscode/text/26/280G",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through Jan. 1, 2027",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates an executive whose total CIC parachute value falls inside the 3.00x-to-3.55x Base Amount 'valley' where reducing to 2.99x produces higher net after-tax proceeds than paying the 20% Section 4999 excise tax."
+    ],
+    "documents_not_reviewed": [
+      "Confidential post-signing 280G golden-parachute workpapers and third-party valuation appraisals of restrictive covenants."
+    ],
+    "non_claims": [
+      "Rigid non-elective reduction ordering in Integra and Hormel is frequently adopted by drafters to avoid IRS constructive-receipt / Section 409A substitution challenges, though an objective formula reducing highest-parachute-ratio or full-value parachute awards ahead of Q&A-24(c) fractional awards (or Middleby § 4.03(d)'s largest-after-tax-proceeds rule) complies with Section 409A without destroying cash liquidity."
+    ]
+  },
+  "detection_prompt": "Audit every IRC § 280G 'best-net / valley' cutback clause across three axes: (1) who selects the Accounting Firm and whether the executive has a pre-finalization 15-day audit right with company-paid counsel, (2) whether the Accounting Firm is affirmatively required to appraise and deduct post-closing non-compete covenants as § 280G(b)(4)(B) reasonable compensation, and (3) whether the reduction waterfall cuts cash severance first (Integra/Hormel trap) rather than highest-parachute-ratio / illiquid unvested equity first.",
+  "related_advisories": [
+    "LVE-2026-0098",
+    "LVE-2027-0011",
+    "LVE-2027-0014"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,351 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0015",
+  "revision": 1,
+  "pin": "LVE-2027-0015@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0015",
+  "json_url": "https://lve.litil.ai/LVE-2027-0015.json",
+  "legacy_aliases": [],
+  "title": "The Bath & Body Works & Perpetua Resources Post-Departure 'After-Acquired Cause' Retroactive Reclassification & 3-Year Variable-Pay Clawback",
+  "historical_tag": "(Bath & Body Works EX-10.23 & Perpetua Resources EX-10.7 vs. IPG Photonics 1-Year Cap, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1062@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions"
+  ],
+  "governing_law": "Ohio / Delaware / Idaho",
+  "affected_instrument": "Bath & Body Works, Inc. Executive Severance Agreement §§ 2(d) & 7(e) (FY2025 Form 10-K EX-10.23, filed Mar. 12, 2026) and Perpetua Resources Corp. Key Executive Employment Agreement § 4(b)(i) (FY2025 Form 10-K EX-10.7, filed Mar. 31, 2026), contrasted against IPG Photonics Corporation 2025 Incentive Compensation Plan § 1.6 (Form 8-K EX-10.1, filed May 21, 2025)",
+  "proposition": "Executive severance and employment agreements filed in March 2026 arm the post-departure Company with a time-unbounded 'sole discretion' power to conduct retroactive email, expense, or policy audits after firing an executive Without Cause (or after a Good Reason resignation), reclassify the completed separation as a Termination for Cause, and demand immediate cash and share disgorgement: under Bath & Body Works, Inc.'s March 12, 2026 Executive Severance Agreement (§§ 2(d) & 7(e)), even after the departed executive has signed an irrevocable 60-day unilateral Release waiving all claims against the Company, the Company retains un-sunsetted 'sole discretion to later use after-acquired evidence to retroactively re-characterize the prior Termination as a Termination for Cause,' extinguishing remaining severance AND requiring the executive 'to deliver to the Company, immediately upon request, the Variable Compensation (in shares and/or cash) ... paid or delivered to the Executive within the three (3) years prior to the Termination Date, including the profit the Executive realized upon the exercise of stock options.'",
+  "mechanics": [
+    "Under Section 2(d) of Bath & Body Works, Inc.'s Executive Severance Agreement (filed Mar. 12, 2026 on FY2025 Form 10-K EX-10.23) and Section 4(b)(i) of Perpetua Resources Corp.'s Key Executive Employment Agreement (filed Mar. 31, 2026 on FY2025 Form 10-K EX-10.7), 'Notwithstanding anything in this Agreement to the contrary, if the Executive['s] experiences a Termination other than by the Company for Cause, the Company shall have the sole discretion to later use after-acquired evidence to retroactively re-characterize the prior Termination as a Termination for Cause if such after-acquired evidence[s] supports such an action,' containing zero post-termination statute of repose (unlike IPG Photonics Corp.'s May 21, 2025 Plan § 1.6, which imposes a strict 'within one year after the Participant's Service has terminated' good-faith Board cutoff) and stripping the departed executive of any pre-termination 30-day cure opportunity.",
+    "Crucially, Bath & Body Works Section 6 requires the departing Without-Cause executive to execute a one-way Release of all claims in favor of the Company within 60 days as a condition precedent to receiving severance, while expressly refusing to 'waive its rights under Section 7(e).' The executive is thus locked into a binding general release while the Company keeps an asymmetric, open-ended option to search archival Slack, text, expense, or Handbook files whenever post-departure friction or a Change in Control arises.",
+    "Once invoked, Bath & Body Works Section 7(e) reaches far beyond halting unpaid future severance installments: whenever 'the Company becomes aware (after the Executive's Termination) of conduct on the part of the Executive that would have been grounds for a Termination for Cause,' the Company may force immediate repayment of 100% of 'Variable Compensation (in shares and/or cash) ... paid or delivered to the Executive within the three (3) years prior to the Termination Date, including the profit the Executive realized upon the exercise of stock options,' computed on a gross basis after the executive has already paid three years of non-refundable income taxes."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "after-acquired-cause-post-release-clawback",
+        "mode": "contract",
+        "class_pin": "LVC-1062@1",
+        "scenario_title": "Post-departure forensic inbox sweep 18 months after Without-Cause exit halts severance and demands 3 years of prior bonuses & vested shares",
+        "premise": "An SVP is terminated Without Cause, executes the mandatory 60-day irrevocable Release waiving all claims to begin receiving 24 months of severance, and 18 months later joins a non-restricted industry peer; the Company runs an archival laptop/email audit, uncovers an unapproved vendor dinner and internal policy breach from two years earlier, and invokes §§ 2(d) and 7(e).",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "bbwi-sev-2026",
+          "ppta-emp-2026",
+          "ipgp-plan-2025"
+        ],
+        "record_outcome": "Operative mechanics filed verbatim in Bath & Body Works EX-10.23 (§§ 2(d), 6 & 7(e), Mar. 12, 2026) and Perpetua Resources EX-10.7 (§ 4(b)(i), Mar. 31, 2026), contrasted against IPG Photonics EX-10.1's 1-year sunset (May 21, 2025).",
+        "steps": [
+          {
+            "id": "asymmetric-release-lock",
+            "actor": "Terminated SVP & Company",
+            "clause_gate": "Severance Agreement § 6 (Mandatory 60-Day One-Way Release)",
+            "move": "SVP executes an irrevocable Release of all claims against the Company within 60 days of Without-Cause termination; Section 6 expressly refuses to waive the Company's post-termination clawback rights under Section 7(e).",
+            "effect": "Extinguishes all executive counterclaims while leaving the Company's retroactive reclassification power open indefinitely.",
+            "source_refs": [
+              "bbwi-sev-2026"
+            ]
+          },
+          {
+            "id": "month-18-retroactive-cause-flip",
+            "actor": "Company Management",
+            "clause_gate": "Severance Agreement § 2(d) ('Sole Discretion' After-Acquired Cause)",
+            "move": "Eighteen months post-termination, invokes 'sole discretion' to retroactively re-characterize the prior Without-Cause separation as a Termination for Cause based on newly reviewed archival policy infractions without any cure window.",
+            "effect": "Immediately cuts off remaining severance installments and health-benefit continuation.",
+            "source_refs": [
+              "bbwi-sev-2026",
+              "ppta-emp-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 governs Change-in-Control equity substitution, Good Reason subsidiary demotions, and cross-year sign-on advances, leaving post-departure after-acquired Cause clauses untouched."
+              },
+              "how_stopped": "L2 confines post-termination after-acquired Cause strictly to actively concealed felony misconduct or intentional material fraud formally noticed by the Board within 12 months of the Termination Date (barring Month-18 policy-infraction sweeps)."
+            }
+          },
+          {
+            "id": "three-year-variable-pay-disgorgement",
+            "actor": "Company",
+            "clause_gate": "Severance Agreement § 7(e) (3-Year Variable-Compensation Clawback)",
+            "move": "Demands immediate delivery of all cash bonuses, vested RSU shares, and realized stock-option exercise profits paid or delivered during the 3 years prior to the Termination Date ($2.4M gross).",
+            "effect": "Converts a settled Without-Cause exit into a $2.4M affirmative disgorgement claim against a released ex-executive.",
+            "source_refs": [
+              "bbwi-sev-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Post-departure severance & 3-year historical variable pay ($900K severance + $2.4M prior vested equity/bonuses)",
+          "before_label": "Settled Post-Release Exit (+$3.3M)",
+          "after_label": "Under Bath & Body Works §§ 2(d) & 7(e)",
+          "closed_label": "Under L2 12-Month Fraud-Only Repose Rider",
+          "rows": [
+            {
+              "label": "Executive quiet title to severance & prior 3-year variable pay",
+              "before_text": "$900K severance + $2.4M vested pay settled post-Release",
+              "after_text": "Remaining severance voided + $2.4M gross clawback demand",
+              "closed_text": "100% protected after 12 months (and non-fraud barred)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 5,
+              "closed_weight": 95
+            },
+            {
+              "label": "Company unilateral post-Release forfeiture & clawback leverage",
+              "before_text": "Mutual repose upon 60-day Release finality",
+              "after_text": "Perpetual sole-discretion audit & 3-year clawback call",
+              "closed_text": "Confined to concealed fraud/felony within 12 months",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Grounded in Bath & Body Works EX-10.23 (§§ 2(d), 6 & 7(e), filed Mar. 12, 2026), Perpetua Resources EX-10.7 (§ 4(b)(i), filed Mar. 31, 2026), and IPG Photonics EX-10.1 (§ 1.6, filed May 21, 2025).",
+          "source_refs": [
+            "bbwi-sev-2026",
+            "ppta-emp-2026",
+            "ipgp-plan-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-05-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-03-31"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2025-2026 SEC EDGAR executive severance and omnibus plan baseline"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-05-21"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2026 Bath & Body Works and Perpetua Resources filings as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in Bath & Body Works FY2025 10-K EX-10.23 and Perpetua Resources FY2025 10-K EX-10.7"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-05-21"
+          },
+          "description": "IPG Photonics Corporation filed its 2025 Incentive Compensation Plan (EX-10.1 § 1.6) bounding post-termination after-acquired Cause determinations to a 1-year reasonable good-faith Board window.",
+          "source_refs": [
+            "ipgp-plan-2025"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-12"
+          },
+          "description": "Bath & Body Works, Inc. filed Executive Severance Agreement EX-10.23 combining time-unbounded sole-discretion after-acquired Cause reclassification (§ 2(d)), a non-reciprocal executive Release (§ 6), and a 3-year retrospective Variable-Compensation & option-profit clawback (§ 7(e)).",
+          "source_refs": [
+            "bbwi-sev-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-31"
+          },
+          "description": "Perpetua Resources Corp. filed Key Executive Employment Agreement EX-10.7 (§ 4(b)(i)) reserving time-unbounded sole discretion to retroactively re-characterize any without-Cause termination as for Cause.",
+          "source_refs": [
+            "ppta-emp-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Departing executives terminated Without Cause or resigning for Good Reason after signing a mandatory 60-day Release of Claims",
+      "moving_party": "Incumbent Board or Post-Closing Acquiror conducting forensic post-departure inbox/policy audits to halt severance and claw back prior pay",
+      "protection_summary": "Finality of Without-Cause / Good-Reason severance settlement and quiet title to prior three years of vested equity and bonuses.",
+      "protection_basis": "Executive Severance Agreement Without-Cause / CIC Severance covenants and mutual finality upon Release execution.",
+      "holder_exposure": "After surrendering all employment claims in a mandatory one-way Release, a departed executive who joins a rival, testifies adversely, or falls out of favor with new post-merger management faces a forensic email/policy sweep; any uncovered pre-departure policy breach lets the Company cut off unpaid severance AND demand immediate turnover of three prior years of cash bonuses, vested RSUs, and stock-option exercise gains.",
+      "mover_optionality": "Company obtains an irrevocable general release from the executive on Day 60 while preserving a perpetual unilateral call option to void severance and demand three years of variable-pay disgorgement.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Exercisable in the 'sole discretion' of the Company (§ 2(d)) and 'immediately upon request' (§ 7(e)) without prior court or arbitral adjudication.",
+        "source_refs": [
+          "bbwi-sev-2026",
+          "ppta-emp-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Contains zero post-termination time limit in Bath & Body Works EX-10.23 and Perpetua Resources EX-10.7, reaching any pre-termination conduct satisfying broad 'Cause' prongs (including company-policy violations).",
+        "source_refs": [
+          "bbwi-sev-2026",
+          "ppta-emp-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly overrides all other provisions ('Notwithstanding anything in this Agreement to the contrary') across §§ 2(d), 6, and 7(e).",
+        "source_refs": [
+          "bbwi-sev-2026",
+          "ppta-emp-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Post-termination discovery bypasses pre-termination cure windows because employment has already ended, triggering immediate repayment demand upon request.",
+        "source_refs": [
+          "bbwi-sev-2026"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Executive must litigate defensively against a unilateral Company clawback demand while her own affirmative employment claims remain barred by the signed Section 6 Release.",
+        "source_refs": [
+          "bbwi-sev-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "100% forfeiture of remaining severance plus retroactive clawback of 3 years of prior paid cash bonuses, vested shares, and realized option profits.",
+        "source_refs": [
+          "bbwi-sev-2026",
+          "ppta-emp-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Bath & Body Works' March 2026 Severance Agreement forces a terminated executive to sign an irrevocable one-way release within 60 days while giving the company perpetual 'sole discretion' to comb old emails, retroactively reclassify the firing as 'for Cause,' and demand immediate payback of three prior years of bonuses, vested shares, and option profits."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "bbwi-sev-2026",
+      "locator": "Bath & Body Works, Inc. Executive Severance Agreement (EX-10.23, filed Mar. 12, 2026), §§ 2(d) & 7(e)",
+      "text": "Notwithstanding anything in this Agreement to the contrary, if the Executive’s experiences a Termination other than by the Company for Cause, the Company shall have the sole discretion to later use after-acquired evidence to retroactively re-characterize the prior Termination as a Termination for Cause if such after-acquired evidences supports such an action. ... If the Executive incurs a Termination for Cause, or the Company becomes aware (after the Executive’s Termination) of conduct on the part of the Executive that would have been grounds for a Termination for Cause, then the Company retains the right to require the Executive to deliver to the Company, immediately upon request, the Variable Compensation (in shares and/or cash) granted on or after the Effective Date and paid or delivered to the Executive within the three (3) years prior to the Termination Date, including the profit the Executive realized upon the exercise of stock options, if any.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the Company shall have the sole discretion to later use after-acquired evidence to retroactively re-characterize the prior Termination as a Termination for Cause",
+        "require the Executive to deliver to the Company, immediately upon request, the Variable Compensation (in shares and/or cash) granted on or after the Effective Date and paid or delivered to the Executive within the three (3) years prior to the Termination Date"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "March 2026 EX-10.23 pairing unbounded sole-discretion post-departure Cause reclassification with a 3-year retrospective clawback of cash bonuses, vested shares, and option profits."
+    },
+    {
+      "source_ref": "ipgp-plan-2025",
+      "locator": "IPG Photonics Corporation 2025 Incentive Compensation Plan (EX-10.1, filed May 21, 2025), § 1.6",
+      "text": "In addition, the Participant’s Service will be deemed to have terminated for Cause if, based on facts and circumstances discovered after the Participant’s Service has terminated, the Board determines in reasonable good faith, within one year after the Participant’s Service has terminated, that the Participant committed an act that would have justified a termination for Cause.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the Board determines in reasonable good faith, within one year after the Participant’s Service has terminated"
+      ],
+      "highlight_role": "patch",
+      "caption": "IPG Photonics 2025 Plan bounding post-departure after-acquired Cause determinations to a 1-year reasonable good-faith Board cutoff."
+    }
+  ],
+  "interpretation": {
+    "position": "While corporations legitimately need an escape hatch when a departed CEO concealed embezzlement or felony fraud, leaving 'after-acquired Cause' unbounded in time, vested in 'sole discretion,' applicable to curable policy infractions, and paired with a 3-year retrospective variable-pay clawback destroys the mutuality of a Release-backed severance settlement.",
+    "strongest_counterargument": "An executive who committed fireable misconduct and concealed it until after collecting Without-Cause severance and three years of bonuses should not reap a windfall merely because the audit trail surfaced post-departure.",
+    "response": "Concealed fraud is fully addressed by restricting post-termination reclassification to actively concealed felony misconduct or intentional material fraud discovered by the full Board within 6 to 12 months (with written particulars, a 30-day response hearing, and automatic rescission of the executive's Release if the Company invokes reclassification).",
+    "outcome": "untested",
+    "source_refs": [
+      "bbwi-sev-2026",
+      "ppta-emp-2026",
+      "ipgp-plan-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Public-company Executive Severance Agreements and Incentive Plans filed on SEC EDGAR between May 2025 and March 2026.",
+    "reviewed_sources": [
+      {
+        "id": "bbwi-sev-2026",
+        "kind": "agreement",
+        "title": "Bath & Body Works, Inc. FY2025 Form 10-K Exhibit 10.23 (Executive Severance Agreement with Thomas Mazurek)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000701985, Acc. No. 0000701985-26-000008, EX-10.23",
+        "pin_cite": "§ 2(d) (Sole-Discretion After-Acquired Cause Re-Characterization), § 6 (Release Preserving § 7(e)) & § 7(e) (3-Year Variable-Compensation & Option-Profit Clawback)",
+        "url": "https://www.sec.gov/Archives/edgar/data/701985/000070198526000008/exhibit1023executivesevera.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Mar. 12, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ppta-emp-2026",
+        "kind": "agreement",
+        "title": "Perpetua Resources Corp. FY2025 Form 10-K Exhibit 10.7 (Key Executive Employment Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001526243, Acc. No. 0001104659-26-037403, EX-10.7",
+        "pin_cite": "§ 4(b)(i) (Unbounded Sole-Discretion After-Acquired Cause Retroactive Re-Characterization)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1526243/000110465926037403/ppta-20251231xex10d7.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Mar. 31, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ipgp-plan-2025",
+        "kind": "agreement",
+        "title": "IPG Photonics Corporation Form 8-K Exhibit 10.1 (2025 Incentive Compensation Plan)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001111928, Acc. No. 0001111928-25-000106, EX-10.1",
+        "pin_cite": "§ 1.6 ('Cause' After-Acquired Discovery Bounded to 1 Year Post-Termination in Reasonable Good Faith by the Board)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1111928/000111192825000106/ex101-ipg2025incentivecomp.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed May 21, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates non-fraud policy/covenant prongs within contractual 'Cause' definitions where pre-departure cure would have been available had the company raised the issue prior to termination."
+    ],
+    "documents_not_reviewed": [
+      "Separate arbitration or fee-shifting riders in ancillary confidentiality agreements."
+    ],
+    "non_claims": [
+      "Common-law implied-good-faith doctrines in Delaware and Ohio constrain wholly fabricated bad-faith Cause assertions, though 'sole discretion' phrasing shifts substantial litigation leverage and burden onto the released former executive."
+    ]
+  },
+  "detection_prompt": "Flag any 'after-acquired evidence' or post-termination 'Cause' reclassification clause in employment, severance, or equity plans that (1) lacks a 6-to-12-month post-termination repose cutoff, (2) vests determination in 'sole discretion' rather than full-Board de novo review limited to concealed fraud/felony conduct, (3) survives a one-way executive Release without releasing the executive if invoked, or (4) triggers multi-year clawback of previously taxed bonuses and vested equity.",
+  "related_advisories": [
+    "LVE-2027-0011",
+    "LVE-2027-0016",
+    "LVE-2027-0017"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

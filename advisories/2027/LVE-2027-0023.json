@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0023",
+  "revision": 1,
+  "pin": "LVE-2027-0023@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0023",
+  "json_url": "https://lve.litil.ai/LVE-2027-0023.json",
+  "legacy_aliases": [],
+  "title": "The Private-Fund NAV Facility 'Lender Valuation' Override, Subsequent-NAV Veto & 100% Cash-Sweep Lock",
+  "historical_tag": "(VistaOne / Goldman Sachs $1.46B-NAV Credit Agreement & G-Private Equity / SMBC NAV Facility, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1063@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Corporate Governance"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "VistaOne DE SPV, L.P. (VistaOne, L.P.) / Goldman Sachs Bank USA Credit Agreement § 1.01 ('Cash Sweep Percentage', 'Liquidity Trigger Period', 'Mandatory Prepayment Event', 'Net Asset Value' cls. (b)-(c)), § 7.05 & § 7.07 (dated Mar. 31, 2026; Form 8-K EX-10.1, filed Apr. 6, 2026) paired with G-Private Equity LP / Sumitomo Mitsui Banking Corporation Senior Credit Agreement § 1.1 ('Cash Sweep Event', 'Cash Sweep LTV') & § 8.15(a)-(b) (dated Dec. 17, 2026; Form 8-K EX-10.1, filed Dec. 23, 2026)",
+  "proposition": "Fund-level private-equity NAV credit agreements allow the bank Administrative/Calculation Agent to commission a 'Lender Valuation' overriding the GP's reported ASC 820 Private-Asset NAV whenever the Agent believes reported NAV is unreliable, immediately tripping LTV-based 'Liquidity Trigger Periods' or 'Cash Sweep Events' (sweeping 100% of Available Cash Flows, adding +50 bps interest, barring all LP distributions and share redemptions under Section 7.05, and initiating Controlled Asset Sale Processes); and under VistaOne's March 31, 2026 Credit Agreement with Goldman Sachs Bank USA, even if the Fund subsequently delivers a brand-new 'Subsequent NAV Report' whose recovered valuations cure the LTV trigger, 'the Administrative Agent may elect (within 10 Business Days of receipt of such Subsequent NAV Report) to disregard the results of such Subsequent NAV Report,' locking the 100% cash sweep, distribution freeze, and asset-sale process in place indefinitely.",
+  "mechanics": [
+    "Under VistaOne DE SPV, L.P.'s March 31, 2026 NAV Credit Agreement with Goldman Sachs Bank USA as Administrative Agent and Calculation Agent ($1,459,898,744.81 Closing-Date Aggregate Eligible NAV Value; Form 8-K EX-10.1, § 1.01) and G-Private Equity LP's December 17, 2026 Senior Credit Agreement with Sumitomo Mitsui Banking Corporation (EX-10.1, § 8.15(b)), Private-Asset 'Net Asset Value' initially tracks the Fund's Valuation Policy report, subject to a one-way ratchet: under G-Private Equity § 8.15(a)-(b), any internal Investment Manager write-down must be reported within 3 Business Days ('the lower value shall be used'), and whenever the Calculation Agent or Required Lenders 'reasonably believe that the NAV with respect to one or more Direct Private Equity Investments... is inaccurate, incomplete or unreliable at any time,' the Calculation Agent may unilaterally commission an outside appraisal overriding the GP's mark.",
+    "When a Lender Valuation reduces 'Aggregate Eligible NAV Value' (compounded by single-asset Concentration Limits of 17.5% / 15.0% / 10.0% / 7.5% that shrink simultaneously with total Eligible NAV) and pushes Portfolio LTV to or above Target LTV (or 25.0% 'Cash Sweep LTV' in G-Private Equity), a 'Liquidity Trigger Period' / 'Cash Sweep Event' commences: VistaOne's 'Cash Sweep Percentage' jumps from 0.00% to '100% of Available Cash Flows,' Section 7.05 flatly prohibits any 'dividend, distribution, payment, purchase, redemption, retirement' to Fund investors, G-Private Equity tacks on +0.50% per annum interest, and crossing Threshold LTV triggers a 'Controlled Asset Sale Process' (§ 10.03) or Mandatory Prepayment Event.",
+    "Most striking is the one-way cure veto buried in the proviso to clause (c) of 'Net Asset Value' in VistaOne / Goldman Sachs (EX-10.1, § 1.01): if 'an ongoing Controlled Asset Sale Process pursuant to Section 10.03 or any cash sweep event (including any increased Cash Sweep Percentage or any Liquidity Trigger Period) (each, a \"Valuation Event\") is in place as a result of a Lender Valuation and (y) such Valuation Event would be cured as a result of a Subsequent NAV Report, the Administrative Agent may elect (within 10 Business Days of receipt of such Subsequent NAV Report) to disregard the results of such Subsequent NAV Report,' preventing an audited or quarterly GP NAV recovery from lifting the 100% sweep or stopping forced portfolio divestitures."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "nav-facility-lender-valuation-subsequent-nav-veto",
+        "mode": "contract",
+        "class_pin": "LVC-1063@1",
+        "scenario_title": "Lender Valuation triggers 100% cash sweep & distribution freeze, and Agent disregards Q3 curing Subsequent NAV Report",
+        "premise": "An evergreen private-equity fund ($1.46B Eligible NAV, $290M NAV loan = 19.9% LTV vs. 25.0% Target/Cash-Sweep LTV) suffers a Q2 public-software multiple contraction; Agent's Lender Valuation cuts Eligible NAV to $1.08B (26.9% LTV), and in Q3 strong portfolio EBITDA growth lifts the Fund's audited/third-party Subsequent NAV Report back to $1.32B (22.0% LTV).",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "vistaone-gs-nav-2026",
+          "gpe-smbc-nav-2026"
+        ],
+        "record_outcome": "Documented verbatim in VistaOne / Goldman Sachs EX-10.1 § 1.01 ('Net Asset Value' cl. (c)) & § 7.05 (Apr. 6, 2026) and G-Private Equity / SMBC EX-10.1 §§ 1.1 & 8.15 (Dec. 23, 2026).",
+        "steps": [
+          {
+            "id": "lender-valuation-ltv-breach",
+            "actor": "Administrative / Calculation Agent",
+            "clause_gate": "§ 1.01 'Net Asset Value' cl. (c) / § 8.15(b) Lender Valuation",
+            "move": "Conducts a Q2 Lender Valuation marking Private Assets down 26% ($1.46B to $1.08B), pushing Portfolio LTV from 19.9% to 26.9% (above 25.0% Target/Cash-Sweep LTV).",
+            "effect": "Triggers an immediate Liquidity Trigger Period / Cash Sweep Event: Cash Sweep Percentage jumps from 0% to 100%, interest steps up +50 bps, and § 7.05 freezes all LP distributions and tender redemptions.",
+            "source_refs": [
+              "vistaone-gs-nav-2026",
+              "gpe-smbc-nav-2026"
+            ]
+          },
+          {
+            "id": "fund-delivers-curing-subsequent-nav",
+            "actor": "Evergreen PE Fund Borrower",
+            "clause_gate": "§ 1.01 'Net Asset Value' cl. (b)-(c) Subsequent NAV Report",
+            "move": "Delivers Q3 Subsequent NAV Report reflecting 18% portfolio EBITDA expansion ($1.32B Eligible NAV, restoring Portfolio LTV to 22.0% below the 25.0% sweep threshold).",
+            "effect": "Mathematically cures the Liquidity Trigger Period under the Fund's Valuation Policy.",
+            "source_refs": [
+              "vistaone-gs-nav-2026"
+            ]
+          },
+          {
+            "id": "agent-disregards-subsequent-nav",
+            "actor": "Administrative Agent (Goldman Sachs Bank USA)",
+            "clause_gate": "§ 1.01 'Net Asset Value' cl. (c) Proviso (10-Business-Day Disregard Election)",
+            "move": "Elects within 10 Business Days of receiving the Q3 Subsequent NAV Report to disregard its results for purposes of the active Valuation Event.",
+            "effect": "Keeps 100% Cash Sweep Percentage, § 7.05 LP distribution/redemption freeze, and any § 10.03 Controlled Asset Sale Process locked in place despite the Q3 NAV recovery.",
+            "source_refs": [
+              "vistaone-gs-nav-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 deletes the Agent's unilateral election to disregard a Subsequent NAV Report and mandates automatic cure recognition whenever an updated report prepared under the Valuation Policy (or confirmed by an Approved Valuation Firm) restores LTV below Target LTV."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Portfolio exit proceeds & evergreen LP redemption availability ($1.32B Q3 recovered NAV, $290M loan = 22.0% LTV)",
+          "before_label": "Under Q3 Recovered NAV (22% LTV)",
+          "after_label": "Under Cl. (c) Disregard Election",
+          "closed_label": "Under L1 Mandatory Cure Recognition",
+          "rows": [
+            {
+              "label": "Share of portfolio realizations available for LP redemptions",
+              "before_text": "100% available (0% Cash Sweep; § 7.05 open)",
+              "after_text": "0% (100% Cash Sweep + § 7.05 distribution ban locked on)",
+              "closed_text": "100% restored automatically upon verified Q3 NAV cure",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 95
+            },
+            {
+              "label": "Agent power to prolong sweep & forced sales post-recovery",
+              "before_text": "Terminates when LTV drops below 25.0% Target",
+              "after_text": "Unilateral 10-Business-Day veto over Subsequent NAV cure",
+              "closed_text": "Bound by independent Approved Valuation Firm Q3 mark",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "VistaOne DE SPV / Goldman Sachs Bank USA Credit Agreement § 1.01 ('Cash Sweep Percentage', 'Liquidity Trigger Period', 'Net Asset Value' cl. (c)) & § 7.05 (EX-10.1, Apr. 6, 2026).",
+          "source_refs": [
+            "vistaone-gs-nav-2026",
+            "gpe-smbc-nav-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-03-31"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-12-17"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live March 2026 and December 2026 SEC EDGAR private-equity NAV credit agreements"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-04-06"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2026 NAV facility Lender-Valuation override and Subsequent-NAV disregard clauses as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR contract discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active 2026 market baseline in private-equity evergreen and secondaries NAV facilities"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-31"
+          },
+          "description": "VistaOne DE SPV, L.P. ($1.46B Eligible NAV) entered into its NAV Credit Agreement with Goldman Sachs Bank USA containing the clause (c) Lender Valuation override and 10-Business-Day election to disregard curing Subsequent NAV Reports.",
+          "source_refs": [
+            "vistaone-gs-nav-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-06"
+          },
+          "description": "VistaOne, L.P. publicly filed the Goldman Sachs NAV Credit Agreement as Exhibit 10.1 to Form 8-K.",
+          "source_refs": [
+            "vistaone-gs-nav-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-17"
+          },
+          "description": "G-Private Equity LP executed its up to $100M Senior NAV Credit Agreement with Sumitomo Mitsui Banking Corporation (filed Dec. 23, 2026), pairing the 25.0% Cash Sweep LTV (+50 bps rate step-up) with § 8.15(a)-(b) lower-of write-down ratchets and Calculation Agent valuation overrides.",
+          "source_refs": [
+            "gpe-smbc-nav-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Evergreen private-equity funds, secondaries funds, and LPs relying on quarterly redemptions and portfolio exit distributions",
+      "moving_party": "NAV-Facility Administrative and Calculation Agents (Goldman Sachs Bank USA, Sumitomo Mitsui Banking Corporation)",
+      "protection_summary": "Non-recourse portfolio-level leverage sized off the Fund's ASC 820 Valuation Policy NAV with 0% routine cash sweep and ordinary-course LP distributions/redemptions.",
+      "protection_basis": "NAV Credit Agreement § 1.01 ('Net Asset Value' cl. (b) Fund NAV baseline & 0.00% base 'Cash Sweep Percentage') and § 7.05 permitted Distributions.",
+      "holder_exposure": "During a public-comp multiple dip, Calculation Agent commissions a conservative Lender Valuation pushing LTV past Target/Cash-Sweep LTV, freezing 100% of LP distributions and evergreen tender redemptions, sweeping 100% of portfolio exit proceeds, and then unilaterally 'disregarding' the Fund's next curing Subsequent NAV Report to keep the sweep and Controlled Asset Sale Process running.",
+      "mover_optionality": "NAV lender overrides GP Level 3 marks on the downside to capture 100% of portfolio exit cash flows while vetoing upside GP re-marks until debt is paid down in hard cash.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Administrative/Calculation Agent triggers Lender Valuations and elects within 10 Business Days in its discretion to disregard curing Subsequent NAV Reports.",
+        "source_refs": [
+          "vistaone-gs-nav-2026",
+          "gpe-smbc-nav-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered when Calculation Agent deems GP NAV inaccurate/unreliable (or conducts a § 10.01(a) Lender Valuation) and resulting LTV reaches Target / Cash Sweep / Threshold LTV.",
+        "source_refs": [
+          "vistaone-gs-nav-2026",
+          "gpe-smbc-nav-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express 'Net Asset Value' cl. (c) proviso ('Administrative Agent may elect... to disregard the results of such Subsequent NAV Report') paired with 100% Cash Sweep Percentage and § 7.05 Distribution ban.",
+        "source_refs": [
+          "vistaone-gs-nav-2026",
+          "gpe-smbc-nav-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Agent notifies Borrower within 10 Business Days of receiving a Subsequent NAV Report that it elects to disregard the curing report.",
+        "source_refs": [
+          "vistaone-gs-nav-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once Agent disregards the Subsequent NAV Report, the Fund cannot exit the 100% cash sweep, LP redemption freeze, or Controlled Asset Sale Process via valuation recovery alone and must pay down principal in cash.",
+        "source_refs": [
+          "vistaone-gs-nav-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Freezes LP distributions and evergreen share redemptions (§ 7.05), diverts 100% of realizations to Lenders, and locks in Controlled Asset Sale Processes (§ 10.03).",
+        "source_refs": [
+          "vistaone-gs-nav-2026",
+          "gpe-smbc-nav-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Even after a private-equity fund's next quarterly NAV report rebounds enough to cure a Lender-Valuation LTV breach, VistaOne's March 2026 NAV facility lets Goldman Sachs simply 'elect to disregard the results of such Subsequent NAV Report' within 10 Business Days, keeping 100% cash sweeps, LP redemption freezes, and forced asset-sale processes locked on."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "vistaone-gs-nav-2026",
+      "locator": "VistaOne / Goldman Sachs NAV Credit Agreement (EX-10.1), § 1.01 ('Net Asset Value' cl. (c))",
+      "text": "(c) with respect to any Private Asset and notwithstanding anything in clause (b) above, to the extent a Lender Valuation has been conducted pursuant to Section 10.01(a) in connection with a Relevant NAV Report or an Updated Valuation has been provided pursuant to Section 6.01(f) , the “Net Asset Value” of such Private Asset shall be equal to the valuation in the Lender Valuation or Updated Valuation until delivery of the Subsequent NAV Report; provided that , if (x) an ongoing Controlled Asset Sale Process pursuant to Section 10.03 or any cash sweep event (including any increased Cash Sweep Percentage or any Liquidity Trigger Period) (each, a “ Valuation Event ”) is in place as a result of a Lender Valuation and (y) such Valuation Event would be cured as a result of a Subsequent NAV Report, the Administrative Agent may elect (within 10 Business Days of receipt of such Subsequent NAV Report ) to disregard the results of such Subsequent NAV Report",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the “Net Asset Value” of such Private Asset shall be equal to the valuation in the Lender Valuation",
+        "if (x) an ongoing Controlled Asset Sale Process pursuant to Section 10.03 or any cash sweep event",
+        "would be cured as a result of a Subsequent NAV Report, the Administrative Agent may elect (within 10 Business Days of receipt of such Subsequent NAV Report ) to disregard the results of such Subsequent NAV Report"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "March 2026 NAV Credit Agreement empowering Goldman Sachs to disregard a curing Subsequent NAV Report and keep 100% cash sweeps and Controlled Asset Sale Processes locked on."
+    },
+    {
+      "source_ref": "vistaone-gs-nav-2026",
+      "locator": "VistaOne / Goldman Sachs NAV Credit Agreement (EX-10.1), § 7.05 ('Distributions')",
+      "text": "Section 7.05 Distributions. No Borrower shall make, pay or declare any dividend, distribution or payment (whether or not in cash), direct or indirect, on account of any partnership interest or other Equity Interest in such Borrower, including as a dividend or other distribution and on account of the purchase, redemption, retirement, sinking fund or similar payment, purchase or other acquisition for value of any such partnership interest or other equity interest (any such dividend, distribution, payment, purchase, redemption, retirement, sinking fund, purchase or other acquisition, a “ Distribution ”); provided that the Borrowers may (i) make Distributions permitted under their respective Constituent Documents if at such time (x) prior to and immediately after giving effect to such Distribution, no Collateral Shortfall Event or Liquidity Trigger Period is in effect",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "No Borrower shall make, pay or declare any dividend, distribution or payment (whether or not in cash)",
+        "no Collateral Shortfall Event or Liquidity Trigger Period is in effect"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 7.05 cutting off all upstream distributions and share-redemption funding throughout any Lender-Valuation-induced Liquidity Trigger Period."
+    }
+  ],
+  "interpretation": {
+    "position": "Allowing a NAV lender both to trigger a 100% cash sweep and LP distribution/redemption freeze via a Lender Valuation AND to unilaterally 'disregard' the Fund's next curing Subsequent NAV Report turns a temporary valuation disagreement into an irreversible forced-deleveraging and Controlled Asset Sale regime.",
+    "strongest_counterargument": "Without a Subsequent-NAV veto, a GP whose aggressive Private-Asset mark was just written down by an independent Lender Valuation could simply re-assert its own inflated Level 3 mark 90 days later in the next quarterly report to turn off the cash sweep and resume LP redemptions.",
+    "response": "Preventing unverified GP self-cures justifies requiring any curing Subsequent NAV Report on a previously challenged asset to be corroborated by an independent Big-Four auditor or mutually pre-approved third-party valuation firm (as L1 requires), rather than giving the Administrative Agent a unilateral option to ignore genuine fundamental EBITDA/valuation recovery.",
+    "outcome": "untested",
+    "source_refs": [
+      "vistaone-gs-nav-2026",
+      "gpe-smbc-nav-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York private-equity fund-level NAV Credit Agreements filed on SEC EDGAR (March and December 2026).",
+    "reviewed_sources": [
+      {
+        "id": "vistaone-gs-nav-2026",
+        "kind": "agreement",
+        "title": "VistaOne, L.P. Form 8-K Exhibit 10.1 (Credit Agreement among VistaOne DE SPV, L.P., Goldman Sachs Bank USA, and The Bank of New York Mellon)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002044820, Acc. No. 0002044820-26-000015, EX-10.1",
+        "pin_cite": "§ 1.01 ('Aggregate Eligible NAV Value', 'Cash Sweep Percentage' 100% Sweep, 'Concentration Limits', 'Liquidity Trigger Period', 'Mandatory Prepayment Event', 'Net Asset Value' cls. (a)-(c) Subsequent-NAV Disregard Proviso), § 7.05 (Distributions Ban) & § 7.07 (Dispositions)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2044820/000204482026000015/ck0002044820-ex10_1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Mar. 31, 2026; filed Apr. 6, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "gpe-smbc-nav-2026",
+        "kind": "agreement",
+        "title": "G-Private Equity LP Form 8-K Exhibit 10.1 (Up to $100,000,000 Senior Credit Agreement with Sumitomo Mitsui Banking Corporation)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002060316, Acc. No. 0001193125-26-507894, EX-10.1",
+        "pin_cite": "§ 1.1 ('Cash Sweep Event', 'Cash Sweep LTV' 25.0%, +0.50% Rate Step-Up) & § 8.15(a)-(b) (3-Business-Day Lower-Of Write-Down Ratchet & Calculation Agent Valuation Override)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2060316/000119312526507894/d197647dex101.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Dec. 17, 2026; filed Dec. 23, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates private-equity and evergreen semi-liquid funds holding Level 3 Private Assets pledged via an aggregator/SPV borrower beneath a fund-level NAV credit facility."
+    ],
+    "documents_not_reviewed": [
+      "Redacted Target LTV / Threshold LTV numeric schedules in VistaOne and Section 10.01(a) valuation-cost allocation mechanics."
+    ],
+    "non_claims": [
+      "Under VistaOne § 7.07, arm's-length third-party asset dispositions remain permitted on 5 Business Days' prior notice (with proceeds subject to the active 100% Cash Sweep Percentage), whereas Affiliate dispositions require affirmative or deemed 3-Business-Day Agent price approval."
+    ]
+  },
+  "detection_prompt": "In every fund-level NAV Credit Agreement, read 'Net Asset Value,' 'Lender Valuation / Independent Valuation,' 'Cash Sweep Event / Liquidity Trigger Period,' and 'Restricted Payments / Distributions': (1) check whether Calculation Agent can unilaterally override GP ASC 820 marks mid-quarter; (2) check whether a curing 'Subsequent NAV Report' can be disregarded at the Administrative Agent's election during an active Cash Sweep or Controlled Asset Sale Process; and (3) check whether evergreen LP quarterly redemptions and tax distributions are blocked during a Liquidity Trigger Period.",
+  "related_advisories": [
+    "LVE-2026-0149",
+    "LVE-2026-0154",
+    "LVE-2027-0020"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

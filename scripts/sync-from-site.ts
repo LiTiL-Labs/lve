@@ -164,6 +164,19 @@ function buildReadme(): string {
     })
     .join("\n");
 
+  const countsByYear = new Map<string, number>();
+  for (const adv of regIndex.advisories) {
+    const yr = adv.id.split("-")[1] ?? "2026";
+    countsByYear.set(yr, (countsByYear.get(yr) ?? 0) + 1);
+  }
+  const yearDirLines = [...countsByYear.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(
+      ([yr, count]) =>
+        `- [\`advisories/${yr}/\`](advisories/${yr}): ${count} ${yr}-cohort case, filing, and statutory loophole briefs in Markdown (\`.md\`, each with an embedded Mermaid mechanical diagram) and structured JSON (\`.json\`).`,
+    )
+    .join("\n");
+
   return `# LVE™: Legal Vulnerabilities & Exploits™
 
 **Legal Vulnerabilities & Exploits (LVE)** is a public registry of how parties exploit contracts, corporate charters, and statutes. Each record documents the operative text, the outcome in court or the market, and whether precedent, legislation, or tighter clauses closed the opening.
@@ -184,7 +197,7 @@ In bilateral contracts and charters, one side's vulnerability is often the other
 
 ## Repository layout
 
-- [\`advisories/2026/\`](advisories/2026): ${regIndex.advisories.length} individual case and statutory loophole briefs in Markdown (\`.md\`, each with an embedded Mermaid mechanical diagram) and structured JSON (\`.json\`).
+${yearDirLines}
 - [\`classes/\`](classes): ${regIndex.classes.length} recurring loophole categories (\`LVC\`) with cumulative \`L1\`, \`L2\`, and \`L3\` mitigation criteria in Markdown and JSON.
 - [\`catalog.json\`](catalog.json): Complete machine-readable catalog export.
 - [\`schema/v1.1/catalog.schema.json\`](schema/v1.1/catalog.schema.json): JSON Schema Draft 2020-12 specification.
@@ -571,21 +584,32 @@ function validateNode(value, nodeSchema, loc) {
 
 validateNode(catalog, schema, "catalog");
 
-// Validate individual advisory & class files
-const advDir = path.join(ROOT, "advisories/2026");
+// Validate individual advisory & class files across all year cohorts (advisories/YYYY/)
+const advRootDir = path.join(ROOT, "advisories");
 const clsDir = path.join(ROOT, "classes");
-const advJsonFiles = fs.readdirSync(advDir).filter((f) => f.endsWith(".json"));
+const advYearDirs = fs
+  .readdirSync(advRootDir, { withFileTypes: true })
+  .filter((d) => d.isDirectory() && /^\\d{4}$/.test(d.name))
+  .map((d) => d.name)
+  .sort();
+const advJsonEntries = advYearDirs.flatMap((yr) =>
+  fs
+    .readdirSync(path.join(advRootDir, yr))
+    .filter((f) => f.endsWith(".json"))
+    .map((file) => ({ yr, file, dir: path.join(advRootDir, yr) })),
+);
 const clsJsonFiles = fs.readdirSync(clsDir).filter((f) => f.endsWith(".json"));
 
-assert.equal(advJsonFiles.length, ${ACTIVE_LVE_ADVISORIES.length}, "Expected ${ACTIVE_LVE_ADVISORIES.length} active advisory JSON files");
+assert.equal(advJsonEntries.length, ${ACTIVE_LVE_ADVISORIES.length}, "Expected ${ACTIVE_LVE_ADVISORIES.length} active advisory JSON files");
 assert.equal(clsJsonFiles.length, ${LVC_CLASSES.length}, "Expected ${LVC_CLASSES.length} class JSON files");
 
-for (const file of advJsonFiles) {
-  const rec = JSON.parse(fs.readFileSync(path.join(advDir, file), "utf-8"));
+for (const { yr, file, dir } of advJsonEntries) {
+  const rec = JSON.parse(fs.readFileSync(path.join(dir, file), "utf-8"));
   assert.ok(schema.$defs.LveRecord, "Missing schema.$defs.LveRecord");
-  validateNode(rec, schema.$defs.LveRecord, \`advisories/2026/\${file}\`);
+  validateNode(rec, schema.$defs.LveRecord, \`advisories/\${yr}/\${file}\`);
+  assert.equal(rec.id.split("-")[1], yr, \`Advisory \${rec.id} placed in wrong year folder \${yr}\`);
   const mdFile = file.replace(/\\.json$/, ".md");
-  const mdPath = path.join(advDir, mdFile);
+  const mdPath = path.join(dir, mdFile);
   assert.ok(fs.existsSync(mdPath), \`Missing Markdown file \${mdFile}\`);
   const mdRaw = fs.readFileSync(mdPath, "utf-8");
   assert.ok(mdRaw.includes("\`\`\`mermaid\\nflowchart LR"), \`Missing Mermaid PoC diagram in \${mdFile}\`);
@@ -600,10 +624,16 @@ for (const file of clsJsonFiles) {
 }
 
 // Validate Markdown links, zero LVX prose leaks, and zero em-dashes in top docs
+const advMdFiles = advYearDirs.flatMap((yr) =>
+  fs
+    .readdirSync(path.join(advRootDir, yr))
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => path.join(advRootDir, yr, f)),
+);
 const mdFiles = [
   path.join(ROOT, "README.md"),
   path.join(ROOT, "CONTRIBUTING.md"),
-  ...fs.readdirSync(advDir).filter((f) => f.endsWith(".md")).map((f) => path.join(advDir, f)),
+  ...advMdFiles,
   ...fs.readdirSync(clsDir).filter((f) => f.endsWith(".md")).map((f) => path.join(clsDir, f)),
 ];
 
@@ -626,7 +656,7 @@ for (const mdPath of mdFiles) {
 }
 
 console.log(
-  \`LVE catalog validation passed: \${advJsonFiles.length} advisories (${ACTIVE_LVE_ADVISORIES.length}/${ACTIVE_LVE_ADVISORIES.length} with Mermaid visual PoCs), \${clsJsonFiles.length} classes, \${mdFiles.length} Markdown documents.\`,
+  \`LVE catalog validation passed: \${advJsonEntries.length} advisories (${ACTIVE_LVE_ADVISORIES.length}/${ACTIVE_LVE_ADVISORIES.length} with Mermaid visual PoCs across [\${advYearDirs.join(", ")}]), \${clsJsonFiles.length} classes, \${mdFiles.length} Markdown documents.\`,
 );
 `,
   );

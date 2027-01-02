@@ -1,0 +1,347 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0009",
+  "revision": 1,
+  "pin": "LVE-2027-0009@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0009",
+  "json_url": "https://lve.litil.ai/LVE-2027-0009.json",
+  "legacy_aliases": [],
+  "title": "The FirstEnergy Solutions Chapter 11 Section 365(a) Wholesale PPA Rejection Bypassing FERC Mobile-Sierra Filed-Rate Lock-In",
+  "historical_tag": "(In re FirstEnergy Solutions Corp., 945 F.3d 431, 6th Cir. 2019)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1061@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Public Law & Preemption",
+    "Credit & Indentures"
+  ],
+  "governing_law": "11 U.S.C. § 365(a) & § 105(a) vs. Federal Power Act §§ 205-206 (16 U.S.C. §§ 824d-824e)",
+  "affected_instrument": "FirstEnergy Solutions Corp. Eight Long-Term Wind/Solar Wholesale Power Purchase Agreements (938 MW Total Capacity; ~$765M / $475M NPV Remaining Above-Market Obligation) and Multi-Utility OVEC Inter-Company Power Agreement (~$268M Remaining Loss Through 2040), adjudicated in Federal Energy Regulatory Commission v. FirstEnergy Solutions Corp. (In re FirstEnergy Solutions Corp.), 945 F.3d 431 (6th Cir. Dec. 12, 2019)",
+  "proposition": "Project-finance lenders funding renewable, nuclear, and baseload generation treat FERC-jurisdictional wholesale Power Purchase Agreements incorporating Mobile-Sierra clauses as ironclad federal filed-rate obligations that neither the off-taker nor FERC can abrogate merely because market power prices fall; yet in In re FirstEnergy Solutions Corp. (945 F.3d 431), the Sixth Circuit held that a Chapter 11 off-taker can reject $1 billion+ of out-of-the-money FERC-filed wholesale PPAs as ordinary executory contracts under Bankruptcy Code Section 365(a) without FERC's consent and can enjoin FERC under Section 105(a) from compelling continued performance at the filed rate, requiring only that the bankruptcy judge weigh public-interest impacts alongside reorganization equities (with FERC reduced to an invited non-veto commenter) and converting multi-decade fixed-price PPA revenues into pennies-on-the-dollar general unsecured rejection claims.",
+  "mechanics": [
+    "Between 2003 and 2011, FirstEnergy Solutions Corp. ('FES') entered into eight 20-to-30-year wholesale wind and solar Power Purchase Agreements (totaling 938 MW, representing ~$765 million nominal / $475 million NPV above fallen PJM spot electricity and REC prices) plus a multi-utility coal/baseload Inter-Company Power Agreement with Ohio Valley Electric Corp. ('OVEC', ~$268 million projected loss through 2040). Outside bankruptcy, the Federal Power Act's filed-rate and Mobile-Sierra doctrines barred FES from escaping those unprofitable contracts absent proof of severe harm to the public interest before FERC.",
+    "On March 31, 2018, FES filed Chapter 11 in the Northern District of Ohio (leaving solvent investment-grade parent FirstEnergy Corp. outside bankruptcy) and immediately moved under 11 U.S.C. § 365(a) to reject all nine wholesale power contracts and under § 105(a) to enjoin FERC from ordering continued performance. FERC and the PPA generators argued that once filed under FPA § 205, wholesale PPAs become de jure federal regulations equivalent to statutes over which FERC holds exclusive modification/abrogation veto power.",
+    "On December 12, 2019 (945 F.3d 431, 445-455), the Sixth Circuit rejected FERC's de jure regulation and veto-power theories: holding that 'bankruptcy reasonably serves as an \"overriding necessity\" to permit such contracts to be treated as ordinary contracts,' the court ruled that a bankruptcy court holds primary jurisdiction to authorize Section 365(a) rejection of FERC-filed PPAs and may enjoin FERC under Section 105(a) from 'negating [a debtor's] rejection [of a filed contract] by requiring continued performance at the pre-rejection filed rate' (scaling back only the bankruptcy court's total ban on FERC holding advisory hearings and remanding for the bankruptcy judge (rather than FERC) to apply a Mirant-style heightened standard considering public-interest impacts alongside reorganization equities)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "firstenergy-ch11-365-wholesale-ppa-rejection",
+        "mode": "contract",
+        "class_pin": "LVC-1061@1",
+        "scenario_title": "Merchant off-taker subsidiary files Chapter 11 to reject $743M+ of FERC-filed Mobile-Sierra PPAs and enjoins FERC rate enforcement",
+        "premise": "Project-financed wind, solar, and baseload generators sell 938+ MW under 20-to-30-year FERC-filed wholesale PPAs to a utility's competitive supply subsidiary; wholesale PJM spot and REC prices drop sharply, leaving the PPAs $743M+ out-of-the-money.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "firstenergy-6thcir-2019",
+          "uscode-11-365",
+          "uscode-16-824d"
+        ],
+        "record_outcome": "Sixth Circuit held in 945 F.3d 431 (Dec. 12, 2019) that bankruptcy court has jurisdiction to authorize § 365(a) rejection without a FERC veto and to enjoin FERC from compelling continued performance at the filed rate.",
+        "steps": [
+          {
+            "id": "merchant-subsidiary-ch11-and-365-motion",
+            "actor": "Debtor Off-Taker (FirstEnergy Solutions)",
+            "clause_gate": "11 U.S.C. §§ 365(a) & 105(a)",
+            "move": "Files Chapter 11 (while regulated parent stays out of bankruptcy) and moves on Day 2 to reject eight long-term renewable PPAs and the OVEC ICPA and to enjoin FERC from enforcing the filed rates.",
+            "effect": "Places 20+ years of fixed-price project-finance power revenues on the chopping block despite Mobile-Sierra bars against unilateral FPA rate changes.",
+            "source_refs": [
+              "firstenergy-6thcir-2019",
+              "uscode-11-365"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses CMBS appraisal reductions, CRE rent lockboxes, and mezzanine cure caps, offering zero protection against Chapter 11 rejection of wholesale PPAs.",
+                "L2": "L2 secures ground-lease New Lease waivers and UCC Article 9 equity-auction procedures without collateralizing wholesale PPA termination exposure."
+              },
+              "how_stopped": "L3 backs Off-Taker's mark-to-market Replacement Energy termination exposure with an irrevocable non-debtor bank letter of credit (independent of the debtor's Chapter 11 estate) drawable immediately upon any Section 365(a) rejection filing."
+            }
+          },
+          {
+            "id": "sixth-circuit-no-ferc-veto-ruling",
+            "actor": "U.S. Court of Appeals for the Sixth Circuit",
+            "clause_gate": "945 F.3d at 445-454 (Ordinary-Contract Rule & Narrowed § 105(a) Injunction)",
+            "move": "Holds FERC-filed PPAs are not de jure regulations immune from § 365(a), denies FERC any concurrent veto power, and authorizes enjoining FERC from ordering continued performance at the pre-rejection filed rate (subject to bankruptcy-court public-interest balancing).",
+            "effect": "Eliminates Mobile-Sierra specific-performance protection inside Chapter 11.",
+            "source_refs": [
+              "firstenergy-6thcir-2019",
+              "uscode-16-824d"
+            ]
+          },
+          {
+            "id": "unsecured-rejection-claim-conversion",
+            "actor": "Debtor Estate",
+            "clause_gate": "11 U.S.C. § 365(g) & § 502(g)",
+            "move": "Converts rejected multi-decade PPA cash-flow shortfalls into prepetition general unsecured breach claims.",
+            "effect": "Generators re-sell power into depressed spot markets and recover only fractional unsecured bankruptcy distributions.",
+            "source_refs": [
+              "firstenergy-6thcir-2019",
+              "uscode-11-365"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Generator recovery on $743M+ above-market FERC-filed wholesale PPA obligations",
+          "before_label": "Solvent FPA Mobile-Sierra Enforcement",
+          "after_label": "Under FirstEnergy 945 F.3d 431 Rejection",
+          "closed_label": "Under L3 Non-Debtor LC Collateral Rider",
+          "rows": [
+            {
+              "label": "Contracted fixed-price PPA revenue & termination recovery",
+              "before_text": "100% enforceable under Mobile-Sierra filed rate",
+              "after_text": "Rejected via § 365(a); reduced to unsecured § 365(g) claim",
+              "closed_text": "Mark-to-market termination drawn directly on non-debtor LC",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 85
+            },
+            {
+              "label": "Off-taker power to shed unprofitable Mobile-Sierra PPAs",
+              "before_text": "Barred absent severe public-interest harm at FERC",
+              "after_text": "Permitted in Ch. 11 without FERC veto; FERC enjoined",
+              "closed_text": "Neutralized by estate-independent letter-of-credit draw",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 90,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "In re FirstEnergy Solutions Corp., 945 F.3d 431 (6th Cir. 2019); 11 U.S.C. § 365(a), (g); 16 U.S.C. § 824d.",
+          "source_refs": [
+            "firstenergy-6thcir-2019",
+            "uscode-11-365",
+            "uscode-16-824d"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2003-01-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2018-03-31"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2018-04-01"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-03-31"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2018-04-01"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2019-12-12"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Concurrent-jurisdiction / no-FERC-veto § 365(a) PPA rejection rule governs in Fifth and Sixth Circuits (with Ninth Circuit / PG&E tension unresolved by U.S. Supreme Court)"
+      },
+      "history": [
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-04-01"
+          },
+          "description": "One day after filing Chapter 11 on March 31, 2018, FirstEnergy Solutions moved to reject its 938 MW of wholesale renewable PPAs and the OVEC ICPA under 11 U.S.C. § 365(a) and to enjoin FERC interference.",
+          "source_refs": [
+            "firstenergy-6thcir-2019"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-12-12"
+          },
+          "description": "Sixth Circuit issued 945 F.3d 431 affirming bankruptcy-court jurisdiction to reject FERC-filed wholesale PPAs under § 365(a) without a FERC veto and upholding § 105(a) authority to bar FERC from compelling performance at the filed rate (remanding solely for narrowed injunction wording and bankruptcy-court public-interest balancing).",
+          "source_refs": [
+            "firstenergy-6thcir-2019",
+            "uscode-11-365",
+            "uscode-16-824d"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Renewable, nuclear, and baseload generation SPVs and project-finance lenders underwriting multi-decade debt against fixed-price FERC-jurisdictional wholesale PPAs",
+      "moving_party": "Merchant generation/retail subsidiary Chapter 11 Debtor Off-Taker (FirstEnergy Solutions) using 11 U.S.C. §§ 365(a) & 105(a) to shed out-of-market wholesale PPAs",
+      "protection_summary": "Multi-decade fixed-price PPA revenue lock-in fortified by the Federal Power Act filed-rate doctrine and Mobile-Sierra public-interest presumption.",
+      "protection_basis": "Federal Power Act §§ 205-206 (16 U.S.C. §§ 824d-824e) and PPA Mobile-Sierra Rate-Stability Clauses.",
+      "holder_exposure": "Whenever an off-taker is an unguaranteed merchant or competitive-supply subsidiary rather than a regulated parent utility (or collateralizes only 1-2 months of invoices), a Chapter 11 filing strips Mobile-Sierra rate protection overnight, converting 15 to 25 years of project-financed fixed PPA cash flows into an unsecured prepetition breach claim under 11 U.S.C. § 365(g) paying cents on the dollar.",
+      "mover_optionality": "Off-taker silo sheds $740M+ NPV of above-market long-term power commitments in Chapter 11 without satisfying FERC's Mobile-Sierra public-interest standard and emerges debt-free (as Energy Harbor) while enjoining FERC from ordering specific performance.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Chapter 11 debtor moves under 11 U.S.C. § 365(a) to reject out-of-the-money wholesale PPAs subject to bankruptcy-court approval without any FERC veto.",
+        "source_refs": [
+          "firstenergy-6thcir-2019",
+          "uscode-11-365"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Requires a Chapter 11 filing and a showing before the bankruptcy judge that reorganization equities outweigh public-interest harm to power supply or consumers.",
+        "source_refs": [
+          "firstenergy-6thcir-2019"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Direct statutory collision between 11 U.S.C. § 365(a)'s broad executory-contract rejection power (which contains no FPA carve-out) and FPA §§ 205-206 filed-rate / Mobile-Sierra exclusivity.",
+        "source_refs": [
+          "firstenergy-6thcir-2019",
+          "uscode-11-365",
+          "uscode-16-824d"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Approved by bankruptcy motion on notice to counterparties and FERC (which receives an opportunity to comment on public interest but zero veto power).",
+        "source_refs": [
+          "firstenergy-6thcir-2019"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Section 105(a) bars FERC from compelling post-rejection performance at the filed rate; generator is relegated strictly to a prepetition unsecured rejection-damages claim under 11 U.S.C. § 365(g).",
+        "source_refs": [
+          "firstenergy-6thcir-2019",
+          "uscode-11-365"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Destroys multi-decade contracted project-finance cash flows (~$743M+ combined NPV/nominal losses across FES's renewable PPAs and OVEC ICPA).",
+        "source_refs": [
+          "firstenergy-6thcir-2019"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "A Mobile-Sierra clause in a FERC-filed wholesale PPA stops FERC from cutting your contract price while the buyer is solvent, yet under FirstEnergy Solutions the buyer's merchant subsidiary can file Chapter 11, reject the PPA as an ordinary executory contract under Section 365(a) without FERC's permission, enjoin FERC from ordering continued performance, and turn 20 years of project-financed power revenues into an unsecured bankruptcy claim."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "firstenergy-6thcir-2019",
+      "locator": "In re FirstEnergy Solutions Corp., 945 F.3d 431, 450-451 (6th Cir. 2019) (slip op. at 23-24)",
+      "text": "On appeal, FERC argues that, when the parties file a contract, they transform it into a \"filed-rate contract,\" which is actually a regulation over which FERC has exclusive jurisdiction, so the bankruptcy court has no jurisdiction to either reject it or enjoin FERC from compelling performance of that \"regulation,\" regardless of bankruptcy. But as we already decided in the prior section, bankruptcy reasonably serves as an \"overriding necessity\" to permit such contracts to be treated as ordinary contracts. ... Moreover, Mirant, 378 F.3d at 523, while otherwise limited, clearly permits a bankruptcy court to use § 105(a) to \"grant injunctive relief to prohibit FERC from negating [a debtor's] rejection [of a filed contract] by requiring continued performance at the pre-rejection filed rate.\"",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "bankruptcy reasonably serves as an \"overriding necessity\" to permit such contracts to be treated as ordinary contracts.",
+        "grant injunctive relief to prohibit FERC from negating [a debtor's] rejection [of a filed contract] by requiring continued performance at the pre-rejection filed rate."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Sixth Circuit stripping FERC-filed wholesale PPAs of statutory immunity against Chapter 11 § 365(a) rejection and authorizing § 105(a) injunctions barring FERC enforcement of the filed rate."
+    },
+    {
+      "source_ref": "firstenergy-6thcir-2019",
+      "locator": "In re FirstEnergy Solutions Corp., 945 F.3d 431, 451 (6th Cir. 2019) (slip op. at 24)",
+      "text": "Under the FPA, Congress sought to protect energy markets and consumers (principally from monopolistic public utilities) by putting them under the governance of a commission of experts. But, in the Code, Congress sought to protect debtors by permitting liberal restructuring in bankruptcy. As a practical matter, to be effective, restructuring must also be expeditious and possibly unfair or harmful to other concerned parties, even including the general public. It would not be reasonable in all cases to permit public-interest concerns to overrule a restructuring decision, or even to wait for FERC to conduct a full hearing to identify, assess, and opine on those concerns.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "restructuring must also be expeditious and possibly unfair or harmful to other concerned parties, even including the general public.",
+        "It would not be reasonable in all cases to permit public-interest concerns to overrule a restructuring decision"
+      ],
+      "highlight_role": "documentary",
+      "caption": "Sixth Circuit rejecting dual bankruptcy-and-FERC veto power even where PPA rejection harms counterparties and public-interest considerations."
+    }
+  ],
+  "interpretation": {
+    "position": "Because Section 365(a) treats rejection as a prepetition contract breach rather than a formal tariff rate modification, relying on Mobile-Sierra boilerplate (such as Point Beach § 20.2) gives project-finance lenders zero bankruptcy protection when an AI neocloud SPV or merchant utility off-taker files Chapter 11 without non-debtor credit support.",
+    "strongest_counterargument": "Granting FERC an absolute Mobile-Sierra veto over every wholesale power contract would paralyze Chapter 11 reorganizations of distressed power marketers and force liquidations by elevating power generators into de facto super-priority administrative creditors.",
+    "response": "Precisely because bankruptcy policy subordinates Mobile-Sierra rate stability to debtor restructuring under Mirant and FirstEnergy Solutions, project lenders financing long-term nuclear or renewable PPAs with single-purpose AI or merchant off-takers must require non-debtor parent letters of credit or mark-to-market Performance Security sizing rather than trusting federal filed-rate exclusivity.",
+    "outcome": "upheld",
+    "source_refs": [
+      "firstenergy-6thcir-2019",
+      "uscode-11-365",
+      "uscode-16-824d"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Sixth Circuit federal appellate precedent harmonizing 11 U.S.C. §§ 105(a) & 365(a) with Federal Power Act §§ 205-206 (945 F.3d 431, Dec. 12, 2019).",
+    "reviewed_sources": [
+      {
+        "id": "firstenergy-6thcir-2019",
+        "kind": "opinion",
+        "title": "Federal Energy Regulatory Commission v. FirstEnergy Solutions Corp. (In re FirstEnergy Solutions Corp.), 945 F.3d 431 (6th Cir. Dec. 12, 2019)",
+        "publisher": "U.S. Court of Appeals for the Sixth Circuit",
+        "citation": "Nos. 18-3787/3788/4095/4097/4107/4110, 945 F.3d 431 (slip op. pp. 1-41)",
+        "pin_cite": "945 F.3d at 442-455 (slip op. at 14-27, Batchelder, J., Holding Filed-Rate Wholesale PPAs Rejectable Under § 365(a) Without FERC Veto & Upholding Narrowed § 105(a) Anti-Enforcement Injunction)",
+        "url": "https://www.opn.ca6.uscourts.gov/opinions.pdf/19a0294p-06.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Decided Dec. 12, 2019",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "uscode-11-365",
+        "kind": "statute",
+        "title": "11 U.S.C. § 365 (Executory Contracts and Unexpired Leases)",
+        "publisher": "Office of the Law Revision Counsel / Cornell LII",
+        "citation": "11 U.S.C. § 365(a) & (g)",
+        "pin_cite": "§ 365(a) (Trustee/DIP Power to Reject Executory Contracts) & § 365(g) (Rejection Treated as Prepetition Breach)",
+        "url": "https://www.law.cornell.edu/uscode/text/11/365",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "uscode-16-824d",
+        "kind": "statute",
+        "title": "16 U.S.C. § 824d (Federal Power Act § 205: Rates and Charges; Schedules; Suspension of New Rates)",
+        "publisher": "Office of the Law Revision Counsel / Cornell LII",
+        "citation": "16 U.S.C. § 824d",
+        "pin_cite": "FERC Exclusive Interstate Wholesale Rate Filing & Just-and-Reasonable Mandate",
+        "url": "https://www.law.cornell.edu/uscode/text/16/824d",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies to uncollateralized or under-collateralized wholesale PPAs executed with merchant, competitive-retail, or non-utility corporate off-taker SPVs rather than investment-grade regulated parent utilities posting non-debtor letters of credit."
+    ],
+    "documents_not_reviewed": [
+      "Post-remand consensual Chapter 11 settlement stipulations reached during FES's emergence as Energy Harbor Corp. in 2020."
+    ],
+    "non_claims": [
+      "The Sixth Circuit reversed the bankruptcy court's pure business-judgment standard and overbroad total injunction against FERC proceedings, requiring the bankruptcy judge to evaluate public-interest impacts and allow FERC to participate and issue non-conflicting opinions (while Judge Griffin dissented in part at slip op. pp. 34-41 arguing FERC holds exclusive Mobile-Sierra authority over filed-rate obligations)."
+    ]
+  },
+  "detection_prompt": "In every project-financed wholesale PPA, virtual PPA, or hyperscale energy-supply agreement, verify credit-support isolation against Off-Taker Chapter 11 § 365(a) rejection: flag any structure relying on a Mobile-Sierra covenant (FPA §§ 205-206) with an unrated merchant or AI-campus SPV off-taker without an irrevocable non-debtor bank letter of credit (or dynamic mark-to-market Termination Payment collateral) outside the debtor's Chapter 11 estate.",
+  "related_advisories": [
+    "LVE-2027-0006",
+    "LVE-2027-0005",
+    "LVE-2026-0217"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

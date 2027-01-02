@@ -1,0 +1,328 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0020",
+  "revision": 1,
+  "pin": "LVE-2027-0020@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0020",
+  "json_url": "https://lve.litil.ai/LVE-2027-0020.json",
+  "legacy_aliases": [],
+  "title": "The BDC Drop-Down SPV 'Material Modification' Assigned-Value Slash & 2-to-3-Day Bid-Depth Trap",
+  "historical_tag": "(Star Mountain / Webster Bank & First Eagle Private Credit / Morgan Stanley SPV LSAs, 2024 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1063@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Star Mountain Lower Middle-Market Capital Corp. / Webster Bank, N.A. Conformed Loan and Servicing Agreement § 1.01 ('Assigned Value', 'Adjusted Assigned Value', 'Assigned Value Adjustment Event', 'Material Modification') & § 2.05 (Sixth Amendment dated Aug. 13, 2026; Form 8-K EX-10.1, filed Aug. 19, 2026) paired with First Eagle Private Credit Fund SPV, LLC / Morgan Stanley Bank, N.A. Conformed Loan and Servicing Agreement § 1.01 ('Assigned Value (Private Credit)', 'Value Adjustment Event', 'Material Modification') & § 2.06 (Third Amendment dated Nov. 7, 2024; Form 8-K EX-10.1, filed Nov. 12, 2024)",
+  "proposition": "In BDC drop-down SPV asset-backed Loan and Servicing Agreements, granting a bilateral middle-market borrower even a consensual 25-basis-point cash coupon trim, a partial PIK toggle, or a short maturity or amortization extension triggers an automatic 'Material Modification' and 'Value Adjustment Event,' empowering the bank Administrative Agent to re-mark the loan's 'Assigned Value' from time to time 'in its sole and absolute discretion' and demand a three-Business-Day cash Borrowing Base Deficiency cure, while trapping valuation challenges behind either unobtainable 2-to-3-Business-Day multi-dealer executable-bid rules on illiquid private loans or a one-way cap barring any independent appraisal from ever restoring Assigned Value above the pre-event or GAAP book ceiling.",
+  "mechanics": [
+    "Under Star Mountain Lower Middle-Market Capital Corp.'s August 13, 2026 Conformed Loan and Servicing Agreement with Webster Bank, N.A. (EX-10.1, § 1.01) and First Eagle Private Credit Fund SPV, LLC's November 7, 2024 Conformed Loan and Servicing Agreement with Morgan Stanley Bank, N.A. (EX-10.1, § 1.01), any post-Cut-Off-Date amendment to an underlying middle-market credit agreement that extends a maturity or scheduled payment date, reduces cash coupon/spread by any amount, or permits any cash interest to be capitalized as PIK (where not pre-authorized at Cut-Off) constitutes a 'Material Modification' and an immediate 'Value Adjustment Event' (alongside 0.75x-to-1.00x leverage ticks or Cash Interest Coverage dipping below 1.50:1.00).",
+    "Once a Value Adjustment Event occurs, Star Mountain's definition of 'Adjusted Assigned Value' empowers Webster Bank to reset the loan's borrowing-base percentage 'from time to time in its sole and absolute discretion and set forth in a written notice thereof sent to the Borrower,' immediately shrinking 'Adjusted Borrowing Value' and triggering a Section 2.05 / Section 2.06 'Borrowing Base Deficiency' that must be cured in full within three (3) Business Days via cash paydown, asset sale, or approved loan contribution.",
+    "Borrower dispute mechanics provide asymmetric relief during private-credit stress: under First Eagle / Morgan Stanley's dispute clause ('Assigned Value (Private Credit)' cl. (iv)(1)), the SPV must either produce 'two or more actionable bids from any Approved Broker/Dealers for the full principal amount' within three (3) Business Days or 'Same Day Pricing with a minimum quote depth of three (3)' within two (2) Business Days (virtually non-existent for unrated bilateral direct-lending loans), or else wait on an Approved Valuation Firm at Borrower's sole expense while curing the 3-Business-Day cash deficiency upfront; and under Star Mountain / Webster Bank, even if an Approved Valuation Firm values the loan higher, 'in no event shall the Adjusted Assigned Value exceed the Assigned Value in effect immediately prior to the occurrence of the Assigned Value Adjustment Event or the value that is reflected... on the books and records of the Borrower' and the loan cannot even be repurchased out of the SPV without Agent's sole-discretion consent if the Value Adjustment Event remains uncured."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "bdc-spv-pik-toggle-assigned-value-slash",
+        "mode": "contract",
+        "class_pin": "LVC-1063@1",
+        "scenario_title": "Consensual 100 bps PIK toggle triggers Agent sole-discretion Assigned-Value slash and 3-day cash Borrowing Base Deficiency",
+        "premise": "Across $300M of lower-middle-market loans pledged in a BDC drop-down SPV at a 70% advance rate, the BDC consents to convert 100 bps of cash spread into PIK and extend maturity by 12 months across $80M of loans during an industry margin squeeze.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "starmtn-webster-lsa-2026",
+          "firsteagle-ms-lsa-2024"
+        ],
+        "record_outcome": "Verified across First Eagle Private Credit / Morgan Stanley EX-10.1 (Nov. 2024) and Star Mountain / Webster Bank EX-10.1 (Aug. 2026).",
+        "steps": [
+          {
+            "id": "consensual-pik-amendment-trigger",
+            "actor": "BDC Servicer / Investment Manager",
+            "clause_gate": "§ 1.01 'Material Modification' cls. (ii)-(iii) & 'Value Adjustment Event'",
+            "move": "Executes consensual amendment permitting 100 bps of cash interest to capitalize as PIK and extending stated maturity by 12 months.",
+            "effect": "Automatically triggers a Material Modification and Value Adjustment Event across all $80M of modified loans despite zero missed payments.",
+            "source_refs": [
+              "starmtn-webster-lsa-2026",
+              "firsteagle-ms-lsa-2024"
+            ]
+          },
+          {
+            "id": "agent-sole-discretion-remark",
+            "actor": "Bank Administrative Agent",
+            "clause_gate": "§ 1.01 'Adjusted Assigned Value' ('Sole and Absolute Discretion')",
+            "move": "Delivers an Assigned Value Notice slashing Assigned Value on the $80M modified loans from 100% to 55% ($25.2M Borrowing Base drop at 70% advance rate).",
+            "effect": "Creates an immediate $25.2M Borrowing Base Deficiency while 2-to-3-day broker-dealer bid prongs are unusable on unquoted bilateral loans.",
+            "source_refs": [
+              "starmtn-webster-lsa-2026",
+              "firsteagle-ms-lsa-2024"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 replaces unbound 'sole and absolute discretion' marks and 2-to-3-day dealer-bid hurdles with a 15-Business-Day independent Approved Valuation Firm appraisal floor before full cash deficiency settlement."
+            }
+          },
+          {
+            "id": "three-day-spv-cash-cure",
+            "actor": "BDC SPV Borrower & Parent BDC",
+            "clause_gate": "§ 2.05 / § 2.06 Borrowing Base Deficiency Payments",
+            "move": "Must wire $25.2M in cash or contribute unencumbered Eligible Loan Assets (subject to Agent approval) within 3 Business Days to avert an Event of Default.",
+            "effect": "Parent BDC drains parent revolver liquidity into the locked SPV while blocking parent-level repurchase absent Agent consent.",
+            "source_refs": [
+              "starmtn-webster-lsa-2026",
+              "firsteagle-ms-lsa-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "SPV Borrowing Base credit on $80M modified middle-market loans (70% advance rate)",
+          "before_label": "Pre-Amendment Cut-Off Value",
+          "after_label": "After Agent 55% Sole-Discretion Mark",
+          "closed_label": "Under L1 Independent Appraisal Floor",
+          "rows": [
+            {
+              "label": "Available SPV advance credit on $80M loan slice",
+              "before_text": "$56.0M (100% Assigned Value x 70% advance rate)",
+              "after_text": "$30.8M ($25.2M cash cure due in 3 Business Days)",
+              "closed_text": "$50.4M (90% independent Approved Valuation Firm mark)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 45,
+              "closed_weight": 90
+            },
+            {
+              "label": "Agent power to force cash paydown without third-party quote",
+              "before_text": "Locked at Cut-Off Assigned Value",
+              "after_text": "Unilateral 'sole and absolute discretion' from time to time",
+              "closed_text": "Gated by 15-Business-Day independent appraisal floor",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Modeled on Star Mountain / Webster Bank LSA §§ 1.01 & 2.05 (EX-10.1, Aug. 19, 2026) and First Eagle / Morgan Stanley LSA §§ 1.01 & 2.06 (EX-10.1, Nov. 12, 2024).",
+          "source_refs": [
+            "starmtn-webster-lsa-2026",
+            "firsteagle-ms-lsa-2024"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-11-07"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-08-13"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2024-2026 SEC EDGAR BDC asset-backed SPV Loan and Servicing Agreements"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-11-12"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated private-credit SPV Assigned-Value dispute clauses as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR contract discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Standard bank-syndicate borrowing-base architecture across BDC SPV drop-down lines"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-11-07"
+          },
+          "description": "First Eagle Private Credit Fund SPV, LLC executed its Third Amendment to Loan and Servicing Agreement with Morgan Stanley Bank, N.A. (filed Nov. 12, 2024), detailing 'Assigned Value (Private Credit)' and the 2-to-3-Business-Day dealer-bid/quote-depth challenge gate.",
+          "source_refs": [
+            "firsteagle-ms-lsa-2024"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-13"
+          },
+          "description": "Star Mountain Lower Middle-Market Capital Corp. executed its Sixth Amendment to Loan and Servicing Agreement with Webster Bank, N.A. (filed Aug. 19, 2026), vesting Agent with 'from time to time in its sole and absolute discretion' Adjusted Assigned Value re-marking upon any Material Modification.",
+          "source_refs": [
+            "starmtn-webster-lsa-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Business Development Companies (BDCs) and their bankruptcy-remote financing SPVs funding middle-market direct loans",
+      "moving_party": "Bank Administrative Agents (Webster Bank, N.A., Morgan Stanley Bank, N.A.) controlling SPV Borrowing Base valuations",
+      "protection_summary": "Committed multi-year revolving asset-backed credit facility advancing 65%-to-75% against Cut-Off-Date middle-market loan values.",
+      "protection_basis": "Loan and Servicing Agreement § 1.01 ('Assigned Value' Cut-Off-Date par/purchase-price baseline) and Revolving Period advance commitments.",
+      "holder_exposure": "When a BDC proactively grants a portfolio company a routine 50 bps PIK toggle or 6-month maturity extension to preserve enterprise value, the modification automatically triggers a Value Adjustment Event, letting the bank Agent slash Assigned Value in its sole and absolute discretion and force a 3-Business-Day cash Borrowing Base Deficiency payment while the BDC is still booking 100% par ASC 820 NAV.",
+      "mover_optionality": "Bank lender converts a non-mark-to-market private-credit warehouse into an on-demand mark-to-Agent-discretion facility the moment any underlying loan is amended or experiences a 20% interest-coverage dip, forcing rapid cash deleveraging at the parent BDC's expense.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Administrative Agent unilaterally resets Adjusted Assigned Value 'from time to time in its sole and absolute discretion' upon any Value Adjustment Event.",
+        "source_refs": [
+          "starmtn-webster-lsa-2026",
+          "firsteagle-ms-lsa-2024"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered by any 'Material Modification' (any coupon trim, unscheduled PIK toggle, or payment/maturity extension) or financial-ratio Value Adjustment Event.",
+        "source_refs": [
+          "starmtn-webster-lsa-2026",
+          "firsteagle-ms-lsa-2024"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express § 1.01 'Material Modification' and 'Adjusted Assigned Value' definitions paired with § 2.05 / § 2.06 3-Business-Day Borrowing Base Deficiency payment mandates.",
+        "source_refs": [
+          "starmtn-webster-lsa-2026",
+          "firsteagle-ms-lsa-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Agent delivers a written Assigned Value Notice triggering a 3-Business-Day cash Borrowing Base Deficiency cure clock.",
+        "source_refs": [
+          "starmtn-webster-lsa-2026",
+          "firsteagle-ms-lsa-2024"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Borrower must cure the 3-Business-Day cash deficiency first; liquid dealer bids (2 actionable full-size bids in 3 days or 3-quote depth in 2 days) rarely exist for bilateral loans, and third-party valuation recovery is capped at pre-event/book ceilings.",
+        "source_refs": [
+          "firsteagle-ms-lsa-2024",
+          "starmtn-webster-lsa-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Sudden borrowing-base compression forcing parent BDC cash infusions or distressed loan sales within 3 Business Days.",
+        "source_refs": [
+          "starmtn-webster-lsa-2026",
+          "firsteagle-ms-lsa-2024"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Granting a middle-market borrower a consensual PIK toggle or maturity extension inside a BDC drop-down SPV triggers an automatic Material Modification that lets the bank agent slash the loan's borrowing-base Assigned Value in its sole and absolute discretion on a three-Business-Day cash cure clock while offering a multi-dealer bid-dispute right that bilateral private loans can never satisfy."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "starmtn-webster-lsa-2026",
+      "locator": "Star Mountain / Webster Bank Loan and Servicing Agreement (EX-10.1), § 1.01 ('Adjusted Assigned Value' & 'Material Modification')",
+      "text": "with respect to any other Assigned Value Adjustment Event, the Adjusted Assigned Value shall initially equal the value established by the Administrative Agent from time to time in its sole and absolute discretion and set forth in a written notice thereof sent to the Borrower ... “ Material Modification ” means any amendment or waiver of, or modification or supplement to, a Loan Agreement or other Loan Document governing a Loan Asset executed or effected on or after the Cut-Off Date for such Loan Asset which: (i) reduces, forgives or delays any or all of the principal amount due under such Loan Asset; (ii) waives, delays, postpones or extends the maturity date or any other due date for any payment under such Loan Asset; (iii) waives one or more cash interest payments, permits any interest due in cash to be deferred or capitalized and added to the principal amount of such Loan Asset, or reduces the cash spread or cash coupon with respect to such Loan Asset",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the value established by the Administrative Agent from time to time in its sole and absolute discretion",
+        "waives, delays, postpones or extends the maturity date or any other due date for any payment",
+        "permits any interest due in cash to be deferred or capitalized and added to the principal amount of such Loan Asset, or reduces the cash spread or cash coupon"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "August 2026 BDC Loan and Servicing Agreement turning any maturity extension, PIK toggle, or cash-spread trim into an Agent 'sole and absolute discretion' Assigned-Value reset."
+    },
+    {
+      "source_ref": "firsteagle-ms-lsa-2024",
+      "locator": "First Eagle Private Credit / Morgan Stanley Loan and Servicing Agreement (EX-10.1), § 1.01 ('Assigned Value (Private Credit)' cl. (iv)(1))",
+      "text": "(iv) The Borrower may dispute an Assigned Value (Private Credit) amended by the Administrative Agent pursuant to clause (iii) above pursuant to the following mechanisms: (1) The Borrower may either (A) (I) no later than three (3) Business Days after the Administrative Agent amends such Assigned Value (Private Credit), obtain two or more actionable bids from any Approved Broker/Dealers for the full principal amount of the Eligible Loan Asset (each, a “ Third Party Bid ”) or (II) no later than two (2) Business Day after the Administrative Agent amends such Assigned Value (Private Credit), obtain Same Day Pricing with a minimum quote depth of three (3), in each case at its own expense or (B) obtain, at its own expense, a valuation from an Approved Valuation Firm.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "no later than three (3) Business Days after the Administrative Agent amends such Assigned Value (Private Credit), obtain two or more actionable bids from any Approved Broker/Dealers for the full principal amount",
+        "no later than two (2) Business Day after the Administrative Agent amends such Assigned Value (Private Credit), obtain Same Day Pricing with a minimum quote depth of three (3)"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Fast-track dispute prongs requiring full-size actionable broker-dealer bids in 3 Business Days or 3-dealer Same-Day Pricing in 2 Business Days on illiquid private-credit loans."
+    }
+  ],
+  "interpretation": {
+    "position": "Treating constructive workout accommodations (such as a 50 bps PIK conversion alongside a sponsor equity injection) identically to payment defaults while empowering the warehouse bank to mark Assigned Value down 'from time to time in its sole and absolute discretion' creates a severe liquidity divergence: the parent BDC continues reporting near-par Level 3 NAV to shareholders while secretly wiring emergency cash into its drop-down SPV on a 3-Business-Day deficiency clock.",
+    "strongest_counterargument": "Private-credit managers have recurring incentives to 'amend-and-pretend' via PIK toggles and maturity extensions to avoid reporting non-accruals, so warehouse lenders require immediate Assigned-Value control whenever cash-pay terms are relaxed.",
+    "response": "Protecting warehouse lenders against 'amend-and-pretend' justifies pre-agreed formulaic step-downs (e.g., 85% Assigned Value on partial-PIK amendments) and prompt independent Approved Valuation Firm review, rather than unbound 'sole and absolute discretion' marks coupled with 3-day full-size dealer-bid hurdles designed for syndicated BSLs.",
+    "outcome": "untested",
+    "source_refs": [
+      "starmtn-webster-lsa-2026",
+      "firsteagle-ms-lsa-2024"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York BDC asset-backed SPV Loan and Servicing Agreements filed on SEC EDGAR (2024-2026).",
+    "reviewed_sources": [
+      {
+        "id": "starmtn-webster-lsa-2026",
+        "kind": "agreement",
+        "title": "Star Mountain Lower Middle-Market Capital Corp. Form 8-K Exhibit 10.1 (Sixth Amendment to Conformed Loan and Servicing Agreement with Webster Bank, N.A.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001786835, Acc. No. 0001193125-26-356397, EX-10.1",
+        "pin_cite": "§ 1.01 ('Adjusted Assigned Value', 'Assigned Value', 'Assigned Value Adjustment Event', 'Material Modification') & § 2.05(a) (3-Business-Day Borrowing Base Deficiency Cure)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1786835/000119312526356397/ck0001786835-ex10_1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Aug. 13, 2026; filed Aug. 19, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "firsteagle-ms-lsa-2024",
+        "kind": "agreement",
+        "title": "First Eagle Private Credit Fund Form 8-K Exhibit 10.1 (Third Amendment to Conformed Loan and Servicing Agreement with Morgan Stanley Bank, N.A.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001890107, Acc. No. 0001193125-24-256103, EX-10.1",
+        "pin_cite": "§ 1.01 ('Assigned Value (Private Credit)' cl. (iv) Dispute Gate, 'Material Modification', 'Value Adjustment Event'), § 2.06(a) (3-Business-Day Cure) & § 2.07 (Agent Consent on Repurchase)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1890107/000119312524256103/d831929dex101.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Nov. 7, 2024; filed Nov. 12, 2024",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Analyzes bilateral lower- and core-middle-market private-credit loans lacking screen quotes on Markit/LSTA Same-Day Pricing."
+    ],
+    "documents_not_reviewed": [
+      "Individual Loan Asset Approval Notices and confidential Approved Valuation Firm engagement schedules."
+    ],
+    "non_claims": [
+      "Both agreements allow the Borrower at its own expense to retain an Approved Valuation Firm (clause (B) in First Eagle; clause (3) in Star Mountain), though the 3-Business-Day Section 2.05/2.06 Borrowing Base Deficiency cure runs immediately before an independent valuation firm can complete a private-company appraisal, and Star Mountain § 2.05 extends the cure window if a formal equity capital call is issued within 3 Business Days."
+    ]
+  },
+  "detection_prompt": "In every BDC or private-credit SPV Loan and Servicing Agreement, trace the link between 'Material Modification,' 'Value Adjustment Event,' 'Assigned Value,' and 'Borrowing Base Deficiency': (1) check whether de minimis coupon trims (<=50 bps) or sponsor-supported PIK toggles trigger a Value Adjustment Event; (2) check whether the Agent sets Adjusted Assigned Value in its 'sole and absolute discretion' without a formulaic floor; and (3) check whether the Section 2.05/2.06 3-Business-Day cash deficiency cure expires weeks before an Approved Valuation Firm dispute under clause (B) can conclude.",
+  "related_advisories": [
+    "LVE-2026-0151",
+    "LVE-2026-0153",
+    "LVE-2027-0023"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

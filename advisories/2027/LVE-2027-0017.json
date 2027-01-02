@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0017",
+  "revision": 1,
+  "pin": "LVE-2027-0017@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0017",
+  "json_url": "https://lve.litil.ai/LVE-2027-0017.json",
+  "legacy_aliases": [],
+  "title": "The LKQ Corporate RSU Vested-Stock Proceeds Clawback Forfeiture-for-Competition Enforced Free of Common-Law Reasonableness Review",
+  "historical_tag": "(LKQ Corp. v. Rutledge, 327 A.3d 437, Del. Dec. 18, 2024 & 7th Cir. Jan. 22, 2025)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1062@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "LKQ Corporation Restricted Stock Unit Agreements §§ 14 & 16(a)-(b) / 17(a)-(b) (2013-2020 grants; current template filed as FY2023 Form 10-K EX-10.7, Feb. 22, 2024), adjudicated in LKQ Corporation v. Rutledge, No. 110, 2024, 327 A.3d 437 (Del. Dec. 18, 2024) (en banc) and LKQ Corporation v. Rutledge, No. 23-2330 (7th Cir. Jan. 22, 2025) (reversing summary judgment following 96 F.4th 977)",
+  "proposition": "Even where an employer's standalone non-compete injunction agreement is struck down as an overbroad, unenforceable restraint of trade (foreclosing work across an entire industry), an identical competition condition embedded inside a Delaware-governed Restricted Stock Unit (RSU) Agreement requiring a departing employee to repay 100% of the cash proceeds realized over eight years from already-vested and already-sold stock escapes all common-law reasonableness scrutiny: answering certified questions from the Seventh Circuit in LKQ Corp. v. Rutledge, 327 A.3d 437 (Del. Dec. 18, 2024), the Delaware Supreme Court unanimously extended Cantor Fitzgerald's 'employee choice' doctrine outside DRULPA limited partnerships to corporate RSU clawback agreements against a $109,000-salary salvage plant manager, prompting the Seventh Circuit on January 22, 2025 to reverse summary judgment and reinstate LKQ's multi-hundred-thousand-dollar stock-proceeds clawback.",
+  "mechanics": [
+    "LKQ Corporation designated roughly 2% of its workforce as 'Key Persons' eligible for annual time-vested RSU grants under Delaware-governed RSU Agreements (filed on Form 10-K EX-10.7). Under Section 16(a)-(b) (numbered § 12 or § 17 across 2013-2024 vintages), 'the RSUs, the Shares underlying the RSUs, and any proceeds received by the Key Person upon the sale of Shares underlying the RSUs shall be forfeited by the Key Person to the Company without any consideration therefore' if within nine months post-departure the employee engages in 'any business which is or becomes competitive with the Company or its Subsidiaries,' adding: 'If the Shares underlying the RSUs have been sold, the Key Person shall promptly pay to the Company the amount of the proceeds from such sale.'",
+    "When Lake City, Florida plant manager Robert Rutledge ($109,000 base salary) voluntarily resigned in April 2021 after more than a decade at LKQ and joined a competitor five days later, both the Northern District of Illinois and the Seventh Circuit (96 F.4th 977, 982-83) invalidated LKQ's separate Illinois-governed Restrictive Covenant Agreement as an unreasonable, un-blue-pencilable restraint of trade that foreclosed work across an entire market segment; yet LKQ simultaneously demanded affirmative repayment of eight years (2013-2020) of vested and sold LKQ stock proceeds worth hundreds of thousands of dollars under the Delaware-governed RSU Agreements.",
+    "On December 18, 2024, Chief Justice Seitz, writing for the en banc Delaware Supreme Court (327 A.3d 437, slip op. at 12-18), held that Cantor Fitzgerald's freedom-of-contract employee-choice rule is NOT confined to DRULPA limited partnerships AND applies equally where a corporate RSU agreement claws back already-vested, already-sold stock proceeds rather than merely withholding unpaid future distributions (reserving at most a hypothetical footnote caveat for terms 'so extreme in duration and financial hardship that it precludes employee choice by an unsophisticated party'). On January 22, 2025, Judge Scudder and the Seventh Circuit held that a $109,000-salary plant manager fell squarely inside Delaware's 'broad norm' rather than any extraordinary exception and reversed summary judgment for Rutledge."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "lkq-rsu-retroactive-stock-proceeds-clawback",
+        "mode": "contract",
+        "class_pin": "LVC-1062@1",
+        "scenario_title": "Invalidated Illinois non-compete bypassed via Delaware RSU clawback of 8 years of vested & sold stock proceeds",
+        "premise": "A Florida plant manager ($109,000 salary) receives annual Delaware-governed RSU grants from 2013 through 2020 that vest over time and are sold to pay taxes and living expenses; in April 2021 he resigns and joins a local competitor within five days.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "lkq-del-2024",
+          "lkq-ca7-2025",
+          "lkq-rsu-ex107"
+        ],
+        "record_outcome": "Restrictive Covenant Agreement held unenforceable under Illinois law (96 F.4th at 981-83), while RSU proceeds clawback held enforceable without reasonableness review in 327 A.3d 437 (Del. Dec. 18, 2024) and summary judgment reversed by the Seventh Circuit (Jan. 22, 2025).",
+        "steps": [
+          {
+            "id": "standalone-noncompete-collapse",
+            "actor": "U.S. District Court & Seventh Circuit",
+            "clause_gate": "Illinois Restrictive Covenant Reasonableness Review (96 F.4th at 982)",
+            "move": "Invalidate LKQ's separate Restrictive Covenant Agreement as an overbroad, unreasonable industry-wide restraint of trade and refuse to blue-pencil it.",
+            "effect": "Rutledge cannot be enjoined from working for the competing salvage company.",
+            "source_refs": [
+              "lkq-del-2024",
+              "lkq-ca7-2025"
+            ]
+          },
+          {
+            "id": "delaware-rsu-proceeds-demand",
+            "actor": "LKQ Corporation",
+            "clause_gate": "RSU Agreements §§ 14 & 16(a)-(b) (Delaware Law + Proceeds Forfeiture)",
+            "move": "Enforces the parallel competition clause in the 2013-2020 Delaware-governed RSU Agreements, demanding cash repayment of 8 years of vested and sold LKQ stock proceeds.",
+            "effect": "Asserts a multi-hundred-thousand-dollar affirmative repayment claim despite the identical competition bar failing reasonableness scrutiny.",
+            "source_refs": [
+              "lkq-rsu-ex107",
+              "lkq-del-2024"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses Change-in-Control substitution, Good Reason, and sign-on cash bonus advances without restricting Delaware post-departure equity competition clawbacks.",
+                "L2": "L2 bounds Section 280G cutbacks, merger PSU caps, and post-departure after-acquired Cause reclassifications, but does not cap voluntary employee-choice forfeiture-for-competition clauses."
+              },
+              "how_stopped": "L3 restricts Delaware equity forfeiture-for-competition clauses solely to senior executives, caps retrospective lookback to shares vested within 12 months prior to resignation, and limits recovery to net after-tax proceeds actually retained."
+            }
+          },
+          {
+            "id": "delaware-employee-choice-enforcement",
+            "actor": "Delaware Supreme Court & Seventh Circuit",
+            "clause_gate": "Employee Choice Doctrine (327 A.3d 437; 7th Cir. Jan. 22, 2025)",
+            "move": "Hold that Cantor Fitzgerald applies broadly to corporate RSU clawbacks of already-paid stock proceeds and reverse summary judgment against LKQ.",
+            "effect": "Exposes the departing manager to full 8-year retrospective stock-proceeds clawback with zero reasonableness defense.",
+            "source_refs": [
+              "lkq-del-2024",
+              "lkq-ca7-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "8 years of cumulative vested & sold RSU stock proceeds (hundreds of thousands of dollars on $109K salary)",
+          "before_label": "After Illinois Non-Compete Invalidated",
+          "after_label": "Under LKQ v. Rutledge (327 A.3d 437)",
+          "closed_label": "Under L3 12-Month Net-Proceeds Fence",
+          "rows": [
+            {
+              "label": "Employee retention of 8 years of prior vested stock proceeds",
+              "before_text": "100% retained under N.D. Ill. restraint-of-trade ruling",
+              "after_text": "0% protected from reasonableness-free RSU clawback",
+              "closed_text": "Years 1-7 immune; senior-exec-only 12-mo net-after-tax cap",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 90
+            },
+            {
+              "label": "Employer ability to enforce overbroad competition bar via RSU debt",
+              "before_text": "Blocked when covenant fails reasonableness review",
+              "after_text": "Enforced across 8 years of gross proceeds under DE law",
+              "closed_text": "Bounded to recent 12-month net supplemental executive grants",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 95,
+              "closed_weight": 30
+            }
+          ],
+          "footnote": "LKQ Corp. v. Rutledge, 327 A.3d 437 (Del. Dec. 18, 2024); LKQ Corp. v. Rutledge, No. 23-2330 (7th Cir. Jan. 22, 2025); LKQ Form 10-K EX-10.7.",
+          "source_refs": [
+            "lkq-del-2024",
+            "lkq-ca7-2025",
+            "lkq-rsu-ex107"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2013-05-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2021-04-15"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2021-06-04"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2023-06-13"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2021-06-04"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-12-18"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Binding Delaware common law enforced by the Seventh Circuit on January 22, 2025"
+      },
+      "history": [
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-06-04"
+          },
+          "description": "LKQ sued former Florida plant manager Robert Rutledge ($109K salary) in N.D. Ill. to enjoin competition and claw back 8 years (2013-2020) of vested and sold RSU stock proceeds; N.D. Ill. invalidated both contracts on June 13, 2023.",
+          "source_refs": [
+            "lkq-del-2024",
+            "lkq-ca7-2025"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-12-18"
+          },
+          "description": "Answering the Seventh Circuit's certified questions (96 F.4th 977), the en banc Delaware Supreme Court held in 327 A.3d 437 that Cantor Fitzgerald extends to corporate RSU agreements and retrospective stock-proceeds clawbacks without reasonableness review.",
+          "source_refs": [
+            "lkq-del-2024",
+            "lkq-rsu-ex107"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-01-22"
+          },
+          "description": "Seventh Circuit applied the Delaware Supreme Court's ruling, held Rutledge did not qualify for any unsophisticated-hardship exception, and reversed summary judgment so LKQ could enforce its RSU proceeds clawback.",
+          "source_refs": [
+            "lkq-ca7-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Corporate executives and mid-level managers ('Key Persons') receiving annual time-vested RSUs and options under Delaware-governed equity agreements",
+      "moving_party": "Delaware-incorporated Employer enforcing back-reaching RSU sale-proceeds clawbacks after standalone non-competes fail reasonableness review",
+      "protection_summary": "Quiet title to years of already-vested, already-taxed, and already-sold stock compensation and protection against overbroad industry-wide non-competes.",
+      "protection_basis": "Common-law restraint-of-trade reasonableness review (which invalidated LKQ's parallel Restrictive Covenant Agreement).",
+      "holder_exposure": "Even when an employee defeats an overbroad non-compete injunction in her home state, joining a competitor within 9 to 12 months of voluntary resignation triggers an affirmative Delaware-law debt requiring her to repay every dollar of gross sale proceeds from RSUs that vested and were taxed 3 to 8 years earlier (hundreds of thousands of dollars against a $109,000 salary) with zero judicial review of geographic or industry overbreadth.",
+      "mover_optionality": "Corporations replicate unenforceable nationwide/industry-wide non-competes by embedding Delaware choice-of-law forfeiture-and-proceeds-repayment clauses inside standard annual RSU click-through grants, imposing a crushing multi-year retroactive price tag on mobility without needing to prove legitimate business interest or narrow tailoring.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Employer serves written notice of Section 16 breach, exercises payroll/PTO setoff, and sues for full gross historical stock-sale proceeds.",
+        "source_refs": [
+          "lkq-rsu-ex107",
+          "lkq-del-2024"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered under Delaware's employee-choice doctrine whenever the employee voluntarily resigns and engages in competitive business within the post-departure window (9 months in LKQ).",
+        "source_refs": [
+          "lkq-rsu-ex107",
+          "lkq-del-2024",
+          "lkq-ca7-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly covers 'the RSUs, the Shares underlying the RSUs, and any proceeds received by the Key Person upon the sale of Shares underlying the RSUs' from the Grant Date forward.",
+        "source_refs": [
+          "lkq-rsu-ex107",
+          "lkq-del-2024"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Embedded in annual electronic RSU grant agreements paired with a Delaware choice-of-law clause (§ 14).",
+        "source_refs": [
+          "lkq-rsu-ex107",
+          "lkq-del-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Immune from restraint-of-trade reasonableness review, blue-penciling refusal, and liquidated-damages penalty defenses under Delaware law.",
+        "source_refs": [
+          "lkq-del-2024",
+          "lkq-ca7-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Retroactive confiscation of up to 8+ years of cumulative gross pre-tax stock-sale proceeds long after vesting and tax remittance.",
+        "source_refs": [
+          "lkq-del-2024",
+          "lkq-ca7-2025",
+          "lkq-rsu-ex107"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "After LKQ Corp. v. Rutledge, an employer whose standalone non-compete is thrown out of court as an illegal restraint of trade can still use a Delaware-governed RSU clause to claw back eight years of already-vested, already-sold stock proceeds from a $109,000-a-year plant manager with zero reasonableness review."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "lkq-rsu-ex107",
+      "locator": "LKQ Corporation Form of Restricted Stock Unit Agreement (EX-10.7), § 16(a)-(b)",
+      "text": "16. Non-Competition and Confidentiality . (a) Notwithstanding any provision to the contrary set forth elsewhere herein, the RSUs, the Shares underlying the RSUs, and any proceeds received by the Key Person upon the sale of Shares underlying the RSUs shall be forfeited by the Key Person to the Company without any consideration therefore, if the Key Person is not in compliance, at any time during the period commencing on the Grant Date and ending nine months following the Key Person’s Separation from Service, with all applicable provisions of the Plan and with the following conditions: (i) the Key Person shall not directly or indirectly (1) be employed by, engage or have any interest in any business which is or becomes competitive with the Company or its Subsidiaries or is or becomes otherwise prejudicial to or in conflict with the interests of the Company or its Subsidiaries ... (b) The Company shall notify in writing the Key Person of any violation by the Key Person of this Section 16. The forfeiture shall be effective as of the date of the occurrence of any of the activities set forth in Section 16(a) above. If the Shares underlying the RSUs have been sold, the Key Person shall promptly pay to the Company the amount of the proceeds from such sale.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the RSUs, the Shares underlying the RSUs, and any proceeds received by the Key Person upon the sale of Shares underlying the RSUs shall be forfeited",
+        "any business which is or becomes competitive with the Company or its Subsidiaries or is or becomes otherwise prejudicial to or in conflict with the interests of the Company",
+        "If the Shares underlying the RSUs have been sold, the Key Person shall promptly pay to the Company the amount of the proceeds from such sale."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "LKQ's Delaware-governed RSU clause reaching back to every share ever vested and sold under each grant upon competing within 9 months post-departure."
+    },
+    {
+      "source_ref": "lkq-del-2024",
+      "locator": "LKQ Corp. v. Rutledge, 327 A.3d 437 (Del. Dec. 18, 2024), slip op. at 15 & 17-18",
+      "text": "The fact that the LKQ RSU Agreements require the return of benefits already received does not alter our analysis. ... We answer the first certified question as follows: Cantor Fitzgerald is not restricted to the limited partnership context. Given that Cantor Fitzgerald applies in other circumstances, including to RSU agreements, we need not address the second certified question.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "The fact that the LKQ RSU Agreements require the return of benefits already received does not alter our analysis.",
+        "Cantor Fitzgerald is not restricted to the limited partnership context.",
+        "including to RSU agreements, we need not address the second certified question."
+      ],
+      "highlight_role": "documentary",
+      "caption": "Chief Justice Seitz holding en banc that corporate RSU clawbacks of already-realized stock proceeds escape restraint-of-trade reasonableness review across the board."
+    }
+  ],
+  "interpretation": {
+    "position": "Treating an eight-year retrospective clawback of gross pre-tax stock-sale proceeds from a $109,000 plant manager as a voluntary 'condition precedent' rather than a restraint of trade or penalty turns annual RSU grants into synthetic lifetime mobility handcuffs far harsher than an ordinary 9-month non-compete, because each older grant reaches back to its own original Grant Date without any temporal lookback ceiling.",
+    "strongest_counterargument": "Unlike an injunction barring a worker from plying his trade, an RSU forfeiture clause leaves the employee legally free to work for a competitor while returning supplemental equity awards whose retention value justified the stock grant under Beard v. Elster.",
+    "response": "Returning unvested or just-vested supplemental equity aligns retention incentives, whereas clawing back gross pre-tax proceeds of stock vested and spent seven years earlier imposes heavy net-of-tax financial forfeiture unless bounded at L3 to senior officers, a 12-month post-vesting lookback, and net after-tax proceeds.",
+    "outcome": "upheld",
+    "source_refs": [
+      "lkq-del-2024",
+      "lkq-ca7-2025",
+      "lkq-rsu-ex107"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Delaware Supreme Court en banc common-law adjudication (327 A.3d 437, Dec. 18, 2024) and Seventh Circuit diversity enforcement (Jan. 22, 2025) of LKQ Corp. Delaware RSU Agreements.",
+    "reviewed_sources": [
+      {
+        "id": "lkq-del-2024",
+        "kind": "opinion",
+        "title": "LKQ Corporation v. Robert Rutledge, No. 110, 2024, 327 A.3d 437 (Del. Dec. 18, 2024) (en banc)",
+        "publisher": "Supreme Court of the State of Delaware",
+        "citation": "No. 110, 2024, 327 A.3d 437 (slip op. pp. 1-18)",
+        "pin_cite": "Slip op. at 3-6, 12-18 (Seitz, C.J., Extending Cantor Fitzgerald Employee-Choice Doctrine to Corporate RSU Clawbacks of Sold Stock Proceeds)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=373150",
+        "retrieved_date": "2027-01-01",
+        "version": "Decided Dec. 18, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lkq-ca7-2025",
+        "kind": "opinion",
+        "title": "LKQ Corporation v. Robert Rutledge, No. 23-2330 (7th Cir. Jan. 22, 2025)",
+        "publisher": "U.S. Court of Appeals for the Seventh Circuit",
+        "citation": "No. 23-2330 (slip op. pp. 1-6, following certification in 96 F.4th 977)",
+        "pin_cite": "Slip op. at 4-6 (Scudder, J., Holding $109K Plant Manager Within Broad Employee-Choice Norm & Reversing Summary Judgment)",
+        "url": "https://media.ca7.uscourts.gov/cgi-bin/OpinionsWeb/processWebInputExternal.pl?Submit=Display&Path=Y2025/D01-22/C:23-2330:J:Scudder:aut:T:fnOp:N:3321769:S:0",
+        "retrieved_date": "2027-01-01",
+        "version": "Decided Jan. 22, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lkq-rsu-ex107",
+        "kind": "agreement",
+        "title": "LKQ Corporation FY2023 Form 10-K Exhibit 10.7 (Form of Restricted Stock Unit Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001065696, Acc. No. 0001065696-24-000009, EX-10.7",
+        "pin_cite": "§ 14 (Delaware Governing Law) & § 16(a)-(b) (9-Month Post-Separation Forfeiture & Sold-Share Proceeds Repayment Clause)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1065696/000106569624000009/lkq-ex107_20231231.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Feb. 22, 2024",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies where the employee voluntarily resigns (rather than being terminated without Cause) and where the forum court honors the RSU Agreement's Delaware choice-of-law provision."
+    ],
+    "documents_not_reviewed": [
+      "Post-remand N.D. Ill. docket filings following the Seventh Circuit's January 22, 2025 reversal."
+    ],
+    "non_claims": [
+      "Forum states with mandatory statutory public-policy overrides barring out-of-state choice-of-law evasion of employee competition bans (such as California Bus. & Prof. Code §§ 16600 and 16600.5, examined in LVE-2026-0087) may refuse to apply Delaware law to resident employees."
+    ]
+  },
+  "detection_prompt": "Review every Delaware-governed RSU, PSU, and Option Grant Agreement (and incorporated Clawback / Detrimental Activity policy) for post-departure competition clawbacks: check (1) whether forfeiture reaches only unvested awards or claws back 'proceeds received upon the sale of Shares' already vested across all prior grant years, (2) whether lookback is capped at vestings within 12 months prior to departure, (3) whether repayment is capped at net after-tax proceeds rather than gross sale proceeds, and (4) whether involuntary terminations are expressly excluded.",
+  "related_advisories": [
+    "LVE-2026-0198",
+    "LVE-2026-0087",
+    "LVE-2026-0192",
+    "LVE-2027-0015"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

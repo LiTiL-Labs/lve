@@ -1,0 +1,319 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0001",
+  "revision": 1,
+  "pin": "LVE-2027-0001@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0001",
+  "json_url": "https://lve.litil.ai/LVE-2027-0001.json",
+  "legacy_aliases": [],
+  "title": "The BMO 2026-5C15 CMBS 120-Day Deemed 25% Appraisal Cut, Class F-RR Control Floor & Affiliated Special-Servicer 1.0% Fee Self-Appointment",
+  "historical_tag": "(BMO 2026-5C15 Mortgage Trust PSA, June 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1061@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Corporate Governance"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "BMO 2026-5C15 Mortgage Trust Pooling and Servicing Agreement, Preliminary Statement & §§ 1.01 ('Appraisal Reduction Amount', 'Control Eligible Certificates', 'Control Termination Event', 'Controlling Class', 'Liquidation Fee Rate', 'Workout Fee Rate'), 3.10(a) & 6.08(a)(i) (Form 8-K EX-4.1, dated as of June 1, 2026, filed June 16, 2026; Form 8-K/A EX-4.1, filed June 25, 2026)",
+  "proposition": "In modern conduit CMBS Pooling and Servicing Agreements exemplified by the $626.15 million BMO 2026-5C15 Mortgage Trust (dated June 1, 2026), delayed delivery of an updated MAI appraisal beyond 120 days after an Appraisal Reduction Event triggers an automatic deemed 25% Appraisal Reduction Amount while completed appraisal reductions notionally write down Control Eligible Certificates (Classes J-RR, G-RR, and F-RR) at 25% survival cliffs to flip Controlling Class voting power without a dollar of realized principal loss, paired with a fallback proviso pinning Controlling Class status in Class F-RR if all three B-piece classes breach the 25% threshold and a Section 6.08(a)(i) unilateral right allowing the Directing Holder to fire any Special Servicer without cause on 10 Business Days' notice, install its own affiliate (as Retaining Sponsor 3650 Capital did at closing with affiliate 3650 REIT Loan Servicing LLC), veto borrower Major Decisions, and collect 1.0% Workout or Liquidation Fees up to $1,000,000 per loan.",
+  "mechanics": [
+    "At closing of the $626,149,447 BMO 2026-5C15 securitization, Retaining Sponsor 3650 Capital SCF LOE I(A), LLC purchased the horizontal risk-retention strip ('HRR Interest': Classes E-RR, F-RR, G-RR, and J-RR, totaling $56.67 million), while its affiliate 3650 REIT Loan Servicing LLC was appointed Special Servicer over the trust's serviced mortgage pool.",
+    "Under Section 1.01 ('Appraisal Reduction Amount') and Section 3.10(a), once an Appraisal Reduction Event occurs, if an updated MAI Appraisal is not obtained within 120 days, the loan's Appraisal Reduction Amount is automatically deemed equal to 25% of its current Stated Principal Balance for P&I Advance cuts (curtailing liquidity advances), and once appraised (at 90% of appraised value), Cumulative Appraisal Reduction Amounts notionally reduce the Certificate Balances of the Control Eligible Certificates (Class J-RR at $27.39M, Class G-RR at $9.39M, and Class F-RR at $8.61M) from the bottom up: as soon as a junior tranche's notional balance drops below 25% of its initial Certificate Balance, Controlling Class control flips upward to the next tranche without any realized loss, and a buried proviso in 'Controlling Class' declares that 'if no Class of Control Eligible Certificates meets the preceding requirement, then the Class F-RR Certificates will be the Controlling Class' (subject to a Control Termination Event once all three drop below 25%).",
+    "So long as any Control Eligible Certificate holds Directing Holder authority, Section 6.08(a)(i) empowers it to terminate the Special Servicer 'with or without cause, upon ten (10) Business Days' notice' without senior Class A/B/C/D certificateholder consent and appoint its own affiliate, which then controls Major Decision workout approvals while harvesting a 1.0% Workout Fee Rate on every future principal and interest payment of a modified Corrected Loan through maturity or a 1.0% Liquidation Fee Rate on discounted payoffs and note sales (capped at $1,000,000 per loan with a $25,000 floor)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cmbs-ara-control-flip-affiliated-servicer-fee",
+        "mode": "contract",
+        "class_pin": "LVC-1061@1",
+        "scenario_title": "Notional appraisal write-down shifts Controlling Class to cusp tranche that installs affiliated Special Servicer for 1.0% fee extraction",
+        "premise": "Office and mall loans in a $626.15M conduit CMBS pool enter special servicing; delayed MAI appraisals trigger a 120-day 25% deemed P&I Advance cut, followed by 90%-of-appraisal write-downs that erode Class J-RR ($27.39M) and Class G-RR ($9.39M) below 25% notional balance while leaving Class F-RR ($8.61M, 1.38% of pool) in control.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "bmo-2026-5c15-psa",
+          "bmo-2026-5c15-8ka"
+        ],
+        "record_outcome": "Codified in BMO 2026-5C15 PSA §§ 1.01, 3.10(a) & 6.08(a)(i) (filed June 16 and June 25, 2026), where Retaining Sponsor 3650 Capital holds Classes E-RR through J-RR and affiliate 3650 REIT Loan Servicing LLC acts as Special Servicer.",
+        "steps": [
+          {
+            "id": "appraisal-delay-and-notional-erosion",
+            "actor": "Special Servicer / Certificate Administrator",
+            "clause_gate": "PSA §§ 1.01 ('Appraisal Reduction Amount') & 3.10(a)",
+            "move": "Applies a 25% deemed Appraisal Reduction Amount for P&I Advances at Day 120 pending delayed MAI delivery, then allocates 90%-of-appraisal Cumulative Appraisal Reduction Amounts from Class J-RR upward.",
+            "effect": "Cuts Master Servicer P&I liquidity advances and notionally erodes Classes J-RR and G-RR below 25% without any realized principal write-off, elevating Class F-RR (1.38% of initial pool) to Controlling Class.",
+            "source_refs": [
+              "bmo-2026-5c15-psa"
+            ]
+          },
+          {
+            "id": "without-cause-affiliated-servicer-swap",
+            "actor": "Controlling Class Representative (Class F-RR Holder)",
+            "clause_gate": "PSA § 6.08(a)(i) (10-Business-Day Without-Cause Replacement)",
+            "move": "Terminates any unaffiliated Special Servicer on 10 Business Days' notice without cause and appoints its own servicing affiliate upon Rating Agency Confirmation without a senior noteholder vote.",
+            "effect": "Consolidates Major Decision modification veto power and special-servicing fee economics inside the B-piece holder's corporate group.",
+            "source_refs": [
+              "bmo-2026-5c15-psa"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 bars Controlling Class shifts without a completed independent MAI Appraisal, removes Class F-RR fallback control once eroded below 25%, and offsets prior Special Servicing Fees against any 1.0% Workout or Liquidation Fee whenever a Directing Holder appoints an affiliated Special Servicer without cause."
+            }
+          },
+          {
+            "id": "top-of-waterfall-fee-extraction",
+            "actor": "Affiliated Special Servicer",
+            "clause_gate": "PSA § 1.01 ('Workout Fee Rate' & 'Liquidation Fee Rate' at 1.0%) & § 3.12",
+            "move": "Withholds borrower maturity extension until workout terms or a discounted note sale yield a 1.0% Workout Fee or 1.0% Liquidation Fee (up to $1,000,000 per loan) off gross trust collections.",
+            "effect": "Extracts millions in senior-priority servicing fees for the B-piece affiliate ahead of senior certificate recoveries.",
+            "source_refs": [
+              "bmo-2026-5c15-psa"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Servicing control and fee extraction on $100M specially serviced CMBS loan inside $626.15M trust",
+          "before_label": "Unconflicted Senior-Aligned Workout",
+          "after_label": "Under BMO 2026-5C15 §§ 3.10(a) & 6.08(a)",
+          "closed_label": "Under L1 Appraisal & Affiliate-Fee Rider",
+          "rows": [
+            {
+              "label": "Senior Class A-E protection from conflicted fee skim",
+              "before_text": "Independent servicer optimizes NPV across pool",
+              "after_text": "1.38% cusp Class F-RR controls affiliate collecting 1.0% ($1.0M)",
+              "closed_text": "Independent MAI gate + full Special Servicing Fee offset",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 25,
+              "closed_weight": 90
+            },
+            {
+              "label": "B-piece affiliate fee & veto leverage during distress",
+              "before_text": "Limited to arms-length servicing compensation",
+              "after_text": "10-day no-cause self-appointment + $1.0M Workout/Liquidation Fee",
+              "closed_text": "Affiliate fee double-dip eliminated; 25% erosion strips control",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "BMO 2026-5C15 Mortgage Trust Pooling and Servicing Agreement §§ 1.01, 3.10(a) & 6.08(a)(i) (Form 8-K EX-4.1, June 16, 2026).",
+          "source_refs": [
+            "bmo-2026-5c15-psa"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-06-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-06-16"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-06-16"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-06-16"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated June 2026 CMBS conduit Pooling and Servicing Agreement as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR CMBS PSA discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active baseline across 2025-2026 conduit CMBS Pooling and Servicing Agreements"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-01"
+          },
+          "description": "BMO Commercial Mortgage Securities LLC, Midland Loan Services, 3650 REIT Loan Servicing LLC, BellOak, LLC, and Computershare Trust Company entered into the BMO 2026-5C15 Pooling and Servicing Agreement.",
+          "source_refs": [
+            "bmo-2026-5c15-psa"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-16"
+          },
+          "description": "BMO 2026-5C15 Mortgage Trust filed the executed Pooling and Servicing Agreement on Form 8-K Exhibit 4.1 (and amended Form 8-K/A Exhibit 4.1 on June 25, 2026).",
+          "source_refs": [
+            "bmo-2026-5c15-psa",
+            "bmo-2026-5c15-8ka"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Senior and mezzanine CMBS certificateholders (Classes A-1 through E-RR) and commercial mortgage borrowers seeking arm's-length maturity or rate modifications",
+      "moving_party": "Horizontal risk-retention B-piece buyer / Controlling Class Representative (3650 Capital or successor Class J-RR/G-RR/F-RR holder) and its affiliated Special Servicer",
+      "protection_summary": "Fiduciary-style Servicing Standard requiring impartial net-present-value loan workouts across the entire certificate waterfall.",
+      "protection_basis": "BMO 2026-5C15 Pooling and Servicing Agreement Servicing Standard (§ 1.01 & § 3.01) and sequential-pay REMIC distribution waterfall (§ 4.01).",
+      "holder_exposure": "An out-of-the-money or cusp B-piece holder controlling less than 1.5% of the pool (e.g., $8.61M Class F-RR inside a $626.15M trust) can fire an independent Special Servicer on 10 Business Days' notice without cause, install its own servicing affiliate, block borrower extensions unless modification and 1.0% Workout/Liquidation Fees are extracted directly from trust cash flows, or trigger 25% deemed P&I Advance cuts when updated appraisals lag past 120 days.",
+      "mover_optionality": "B-piece investor recoups basis through affiliated Special Servicer fee streams (0.25% ongoing Special Servicing Fee plus 1.0% Workout Fee or 1.0% Liquidation Fee up to $1,000,000 per loan) and unilateral Section 6.08(a)(i) servicer-appointment leverage even as notional Appraisal Reductions erode subordinate equity.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Controlling Class Representative / Directing Holder unilaterally terminates and replaces the Special Servicer on 10 Business Days' notice without cause under Section 6.08(a)(i).",
+        "source_refs": [
+          "bmo-2026-5c15-psa"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Operates upon any Appraisal Reduction Event (with an automatic 25% deemed cut at 120 days for P&I Advances) and across 25% notional Certificate Balance cliffs among Classes J-RR, G-RR, and F-RR.",
+        "source_refs": [
+          "bmo-2026-5c15-psa"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly codified in Section 1.01 ('Appraisal Reduction Amount', 'Controlling Class', 'Workout Fee Rate', 'Liquidation Fee Rate'), Section 3.10(a), and Section 6.08(a)(i).",
+        "source_refs": [
+          "bmo-2026-5c15-psa"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Ten Business Days' notice to trust parties suffices for without-cause Special Servicer replacement with Rating Agency Confirmation and zero senior noteholder vote.",
+        "source_refs": [
+          "bmo-2026-5c15-psa"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Senior certificateholders cannot remove a conflicted Special Servicer without cause unless a Control Termination Event occurs and >=25% of Pooled Voting Rights fund a formal investor poll under Section 6.08(a)(ii).",
+        "source_refs": [
+          "bmo-2026-5c15-psa"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Transfers workout veto control and 1.0% top-of-waterfall liquidation/workout fees to an affiliate of a thin subordinate tranche.",
+        "source_refs": [
+          "bmo-2026-5c15-psa"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Under the BMO 2026-5C15 CMBS PSA, a 120-day appraisal delay triggers an automatic 25% deemed Appraisal Reduction cut to P&I Advances, notional 90%-of-appraisal write-downs flip Controlling Class control upward across tiny risk-retention tranches with a Class F-RR fallback floor, and whoever holds Directing Holder status can fire the Special Servicer on 10 Business Days' notice without cause, appoint its own affiliate, and skim a 1.0% Workout or Liquidation Fee off the top of the trust."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "bmo-2026-5c15-psa",
+      "locator": "BMO 2026-5C15 Pooling and Servicing Agreement (EX-4.1), § 1.01 ('Appraisal Reduction Amount')",
+      "text": "within 120 days following the events described in the applicable clause of the definition \"Appraisal Reduction Event\" (without regard to the time periods stated therein), then, until such Appraisal is obtained or, if permitted, such internal valuation is conducted and solely for purposes of determining the amounts of P&I Advances, the Appraisal Reduction Amount for or allocable to the related Serviced Mortgage Loan (or, in the case of a Serviced Whole Loan that includes a Trust Subordinate Companion Loan, for such Serviced Whole Loan) will be deemed to be an amount equal to 25% of the then current Stated Principal Balance of such related Serviced Mortgage Loan",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "within 120 days following the events described in the applicable clause of the definition \"Appraisal Reduction Event\"",
+        "will be deemed to be an amount equal to 25% of the then current Stated Principal Balance of such related Serviced Mortgage Loan"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Automatic 25% deemed Appraisal Reduction Amount firing at Day 120 whenever an updated MAI appraisal has not yet been delivered."
+    },
+    {
+      "source_ref": "bmo-2026-5c15-psa",
+      "locator": "BMO 2026-5C15 Pooling and Servicing Agreement (EX-4.1), § 1.01 ('Controlling Class') & § 6.08(a)(i)",
+      "text": "\" Controlling Class \": As of any time of determination, the most subordinate Class of Control Eligible Certificates then outstanding that has a Certificate Balance (as notionally reduced by any portion of any Cumulative Appraisal Reduction Amount allocable to such Class in accordance with Section 3.10(a) of this Agreement) at least equal to 25% of the initial Certificate Balance of such Class; provided , however , that (except under the circumstances set forth in the following proviso) if no Class of Control Eligible Certificates meets the preceding requirement, then the Class F-RR Certificates will be the Controlling Class ... Section 6.08 Termination of the Special Servicer . (a) (i) With respect to applicable Serviced Loan(s) or Serviced Whole Loan, the applicable Directing Holder shall be entitled to terminate the rights (subject to Section 3.12 , Section 6.03 , Section 6.08(b) and Section 6.08(g) of this Agreement) and obligations of the Special Servicer under this Agreement with respect to such Serviced Loan(s) or Serviced Whole Loan, as applicable, with or without cause, upon ten (10) Business Days' notice",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "as notionally reduced by any portion of any Cumulative Appraisal Reduction Amount allocable to such Class",
+        "if no Class of Control Eligible Certificates meets the preceding requirement, then the Class F-RR Certificates will be the Controlling Class",
+        "with or without cause, upon ten (10) Business Days' notice"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Notional 25% Controlling Class cliff paired with the Class F-RR fallback floor and unilateral 10-Business-Day without-cause Special Servicer replacement power."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining notional 90%-of-appraisal Controlling Class shifts and a Class F-RR fallback floor with unilateral 10-Business-Day without-cause Special Servicer replacement allows a thinly capitalized B-piece holder to monetize affiliated 1.0% Workout and Liquidation Fees even when its own subordinate principal tranche is economically underwater.",
+    "strongest_counterargument": "Regulation RR horizontal risk-retention rules force B-piece sponsors to hold first-loss capital for five years, justifying special-servicer selection rights to protect the first-loss piece against premature fire-sale liquidations.",
+    "response": "First-loss alignment breaks down once notional Appraisal Reductions wipe out the active tranche's economic recovery while affiliated 1.0% Workout or Liquidation Fees pay off the top of the collection waterfall ahead of senior certificateholders without offsetting prior Special Servicing Fees.",
+    "outcome": "untested",
+    "source_refs": [
+      "bmo-2026-5c15-psa",
+      "bmo-2026-5c15-8ka"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York-governed conduit CMBS Pooling and Servicing Agreement filed on SEC EDGAR (BMO 2026-5C15 Mortgage Trust, June 2026).",
+    "reviewed_sources": [
+      {
+        "id": "bmo-2026-5c15-psa",
+        "kind": "agreement",
+        "title": "BMO 2026-5C15 Mortgage Trust Form 8-K Exhibit 4.1 (Pooling and Servicing Agreement dated as of June 1, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002128774, Acc. No. 0001539497-26-001765, EX-4.1",
+        "pin_cite": "Preliminary Statement (pp. 2-8), § 1.01 ('Appraisal Reduction Amount', 'Control Termination Event', 'Controlling Class', 'Liquidation Fee Rate', 'Workout Fee Rate'), § 3.10(a) (p. 264) & § 6.08(a)(i) (p. 423)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2128774/000153949726001765/exh4_1-5c15psa.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed June 16, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "bmo-2026-5c15-8ka",
+        "kind": "filing",
+        "title": "BMO 2026-5C15 Mortgage Trust Form 8-K/A Exhibit 4.1 (Conformed Pooling and Servicing Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002128774, Acc. No. 0001539497-26-001866, EX-4.1",
+        "pin_cite": "Conformed Closing Execution Version of June 1, 2026 PSA",
+        "url": "https://www.sec.gov/Archives/edgar/data/2128774/000153949726001866/exh4_1-5c15psa.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed June 25, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates serviced mortgage loans governed directly by the BMO 2026-5C15 PSA rather than Outside Serviced Whole Loans controlled by lead companion-loan trusts."
+    ],
+    "documents_not_reviewed": [
+      "Private B-piece purchase price schedules and confidential Asset Status Reports generated post-closing."
+    ],
+    "non_claims": [
+      "Once all three Control Eligible Classes (J-RR, G-RR, and F-RR) are notionally reduced below 25% of initial Certificate Balance, a Control Termination Event occurs under Section 1.01 and shifts the Controlling Class Representative from consent veto rights to non-binding consultation (or complete consultation termination), and the Special Servicer remains contractually bound by the Servicing Standard."
+    ]
+  },
+  "detection_prompt": "In every CMBS Pooling and Servicing Agreement or Trust and Servicing Agreement, check four interlocking clauses: (1) whether an unobtained appraisal at 60 to 120 days triggers an automatic 25% deemed Appraisal Reduction Amount, (2) how 'Controlling Class' and 'Control Termination Event' allocate notional Cumulative Appraisal Reduction Amounts and whether a senior B-piece class (such as Class F-RR) acts as a fallback Controlling Class floor, (3) whether the Directing Holder can replace the Special Servicer without cause on 10 Business Days' notice with its own Affiliate, and (4) whether 1.0% Workout and Liquidation Fees payable to an affiliated Special Servicer are offset by prior Special Servicing Fees.",
+  "related_advisories": [
+    "LVE-2026-0080",
+    "LVE-2027-0002",
+    "LVE-2027-0004"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

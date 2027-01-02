@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0019",
+  "revision": 1,
+  "pin": "LVE-2027-0019@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0019",
+  "json_url": "https://lve.litil.ai/LVE-2027-0019.json",
+  "legacy_aliases": [],
+  "title": "The Commercial Mortgage REIT Repo Cap-Rate Backdoor & Sole-Discretion Margin-Excess Freeze",
+  "historical_tag": "(Principal Credit REIT / Goldman Sachs, FBRED / Wells Fargo & Granite Point / Morgan Stanley MRAs, 2024 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1063@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Securities & Derivatives",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "PCREDIT Levered A, LLC (Principal Credit Real Estate Income Trust) / Goldman Sachs Bank USA Master Repurchase Agreement Arts. 2 & 4 (dated Dec. 17, 2024; FY2024 Form 10-K EX-10.11, filed Mar. 26, 2025) paired with FBRED BDC WWH Seller, LLC (Franklin BSP Real Estate Debt BDC) / Wells Fargo Bank, N.A. Master Repurchase and Securities Contract Art. 2 & § 4.01 (dated Mar. 13, 2025; FY2024 Form 10-K EX-10.12, filed Mar. 27, 2025) and Granite Point Mortgage Trust Inc. / Morgan Stanley Bank, N.A. Fifteenth MRA Amendment & Sixth Guaranty Amendment (dated June 26, 2026; Form 8-K EX-10.1, filed June 30, 2026)",
+  "proposition": "Post-2022 commercial mortgage REIT Master Repurchase Agreements advertise headline protection against pure mark-to-market spread margin calls ('in no event shall a Credit Event occur solely as a result of any disruption in the capital markets, credit markets or any other event that results in the increase or decrease of spreads or similar benchmarks including... treasuries, interest rate swaps, Term SOFR'), yet immediately swallow that protection in the very same sentence via a property cap-rate proviso ('provided, however, that changes to property capitalization rates in the applicable geographic market... whether or not such changes are caused by any of the foregoing, may constitute a Credit Event'), unlocking daily Buyer 'sole discretion' Market Value re-marking, three-Business-Day cash Margin Calls (or instant drain of 100% of Seller's cash on hand), and 'sole and absolute discretion' Buyer vetoes over offsetting Margin Excess from healthier loans in the same repo line.",
+  "mechanics": [
+    "In Principal Credit Real Estate Income Trust's December 17, 2024 Master Repurchase Agreement with Goldman Sachs Bank USA (EX-10.11, Art. 2), Seller negotiated a marquee post-pandemic blocker barring a 'Credit Event' based solely on capital-market disruptions or movements in credit spreads, Treasuries, swaps, or Term SOFR. However, the immediately following proviso carves back 'changes to property capitalization rates in the applicable geographic market where the Mortgaged Property relating to such Asset is located, whether or not such changes are caused by any of the foregoing.' Because rising Treasury and credit-spread benchmarks mechanically drive up regional CRE market cap rates even while an underlying borrower pays current interest on time, Purchaser can declare a Credit Event 'in its sole discretion, exercised in good faith,' re-mark 'Market Value' on 'each Business Day,' and issue an Article 4(b) Margin Call due within three (3) Business Days (extendable to 11 Business Days only if Seller wires 100% of 'all cash on hand then available to Seller' within 3 Business Days and issues emergency capital calls).",
+    "In Franklin BSP Real Estate Debt BDC's March 13, 2025 Master Repurchase and Securities Contract with Wells Fargo Bank, N.A. (EX-10.12, Art. 2 & § 4.01), Section 4.01(a)(ii) similarly purports to bar Margin Calls on floating-rate loans resulting 'solely from interest rate changes and/or credit spread movements,' while defining 'Market Value' by taking into account 'current interest rates, spreads and other market conditions, credit quality, liquidity of position, eligibility for inclusion in structured finance or securitization transactions... which market value, in each case, may be determined to be zero, as of such date as determined by Buyer.'",
+    "Even when a mortgage REIT holds substantial over-collateralized equity ('Margin Excess') on performing loans inside the exact same facility, Wells Fargo Section 4.01(b) subjects any cross-asset Margin Excess reallocation to Buyer's 'sole and absolute discretion' (requiring Buyer's discretionary confirmation before crediting a single dollar against a 3-Business-Day cash Margin Call), while distressed extensions like Granite Point Mortgage Trust's June 26, 2026 Fifteenth Amendment with Morgan Stanley Bank, N.A. (EX-10.1) sweep waterfall proceeds into Margin Deficits in 'such order and priority as Buyer may determine in its sole discretion' alongside parent REIT Guaranty modifications."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cre-mra-cap-rate-backdoor-margin-squeeze",
+        "mode": "contract",
+        "class_pin": "LVC-1063@1",
+        "scenario_title": "Rate-driven regional cap-rate widening bypasses MRA spread blocker and forces 3-day cash sweep while trapping Margin Excess",
+        "premise": "A commercial mortgage REIT finances $400M of performing floating-rate multifamily loans across a repo facility with $25M of paydown-generated Margin Excess on seasoned loans; a 125 bps Treasury/CMBS spread widening lifts regional multifamily cap rates by 75 bps without any borrower delinquency or NOI drop.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "pcredit-gs-mra-2025",
+          "fbred-wf-mra-2025",
+          "gpmt-ms-mra-2026"
+        ],
+        "record_outcome": "Active across 2024-2026 SEC EDGAR CRE Master Repurchase Agreements (PCREDIT / Goldman EX-10.11; FBRED / Wells Fargo EX-10.12; Granite Point / Morgan Stanley EX-10.1).",
+        "steps": [
+          {
+            "id": "cap-rate-proviso-credit-event",
+            "actor": "Repo Buyer (Dealer Bank)",
+            "clause_gate": "Art. 2 'Credit Event' Cap-Rate Proviso & 'Market Value' Daily Re-Mark",
+            "move": "Declares a Credit Event citing regional property cap-rate expansion ('whether or not such changes are caused by' Treasury/SOFR/spread shifts) and re-marks Purchased Asset Market Value downward.",
+            "effect": "Bypasses the headline capital-markets/spread margin-call blocker and creates an actionable Purchase Price LTV Margin Deficit on performing loans.",
+            "source_refs": [
+              "pcredit-gs-mra-2025",
+              "fbred-wf-mra-2025"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 deletes the regional cap-rate proviso unless paired with an obligor default or property NOI drop below the underwritten Debt Yield Floor, and mandates crediting verified cross-asset Margin Excess before any cash Margin Call."
+            }
+          },
+          {
+            "id": "margin-excess-discretionary-veto",
+            "actor": "Repo Buyer (Dealer Bank)",
+            "clause_gate": "§ 4.01(b) Margin Excess Reallocation ('Sole and Absolute Discretion')",
+            "move": "Declines Seller's request to offset $25M of Margin Excess sitting on seasoned loans in the same repo line and delivers a formal cash Margin Call.",
+            "effect": "Traps Seller's own over-collateralized equity inside the facility while demanding fresh external cash.",
+            "source_refs": [
+              "fbred-wf-mra-2025",
+              "gpmt-ms-mra-2026"
+            ]
+          },
+          {
+            "id": "three-day-cash-drain",
+            "actor": "Mortgage REIT Seller & Parent Guarantor",
+            "clause_gate": "Art. 4(b) / § 4.01(c) 3-Business-Day Cure & 100% Cash-on-Hand Sweep",
+            "move": "Must wire 100% of the Margin Deficit within 3 Business Days (or forfeit 100% of cash on hand immediately to buy an 8-Business-Day capital-call window) to avoid stay-exempt § 559 seizure and Guaranty recourse.",
+            "effect": "Depletes unrestricted REIT liquidity despite 100% performing underlying loan cash flows.",
+            "source_refs": [
+              "pcredit-gs-mra-2025",
+              "fbred-wf-mra-2025",
+              "gpmt-ms-mra-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Liquidity drain on $400M performing CRE repo portfolio upon 75 bps rate-induced regional cap-rate expansion",
+          "before_label": "Advertised 'No Spread Call' Blocker",
+          "after_label": "Under Cap-Rate Proviso + § 4.01(b)",
+          "closed_label": "Under L1 NOI-Floor & Mandatory Netting Rider",
+          "rows": [
+            {
+              "label": "3-Business-Day cash Margin Call on performing loans",
+              "before_text": "$0 (spread & rate moves excluded)",
+              "after_text": "Full LTV shortfall wired in cash within 3 Business Days",
+              "closed_text": "$0 absent property NOI / Debt-Yield breach; netted against Margin Excess",
+              "polarity": "protected-loss",
+              "before_weight": 5,
+              "after_weight": 95,
+              "closed_weight": 10
+            },
+            {
+              "label": "Dealer discretion to trap $25M sister-loan Margin Excess",
+              "before_text": "Assumed available to buffer portfolio",
+              "after_text": "Blocked in Buyer's 'sole and absolute discretion'",
+              "closed_text": "Mandatory cross-asset Margin Excess credit prior to cash call",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Derived from PCREDIT / Goldman Sachs MRA Art. 2 & Art. 4 (EX-10.11, Mar. 26, 2025) and FBRED / Wells Fargo MRA § 4.01(a)-(c) (EX-10.12, Mar. 27, 2025).",
+          "source_refs": [
+            "pcredit-gs-mra-2025",
+            "fbred-wf-mra-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-12-17"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-12-17"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2024-2026 SEC EDGAR commercial mortgage REIT MRA contract stack"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-03-26"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2024-2026 commercial real-estate MRA cap-rate provisos as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR contract discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains standard dealer template across 2025-2026 CRE warehouse repurchase lines"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-12-17"
+          },
+          "description": "PCREDIT Levered A, LLC (Principal Credit Real Estate Income Trust) executed its Master Repurchase Agreement with Goldman Sachs Bank USA embedding the geographic cap-rate backdoor inside the 'Credit Event' spread-movement blocker.",
+          "source_refs": [
+            "pcredit-gs-mra-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-26"
+          },
+          "description": "Principal Credit Real Estate Income Trust publicly filed the Goldman Sachs MRA as EX-10.11 to its FY2024 Form 10-K, followed one day later by Franklin BSP Real Estate Debt BDC filing its March 13, 2025 Wells Fargo MRA as EX-10.12.",
+          "source_refs": [
+            "pcredit-gs-mra-2025",
+            "fbred-wf-mra-2025"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-26"
+          },
+          "description": "Granite Point Mortgage Trust Inc. executed its Fifteenth Amendment to Master Repurchase and Securities Contract Agreement and Sixth Amendment to Guaranty with Morgan Stanley Bank, N.A. (filed June 30, 2026).",
+          "source_refs": [
+            "gpmt-ms-mra-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Commercial mortgage REIT Seller SPVs and parent REIT Guarantors financing transitional whole loans on repo lines",
+      "moving_party": "Money-center Repo Buyers (Goldman Sachs Bank USA, Wells Fargo Bank, N.A., Morgan Stanley Bank, N.A.) re-marking Purchased Assets",
+      "protection_summary": "Negotiated 'credit-only' MRA margin-call blocker insulating floating-rate CRE loans from interest-rate and credit-spread mark-to-market calls.",
+      "protection_basis": "PCREDIT / Goldman Sachs MRA Art. 2 ('Credit Event' capital-markets carve-out) and FBRED / Wells Fargo MRA § 4.01(a)(ii) (floating-rate spread blocker).",
+      "holder_exposure": "When benchmark rates or CMBS spreads widen and lift regional property cap rates, Buyer invokes the cap-rate proviso ('whether or not such changes are caused by any of the foregoing') to declare a Credit Event, marks Market Value down daily in its sole discretion, refuses in its 'sole and absolute discretion' to net Margin Excess from sister loans, and forces a 3-Business-Day cash paydown or 100% cash-on-hand sweep.",
+      "mover_optionality": "Dealer bank preserves practical mark-to-market deleveraging leverage during rate or spread shocks by translating macro rate shifts into local market cap-rate expansion while locking excess collateral on healthy loans inside the facility.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Repo Buyer determines Credit Events, daily Market Values, and Margin Excess reallocation approvals in its sole (or sole and absolute) discretion.",
+        "source_refs": [
+          "pcredit-gs-mra-2025",
+          "fbred-wf-mra-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Gated formally on a 'Credit Event,' which the Goldman MRA defines to include regional property cap-rate changes even when directly caused by excluded capital-market or spread shifts.",
+        "source_refs": [
+          "pcredit-gs-mra-2025",
+          "fbred-wf-mra-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express 'provided, however' cap-rate carve-back inside Art. 2 'Credit Event' paired with 'sole and absolute discretion' over § 4.01(b) Margin Excess reallocation.",
+        "source_refs": [
+          "pcredit-gs-mra-2025",
+          "fbred-wf-mra-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Triggered upon Buyer's written Margin Call notice giving Seller three (3) Business Days to wire cash (or sweep 100% of available cash on hand to buy an 8-Business-Day capital-call extension).",
+        "source_refs": [
+          "pcredit-gs-mra-2025",
+          "fbred-wf-mra-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Failure to wire the cash Margin Deficit within three Business Days triggers an MRA Event of Default and stay-exempt 11 U.S.C. § 559 portfolio seizure plus parent REIT Guaranty recourse.",
+        "source_refs": [
+          "pcredit-gs-mra-2025",
+          "fbred-wf-mra-2025",
+          "gpmt-ms-mra-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Converts advertised non-mark-to-market credit-only repo financing into 3-Business-Day cash margin calls and trapped cross-portfolio equity during rate/cap-rate cycles.",
+        "source_refs": [
+          "pcredit-gs-mra-2025",
+          "fbred-wf-mra-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "A CRE repo line's 'no spread or rate margin call' blocker offers illusory shelter if a same-sentence proviso lets the dealer bank declare a Credit Event whenever regional property cap rates move 'whether or not caused by' interest-rate or spread shifts and block cross-loan Margin Excess offsets in its sole and absolute discretion."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "pcredit-gs-mra-2025",
+      "locator": "PCREDIT / Goldman Sachs Master Repurchase Agreement (EX-10.11), Art. 2 ('Credit Event')",
+      "text": "Notwithstanding the foregoing, in no event shall a Credit Event occur solely as a result of any disruption in the capital markets, credit markets or any other event that results in the increase or decrease of spreads or similar benchmarks including, without limitation, treasuries, interest rate swaps, Term SOFR or the prime rate; provided, however, that changes to property capitalization rates in the applicable geographic market where the Mortgaged Property relating to such Asset is located, whether or not such changes are caused by any of the foregoing, may constitute a Credit Event.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "in no event shall a Credit Event occur solely as a result of any disruption in the capital markets, credit markets or any other event that results in the increase or decrease of spreads",
+        "provided, however, that changes to property capitalization rates in the applicable geographic market where the Mortgaged Property relating to such Asset is located, whether or not such changes are caused by any of the foregoing, may constitute a Credit Event."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Same-sentence proviso re-admitting interest-rate and credit-spread shocks as actionable 'Credit Events' whenever they push up regional property capitalization rates."
+    },
+    {
+      "source_ref": "fbred-wf-mra-2025",
+      "locator": "FBRED / Wells Fargo Master Repurchase and Securities Contract (EX-10.12), § 4.01(b)-(c)",
+      "text": "In lieu of the satisfaction by Seller of a Margin Call through the payment of cash or in combination with Seller’s payment of cash, Buyer may elect, in its sole and absolute discretion, upon a written request of Seller that satisfies all of the requirements set forth in clauses (w) through (z) below (to be received prior to the date that the related Margin Deficit is due), to reallocate any then-currently available Margin Excess in order to eliminate the related Margin Deficit ... (c) To the extent any Margin Deficit that is subject to a Margin Call under Section 4.01(a) above is not eliminated by way of a Margin Excess reallocation pursuant to Section 4.01(a), Seller shall, within three (3) Business Days after notice from Buyer that a Margin Call has occurred, either (i) transfer cash to Buyer, or (ii) repurchase the related Purchased Asset(s) subject to such Margin Call",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Buyer may elect, in its sole and absolute discretion",
+        "to reallocate any then-currently available Margin Excess in order to eliminate the related Margin Deficit",
+        "within three (3) Business Days after notice from Buyer that a Margin Call has occurred, either (i) transfer cash to Buyer, or (ii) repurchase the related Purchased Asset(s)"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Wells Fargo MRA vesting Buyer with 'sole and absolute discretion' to refuse cross-asset Margin Excess offsets and enforce a 3-Business-Day cash paydown."
+    }
+  ],
+  "interpretation": {
+    "position": "Carving regional property cap-rate movements back into 'Credit Event' regardless of whether those cap-rate shifts were driven directly by Term SOFR, Treasury, or credit-spread widening neutralizes the headline spread-blocker that mortgage REITs cite to investors as proof of 'non-mark-to-market' warehouse funding.",
+    "strongest_counterargument": "Higher local property capitalization rates reduce actual foreclosure exit values on transitional commercial real estate even if the shift began in Treasury or CMBS spread markets, and repo buyers financing 70%-to-80% advance rates need LTV protection against collateral value erosion.",
+    "response": "True property-level credit protection can be tied objectively to actual borrower net-operating-income or debt-yield deterioration below an underwritten Confirmation floor (as L1 requires), without letting the dealer re-label macro rate moves as 'Credit Events' while simultaneously trapping verified Margin Excess on sister loans.",
+    "outcome": "untested",
+    "source_refs": [
+      "pcredit-gs-mra-2025",
+      "fbred-wf-mra-2025",
+      "gpmt-ms-mra-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York commercial real-estate Master Repurchase Agreements filed on SEC EDGAR (2024-2026).",
+    "reviewed_sources": [
+      {
+        "id": "pcredit-gs-mra-2025",
+        "kind": "agreement",
+        "title": "Principal Credit Real Estate Income Trust FY2024 Form 10-K Exhibit 10.11 (Master Repurchase Agreement with Goldman Sachs Bank USA)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002026448, Acc. No. 0002026448-25-000028, EX-10.11",
+        "pin_cite": "Art. 2 ('Credit Event', 'Margin Deficit Event', 'Market Value') & Art. 4(a)-(b) (3-Business-Day Margin Call & 100% Cash-on-Hand Sweep)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2026448/000202644825000028/exhibit1011-pcreditxgoldma.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Dec. 17, 2024; filed Mar. 26, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "fbred-wf-mra-2025",
+        "kind": "agreement",
+        "title": "Franklin BSP Real Estate Debt BDC FY2024 Form 10-K Exhibit 10.12 (Master Repurchase and Securities Contract with Wells Fargo Bank, N.A.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002018545, Acc. No. 0002018545-25-000007, EX-10.12",
+        "pin_cite": "Art. 2 ('Market Value' Zero-Floor Discretion) & § 4.01(a)-(c) (3-Business-Day Cash Cure & 'Sole and Absolute Discretion' Margin Excess Reallocation)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2018545/000201854525000007/fbred12-31x24exhibit1012.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Mar. 13, 2025; filed Mar. 27, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "gpmt-ms-mra-2026",
+        "kind": "agreement",
+        "title": "Granite Point Mortgage Trust Inc. Form 8-K Exhibit 10.1 (Fifteenth Amendment to Master Repurchase and Securities Contract Agreement and Sixth Amendment to Guaranty with Morgan Stanley Bank, N.A.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001703644, Acc. No. 0001703644-26-000023, EX-10.1",
+        "pin_cite": "§ 2 (Waterfall Margin Deficit Sweep in Buyer's Sole Discretion & Sixth Guaranty Amendment)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1703644/000170364426000023/exhibit101-msmra6292026.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated June 26, 2026; filed June 30, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the filed Master Repurchase Agreement texts without unfiled Confirmation-level Purchase Price LTV or Material Impairment Threshold dollar figures."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Fee Letters (referenced in Wells Fargo § 4.02) and individual Purchased Asset Confirmations."
+    ],
+    "non_claims": [
+      "Under the Goldman Sachs MRA (Art. 4(c)), Margin Excess reallocation on request is subject to specified no-default conditions rather than Wells Fargo § 4.01(b)'s unqualified 'sole and absolute discretion' veto, and Wells Fargo § 4.01(a)(iv) spaces non-default Margin Calls by 30 days."
+    ]
+  },
+  "detection_prompt": "In every commercial real-estate Master Repurchase Agreement, inspect 'Credit Event,' 'Margin Deficit Event,' 'Market Value,' and 'Margin Maintenance': (1) check whether the interest-rate / credit-spread blocker contains a 'provided, however' carve-back for geographic or asset-class capitalization-rate changes; (2) check whether Buyer can mark Market Value down to zero in its sole discretion; and (3) verify whether cross-asset 'Margin Excess' netting is a mandatory Seller right or gated on Buyer's 'sole and absolute discretion.'",
+  "related_advisories": [
+    "LVE-2026-0078",
+    "LVE-2027-0024",
+    "LVE-2027-0026"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

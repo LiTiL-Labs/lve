@@ -1,0 +1,320 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0006",
+  "revision": 1,
+  "pin": "LVE-2027-0006@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0006",
+  "json_url": "https://lve.litil.ai/LVE-2027-0006.json",
+  "legacy_aliases": [],
+  "title": "The Point Beach Nuclear PPA Asymmetric Walk-Away: Seller 24-Month 'No Longer Prudent' Zero-Damages Shutdown vs. Buyer Mobile-Sierra Lock-In & Statewide-Only Curtailment Excuse",
+  "historical_tag": "(NextEra Energy Point Beach / WEC Energy Nuclear PPA, Aug. to Oct. 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1061@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Wisconsin / Federal Power Act § 205-206 (Mobile-Sierra)",
+  "affected_instrument": "Point Beach Nuclear Plant Power Purchase Agreement between NextEra Energy Point Beach, LLC and Wisconsin Electric Power Company §§ 1.1 ('Force Majeure'), 4.2(b), 10.4, 13.2(a), 13.2(c)-(d) & 20.2 (WEC Energy Group, Inc. Q3 2026 Form 10-Q EX-10.1, dated Aug. 14, 2026, filed Oct. 30, 2026; cross-filed on Wisconsin Electric Power Co. Q3 2026 Form 10-Q EX-10.1, Oct. 30, 2026)",
+  "proposition": "In the executed August 14, 2026 Point Beach Nuclear Plant Power Purchase Agreement extending two-unit nuclear supply beyond 2030/2033, Buyer (Wisconsin Electric Power) is locked into unconditional fixed-price energy and capacity purchases under a strict Section 20.2 Mobile-Sierra public-interest rate bar, a Section 4.2(b) make-whole payment whenever Buyer fails to confirm MISO schedules, and a hyper-narrow Section 1.1 Force Majeure carve-out decreeing that transmission curtailment or unavailability is never Force Majeure 'unless MISO directs the curtailment or interruption of transmission service overall, or substantially all, of the transmission system owned and/or controlled by the Transmission Owner in the State of Wisconsin'; yet Section 13.2(c)-(d) hands Seller (NextEra) a unilateral 24-month zero-damages termination option ('Neither Party shall have any further liability upon the effectiveness of a termination') whenever Seller determines that continued operation of a Unit under the PPA 'has become materially adverse to Seller such that the continued operation of such Unit is no longer feasible, prudent or sustainable' and files an NRC cessation certificate.",
+  "mechanics": [
+    "Under Section 20.2 ('Mobile-Sierra') and Section 21.1 ('Change in Law') of the August 14, 2026 Point Beach Nuclear Plant PPA (WEC Energy Q3 2026 Form 10-Q EX-10.1), both parties waive FPA Sections 205/206 rate-modification rights and allocate Change-in-Law burdens to the affected party, while Section 1.1 ('Force Majeure') excludes any 'curtailment, unavailability or interruption of transmission service' from Force Majeure 'unless MISO directs the curtailment or interruption of transmission service overall, or substantially all, of the transmission system owned and/or controlled by the Transmission Owner in the State of Wisconsin,' leaving Buyer fully exposed to localized MISO nodal congestion, substation export bottlenecks, and negative-LMP scheduling losses under Section 4.2(b) short of a statewide Wisconsin blackout.",
+    "Despite binding Buyer to multi-decade Mobile-Sierra price rigidity, Section 13.2(c) grants Seller a unilateral economic and operational escape hatch: 'If the continued operation of a Unit pursuant to this Agreement has become materially adverse to Seller such that the continued operation of such Unit is no longer feasible, prudent or sustainable, Seller shall have the right to elect to permanently shut down such Unit upon written notice of termination of this Agreement in relation to such Unit effective on the later of (i) twenty-four (24) months after such notice, and (ii) the permanent shutdown of such Unit' (extended past any Peak Period), documented simply by submitting a permanent-cessation certification to the NRC under 10 C.F.R. § 50.82(a)(1)(i).",
+    "Crucially, Section 13.2(d) extinguishes all expectancy and replacement-power liability upon effectiveness of that shutdown notice ('Neither Party shall have any further liability upon the effectiveness of a termination of this Agreement pursuant to this Section 13.2'), reinforced by Section 10.4's consequential and lost-profits waiver, meaning if nuclear capital-upgrade costs rise or fixed PPA rates fall deep out-of-the-money relative to decommissioning/repowering economics, Seller can retire the unit on 24 months' notice and leave Buyer absorbing 100% of multi-year replacement baseload capacity costs at $0 Seller damages (on top of a mutual zero-liability PSCW regulatory-out cutoff on January 1 / July 1, 2028 under § 13.2(a))."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "point-beach-asymmetric-nuclear-shutdown-and-curtailment",
+        "mode": "contract",
+        "class_pin": "LVC-1061@1",
+        "scenario_title": "Localized MISO curtailment binds Buyer without Force Majeure while Seller retains zero-damages 24-month 'no longer prudent' shutdown exit",
+        "premise": "During the extended nuclear PPA term, localized MISO transmission export congestion around Two Rivers, Wisconsin periodically drives negative CPNode LMPs, and five years later major nuclear capex plus fixed PPA pricing turn unit margins materially negative for Seller.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "wec-point-beach-ppa-2026",
+          "wepco-point-beach-ppa-2026"
+        ],
+        "record_outcome": "Clauses executed verbatim in Point Beach Nuclear Plant PPA §§ 1.1, 4.2(b), 13.2(c)-(d) & 20.2 (dated Aug. 14, 2026, filed Oct. 30, 2026).",
+        "steps": [
+          {
+            "id": "localized-miso-curtailment-absorption",
+            "actor": "Seller (NextEra Point Beach)",
+            "clause_gate": "PPA § 1.1 ('Force Majeure') & § 4.2(b) / § 20.2 ('Mobile-Sierra')",
+            "move": "Enforces full Delivered Energy Payments during regional MISO transmission curtailment and negative nodal LMPs because MISO has not shut down 'substantially all' of the transmission system across the State of Wisconsin.",
+            "effect": "Buyer absorbs 100% of nodal congestion and negative-LMP basis losses with zero Mobile-Sierra rate relief.",
+            "source_refs": [
+              "wec-point-beach-ppa-2026"
+            ]
+          },
+          {
+            "id": "unilateral-not-prudent-shutdown-election",
+            "actor": "Seller (NextEra Point Beach)",
+            "clause_gate": "PPA § 13.2(c) ('No Longer Feasible, Prudent or Sustainable')",
+            "move": "Determines upon a major capex cycle that continued operation 'pursuant to this Agreement has become materially adverse to Seller,' delivers 24-month termination notice, and files an NRC 10 C.F.R. § 50.82(a)(1)(i) permanent-cessation certificate.",
+            "effect": "Unilaterally terminates remaining multi-year nuclear baseload deliveries after the 24-month window.",
+            "source_refs": [
+              "wec-point-beach-ppa-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses CMBS appraisal flips, CRE lockbox sweeps, and mezzanine cure caps, leaving wholesale nuclear PPA termination clauses untouched.",
+                "L2": "L2 secures ground-lease New Lease waivers and UCC equity-auction timelines, which do not restrict Seller shutdown elections or MISO nodal curtailment rules."
+              },
+              "how_stopped": "L3 excuses Buyer take-or-pay settlement during regional RTO nodal transmission curtailment preventing physical delivery and bars zero-liability Seller 'no longer prudent' shutdowns absent mark-to-market Replacement Energy termination payments."
+            }
+          },
+          {
+            "id": "zero-liability-replacement-power-shift",
+            "actor": "Seller (NextEra Point Beach)",
+            "clause_gate": "PPA § 13.2(d) ('Neither Party Shall Have Any Further Liability')",
+            "move": "Invokes Section 13.2(d) upon shutdown effectiveness to disclaim all post-termination replacement-capacity and energy damages.",
+            "effect": "Buyer and utility ratepayers absorb 100% of spot/replacement capacity procurement costs across the cancelled PPA tail.",
+            "source_refs": [
+              "wec-point-beach-ppa-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Long-term risk allocation across nodal MISO curtailment & adverse nuclear unit economics",
+          "before_label": "Symmetric Bilateral Baseload Hedge",
+          "after_label": "Under Point Beach §§ 1.1 & 13.2(c)-(d)",
+          "closed_label": "Under L3 Bilateral PPA Parity Rider",
+          "rows": [
+            {
+              "label": "Buyer protection on replacement power & nodal curtailment",
+              "before_text": "Nodal curtailment relief + cover damages on economic exit",
+              "after_text": "$0 shutdown damages + statewide-only curtailment floor",
+              "closed_text": "Mark-to-market shutdown cover + nodal curtailment excuse",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 15,
+              "closed_weight": 85
+            },
+            {
+              "label": "Seller one-way rate lock & zero-damages retirement option",
+              "before_text": "Bound reciprocally across fixed PPA term",
+              "after_text": "Mobile-Sierra upside lock + 24-mo $0-liability exit",
+              "closed_text": "Economic retirement conditioned on Replacement Energy payout",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Point Beach Nuclear Plant Power Purchase Agreement §§ 1.1, 4.2(b), 13.2(c)-(d) & 20.2 (WEC Energy Q3 2026 Form 10-Q EX-10.1, Oct. 30, 2026).",
+          "source_refs": [
+            "wec-point-beach-ppa-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-08-14"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-08-14"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Executed August 14, 2026 nuclear PPA filed October 30, 2026 pending PSCW approval and 2030/2033 unit commencement"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-10-30"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated August 2026 Point Beach Nuclear PPA as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR nuclear PPA discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active in executed August 14, 2026 Point Beach Nuclear Plant PPA"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-14"
+          },
+          "description": "NextEra Energy Point Beach, LLC and Wisconsin Electric Power Company executed the Point Beach Nuclear Plant Power Purchase Agreement governing post-2030/2033 Unit 1 and Unit 2 nuclear output.",
+          "source_refs": [
+            "wec-point-beach-ppa-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-30"
+          },
+          "description": "WEC Energy Group, Inc. and Wisconsin Electric Power Company publicly filed the executed Point Beach Nuclear PPA on Q3 2026 Form 10-Q Exhibit 10.1.",
+          "source_refs": [
+            "wec-point-beach-ppa-2026",
+            "wepco-point-beach-ppa-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Utility or hyperscale baseload power Buyer (Wisconsin Electric Power Co. and its ratepayers) relying on multi-decade fixed-price carbon-free nuclear capacity",
+      "moving_party": "Merchant nuclear Generator / Seller (NextEra Energy Point Beach, LLC) exercising Section 13.2(c)-(d) zero-liability unit shutdown or enforcing statewide-only transmission Force Majeure",
+      "protection_summary": "Long-term fixed-price nuclear capacity, energy, and environmental attributes locked in under Mobile-Sierra rate stability.",
+      "protection_basis": "Point Beach Nuclear Plant PPA §§ 2.1, 3.1 & 20.2 ('Mobile-Sierra').",
+      "holder_exposure": "If wholesale market prices drop, Buyer cannot reduce the fixed PPA price under Section 20.2 and cannot claim Force Majeure during localized MISO transmission curtailment short of a statewide Wisconsin grid shutdown; conversely, if major nuclear steam-generator/reactor capex or adverse PPA margins make continued operation under the PPA 'no longer feasible, prudent or sustainable' for Seller, Seller can file an NRC cessation notice, terminate on 24 months' notice, and pay $0 toward Buyer's multi-hundred-million-dollar replacement capacity bill.",
+      "mover_optionality": "Seller holds asymmetric long-term optionality: full Mobile-Sierra downside rate protection and statewide-only transmission curtailment immunity when PPA margins are positive, paired with a zero-damages 24-month shutdown exit if unit economics turn materially adverse.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Seller unilaterally determines under Section 13.2(c) that continued operation of a Unit pursuant to the PPA is 'materially adverse' and 'no longer feasible, prudent or sustainable' and files a 10 C.F.R. § 50.82(a)(1)(i) NRC cessation notice.",
+        "source_refs": [
+          "wec-point-beach-ppa-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Conditioned on actual permanent shutdown of the nuclear Unit (verified via 10 C.F.R. § 50.82(a)(1)(i) NRC certification) following 24 months' written notice (extended past any Peak Period).",
+        "source_refs": [
+          "wec-point-beach-ppa-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly codified in Section 13.2(c)-(d), paired with Section 1.1 ('Force Majeure' statewide transmission floor) and Section 20.2 ('Mobile-Sierra').",
+        "source_refs": [
+          "wec-point-beach-ppa-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Twenty-four months' advance written shutdown notice (or immediate written notice upon missed Jan. 1 / July 1, 2028 PSCW Approval under § 13.2(a)).",
+        "source_refs": [
+          "wec-point-beach-ppa-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Section 13.2(d) extinguishes all post-termination liability for replacement power, and an NRC 10 C.F.R. § 50.82(a)(1)(i) permanent cessation filing permanently retires the reactor operating license.",
+        "source_refs": [
+          "wec-point-beach-ppa-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Shifts 100% of multi-decade replacement baseload capacity and localized MISO transmission curtailment risk onto Buyer.",
+        "source_refs": [
+          "wec-point-beach-ppa-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under the August 2026 Point Beach Nuclear PPA, Buyer is locked into fixed rates by Mobile-Sierra and denied Force Majeure relief on any MISO transmission curtailment short of a statewide Wisconsin grid outage, yet Seller can walk away with zero replacement-power damages on 24 months' notice by certifying an NRC shutdown whenever operating the unit under the PPA becomes 'no longer feasible, prudent or sustainable.'"
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "wec-point-beach-ppa-2026",
+      "locator": "Point Beach Nuclear Plant PPA (WEC Energy Q3 2026 EX-10.1), § 1.1 ('Force Majeure', p. 7)",
+      "text": "The curtailment, unavailability or interruption of transmission service shall not constitute a Force Majeure event unless MISO directs the curtailment or interruption of transmission service overall, or substantially all, of the transmission system owned and/or controlled by the Transmission Owner in the State of Wisconsin.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "shall not constitute a Force Majeure event unless MISO directs the curtailment or interruption of transmission service overall, or substantially all, of the transmission system"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Transmission Force Majeure floor denying relief for localized MISO nodal curtailment short of a statewide Wisconsin transmission shutdown."
+    },
+    {
+      "source_ref": "wec-point-beach-ppa-2026",
+      "locator": "Point Beach Nuclear Plant PPA (WEC Energy Q3 2026 EX-10.1), § 13.2(c)-(d) (p. 44)",
+      "text": "(c) If the continued operation of a Unit pursuant to this Agreement has become materially adverse to Seller such that the continued operation of such Unit is no longer feasible, prudent or sustainable, Seller shall have the right to elect to permanently shut down such Unit upon written notice of termination of this Agreement in relation to such Unit effective on the later of (i) twenty-four (24) months after such notice, and (ii) the permanent shutdown of such Unit ... (d) Neither Party shall have any further liability upon the effectiveness of a termination of this Agreement pursuant to this Section 13.2 except for those obligations that by their express terms are to survive termination of this Agreement.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "continued operation of a Unit pursuant to this Agreement has become materially adverse to Seller such that the continued operation of such Unit is no longer feasible, prudent or sustainable",
+        "Neither Party shall have any further liability upon the effectiveness of a termination of this Agreement pursuant to this Section 13.2"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Seller's unilateral 24-month 'no longer feasible, prudent or sustainable' shutdown walk-away extinguishing all replacement-power termination liability."
+    }
+  ],
+  "interpretation": {
+    "position": "Phrasing Seller's zero-damages shutdown trigger around whether operation 'pursuant to this Agreement has become materially adverse to Seller such that the continued operation of such Unit is no longer feasible, prudent or sustainable' reaches economic unprofitability under the contract rate rather than solely mandatory NRC safety orders, creating a one-way Mobile-Sierra bargain.",
+    "strongest_counterargument": "Aging nuclear units licensed in the 1970s face catastrophic single-component repair risks (such as reactor vessel or steam-generator replacements costing hundreds of millions of dollars) that no merchant generator can underwrite without a permanent-retirement cap.",
+    "response": "Physical nuclear repair risk can be bounded by an objective major-component capex threshold (with Buyer holding a cost-sharing right to keep the unit online), rather than an open-ended 'no longer prudent' Seller standard carrying $0 replacement-power damages.",
+    "outcome": "untested",
+    "source_refs": [
+      "wec-point-beach-ppa-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Wisconsin-governed, FERC/MISO-interconnected nuclear Power Purchase Agreement executed August 14, 2026 and filed on SEC EDGAR October 30, 2026.",
+    "reviewed_sources": [
+      {
+        "id": "wec-point-beach-ppa-2026",
+        "kind": "agreement",
+        "title": "WEC Energy Group, Inc. Form 10-Q Exhibit 10.1 (Point Beach Nuclear Plant Power Purchase Agreement dated Aug. 14, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000783325, Acc. No. 0000783325-26-000107, EX-10.1",
+        "pin_cite": "§ 1.1 ('Force Majeure' p. 7), § 4.2(b) (p. 24), § 10.4 (p. 37), § 13.2(a)-(d) (p. 44), § 20.2 ('Mobile-Sierra' p. 53) & §§ 21.1-21.3 (pp. 54-55)",
+        "url": "https://www.sec.gov/Archives/edgar/data/783325/000078332526000107/a2026q3wecexhibit101.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Oct. 30, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "wepco-point-beach-ppa-2026",
+        "kind": "agreement",
+        "title": "Wisconsin Electric Power Company Form 10-Q Exhibit 10.1 (Point Beach Nuclear Plant Power Purchase Agreement dated Aug. 14, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000107815, Acc. No. 0000107815-26-000023, EX-10.1",
+        "pin_cite": "Identical Utility-Subsidiary Execution Filing of Aug. 14, 2026 Point Beach Nuclear PPA",
+        "url": "https://www.sec.gov/Archives/edgar/data/107815/000010781526000023/a2026q3weexhibit101.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Oct. 30, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the allocation of operational/economic retirement risk and transmission curtailment risk after receipt of PSCW Approval."
+    ],
+    "documents_not_reviewed": [
+      "Redacted Exhibit A Delivered Energy Charge pricing tables and Exhibit J Replacement Energy cap schedules."
+    ],
+    "non_claims": [
+      "Section 13.2(c) requires actual permanent nuclear unit retirement certified to the NRC under 10 C.F.R. § 50.82(a)(1)(i), so Seller cannot invoke Section 13.2(c) merely to re-sell the operating nuclear unit's power to a higher-paying third-party AI off-taker."
+    ]
+  },
+  "detection_prompt": "In every long-term nuclear, hydro, or baseload Power Purchase Agreement, inspect: (1) whether early unit-retirement termination triggers are confined to mandatory regulatory/safety revocations or extend to subjective Seller 'no longer feasible, prudent or sustainable' economic tests with $0 termination liability, (2) whether transmission curtailment Force Majeure requires an entire statewide/RTO-wide blackout rather than nodal export curtailment at the CPNode, and (3) whether Buyer holds an option to co-fund extraordinary capital repairs or recover Replacement Energy damages upon economic shutdown.",
+  "related_advisories": [
+    "LVE-2027-0005",
+    "LVE-2027-0009",
+    "LVE-2027-0007"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

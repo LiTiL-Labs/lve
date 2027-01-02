@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0030",
+  "revision": 1,
+  "pin": "LVE-2027-0030@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0030",
+  "json_url": "https://lve.litil.ai/LVE-2027-0030.json",
+  "legacy_aliases": [],
+  "title": "The Momentive 2L Reorganization-Equity Turnover Gap: Cramdown Common Stock Held Outside 'Common Collateral or Proceeds'",
+  "historical_tag": "(BOKF, N.A. v. JPMorgan Chase Bank / In re MPM Silicones, Bankr. S.D.N.Y. 2014 vs. La Paloma, 2018)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1064@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York / Title 11, U.S. Code",
+  "affected_instrument": "Momentive Performance Materials Inc. Intercreditor Agreement §§ 4.2 & 5.4 (dated May 25, 2012, supplemented Nov. 16, 2012, Form 8-K EX-4.5), adjudicated in BOKF, N.A. v. JPMorgan Chase Bank, N.A. (In re MPM Silicones, LLC), 518 B.R. 740 (Bankr. S.D.N.Y. Oct. 14, 2014), contrasted with In re La Paloma Generating Co., LLC, 595 B.R. 466 (Bankr. D. Del. Dec. 27, 2018) and Delaware Trust Co. v. Wilmington Trust, N.A. (In re Energy Future Holdings Corp.), 546 B.R. 566 (Bankr. D. Del. 2016)",
+  "proposition": "When Momentive's Chapter 11 plan crammed down First-Lien and 1.5-Lien noteholders into below-market replacement notes under 11 U.S.C. Section 1129(b)(2)(A)(i) (rather than paying them in full in cash) while distributing 100% of the reorganized parent's new common stock plus a $30 million rights-offering backstop fee to Second-Lien noteholders, the senior trustees sued to force turnover under Intercreditor Agreement Section 4.2; in 518 B.R. 740, Judge Robert D. Drain dismissed the turnover suits with prejudice, holding as a matter of law that reorganization common stock distributed on account of junior claims and liens is neither 'Common Collateral' nor 'proceeds thereof' under New York UCC Section 9-102(a)(64) because the underlying corporate assets remain intact and encumbered by senior cramdown liens, a pure-lien-subordination gap that let 2L keep 100% of the upside equity unless the ICA is drafted like La Paloma to treat filing a proof of claim and any plan distribution as turnover property.",
+  "mechanics": [
+    "Under Section 4.2 ('Application of Proceeds') of Momentive's 2012 Intercreditor Agreement, until 'Discharge of Senior Lender Claims' ('payment in full in cash' of all First-Lien and 1.5-Lien obligations), 'the Common Collateral or proceeds thereof received in connection with the sale or other disposition of, or collection on, such Common Collateral upon the exercise of remedies' had to be turned over to senior lienholders.",
+    "Under Momentive's confirmed Chapter 11 plan, First-Lien and 1.5-Lien noteholders were crammed down into low-coupon replacement notes retaining liens on all prepetition assets (no cash 'Discharge'), while Second-Lien holders surrendered their claims in exchange for 100% of the newly issued common stock of reorganized Momentive plus a $30 million backstop fee on a $600 million rights offering and ongoing professional-fee reimbursements.",
+    "Dismissing senior trustees BOKF's and Wilmington Trust's turnover complaints with prejudice on October 14, 2014 (518 B.R. 740, slip op. at 24-33), Judge Drain held that even under the expansive 2001 revision of N.Y. UCC Section 9-102(a)(64), newly issued stock of a reorganized debtor 'comprises proceeds of the defendants' liens and claims, not the proceeds of the debtors' assets that constitute the Common Collateral' because 'the property constituting the Common Collateral has stayed the same' (echoed in Energy Future Holdings, where plan distributions were likewise held not to arise from an 'exercise of remedies' against Collateral, whereas in La Paloma Generating broader turnover wording expressly encompassing proof-of-claim filings and any plan distribution on account of Collateral forced junior turnover)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "momentive-reorganization-equity-turnover-bypass",
+        "mode": "contract",
+        "class_pin": "LVC-1064@1",
+        "scenario_title": "Second-Lien noteholders retain 100% of reorganized common stock and $30M backstop fee while senior lenders are crammed down without cash Discharge",
+        "premise": "Chapter 11 debtors confirm a cramdown plan giving 1L and 1.5L noteholders below-market replacement notes secured by existing assets (no cash Discharge) while distributing 100% of reorganized parent common stock and a $30M rights-offering backstop fee to 2L noteholders.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "bokf-momentive-2014",
+          "momentive-ica-2012",
+          "lapaloma-2017"
+        ],
+        "record_outcome": "Senior trustees' turnover complaints dismissed with prejudice in BOKF, N.A. v. JPMorgan Chase Bank, N.A., 518 B.R. 740 (Bankr. S.D.N.Y. Oct. 14, 2014).",
+        "steps": [
+          {
+            "id": "cramdown-notes-avoid-collateral-sale",
+            "actor": "Chapter 11 Debtors & 2L RSA Group",
+            "clause_gate": "11 U.S.C. § 1129(b)(2)(A)(i) & ICA § 1.1 ('Discharge' = Cash in Full)",
+            "move": "Confirm a cramdown plan issuing replacement notes to 1L/1.5L secured by their unaltered prepetition assets rather than selling Common Collateral or paying 1L/1.5L in cash.",
+            "effect": "Prevents a cash 'Discharge of Senior Lender Claims' while keeping underlying Common Collateral physically intact.",
+            "source_refs": [
+              "bokf-momentive-2014",
+              "momentive-ica-2012"
+            ]
+          },
+          {
+            "id": "reorg-stock-and-backstop-distribution",
+            "actor": "Reorganized Parent & 2L Noteholders",
+            "clause_gate": "ICA § 4.2 ('Common Collateral or proceeds thereof ... upon the exercise of remedies')",
+            "move": "Distribute 100% of newly issued reorganized parent common stock plus a $30M backstop fee to 2L in cancellation of 2L claims and liens.",
+            "effect": "2L captures the entire reorganized equity upside and backstop fee while senior trustees demand Section 4.2 turnover.",
+            "source_refs": [
+              "bokf-momentive-2014"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 protects junior lenders against $0-proceeds private auto-releases and UCC § 9-620 strict foreclosure without expanding senior Section 4.2 turnover beyond UCC collateral proceeds.",
+                "L2": "L2 governs split-collateral ABL Borrowing-Base reserves, IP sell-through, and going-concern Section 363 bundle appraisals without capturing Chapter 11 reorganization equity."
+              },
+              "how_stopped": "L3 expands Section 4.2 turnover beyond UCC § 9-102(a)(64) collateral proceeds to capture all cash, debt, reorganized-debtor equity securities, warrants, and subscription rights distributed in an Insolvency Proceeding on account of 2L secured or deficiency claims prior to full cash Discharge."
+            }
+          },
+          {
+            "id": "sdny-ucc-proceeds-dismissal",
+            "actor": "U.S. Bankruptcy Court (S.D.N.Y.)",
+            "clause_gate": "N.Y. UCC § 9-102(a)(64) Construction (518 B.R. 740, slip op. at 29-33)",
+            "move": "Dismisses 1L/1.5L turnover complaints with prejudice, holding new reorganized stock is proceeds of 2L's claims rather than Common Collateral and backstop fees arise from an independent post-petition contract.",
+            "effect": "2L retains 100% of reorganized common stock and $30M backstop fee free of senior turnover.",
+            "source_refs": [
+              "bokf-momentive-2014",
+              "lapaloma-2017"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Senior turnover capture of reorganized parent common stock prior to full cash Discharge of 1L debt",
+          "before_label": "Expected Senior 'Cash-First' Waterfall",
+          "after_label": "Under 518 B.R. 740 ('Common Collateral Proceeds')",
+          "closed_label": "Under L3 Plan-Equity & Claim-Turnover Rider",
+          "rows": [
+            {
+              "label": "Senior claim on reorganized equity prior to cash Discharge",
+              "before_text": "100% turned over until 1L paid in full in cash",
+              "after_text": "0% (reorg stock held outside UCC § 9-102(a)(64) proceeds)",
+              "closed_text": "100% captured via express plan-equity & claim-distribution turnover",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 0,
+              "closed_weight": 95
+            },
+            {
+              "label": "2L retention of cramdown equity & backstop economics",
+              "before_text": "Subordinated behind full 1L cash Discharge",
+              "after_text": "100% retained free of Section 4.2 waterfall",
+              "closed_text": "Held in trust for 1L until cash Discharge",
+              "polarity": "mover-gain",
+              "before_weight": 5,
+              "after_weight": 100,
+              "closed_weight": 5
+            }
+          ],
+          "footnote": "BOKF, N.A. v. JPMorgan Chase Bank, N.A. (In re MPM Silicones, LLC), 518 B.R. 740 (Bankr. S.D.N.Y. 2014); contrasted with In re La Paloma Generating Co., LLC, 595 B.R. 466 (Bankr. D. Del. 2018).",
+          "source_refs": [
+            "bokf-momentive-2014",
+            "momentive-ica-2012",
+            "lapaloma-2017"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2012-05-25"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2012-11-16"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2014-05-09"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2012-11-20"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2014-06-18"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2014-10-14"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains controlling SDNY / Delaware construction of standard UCC 'Proceeds of Common Collateral' waterfalls lacking explicit plan-equity turnover"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2012-11-16"
+          },
+          "description": "Momentive Performance Materials Inc. executed the Joinder and Supplement to its May 25, 2012 Intercreditor Agreement (filed Nov. 20, 2012 on Form 8-K EX-4.5).",
+          "source_refs": [
+            "momentive-ica-2012"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2014-10-14"
+          },
+          "description": "Judge Robert D. Drain dismissed senior trustees' Section 4.2 turnover complaints in BOKF, N.A. v. JPMorgan Chase Bank, N.A., 518 B.R. 740 (Bankr. S.D.N.Y. 2014), holding reorganized common stock is neither Common Collateral nor UCC § 9-102(a)(64) proceeds thereof.",
+          "source_refs": [
+            "bokf-momentive-2014"
+          ]
+        },
+        {
+          "kind": "closedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-12-27"
+          },
+          "description": "In In re La Paloma Generating Co., LLC (Bankr. D. Del. Dec. 27, 2018), Judge Sontchi enforced junior plan-distribution turnover where the ICA expressly defined 'exercise of remedies' to include filing a proof of claim and captured any distribution in respect of Collateral.",
+          "source_refs": [
+            "lapaloma-2017",
+            "efh-2016"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "First-Lien and 1.5-Lien Senior Secured Creditors crammed down into below-market replacement notes under 11 U.S.C. § 1129(b)(2)(A)(i) prior to full cash Discharge",
+      "moving_party": "Second-Lien Noteholders supporting a Chapter 11 cramdown plan that distributes 100% of reorganized parent common stock and rights-offering backstop economics to 2L",
+      "protection_summary": "Intercreditor Section 4.2 turnover waterfall requiring 'Discharge of Senior Lender Claims' ('payment in full in cash') before 2L retains any Common Collateral or proceeds thereof.",
+      "protection_basis": "Momentive Intercreditor Agreement § 4.2 & 11 U.S.C. § 510(a) Subordination Enforcement.",
+      "holder_exposure": "Senior lenders do not receive payment in full in cash (instead receiving 7-year Till-formula replacement notes stripped of make-whole premiums), yet cannot claw back a single share of the reorganized company's common stock or $30M backstop fee distributed to Second-Lien creditors because Section 4.2 covers only 'Common Collateral or proceeds thereof' upon an 'exercise of remedies.'",
+      "mover_optionality": "Second-Lien creditors capture 100% of the reorganized enterprise's post-emergence equity upside and backstop fees while cramming senior lenders into low-rate debt without breaching a standard lien-subordination ICA.",
+      "who": {
+        "value": "coalition",
+        "detail": "Ad hoc group of Second-Lien Noteholders executing a Restructuring Support Agreement and $600M rights-offering Backstop Agreement with the Chapter 11 debtors.",
+        "source_refs": [
+          "bokf-momentive-2014"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Enabled by cramdown confirmation under 11 U.S.C. § 1129(b)(2)(A)(i) leaving senior liens attached to underlying corporate assets rather than selling Common Collateral.",
+        "source_refs": [
+          "bokf-momentive-2014"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "ICA Section 4.2 restricted turnover strictly to 'Common Collateral or proceeds thereof received in connection with the sale or other disposition of, or collection on, such Common Collateral upon the exercise of remedies.'",
+        "source_refs": [
+          "momentive-ica-2012",
+          "bokf-momentive-2014"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Implemented openly through a court-approved Chapter 11 RSA, Backstop Agreement, and confirmed plan over senior-lender adversary complaints.",
+        "source_refs": [
+          "bokf-momentive-2014"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Turnover claims dismissed with prejudice without leave to amend as a matter of pure New York contract and UCC Article 9 law.",
+        "source_refs": [
+          "bokf-momentive-2014"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Defeats senior lenders' expected 'paid in full in cash first' intercreditor priority over Chapter 11 reorganization equity and backstop fees.",
+        "source_refs": [
+          "bokf-momentive-2014"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Because Momentive's 1L/2L Intercreditor Agreement required turnover only of 'Common Collateral or proceeds thereof' upon an 'exercise of remedies,' Second-Lien noteholders kept 100% of the reorganized parent's common stock and a $30 million backstop fee while First-Lien lenders were crammed down into low-coupon replacement notes without cash repayment."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "bokf-momentive-2014",
+      "locator": "BOKF, N.A. v. JPMorgan Chase Bank, N.A., 518 B.R. 740 (Bankr. S.D.N.Y. 2014) (slip op. at 24, 29)",
+      "text": "Application of Proceeds. After an event of default under any First lien Indebtedness has occurred ... so long as the Discharge of Senior Lender Claims has not occurred, the Common Collateral or proceeds thereof received in connection with the sale or other disposition of, or collection on, such Common Collateral upon the exercise of remedies, shall be applied by the Intercreditor Agent to the Senior Lender Claims ... As a matter of law, however, I conclude that the new stock to be distributed to the defendants under the plan is not proceeds of the Common Collateral for purposes of New York U.C.C. section 9-102(a)(64), or, for that matter, any other definition of collateral proceeds. From the perspective of the debtors, that stock is not something that any currently secured party's existing lien would attach to even under the expansive definition of \"proceeds\" in section 9-102(a)(64), because the new common stock comprises proceeds of the defendants' liens and claims, not the proceeds of the debtors' assets that constitute the Common Collateral.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the Common Collateral or proceeds thereof received in connection with the sale or other disposition of, or collection on, such Common Collateral upon the exercise of remedies",
+        "the new stock to be distributed to the defendants under the plan is not proceeds of the Common Collateral for purposes of New York U.C.C. section 9-102(a)(64)",
+        "comprises proceeds of the defendants' liens and claims, not the proceeds of the debtors' assets that constitute the Common Collateral."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Judge Drain holding that newly issued reorganized-debtor common stock distributed to 2L creditors falls completely outside a standard 'Common Collateral or proceeds thereof' turnover waterfall."
+    },
+    {
+      "source_ref": "bokf-momentive-2014",
+      "locator": "BOKF, N.A. v. JPMorgan Chase Bank, N.A., 518 B.R. 740 (Bankr. S.D.N.Y. 2014) (slip op. at 30, 33)",
+      "text": "But, more importantly, the property constituting the Common Collateral has stayed the same. There has been no economic event altering the nature of those assets that gives rise to proceeds. Instead, the defendants now have a right to receive new stock in the reorganized enterprise in return for the discharge of their prior liens and claims; the debtors have not received such stock in lieu of any Common Collateral, which fully remains, again, subject to the plaintiffs' liens. ... I therefore will dismiss the complaints' claim premised on the alleged breach of section 4.2 of the Intercreditor Agreement arising from the defendants' receipt and retention of new common stock as their distribution under the chapter 11 plan, because such stock is neither Common Collateral nor the proceeds of Common Collateral.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "There has been no economic event altering the nature of those assets that gives rise to proceeds.",
+        "such stock is neither Common Collateral nor the proceeds of Common Collateral."
+      ],
+      "highlight_role": "documentary",
+      "caption": "Dismissal with prejudice of senior lenders' Section 4.2 turnover claim because cramdown plan confirmation leaves the underlying Common Collateral unaltered."
+    }
+  ],
+  "interpretation": {
+    "position": "Standard lien-subordination waterfalls tied to 'Common Collateral or proceeds thereof ... upon the exercise of remedies' silently fail in the exact scenario where senior lenders need them most: a Chapter 11 cramdown plan that leaves senior liens attached to replacement notes while handing 100% of reorganized equity to junior lienholders.",
+    "strongest_counterargument": "Lien subordination intentionally differs from payment/claim subordination: senior lenders bargained solely for priority over shared collateral assets (which remained 100% encumbered by their cramdown replacement notes), leaving junior creditors free to exchange deficiency and junior claims for enterprise equity.",
+    "response": "Senior lenders defining 'Discharge' as 'payment in full in cash' expect cash satisfaction before junior tranches capture enterprise value; as La Paloma confirmed four years later, senior drafters can close that gap cleanly by extending Section 4.2 turnover to all plan distributions (including reorganization equity) received on account of junior claims prior to cash Discharge.",
+    "outcome": "upheld",
+    "source_refs": [
+      "bokf-momentive-2014",
+      "lapaloma-2017",
+      "efh-2016"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "U.S. Bankruptcy Court for the Southern District of New York (518 B.R. 740, Oct. 14, 2014) and District of Delaware (546 B.R. 566; 595 B.R. 466) construing New York-law Intercreditor Agreements under 11 U.S.C. § 510(a) and N.Y. UCC § 9-102(a)(64).",
+    "reviewed_sources": [
+      {
+        "id": "bokf-momentive-2014",
+        "kind": "opinion",
+        "title": "BOKF, N.A. v. JPMorgan Chase Bank, N.A. (In re MPM Silicones, LLC), 518 B.R. 740 (Bankr. S.D.N.Y. Oct. 14, 2014)",
+        "publisher": "U.S. Bankruptcy Court for the Southern District of New York",
+        "citation": "Case No. 14-22503-rdd, Adv. Proc. No. 14-08247-rdd, 518 B.R. 740 (slip op. pp. 1-36)",
+        "pin_cite": "slip op. at 9-10, 23-35 (Drain, J., Holding Reorganized Parent Common Stock and $30M Backstop Charge Are Neither Common Collateral Nor UCC § 9-102(a)(64) Proceeds)",
+        "url": "https://www.nysb.uscourts.gov/sites/default/files/opinions/251423_60_opinion.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Decided Oct. 14, 2014",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "momentive-ica-2012",
+        "kind": "agreement",
+        "title": "Momentive Performance Materials Inc. Joinder and Supplement to Intercreditor Agreement (dated Nov. 16, 2012)",
+        "publisher": "SEC EDGAR (Momentive Performance Materials Inc. Form 8-K Exhibit 4.5)",
+        "citation": "CIK 0001405041, Acc. No. 0001193125-12-477510, EX-4.5 (filed Nov. 20, 2012)",
+        "pin_cite": "Incorporating May 25, 2012 Intercreditor Agreement §§ 4.2 ('Application of Proceeds') & 5.4 ('Rights As Unsecured Creditors')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1405041/000119312512477510/d441647dex45.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Execution Version dated Nov. 16, 2012",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "lapaloma-2017",
+        "kind": "opinion",
+        "title": "In re La Paloma Generating Company, LLC, 595 B.R. 466 (Bankr. D. Del. Dec. 27, 2018)",
+        "publisher": "U.S. Bankruptcy Court for the District of Delaware",
+        "citation": "Case No. 16-12700 (CSS) (slip op. pp. 1-20)",
+        "pin_cite": "slip op. at 8-18 (Sontchi, J., Enforcing Junior Plan-Distribution Turnover Where ICA Captured Proof-of-Claim Filings and Any Collateral Distribution)",
+        "url": "https://www.deb.uscourts.gov/sites/deb/files/opinions/opinion-motion-enforce-intercreditor-agreement-hearing-11617_0.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Decided Dec. 27, 2018",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "efh-2016",
+        "kind": "opinion",
+        "title": "Delaware Trust Co. v. Wilmington Trust, N.A. (In re Energy Future Holdings Corp.), 546 B.R. 566 (Bankr. D. Del. 2016)",
+        "publisher": "U.S. Bankruptcy Court for the District of Delaware",
+        "citation": "Case No. 14-10979 (CSS), Adv. Pro. No. 15-51239 (CSS) (slip op. pp. 1-39)",
+        "pin_cite": "slip op. at 8-11, 26-34 (Sontchi, J., Holding Chapter 11 Plan Distributions Are Not Proceeds Received Upon Exercise of Remedies)",
+        "url": "https://www.deb.uscourts.gov/sites/deb/files/opinions/dtc-opinion-partially-vacate-judgment_0.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Opinion in Adv. Pro. No. 15-51239",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Distinct from LVE-2026-0042 (which covers Momentive's Second Circuit indenture make-whole and Till cramdown-rate rulings under the Senior Notes Indentures); this advisory isolates the separate October 14, 2014 1L/2L Intercreditor Agreement adversary ruling in BOKF v. JPMorgan (518 B.R. 740)."
+    ],
+    "documents_not_reviewed": [
+      "Post-2014 appellate settlement stipulations following the Second Circuit's 2017 cramdown-interest remand."
+    ],
+    "non_claims": [
+      "Where a third-party buyer purchases the debtor's underlying collateral assets in exchange for buyer stock, Judge Drain noted at slip op. p. 33 that such third-party buyer stock would constitute UCC proceeds of Common Collateral, unlike newly issued equity of the reorganized debtor itself."
+    ]
+  },
+  "detection_prompt": "When reviewing a 1L/2L or Pari-Passu Intercreditor Agreement from the senior-lender side, inspect Section 4.1 / 4.2 ('Application of Proceeds' / 'Payment Over'): flag any waterfall restricted to 'Common Collateral or proceeds thereof' or gated on 'upon the exercise of remedies,' and verify whether newly issued reorganized-debtor equity, warrants, backstop fees, and deficiency-claim plan distributions are explicitly captured prior to full cash Discharge.",
+  "related_advisories": [
+    "LVE-2026-0042",
+    "LVE-2027-0028",
+    "LVE-2027-0031"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

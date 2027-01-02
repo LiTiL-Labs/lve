@@ -1,0 +1,356 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0008",
+  "revision": 1,
+  "pin": "LVE-2027-0008@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0008",
+  "json_url": "https://lve.litil.ai/LVE-2027-0008.json",
+  "legacy_aliases": [],
+  "title": "The Atlas MF Mezzanine UCC Article 9 Equity-Auction Title Cutoff & Post-Sale Unwind Bar",
+  "historical_tag": "(Atlas MF Mezzanine Borrower, LLC v. Macquarie Texas Loan Holder LLC, N.Y. App. Div. 2019)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1061@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York (NY UCC §§ 9-610, 9-617, 9-623 & 9-625)",
+  "affected_instrument": "Atlas MF Mezzanine Borrower, LLC $71,000,000 Mezzanine Loan & Pledge and Security Agreement (100% Equity Interest in Holding Company Owning 11 Multifamily Apartment Complexes), adjudicated in Atlas MF Mezzanine Borrower, LLC v. Macquarie Texas Loan Holder LLC, 174 A.D.3d 150, 105 N.Y.S.3d 59, 2019 NY Slip Op 04495 (N.Y. App. Div. 1st Dep't June 6, 2019)",
+  "proposition": "Because a commercial real-estate mezzanine loan is secured by a personal-property UCC Article 9 pledge of LLC equity rather than a real-property mortgage, the lender can notice and close a non-judicial UCC Section 9-610 auction in weeks without court supervision; in Atlas MF Mezzanine Borrower, LLC v. Macquarie Texas Loan Holder LLC (174 A.D.3d 150), after Macquarie rejected borrower Atlas's higher auction bid on procedural grounds and closed the sale of 100% of the holding-company equity over 11 apartment properties to third-party KKR, the First Department held that once a UCC foreclosure sale closes, NY UCC Sections 9-617 and 9-625 permanently bar courts from unwinding, voiding, or setting aside the transfer (even if the lender and buyer allegedly acted in bad faith or rigged a commercially unreasonable auction), confining the wiped-out borrower strictly to contested post-hoc money damages.",
+  "mechanics": [
+    "In December 2013, Atlas MF Mezzanine Borrower, LLC borrowed $71 million from Macquarie Texas Loan Holder LLC maturing January 2, 2017, secured by a UCC Article 9 pledge of 100% of Atlas's membership interest in the holding company owning 11 Texas multifamily apartment complexes. When refinancing slipped past maturity and short-term forbearance expired, Macquarie noticed a non-judicial public UCC Section 9-610 auction of the pledged equity.",
+    "After courts denied Atlas a pre-sale preliminary injunction (because loss of commercial investment real estate is compensable in money damages under New York injunction law), Atlas bid higher than competing bidder KKR REPA AIV-2 L.P. at the auction, but Macquarie rejected Atlas's bid for failing strict auction bidding conditions and closed the transfer of the holding company's equity to KKR. Atlas sued Macquarie and KKR for declaratory and permanent injunctive relief under NY UCC Sections 9-617(b) and 9-625(a) to declare the sale void and unwind title based on alleged commercial unreasonableness and bad-faith collusion.",
+    "Reversing Supreme Court and dismissing all claims seeking to unwind the sale or hold KKR liable (174 A.D.3d 150, 152-153, 159-163, June 6, 2019), Justice Kapnick held for a unanimous First Department panel that 'if UCC sales could be unwound, it would only serve to muddy the waters surrounding nonjudicial sales conducted pursuant to article 9 of the UCC, and to deter potential buyers from bidding': under NY UCC Section 9-617(a)(1), disposition transfers all of the debtor's rights in the collateral (leaving a non-good-faith transferee subject at most to competing subordinate liens under § 9-617(b), never debtor title restoration), while Section 9-625(a)'s injunctive authorization applies only while the secured party 'is not proceeding' in compliance prior to consummation, leaving a post-closing borrower zero equitable right to recover its properties."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "atlas-mf-ucc9-mezzanine-auction-unwind-cutoff",
+        "mode": "contract",
+        "class_pin": "LVC-1061@1",
+        "scenario_title": "Non-judicial UCC § 9-610 mezzanine equity auction closes after pre-sale TRO denial and permanently cuts off equitable title recovery",
+        "premise": "A $71M mezzanine loan secured by 100% of the holding-company equity over 11 apartment complexes matures during refinancing delays; Lender notices a non-judicial UCC § 9-610 public auction, disqualifies Borrower's higher bid on procedural conditions, and closes the sale to a third-party fund.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "atlas-mf-1stdept-2019",
+          "ucc-9-617-cornell",
+          "ucc-9-625-cornell"
+        ],
+        "record_outcome": "First Department reversed trial court and dismissed all equitable unwind, declaratory, and buyer tortious-interference claims in 174 A.D.3d 150 (June 6, 2019).",
+        "steps": [
+          {
+            "id": "nonjudicial-ucc-auction-and-bid-rejection",
+            "actor": "Mezzanine Lender (Macquarie)",
+            "clause_gate": "Pledge Agreement & NY UCC § 9-610 Public Disposition",
+            "move": "Notices non-judicial UCC public equity auction upon maturity default, defeats pre-sale TRO on 'money damages are adequate' grounds, rejects Borrower's competing bid on procedural rules, and closes equity transfer to KKR.",
+            "effect": "Transfers 100% of holding-company LLC equity and indirect control of all 11 apartment properties to third-party buyer.",
+            "source_refs": [
+              "atlas-mf-1stdept-2019"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 protects mezzanine lenders against senior intercreditor cure caps and replacement-guaranty tails, leaving the mezzanine borrower's own UCC § 9-610 auction notice and bid-qualification exposure open."
+              },
+              "how_stopped": "L2 embeds mandatory 45-day institutional marketing, non-discriminatory bidder deposit rules, and equal-terms borrower bidding / UCC § 9-623 payoff redemption mechanics into the Mezzanine Pledge Agreement prior to disposition."
+            }
+          },
+          {
+            "id": "borrower-post-sale-unwind-suit",
+            "actor": "Mezzanine Borrower (Atlas)",
+            "clause_gate": "NY UCC §§ 9-617(b) & 9-625(a)",
+            "move": "Sues Lender and Buyer seeking declaratory and permanent injunctive relief setting aside the sale as commercially unreasonable and collusive in bad faith.",
+            "effect": "Trial court initially allows equitable unwind claims past motion to dismiss, triggering First Department appeal.",
+            "source_refs": [
+              "atlas-mf-1stdept-2019"
+            ]
+          },
+          {
+            "id": "first-department-absolute-unwind-bar",
+            "actor": "N.Y. Appellate Division, First Department",
+            "clause_gate": "NY UCC §§ 9-617(a)(1) & 9-625(a)-(b) (174 A.D.3d at 152-153, 159-163)",
+            "move": "Holds that completed UCC Article 9 sales transfer all debtor rights and can never be judicially unwound even on bad-faith allegations, confining Borrower strictly to § 9-625(b) money damages against Lender.",
+            "effect": "Borrower permanently loses all 11 apartment complexes.",
+            "source_refs": [
+              "atlas-mf-1stdept-2019",
+              "ucc-9-617-cornell",
+              "ucc-9-625-cornell"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Mezzanine borrower title retention & post-default equity salvage across 11-property portfolio",
+          "before_label": "Mortgage-Style Judicial Redemption",
+          "after_label": "Under Atlas MF 174 A.D.3d 150 Rule",
+          "closed_label": "Under L2 45-Day Safe-Harbor Pledge Rider",
+          "rows": [
+            {
+              "label": "Borrower ability to salvage portfolio or unwind flawed sale",
+              "before_text": "Multi-month judicial process & pre-gavel equitable stay",
+              "after_text": "0% title recovery post-closing; damages-only § 9-625(b) suit",
+              "closed_text": "45-day marketing floor + equal-terms borrower bid/redemption",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 10,
+              "closed_weight": 80
+            },
+            {
+              "label": "Finality of rapid non-judicial UCC equity takeover",
+              "before_text": "Subject to post-sale bad-faith rescission claims",
+              "after_text": "100% irreversible title cutoff upon auction closing",
+              "closed_text": "Finality earned only after 45-day safe-harbor compliance",
+              "polarity": "mover-gain",
+              "before_weight": 25,
+              "after_weight": 100,
+              "closed_weight": 40
+            }
+          ],
+          "footnote": "Atlas MF Mezzanine Borrower, LLC v. Macquarie Texas Loan Holder LLC, 174 A.D.3d 150, 105 N.Y.S.3d 59 (1st Dep't 2019); NY UCC §§ 9-617 & 9-625.",
+          "source_refs": [
+            "atlas-mf-1stdept-2019",
+            "ucc-9-617-cornell",
+            "ucc-9-625-cornell"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2013-12-30"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2017-01-02"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2017-02-15"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2017-02-14"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2017-02-14"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2019-06-06"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Binding New York First Department precedent governing UCC Article 9 mezzanine equity auctions"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2013-12-30"
+          },
+          "description": "Atlas MF Mezzanine Borrower, LLC executed the $71M mezzanine loan and UCC Article 9 equity pledge with Macquarie Texas Loan Holder LLC maturing January 2, 2017.",
+          "source_refs": [
+            "atlas-mf-1stdept-2019"
+          ]
+        },
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-02-14"
+          },
+          "description": "Following maturity default and notice of public UCC § 9-610 sale, Atlas sought pre-sale injunctive relief, failed to halt the auction, had its bid disqualified, and saw 100% of holding-company equity transferred to KKR.",
+          "source_refs": [
+            "atlas-mf-1stdept-2019"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2019-06-06"
+          },
+          "description": "New York Appellate Division, First Department issued 174 A.D.3d 150 dismissing all claims to unwind or void the completed UCC equity sale and confining Atlas solely to NY UCC § 9-625(b) damages claims against Macquarie.",
+          "source_refs": [
+            "atlas-mf-1stdept-2019",
+            "ucc-9-617-cornell",
+            "ucc-9-625-cornell"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Commercial real-estate Mezzanine Borrower / equity sponsor pledging 100% of property-owning holding-company membership interests under NY UCC Article 9",
+      "moving_party": "Mezzanine Lender (Macquarie) and third-party distressed UCC auction buyer (KKR REPA AIV-2 L.P.) closing a rapid non-judicial UCC § 9-610 equity disposition",
+      "protection_summary": "Equitable ownership of underlying commercial real-estate portfolio and statutory UCC § 9-610(b) requirement that every aspect of collateral disposition be commercially reasonable.",
+      "protection_basis": "NY UCC §§ 9-610(b), 9-617(b), 9-623 (Redemption Prior to Disposition) & 9-625(a)-(b).",
+      "holder_exposure": "Caught in a procedural pincer: New York trial courts routinely deny pre-auction TROs on commercial real-estate equity pledges because investment loss is deemed calculable in money damages, yet the instant the auction gavel falls and equity transfers, Atlas MF permanently extinguishes any judicial power to unwind even a rigged or commercially unreasonable sale, stripping 100% of portfolio upside and tax basis.",
+      "mover_optionality": "Mezzanine lender sets tight pre-qualification deposit and timeline rules under UCC § 9-610, closes a rapid transfer to a third-party buyer (or credit-bids), and locks in irreversible title transfer immune from post-closing equitable rescission.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Mezzanine Lender notices and conducts a non-judicial UCC § 9-610 public disposition without judicial foreclosure process.",
+        "source_refs": [
+          "atlas-mf-1stdept-2019",
+          "ucc-9-617-cornell"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Operates in the narrow window between maturity/payment default and consummation of the UCC § 9-610 auction transfer (cutting off UCC § 9-623 redemption immediately upon disposition).",
+        "source_refs": [
+          "atlas-mf-1stdept-2019",
+          "ucc-9-617-cornell"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "First Department construed NY UCC § 9-617(a)(1) ('transfers to a transferee for value all of the debtor's rights') and § 9-625(a)'s present-tense 'is not proceeding' wording to bar post-sale unwinding.",
+        "source_refs": [
+          "atlas-mf-1stdept-2019",
+          "ucc-9-617-cornell",
+          "ucc-9-625-cornell"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Requires only reasonable pre-disposition notification under NY UCC §§ 9-611 to 9-613 (often 10 to 30+ days in commercial mezzanine practice absent bespoke marketing floors).",
+        "source_refs": [
+          "atlas-mf-1stdept-2019"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Completed UCC equity transfer is 100% irreversible as to title; borrower's sole surviving remedy is a multi-year contested valuation suit for money damages against the lender under UCC § 9-625(b).",
+        "source_refs": [
+          "atlas-mf-1stdept-2019",
+          "ucc-9-625-cornell"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Permanent, non-rescindable loss of 100% equity ownership and governance over 11 underlying apartment complexes.",
+        "source_refs": [
+          "atlas-mf-1stdept-2019"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "New York courts regularly refuse to enjoin a pending UCC mezzanine foreclosure because real-estate investment loss is compensable in damages, and under Atlas MF the moment the auction closes NY UCC Sections 9-617 and 9-625 make the title transfer permanently un-unwindable even if the auction was commercially unreasonable or tainted by bad faith."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "atlas-mf-1stdept-2019",
+      "locator": "Atlas MF Mezzanine Borrower, LLC v. Macquarie Tex. Loan Holder LLC, 174 A.D.3d 150, 152-153 (1st Dep't 2019)",
+      "text": "Here, plaintiff Atlas MF Mezzanine Borrower, LLC (Atlas), the debtor, is asking this Court to unwind a UCC sale of the equity interest in 11 commercial properties, which was collateral for Atlas's $71 million mezzanine loan, borrowed from defendant Macquarie Texas Loan Holder LLC (Macquarie), the secured creditor. It is difficult to see how such an action would simplify the laws governing commercial transactions. Rather, if UCC sales could be unwound, it would only serve to muddy the waters surrounding nonjudicial sales conducted pursuant to article 9 of the UCC, and to deter potential buyers from bidding in nonjudicial sales, which would, in turn, harm the debtor and the secured party attempting to collect after a default.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "asking this Court to unwind a UCC sale of the equity interest in 11 commercial properties",
+        "if UCC sales could be unwound, it would only serve to muddy the waters surrounding nonjudicial sales conducted pursuant to article 9 of the UCC"
+      ],
+      "highlight_role": "documentary",
+      "caption": "First Department holding that completed UCC Article 9 mezzanine equity foreclosure sales cannot be judicially unwound."
+    },
+    {
+      "source_ref": "atlas-mf-1stdept-2019",
+      "locator": "Atlas MF Mezzanine Borrower, LLC v. Macquarie Tex. Loan Holder LLC, 174 A.D.3d 150, 159 (1st Dep't 2019)",
+      "text": "However, Atlas's interpretation of UCC 9-617 is incorrect. UCC 9-617, Rights of Transferee of Collateral, details the effect of a secured party's disposition of the collateral after default. [FN3] Specifically, a disposition \"(1) transfers to a transferee for value all of the debtor's rights in the collateral; (2) discharges the security interest under which the disposition is made; and (3) discharges any subordinate security interest or other subordinate lien\" (UCC 9-617 [a]).",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Atlas's interpretation of UCC 9-617 is incorrect.",
+        "transfers to a transferee for value all of the debtor's rights in the collateral"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "NY UCC § 9-617(a)(1) stripping 100% of the mezzanine borrower's equity rights upon disposition regardless of post-sale bad-faith or commercial-unreasonableness challenges."
+    }
+  ],
+  "interpretation": {
+    "position": "Pairing New York's high CPLR 6301 irreparable-harm bar against pre-auction mezzanine injunctions (Broadway 500 West Monroe) with Atlas MF's absolute post-auction unwind bar creates a one-way ratchet where any mezzanine borrower that fails to obtain a pre-sale stay or file Chapter 11 before gavel drop permanently loses its properties.",
+    "strongest_counterargument": "Non-judicial UCC Article 9 auctions price efficiently only if third-party institutional bidders like KKR know their closed title cannot be tied up for years in post-hoc equitable rescission suits by defaulted sponsors.",
+    "response": "Protecting closed third-party title makes ex-ante UCC Section 9-603(a) pledge-agreement safeguards essential: borrowers must write mandatory 45-to-60-day marketing periods, transparent equal-footing borrower bidding rights, and payoff redemption mechanics directly into the Pledge Agreement so compliance is enforceable before the gavel falls.",
+    "outcome": "upheld",
+    "source_refs": [
+      "atlas-mf-1stdept-2019",
+      "ucc-9-617-cornell",
+      "ucc-9-625-cornell"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York Appellate Division, First Department binding precedent applying NY UCC Article 9 (174 A.D.3d 150, June 6, 2019).",
+    "reviewed_sources": [
+      {
+        "id": "atlas-mf-1stdept-2019",
+        "kind": "opinion",
+        "title": "Atlas MF Mezzanine Borrower, LLC v. Macquarie Texas Loan Holder LLC, 174 A.D.3d 150, 105 N.Y.S.3d 59 (1st Dep't June 6, 2019)",
+        "publisher": "New York State Law Reporting Bureau (Official Reports)",
+        "citation": "174 A.D.3d 150, 2019 NY Slip Op 04495",
+        "pin_cite": "174 A.D.3d at 152-155, 158-166 (Kapnick, J., Holding Completed UCC Art. 9 Equity Sales Cannot Be Unwound Under §§ 9-617 & 9-625)",
+        "url": "https://www.nycourts.gov/reporter/3dseries/2019/2019_04495.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Decided June 6, 2019",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ucc-9-617-cornell",
+        "kind": "statute",
+        "title": "Uniform Commercial Code § 9-617 (Rights of Transferee of Collateral)",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "citation": "U.C.C. § 9-617(a)-(c)",
+        "pin_cite": "§ 9-617(a)(1) (Transfer of All Debtor's Rights Upon Disposition) & § 9-617(b)-(c) (Good-Faith vs. Other Transferees)",
+        "url": "https://www.law.cornell.edu/ucc/9/9-617",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ucc-9-625-cornell",
+        "kind": "statute",
+        "title": "Uniform Commercial Code § 9-625 (Remedies for Secured Party's Failure to Comply with Article)",
+        "publisher": "Legal Information Institute, Cornell Law School",
+        "citation": "U.C.C. § 9-625(a)-(b)",
+        "pin_cite": "§ 9-625(a) ('Is Not Proceeding' Pre-Consummation Injunctive Relief) & § 9-625(b) (Post-Disposition Monetary Damages)",
+        "url": "https://www.law.cornell.edu/ucc/9/9-625",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates completed NY UCC Article 9 dispositions of pledged LLC/LP equity interests outside an active pre-sale Chapter 11 automatic stay."
+    ],
+    "documents_not_reviewed": [
+      "Permanent Editorial Board for the UCC Commentary No. 22 (Aug. 2020), which criticized Atlas MF's reading of § 9-617(c) as to non-good-faith transferees without altering binding First Department precedent."
+    ],
+    "non_claims": [
+      "Atlas MF did not extinguish Atlas's post-sale monetary damages cause of action against lender Macquarie under NY UCC § 9-625(b) for alleged commercial unreasonableness."
+    ]
+  },
+  "detection_prompt": "In every CRE Mezzanine Pledge and Security Agreement governed by New York UCC Article 9, verify whether Section 9-603(a) safe-harbor disposition standards are negotiated upfront: flag any short (<30-day) public-sale notice window, discretionary lender power to disqualify borrower/affiliate refinancing bids on asymmetric deposit rules, or absence of an express pre-auction redemption / cure standstill prior to irreversible NY UCC § 9-617 title transfer.",
+  "related_advisories": [
+    "LVE-2027-0004",
+    "LVE-2026-0193",
+    "LVE-2026-0080"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

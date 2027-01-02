@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0007",
+  "revision": 1,
+  "pin": "LVE-2027-0007@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0007",
+  "json_url": "https://lve.litil.ai/LVE-2027-0007.json",
+  "legacy_aliases": [],
+  "title": "The TeraWulf / Anthropic / Google & Cerebras AI Data-Center Stack: Last-Hall Backstop Deferral, 120-Day Zero-Rent Rejection Walk & Unconditional Take-or-Pay Tariff Pass-Through",
+  "historical_tag": "(TeraWulf / Anthropic / Google CSA, Nov. 2026; Cipher / Fluidstack / Google RA, Nov. 2025; Digi Power X / Cerebras MSA, May 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1061@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Corporate Governance"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Raylan Data LLC / TeraWulf Inc. / Anthropic, PBC / Google LLC Form of Credit Support Agreement §§ 2.g, 4.a, 4.c-4.f (Form 8-K EX-10.1, filed Nov. 4, 2026) and Cipher Barber Lake LLC / Fluidstack USA II Inc. / Google LLC Amended and Restated Recognition Agreement §§ 2.c, 4.a-4.c & Schedule D (Form 8-K EX-10.1, filed Nov. 20, 2025), paired with Digi Power X Inc. / Cerebras Systems Inc. Data Center Colocation and Master Services Agreement §§ 6.1(c), 6.8, 7.1, 7.3, 12.1-12.4 & 14.1(e) (Form 8-K EX-10.1, dated May 4, 2026, filed May 8, 2026)",
+  "proposition": "Publicly filed 2025-2026 hyperscale AI data-center contracts expose project lenders on one side and AI compute tenants on the other to asymmetric power and credit-support traps: under TeraWulf's November 4, 2026 Anthropic/Google Credit Support Agreement (and Cipher Mining's November 20, 2025 Fluidstack/Google Recognition Agreement), Google's backstop does not even take effect until 'the Commencement Date for the last Data Hall to be delivered pursuant to the Lease,' lets Google elect a 'Google Rejection Option' (whenever installed TPU Pods consume <50% of Tenant Critical Power, after Year 6, or by silent 30-day default) that terminates the lease for a debt-capped fee while giving Google 120 days of $0-Rent facility occupancy to remove its TPU Pods plus an equity slice of the Landlord SPV (or else assume at discounted Schedule D Modified Rent Rates with an Early Termination Right), whereas Digi Power X's May 4, 2026 Cerebras Systems MSA locks the AI tenant into an unconditional 100% take-or-pay Colocation Fee with uncapped pass-through of all new utility demand, capacity, and transmission tariffs while classifying external grid curtailments as Force Majeure earning $0 SLA credits and $0 fee abatement.",
+  "mechanics": [
+    "Under the TeraWulf / Raylan Data LLC / Anthropic, PBC / Google LLC Form of Credit Support Agreement (EX-10.1, Nov. 4, 2026, § 4.a), Google's Section 4 backstop obligations 'shall only be effective upon the occurrence of the Commencement Date for the last Data Hall to be delivered pursuant to the Lease (such date, the \"CSA Effective Date\")': if Anthropic suffers an Insolvency Event or payment default while Data Halls 1 through N-1 are operational and the final Data Hall is still under construction, Landlord cannot deliver a Default Trigger Notice unless Landlord funds completion of the entire remaining campus out of pocket and satisfies Google's own determination of Commencement Date Conditions.",
+    "Once active, upon a Tenant default or insolvency, Google has a 30-day Verification Period (expandable via a Deferral Option) to choose between (1) the 'Google Rejection Option' (available immediately whenever 'the TPU Pods installed within the Building, when in operation, are capable of consuming less than fifty percent (50%) of the Tenant Critical Power,' at any time after Year 6, or automatically by deemed election if Google stays silent at Day 30 after Year 6), which terminates the Lease for a declining debt-capped Termination Fee, releases Tenant from future Lease obligations, grants Google a 120-day Access Period at $0 Rent ('no Rent will be payable if termination of the Lease is pursuant to Google's election (or deemed election) of the Google Rejection Option,' § 2.g) to extract its TPU Pods, and entitles Google to acquire a 'Google Equity Interest' in Landlord equal to Termination Fee / Total Development Cost (§ 4.e; mandatory in Cipher/Fluidstack § 4.b), or (2) the 'Google Assumption Option,' which self-executes in 15-30 days even without Landlord's signature and rewrites the lease onto Schedule D ('Google's Early Lease Termination Right' and 'Modified Rent Rates for Google' in Cipher EX-10.1 § 4.c(1)).",
+    "On the opposite side of the market, Digi Power X Inc.'s May 4, 2026 Data Center Colocation and Master Services Agreement with Cerebras Systems Inc. (15 MW Phase 1 + 25 MW Phase 2, EX-10.1) makes the monthly Colocation Fee an unconditional take-or-pay obligation that 'shall not be reduced, abated, or offset by reason of ... any curtailment of Customer's operations' (§ 6.1(c)), passes 100% of post-Effective-Date utility demand charges, capacity charges, transmission/distribution tariffs, and governmental surcharges straight through to Customer uncapped (§ 6.8), and defines 'utility grid failures or curtailments beyond the Facility's point of interconnection' as a Force Majeure Event (§ 14.1(e)) that expressly does NOT excuse Customer's payment obligations (§ 14.1) while carving Force Majeure outages completely out of 'Unplanned Downtime' (§ 7.1) and SLA Service Credits (§ 7.3)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "hyperscale-ai-csa-deferral-and-curtailment-pass-through",
+        "mode": "contract",
+        "class_pin": "LVC-1061@1",
+        "scenario_title": "Pre-final-hall tenant insolvency or <50% TPU deployment triggers zero-rent rejection walk while direct AI tenant absorbs dark-rack curtailment fees",
+        "premise": "On Campus A, Tenant defaults either before the final Data Hall reaches RFS or while installed TPU Pods draw 45% of Tenant Critical Power; on Facility B, regional utility peak-load curtailments and a new large-load transmission tariff hit an AI compute cluster.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "terawulf-anthropic-google-csa-2026",
+          "cipher-fluidstack-google-ra-2025",
+          "digipower-cerebras-msa-2026"
+        ],
+        "record_outcome": "Expressly codified across TeraWulf / Anthropic / Google CSA (EX-10.1, Nov. 4, 2026), Cipher / Fluidstack / Google RA (EX-10.1, Nov. 20, 2025), and Digi Power X / Cerebras MSA (EX-10.1, May 8, 2026).",
+        "steps": [
+          {
+            "id": "last-hall-backstop-gap-or-tpu-trigger",
+            "actor": "Backstop Hyperscaler (Google LLC)",
+            "clause_gate": "CSA § 4.a (Last-Data-Hall Effective Date) & § 4.e (<50% TPU Trigger)",
+            "move": "Withholds Section 4 backstop activation until Landlord funds completion of the final Data Hall, or invokes the <50% TPU Equipment Capacity Trigger (or post-Year-6 window) to elect the Google Rejection Option.",
+            "effect": "Terminates the multi-year AI lease for a declining debt-capped Termination Fee instead of full contracted rent.",
+            "source_refs": [
+              "terawulf-anthropic-google-csa-2026",
+              "cipher-fluidstack-google-ra-2025"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 governs CMBS appraisal reductions, CRE rent lockboxes, and mezzanine loan cures without addressing AI data-center credit support or colocation curtailment.",
+                "L2": "L2 addresses ground-lease New Lease waivers and UCC equity-auction marketing, leaving last-hall backstop gaps and grid-curtailment take-or-pay billing open."
+              },
+              "how_stopped": "L3 attaches hyperscale credit support pro-rata on each Data Hall Commencement Date (covering incurred Project Debt pre-delivery), charges full Per Diem Rent during any 120-day removal window, and abates fixed Colocation Fees pro-rata when external grid curtailments exceed 24 hours per month."
+            }
+          },
+          {
+            "id": "zero-rent-120-day-tpu-removal-and-equity-slice",
+            "actor": "Backstop Hyperscaler (Google LLC)",
+            "clause_gate": "CSA §§ 2.g & 4.e / Cipher RA §§ 2.c & 4.b",
+            "move": "Occupies the terminated data center for up to 120 days at $0 Per Diem Rent to de-install TPU Pods while taking a Google Equity Interest slice in Landlord equal to Termination Fee / Total Development Cost.",
+            "effect": "Blocks Landlord from re-letting the halls for four months without rent revenue and dilutes Sponsor's residual SPV equity.",
+            "source_refs": [
+              "terawulf-anthropic-google-csa-2026",
+              "cipher-fluidstack-google-ra-2025"
+            ]
+          },
+          {
+            "id": "unabated-curtailment-billing-and-tariff-pass-through",
+            "actor": "Colocation Operator (Facility B)",
+            "clause_gate": "Cerebras MSA §§ 6.1(c), 6.8, 7.1 & 14.1(e)",
+            "move": "Bills AI tenant 100% unconditional take-or-pay Colocation Fees plus uncapped new utility demand/transmission charges during external utility grid curtailments while awarding $0 SLA Service Credits because grid curtailment is Force Majeure.",
+            "effect": "AI tenant pays higher monthly charges for dark, curtailed compute racks with zero SLA offset.",
+            "source_refs": [
+              "digipower-cerebras-msa-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "AI data-center developer backstop recovery & AI tenant power/curtailment protection",
+          "before_label": "Full Lease Guaranty & All-In Uptime SLA",
+          "after_label": "Under Google CSA/RA & Cerebras MSA",
+          "closed_label": "Under L3 Pro-Rata CSA & Curtailment Abatement",
+          "rows": [
+            {
+              "label": "Developer rent/equity protection & Tenant outage relief",
+              "before_text": "Phase-1 backstop; SLA credit or rent abatement on outage",
+              "after_text": "Last-hall cliff + 120d $0-rent walk; $0 credit on grid curtailment",
+              "closed_text": "Hall-by-hall backstop + paid access; >24h curtailment fee abatement",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 20,
+              "closed_weight": 85
+            },
+            {
+              "label": "Mover power to shed lease tail or bill dark curtailed MW",
+              "before_text": "Backstop covers lease; Operator bears power-delivery SLA",
+              "after_text": "Debt-cap exit + free 120d holdover; 100% fee + uncapped tariff hike",
+              "closed_text": "Paid removal holdover + shared tariff/curtailment risk",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "TeraWulf / Anthropic / Google CSA (EX-10.1, Nov. 4, 2026); Cipher / Fluidstack / Google RA (EX-10.1, Nov. 20, 2025); Digi Power X / Cerebras MSA (EX-10.1, May 8, 2026).",
+          "source_refs": [
+            "terawulf-anthropic-google-csa-2026",
+            "cipher-fluidstack-google-ra-2025",
+            "digipower-cerebras-msa-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-11-20"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-05-04"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2025-2026 SEC EDGAR hyperscale AI data-center colocation and backstop contracts"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-11-20"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2025-2026 SEC EDGAR AI data-center contract stacks as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR AI infrastructure discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active market baseline across GPU/TPU neocloud backstops and AI colocation MSAs"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-11-20"
+          },
+          "description": "Cipher Barber Lake LLC, Fluidstack USA II Inc., and Google LLC executed the Amended and Restated Recognition Agreement (filed Nov. 20, 2025 on Form 8-K EX-10.1) establishing the Google Rejection Option ($0 Transition Rent + Google Equity Interest) and Schedule D Modified Rent / Early Termination novation.",
+          "source_refs": [
+            "cipher-fluidstack-google-ra-2025"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-05-04"
+          },
+          "description": "Digi Power X Inc. and Cerebras Systems Inc. executed their 40 MW Data Center Colocation and Master Services Agreement (filed May 8, 2026 on Form 8-K EX-10.1) combining unconditional take-or-pay fees, uncapped utility demand/transmission tariff pass-throughs, and Force Majeure grid-curtailment SLA exclusions.",
+          "source_refs": [
+            "digipower-cerebras-msa-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-11-04"
+          },
+          "description": "TeraWulf Inc. filed the Raylan Data / Anthropic, PBC / Google LLC Form of Credit Support Agreement (Form 8-K EX-10.1) adding the last-Data-Hall CSA Effective Date deferral and <50% TPU Equipment Capacity Trigger for early Google Rejection.",
+          "source_refs": [
+            "terawulf-anthropic-google-csa-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "AI data-center landlords / project-debt lenders relying on investment-grade hyperscaler backstops (Profile A), and AI compute tenants committing to multi-year take-or-pay colocation capacity (Profile B)",
+      "moving_party": "Backstop Hyperscaler (Google LLC exercising last-hall deferral, 120-day $0-rent Rejection Option, or Schedule D discounted novation) and Colocation Operator (passing through utility tariff shocks while billing 100% fixed fees during external grid curtailment)",
+      "protection_summary": "Bankable investment-grade lease credit support across multi-hall construction and reliable delivered high-density MW power for fixed all-in colocation fees.",
+      "protection_basis": "TeraWulf / Anthropic / Google CSA §§ 3-4; Cipher / Fluidstack / Google RA § 4; Digi Power X / Cerebras MSA §§ 6.1(c) & 7.1.",
+      "holder_exposure": "Developers face a total credit-support gap if an AI tenant defaults before the final Data Hall is commissioned (and lose 4 months of rent plus SPV equity dilution if Google rejects under the <50% TPU trigger or after Year 6), while AI colocation tenants pay 100% take-or-pay monthly fees plus uncapped utility demand/transmission tariff hikes even when regional grid curtailments cut off facility power beyond the interconnection point.",
+      "mover_optionality": "Google caps downside at declining project debt while retaining a free 120-day TPU removal window, SPV equity upside, or pre-discounted Schedule D step-in rent; colocation operators shift 100% of external grid-curtailment downtime and post-signing utility rate-case hikes onto the AI tenant.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Google unilaterally elects Rejection, Deferral, or Schedule D Assumption within 30 days (with Google verifying Landlord's last-hall completion pre-CSA Effective Date); Operator unilaterally invoices Section 6.8 Energy Pass-Throughs and invokes Section 14.1(e) grid-curtailment Force Majeure.",
+        "source_refs": [
+          "terawulf-anthropic-google-csa-2026",
+          "cipher-fluidstack-google-ra-2025",
+          "digipower-cerebras-msa-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "CSA Section 4 gated on last-Data-Hall Commencement Date and <50% TPU Equipment Capacity Trigger (or Year-6 sunset); MSA pass-through and zero-credit curtailment triggered by post-signing utility tariff hikes or external grid curtailment.",
+        "source_refs": [
+          "terawulf-anthropic-google-csa-2026",
+          "digipower-cerebras-msa-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly drafted in TeraWulf/Anthropic/Google CSA §§ 2.g & 4.a-4.f, Cipher/Fluidstack/Google RA §§ 2.c & 4.b-4.c, and Digi Power X/Cerebras MSA §§ 6.1(c), 6.8, 7.1 & 14.1(e).",
+        "source_refs": [
+          "terawulf-anthropic-google-csa-2026",
+          "cipher-fluidstack-google-ra-2025",
+          "digipower-cerebras-msa-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "30-day Google Verification Period (with silent expiration deemed Rejection after Year 6 or <50% TPU trigger) and separate monthly Operator Energy Pass-Through invoices.",
+        "source_refs": [
+          "terawulf-anthropic-google-csa-2026",
+          "digipower-cerebras-msa-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Google Rejection immediately terminates the Lease and releases Tenant upon capped Termination Fee payment; Customer payment duties continue unabated through external grid Force Majeure.",
+        "source_refs": [
+          "terawulf-anthropic-google-csa-2026",
+          "digipower-cerebras-msa-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Exposes developer equity above project debt plus 120 days of $0-rent holdover, and exposes AI tenants to uncompensated dead-cluster fees and uncapped utility demand-tariff surcharges.",
+        "source_refs": [
+          "terawulf-anthropic-google-csa-2026",
+          "cipher-fluidstack-google-ra-2025",
+          "digipower-cerebras-msa-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Google's AI data-center credit support does not attach until the very last Data Hall is delivered and lets Google terminate on a <50% TPU-draw trigger or post-Year-6 default while occupying the building rent-free for 120 days and taking an equity slice of the landlord, whereas AI tenants signing direct colocation MSAs like Cerebras owe 100% unconditional take-or-pay rent plus uncapped utility demand-tariff increases even during external grid curtailments that earn zero SLA credits."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "terawulf-anthropic-google-csa-2026",
+      "locator": "TeraWulf / Anthropic / Google Form of Credit Support Agreement (EX-10.1), §§ 4.a & 4.e",
+      "text": "4. Google Options Related to Event of Default. a. Effective Date . Notwithstanding anything to the contrary herein or in the Lease or the Ground Lease, Google's obligations under Section 4 of this Agreement shall only be effective upon the occurrence of the Commencement Date for the last Data Hall to be delivered pursuant to the Lease (such date, the \" CSA Effective Date \"). ... Notwithstanding the foregoing, Google shall not exercise the Google Rejection Option within the first six (6) years after the CSA Effective Date unless the Equipment Capacity Trigger occurs. \" Equipment Capacity Trigger \" means that the TPU Pods installed within the Building, when in operation, are capable of consuming less than fifty percent (50%) of the Tenant Critical Power.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Google's obligations under Section 4 of this Agreement shall only be effective upon the occurrence of the Commencement Date for the last Data Hall to be delivered pursuant to the Lease",
+        "unless the Equipment Capacity Trigger occurs",
+        "capable of consuming less than fifty percent (50%) of the Tenant Critical Power."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Google Credit Support deferring backstop attachment until the final Data Hall is delivered and unlocking early Lease rejection whenever installed TPU Pods draw less than 50% of Tenant Critical Power."
+    },
+    {
+      "source_ref": "digipower-cerebras-msa-2026",
+      "locator": "Digi Power X / Cerebras Systems Colocation MSA (EX-10.1), §§ 6.1(c) & 6.8",
+      "text": "For the avoidance of doubt, the Colocation Fee is a take-or-pay obligation payable in full based on the contracted IT Load capacity for each Phase, regardless of Customer's actual power utilization or draw during any month. Customer's obligation to pay the full Colocation Fee is unconditional and shall not be reduced, abated, or offset by reason of Customer's failure to utilize the contracted IT Load capacity, any curtailment of Customer's operations, or any other circumstance affecting Customer's actual power consumption, except only as expressly provided in Article 14 (Force Majeure) or Section 7.3 (Service Credits). ... 6.8 Energy Pass-Throughs and Government Charges. The Colocation Fee includes the cost of delivered electrical power as of the Effective Date. The following additional costs shall be passed through to Customer and shall not be included in the Colocation Fee: ... (b) any new or increased demand charges, capacity charges, or transmission and distribution charges imposed by the applicable utility or grid operator after the Effective Date",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "Customer's obligation to pay the full Colocation Fee is unconditional and shall not be reduced, abated, or offset by reason of",
+        "any curtailment of Customer's operations",
+        "any new or increased demand charges, capacity charges, or transmission and distribution charges imposed by the applicable utility or grid operator after the Effective Date"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "May 2026 AI Colocation MSA pairing unconditional 100% take-or-pay fees (where Article 14 external grid curtailment excuses Operator downtime but not Customer payment) with uncapped utility demand-charge and transmission-tariff pass-throughs."
+    }
+  ],
+  "interpretation": {
+    "position": "Deferring hyperscaler credit support until the final Data Hall's delivery leaves construction lenders exposed during multi-phase buildouts, while pairing unconditional take-or-pay AI colocation rent with uncapped utility demand-tariff pass-throughs and zero-SLA external grid-curtailment Force Majeure makes the AI tenant an uncompensated insurer of utility grid bottlenecks.",
+    "strongest_counterargument": "Backstop providers refuse to guarantee unbuilt data halls before full campus commissioning or pay full lease tails on under-deployed hardware shells, and single-site colocation developers lack the margin cushion to absorb state PUC large-load tariff surcharges or upstream transmission curtailments.",
+    "response": "Both risks admit balanced middle grounds: attaching credit support pro-rata hall-by-hall (with Per Diem rent paid during any 120-day equipment removal holdover) aligns project debt draws with delivered halls, and sharing or abating fixed colocation fees after 24 monthly hours of upstream grid curtailment prevents charging 100% take-or-pay rent for dark racks.",
+    "outcome": "untested",
+    "source_refs": [
+      "terawulf-anthropic-google-csa-2026",
+      "cipher-fluidstack-google-ra-2025",
+      "digipower-cerebras-msa-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York-governed hyperscale AI data-center credit-support, recognition, and colocation agreements filed on SEC EDGAR (Nov. 2025 to Nov. 2026).",
+    "reviewed_sources": [
+      {
+        "id": "terawulf-anthropic-google-csa-2026",
+        "kind": "agreement",
+        "title": "TeraWulf Inc. Form 8-K Exhibit 10.1 (Form of Credit Support Agreement among Raylan Data LLC, TeraWulf Inc., Justified Datapower LLC, Anthropic, PBC, and Google LLC)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001083301, Acc. No. 0001628280-26-069810, EX-10.1",
+        "pin_cite": "§§ 2.g (120-Day $0-Rent Rejection Access Period), 4.a (Last-Data-Hall CSA Effective Date) & 4.c-4.f (<50% TPU Equipment Capacity Trigger, Google Rejection Option & Google Equity Interest)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026069810/exhibit101-googlexterawulf.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Nov. 4, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cipher-fluidstack-google-ra-2025",
+        "kind": "agreement",
+        "title": "Cipher Mining Inc. Form 8-K Exhibit 10.1 (Amended and Restated Recognition Agreement among Cipher Barber Lake LLC, Fluidstack USA II Inc., and Google LLC dated Nov. 20, 2025)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001819989, Acc. No. 0000950103-25-015073, EX-10.1",
+        "pin_cite": "§§ 2.c (120-Day $0-Rent Rejection Transition Period), 4.b (FS Termination Fee & Google Equity Interest) & 4.c(1) (15-Day Deemed Novation Incorporating Schedule D Modified Rent Rates & Early Lease Termination Right)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1819989/000095010325015073/dp237633_ex1001.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Nov. 20, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "digipower-cerebras-msa-2026",
+        "kind": "agreement",
+        "title": "Digi Power X Inc. Form 8-K Exhibit 10.1 (Data Center Colocation and Master Services Agreement with Cerebras Systems Inc. dated May 4, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001854368, Acc. No. 0001213900-26-053566, EX-10.1",
+        "pin_cite": "§§ 6.1(c) (Unconditional Take-or-Pay Without Curtailment Offset), 6.8 (Uncapped Utility Demand/Capacity/Transmission Tariff Pass-Throughs), 7.1-7.3 (Force Majeure SLA Exclusion), 12.1-12.4 & 14.1(e) (External Grid Curtailment Force Majeure Without Payment Excuse)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1854368/000121390026053566/ea028958501ex10-1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed May 8, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the filed text of the TeraWulf/Anthropic/Google CSA, Cipher/Fluidstack/Google A&R Recognition Agreement, and Digi Power X/Cerebras MSA; redacted numerical dollar caps in Schedule C/D and Exhibit D SLA tables are treated strictly according to their unredacted operative formulas."
+    ],
+    "documents_not_reviewed": [
+      "Omitted Schedule C-1 Termination Fee tables, Schedule D Modified Rent schedules, and Cerebras Exhibit D SLA credit tiers."
+    ],
+    "non_claims": [
+      "During the first six years after the CSA Effective Date in TeraWulf's CSA, Google cannot elect the Google Rejection Option unless the <50% TPU Equipment Capacity Trigger has occurred (defaulting instead to the Google Assumption Option during Years 1-6 when >=50% TPU power capacity is installed), and Cerebras § 14.3 permits mutual termination without liability only if an Extended Force Majeure exceeds a redacted consecutive-day cliff."
+    ]
+  },
+  "detection_prompt": "In every AI data-center lease, recognition/credit-support agreement, and colocation MSA, check: (1) whether backstop obligations attach hall-by-hall or remain dormant until the last Data Hall Commencement Date, (2) whether an equipment under-deployment trigger (<50% critical power) or post-Year-6 rejection option allows lease termination with a 120-day $0-rent removal window and SPV equity dilution (or Schedule D step-in rent haircuts), and (3) whether external utility grid curtailments count as Force Majeure that zeroes out SLA credits while leaving the tenant's 100% take-or-pay fee and utility demand/transmission tariff pass-throughs completely unabated.",
+  "related_advisories": [
+    "LVE-2026-0201",
+    "LVE-2027-0005",
+    "LVE-2027-0006"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

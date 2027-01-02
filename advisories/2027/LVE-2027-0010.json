@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0010",
+  "revision": 1,
+  "pin": "LVE-2027-0010@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0010",
+  "json_url": "https://lve.litil.ai/LVE-2027-0010.json",
+  "legacy_aliases": [],
+  "title": "The Abacus Global & Varonis Omnibus Plan Unilateral $0 Underwater Option Cancellation & Illiquid Private-Buyer RSU Substitution",
+  "historical_tag": "(Abacus Global Management & Varonis Systems Omnibus Equity Plans, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1062@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Mergers & Acquisitions",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Abacus Global Management, Inc. 2026 Long-Term Equity Incentive Plan § 8(c)(i)-(ii) (Form 8-K EX-10.1, filed June 4, 2026) and Varonis Systems, Inc. 2023 Amended and Restated Omnibus Equity Incentive Plan §§ 5 & 13(a)-(c) (FY2025 Form 10-K EX-10.20, filed Feb. 4, 2026)",
+  "proposition": "Public-company omnibus equity incentive plans filed in 2026 grant the Board or Compensation Committee unilateral Change-in-Control authority, without Participant consent, to (1) cancel every out-of-the-money Option and SAR for $0 ('cancelled for no consideration' whenever exercise price equals or exceeds the per-share deal price, extinguishing years of remaining contractual Black-Scholes option time value), and (2) defeat single-trigger Change-in-Control RSU acceleration by deeming unvested public-company RSUs 'assumed or substituted' when converted into private-equity buyer HoldCo or non-listed affiliate equity because the substitution definition omits any requirement that replacement shares be publicly traded on a national securities exchange.",
+  "mechanics": [
+    "Under Section 5 of the Varonis Systems, Inc. 2023 Amended and Restated Omnibus Equity Incentive Plan (filed Feb. 4, 2026 on FY2025 Form 10-K EX-10.20) and the Corporate Change provisions of the Abacus Global Management, Inc. 2026 Long-Term Equity Incentive Plan (filed June 4, 2026 on Form 8-K EX-10.1), the Administrator or Committee may unilaterally cancel any outstanding Option or Share Appreciation Right in a Change in Control for cash equal to the intrinsic spread, 'including, for the avoidance of doubt, the cancellation for no consideration of any Option or Share Appreciation Right with an Exercise Price that equals or exceeds the price paid for the underlying Shares.' Even a newly granted seven-to-ten-year option struck 2% above a trough take-private price loses 100% of its Black-Scholes volatility value for $0.",
+    "Under Varonis Plan Section 13(b), unvested RSUs and options accelerate upon a Change in Control only if the Award 'is not assumed or substituted in connection with a Change in Control'; yet Section 13(c) defines an Award as 'assumed or substituted' whenever it 'confers the right to receive common stock of the acquiring or ultimate parent entity,' omitting any requirement that the acquiring or ultimate parent entity's common stock be publicly listed or freely tradable.",
+    "Abacus Global Management's June 4, 2026 Plan goes even further, empowering the Committee 'with respect to all or selected Participants' (allowing selective executive-by-executive cherry-picking) to force unvested or vested Awards to be assumed or substituted into 'a new award of a similar nature' issued 'by an Entity or subsidiary of such Entity which is a party to the transaction,' locking public-company award holders into illiquid private-equity sponsor HoldCo units while blocking Change-in-Control vesting acceleration unless terminated without Cause within 12 months."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "omnibus-cic-zero-option-private-rsu-rollover",
+        "mode": "contract",
+        "class_pin": "LVC-1062@1",
+        "scenario_title": "Take-private buyout wiping out 8-year options for $0 while rolling unvested public RSUs into illiquid PE HoldCo stock",
+        "premise": "A software VP holds 100,000 eight-year stock options struck at $52 (Black-Scholes time value ~$1.4M) and $2.0M in unvested public RSUs when a private-equity sponsor takes the company private at $50 per share in cash after a temporary market dip.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "vrns-omnibus-2026",
+          "abx-ltip-2026"
+        ],
+        "record_outcome": "Authorized verbatim in Varonis Systems FY2025 Form 10-K EX-10.20 (§§ 5 & 13(c), Feb. 4, 2026) and Abacus Global Management Form 8-K EX-10.1 (June 4, 2026).",
+        "steps": [
+          {
+            "id": "trough-take-private-signing",
+            "actor": "Target Board & PE Sponsor",
+            "clause_gate": "Plan § 5 / Corporate Change Clause (i)",
+            "move": "Execute a $50/share all-cash take-private merger and invoke unilateral Administrator authority to cancel all Options with Exercise Prices >= $50 for $0 consideration at Closing.",
+            "effect": "Extinguishes ~$1.4M of remaining 8-year Black-Scholes option time value for $0 without Participant consent.",
+            "source_refs": [
+              "vrns-omnibus-2026",
+              "abx-ltip-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 requires 'Assumed or Substituted' awards to be publicly traded NYSE/Nasdaq common stock (triggering full CIC vesting or cash-out when an unlisted PE buyer acquires the company) and bars $0 cancellation of unexpired options without an advance accelerated exercise window or contractual time-value floor."
+            }
+          },
+          {
+            "id": "unlisted-holdco-substitution",
+            "actor": "PE Sponsor HoldCo & Committee",
+            "clause_gate": "Plan § 13(b)-(c) ('Assumed or Substituted' Definition)",
+            "move": "Convert the VP's $2.0M of unvested public RSUs into unlisted Delaware HoldCo common shares of 'substantially comparable value' rather than paying cash at Closing.",
+            "effect": "Satisfies Section 13(c) ('common stock of the acquiring or ultimate parent entity'), defeating Section 13(b) single-trigger CIC vesting acceleration.",
+            "source_refs": [
+              "vrns-omnibus-2026",
+              "abx-ltip-2026"
+            ]
+          },
+          {
+            "id": "illiquid-lock-without-good-reason",
+            "actor": "Post-Closing Private HoldCo",
+            "clause_gate": "Plan § 13(a) (12-Month Without-Cause-Only Window)",
+            "move": "Demotes the VP below C-suite reporting without terminating employment; because Section 13(a) covers only termination 'without Cause' (omitting Good Reason), resignation forfeits 100% of the rolled HoldCo RSUs.",
+            "effect": "Executive loses $1.4M in option value at Closing and is trapped in illiquid private units with zero Good Reason exit.",
+            "source_refs": [
+              "vrns-omnibus-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Executive equity realization on $50/share PE take-private ($1.4M option time value + $2.0M unvested RSUs)",
+          "before_label": "Public-Market Ongoing Value",
+          "after_label": "Under Varonis / Abacus 2026 Plan",
+          "closed_label": "Under L1 Public-Stock Floor Rider",
+          "rows": [
+            {
+              "label": "Unvested RSU liquidity & CIC acceleration ($2.0M)",
+              "before_text": "$2.0M vesting into liquid Nasdaq shares",
+              "after_text": "$0 cash at Close; locked in illiquid PE HoldCo stock",
+              "closed_text": "$2.0M cashed out at Close (unlisted PE stock fails L1)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 20,
+              "closed_weight": 100
+            },
+            {
+              "label": "Buyer ability to force illiquid private rollover & $0 option wipeout",
+              "before_text": "Participant holds 8-year public options & liquid RSUs",
+              "after_text": "Unilateral $0 option cancel + selective private substitution",
+              "closed_text": "Blocked unless replacement stock trades on NYSE/Nasdaq",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Based on Varonis Systems EX-10.20 (§§ 5 & 13, filed Feb. 4, 2026) and Abacus Global Management EX-10.1 (filed June 4, 2026).",
+          "source_refs": [
+            "vrns-omnibus-2026",
+            "abx-ltip-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-02-04"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-06-04"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2026 public-company omnibus equity incentive plan baseline"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-02-04"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2026 omnibus plan filings as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR omnibus plan discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains active in Varonis Systems and Abacus Global Management 2026 plans"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-04"
+          },
+          "description": "Varonis Systems, Inc. filed its 2023 Amended and Restated Omnibus Equity Incentive Plan (EX-10.20) combining Section 5 unilateral $0 underwater option/SAR cancellation with Section 13(c)'s unlisted-parent 'assumed or substituted' definition.",
+          "source_refs": [
+            "vrns-omnibus-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-04"
+          },
+          "description": "Abacus Global Management, Inc. filed its stockholder-approved 2026 Long-Term Equity Incentive Plan (EX-10.1) authorizing participant-selective Corporate Change substitution into private acquiror Entity awards and $0 option/SAR cancellation.",
+          "source_refs": [
+            "abx-ltip-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public-company executives and employees holding multi-year stock options, SARs, and unvested RSUs under omnibus equity plans",
+      "moving_party": "Target Board / Compensation Committee and Private-Equity Take-Private Buyer structuring merger equity rollovers",
+      "protection_summary": "Multi-year option time value and Change-in-Control vesting acceleration when public-company shares are extinguished in a sale.",
+      "protection_basis": "Omnibus Equity Incentive Plan Award Agreements and Section 13 / Corporate Change non-assumption acceleration clauses.",
+      "holder_exposure": "In a take-private buyout priced near a cyclical stock trough, out-of-the-money options and premium-priced options with 6 to 9 years of remaining term are wiped out for $0 without holder consent, while unvested RSUs are rolled into illiquid, transfer-restricted private HoldCo shares that block single-trigger CIC vesting and pay $0 if the employee voluntarily resigns post-closing.",
+      "mover_optionality": "Buyer and outgoing Board eliminate option overhang at $0 cost and avoid paying cash Merger Consideration on unvested employee RSUs by rolling them into illiquid private buyer HoldCo paper (even selectively across chosen participants under Abacus Global's wording).",
+      "who": {
+        "value": "unilateral",
+        "detail": "Administrator or Committee acts in its sole discretion upon a Change in Control without Participant consent (and selectively as to 'all or selected Participants' under Abacus Global's 2026 Plan).",
+        "source_refs": [
+          "vrns-omnibus-2026",
+          "abx-ltip-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered upon consummation of a Change in Control or Corporate Change transaction.",
+        "source_refs": [
+          "vrns-omnibus-2026",
+          "abx-ltip-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express $0 underwater cancellation authorization paired with a substitution clause omitting any publicly traded exchange-listing requirement.",
+        "source_refs": [
+          "vrns-omnibus-2026",
+          "abx-ltip-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Neither Varonis § 5 nor Abacus Global requires advance exercise notice before cancelling underwater Options/SARs for $0 at Closing.",
+        "source_refs": [
+          "vrns-omnibus-2026",
+          "abx-ltip-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Cancelled options cease to exist at the Effective Time and substituted private-company awards remain locked behind multi-year forfeiture schedules.",
+        "source_refs": [
+          "vrns-omnibus-2026",
+          "abx-ltip-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "100% wipeout of remaining Black-Scholes option time value on out-of-the-money grants plus conversion of liquid public RSUs into illiquid private HoldCo paper.",
+        "source_refs": [
+          "vrns-omnibus-2026",
+          "abx-ltip-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Unless the omnibus plan's 'Assumed or Substituted' definition explicitly requires publicly traded NYSE or Nasdaq common stock, a private-equity buyer can block Change-in-Control vesting acceleration by rolling unvested public RSUs into illiquid private HoldCo units while cancelling every out-of-the-money option for $0 without holder consent."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "vrns-omnibus-2026",
+      "locator": "Varonis Systems, Inc. 2023 A&R Omnibus Equity Incentive Plan (EX-10.20), §§ 5 & 13(c)",
+      "text": "Without limiting the generality of the foregoing, in connection with a Change in Capitalization or Change in Control, the Administrator may provide, in its sole discretion, but subject in all events to the requirements of Section 409A of the Code, for the cancellation of any outstanding Award granted hereunder in exchange for payment in cash or other property having an aggregate Fair Market Value of the Shares covered by such award (with or without regard to any holdback or contingent consideration arrangement), reduced by the aggregate Exercise Price or purchase price thereof, if any (including, for the avoidance of doubt, the cancellation for no consideration of any Option or Share Appreciation Right with an Exercise Price that equals or exceeds the price paid for the underlying Shares). ... (c) For purposes of this Section 13, an Award shall be considered assumed or substituted if, following the Change in Control, the Award is of substantially comparable value and remains subject to the same terms and conditions that were applicable to the Award immediately prior to the Change in Control except that, if the Award related to shares of Common Stock, the Award instead confers the right to receive common stock of the acquiring or ultimate parent entity.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the cancellation for no consideration of any Option or Share Appreciation Right with an Exercise Price that equals or exceeds the price paid for the underlying Shares",
+        "if the Award related to shares of Common Stock, the Award instead confers the right to receive common stock of the acquiring or ultimate parent entity."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "February 2026 EX-10.20 pairing unilateral $0 underwater option cancellation with an 'assumed or substituted' definition satisfied by unlisted private parent stock."
+    },
+    {
+      "source_ref": "abx-ltip-2026",
+      "locator": "Abacus Global Management, Inc. 2026 Long-Term Equity Incentive Plan (EX-10.1), Corporate Change Clauses (i)-(ii)",
+      "text": "the Company shall pay (or cause to be paid) to each Participant an amount of cash per Share equal to the excess, if any, of the Change of Control Value of the Shares subject to such Option over the exercise price(s) under such Option for such Shares or the grant date values of the SARs with respect to such Shares (provided, however, that such Awards may, in the Committee’s discretion, be cancelled for no consideration if there is no excess amount); ii. for any Award, with respect to all or selected Participants, have some or all of their then outstanding Awards (whether vested or unvested) assumed or have a new award of a similar nature substituted for some or all of their then outstanding Awards under the Plan (whether vested or unvested) by an Entity or subsidiary of such Entity which is a party to the transaction resulting in such Corporate Change",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "cancelled for no consideration if there is no excess amount",
+        "with respect to all or selected Participants, have some or all of their then outstanding Awards (whether vested or unvested) assumed or have a new award of a similar nature substituted"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "June 2026 EX-10.1 allowing selective participant-by-participant substitution into private acquiror or subsidiary awards alongside $0 underwater option cancellation."
+    }
+  ],
+  "interpretation": {
+    "position": "Omitting an express NYSE/Nasdaq public-listing requirement from an omnibus plan's 'assumed or substituted' clause allows a private-equity take-private buyer to avoid Change-in-Control vesting acceleration by rolling public-company RSUs into illiquid private HoldCo shares, while Section 5-style $0 option cancellation strips 100% of remaining contractual option volatility value whenever a sale closes below recent grant strikes (and Varonis Section 13(a) additionally omits 'Good Reason' from its 12-month double-trigger floor).",
+    "strongest_counterargument": "Acquirors need clean capitalization tables at Closing free of lingering underwater target options, and private-equity buyers legitimately seek ongoing management retention by rolling unvested target equity into post-closing parent equity.",
+    "response": "Cap-table cleanup does not require stripping liquid public-equity bargain expectations: market-protective omnibus plans require replacement awards to be publicly traded common stock on a major exchange (so all-cash PE take-privates either cash out unvested RSUs or convert them into fixed cash retention accounts with full Good Reason + Without Cause double-trigger protection) and grant at least 15 days' pre-closing exercise notice.",
+    "outcome": "untested",
+    "source_refs": [
+      "vrns-omnibus-2026",
+      "abx-ltip-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Delaware public-company omnibus equity incentive plans filed on SEC EDGAR in February and June 2026.",
+    "reviewed_sources": [
+      {
+        "id": "abx-ltip-2026",
+        "kind": "agreement",
+        "title": "Abacus Global Management, Inc. Form 8-K Exhibit 10.1 (2026 Long-Term Equity Incentive Plan)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001814287, Acc. No. 0001628280-26-040854, EX-10.1",
+        "pin_cite": "Corporate Change Adjustment Clauses (i)-(ii) ($0 Option/SAR Cancellation & Selective Entity Substitution)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1814287/000162828026040854/ex101-abx2026longxtermequi.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed June 4, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "vrns-omnibus-2026",
+        "kind": "agreement",
+        "title": "Varonis Systems, Inc. FY2025 Form 10-K Exhibit 10.20 (2023 Amended and Restated Omnibus Equity Incentive Plan & Form of RSU Grant Notice)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001361113, Acc. No. 0001628280-26-005450, EX-10.20",
+        "pin_cite": "Plan § 5 (Equitable Adjustments / $0 Option & SAR Cancellation) & § 13(a)-(c) (Change in Control Assumption/Substitution)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026005450/vrnsq420251020.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Feb. 4, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates participants relying on standard omnibus plan terms without an overriding bespoke executive employment or CIC agreement requiring liquid public-stock substitution."
+    ],
+    "documents_not_reviewed": [
+      "Individual C-suite employment letters that may separately override Section 13 of the Varonis Plan ('Unless otherwise provided in an employment, severance or change in control agreement')."
+    ],
+    "non_claims": [
+      "Under Varonis Plan Section 13(a), an assumed or substituted award still accelerates on a double-trigger basis if the participant is terminated without Cause within 12 months post-closing (though Good Reason is omitted from Section 13(a) itself)."
+    ]
+  },
+  "detection_prompt": "Inspect the Omnibus Equity Plan's Change-in-Control and Equitable-Adjustment sections for three red flags: (1) unilateral cancellation of out-of-the-money Options/SARs 'for no consideration' without holder consent or advance exercise notice, (2) an 'Assumed or Substituted' definition that permits substitution into 'common stock of the acquiring or ultimate parent entity' without requiring such shares to be publicly traded on NYSE or Nasdaq, and (3) a post-assumption double-trigger clause (like Varonis § 13(a)) that covers termination 'without Cause' while omitting resignation for 'Good Reason.'",
+  "related_advisories": [
+    "LVE-2027-0011",
+    "LVE-2027-0014",
+    "LVE-2026-0192"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

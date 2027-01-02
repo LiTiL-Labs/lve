@@ -1,0 +1,325 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0033",
+  "revision": 1,
+  "pin": "LVE-2027-0033@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0033",
+  "json_url": "https://lve.litil.ai/LVE-2027-0033.json",
+  "legacy_aliases": [],
+  "title": "The El Pollo Loco 0.5-Mile 'Protected Area' Carve-Out: Ghost Kitchens, Captive Venues, Internet Delivery & Grocery Sales With $0 Revenue Share",
+  "historical_tag": "(El Pollo Loco Franchise Agreement § 1.3, FY2024 Form 10-K EX-10.9, Mar. 2025)",
+  "historical_event": "firstPublicDate",
+  "class_pins": [
+    "LVC-1065@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "California (with FTC Franchise Rule 16 C.F.R. Part 436 Disclosure)",
+  "affected_instrument": "El Pollo Loco, Inc. Franchise Agreement §§ 1.2, 1.3(a)-(b), 2.1 & 2.9 (Exhibit C of Multi-State Disclosure Document Control No. 032724; filed on El Pollo Loco Holdings, Inc. FY2024 Form 10-K EX-10.9, Mar. 7, 2025)",
+  "proposition": "Section 1.3 of El Pollo Loco's standard 20-year Franchise Agreement grants the franchisee an apparent 'Protected Area' of 0.5 miles radiating from its restaurant while immediately stripping away every modern omnichannel and neighboring revenue stream inside that exact same half-mile radius with zero compensation ('without granting Franchisee any right therein'): 'No Protected Area exists with respect to \"Ghost kitchens\"' (delivery-only cooking facilities operating right next door), 'no Protected Area exists' for 'Non-Traditional Venues' (including any shopping mall that the Franchisor in its sole judgment designates as a 'regional shopping mall,' plus airports, transit stations, hotels, universities, hospitals, and 'similar types of captive market locations that we may designate'), and Subsection 1.3(a)-(b) reserves the Franchisor's unrestricted right to sell identical El Pollo Loco-branded menu items inside the radius via the Internet, grocery and convenience stores, and non-El Pollo Loco sister restaurants.",
+  "mechanics": [
+    "The opening sentence of Section 1.3 promises that during the 20-year Initial Term (§ 3.1), Franchisor will not establish or franchise another 'standalone or traditional inline El Pollo Loco restaurant at any location within the \"Protected Area\" of one-half (0.5) mile radiating from your Restaurant,' while Section 2.1 confines the franchisee's own trademark license strictly to 'retail sales and service of certain food products ... in and at the Restaurant.'",
+    "The very next sentences of Section 1.3 abolish territorial exclusivity across delivery commissaries and high-foot-traffic centers inside the 0.5-mile circle: 'No Protected Area exists with respect to \"Ghost kitchens\" which we define as a professional food preparation and cooking facility set up for the preparation of delivery-only meals whether or not the facility produces menu items for multiple brands or just for EPL Restaurants,' and 'no Protected Area exists for EPL Restaurants located in \"Non-Traditional Venues,\"' including 'regional shopping malls' (which 'We will determine and designate ... in our judgment') and open-ended 'similar types of captive market locations that we may designate.'",
+    "Closing the loop, Section 1.3(a)-(b) reserves Franchisor's right 'on any terms and conditions Franchisor deems advisable, and without granting Franchisee any right therein' ($0 revenue share and $0 royalty offset) to '[m]erchandise and distribute goods and services identified by the El Pollo Loco® Marks (including the same or similar products as sold by Franchisee at the Restaurant) to customers at any retail location, regardless of its proximity to the Location, through any method or channel of distribution, including, without limitation, at retail locations such as grocery or convenience stores and via the Internet, telemarketing, and direct marketing means,' as well as to operate or franchise non-Marks restaurants selling the exact same menu items inside the 0.5-mile Protected Area."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "el-pollo-loco-ghost-kitchen-and-omnichannel-bypass",
+        "mode": "contract",
+        "class_pin": "LVC-1065@1",
+        "scenario_title": "Franchisor licenses delivery-only Ghost Kitchen and grocery/Internet distribution inside Franchisee's 0.5-mile Protected Area with $0 revenue share",
+        "premise": "A franchisee signs a 20-year lease and El Pollo Loco Franchise Agreement with a 0.5-mile Protected Area; three years later, off-premise app delivery represents 40% of neighborhood QSR demand.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "loco-fa-2025",
+          "ftc-franchise-rule"
+        ],
+        "record_outcome": "Active standard Franchise Agreement § 1.3 baseline filed on El Pollo Loco Holdings, Inc. FY2024 Form 10-K EX-10.9 (Mar. 7, 2025).",
+        "steps": [
+          {
+            "id": "twenty-year-storefront-commitment",
+            "actor": "Franchisee",
+            "clause_gate": "Franchise Agreement §§ 1.3 (First Sentence), 2.1 & 3.1",
+            "move": "Executes a 20-year restaurant lease and Franchise Agreement granting a 0.5-mile Protected Area limited to standalone/traditional inline restaurants while confining Franchisee's license strictly to sales 'in and at the Restaurant.'",
+            "effect": "Locks in 20 years of fixed occupancy and royalty obligations without off-premise channel exclusivity.",
+            "source_refs": [
+              "loco-fa-2025"
+            ]
+          },
+          {
+            "id": "in-radius-ghost-kitchen-and-mall-launch",
+            "actor": "Franchisor",
+            "clause_gate": "Franchise Agreement § 1.3 ('Ghost kitchens' & 'Non-Traditional Venues')",
+            "move": "Authorizes a delivery-only Ghost Kitchen 0.2 miles from Franchisee's storefront and designates a nearby shopping complex 'in our judgment' as a regional shopping mall eligible for an inline unit.",
+            "effect": "Splits delivery-app and retail foot-traffic volume inside the 0.5-mile circle without breaching the standalone-restaurant promise.",
+            "source_refs": [
+              "loco-fa-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 locks New York bond governing law and foreign-scheme co-obligor additions in debt indentures without regulating commercial franchise territory or omnichannel reservations."
+              },
+              "how_stopped": "L2 prohibits Ghost Kitchens and sister-brand commissaries from operating within or delivering into the Protected Territory, routes in-radius digital/aggregator orders to the incumbent Franchisee's unit, removes retail malls from Non-Traditional Venues, and credits 5% of local branded grocery wholesale receipts."
+            }
+          },
+          {
+            "id": "zero-compensation-cpg-and-internet-sales",
+            "actor": "Franchisor",
+            "clause_gate": "Franchise Agreement § 1.3(a)-(b) ('without granting Franchisee any right therein')",
+            "move": "Distributes El Pollo Loco-branded entrees through adjacent supermarkets and direct Internet channels while retaining 100% of wholesale and licensing revenue.",
+            "effect": "Franchisee absorbs same-store sales diversion with $0 compensation and zero implied-covenant claim.",
+            "source_refs": [
+              "loco-fa-2025",
+              "ftc-franchise-rule"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Franchisee capture of branded QSR demand & delivery orders originating inside the 0.5-mile Protected Area",
+          "before_label": "Assumed 0.5-Mile Exclusive Radius",
+          "after_label": "Under El Pollo Loco § 1.3 Carve-Outs",
+          "closed_label": "Under L2 Omnichannel Territory & Revenue-Share Rider",
+          "rows": [
+            {
+              "label": "In-radius branded delivery & Ghost-Kitchen protection",
+              "before_text": "100% routed to incumbent store within 0.5 miles",
+              "after_text": "0% (Ghost Kitchens & Internet expressly excluded at $0 share)",
+              "closed_text": "Ghost Kitchens barred; in-radius digital orders routed to store",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 10,
+              "closed_weight": 90
+            },
+            {
+              "label": "Franchisor uncompensated in-territory channel extraction",
+              "before_text": "Barred within 0.5-mile Protected Area",
+              "after_text": "Unrestricted across Ghost Kitchens, malls, CPG & sister brands",
+              "closed_text": "Confined to gated institutional venues + 5% CPG credit",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "El Pollo Loco Franchise Agreement § 1.3(a)-(b) (Form 10-K EX-10.9, Mar. 7, 2025); FTC Franchise Rule 16 C.F.R. § 436.5(l).",
+          "source_refs": [
+            "loco-fa-2025",
+            "ftc-franchise-rule"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-03-27"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-03-27"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-03-27"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-03-07"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "No published judicial invalidation of El Pollo Loco § 1.3 Ghost-Kitchen carve-out as of January 1, 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Express reservation clauses routinely defeat implied-covenant territorial encroachment suits where FDD Item 12 discloses non-exclusivity"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active multi-state franchise form baseline through 2026-2027"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-03-27"
+          },
+          "description": "El Pollo Loco promulgated Multi-State Disclosure Document Control No. 032724 incorporating the updated Ghost-Kitchen, Non-Traditional Venue, Internet, and Grocery CPG carve-outs in Franchise Agreement § 1.3.",
+          "source_refs": [
+            "loco-fa-2025",
+            "ftc-franchise-rule"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-07"
+          },
+          "description": "El Pollo Loco Holdings, Inc. filed the complete 133-page standard Franchise Agreement as Exhibit 10.9 to its FY2024 Form 10-K (carried forward in its March 13, 2026 FY2025 Form 10-K exhibit index).",
+          "source_refs": [
+            "loco-fa-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Model Form Baseline",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "QSR Franchisee committing 20-year real-estate lease liabilities and upfront buildout capital in reliance on a 0.5-mile 'Protected Area'",
+      "moving_party": "Franchisor (El Pollo Loco, Inc.) licensing delivery-only Ghost Kitchens, Internet/direct delivery, supermarket CPG products, sister-brand concepts, and shopping-mall units inside the Franchisee's 0.5-mile radius",
+      "protection_summary": "0.5-mile physical 'Protected Area' barring competing El Pollo Loco restaurants during the 20-year franchise term.",
+      "protection_basis": "El Pollo Loco Franchise Agreement § 1.3 first sentence & FTC Franchise Rule 16 C.F.R. § 436.5(l) (Item 12 Territory).",
+      "holder_exposure": "While locked into a 20-year brick-and-mortar restaurant lease paying ongoing gross-sales royalties, the franchisee's delivery, takeout, and dine-in customer base inside its own 0.5-mile radius can be cannibalized directly by an El Pollo Loco Ghost Kitchen operating across the street, Internet orders fulfilled elsewhere, branded grocery entrees at the adjacent supermarket, an inline unit inside a mall designated 'regional' in Franchisor's judgment, or a sister-brand restaurant selling identical fire-grilled chicken, all with $0 revenue sharing.",
+      "mover_optionality": "Franchisor captures high-margin digital delivery, ghost-kitchen royalties, CPG licensing fees, and mall/sister-brand unit growth inside saturated franchisee territories while express Section 1.3 reservation language neutralizes implied-covenant encroachment claims.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Franchisor acts unilaterally 'on any terms and conditions Franchisor deems advisable, and without granting Franchisee any right therein,' and designates qualifying 'regional shopping malls' and 'captive market locations' in its own judgment.",
+        "source_refs": [
+          "loco-fa-2025"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Zero trigger, zero franchisee default requirement, and zero distance buffer for Ghost Kitchens, Internet/grocery channels, Non-Traditional Venues, or non-Marks sister concepts.",
+        "source_refs": [
+          "loco-fa-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Section 1.3 explicitly excludes Ghost Kitchens, Non-Traditional Venues, Internet/retail CPG distribution, and non-Marks restaurants from the 0.5-mile Protected Area.",
+        "source_refs": [
+          "loco-fa-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Disclosed upfront in FDD Item 12 and Section 1.3 (per 16 C.F.R. § 436.5(l)), requiring zero subsequent notice or consent when Franchisor launches competing channels in-radius.",
+        "source_refs": [
+          "loco-fa-2025",
+          "ftc-franchise-rule"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Express reservation-of-rights language bars common-law implied covenant of good faith and fair dealing encroachment damages across California and majority U.S. franchise precedent.",
+        "source_refs": [
+          "loco-fa-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Erodes unit-level gross sales and EBITDA inside the 0.5-mile radius while fixed 20-year occupancy and royalty obligations remain unchanged.",
+        "source_refs": [
+          "loco-fa-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "El Pollo Loco's Franchise Agreement promises a half-mile Protected Area in sentence one and guts it in sentences two through five by letting the franchisor drop delivery-only ghost kitchens, mall units, grocery-store products, Internet fulfillment, and sister-brand chicken restaurants right inside that half-mile circle with zero revenue sharing."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "loco-fa-2025",
+      "locator": "El Pollo Loco Franchise Agreement, § 1.3 (pp. 3-4 of 133)",
+      "text": "Franchisor shall not, without Franchisee's prior written consent, establish or franchise any other person to establish, a standalone or traditional inline El Pollo Loco restaurant at any location within the \" Protected Area \" of one-half (0.5) mile radiating from your Restaurant. No Protected Area exists with respect to \" Ghost kitchens \" which we define as a professional food preparation and cooking facility set up for the preparation of delivery-only meals whether or not the facility produces menu items for multiple brands or just for EPL Restaurants. Additionally, no Protected Area exists for EPL Restaurants located in \" Non-Traditional Venues ,\" which we define as any of the following types of venues: regional shopping malls, airports, mass transit stations, professional sports stadiums and arenas, hotels and other types of lodging facilities ... and similar types of captive market locations that we may designate. We will determine and designate those shopping malls that in our judgment qualify as a regional shopping mall",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "No Protected Area exists with respect to \" Ghost kitchens \"",
+        "no Protected Area exists for EPL Restaurants located in \" Non-Traditional Venues ,\"",
+        "similar types of captive market locations that we may designate. We will determine and designate those shopping malls that in our judgment qualify as a regional shopping mall"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 1.3 carving delivery-only Ghost Kitchens and Franchisor-designated regional malls and captive venues straight out of the 0.5-mile Protected Area."
+    },
+    {
+      "source_ref": "loco-fa-2025",
+      "locator": "El Pollo Loco Franchise Agreement, § 1.3(a)-(b) (p. 4 of 133)",
+      "text": "Franchisor expressly retains all other rights and may, among other things, on any terms and conditions Franchisor deems advisable, and without granting Franchisee any right therein: a. Merchandise and distribute goods and services identified by the El Pollo Loco ® Marks (including the same or similar products as sold by Franchisee at the Restaurant) to customers at any retail location, regardless of its proximity to the Location, through any method or channel of distribution, including, without limitation, at retail locations such as grocery or convenience stores and via the Internet, telemarketing, and direct marketing means, or through other non-El Pollo Loco restaurants having the same or similar menu items or through any other distribution channel; and b. Establish and operate and franchise other restaurants (not using the Marks) having the same or similar menu items, whether within or outside of the Protected Area.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "without granting Franchisee any right therein:",
+        "including the same or similar products as sold by Franchisee at the Restaurant) to customers at any retail location, regardless of its proximity to the Location",
+        "at retail locations such as grocery or convenience stores and via the Internet",
+        "having the same or similar menu items, whether within or outside of the Protected Area."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Subsections 1.3(a)-(b) reserving 100% of Internet, grocery/convenience CPG, and sister-brand sales of identical menu items inside the Protected Area with $0 franchisee compensation."
+    }
+  ],
+  "interpretation": {
+    "position": "In a QSR market where off-premise digital delivery and third-party aggregators drive 30% to 50%+ of unit volume, a physical storefront radius that excludes Ghost Kitchens, Internet orders, discretionary regional malls, and grocery CPG with zero revenue sharing turns 'Protected Area' into an illusory brick-and-mortar shell.",
+    "strongest_counterargument": "System-wide brand visibility across supermarket aisles, airport/mall concourses, and delivery platforms builds customer awareness that benefits physical franchisees while complying transparently with FTC Item 12 territory rules.",
+    "response": "Brand-building justifies national CPG and genuine gated-airport units, whereas placing a delivery-only Ghost Kitchen inside a franchisee's 0.5-mile radius without routing in-territory digital orders or sharing fulfillment margin directly cannibalizes the franchisee's 20-year capital commitment.",
+    "outcome": "untested",
+    "source_refs": [
+      "loco-fa-2025",
+      "ftc-franchise-rule"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "U.S. / California commercial QSR franchise baseline governed by the FTC Franchise Rule (16 C.F.R. Part 436) and El Pollo Loco Multi-State Disclosure Document Control No. 032724 (filed Mar. 7, 2025).",
+    "reviewed_sources": [
+      {
+        "id": "loco-fa-2025",
+        "kind": "form",
+        "title": "El Pollo Loco® Franchise Agreement (Multi-State Disclosure Document Control No. 032724, Exhibit C)",
+        "publisher": "SEC EDGAR (El Pollo Loco Holdings, Inc. FY2024 Form 10-K Exhibit 10.9)",
+        "citation": "CIK 0001606366, Acc. No. 0001606366-25-000008, EX-10.9 (filed Mar. 7, 2025)",
+        "pin_cite": "§§ 1.2, 1.3(a)-(b), 2.1, 2.9 & 3.1 (pp. 3-7, 0.5-Mile Protected Area vs. Ghost Kitchen, Non-Traditional Venue, Internet, Grocery & Sister-Brand Carve-Outs)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1606366/000160636625000008/loco-20241225xex10d9.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Control No. 032724 (filed Mar. 7, 2025)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ftc-franchise-rule",
+        "kind": "regulation",
+        "title": "FTC Franchise Rule, 16 C.F.R. Part 436 (Disclosure Requirements and Prohibitions Concerning Franchising)",
+        "publisher": "Federal Trade Commission (via Cornell LII)",
+        "citation": "16 C.F.R. § 436.5(l) (Item 12: Territory)",
+        "pin_cite": "Mandatory Disclosure of Non-Exclusive Territory, Alternative Distribution Channels & Lack of Compensation",
+        "url": "https://www.law.cornell.edu/cfr/text/16/part-436",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through Jan. 2027",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the standard single-unit Franchise Agreement (EX-10.9) without multi-unit area-development riders negotiated by large institutional franchisee groups."
+    ],
+    "documents_not_reviewed": [
+      "State-specific FDD addenda (such as California, Washington, or Minnesota relationship-law riders, which preserve statutory good-cause termination rules without overriding express Item 12 channel reservations)."
+    ],
+    "non_claims": [
+      "Under 16 C.F.R. Section 436.5(l), disclosing alternative-channel cannibalization openly in Item 12 complies with federal disclosure law; the vulnerability is economic and contractual rather than a disclosure omission."
+    ]
+  },
+  "detection_prompt": "When reviewing any Franchise Agreement or FDD Item 12 disclosure for multi-unit operators or private-equity franchise roll-ups, inspect the Territory / Reservation-of-Rights clause for four specific carve-outs: (1) Ghost Kitchens / virtual brands / delivery commissaries, (2) first-party app and third-party aggregator delivery routing inside the radius, (3) discretionary Franchisor designation of 'regional malls' or 'captive venues,' and (4) 'without compensation / without granting Franchisee any right therein' language zeroing out CPG and digital revenue sharing.",
+  "related_advisories": [
+    "LVE-2027-0034",
+    "LVE-2026-0199"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

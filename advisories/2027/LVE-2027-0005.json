@@ -1,0 +1,353 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0005",
+  "revision": 1,
+  "pin": "LVE-2027-0005@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0005",
+  "json_url": "https://lve.litil.ai/LVE-2027-0005.json",
+  "legacy_aliases": [],
+  "title": "The Susquehanna / AWS Behind-the-Meter Nuclear Co-Location FERC ISA Rejection & 148-MW Capacity-Delisting Trap",
+  "historical_tag": "(189 FERC ¶ 61,078 / Talen Energy & AWS Susquehanna PPA, Nov. 2024 to 2026)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1061@1"
+  ],
+  "domains": [
+    "Public Law & Preemption",
+    "Credit & Indentures"
+  ],
+  "governing_law": "Federal Power Act § 205 (16 U.S.C. § 824d) / PJM Open Access Transmission Tariff",
+  "affected_instrument": "PJM Interconnection, L.L.C., Susquehanna Nuclear, LLC & PPL Electric Utilities Corp. Amended Interconnection Service Agreement (PJM Service Agreement No. 1442, Schedule F Parts C.2, D.2-D.3, F.1, F.3-F.5 & G), rejected in PJM Interconnection, L.L.C., 189 FERC ¶ 61,078 (Docket Nos. ER24-2172-000 & ER24-2172-001, Nov. 1, 2024), paired with Talen Energy Corp. Form 8-K EX-99.1 (filed Nov. 4, 2024) and FY2025 Form 10-K Items 1 & 7 (filed Feb. 26, 2026; June 2025 Amended 1,920-MW Front-of-the-Meter AWS PPA & Oct. 2025 148-MW CIR Waiver)",
+  "proposition": "Behind-the-meter ('behind-the-fence') hyperscale nuclear co-location contracts attempt to bypass multi-year RTO interconnection queues and network transmission charges by wiring AI data-center campuses directly to an existing generator and declaring in a non-conforming Interconnection Service Agreement that 'Co-Located Load is not Network Load'; yet in 189 FERC ¶ 61,078 (Nov. 1, 2024), FERC rejected PJM, PPL, and Talen Energy's Amended ISA expanding Amazon Web Services' co-located nuclear load at Susquehanna from 300 MW to 480 MW (toward 960 MW), ruling under Order No. 2003 that non-conforming ISAs mirroring generic RTO co-location guidance fail Section 205's strict site-unique 'necessary' threshold while Schedule F, Part F.3's capacity-delisting rule risked relinquishing 148 MW of Capacity Interconnection Rights ('even if the Co-Located Load is not consuming all of the delisted capacity'), ultimately forcing Talen and AWS in June 2025 to abandon behind-the-meter expansion and restructure into a 1,920 MW front-of-the-meter wholesale PPA.",
+  "mechanics": [
+    "To scale Amazon Web Services' Cumulus data-center campus adjacent to Talen Energy's 2,494 MW Susquehanna nuclear plant in Pennsylvania from an initial 300 MW up to 480 MW (and ultimately 960 MW) without designating the campus as PJM 'Network Load' paying network transmission rates, PJM filed an Amended Interconnection Service Agreement (Service Agreement No. 1442) under FPA Section 205 incorporating non-conforming Schedule F provisions governing isolation-breaker schemes (after a November 2023 unit trip inadvertently drew grid power for several hours), back-up Generation Capacity Resource switching, and Part F.4's declaration that 'Co-Located Load is not Network Load.'",
+    "At the same time, Schedule F, Part F.3 capped Susquehanna's Generation Capacity Resource value at reduced Capacity Interconnection Rights ('CIRs') and warned that 'absent commencing additional process, the CIRs will be relinquished and will not be increased once the Co-Located Load materializes, even if the Co-Located Load is not consuming all of the delisted capacity,' meaning the generator surrenders lucrative PJM capacity-market accreditation upfront while regulatory approval of the behind-the-meter load expansion remains uncertain.",
+    "On November 1, 2024 (189 FERC ¶ 61,078, PP 85-89), a 2-1 FERC majority rejected the Amended ISA following protests by Exelon and AEP over transmission cost-shifting and ancillary-service free-riding, holding that because Schedule F relied on PJM's unapproved generic Co-Location Guidance Document rather than extraordinary engineering factors unique to Susquehanna, PJM failed its 'high burden' under Order No. 2003 to prove the non-conforming deviations were 'necessary,' freezing AWS's campus ceiling at 300 MW until Talen and AWS executed a June 2025 revised PPA transitioning the entire 1,920 MW commitment through 2042 to a 'front-of-the-meter' arrangement (requiring transmission reconfiguration through Spring 2026-2027 and an October 2025 FERC waiver to restore 148 MW of relinquished CIRs)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "susquehanna-ferc-isa-rejection-and-cir-trap",
+        "mode": "contract",
+        "class_pin": "LVC-1061@1",
+        "scenario_title": "FERC Order No. 2003 rejection freezes behind-the-meter nuclear campus at 300 MW and strands 148 MW of delisted CIRs until front-of-the-meter rewrite",
+        "premise": "A merchant nuclear plant signs an up-to-960 MW behind-the-meter AI data-center PPA, begins delisting 148 MW of PJM capacity rights, and asks PJM to file a non-conforming Amended ISA raising co-located load from 300 MW to 480 MW as non-Network Load.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "ferc-189-61078",
+          "talen-8k-nov2024",
+          "talen-10k-fy2025"
+        ],
+        "record_outcome": "Amended ISA rejected in 189 FERC ¶ 61,078 (Nov. 1, 2024); restructured in June 2025 into a 1,920 MW front-of-the-meter PPA with Spring 2026-2027 transmission reconfiguration and an Oct. 2025 FERC 148-MW CIR waiver.",
+        "steps": [
+          {
+            "id": "non-conforming-isa-filing-and-cir-delist",
+            "actor": "Generator (Susquehanna Nuclear) & PJM",
+            "clause_gate": "FPA § 205 & Amended ISA Schedule F Parts F.3-F.4",
+            "move": "Submits non-conforming Amended ISA expanding behind-the-meter load from 300 MW to 480 MW as 'not Network Load' while delisting 148 MW of Capacity Interconnection Rights.",
+            "effect": "Exposes the expansion to FPA § 205 utility protests while placing 148 MW of PJM capacity accreditation at risk of relinquishment.",
+            "source_refs": [
+              "ferc-189-61078",
+              "talen-10k-fy2025"
+            ]
+          },
+          {
+            "id": "ferc-order-2003-rejection",
+            "actor": "Protesting Utilities (Exelon / AEP) & FERC",
+            "clause_gate": "Order No. 2003 Site-Unique Necessity Standard (189 FERC ¶ 61,078 PP 84-88)",
+            "move": "FERC rejects the Amended ISA 2-1 because Schedule F mirrors generic unapproved PJM Co-Location Guidance rather than site-unique necessity.",
+            "effect": "Freezes behind-the-meter power delivery at 300 MW, blocking 180-660 MW of planned AI campus scaling.",
+            "source_refs": [
+              "ferc-189-61078",
+              "talen-8k-nov2024"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 governs CMBS appraisal reductions, CRE rent lockboxes, and mezzanine loan cures without addressing FERC Section 205 interconnection gates.",
+                "L2": "L2 secures ground-lease New Lease enforceability and UCC equity-auction timelines, which cannot cure an FPA Section 205 ISA rejection."
+              },
+              "how_stopped": "L3 withholds CIR delisting and multi-phase capex triggers until final FERC ISA acceptance and embeds a self-executing, pre-priced Front-of-the-Meter Network-Load conversion schedule."
+            }
+          },
+          {
+            "id": "forced-fotm-restructuring-and-waiver",
+            "actor": "Talen Energy & Amazon Web Services",
+            "clause_gate": "June 2025 Revised Front-of-the-Meter PPA & Oct. 2025 FERC CIR Waiver",
+            "move": "Negotiate a comprehensive June 2025 commercial rewrite converting to a front-of-the-meter wholesale structure (requiring transmission reconfiguration into 2026-2027) and seek a FERC waiver to restore 148 MW of CIRs.",
+            "effect": "Salvages the long-term 1,920 MW nuclear supply relationship only after a 19-to-30-month reconfiguration lag and network-load tariff exposure.",
+            "source_refs": [
+              "talen-10k-fy2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Deliverable AI campus nuclear capacity & generator CIR retention (Susquehanna / AWS)",
+          "before_label": "Planned 480-960 MW BTM Expansion",
+          "after_label": "After 189 FERC ¶ 61,078 Rejection",
+          "closed_label": "Under L3 Pre-Priced FOTM Fallback Rider",
+          "rows": [
+            {
+              "label": "Authorized campus load above 300 MW & CIR retention",
+              "before_text": "480 MW immediate BTM ramp toward 960 MW",
+              "after_text": "Frozen at 300 MW; 148 MW CIRs stranded pending waiver",
+              "closed_text": "CIRs preserved; automatic pre-priced FOTM switch to 1,920 MW",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 30,
+              "closed_weight": 85
+            },
+            {
+              "label": "Third-party utility / regulatory power to stall energization",
+              "before_text": "Assumed bypassed behind generator fence",
+              "after_text": "Full Section 205 block under Order No. 2003 necessity bar",
+              "closed_text": "Neutralized via pre-agreed Network-Load fallback schedule",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "PJM Interconnection, L.L.C., 189 FERC ¶ 61,078 (Nov. 1, 2024); Talen Energy Corp. FY2025 Form 10-K (filed Feb. 26, 2026).",
+          "source_refs": [
+            "ferc-189-61078",
+            "talen-10k-fy2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-06-03"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-11-01"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-11-01"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-11-01"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2024-06-24"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2024-11-01"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Behind-the-meter RTO co-location tariff rules remain contested across FERC and Third Circuit proceedings into 2026-2027"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-06-03"
+          },
+          "description": "PJM submitted the non-conforming Amended ISA among PJM, Susquehanna Nuclear, LLC, and PPL Electric Utilities Corp. in Docket No. ER24-2172-000 (amended Sept. 2024 in ER24-2172-001) to raise AWS co-located load from 300 MW to 480 MW.",
+          "source_refs": [
+            "ferc-189-61078"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-11-01"
+          },
+          "description": "FERC issued 189 FERC ¶ 61,078 rejecting the Amended ISA under Order No. 2003's site-unique necessity test; Talen disclosed the rejection on Form 8-K November 4, 2024.",
+          "source_refs": [
+            "ferc-189-61078",
+            "talen-8k-nov2024"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-26"
+          },
+          "description": "Talen Energy's FY2025 Form 10-K documented the June 2025 pivot to a 1,920 MW front-of-the-meter AWS PPA (transitioning Spring 2026 to Spring 2027) and FERC's waiver restoring 148 MW of Susquehanna CIRs.",
+          "source_refs": [
+            "talen-10k-fy2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Hyperscale AI data-center off-takers (AWS) and merchant nuclear/baseload generators (Talen Energy) committing multi-billion-dollar campus capex and delisting capacity rights around behind-the-meter co-location",
+      "moving_party": "Competing transmission owners (Exelon, AEP) protesting non-Network-Load cost shifts and FERC enforcing Order No. 2003's strict non-conforming ISA necessity bar",
+      "protection_summary": "Expedited behind-the-meter power delivery scaling from 300 MW to 480/960 MW without multi-year front-of-the-meter network transmission upgrade queues or retail/network transmission charges.",
+      "protection_basis": "Bilateral Susquehanna behind-the-meter AWS PPA paired with PJM Service Agreement No. 1442 (Amended ISA Schedule F).",
+      "holder_exposure": "Signing binding multi-phase AI campus leases or delisting PJM Capacity Interconnection Rights before obtaining final FERC Section 205 acceptance leaves built data halls stranded behind the existing MW cap when FERC rejects non-conforming isolation-breaker ISAs, while prematurely delisted CIRs are relinquished under Schedule F, Part F.3 even when the co-located load cannot legally draw the power.",
+      "mover_optionality": "Incumbent utilities block behind-the-fence load defection under Order No. 2003 whenever an ISA relies on generic co-location guidance, forcing hyperscalers back onto front-of-the-meter network transmission tariffs.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Incumbent utilities protest under FPA § 205 and FERC rejects the non-conforming Amended ISA for failing Order No. 2003's site-unique necessity threshold.",
+        "source_refs": [
+          "ferc-189-61078"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered whenever a generator modifies its pro forma ISA to add behind-the-meter co-located load, back-up unit switching, or non-Network-Load settlement clauses requiring FPA § 205 filing.",
+        "source_refs": [
+          "ferc-189-61078"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Bilateral PPA scaling milestones collide with Order No. 2003's ban on using case-specific non-conforming ISAs to implement generic RTO co-location policy and Part F.3's asymmetric CIR relinquishment rule.",
+        "source_refs": [
+          "ferc-189-61078",
+          "talen-10k-fy2025"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Requires public Federal Register notice, third-party utility intervention window, and affirmative FERC Section 205 acceptance.",
+        "source_refs": [
+          "ferc-189-61078"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Only curable by abandoning behind-the-meter non-Network-Load status and re-architecting the deal as a front-of-the-meter PPA with multi-year transmission reconfigurations and a FERC CIR waiver.",
+        "source_refs": [
+          "talen-10k-fy2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "process",
+        "detail": "Blocks 180 MW to 660 MW of scheduled AI campus power expansion and strands 148 MW of delisted generator capacity rights absent emergency FERC waiver.",
+        "source_refs": [
+          "ferc-189-61078",
+          "talen-10k-fy2025"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Because every behind-the-meter nuclear data-center hookup requires non-conforming protection-breaker and non-Network-Load clauses in the plant's RTO Interconnection Service Agreement, FERC's Order No. 2003 'unique necessity' rule lets rival utilities block MW expansions under Section 205, freezing AWS and Talen at 300 MW and forcing a multi-year pivot to a front-of-the-meter PPA plus an emergency FERC waiver to rescue 148 MW of delisted capacity rights."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ferc-189-61078",
+      "locator": "PJM Interconnection, L.L.C., 189 FERC ¶ 61,078, at PP 49 & 84 (Nov. 1, 2024)",
+      "text": "Regarding Schedule F, Part F.3, which provides that the capacity value of the Customer Facility that is a Generation Capacity Resource cannot exceed the CIRs listed in Specifications section 2.1, PJM states that this provision is important because absent commencing additional process, the CIRs will be relinquished and will not be increased once the Co-Located Load materializes, even if the Co-Located Load is not consuming all of the delisted capacity. ... As discussed below, we find that PJM has not demonstrated that the proposed non-conforming provisions in the Amended ISA are necessary deviations from the pro forma ISA due to specific reliability concerns, novel legal issues, or other unique factors. Accordingly, we reject the Amended ISA",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the CIRs will be relinquished and will not be increased once the Co-Located Load materializes, even if the Co-Located Load is not consuming all of the delisted capacity.",
+        "we find that PJM has not demonstrated that the proposed non-conforming provisions in the Amended ISA are necessary deviations from the pro forma ISA",
+        "Accordingly, we reject the Amended ISA"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "FERC rejecting the 300-to-480 MW Susquehanna/AWS Amended ISA under Order No. 2003 alongside Schedule F Part F.3's asymmetric Capacity Interconnection Rights relinquishment trap."
+    },
+    {
+      "source_ref": "talen-10k-fy2025",
+      "locator": "Talen Energy Corp. FY2025 Form 10-K (filed Feb. 26, 2026), Regulatory Matters & AWS PPA",
+      "text": "Meanwhile, in June 2025, we entered into an amended AWS PPA to, among other things, transition to a \"front-of-the-meter\" arrangement with AWS. ... Following this revision, the load that was previously behind-the-meter was moved into PJM's load forecast and, as a result, in October 2025, PJM filed a waiver request at the FERC to restore 148 MW of capacity interconnection rights (\"CIRs\") to Susquehanna and add the corresponding generation back into the capacity auction.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "transition to a \"front-of-the-meter\" arrangement with AWS.",
+        "filed a waiver request at the FERC to restore 148 MW of capacity interconnection rights (\"CIRs\") to Susquehanna"
+      ],
+      "highlight_role": "patch",
+      "caption": "Talen Energy's FY2025 Form 10-K confirming the forced June 2025 commercial pivot to a 1,920 MW front-of-the-meter PPA and emergency FERC waiver to recover 148 MW of delisted CIRs."
+    }
+  ],
+  "interpretation": {
+    "position": "Treating behind-the-meter generator co-location as a private bilateral bypass of RTO queues ignores the FPA Section 205 chokepoint: because physical isolation breakers and back-up unit rules deviate from the pro forma ISA, Order No. 2003 gives competing transmission owners a powerful regulatory veto unless the bilateral PPA embeds a pre-priced front-of-the-meter fallback.",
+    "strongest_counterargument": "Allowing gigawatt-scale data centers to sit behind nuclear plants while remaining electrically synchronized to the PJM grid shifts transmission maintenance, black-start, and capacity-reserve costs onto captive residential and industrial ratepayers.",
+    "response": "Whether behind-the-meter load owes ancillary or network charges is a tariff-design question, which is precisely why bilateral co-location leases and PPAs must condition capex and CIR delisting on final FERC ISA acceptance and pre-allocate transmission charges under an automatic front-of-the-meter pivot.",
+    "outcome": "upheld",
+    "source_refs": [
+      "ferc-189-61078",
+      "talen-8k-nov2024",
+      "talen-10k-fy2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Federal Energy Regulatory Commission FPA § 205 adjudication (189 FERC ¶ 61,078, Nov. 1, 2024) and Talen Energy SEC EDGAR filings (2024-2026).",
+    "reviewed_sources": [
+      {
+        "id": "ferc-189-61078",
+        "kind": "opinion",
+        "title": "PJM Interconnection, L.L.C., 189 FERC ¶ 61,078 (Order Rejecting Amended Interconnection Service Agreement, Docket Nos. ER24-2172-000 & ER24-2172-001)",
+        "publisher": "Federal Energy Regulatory Commission",
+        "citation": "189 FERC ¶ 61,078 (Nov. 1, 2024)",
+        "pin_cite": "PP 1, 14, 49-53 (Schedule F Part F.3 CIR Relinquishment & Part F.4 Non-Network Load) & PP 84-89 (pp. 39-41, Rejection Under Order No. 2003 Necessity Standard)",
+        "url": "https://www.ferc.gov/sites/default/files/2024-11/20241101-3061_ER24-2172-000.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Issued Nov. 1, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "talen-8k-nov2024",
+        "kind": "filing",
+        "title": "Talen Energy Corporation Form 8-K Exhibit 99.1 (FERC ISA Order Disclosure)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001622536, Acc. No. 0001628280-24-044828, EX-99.1",
+        "pin_cite": "Disclosure of Nov. 1, 2024 FERC Rejection of Amended Susquehanna ISA & Existing 300 MW Baseline",
+        "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162828024044828/a20241103pressreleaseferco.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Nov. 4, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "talen-10k-fy2025",
+        "kind": "filing",
+        "title": "Talen Energy Corporation FY2025 Form 10-K (AWS Front-of-the-Meter PPA Transition & 148-MW CIR Restoration Waiver)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001622536, Acc. No. 0001622536-26-000017, Form 10-K",
+        "pin_cite": "Item 1 (Contracted Revenues: June 2025 Amended 1,920 MW Front-of-the-Meter AWS PPA & Oct. 2025 FERC 148-MW CIR Waiver) & Note 18",
+        "url": "https://www.sec.gov/Archives/edgar/data/1622536/000162253626000017/tln-20251231.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Feb. 26, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies to RTO-interconnected generators (PJM, MISO, NYISO, ISO-NE, CAISO, SPP) subject to FERC Order No. 2003 pro forma ISA rules, as distinguished from ERCOT intrastate behind-the-meter interconnections outside FPA § 205."
+    ],
+    "documents_not_reviewed": [
+      "Redacted commercial pricing schedules inside the bilateral March 2024 and June 2025 Talen / AWS Power Purchase Agreements."
+    ],
+    "non_claims": [
+      "FERC's November 1, 2024 rejection left Susquehanna's pre-existing 2023 conforming/accepted 300 MW co-located load authorization intact and was issued without prejudice to generic tariff rulemaking or front-of-the-meter Network Load service."
+    ]
+  },
+  "detection_prompt": "In every behind-the-meter data-center co-location PPA, campus lease, or microgrid ESA inside a FERC-regulated RTO (PJM, MISO, NYISO, ISO-NE, SPP, CAISO), verify: (1) whether campus energization milestones and take-or-pay rent are conditioned on final non-appealable FERC Section 205 ISA acceptance, (2) whether generator Capacity Interconnection Rights (CIRs) are delisted prior to final FERC approval, and (3) whether the contract includes a pre-priced Front-of-the-Meter Network-Load conversion schedule allocating retail/transmission tariff charges and transmission-reconfiguration capex if FERC rejects the non-conforming ISA.",
+  "related_advisories": [
+    "LVE-2026-0201",
+    "LVE-2027-0006",
+    "LVE-2027-0009"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

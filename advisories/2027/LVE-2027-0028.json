@@ -1,0 +1,338 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0028",
+  "revision": 1,
+  "pin": "LVE-2027-0028@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0028",
+  "json_url": "https://lve.litil.ai/LVE-2027-0028.json",
+  "legacy_aliases": [],
+  "title": "The American Vanguard 1L/2L Intercreditor $0-Proceeds Auto-Release, UCC § 9-620 Strict-Foreclosure Waiver & Permanent Standstill Lock",
+  "historical_tag": "(American Vanguard / AMVAC Chemical 1L/2L ICA, Mar. 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1064@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "American Vanguard Corporation / AMVAC Chemical Corporation Intercreditor Agreement §§ 2.5, 2.6, 3.1, 6.2(a), 6.3 & 6.4 (dated Mar. 13, 2026 between Wilmington Trust, N.A., as First Lien Agent, and BMO Bank N.A., as Second Lien Agent; Form 8-K EX-10.3, filed Mar. 19, 2026)",
+  "proposition": "Executed on March 13, 2026 to govern AMVAC Chemical Corporation's $225 million Centerbridge-led First-Lien Term Loan and BMO-led Second-Lien Term Loan, the American Vanguard Intercreditor Agreement strips second-lien lenders of every out-of-court and Chapter 11 valuation backstop simultaneously: Section 2.5 automatically releases all Second-Lien collateral liens and Obligor guarantees upon any First-Lien-approved Enforcement Action, Section 363 sale, or Shared Collateral disposition (backed by an irrevocable Section 2.6 power of attorney) with zero cash-auction requirement and zero minimum proceeds to 2L; Section 3.1 permanently tolls the nominal 180-day Standstill Period whenever First-Lien creditors are 'diligently pursuing' any Enforcement Action or an Insolvency Proceeding is pending while explicitly waiving 2L's statutory right to object to a First-Lien strict foreclosure under UCC Section 9-620; and Sections 6.2 through 6.4 bind 2L in advance to a 115%-plus-$100M priming roll-up DIP, any Section 363 sale process or credit bid, and immediate turnover of any Section 507(b) adequate-protection recovery.",
+  "mechanics": [
+    "Under Section 2.5 ('Release of Shared Collateral Upon Enforcement Action or Permitted Sale or Disposition'), whenever the Designated First Lien Representative releases its lien in connection with '(a) an Enforcement Action, (b) a sale in the ordinary course pursuant to section 363 of the Bankruptcy Code, the entry of an order of the U.S. Bankruptcy Court pursuant to section 363 ... or (c) a Disposition of any Shared Collateral,' every Second-Lien security interest and every released Obligor's Second-Lien guaranty 'will be automatically and simultaneously released to the same extent' without requiring a competitive cash auction or any recovery above $0 for Second-Lien Lenders, enforced by Section 2.6's irrevocable appointment of the First-Lien Representative as 2L's 'true and lawful attorney-in-fact' to sign UCC-3 releases.",
+    "Under Section 3.1 ('Exercise of Remedies against Shared Collateral'), the nominal 180-day Standstill Period never opens if '(A) the Designated First Lien Representative or the First Lien Creditors shall have commenced and be diligently pursuing an Enforcement Action ... or (B) any Obligor is then a debtor in any Insolvency Proceeding,' and 2L explicitly waives 'any right to object to a First Lien Creditor accepting any Shared Collateral or other First Lien Collateral in full or partial satisfaction of First Lien Obligations under section 9-620 of the UCC' (surrendering the 20-day junior-lienholder veto that UCC Section 9-620(a)(2)(B) normally provides against a private strict-foreclosure wipeout).",
+    "Once Chapter 11 begins, Section 6.2(a) deems 2L to have consented in advance to priming DIP Financing (expressly including 'a \"roll up\" or \"refinancing\" of all or any portion of First Lien Loan Obligations') up to 115% of petition-date First-Lien principal plus accrued unpaid interest/fees plus up to $100,000,000 of unused revolver headroom while barring 2L from proposing any competing DIP without 1L consent; Section 6.3(b) confiscates and turns over any cash adequate protection or Section 507(b) payment 2L receives; and Section 6.4 bars 2L from contesting any 1L-approved Section 363 sale, bidding procedures, professional retention, or 1L credit bid."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "avd-silent-second-rollup-and-release-wipeout",
+        "mode": "contract",
+        "class_pin": "LVC-1064@1",
+        "scenario_title": "First-Lien lenders neutralize 180-day standstill and execute priming roll-up DIP + credit-bid § 363 sale or UCC § 9-620 takeover wiping out 2L at $0",
+        "premise": "Following a covenant default when AMVAC's enterprise value stands near $260M against $225M of 1L Term Debt and junior 2L Term Debt, 2L serves a Specified Default notice to start the 180-day Standstill Period.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "avd-ica-2026",
+          "avd-8k-2026",
+          "usc-11-363"
+        ],
+        "record_outcome": "Executed and effective March 13, 2026 (Form 8-K EX-10.3 filed March 19, 2026); governs active $225M 1L and 2L term facilities.",
+        "steps": [
+          {
+            "id": "standstill-permanent-freeze",
+            "actor": "Designated First Lien Representative",
+            "clause_gate": "ICA § 3.1 Proviso (A)-(B) ('Standstill Period' Tolling)",
+            "move": "Initiates an out-of-court Enforcement Action notice (or borrower files Chapter 11 before Day 180) while 2L waits out the 180-day Standstill Period.",
+            "effect": "Permanently freezes 2L from exercising any collateral or payment remedies notwithstanding expiration of 180 days.",
+            "source_refs": [
+              "avd-ica-2026"
+            ]
+          },
+          {
+            "id": "strict-foreclosure-or-rollup-dip",
+            "actor": "Majority First-Lien Lenders",
+            "clause_gate": "ICA § 3.1(B) (UCC § 9-620 Waiver) or § 6.2(a) (115% + $100M Roll-Up DIP)",
+            "move": "Either accept Shared Collateral in satisfaction of 1L debt under UCC § 9-620 without an auction, or fund a priming Chapter 11 roll-up DIP expanding senior priority claims up to 115% of 1L principal plus $100M headroom while barring any competing 2L DIP under § 6.2(b).",
+            "effect": "Absorbs going-concern equity cushion above the original $225M 1L par claim without any 2L objection right.",
+            "source_refs": [
+              "avd-ica-2026",
+              "avd-8k-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 preserves 2L's statutory UCC § 9-620 strict-foreclosure veto, caps out-of-court standstill tolling at 270 days absent an active auction, excludes prepetition roll-ups from advance DIP consent, and requires an arm's-length third-party sale for automatic 2L lien releases."
+            }
+          },
+          {
+            "id": "auto-release-and-poa-extinguishment",
+            "actor": "First Lien Agent (as 2L Attorney-in-Fact)",
+            "clause_gate": "ICA §§ 2.5, 2.6 & 6.4 (§ 363(f) Deemed Consent)",
+            "move": "Consents to a credit-bid § 363 sale (or private enforcement transfer) and executes 2L lien and subsidiary-guaranty releases under § 2.6's irrevocable power of attorney.",
+            "effect": "Extinguishes 100% of Second-Lien liens and Obligor guarantees free and clear with $0 cash distributed to 2L.",
+            "source_refs": [
+              "avd-ica-2026",
+              "usc-11-363"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Second-Lien recovery & valuation defense on $260M enterprise value above $225M 1L par debt",
+          "before_label": "Statutory UCC § 9-620 / Unwaived § 363 Baseline",
+          "after_label": "Under Mar. 2026 American Vanguard ICA",
+          "closed_label": "Under L1 Competitive-Sale & § 9-620 Rider",
+          "rows": [
+            {
+              "label": "Residual $35M junior value above $225M 1L par principal",
+              "before_text": "Protected via § 9-620 veto & contested auction",
+              "after_text": "$0 (absorbed via strict foreclosure or 115%+$100M DIP + credit bid)",
+              "closed_text": "Preserved via mandatory arm's-length market test & roll-up carve-out",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 0,
+              "closed_weight": 80
+            },
+            {
+              "label": "1L unilateral collateral & guaranty wipeout control",
+              "before_text": "Subject to 20-day UCC § 9-620 veto & DIP/sale scrutiny",
+              "after_text": "Total (auto-release + POA + permanent standstill + § 363 gag)",
+              "closed_text": "Fenced by open-market sale floor & 270-day outside cap",
+              "polarity": "mover-gain",
+              "before_weight": 30,
+              "after_weight": 98,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "American Vanguard Corp. / AMVAC Chemical Corp. Intercreditor Agreement §§ 2.5, 2.6, 3.1 & 6.2-6.4 (Form 8-K EX-10.3, Mar. 19, 2026).",
+          "source_refs": [
+            "avd-ica-2026",
+            "avd-8k-2026",
+            "usc-11-363"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-03-13"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-03-13"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "No enforcement sale, strict foreclosure, or Chapter 11 filing under the March 13, 2026 facility as of January 1, 2027"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-03-19"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated as of January 1, 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated as of January 1, 2027"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active governing intercreditor agreement on American Vanguard / AMVAC term debt stack"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-13"
+          },
+          "description": "AMVAC Chemical Corp., American Vanguard Corp., Wilmington Trust, N.A. (First Lien Agent for Centerbridge-led $225M 1L Term Loan), and BMO Bank N.A. (Second Lien Agent) executed the Intercreditor Agreement.",
+          "source_refs": [
+            "avd-8k-2026",
+            "avd-ica-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-19"
+          },
+          "description": "American Vanguard Corp. publicly filed the executed Intercreditor Agreement as Exhibit 10.3 to Form 8-K.",
+          "source_refs": [
+            "avd-8k-2026",
+            "avd-ica-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Reviewed Record",
+  "profiles": [
+    {
+      "protected_party": "Second-Lien Term Loan Lenders (represented by BMO Bank N.A., as Second Lien Agent) subordinate on Shared Collateral behind the $225M Centerbridge-led First-Lien Term Loan",
+      "moving_party": "Designated First Lien Representative (Wilmington Trust, N.A., directed by Majority First-Lien Lenders) executing an out-of-court disposition, UCC § 9-620 strict foreclosure, or roll-up DIP + § 363 credit-bid sale",
+      "protection_summary": "Perfected second-priority security interest and subsidiary guarantees on Shared Collateral, 180-day enforcement standstill expiry, and statutory UCC § 9-620 / Bankruptcy Code §§ 363-364 valuation protections.",
+      "protection_basis": "Second-Lien Credit and Guaranty Agreement collateral grants, N.Y. UCC §§ 9-620(a)(2) & 9-621, and 11 U.S.C. §§ 361, 363 & 364.",
+      "holder_exposure": "Majority First-Lien Lenders can wipe out 100% of Second-Lien collateral liens and subsidiary guarantees either out of court via a private sale or UCC § 9-620 strict foreclosure without a public cash auction, or in Chapter 11 by rolling prepetition 1L debt into a priming 115%-plus-$100M DIP and credit-bidding through a locked § 363 process while 2L is gagged from contesting bidding procedures or proposing a defensive DIP.",
+      "mover_optionality": "First-Lien Lenders control collateral realization unilaterally across both out-of-court strict foreclosure and Chapter 11 roll-up DIP / § 363 sales without paying a dollar of consent fees or enduring 2L bidding-procedure challenges.",
+      "who": {
+        "value": "coalition",
+        "detail": "Designated First Lien Representative acting at the direction of Majority First-Lien Lenders.",
+        "source_refs": [
+          "avd-ica-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered upon any Enforcement Action after default, any First-Lien-released Disposition, or commencement of an Insolvency Proceeding.",
+        "source_refs": [
+          "avd-ica-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Sections 2.5, 2.6, 3.1, 6.2(a), 6.3, and 6.4 expressly strip 2L liens, appoint 1L as attorney-in-fact, waive UCC § 9-620 strict-foreclosure objections, and pre-consent to roll-up DIPs and § 363 sales.",
+        "source_refs": [
+          "avd-ica-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Section 3.1 authorizes 1L to release or dispose of Shared Collateral 'without consulting with or obtaining the consent of any Second Lien Creditor,' and Section 2.6 bars third parties from inquiring into 2L confirmation.",
+        "source_refs": [
+          "avd-ica-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once Shared Collateral and subsidiary guarantees are transferred free and clear via Section 2.5 or a Section 363(f) sale order, 2L is left with an empty deficiency claim.",
+        "source_refs": [
+          "avd-ica-2026",
+          "usc-11-363"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Extinguishes Second-Lien security interests and guarantees at $0 junior recovery while layering up to 15%+$100M of priming DIP headroom ahead of 2L.",
+        "source_refs": [
+          "avd-ica-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "American Vanguard's March 2026 1L/2L Intercreditor Agreement strips second-lien lenders of their UCC Section 9-620 strict-foreclosure veto, auto-releases 2L liens and guarantees on any 1L-approved sale via an irrevocable power of attorney, tolls the 180-day standstill indefinitely during any 1L enforcement or bankruptcy, and pre-consents to a 115%-plus-$100M roll-up DIP and credit-bid Section 363 sale."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "avd-ica-2026",
+      "locator": "American Vanguard Intercreditor Agreement, §§ 2.5 & 2.6 (pp. 18-19)",
+      "text": "If the Designated First Lien Representative releases a Lien on all or any portion of the Shared Collateral in connection with: (a) an Enforcement Action, (b) a sale in the ordinary course pursuant to section 363 of the Bankruptcy Code, the entry of an order of the U.S. Bankruptcy Court pursuant to section 363 of the Bankruptcy Code or the confirmation of a plan of reorganization in any Insolvency Proceeding or (c) a Disposition of any Shared Collateral, then, to the extent the Lien of each First Lien Representative has been released or the Designated First Lien Representative has released any Obligor from its obligations under the First Lien Documents, any Lien of each Second Lien Representative on such Shared Collateral and, if applicable, any obligations of any such Obligor under any Second Lien Document, will be automatically and simultaneously released to the same extent ... Each Second Lien Representative hereby appoints (without obligating) the Designated First Lien Representative and any officer or agent of the Designated First Lien Representative, with full power of substitution, as its true and lawful attorney-in-fact",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "any Lien of each Second Lien Representative on such Shared Collateral and, if applicable, any obligations of any such Obligor under any Second Lien Document, will be automatically and simultaneously released to the same extent",
+        "as its true and lawful attorney-in-fact"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Sections 2.5 and 2.6 stripping both Second-Lien collateral liens and Obligor guarantees automatically upon any First-Lien-approved disposition and empowering 1L to execute 2L releases unilaterally."
+    },
+    {
+      "source_ref": "avd-ica-2026",
+      "locator": "American Vanguard Intercreditor Agreement, §§ 3.1, 6.2(a) & 6.4 (pp. 21-22, 32-35)",
+      "text": "provided further that notwithstanding anything herein to the contrary, in no event shall the Second Lien Agent or any Second Lien Creditor exercise any rights or remedies with respect to any Collateral or any Second Lien Obligations ... if, notwithstanding the expiration of the Standstill Period, (A) the Designated First Lien Representative or the First Lien Creditors shall have commenced and be diligently pursuing an Enforcement Action (unless stayed from taking or pursuing such actions pursuant to Bankruptcy Law) or (B) any Obligor is then a debtor in any Insolvency Proceeding. ... (B) waive any right it may have as a junior lien creditor or otherwise to object to the manner in which the Designated First Lien Representative or the First Lien Creditors may seek to take any Enforcement Action (including any right to object to a First Lien Creditor accepting any Shared Collateral or other First Lien Collateral in full or partial satisfaction of First Lien Obligations under section 9-620 of the UCC) ... each Second Lien Creditor will be deemed to have consented to and hereby consents in advance to, (i) any use, sale or lease of \"cash collateral\" (as defined in section 363(a) of the Bankruptcy Code) and (ii) the Borrower or any other Obligor obtaining DIP Financing (including any such DIP Financing that includes a \"roll up\" or \"refinancing\" of all or any portion of First Lien Loan Obligations)",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "notwithstanding the expiration of the Standstill Period, (A) the Designated First Lien Representative or the First Lien Creditors shall have commenced and be diligently pursuing an Enforcement Action",
+        "including any right to object to a First Lien Creditor accepting any Shared Collateral or other First Lien Collateral in full or partial satisfaction of First Lien Obligations under section 9-620 of the UCC",
+        "including any such DIP Financing that includes a \"roll up\" or \"refinancing\" of all or any portion of First Lien Loan Obligations"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Sections 3.1 and 6.2(a) tolling the 180-day standstill permanently during 1L enforcement or bankruptcy, waiving 2L's UCC Section 9-620 strict-foreclosure veto, and pre-consenting to a priming roll-up DIP."
+    }
+  ],
+  "interpretation": {
+    "position": "Combining an unconditioned Section 2.5 auto-release, an advance waiver of UCC Section 9-620 strict-foreclosure objections, permanent standstill tolling, and pre-baked consent to a 115%-plus-$100M roll-up DIP and Section 363 sale process leaves second-lien lenders with equity-like wipeout exposure whenever enterprise value dips near the senior par + DIP ceiling.",
+    "strongest_counterargument": "Post-Boston Generating and post-Momentive private-credit first-lien lenders price $225 million senior term loans on the explicit premise that junior holdouts cannot extort nuisance value by blocking rapid strict foreclosures, priming liquidity bridges, or stalking-horse Section 363 sales.",
+    "response": "Preventing junior holdout extortion justifies barring obstructive collateral litigation, whereas waiving UCC Section 9-620 strict foreclosure and open-auction marketing floors lets senior lenders confiscate residual going-concern equity above par without any market price check.",
+    "outcome": "untested",
+    "source_refs": [
+      "avd-ica-2026",
+      "avd-8k-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York-law 1L/2L private-credit / commercial-bank Intercreditor Agreement executed March 13, 2026 (SEC Form 8-K EX-10.3).",
+    "reviewed_sources": [
+      {
+        "id": "avd-ica-2026",
+        "kind": "agreement",
+        "title": "American Vanguard Corp. / AMVAC Chemical Corp. Intercreditor Agreement (dated Mar. 13, 2026)",
+        "publisher": "SEC EDGAR (American Vanguard Corporation Form 8-K Exhibit 10.3)",
+        "citation": "CIK 0000005981, Acc. No. 0001193125-26-115049, EX-10.3 (filed Mar. 19, 2026)",
+        "pin_cite": "§§ 2.5, 2.6, 3.1, 6.2(a)-(b), 6.3(a)-(b) & 6.4 (Auto-Release, Attorney-in-Fact, UCC § 9-620 Waiver, Standstill Tolling, 115%+$100M Roll-Up DIP & § 363 Waiver)",
+        "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526115049/d92054dex103.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Execution Version dated Mar. 13, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "avd-8k-2026",
+        "kind": "filing",
+        "title": "American Vanguard Corporation Form 8-K Current Report (Item 1.01 Refinancing Disclosure)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000005981, Acc. No. 0001193125-26-115049 (filed Mar. 19, 2026)",
+        "pin_cite": "Item 1.01 ($225M Centerbridge / Wilmington Trust First Lien Term Loan & BMO Bank N.A. Second Lien Term Loan)",
+        "url": "https://www.sec.gov/Archives/edgar/data/5981/000119312526115049/d92054d8k.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Mar. 19, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-363",
+        "kind": "statute",
+        "title": "11 U.S.C. § 363: Use, sale, or lease of property",
+        "publisher": "Office of the Law Revision Counsel (via Cornell LII)",
+        "citation": "11 U.S.C. § 363(b), (f) & (k)",
+        "pin_cite": "§ 363(f)(2) Consent Sale Free and Clear of Liens & § 363(k) Credit Bidding",
+        "url": "https://www.law.cornell.edu/uscode/text/11/363",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through Jan. 2027",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the executed March 13, 2026 Intercreditor Agreement as publicly filed on Form 8-K without any unfiled bilateral lender side letters."
+    ],
+    "documents_not_reviewed": [
+      "Confidential fee letters under the March 13, 2026 First-Lien and Second-Lien Term Loan facilities."
+    ],
+    "non_claims": [
+      "Whether an advance intercreditor waiver of a junior secured party's post-default objection right under N.Y. UCC Sections 9-602(10) and 9-620(a)(2)(B) is enforceable against a non-debtor third-party challenge (as opposed to an inter-agent breach claim under 11 U.S.C. Section 510(a)) remains contested in scholarly commentary, though Section 3.1 contractually bars 2L from objecting."
+    ]
+  },
+  "detection_prompt": "In every 1L/2L Intercreditor Agreement, inspect (1) Section 2.5 / 5.1 automatic lien and guaranty releases for missing third-party cash-auction or par-paydown floors, (2) Section 3.1 for advance waivers of UCC Section 9-620 strict-foreclosure objections and open-ended 'diligently pursuing' standstill extensions, and (3) Sections 6.2-6.4 for advance 2L consent to roll-up DIPs, priming headroom above 110%, and unconditional Section 363 bidding-procedure waivers.",
+  "related_advisories": [
+    "LVE-2027-0030",
+    "LVE-2027-0031",
+    "LVE-2026-0156"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

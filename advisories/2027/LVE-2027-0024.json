@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0024",
+  "revision": 1,
+  "pin": "LVE-2027-0024@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0024",
+  "json_url": "https://lve.litil.ai/LVE-2027-0024.json",
+  "legacy_aliases": [],
+  "title": "The Agency MSR Warehouse GSE Acknowledgment Subordination & Without-Cause Collateral Zero-Out",
+  "historical_tag": "(loanDepot / Atlas Securitized Products Freddie Mac MSR Facility & Fannie Mae Excess-Spread Participation, 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1063@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "loanDepot.com, LLC (loanDepot, Inc.) / Atlas Securitized Products, L.P. / Atlas Securitized Products Funding 1, L.P. Freddie Mac MSR Credit and Security Agreement §§ 4.2, 4.3 & 4.4 (dated Jan. 29, 2025; Form 8-K EX-10.1, filed Feb. 3, 2025) paired with loanDepot.com, LLC Fannie Mae MSR Excess Spread Participation Agreement Legend & § 1 (referencing Nov. 14, 2025 Fannie Mae Acknowledgment Agreement; Form 8-K EX-10.1.4, filed Nov. 20, 2025)",
+  "proposition": "Mortgage Servicing Rights (MSR) credit facilities and securitized excess-spread notes appear on warehouse balance sheets as first-lien asset-backed debt, yet mandatory GSE Acknowledgment Agreements and UCC-1 legends expressly subordinate 100% of the secured lender's and noteholder's lien to Fannie Mae's and Freddie Mac's 'first-priority security interest,' all 'FRE Claims,' and the GSE's unfettered prerogative 'to disqualify (in whole or in part) the debtor as a Freddie Mac-approved Seller/Servicer, with or without cause, and the right to terminate (in whole or in part) the Servicing Contract,' while Section 4.4 automatically resets the Collateral Value of all Pledged Servicing Contract Rights to $0.00 the instant the GSE Acknowledgment Agreement expires or terminates, wiping out the lender's collateral upon GSE extinguishment or triggering an instant 100% cash prepayment cliff on the servicer.",
+  "mechanics": [
+    "Under loanDepot.com, LLC's January 29, 2025 Credit and Security Agreement with Atlas Securitized Products, L.P. as Administrative Agent (Form 8-K EX-10.1, § 4.2), two structural restrictions strip normal UCC Article 9 first-lien protection: first, the MSR pledge may 'only secure Borrower's debt... incurred for the purposes of, or to refinance a facility used in whole or in part for the purposes of, purchasing Servicing Contract Rights' (automatically incorporating future unilateral Freddie Mac Guide or bulletin restrictions with 'the same substantive force and effect'); second, every UCC-1 financing statement must print a mandatory subordination legend declaring the lender's perfected security interest 'subject and subordinate in each and every respect to (a) all rights, powers and prerogatives of the Federal Home Loan Mortgage Corporation (\"Freddie Mac\")... which include, without limitation, the right of Freddie Mac to disqualify (in whole or in part) the debtor as a Freddie Mac-approved Seller/Servicer, with or without cause, and the right to terminate (in whole or in part) the Servicing Contract... (b) all FRE Claims (as defined in the AA), and (c) the first-priority security interest of Freddie Mac in the Freddie Mac Collateral.'",
+    "Identical absolute GSE priority governs securitized Fannie Mae MSR Excess Spread certificates under loanDepot's November 20, 2025 Form 8-K Exhibit 10.1.4 (referencing the November 14, 2025 Fannie Mae Acknowledgment Agreement across Borrower, Issuer, Administrative Agent, and Indenture Trustee), where the cover legend subordinates all holder interests in Excess Spread to all rights, powers, and prerogatives of Fannie Mae under the Acknowledgment Agreement and Fannie Mae Lender Contract.",
+    "This dual exposure cuts both ways at the worst moment of servicer stress: for the MSR warehouse lender or excess-spread ABS buyer, if a cyber outage, capital/liquidity covenant miss, or delinquency spike leads Freddie Mac or Fannie Mae to terminate the Servicing Contract and offset GSE repurchase/advance-reimbursement claims ('FRE Claims'), the pledged MSR asset is extinguished ahead of the 'first-lien' warehouse lender without compensation; conversely, for the non-bank mortgage servicer, Section 4.4 ('Lender Requires Acknowledgment Agreements') decrees that 'Pledged Servicing Contract Rights under the Servicing Contract with the Agency will have a Market Value of zero for purposes of determining Collateral Value (a) upon the earlier of (i) the termination or (ii) expiration of the Acknowledgment Agreement,' creating an instant 100% Borrowing Base cliff if a GSE delays renewing an expiring Acknowledgment Agreement."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "agency-msr-gse-subordination-and-aa-zero-out",
+        "mode": "contract",
+        "class_pin": "LVC-1063@1",
+        "scenario_title": "Servicer operational breach triggers GSE priority FRE-Claim offset and § 4.4 $0.00 Collateral Value cliff",
+        "premise": "A non-bank mortgage originator pledges $300M of Freddie Mac MSRs ($195M drawn at 65% advance rate) under an Atlas-style MSR Credit and Security Agreement; a cyber incident and rising loan-defect repurchase demands violate GSE servicer net-worth/operational standards as the annual Acknowledgment Agreement renewal approaches.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "ldi-atlas-fhlmc-2025",
+          "ldi-fnma-excess-2025"
+        ],
+        "record_outcome": "Verified verbatim in loanDepot / Atlas Freddie Mac MSR Credit and Security Agreement §§ 4.2-4.4 (EX-10.1, Feb. 3, 2025) and Fannie Mae Excess Spread EX-10.1.4 (Nov. 20, 2025).",
+        "steps": [
+          {
+            "id": "gse-withholds-aa-renewal-or-terminates",
+            "actor": "Freddie Mac / Fannie Mae",
+            "clause_gate": "§ 4.2 Subordination Legend & Acknowledgment Agreement",
+            "move": "Suspends Acknowledgment Agreement renewal and issues notice of Seller/Servicer disqualification alongside $85M of first-priority repurchase and compensatory-fee FRE Claims.",
+            "effect": "GSE's first-priority security interest and termination prerogative prime 100% of the warehouse lender's perfected UCC-1 lien.",
+            "source_refs": [
+              "ldi-atlas-fhlmc-2025",
+              "ldi-fnma-excess-2025"
+            ]
+          },
+          {
+            "id": "section-4-4-instant-zero-market-value",
+            "actor": "MSR Administrative Agent",
+            "clause_gate": "§ 4.4 ('Market Value of zero' Upon AA Termination or Expiration)",
+            "move": "Recomputes Pledged Servicing Contract Rights Market Value from $300M to $0.00 upon Acknowledgment Agreement expiration/termination and demands immediate $195M repayment.",
+            "effect": "Triggers an instant $195M Borrowing Base default that a liquidity-strained servicer cannot pay in cash.",
+            "source_refs": [
+              "ldi-atlas-fhlmc-2025"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 third-party valuation appraisals cannot override § 4.4's hard-coded $0.00 legal eligibility reset or Freddie Mac's paramount contractual termination prerogative."
+              },
+              "how_stopped": "L2 requires a 90-day pre-expiration Acknowledgment renewal runway, deducts pending GSE repurchase queues progressively from the Borrowing Base, and pre-wires a GSE-approved warm Backup Subservicer transfer inside the Acknowledgment Agreement."
+            }
+          },
+          {
+            "id": "gse-priority-deduction-on-forced-transfer",
+            "actor": "Freddie Mac (First-Priority Claimant)",
+            "clause_gate": "§ 4.2 Clauses (a)-(c) ('FRE Claims' & 'First-Priority Security Interest')",
+            "move": "Deducts $85M of FRE Claims and transfer penalties off the top of distressed $210M portfolio sale proceeds before remitting residual proceeds to the MSR warehouse lender.",
+            "effect": "Warehouse lender recovers $125M on a $195M 'first-lien' loan ($70M principal loss) while Borrower loses 100% of its $105M MSR equity.",
+            "source_refs": [
+              "ldi-atlas-fhlmc-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Collateral value & warehouse recovery on $300M agency MSR pool ($195M loan, $85M GSE FRE Claims)",
+          "before_label": "Appraised Performing MSR Pool",
+          "after_label": "Under § 4.2 GSE Priming & § 4.4 Zero-Out",
+          "closed_label": "Under L2 Repurchase Reserve & Warm Transfer",
+          "rows": [
+            {
+              "label": "Servicer Borrowing Base Collateral Value on AA expiry",
+              "before_text": "$300.0M Market Value ($195.0M Borrowing Base)",
+              "after_text": "$0.00 instant reset under § 4.4 ($195.0M cash due)",
+              "closed_text": "90-day pre-expiry runway + warm GSE-approved transfer",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 75
+            },
+            {
+              "label": "Warehouse lender net recovery after $85M GSE FRE Claims",
+              "before_text": "$195.0M (100% par assumed first-lien coverage)",
+              "after_text": "$125.0M ($70.0M shortfall behind GSE first-priority cut)",
+              "closed_text": "$195.0M (advance dynamically stepped down for FRE Claim queue)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 55,
+              "closed_weight": 92
+            }
+          ],
+          "footnote": "Grounded in loanDepot / Atlas Freddie Mac MSR Credit and Security Agreement §§ 4.2, 4.3 & 4.4 (EX-10.1, Feb. 3, 2025).",
+          "source_refs": [
+            "ldi-atlas-fhlmc-2025",
+            "ldi-fnma-excess-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-01-29"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-11-14"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2025 SEC EDGAR agency MSR credit and excess-spread participation filings"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-02-03"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2025 loanDepot / Atlas / Fannie-Freddie MSR Acknowledgment stack as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR contract discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Mandatory FHFA / Fannie Mae / Freddie Mac baseline across all U.S. agency MSR warehouse lines"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-01-29"
+          },
+          "description": "loanDepot.com, LLC executed its Freddie Mac MSR Credit and Security Agreement with Atlas Securitized Products, L.P., incorporating the mandatory § 4.2 UCC-1 without-cause disqualification subordination legend and § 4.4 Market Value zero-out.",
+          "source_refs": [
+            "ldi-atlas-fhlmc-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-02-03"
+          },
+          "description": "loanDepot, Inc. publicly filed the Atlas / Freddie Mac MSR Credit and Security Agreement as Exhibit 10.1 to Form 8-K.",
+          "source_refs": [
+            "ldi-atlas-fhlmc-2025"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-11-14"
+          },
+          "description": "loanDepot, Fannie Mae, Administrative Agent, and Indenture Trustee entered into the November 14, 2025 Fannie Mae Acknowledgment Agreement governing Excess Spread participations (filed Nov. 20, 2025 as Form 8-K EX-10.1.4).",
+          "source_refs": [
+            "ldi-fnma-excess-2025"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "MSR Warehouse Lenders / Excess-Spread ABS Noteholders (on GSE extinguishment) and Non-Bank Mortgage Servicers (on Acknowledgment expiration zero-out)",
+      "moving_party": "Freddie Mac / Fannie Mae (exercising without-cause termination & first-priority FRE Claim offsets) and MSR Administrative Agent (enforcing § 4.4 zero-Market-Value cliff)",
+      "protection_summary": "Perfected senior security interest in multi-billion-UPB agency Mortgage Servicing Rights and 25-bps+ servicing fee / excess-spread streams.",
+      "protection_basis": "MSR Credit and Security Agreement § 4.1 Grant of Security Interest and UCC-1 Financing Statements.",
+      "holder_exposure": "Warehouse lenders and excess-spread ABS holders sit behind an uncapped first-priority GSE lien for repurchase/indemnity claims ('FRE Claims') and a GSE right to terminate the Servicing Contract 'with or without cause' (wiping out the collateral), while the servicer faces an instant $0.00 Collateral Value reset under § 4.4 if the tri-party Acknowledgment Agreement expires without timely GSE renewal.",
+      "mover_optionality": "Fannie Mae and Freddie Mac preserve absolute sovereign-conservatorship control to strip servicing and deduct all representation-and-warranty claims off the top before secured MSR lenders recover a dime, while the warehouse bank shifts Acknowledgment non-renewal risk 100% onto the borrower via § 4.4.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Freddie Mac or Fannie Mae can unilaterally amend Guide rules, assert priority FRE Claims, disqualify the servicer 'with or without cause,' or decline to renew an expiring Acknowledgment Agreement.",
+        "source_refs": [
+          "ldi-atlas-fhlmc-2025",
+          "ldi-fnma-excess-2025"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Section 4.2 explicitly recognizes Freddie Mac's prerogative to disqualify the debtor 'with or without cause,' and § 4.4 zeros Market Value automatically upon Acknowledgment Agreement expiration or termination.",
+        "source_refs": [
+          "ldi-atlas-fhlmc-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express § 4.2 UCC-1 subordination legend, § 4.3 Acknowledgment supremacy clause, and § 4.4 automatic zero-Market-Value rule.",
+        "source_refs": [
+          "ldi-atlas-fhlmc-2025",
+          "ldi-fnma-excess-2025"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Publicized verbatim on the face of every filed UCC-1 financing statement and Excess Spread Participation certificate.",
+        "source_refs": [
+          "ldi-atlas-fhlmc-2025",
+          "ldi-fnma-excess-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "GSE servicing termination extinguishes Borrower's underlying contract rights outright; only a GSE-consented sale to an approved standby servicer before termination salvages residual transfer proceeds net of all GSE claims.",
+        "source_refs": [
+          "ldi-atlas-fhlmc-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Subordinates nominally 'first-lien' MSR lenders to uncapped GSE claims and without-cause collateral extinguishment, while exposing Borrower to an instant $0 Collateral Value borrowing-base cliff.",
+        "source_refs": [
+          "ldi-atlas-fhlmc-2025",
+          "ldi-fnma-excess-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "An agency MSR warehouse lender holds a 'first lien' in name only: every UCC-1 financing statement subordinates the lender's lien to Fannie Mae's and Freddie Mac's first-priority repurchase claims and right to terminate the Servicing Contract with or without cause, while Section 4.4 drops the borrower's MSR Collateral Value to $0.00 the day an Acknowledgment Agreement expires unrenewed."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ldi-atlas-fhlmc-2025",
+      "locator": "loanDepot / Atlas Freddie Mac MSR Credit and Security Agreement (EX-10.1), § 4.2 ('Limited Pledge of Servicing')",
+      "text": "Notwithstanding anything to the contrary herein, the security interest publicized or perfected by this financing statement is subject and subordinate in each and every respect to (a) all rights, powers and prerogatives of the Federal Home Loan Mortgage Corporation (“Freddie Mac”) under and in connection with the Acknowledgment Agreement among Freddie Mac, the debtor and the secured party (as amended, modified, restated or supplemented from time to time, the “AA”) and the Purchase Documents (as defined in the AA), which include, without limitation, the right of Freddie Mac to disqualify (in whole or in part) the debtor as a Freddie Mac-approved Seller/Servicer, with or without cause, and the right to terminate (in whole or in part) the Servicing Contract (as defined in the AA) and to transfer and assign all or any portion of the Servicing Contract Rights (as defined in the AA), as provided in the Purchase Documents, (b) all FRE Claims (as defined in the AA), and (c) the first-priority security interest of Freddie Mac in the Freddie Mac Collateral (as defined in the AA).",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "subject and subordinate in each and every respect to (a) all rights, powers and prerogatives of the Federal Home Loan Mortgage Corporation",
+        "the right of Freddie Mac to disqualify (in whole or in part) the debtor as a Freddie Mac-approved Seller/Servicer, with or without cause, and the right to terminate (in whole or in part) the Servicing Contract",
+        "(c) the first-priority security interest of Freddie Mac in the Freddie Mac Collateral"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Mandatory UCC-1 legend subordinating the MSR lender's lien in every respect to Freddie Mac's first-priority lien, FRE Claims, and without-cause Servicing Contract termination right."
+    },
+    {
+      "source_ref": "ldi-atlas-fhlmc-2025",
+      "locator": "loanDepot / Atlas Freddie Mac MSR Credit and Security Agreement (EX-10.1), § 4.4 ('Lender Requires Acknowledgment Agreements')",
+      "text": "Section 4.4 Lender Requires Acknowledgment Agreements . Pledged Servicing Contract Rights under the Servicing Contract with the Agency will have a Market Value of zero for purposes of determining Collateral Value (a) upon the earlier of (i) the termination or (ii) expiration of the Acknowledgment Agreement covering such Pledged Servicing Contract Rights and (b) until a replacement Acknowledgment Agreement covering such Pledged Servicing Contract Rights has been executed and delivered by the Borrower the Administrative Agent and the Agency.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "will have a Market Value of zero for purposes of determining Collateral Value (a) upon the earlier of (i) the termination or (ii) expiration of the Acknowledgment Agreement"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Section 4.4 collapsing Pledged MSR Market Value instantaneously to $0.00 upon expiration or termination of the tri-party GSE Acknowledgment Agreement."
+    }
+  ],
+  "interpretation": {
+    "position": "Because FHFA-supervised GSEs refuse to waive their first-priority offset for representation-and-warranty repurchase claims ('FRE Claims') or their right to disqualify a troubled servicer, agency MSR debt carries structural extinguishment and priming risk fundamentally unlike hard-asset or Ginnie Mae statutory-trust collateral, while § 4.4 turns any administrative delay in Acknowledgment renewal into an instant 100% Borrowing Base zero-out.",
+    "strongest_counterargument": "Agency MSRs are conditional contractual privileges to service GSE-guaranteed mortgage pools rather than fee-simple property; Fannie Mae and Freddie Mac cannot allow a private warehouse bank's lien to block removal of an underperforming servicer or dilute taxpayer-backed GSE warranty recoveries.",
+    "response": "Recognizing GSE statutory priority makes pre-staged L2 structural mitigations essential: reserving against pending GSE repurchase queues inside the MSR Borrowing Base, pre-onboarding a warm GSE-approved Standby Subservicer inside the Acknowledgment Agreement, and building a 60-to-90-day pre-expiration amortization/renewal runway ahead of § 4.4's sudden $0.00 cliff.",
+    "outcome": "untested",
+    "source_refs": [
+      "ldi-atlas-fhlmc-2025",
+      "ldi-fnma-excess-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York agency MSR Credit and Security Agreements and GSE Acknowledgment subordination provisions filed on SEC EDGAR (2025).",
+    "reviewed_sources": [
+      {
+        "id": "ldi-atlas-fhlmc-2025",
+        "kind": "agreement",
+        "title": "loanDepot, Inc. Form 8-K Exhibit 10.1 (Credit and Security Agreement among loanDepot.com, LLC, Atlas Securitized Products, L.P., and Atlas Securitized Products Funding 1, L.P.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001831631, Acc. No. 0001831631-25-000004, EX-10.1",
+        "pin_cite": "§§ 4.2 ('Limited Pledge of Servicing' & Mandatory Freddie Mac UCC-1 Subordination Legend), 4.3 ('Acknowledgment Agreement' Supremacy) & 4.4 ('Market Value of Zero' Upon AA Expiration/Termination)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1831631/000183163125000004/exhibit101ldfhlmc-creditan.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Jan. 29, 2025; filed Feb. 3, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ldi-fnma-excess-2025",
+        "kind": "agreement",
+        "title": "loanDepot, Inc. Form 8-K Exhibit 10.1.4 (FAMSR Excess Spread Participation Agreement Referencing Nov. 14, 2025 Fannie Mae Acknowledgment Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001831631, Acc. No. 0001831631-25-000229, EX-10.1.4",
+        "pin_cite": "Cover Subordination Legend & § 1 ('Acknowledgment Agreement' dated Nov. 14, 2025 with Fannie Mae)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1831631/000183163125000229/exhibit1014.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Nov. 14, 2025; filed Nov. 20, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Reflects standard Fannie Mae and Freddie Mac tri-party Acknowledgment Agreement mandates required by FHFA for any pledge of agency servicing rights."
+    ],
+    "documents_not_reviewed": [
+      "Separately executed confidential Freddie Mac and Fannie Mae Acknowledgment Agreements (which GSEs prohibit servicers from filing unredacted)."
+    ],
+    "non_claims": [
+      "Standard GSE Acknowledgment Agreements grant the secured lender a limited post-default window (subject to GSE approval and full satisfaction of senior GSE claims) to request transfer of the servicing portfolio to a GSE-approved successor servicer rather than zero-proceeds forfeiture in routine workouts."
+    ]
+  },
+  "detection_prompt": "When reviewing any Mortgage Servicing Rights (MSR) Credit Agreement, Repo Facility, or Excess-Spread Securitization, check three intersections: (1) inspect the § 4.2 UCC-1 subordination legend and Acknowledgment Agreement for uncapped GSE repurchase/advance-reimbursement ('FRE Claims') priority ahead of the MSR lender; (2) verify whether use-of-proceeds limits (§ 4.2 'purchasing Servicing Contract Rights' restriction) invalidate general corporate working-capital draws; and (3) check whether Acknowledgment Agreement expiration triggers an instant § 4.4 $0.00 Market Value cliff without a pre-expiry wind-down buffer.",
+  "related_advisories": [
+    "LVE-2027-0019",
+    "LVE-2027-0022",
+    "LVE-2027-0026"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

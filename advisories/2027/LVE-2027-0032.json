@@ -1,0 +1,379 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0032",
+  "revision": 1,
+  "pin": "LVE-2027-0032@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0032",
+  "json_url": "https://lve.litil.ai/LVE-2027-0032.json",
+  "legacy_aliases": [],
+  "title": "The Transatlantic Debt-Discharge Asymmetry: The English Rule in Gibbs vs. U.S. Chapter 15 Comity",
+  "historical_tag": "(Bakhshiyeva v. Sberbank [2018] EWCA Civ 2802 & Gibbs, 1890 vs. Agrokor, 2018 & Modern Land, 2022)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1065@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Credit & Indentures"
+  ],
+  "governing_law": "England and Wales vs. Title 11, U.S. Code (Chapter 15) / New York",
+  "affected_instrument": "OJSC International Bank of Azerbaijan English-Law $20M Sberbank Facility (July 15, 2016) & $500M 5.62% Notes Trust Deed (June 11, 2014), adjudicated in Bakhshiyeva v. Sberbank of Russia & Ors [2018] EWCA Civ 2802 (affirming [2018] EWHC 59 (Ch) under Antony Gibbs & Sons v. La Société Industrielle et Commerciale des Métaux (1890) LR 25 QBD 399), contrasted with Croatian & Cayman Debt Restructurings in In re Agrokor d.d., 591 B.R. 163 (Bankr. S.D.N.Y. Oct. 24, 2018) and In re Modern Land (China) Co., Ltd., 641 B.R. 768 (Bankr. S.D.N.Y. July 22, 2022) under 11 U.S.C. §§ 1501 & 1521",
+  "proposition": "Cross-border debt restructurings operate on a stark one-way transatlantic valve: under Chapter 15 of the U.S. Bankruptcy Code (11 U.S.C. Sections 1501 and 1521), U.S. bankruptcy courts reject territorial contract-law barriers and grant comity orders substantively discharging New York-law (and even English-law) bonds compromised in foreign main proceedings (In re Agrokor d.d., 591 B.R. 163; In re Modern Land (China) Co., 641 B.R. 768), whereas the English Court of Appeal in Bakhshiyeva v. Sberbank of Russia [2018] EWCA Civ 2802 unanimously reaffirmed the 1890 Rule in Antony Gibbs ((1890) LR 25 QBD 399) and held that UNCITRAL Model Law recognition under the UK Cross-Border Insolvency Regulations 2006 (Article 21) is purely procedural and cannot stay or bar dissenting creditors who withheld submission to the foreign court from suing in London for 100 cents on the dollar on English-law debt.",
+  "mechanics": [
+    "Under the 1890 Rule in Antony Gibbs & Sons ((1890) LR 25 QBD 399, 405-06, Lord Esher MR), a debt governed by English law cannot be discharged or compromised by a foreign insolvency or restructuring proceeding unless the creditor voluntarily submits to the foreign court's jurisdiction (such as by voting or lodging a proof of debt under Rubin v. Eurofinance SA [2012] UKSC 46).",
+    "When Azerbaijan's largest bank (IBA) restructured $3.34 billion of debt with 93.9%-by-value creditor approval in Azerbaijan and obtained UK foreign-main-proceeding recognition under the CBIR 2006, holdouts Sberbank ($20M English-law loan) and Franklin Templeton (~$154.7M of $500M English-law 2019 Notes) boycotted the Azeri proceeding and moved to lift the UK stay. On December 18, 2018 ([2018] EWCA Civ 2802, ¶¶ 23-27, 88-95, 102-06), Henderson, Baker, and Lewison LJJ dismissed IBA's appeal, holding that Article 21 of the Model Law / CBIR is strictly procedural ('a temporary breathing space') and cannot be used as a back door to circumvent Gibbs or impose an indefinite stay once the foreign restructuring runs its course.",
+    "Across the Atlantic, Judge Martin Glenn ruled the exact opposite way for U.S. law in In re Agrokor d.d., 591 B.R. 163, 192-97 (Bankr. S.D.N.Y. Oct. 24, 2018) (recognizing and enforcing within the United States a Croatian restructuring settlement modifying both New York-law and English-law debt while criticizing Gibbs as 'systemic schizophrenia') and In re Modern Land (China) Co., Ltd., 641 B.R. 768, 777, 794-98 (Bankr. S.D.N.Y. July 22, 2022) (holding that Chapter 15 recognition of a Cayman Islands scheme of arrangement effects a binding, substantive discharge of New York-law governed notes across the United States), creating a decisive structural asymmetry: foreign courts can wipe out New York-law bonds via Chapter 15, while U.S. Chapter 11 or foreign schemes cannot touch holdout English-law debt in England without a parallel English Part 26 / Part 26A proceeding."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "gibbs-vs-chapter-15-transatlantic-asymmetry",
+        "mode": "contract",
+        "class_pin": "LVC-1065@1",
+        "scenario_title": "93.9%-approved foreign bank restructuring binds New York-law debt under Chapter 15 while non-submitting English-law holdouts preserve 100%-par claims in London under Gibbs",
+        "premise": "An international issuer restructures $3.34B of debt with 93.9% creditor approval in its home insolvency court and obtains UNCITRAL Model Law foreign-main-proceeding recognition in both New York (Chapter 15) and London (CBIR 2006), while 5% holdout creditors on English-law notes and loans boycott the foreign court.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "bakhshiyeva-ewca-2018",
+          "modern-land-2022",
+          "agrokor-2018",
+          "usc-11-1521"
+        ],
+        "record_outcome": "English Court of Appeal refused permanent CBIR stay and lifted moratorium for Sberbank and Franklin Templeton in [2018] EWCA Civ 2802; SDNY Bankruptcy Court enforced foreign discharges of NY-law (and U.S.-situs English-law) debt in 591 B.R. 163 and 641 B.R. 768.",
+        "steps": [
+          {
+            "id": "foreign-plan-and-holdout-boycott",
+            "actor": "Holdout English-Law Creditors (Sberbank & Franklin Templeton)",
+            "clause_gate": "English Governing-Law Clauses & Non-Submission Rule (Rubin / Gibbs)",
+            "move": "Abstain completely from voting, appearing, or filing proofs of claim in the foreign restructuring approved by 93.9% of total debt.",
+            "effect": "Avoids in personam submission to the foreign court while all participating and New York-law creditors are bound (and discharged in the U.S. via Chapter 15 under § 1521).",
+            "source_refs": [
+              "bakhshiyeva-ewca-2018",
+              "agrokor-2018",
+              "modern-land-2022",
+              "usc-11-1521"
+            ]
+          },
+          {
+            "id": "cbir-article-21-permanent-stay-bid",
+            "actor": "Foreign Representative (IBA)",
+            "clause_gate": "UK CBIR 2006 Sch. 1 Art. 21(1)(a)-(b)",
+            "move": "Applies to the English High Court and Court of Appeal for an indefinite stay barring Sberbank and Franklin Templeton from enforcing their original English-law debt.",
+            "effect": "Seeks to replicate U.S. Chapter 15 permanent-injunction relief inside Great Britain without running a parallel English scheme of arrangement.",
+            "source_refs": [
+              "bakhshiyeva-ewca-2018"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 addresses both directions of the Gibbs/Chapter 15 asymmetry contractually: it conditions multi-currency RSA effectiveness on a parallel English Part 26A plan (or express English-creditor submission) for English-law tranches, while locking New York governing law and exclusive NY jurisdiction as 100%-consent sacred rights on NY-law tranches."
+            }
+          },
+          {
+            "id": "ewca-gibbs-enforcement",
+            "actor": "Court of Appeal of England and Wales",
+            "clause_gate": "Rule in Antony Gibbs (1890) 25 QBD 399 ([2018] EWCA Civ 2802 ¶¶ 91-95, 104)",
+            "move": "Dismisses the Foreign Representative's appeal unanimously, holding CBIR Article 21 is purely procedural and cannot vary or permanently stay undischarged English-law contract rights.",
+            "effect": "Moratorium lifts, leaving holdout English-law creditors free to sue for 100% par principal and interest in England.",
+            "source_refs": [
+              "bakhshiyeva-ewca-2018"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Enforceability of foreign / cross-border majority debt restructuring against non-submitting holdout bondholders",
+          "before_label": "U.S. Chapter 15 (on NY-Law Debt)",
+          "after_label": "English CBIR / Gibbs (on English-Law Debt)",
+          "closed_label": "Under L1 Sacred-Right Forum Lock + Parallel Part 26A Gate",
+          "rows": [
+            {
+              "label": "Debtor finality & class parity across cross-border stack",
+              "before_text": "100% binding substantive discharge (Modern Land / Agrokor)",
+              "after_text": "Broken in UK (non-submitting English holdouts retain 100% par claim)",
+              "closed_text": "Harmonized via RSA parallel Part 26A condition & NY sacred-right lock",
+              "polarity": "protected-loss",
+              "before_weight": 95,
+              "after_weight": 20,
+              "closed_weight": 90
+            },
+            {
+              "label": "Non-submitting holdout par-enforcement arbitrage",
+              "before_text": "0% in U.S. (enjoined permanently under 11 U.S.C. § 1521)",
+              "after_text": "100% par enforcement in London ([2018] EWCA Civ 2802)",
+              "closed_text": "Eliminated by parallel English Part 26A cramdown",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 95,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Bakhshiyeva v. Sberbank of Russia [2018] EWCA Civ 2802; In re Agrokor d.d., 591 B.R. 163 (Bankr. S.D.N.Y. 2018); In re Modern Land (China) Co., Ltd., 641 B.R. 768 (Bankr. S.D.N.Y. 2022).",
+          "source_refs": [
+            "bakhshiyeva-ewca-2018",
+            "modern-land-2022",
+            "agrokor-2018",
+            "usc-11-1521"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "1890"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2006-04-04"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2017-11-15"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2018-01-18"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2017-12-14"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2018-12-18"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Gibbs remains binding English Court of Appeal law as of January 1, 2027, driving parallel UK Part 26A plans alongside Chapter 11 / foreign schemes"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "year",
+            "value": "1890"
+          },
+          "description": "English Court of Appeal decided Antony Gibbs & Sons v. La Société Industrielle et Commerciale des Métaux (1890) LR 25 QBD 399, holding French liquidation could not discharge an English-law contract.",
+          "source_refs": [
+            "bakhshiyeva-ewca-2018"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-10-24"
+          },
+          "description": "In In re Agrokor d.d., 591 B.R. 163 (Bankr. S.D.N.Y. Oct. 24, 2018), Judge Martin Glenn rejected Gibbs under U.S. Chapter 15 comity and enforced a Croatian restructuring across both New York-law and English-law debt within the United States.",
+          "source_refs": [
+            "agrokor-2018",
+            "usc-11-1521"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2018-12-18"
+          },
+          "description": "English Court of Appeal handed down Bakhshiyeva v. Sberbank of Russia [2018] EWCA Civ 2802, affirming Hildyard J. ([2018] EWHC 59 (Ch)) and holding CBIR Article 21 cannot circumvent Gibbs against non-submitting English-law creditors.",
+          "source_refs": [
+            "bakhshiyeva-ewca-2018"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2022-07-22"
+          },
+          "description": "In In re Modern Land (China) Co., Ltd., 641 B.R. 768 (Bankr. S.D.N.Y. July 22, 2022), Chief Judge Glenn held that Chapter 15 recognition of a Cayman scheme constitutes a binding, controlling discharge of New York-law notes.",
+          "source_refs": [
+            "modern-land-2022",
+            "usc-11-1521"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Cross-border Debtors and Majority Restructuring Creditors executing a U.S. Chapter 11 plan or foreign COMI scheme over a multi-currency debt stack containing English-law facilities (and, conversely, New York-law bondholders exposed to foreign-COMI Chapter 15 discharges)",
+      "moving_party": "Holdout Distressed Creditors holding English-law debt (such as Sberbank and Franklin Templeton in IBA) who boycott the foreign proceeding to preserve 100%-par enforcement in London under Gibbs",
+      "protection_summary": "Centralized collective restructuring binding dissenting minority creditors under UNCITRAL Model Law recognition (CBIR 2006 in Great Britain; 11 U.S.C. Chapter 15 in the United States).",
+      "protection_basis": "UNCITRAL Model Law on Cross-Border Insolvency Art. 21 (UK CBIR 2006 Sch. 1 Art. 21; 11 U.S.C. §§ 1501, 1520 & 1521).",
+      "holder_exposure": "A restructuring debtor that confirms a U.S. Chapter 11 plan or foreign-COMI restructuring without running a parallel English scheme or Part 26A plan remains exposed in London (and Gibbs-following jurisdictions such as Hong Kong) to 100%-par judgments and asset attachments by non-submitting English-law holdouts, whereas New York-law bondholders enjoy zero equivalent territorial shield in U.S. Chapter 15 court.",
+      "mover_optionality": "Holdouts on English-law tranches boycott foreign voting and proof-of-claim filings to preserve full par enforcement in London (extracting par buyouts or forcing an expensive parallel UK Part 26A filing), while debtors on New York-law bonds flip or route restructurings through foreign schemes plus U.S. Chapter 15.",
+      "who": {
+        "value": "outside-actor",
+        "detail": "Any individual dissenting lender or bond trustee holding English-law debt who refrains from participating in or submitting to the foreign insolvency court.",
+        "source_refs": [
+          "bakhshiyeva-ewca-2018"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered strictly by (1) English governing law on the debt contract and (2) strict non-submission (zero proof of claim, zero vote, zero appearance) by the holdout creditor in the foreign proceeding.",
+        "source_refs": [
+          "bakhshiyeva-ewca-2018",
+          "agrokor-2018"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Direct conflict of private-international-law rules: English common law treats debt discharge as governed exclusively by the lex contractus (Gibbs), whereas U.S. Chapter 15 treats insolvency discharge as governed by lex concursus comity.",
+        "source_refs": [
+          "bakhshiyeva-ewca-2018",
+          "agrokor-2018",
+          "modern-land-2022"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Holdouts deliberately abstain from appearing or voting in the foreign restructuring, then apply to lift the temporary CBIR moratorium in London once the foreign plan closes.",
+        "source_refs": [
+          "bakhshiyeva-ewca-2018"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Only the UK Supreme Court or Parliament can abrogate Gibbs; unless the debtor launches a parallel English Part 26 / Part 26A plan (where English creditors may command separate class rights), the English-law debt survives undischarged in England.",
+        "source_refs": [
+          "bakhshiyeva-ewca-2018"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Shatters pari passu class equality by leaving non-submitting English-law holdouts with enforceable 100%-par claims against UK/international assets while New York-law and consenting creditors take restructuring haircuts.",
+        "source_refs": [
+          "bakhshiyeva-ewca-2018",
+          "agrokor-2018"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "U.S. bankruptcy courts routinely enforce foreign-court schemes discharging New York-law bonds under Chapter 15, whereas the English Court of Appeal enforces the 1890 Rule in Gibbs to let non-submitting creditors sue for 100 cents on the dollar on English-law debt notwithstanding a 94%-approved foreign restructuring."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "bakhshiyeva-ewca-2018",
+      "locator": "Bakhshiyeva v. Sberbank of Russia [2018] EWCA Civ 2802, ¶¶ 25, 91 & 94 (pp. 10, 33-34)",
+      "text": "Therefore, if it were true that in any of the modes suggested the defendants were by the law of France discharged from liability, I should say that such law did not bind the plaintiffs, and that they were nevertheless entitled, according to English law, to maintain their action upon an English contract. ... In a similar way, I can find nothing in article 21 to suggest that the procedural power to grant a stay could properly be used to circumvent the Gibbs rule. ... the Model Law and the CBIR do not empower the English court, in purported appliance of English law, to vary or discharge substantive rights conferred under English law by the expedient of procedural relief which as a practical matter has the same effect",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "entitled, according to English law, to maintain their action upon an English contract.",
+        "nothing in article 21 to suggest that the procedural power to grant a stay could properly be used to circumvent the Gibbs rule.",
+        "the Model Law and the CBIR do not empower the English court, in purported appliance of English law, to vary or discharge substantive rights conferred under English law"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "English Court of Appeal reaffirming Lord Esher's 1890 Rule in Gibbs and barring use of Model Law Article 21 stays to block holdout suits on English-law debt."
+    },
+    {
+      "source_ref": "modern-land-2022",
+      "locator": "In re Modern Land (China) Co., Ltd., 641 B.R. 768 (Bankr. S.D.N.Y. 2022) (slip op. at 10 & n.4)",
+      "text": "To be clear, in recognizing and enforcing the Scheme in this case, the Court concludes that the discharge of the Existing Notes and issuance of the replacement notes is binding and effective. ... What Agrokor discussed at length (and will not be repeated here) is that English and some commonwealth courts continue to apply the Gibbs Rule, based on an 1890 decision of the Court of Appeal in Antony Gibbs & Sons v. La Societe Industrielle et Commerciale des Metaux (1890) 25 QBD 399, which refuses to recognize a discharge or modification of English law governed debt approved by a court outside of England.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "in recognizing and enforcing the Scheme in this case, the Court concludes that the discharge of the Existing Notes and issuance of the replacement notes is binding and effective.",
+        "refuses to recognize a discharge or modification of English law governed debt approved by a court outside of England."
+      ],
+      "highlight_role": "documentary",
+      "caption": "Chief Judge Glenn confirming the opposite U.S. Chapter 15 rule: foreign-scheme discharges of New York-law governed notes are substantively binding and effective across the United States."
+    }
+  ],
+  "interpretation": {
+    "position": "The divergence between Bakhshiyeva and Agrokor/Modern Land creates two concrete transactional hazards: (1) cross-border debtors confirming a U.S. Chapter 11 or foreign scheme without a parallel UK Part 26A plan leave English-law tranches free to enforce at par in London, and (2) U.S. bondholders buying New York-law notes lacking sacred-right locks on governing law and foreign-guarantor scheme jurisdiction (as exploited by Fossil Group in LVE-2027-0035) can be crammed down in London and wiped out at home via Chapter 15.",
+    "strongest_counterargument": "Parties who select English governing law in an international credit contract bargain specifically for the certainty that English contractual obligations can be varied or discharged solely under English law (including an English Part 26 scheme or Part 26A restructuring plan), rather than an unpredictable foreign court.",
+    "response": "As Judge Glenn and Professor Ian Fletcher noted in Agrokor (slip op. at 54), England claims universal extraterritorial effect for its own Part 26A discharges of foreign-law debt while refusing reciprocal recognition to foreign discharges of English-law debt, making contractual sacred-right forum locks and parallel Part 26A budgeting essential.",
+    "outcome": "upheld",
+    "source_refs": [
+      "bakhshiyeva-ewca-2018",
+      "modern-land-2022",
+      "agrokor-2018"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Court of Appeal of England and Wales ([2018] EWCA Civ 2802) vs. U.S. Bankruptcy Court for the Southern District of New York (591 B.R. 163 (2018); 641 B.R. 768 (2022)) under the UNCITRAL Model Law (UK CBIR 2006 vs. 11 U.S.C. Chapter 15).",
+    "reviewed_sources": [
+      {
+        "id": "bakhshiyeva-ewca-2018",
+        "kind": "opinion",
+        "title": "Gunel Bakhshiyeva (Foreign Representative of OJSC International Bank of Azerbaijan) v. Sberbank of Russia & Ors [2018] EWCA Civ 2802",
+        "publisher": "Court of Appeal of England and Wales (Civil Division) (archived via International Insolvency Institute)",
+        "citation": "Case No. A2/2018/0084, [2018] EWCA Civ 2802 (Dec. 18, 2018, slip op. pp. 1-37)",
+        "pin_cite": "¶¶ 10-14, 20-27 (quoting Antony Gibbs (1890) LR 25 QBD 399), 88-95 & 102-106 (Henderson, Baker & Lewison LJJ)",
+        "url": "https://www.iiiglobal.org/file.cfm/46/docs/panel%202.%20gibbs.%20int'l%20bank%20of%20azerbaijan.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Handed down Dec. 18, 2018",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "modern-land-2022",
+        "kind": "opinion",
+        "title": "In re Modern Land (China) Co., Ltd., 641 B.R. 768 (Bankr. S.D.N.Y. July 22, 2022)",
+        "publisher": "U.S. Bankruptcy Court for the Southern District of New York",
+        "citation": "Chapter 15 Case No. 22-10707 (MG), 641 B.R. 768 (slip op. pp. 1-39)",
+        "pin_cite": "slip op. at 10 & n.4, 27-38 (Glenn, C.J., Enforcing Cayman Scheme Discharge of New York-Law Governed Notes as Binding and Controlling)",
+        "url": "https://www.nysb.uscourts.gov/sites/default/files/opinions/312435_30_opinion.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Revised Memorandum Opinion dated July 22, 2022",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "agrokor-2018",
+        "kind": "opinion",
+        "title": "In re Agrokor d.d., 591 B.R. 163 (Bankr. S.D.N.Y. Oct. 24, 2018)",
+        "publisher": "U.S. Bankruptcy Court for the Southern District of New York",
+        "citation": "Chapter 15 Case No. 18-12104 (MG), 591 B.R. 163 (slip op. pp. 1-55)",
+        "pin_cite": "slip op. at 5-6, 47-55 (Glenn, J., Rejecting Gibbs Rule Under Chapter 15 Comity and Enforcing Croatian Modification of NY-Law and English-Law Debt in the U.S.)",
+        "url": "https://www.nysb.uscourts.gov/sites/default/files/opinions/285004_31_opinion.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Decided Oct. 24, 2018",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-1521",
+        "kind": "statute",
+        "title": "11 U.S.C. § 1521: Relief that may be granted upon recognition",
+        "publisher": "Office of the Law Revision Counsel (via Cornell LII)",
+        "citation": "11 U.S.C. § 1521(a)",
+        "pin_cite": "Post-Recognition Chapter 15 Comity & Enforcement Relief",
+        "url": "https://www.law.cornell.edu/uscode/text/11/1521",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through Jan. 2027",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Assumes the dissenting English-law creditor strictly avoids submitting to the foreign insolvency proceeding (as even lodging a proof of debt or participating in a creditors' meeting waives Gibbs protection under Rubin v. Eurofinance SA [2012] UKSC 46, noted in Agrokor at slip op. p. 49)."
+    ],
+    "documents_not_reviewed": [
+      "Withdrawn UK Supreme Court appeal papers in Bakhshiyeva following post-2018 commercial resolution."
+    ],
+    "non_claims": [
+      "English courts DO recognize a foreign bankruptcy discharge where the debt contract itself is governed by the law of the foreign insolvency forum (or where the creditor submitted in personam to that foreign court)."
+    ]
+  },
+  "detection_prompt": "In every cross-border capital structure or restructuring support agreement, map each tranche's governing law against the debtor's reorganization forum: (1) if any facility or bond is governed by English law and the restructuring runs outside England (e.g., U.S. Chapter 11 or Cayman/European proceeding), flag non-submitting holdout par-enforcement exposure under Gibbs unless a parallel English Part 26 / Part 26A proceeding is conditioned, and (2) if notes are governed by New York law, check whether Governing Law, Jurisdiction, and foreign co-obligor additions are unanimous 100%-consent sacred rights blocking a synthetic foreign-scheme + Chapter 15 cramdown.",
+  "related_advisories": [
+    "LVE-2027-0035",
+    "LVE-2026-0205",
+    "LVE-2026-0207"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

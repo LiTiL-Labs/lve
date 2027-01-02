@@ -1,0 +1,317 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0022",
+  "revision": 1,
+  "pin": "LVE-2027-0022@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0022",
+  "json_url": "https://lve.litil.ai/LVE-2027-0022.json",
+  "legacy_aliases": [],
+  "title": "The Consumer Warehouse Rolling-Vintage 'Level II / III' 100% Turbo Cash Sweep & Zero-Cure Backup-Servicer Hot-Swap",
+  "historical_tag": "(Regional Management Receivables V / JPMorgan & Computershare Warehouse Credit Agreement, Apr. 2026)",
+  "historical_event": "effectiveDate",
+  "class_pins": [
+    "LVC-1063@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Regional Management Receivables V, LLC / Regional Management Corp. / JPMorgan Chase Bank, N.A. / Computershare Trust Company, N.A. Conformed Warehouse Credit Agreement § 1.01 ('Advance Rate', 'Facility Amortization Event', 'Level I/II/III Trigger Event', 'Revolving Period Termination Date', 'Servicing Fee Rate'), § 2.07(a)(vii) & §§ 7.13(a)-7.14(a) (Amendment No. 8 dated Apr. 28, 2026; Form 8-K EX-10.3, filed May 4, 2026)",
+  "proposition": "Consumer and fintech receivables warehouse facilities construct a three-rung hair-trigger ladder tied to rolling three-month Delinquency, Extension, Annualized Charge-Off, and Excess-Spread ratios (cross-tested against the originator's unpledged 'Managed Portfolio Receivables' outside the SPV): crossing Level I (>6.00% 60+ day delinquency or extensions) cuts the Advance Rate by 500 bps and centralizes servicing; crossing Level II (>8.00% delinquency, >7.50% extensions, >15.00% charge-offs, or <2.00% Excess Spread) fires an automatic 'Facility Amortization Event' that terminates revolving funding and diverts 100% of remaining monthly collections into a Section 2.07(a)(vii) turbo principal sweep; and crossing Level III (>10.50% delinquency, >9.00% extensions, >17.50% charge-offs, or <0.00% Excess Spread) constitutes a zero-cure Section 7.13(a) 'Servicer Termination Event' mandating immediate termination of the originator as Servicer, hot-swapping Backup Servicer Computershare in at a 75-bps-higher senior fee plus $250,000 priority Transition Expenses, and redirecting consumer borrowers to pay a third-party lockbox.",
+  "mechanics": [
+    "Under Regional Management Receivables V, LLC's April 28, 2026 Conformed Warehouse Credit Agreement with JPMorgan Chase Bank, N.A. as Administrative Agent and Computershare Trust Company, N.A. as Account Bank and Backup Servicer (EX-10.3, § 1.01), three escalating monthly Determination Date triggers test rolling three-Collection-Period averages across BOTH the SPV pool AND (via clause (v)) Regional Management's broader 'Managed Portfolio Receivables': (1) a 'Level I Trigger Event' (>6.00% 60+ Day Delinquency or >6.00% Extension Ratio) automatically drops the 'Advance Rate' from 80.00% to 75.00% and permits a 'Servicing Centralization Event'; (2) a 'Level II Trigger Event' (>8.00% 60+ Day Delinquency, >7.50% Extension Ratio, >15.00% Annualized Charge-Offs, or <2.00% Excess Spread Percentage) constitutes an immediate 'Facility Amortization Event.'",
+    "Because 'Revolving Period Termination Date' is defined as 'the earlier to occur of (i) the Scheduled Commitment Termination Date and (ii) a Facility Amortization Event,' a single Determination Date Level II breach permanently shuts down new loan originations on the warehouse line and activates Waterfall Priority Seventh (§ 2.07(a)(vii)), sweeping 'any remaining Available Funds, until the Loans Outstanding are reduced to zero' ahead of Priority Thirteenth (§ 2.07(a)(xiii)) residual distributions to the Borrower, starving the consumer lender of operating cash flow from its pledged equity cushion.",
+    "One step further, a 'Level III Trigger Event' (>10.50% 60+ Day Delinquency, >9.00% Extension Ratio, >17.50% Charge-Offs, or <0.00% Excess Spread) triggers Section 7.13(a) ('the occurrence of a Level III Trigger Event') with zero cure period (Force Majeure extensions apply solely to paragraphs (b), (e), and (f), excluding paragraph (a)): upon direction of the Required Lenders, the Administrative Agent 'shall terminate all of the rights and obligations of the Servicer,' vesting servicing within <=45 days in Backup Servicer Computershare (§ 7.14(a)), hiking the Priority-Second senior Servicing Fee Rate from 4.00% to 4.75% per annum plus up to $250,000 in senior Transition Expenses (§ 2.07(a)(ii)), and empowering Computershare under § 7.10(f) to notify every consumer borrower to mail/wire payments directly to a Computershare lockbox, severing customer renewal relationships."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "consumer-warehouse-level-ii-iii-turbo-hotswap",
+        "mode": "contract",
+        "class_pin": "LVC-1063@1",
+        "scenario_title": "SOFR-driven Excess-Spread dip and vintage delinquency step into 100% turbo sweep and zero-cure Backup Servicer hot-swap",
+        "premise": "A consumer lender funds $250M of installment receivables (80% advance rate = $200M Loans, $50M SPV equity) earning $3.5M/month net residual cash flow plus $833K/month (4.00%) servicing fees; benchmark funding costs plus a winter vintage bump push 3-month Excess Spread to 1.85% and subsequently 60+ day delinquency to 10.60%.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "rm-jpm-wh-2026"
+        ],
+        "record_outcome": "Verbatim trigger ladder in Regional Management Receivables V / JPMorgan / Computershare Conformed Credit Agreement EX-10.3 (filed May 4, 2026).",
+        "steps": [
+          {
+            "id": "level-ii-revolving-termination-turbo",
+            "actor": "Monthly Determination Date Calculation",
+            "clause_gate": "§ 1.01 'Level II Trigger Event' cl. (iv) (<2.00% Excess Spread) & § 2.07(a)(vii)",
+            "move": "Three-month average Excess Spread reports at 1.85% (<2.00%), automatically triggering a Facility Amortization Event and Revolving Period Termination Date.",
+            "effect": "Halts all new warehouse loan draws and diverts 100% of the $3.5M/month residual cash flow into Priority-Seventh turbo principal paydown.",
+            "source_refs": [
+              "rm-jpm-wh-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 governs discretionary collateral/NAV valuations and non-bank-day margin wires, whereas Level II/III ratios compute mechanically from monthly loan-tape accounting."
+              },
+              "how_stopped": "L2 grants a 10-Business-Day Sponsor cure right (via Reserve Account cash deposit, interest-rate cap top-up, or par substitution of delinquent receivables) prior to permanent Revolving Period Termination or Servicer removal."
+            }
+          },
+          {
+            "id": "level-iii-zero-cure-servicer-termination",
+            "actor": "Administrative Agent (at Required Lenders' Direction)",
+            "clause_gate": "§ 1.01 'Level III Trigger Event' cl. (i) (>10.50% Delinquency) & § 7.13(a)",
+            "move": "With denominator shrinking under turbo paydown, 3-month 60+ day delinquency ticks to 10.60%; Agent delivers a zero-cure Servicer Termination Notice.",
+            "effect": "Terminates Regional Management's 4.00% Servicing Fee ($833K/month) and vests servicing in Backup Servicer Computershare.",
+            "source_refs": [
+              "rm-jpm-wh-2026"
+            ]
+          },
+          {
+            "id": "computershare-fee-stepup-lockbox-redirect",
+            "actor": "Computershare Trust Company, N.A. (Successor Servicer)",
+            "clause_gate": "§ 1.01 'Servicing Fee Rate', § 2.07(a)(ii) & § 7.10(f)",
+            "move": "Steps senior Priority-Second Servicing Fee up to 4.75% per annum, charges up to $250K Transition Expenses ahead of principal, and directs consumer borrowers to pay a Computershare lockbox.",
+            "effect": "Originator loses 100% of SPV cash flow, servicing revenue, and customer branch/renewal relationships.",
+            "source_refs": [
+              "rm-jpm-wh-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Originator monthly cash inflow & servicing control on $250M consumer warehouse pool",
+          "before_label": "Performing Revolving Period",
+          "after_label": "After Level II / III Triggers",
+          "closed_label": "Under L2 10-Day Sponsor Par/Cash Cure",
+          "rows": [
+            {
+              "label": "Monthly residual + servicing cash to Originator",
+              "before_text": "$4.33M/mo ($3.50M residual + $0.83M servicing fee)",
+              "after_text": "$0/mo (100% turbo sweep + servicing stripped to Backup)",
+              "closed_text": "Preserved upon 10-Business-Day par substitution / cash cure",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 85
+            },
+            {
+              "label": "Senior third-party servicing drag & lockbox takeover",
+              "before_text": "Originator retains borrowers at 4.00% internal fee",
+              "after_text": "Computershare takes lockbox at 4.75% + $250K senior costs",
+              "closed_text": "Backup hot-swap deferred unless 10-day Sponsor cure fails",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 20
+            }
+          ],
+          "footnote": "Regional Management Receivables V Conformed Credit Agreement §§ 1.01, 2.07(a)(ii), (vii), (xiii), 7.10(f), 7.13(a) & 7.14(a) (EX-10.3, May 4, 2026).",
+          "source_refs": [
+            "rm-jpm-wh-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2021-04-28"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-04-28"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live April 2026 conformed SEC EDGAR consumer warehouse credit agreement"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-05-04"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated April 2026 Amendment No. 8 conformed warehouse triggers as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR contract discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Standard multi-tier warehouse trigger architecture across subprime/near-prime consumer and fintech lenders"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-04-28"
+          },
+          "description": "Regional Management Receivables V, LLC, Regional Management Corp., JPMorgan Chase Bank, N.A., and Wells Fargo (succeeded by Computershare) entered into the original Warehouse Credit Agreement.",
+          "source_refs": [
+            "rm-jpm-wh-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-28"
+          },
+          "description": "Parties executed Amendment No. 8 to the Credit Agreement, restating the conformed Level I, Level II, and Level III rolling three-month triggers, Section 2.07(a)(vii) 100% turbo sweep, and Section 7.13(a) / 7.14(a) Backup Servicer hot-swap.",
+          "source_refs": [
+            "rm-jpm-wh-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-05-04"
+          },
+          "description": "Regional Management Corp. publicly filed the 1.34 MB conformed Credit Agreement as Exhibit 10.3 to Form 8-K.",
+          "source_refs": [
+            "rm-jpm-wh-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Consumer and fintech specialty-finance originators (Servicer) and their warehouse SPV Borrowers",
+      "moving_party": "Warehouse Administrative Agent / Required Lenders (JPMorgan Chase Bank, N.A.) and Backup Servicer (Computershare Trust Company, N.A.)",
+      "protection_summary": "Revolving 80% advance-rate warehouse funding, 4.00% monthly Servicing Fee retention, residual excess-spread cash flow, and direct customer servicing control.",
+      "protection_basis": "Warehouse Credit Agreement Revolving Period lending grant, § 2.07(a)(ii) & (xiii) waterfall distributions, and § 7.01 Servicer designation.",
+      "holder_exposure": "A macro rate jump (squeezing Excess Spread below 2.00%) or seasonal 60+ day delinquency bump above 8.00% (even on unpledged Managed Portfolio loans via clause (v)) permanently terminates the Revolving Period, diverts 100% of excess spread into turbo debt paydown, and at 10.50% delinquency / <0.00% Excess Spread strips the originator's 4.00% servicing fee and customer touchpoints with zero cure period.",
+      "mover_optionality": "Warehouse syndicate captures 100% of portfolio cash collections to de-risk principal rapidly at Level II and replaces the originator with a pre-staged institutional Backup Servicer at Level III without bankruptcy court approval.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Level II triggers an automatic Facility Amortization Event & Revolving Period Termination Date; Level III mandates Servicer Termination Notice upon Required Lender direction.",
+        "source_refs": [
+          "rm-jpm-wh-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Conditioned on 3-month rolling Delinquency (>8.00% / >10.50%), Extension (>7.50% / >9.00%), Charge-Off (>15.00% / >17.50%), or Excess Spread (<2.00% / <0.00%) across SPV or Managed Portfolio receivables.",
+        "source_refs": [
+          "rm-jpm-wh-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express § 1.01 Level II / Facility Amortization Event definitions tied to § 2.07(a)(vii) 100% Available Funds sweep and § 7.13(a) zero-cure Servicer Termination Event.",
+        "source_refs": [
+          "rm-jpm-wh-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Revolving Period Termination Date and § 2.07(a)(vii) 100% turbo sweep fire automatically upon Determination Date breach; § 7.13(a) carries zero cure period prior to Servicer Termination Notice.",
+        "source_refs": [
+          "rm-jpm-wh-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once Revolving Period Termination Date occurs or a Servicer Termination Notice transfers servicing and redirects consumer lockboxes to Computershare, neither revolving status nor customer servicing reverts automatically if later vintages recover.",
+        "source_refs": [
+          "rm-jpm-wh-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Simultaneous loss of revolving origination capacity, 100% of residual cash flow, 4.00% servicing fee revenue, and direct borrower collection control.",
+        "source_refs": [
+          "rm-jpm-wh-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Under a three-tier consumer warehouse ladder, a single Determination Date dip in three-month Excess Spread below 2.00% (or >8.00% 60+ day delinquency even in the lender's unpledged Managed Portfolio) permanently kills revolving funding and sweeps 100% of cash collections to principal, while hitting 10.50% delinquency or 0.00% Excess Spread strips servicing and customer lockboxes in favor of the Backup Servicer with zero cure window."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "rm-jpm-wh-2026",
+      "locator": "Regional Management Warehouse Credit Agreement (EX-10.3), § 1.01 ('Facility Amortization Event' & 'Revolving Period Termination Date') & § 2.07(a)(vii), (xiii)",
+      "text": "“ Facility Amortization Event ” means the occurrence of any of the following events: (i) a Level II Trigger Event; (ii) failure to pay all Aggregate Unpaids by the Revolving Period Termination Date ... “ Revolving Period Termination Date ” means the earlier to occur of (i) the Scheduled Commitment Termination Date and (ii) a Facility Amortization Event. ... (vii) Seventh, if the Revolving Period Termination Date has occurred, to each applicable Agent for the ratable payment to each Lender, any remaining Available Funds, until the Loans Outstanding are reduced to zero; ... (xiii) Thirteenth, any remaining amount shall be distributed to the Borrower.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "“ Facility Amortization Event ” means the occurrence of any of the following events: (i) a Level II Trigger Event;",
+        "if the Revolving Period Termination Date has occurred, to each applicable Agent for the ratable payment to each Lender, any remaining Available Funds, until the Loans Outstanding are reduced to zero;"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Level II Trigger Event automatically terminating the Revolving Period and diverting 100% of remaining Available Funds into turbo principal amortization ahead of Borrower distributions."
+    },
+    {
+      "source_ref": "rm-jpm-wh-2026",
+      "locator": "Regional Management Warehouse Credit Agreement (EX-10.3), § 7.13(a) ('Servicer Termination Events')",
+      "text": "Section 7.13. Servicer Termination Events . The occurrence and continuance of any one of the following events shall constitute a “ Servicer Termination Event ” hereunder: (a) the occurrence of a Level III Trigger Event; ... During the continuance of any of the foregoing, notwithstanding anything herein to the contrary, so long as any such Servicer Termination Event shall not have been remedied within any applicable cure period or waived in writing by the Administrative Agent and the Required Lenders, the Administrative Agent acting at the direction of the Required Lenders, by written notice to the Servicer (with a copy to each Agent, Hedge Counterparty, the Account Bank and the Backup Servicer) (each, a “ Servicer Termination Notice ”), shall terminate all of the rights and obligations of the Servicer as Servicer under this Agreement",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "(a) the occurrence of a Level III Trigger Event;",
+        "shall terminate all of the rights and obligations of the Servicer as Servicer under this Agreement"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Zero-cure Level III Servicer Termination Event stripping the originator of servicing rights, 4.00% servicing fees, and direct borrower payment collection."
+    }
+  ],
+  "interpretation": {
+    "position": "Cross-linking SPV Level II and Level III triggers to both floating-rate Excess Spread (<2.00% / <0.00%) and unpledged 'Managed Portfolio Receivables' outside the SPV without a sponsor cash-reserve or par-repurchase cure right creates a cliff where a transient SOFR spike or legacy non-SPV vintage bulge starves the originator of both new funding and 100% of residual cash flow.",
+    "strongest_counterargument": "Subprime and near-prime consumer installment receivables deteriorate rapidly when extensions or 60+ day delinquencies breach 8% to 10.5%, requiring automatic turbo amortization and pre-wired Backup Servicer hot-swap before the originator's 20% equity subordination evaporates.",
+    "response": "Protecting the 80% senior advance justifies swift collateral top-up, which L2 achieves without killing the operating franchise by giving the Sponsor 10 Business Days to cure a Level II/III vintage breach via subordinated Reserve Account cash or par repurchase of delinquent receivables (and confining triggers strictly to SPV-pledged collateral).",
+    "outcome": "untested",
+    "source_refs": [
+      "rm-jpm-wh-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York consumer-receivables warehouse credit facility filed on SEC EDGAR (conformed through Amendment No. 8, Apr. 28, 2026).",
+    "reviewed_sources": [
+      {
+        "id": "rm-jpm-wh-2026",
+        "kind": "agreement",
+        "title": "Regional Management Corp. Form 8-K Exhibit 10.3 (Amendment No. 8 to Conformed Credit Agreement among Regional Management Receivables V, LLC, Regional Management Corp., JPMorgan Chase Bank, N.A., and Computershare Trust Company, N.A.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001519401, Acc. No. 0001193125-26-204309, EX-10.3",
+        "pin_cite": "§ 1.01 ('Advance Rate', 'Facility Amortization Event', 'Level I/II/III Trigger Event', 'Revolving Period Termination Date', 'Servicing Fee Rate'), § 2.07(a)(ii), (vii), (xiii) & §§ 7.10(f), 7.13(a), 7.14(a)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1519401/000119312526204309/rm-ex10_3.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Apr. 28, 2026; filed May 4, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates trigger operation outside a negotiated 'Securitization Trigger Holiday' window following a term ABS takeout."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Schedule G Servicing Centralization procedures and 2021-1C SUBI Servicing Supplement."
+    ],
+    "non_claims": [
+      "The conformed Credit Agreement includes a 'Securitization Trigger Holiday' carving out specified Determination Dates immediately following a qualifying term securitization, when small residual pools can otherwise exhibit distorted denominator ratios."
+    ]
+  },
+  "detection_prompt": "In every consumer, auto, or fintech Warehouse Credit Agreement, inspect the 'Level I / II / III Trigger Event,' 'Early / Rapid / Facility Amortization Event,' 'Settlement Waterfall,' and 'Servicer Termination Event' provisions: (1) check whether triggers cross-test the originator's unpledged 'Managed Portfolio' outside the SPV; (2) check whether floating benchmark spikes compress 'Excess Spread' into an automatic Revolving Period Termination Date and 100% turbo principal sweep; and (3) check whether Level III carries zero cure window before Backup Servicer replacement and borrower lockbox redirection.",
+  "related_advisories": [
+    "LVE-2026-0199",
+    "LVE-2026-0203",
+    "LVE-2027-0020"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,340 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0018",
+  "revision": 1,
+  "pin": "LVE-2027-0018@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "form",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0018",
+  "json_url": "https://lve.litil.ai/LVE-2027-0018.json",
+  "legacy_aliases": [],
+  "title": "The Investors Bancorp Discretionary Omnibus Plan Ratification Collapse Subjecting $51.65M Self-Granted Director Equity Awards to Entire Fairness",
+  "historical_tag": "(In re Investors Bancorp, Inc. Stockholder Litig., 177 A.3d 1208, Del. 2017)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1062@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Delaware (8 Del. C. § 141(h) & Common-Law Fiduciary Entire Fairness)",
+  "affected_instrument": "Investors Bancorp, Inc. 2015 Equity Incentive Plan § 3.3(c) (30% Non-Employee Director Pool Sublimit, Definitive Proxy Statement Schedule 14A Proposal II & Appendix A, filed Apr. 30, 2015; approved June 9, 2015) and June 23, 2015 Board Equity Grants ($51,653,997 aggregate; $21,594,000 to non-employee directors), adjudicated in In re Investors Bancorp, Inc. Stockholder Litigation, No. 169, 2017, 177 A.3d 1208 (Del. Dec. 13, 2017, revised Dec. 19, 2017)",
+  "proposition": "Corporate boards routinely assume that inserting an explicit non-employee director share ceiling into an Omnibus Equity Incentive Plan and winning overwhelming (96.25%) disinterested stockholder approval shields subsequent within-limit director equity grants under the business-judgment/waste standard via stockholder ratification; in In re Investors Bancorp, Inc. Stockholder Litigation, 177 A.3d 1208 (Del. 2017), the Delaware Supreme Court dismantled two decades of Court of Chancery 'meaningful limits' precedent (In re 3COM and Seinfeld v. Slager), holding unanimously that whenever a stockholder-approved omnibus plan leaves directors discretion to allocate awards to themselves within upper ceilings rather than fixing self-executing grants, stockholder ratification is unavailable as a pleading-stage defense and directors must prove the entire fairness of their self-compensation (and face excused derivative demand across executive-director grants approved in reciprocal board packages).",
+  "mechanics": [
+    "Under Investors Bancorp, Inc.'s 2015 Equity Incentive Plan (submitted on Schedule 14A on Apr. 30, 2015 and approved by 96.25% of voting shares on June 9, 2015), stockholders reserved 30,881,296 shares and adopted an explicit director-specific sublimit in Section 3.3(c) capping aggregate non-employee director awards at '30% of all option or restricted stock shares available for awards' (all grantable in a single calendar year), while the proxy disclosed that '[t]he number, types and terms of awards to be made pursuant to the Plan are subject to the discretion of the Committee and have not been determined at this time, and will not be determined until subsequent to stockholder approval.'",
+    "Just three days after the June 9, 2015 stockholder vote (despite having already set 2015 director cash retainers averaging $133,340 against a $157,350 peer average months earlier), the Compensation Committee initiated four meetings culminating on June 23, 2015 in $51,653,997 of board-wide equity grants: $21,594,000 across the ten non-employee directors (averaging $2,159,400 each vs. a $175,817 peer average) plus $16,699,999 to CEO Kevin Cummings and $13,359,998 to COO Domenick Cama. Relying on 3COM and Seinfeld's 'meaningful, specific limits' ratification rule, the Court of Chancery dismissed the entire derivative suit under Rules 12(b)(6) and 23.1.",
+    "Writing for the unanimous Delaware Supreme Court on December 13, 2017 (177 A.3d 1208, slip op. at 3-4, 24-30), Justice Seitz reversed on all counts: invoking Schnell and Sample's 'twice-tested' rule (first for legal authorization under the stockholder-approved cap, second in equity under fiduciary duty), the Court restricted pleading-stage stockholder ratification strictly to (1) specific director awards submitted directly to stockholders or (2) 'self-executing plans' with fixed amounts and criteria requiring zero post-vote director discretion, stripping discretionary omnibus director ceilings (even modern $500K-$1M annual caps) of automatic motion-to-dismiss ratification immunity whenever inequitable self-dealing is plausibly pled."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "investors-bancorp-discretionary-plan-ratification-collapse",
+        "mode": "contract",
+        "class_pin": "LVC-1062@1",
+        "scenario_title": "96.25%-approved omnibus plan sublimit fails to shield $51.65M post-vote board equity grants from entire-fairness review",
+        "premise": "A bank holding company board obtains 96.25% stockholder approval of an Omnibus Equity Plan containing an explicit 30% non-employee director pool ceiling while reserving post-vote Committee discretion, then 14 days later grants $21.59M to its 10 outside directors ($2.16M average vs. $175.8K peer average) alongside $30.06M to its CEO and COO.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "ib-del-2017",
+          "ib-proxy-2015"
+        ],
+        "record_outcome": "Court of Chancery Rule 12(b)(6) and Rule 23.1 dismissal reversed unanimously by the Delaware Supreme Court in 177 A.3d 1208 (Dec. 13, 2017); remanded under entire fairness.",
+        "steps": [
+          {
+            "id": "discretionary-sublimit-proxy-vote",
+            "actor": "Board of Directors",
+            "clause_gate": "2015 EIP § 3.3 (30% Director Sublimit + Post-Vote Discretion)",
+            "move": "Submits the 2015 EIP to stockholders with an explicit 30% non-employee director share ceiling while disclosing that specific award sizes will be determined by the Committee after stockholder approval; wins 96.25% approval.",
+            "effect": "Confers legal authorization under 8 Del. C. § 141(h) to issue shares up to the 30% cap.",
+            "source_refs": [
+              "ib-proxy-2015",
+              "ib-del-2017"
+            ]
+          },
+          {
+            "id": "post-vote-outlier-self-grants",
+            "actor": "Compensation Committee & Full Board",
+            "clause_gate": "Discretionary Post-Approval Allocation Power",
+            "move": "Fourteen days after the annual meeting, grants $21.59M in restricted stock and options to the 10 non-employee directors (>12x peer average) and $30.06M to the 2 executive directors, then moves to dismiss derivative challenges citing 3COM/Seinfeld stockholder ratification.",
+            "effect": "Chancery initially dismisses, treating the 30% director sublimit as a 'meaningful, specific limit.'",
+            "source_refs": [
+              "ib-del-2017"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses Change-in-Control award substitution, Good Reason, and cross-year sign-on repayments without constraining non-employee director discretionary omnibus pools.",
+                "L2": "L2 regulates Section 280G cutbacks, merger PSU caps, and post-departure after-acquired Cause cutoffs without replacing discretionary director equity pools with self-executing formulas."
+              },
+              "how_stopped": "L3 replaces discretionary non-employee director percentage pools in the Omnibus Plan with a stockholder-approved, self-executing fixed annual grant formula (and a hard <=$750K cash-plus-equity annual cap), preventing outlier post-vote self-grants and securing pleading-stage business-judgment ratification."
+            }
+          },
+          {
+            "id": "supreme-court-entire-fairness-reversal",
+            "actor": "Delaware Supreme Court",
+            "clause_gate": "Twice-Tested Equitable Review (177 A.3d 1208, slip op. at 26-32)",
+            "move": "Reverses dismissal, abolishes the 'meaningful limits' ratification defense for discretionary omnibus plans, and excuses Rule 23.1 pre-suit demand across all director and CEO/COO grants.",
+            "effect": "Forces all 12 directors to prove entire fairness of the $51.65M grants.",
+            "source_refs": [
+              "ib-del-2017"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Non-employee director annual equity grants ($2.16M self-granted average vs. $175.8K peer average) & litigation standard of review",
+          "before_label": "Expected 3COM Ratification Shield",
+          "after_label": "Under Investors Bancorp (177 A.3d 1208)",
+          "closed_label": "Under L3 Self-Executing Formula Rider",
+          "rows": [
+            {
+              "label": "Stockholder protection against post-vote outlier self-grants",
+              "before_text": "Foreclosed under Chancery 'meaningful limits' dismissal",
+              "after_text": "Restored via entire-fairness review (after $51.65M shock)",
+              "closed_text": "Ex ante locked by fixed self-executing formula & <=$750K cap",
+              "polarity": "protected-loss",
+              "before_weight": 20,
+              "after_weight": 75,
+              "closed_weight": 100
+            },
+            {
+              "label": "Board pleading-stage Rule 12(b)(6) ratification finality",
+              "before_text": "Assumed under 96.25% vote on 30% director sublimit",
+              "after_text": "0% ratification defense on any discretionary grant",
+              "closed_text": "Full business-judgment/waste ratification on fixed formula",
+              "polarity": "mover-gain",
+              "before_weight": 90,
+              "after_weight": 10,
+              "closed_weight": 95
+            }
+          ],
+          "footnote": "In re Investors Bancorp, Inc. Stockholder Litigation, 177 A.3d 1208 (Del. 2017); Investors Bancorp Apr. 30, 2015 Schedule 14A.",
+          "source_refs": [
+            "ib-del-2017",
+            "ib-proxy-2015"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2015-04-30"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2015-06-09"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2015-06-23"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2015-06-29"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2016-06-07"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2017-12-13"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Controlling Delaware Supreme Court doctrine governing all discretionary omnibus director equity grants"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-04-30"
+          },
+          "description": "Investors Bancorp filed its 2015 Definitive Proxy Statement proposing the 2015 Equity Incentive Plan with a 30% non-employee director sublimit (§ 3.3) and post-approval Committee discretion; 96.25% of voting shares approved on June 9, 2015.",
+          "source_refs": [
+            "ib-proxy-2015",
+            "ib-del-2017"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2015-06-23"
+          },
+          "description": "Fourteen days after stockholder approval, the Board granted itself $51,653,997 in restricted stock and options ($2.16M average per non-employee director, >12x the $175,817 peer average).",
+          "source_refs": [
+            "ib-del-2017"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2017-12-13"
+          },
+          "description": "Delaware Supreme Court reversed Chancery's dismissal in 177 A.3d 1208, abolishing the 'meaningful limits' ratification shield for discretionary omnibus director grants and remanding under entire-fairness review.",
+          "source_refs": [
+            "ib-del-2017"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public-company stockholders (against excessive post-vote board self-awards) AND public-company Boards relying on omnibus plan sublimits for Rule 12(b)(6) litigation immunity",
+      "moving_party": "Self-interested Directors allocating oversized discretionary grants post-ratification (and derivative plaintiffs defeating Rule 12(b)(6) / Rule 23.1 dismissal under entire fairness)",
+      "protection_summary": "Integrity of stockholder-approved equity pools and pleading-stage business-judgment ratification finality for board compensation.",
+      "protection_basis": "8 Del. C. § 141(h), Stockholder Ratification Doctrine, and Omnibus Equity Incentive Plan § 3.3 Individual Sublimits.",
+      "holder_exposure": "From the stockholders' side, a board armed with a broad percentage director sublimit ('30% of available shares') can extract $21.59M in immediate self-grants days after a routine plan vote; conversely, from a corporate counsel's side, ANY omnibus plan that gives directors post-vote discretion to pick their own grant sizes beneath an annual ceiling forfeits stockholder-ratification dismissal immunity and exposes the entire board (plus reciprocally approved CEO/COO grants via Rule 23.1 demand futility) to expensive entire-fairness discovery and settlement.",
+      "mover_optionality": "Directors extract peer-outlier self-grants within literal plan ceilings, while derivative plaintiffs bypass pre-suit demand and business-judgment deference whenever the omnibus plan is discretionary rather than self-executing.",
+      "who": {
+        "value": "coalition",
+        "detail": "Compensation Committee and full Board act reciprocally across all twelve directors under 8 Del. C. § 141(h) post-approval discretion.",
+        "source_refs": [
+          "ib-del-2017",
+          "ib-proxy-2015"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Enabled whenever an omnibus plan leaves 'the number, types and terms of awards' to post-vote Board or Committee discretion rather than a self-executing formula.",
+        "source_refs": [
+          "ib-proxy-2015",
+          "ib-del-2017"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Proxy Statement expressly deferred specific award sizing to post-approval Committee discretion beneath Section 3.3's 30% non-employee director ceiling.",
+        "source_refs": [
+          "ib-proxy-2015",
+          "ib-del-2017"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "96.25% stockholder vote obtained before specific awards were proposed or disclosed.",
+        "source_refs": [
+          "ib-proxy-2015",
+          "ib-del-2017"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Subjects self-granted awards (and intertwined executive-director grants) to full entire-fairness litigation, rescission, or settlement cancellation.",
+        "source_refs": [
+          "ib-del-2017"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Loss of stockholder ratification defense and demand-futility insulation on board-wide compensation decisions.",
+        "source_refs": [
+          "ib-del-2017"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Even a 96% stockholder vote approving an omnibus equity plan with an explicit non-employee director cap confers zero pleading-stage ratification protection in Delaware if directors retain discretion to choose their own grant amounts beneath that cap rather than using a fixed, self-executing annual formula."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ib-proxy-2015",
+      "locator": "Investors Bancorp, Inc. 2015 Definitive Proxy Statement (Schedule 14A, filed Apr. 30, 2015), Proposal II, pp. 42 & 46",
+      "text": "the maximum number of shares of stock that may be issued or delivered to all non-employee directors, in the aggregate, pursuant to the exercise of stock options, or grants of restricted stock or restricted stock units shall be 30% of all option or restricted stock shares available for awards under the Plan ... The number, types and terms of awards to be made pursuant to the Plan are subject to the discretion of the Committee and have not been determined at this time, and will not be determined until subsequent to stockholder approval.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "30% of all option or restricted stock shares available for awards under the Plan",
+        "The number, types and terms of awards to be made pursuant to the Plan are subject to the discretion of the Committee and have not been determined at this time"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "2015 Proxy combining an explicit 30% non-employee director pool ceiling with unfettered post-vote Committee discretion."
+    },
+    {
+      "source_ref": "ib-del-2017",
+      "locator": "In re Investors Bancorp, Inc. Stockholder Litig., 177 A.3d 1208 (Del. 2017), slip op. at 3-4",
+      "text": "When the directors submit their specific compensation decisions for approval by fully informed, uncoerced, and disinterested stockholders, ratification is properly asserted as a defense in support of a motion to dismiss. The same applies for self-executing plans, meaning plans that make awards over time based on fixed criteria, with the specific amounts and terms approved by the stockholders. But, when stockholders have approved an equity incentive plan that gives the directors discretion to grant themselves awards within general parameters, and a stockholder properly alleges that the directors inequitably exercised that discretion, then the ratification defense is unavailable to dismiss the suit, and the directors will be required to prove the fairness of the awards to the corporation.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "The same applies for self-executing plans, meaning plans that make awards over time based on fixed criteria, with the specific amounts and terms approved by the stockholders.",
+        "when stockholders have approved an equity incentive plan that gives the directors discretion to grant themselves awards within general parameters",
+        "the ratification defense is unavailable to dismiss the suit, and the directors will be required to prove the fairness of the awards to the corporation."
+      ],
+      "highlight_role": "documentary",
+      "caption": "Delaware Supreme Court confining pleading-stage omnibus-plan ratification strictly to specific stockholder-approved grants or fixed self-executing formulas."
+    }
+  ],
+  "interpretation": {
+    "position": "Even post-2017 omnibus plans that swap percentage pools for a '$750,000 or $1,000,000 maximum annual non-employee director cap' still fail Investors Bancorp's ratification test if the board retains discretion to choose grant sizes anywhere up to that cap; true business-judgment ratification immunity requires a stockholder-approved self-executing formula (e.g., an automatic annual RSU grant of $175,000 divided by the closing share price on the Annual Meeting date).",
+    "strongest_counterargument": "Fixed self-executing multi-year formulas constrain board flexibility to adjust committee-chair retainers or recruit specialized directors mid-cycle without returning to stockholders for a fresh proxy vote.",
+    "response": "Boards can lock 100% of baseline annual and committee-chair grants into a stockholder-approved self-executing formula (securing rock-solid business-judgment ratification) while submitting any extraordinary off-formula grant for specific annual-meeting stockholder ratification.",
+    "outcome": "rejected",
+    "source_refs": [
+      "ib-del-2017",
+      "ib-proxy-2015"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Delaware Supreme Court corporate fiduciary doctrine governing director compensation under 8 Del. C. § 141(h) and stockholder-approved omnibus equity plans (177 A.3d 1208, Dec. 2017 through 2027).",
+    "reviewed_sources": [
+      {
+        "id": "ib-del-2017",
+        "kind": "opinion",
+        "title": "In re Investors Bancorp, Inc. Stockholder Litigation, No. 169, 2017, 177 A.3d 1208 (Del. Dec. 13, 2017, revised Dec. 19, 2017)",
+        "publisher": "Supreme Court of the State of Delaware",
+        "citation": "No. 169, 2017, 177 A.3d 1208 (slip op. pp. 1-33)",
+        "pin_cite": "Slip op. at 2-4, 8-13 & 24-32 (Seitz, J., Rejecting 'Meaningful Limits' Ratification Defense on Discretionary Omnibus Plans & Excusing Rule 23.1 Demand)",
+        "url": "https://courts.delaware.gov/Opinions/Download.aspx?id=266580",
+        "retrieved_date": "2027-01-01",
+        "version": "Decided Dec. 13, 2017 (Revised Dec. 19, 2017)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ib-proxy-2015",
+        "kind": "filing",
+        "title": "Investors Bancorp, Inc. Definitive Proxy Statement (Schedule 14A), Proposal II & Appendix A (2015 Equity Incentive Plan)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001594012, Acc. No. 0001594012-15-000020, DEF 14A",
+        "pin_cite": "Proxy p. 46 (Post-Approval Committee Discretion Disclosure) & Appendix A § 3.3 (30% Non-Employee Director Share Limit)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1594012/000159401215000020/a2014proxy.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Apr. 30, 2015",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies to Delaware corporations whose non-employee directors set their own equity compensation under a discretionary omnibus plan rather than submitting specific grants or a self-executing formula to stockholders."
+    ],
+    "documents_not_reviewed": [
+      "Post-remand settlement stipulation cancelling the bulk of the June 2015 Investors Bancorp director awards in the Court of Chancery."
+    ],
+    "non_claims": [
+      "Compensation awarded by a wholly independent, disinterested Compensation Committee to non-director executive officers (where not intertwined with reciprocal director self-grants) remains protected by the business judgment rule absent controller coercion or waste."
+    ]
+  },
+  "detection_prompt": "Inspect the Non-Employee Director Compensation section of every Omnibus Equity Incentive Plan and Proxy Statement: determine whether the plan merely sets an upper discretionary annual share or dollar ceiling (e.g., 'shall not exceed $750,000 per fiscal year, as determined by the Board in its discretion,' which STILL leaves self-grants subject to entire-fairness review under Investors Bancorp if challenged as peer outliers) or establishes a fixed, self-executing annual grant formula approved by stockholders.",
+  "related_advisories": [
+    "LVE-2026-0014",
+    "LVE-2027-0010",
+    "LVE-2027-0013"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

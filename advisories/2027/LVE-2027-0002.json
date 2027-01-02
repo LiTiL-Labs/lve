@@ -1,0 +1,335 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0002",
+  "revision": 1,
+  "pin": "LVE-2027-0002@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0002",
+  "json_url": "https://lve.litil.ai/LVE-2027-0002.json",
+  "legacy_aliases": [],
+  "title": "The 731 Lexington & Block 40 Pre-Expiry Anchor Lease-Sweep Lockbox Trapping 100% of Performing Rent 12 Months Before Maturity",
+  "historical_tag": "(Alexander's 731 Lexington CMBS Loan, 2024; Stewards Block 40 Loan, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1061@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Corporate Governance"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "731 Office One LLC (Alexander's, Inc.) CMBS Loan Agreement §§ 1.1 ('Bloomberg Lease Sweep Period', 'Lease Sweep Period', 'Trigger Period'), 6.8.1-6.8.2 & 6.12.1(viii) (Form 10-Q EX-10.10, dated Sept. 30, 2024, filed Nov. 4, 2024) paired with Block 40 Property, LLC (Stewards, Inc.) Loan Agreement §§ 1.1 ('Cash Sweep Period', Underwritten Rental Income Go-Dark Exclusion) & 4.1(c) (Form 8-K EX-10.1, dated July 24, 2026, filed July 30, 2026)",
+  "proposition": "Commercial real-estate cash-management lockboxes in single-anchor and retail/office loans trap 100% of Borrower's Excess Cash Flow a full year before any lease expires or a single dollar of rent is missed: under Alexander's 731 Lexington Avenue Office Loan Agreement, a Lease Sweep Period commences automatically 12 months prior to an anchor Lease Sweep Lease's expiration (on top of an immediate Closing-Date Bloomberg Lease Sweep Period trapping all Available Cash up to $56,808,900) and refuses to terminate until replacement Qualified Leases are signed AND Lender determines in its judgment that accumulated reserves cover all anticipated TI/LCs plus all future free-rent Operating Expense and Debt Service shortfalls while reimbursing TI work only retroactively after substantial completion, whereas Stewards' July 2026 Block 40 Loan Agreement strips 100% of remaining rent from DSCR the moment a non-investment-grade tenant gives notice that it intends to 'go dark' or not renew within 12 months even while paying full current rent.",
+  "mechanics": [
+    "Under Alexander's 731 Office One LLC Loan Agreement (EX-10.10, Sept. 30, 2024, §§ 1.1 & 6.12.1(viii)), a 'Trigger Period' sweeps 100% of 'Available Cash' (all property cash flow remaining after senior debt service, tax/insurance escrows, condominium charges, and budgeted operating expenses) first during a Day-One 'Bloomberg Lease Sweep Period' until $56,808,900 is accumulated in the Bloomberg Tenant Fund Account, and independently upon any 'Lease Sweep Period' commencing automatically on the Monthly Payment Date preceding 'the date which is twelve (12) months prior to the expiration date of such Lease Sweep Lease' unless the anchor tenant has already irrevocably exercised a renewal option more than a year in advance.",
+    "Even though the anchor tenant occupies 100% of the premises and pays 100% of contract Base Rent during those final 12 months, Section 1.1 ('Lease Sweep Period' clause (ii)(A)) keeps 100% of Available Cash locked inside the Lease Sweep Account until (I) the space is re-leased under Qualified Leases AND (II) 'in Lender's reasonable judgment, sufficient funds have been accumulated ... to cover all reasonably anticipated Approved Lease Sweep Space Leasing Expenses and any shortfalls in Operating Expenses and Debt Service by reason of free rent periods and/or rent abatement periods,' while Section 6.8.2(a)(ii)(A)(2) disburses tenant-improvement funds to Borrower only once improvements 'have been substantially completed' with lien waivers (forcing Borrower to front upfront construction liquidity out of pocket while its property cash flow sits trapped with Lender).",
+    "In parallel multi-tenant CRE loan underwriting exemplified by Block 40 Property, LLC's July 24, 2026 Loan Agreement (Stewards, Inc. Form 8-K EX-10.1), the rental-income definition excludes 100% of rent from any non-investment-grade tenant 'that has notified Borrower in writing that it will terminate, cancel, reject and/or not renew its applicable Lease or \"go dark\" or vacate all or substantially all of its leased space within the successive 12 month period,' manufacturing an immediate <1.00x DSCR 'Cash Sweep Period' across three consecutive months while the tenant is still in occupancy paying 100% of scheduled rent."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "pre-expiry-anchor-lease-sweep-liquidity-freeze",
+        "mode": "contract",
+        "class_pin": "LVC-1061@1",
+        "scenario_title": "Performing anchor's 12-month pre-expiry window locks 100% of property cash flow while starving upfront TI progress draws",
+        "premise": "A rent-current anchor tenant occupying 60% of a leveraged commercial property enters the final 12 months of its lease while negotiating market renewal or replacement terms without yet exercising an irrevocable contractual extension.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "alexanders-731lex-loan",
+          "stewards-block40-loan"
+        ],
+        "record_outcome": "Documented in 731 Office One LLC Loan Agreement §§ 1.1, 6.8.1-6.8.2 & 6.12.1(viii) (Nov. 4, 2024) and Block 40 Property, LLC Loan Agreement § 1.1 (July 30, 2026).",
+        "steps": [
+          {
+            "id": "twelve-month-window-sweep-activation",
+            "actor": "Senior Lender / Cash Management Servicer",
+            "clause_gate": "Loan Agreement §§ 1.1 ('Lease Sweep Period' / DSCR Go-Dark Exclusion) & 6.12.1(viii)",
+            "move": "Activates a Trigger Period 12 months prior to anchor lease maturity (or strips non-renewing tenant rent from DSCR below 1.00x) and diverts 100% of Available Cash into the Lease Sweep Account.",
+            "effect": "Cuts off 100% of borrower equity distributions despite zero payment default and 100% current rent collection.",
+            "source_refs": [
+              "alexanders-731lex-loan",
+              "stewards-block40-loan"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 caps pre-expiration Lease Sweep accumulations on rent-current leases at an agreed per-RSF TI/LC ceiling, credits performing rent through lease expiry, and authorizes monthly progress-invoice TI draws."
+            }
+          },
+          {
+            "id": "substantial-completion-reimbursement-freeze",
+            "actor": "Senior Lender",
+            "clause_gate": "Loan Agreement § 6.8.2(a)(ii)(A)(2) (Substantial Completion Gate)",
+            "move": "Refuses upfront contractor deposit draws from trapped Lease Sweep Funds until Borrower certifies that tenant improvements 'have been substantially completed' with lien waivers.",
+            "effect": "Forces SPE Borrower to raise outside sponsor cash to build out replacement space while its own net rent sits frozen in Lender's account.",
+            "source_refs": [
+              "alexanders-731lex-loan"
+            ]
+          },
+          {
+            "id": "indefinite-free-rent-shortfall-holdback",
+            "actor": "Senior Lender",
+            "clause_gate": "Loan Agreement § 1.1 ('Lease Sweep Lease Termination Conditions' Clause (II))",
+            "move": "Retains trapped Lease Sweep Funds even after a replacement Qualified Lease is signed until accumulated cash covers all Lender-estimated TI/LCs plus future free-rent Operating Expense and Debt Service shortfalls.",
+            "effect": "Extends the 100% cash lockup for 18 to 30+ months across both the expiring lease year and the replacement lease's free-rent burn-off.",
+            "source_refs": [
+              "alexanders-731lex-loan"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Performing net cash flow access during final 12 months of rent-current anchor lease ($20M annual Available Cash)",
+          "before_label": "Pre-Window Performing Waterfall",
+          "after_label": "Under 731 Lexington / Block 40 Sweep",
+          "closed_label": "Under L1 Capped Progress-Draw Rider",
+          "rows": [
+            {
+              "label": "Borrower access to net rent & upfront TI draw liquidity",
+              "before_text": "$20.0M/yr distributed daily under § 6.12.1",
+              "after_text": "$0 distributed; TI locked until substantial completion",
+              "closed_text": "Excess above per-RSF cap released; monthly progress draws",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 80
+            },
+            {
+              "label": "Lender capture of performing rent without default",
+              "before_text": "Zero cash trap while DSCR and rent current",
+              "after_text": "100% uncapped sweep + subjective free-rent holdback",
+              "closed_text": "Capped strictly at objective per-RSF TI/LC reserve",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "731 Office One LLC Loan Agreement §§ 1.1, 6.8 & 6.12.1 (EX-10.10, Nov. 4, 2024); Block 40 Property Loan Agreement § 1.1 (EX-10.1, July 30, 2026).",
+          "source_refs": [
+            "alexanders-731lex-loan",
+            "stewards-block40-loan"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-09-30"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2024-09-30"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2024-09-30"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-11-04"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2024-2026 SEC EDGAR CRE mortgage loan agreements as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR CRE loan discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active cash-sweep architecture across 2024-2026 CMBS and balance-sheet CRE loans"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-09-30"
+          },
+          "description": "731 Office One LLC (Alexander's, Inc.) executed its Manhattan office CMBS Loan Agreement with German American Capital Corp., JPMorgan Chase Bank, and Wells Fargo imposing a Day-One $56.81M Bloomberg sweep and 12-month pre-expiry Lease Sweep Period.",
+          "source_refs": [
+            "alexanders-731lex-loan"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-11-04"
+          },
+          "description": "Alexander's, Inc. filed the 731 Lexington Avenue Office Loan Agreement publicly on Q3 2024 Form 10-Q Exhibit 10.10.",
+          "source_refs": [
+            "alexanders-731lex-loan"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-07-24"
+          },
+          "description": "Block 40 Property, LLC (Stewards, Inc.) entered into its July 24, 2026 Loan Agreement (filed July 30, 2026 on Form 8-K EX-10.1) excluding 12-month non-renewal / go-dark notice tenants from DSCR to trigger Cash Sweep Periods.",
+          "source_refs": [
+            "stewards-block40-loan"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Commercial real-estate borrower / REIT sponsor relying on performing property net cash flow to fund REIT distributions, pre-construction TI deposits, and mezzanine debt service",
+      "moving_party": "CMBS / CRE Senior Mortgage Lender and Master/Special Servicer enforcing Cash Management and Lease Sweep reserve waterfalls",
+      "protection_summary": "Borrower's right to receive net operating cash flow while senior debt service is 100% current and anchor tenants pay full contract rent.",
+      "protection_basis": "731 Office One Loan Agreement § 6.12.1 ('Provided no Trigger Event has occurred and is continuing, on each Business Day all funds deposited in the Deposit Account shall be disbursed to or as directed by Borrower').",
+      "holder_exposure": "Twelve months before an anchor lease matures (or immediately upon a non-investment-grade tenant's 12-month non-renewal / go-dark notice), 100% of Available Cash is trapped indefinitely even while the tenant pays full rent, starving parent REIT dividend liquidity, triggering mezzanine payment shortfalls if mezzanine debt service sits junior to the senior sweep, and forcing the sponsor to inject fresh equity for upfront contractor deposits because Section 6.8.2 reimburses TI costs only after substantial completion.",
+      "mover_optionality": "Senior lender captures 12+ months of unencumbered performing net rent as zero-cost additional principal security and retains unilateral judgment over when accumulated reserves cover hypothetical future free-rent debt-service shortfalls.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Lockbox sweep triggers automatically on the calendar date 12 months before lease expiry (or upon tenant 12-month go-dark/non-renewal notice) and stays locked subject to Lender's judgment on free-rent shortfall sufficiency.",
+        "source_refs": [
+          "alexanders-731lex-loan",
+          "stewards-block40-loan"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Fires 12 months ahead of Lease Sweep Lease expiration (absent prior irrevocable renewal) or upon written notice of intent to go dark or not renew within 12 months.",
+        "source_refs": [
+          "alexanders-731lex-loan",
+          "stewards-block40-loan"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly mandated in 731 Office One Loan Agreement §§ 1.1, 6.8.1-6.8.2 & 6.12.1(viii) and Block 40 Loan Agreement §§ 1.1 & 4.1(c).",
+        "source_refs": [
+          "alexanders-731lex-loan",
+          "stewards-block40-loan"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Self-executing on the Monthly Payment Date preceding the 12-month pre-expiration window without any borrower default or missed rent payment.",
+        "source_refs": [
+          "alexanders-731lex-loan"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Trapped funds cannot be distributed to equity until replacement Qualified Leases are executed AND Lender judges accumulated reserves sufficient for all TI/LCs plus future free-rent Operating Expense and Debt Service shortfalls.",
+        "source_refs": [
+          "alexanders-731lex-loan"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "100% diversion of performing property net cash flow and post-completion-only TI draw restriction.",
+        "source_refs": [
+          "alexanders-731lex-loan",
+          "stewards-block40-loan"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Even when an office or retail anchor is paying 100% of its rent on time, 12-month pre-expiration Lease Sweep and go-dark DSCR exclusion clauses confiscate every dollar of net property cash flow a full year early, lock the cash until Lender is satisfied that all future free-rent shortfalls on a replacement lease are pre-funded, and refuse to reimburse tenant improvements until the build-out is already substantially completed."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "alexanders-731lex-loan",
+      "locator": "731 Office One LLC Loan Agreement (EX-10.10), § 1.1 ('Lease Sweep Period')",
+      "text": "\" Lease Sweep Period \" (i) shall commence on the first Monthly Payment Date following (or in the case of clause (a)(1) below, the Monthly Payment Date preceding) the occurrence of any of the following: (a) with respect to each Lease Sweep Lease, the earlier to occur of: 1. the date which is twelve (12) months prior to the expiration date of such Lease Sweep Lease, after taking into account any extensions or renewals to such Lease Sweep Lease which have been irrevocably exercised by Tenant ... (A) in the case of clause (i)(a) or (i)(b) above, the date on which (I) the applicable Lease Sweep Space (or portion thereof) is leased pursuant to one or more Qualified Leases, and (II) in Lender's reasonable judgment, sufficient funds have been accumulated in or are deposited by Borrower into the Lease Sweep Account, the Bloomberg Tenant Fund Account and/or the Bloomberg CapEx Account to cover all reasonably anticipated Approved Lease Sweep Space Leasing Expenses and any shortfalls in Operating Expenses and Debt Service by reason of free rent periods and/or rent abatement periods set forth in such Qualified Leases",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the date which is twelve (12) months prior to the expiration date of such Lease Sweep Lease",
+        "in Lender's reasonable judgment, sufficient funds have been accumulated",
+        "any shortfalls in Operating Expenses and Debt Service by reason of free rent periods and/or rent abatement periods"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Uncapped 12-month pre-expiration Lease Sweep trapping 100% of Available Cash until Qualified Leases are signed and Lender judges all future TI/LC and free-rent debt-service shortfalls pre-funded."
+    },
+    {
+      "source_ref": "stewards-block40-loan",
+      "locator": "Block 40 Property, LLC Loan Agreement (EX-10.1), § 1.1 (Underwritten Rental Income Exclusion)",
+      "text": "(iv) that has notified Borrower in writing that it will terminate, cancel, reject and/or not renew its applicable Lease or \"go dark\" or vacate all or substantially all of its leased space within the successive 12 month period, unless such Tenant is an investment-grade Tenant, in which case rental income shall be included calculated on a pro-rata basis based on the actual rental payments remaining for the next successive 12 month period pursuant to the applicable Lease;",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "notified Borrower in writing that it will terminate, cancel, reject and/or not renew its applicable Lease or \"go dark\"",
+        "within the successive 12 month period, unless such Tenant is an investment-grade Tenant"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "July 2026 CRE Loan Agreement immediately zeroing out 12 months of performing non-investment-grade rent from DSCR upon non-renewal or go-dark notice."
+    }
+  ],
+  "interpretation": {
+    "position": "Uncapped 12-month pre-expiration Lease Sweeps and 12-month prospective go-dark DSCR exclusions create a liquidity catch-22: Lender traps 100% of performing rent needed to attract replacement tenants while Section 6.8.2(a) refuses to disburse TI funds until build-out work is already substantially completed.",
+    "strongest_counterargument": "Re-leasing big-box retail or Manhattan headquarters office space requires $100-$250+ per square foot in TI/LCs and 6-to-12 months of free rent, which a single-asset SPE borrower cannot fund at lease expiration unless net rent is escrowed during the final lease year.",
+    "response": "Escrowing a capped per-square-foot TI/LC budget with concurrent progress-invoice disbursements protects re-leasing collateral, whereas an uncapped 100% Available Cash sweep conditioned on Lender's subjective free-rent shortfall judgment and post-completion-only reimbursement paralyzes sponsor liquidity.",
+    "outcome": "untested",
+    "source_refs": [
+      "alexanders-731lex-loan",
+      "stewards-block40-loan"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York commercial real-estate mortgage loan agreements filed on SEC EDGAR (2024-2026).",
+    "reviewed_sources": [
+      {
+        "id": "alexanders-731lex-loan",
+        "kind": "agreement",
+        "title": "Alexander's, Inc. Form 10-Q Exhibit 10.10 (731 Office One LLC Loan Agreement dated Sept. 30, 2024)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000003499, Acc. No. 0000003499-24-000041, EX-10.10",
+        "pin_cite": "§§ 1.1 ('Bloomberg Lease Sweep Period', 'Lease Sweep Period', 'Trigger Period', pp. 14, 27-28, 48), 6.8.1-6.8.2 (pp. 128-131) & 6.12.1(viii) (pp. 133-134)",
+        "url": "https://www.sec.gov/Archives/edgar/data/3499/000000349924000041/exhibit1010-731lexingtonof.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Nov. 4, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "stewards-block40-loan",
+        "kind": "agreement",
+        "title": "Stewards, Inc. Form 8-K Exhibit 10.1 (Block 40 Property, LLC Loan Agreement dated July 24, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001795851, Acc. No. 0001663577-26-000236, EX-10.1",
+        "pin_cite": "§§ 1.1 ('Cash Sweep Period' <1.00x DSCR Trigger & Underwritten Rental Income 12-Month Non-Renewal / Go-Dark Exclusion) & 4.1(c) ('Excess Cash Flow Account')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1795851/000166357726000236/ex10_1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed July 30, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Assumes Borrower does not post a separate third-party Letter of Credit under Section 6.8.3 or Section 6.14 to substitute for cash Lease Sweep deposits."
+    ],
+    "documents_not_reviewed": [
+      "Underlying Bloomberg LP Ninth Lease Amendment and ancillary Deposit Account Control Agreements."
+    ],
+    "non_claims": [
+      "In Stewards' Block 40 Loan Agreement, investment-grade tenants remain credited on a pro-rata basis for actual rental payments remaining over the next 12 months, whereas non-investment-grade tenants are excluded immediately upon 12-month non-renewal or go-dark notice."
+    ]
+  },
+  "detection_prompt": "Inspect CRE Loan and Cash Management Agreements for: (1) how many months prior to Major/Anchor Lease expiration a Lease Sweep Period begins (12 vs. 18 months) and whether there is a hard per-RSF dollar cap on trapped Excess Cash Flow, (2) whether DSCR / Debt Yield definitions strip 100% of rent from rent-current tenants that give 12-month non-renewal or 'go dark' notice, (3) whether mezzanine debt service is paid senior or junior to the Excess Cash Flow sweep, and (4) whether Lease Sweep TI reserves disburse on monthly progress invoices or require prior 'substantial completion.'",
+  "related_advisories": [
+    "LVE-2026-0153",
+    "LVE-2026-0081",
+    "LVE-2027-0001"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,401 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0035",
+  "revision": 1,
+  "pin": "LVE-2027-0035@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0035",
+  "json_url": "https://lve.litil.ai/LVE-2027-0035.json",
+  "legacy_aliases": [],
+  "title": "The Fossil Group Synthetic UK Co-Obligor & Majority Governing-Law Flip: Bypassing TIA § 316(b) via English Part 26A & Chapter 15 Cramdown",
+  "historical_tag": "(Fossil Group, Inc. UK Proceeding Supplemental Indentures & Ch. 15 Order, Sept. to Nov. 2025)",
+  "historical_event": "firstExercisedDate",
+  "class_pins": [
+    "LVC-1065@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York flipped via 50.1% Exit Consent to England and Wales + U.S. Chapter 15",
+  "affected_instrument": "Fossil Group, Inc. & Fossil (UK) Global Services Ltd. Second Supplemental Indenture § 1.01 (dated Sept. 19, 2025, Form S-4/A EX-4.5, filed Sept. 23, 2025) and Third Supplemental Indenture ('UK Proceeding Supplemental Indenture') § 1.01(a) (dated Oct. 22, 2025, Form 8-K EX-4.1, filed Oct. 23, 2025, amending $150,000,000 7.00% Senior Notes due 2026 Base Indenture), consummated via High Court of Justice of England and Wales Part 26A Sanction Order (Nov. 10, 2025), U.S. Bankruptcy Court S.D. Tex. Chapter 15 Recognition Order (Form 8-K, Nov. 12, 2025), and 7.500% Second-Out Second Lien Notes Indenture (Form 8-K EX-4.3, Nov. 13, 2025)",
+  "proposition": "Executed between September and November 2025 by Richardson, Texas-headquartered Delaware corporation Fossil Group, Inc. on its $150 million Nasdaq-listed, SEC-registered, TIA-qualified 7.00% Senior Notes due 2026 (FOSLL), the Fossil restructuring demonstrates how a domestic U.S. issuer can weaponize the one-way U.S. Chapter 15 / English Gibbs asymmetry to obliterate Trust Indenture Act Section 316(b) without filing Chapter 11: first, under Section 9.01(c) of the 2021 Base Indenture (which allows adding a guarantor with zero holder consent), Fossil bolted on an English subsidiary ('Fossil (UK) Global Services Ltd.') via the September 19, 2025 Second Supplemental Indenture (EX-4.5); second, because Section 11.10 (Governing Law & Jurisdiction) was omitted from Section 9.02's 100%-consent sacred rights, Fossil used a 50.1% majority consent on October 22, 2025 ('UK Proceeding Supplemental Indenture', EX-4.1) to flip the governing law of the entire U.S. indenture and $150 million notes from New York law to the laws of England and Wales with exclusive English-court jurisdiction (simultaneously manufacturing English Part 26A jurisdiction and neutralizing any Gibbs objection in London); third, Fossil's UK subsidiary ran a single-class UK Companies Act 2006 Part 26A Restructuring Plan sanctioned in London on November 10, 2025 and recognized under Chapter 15 in S.D. Texas two days later on November 12, 2025, cancelling 100% of the $150 million 2026 Notes and cramming non-new-money holdouts into subordinated 7.500% Second-Out Notes due 2029 behind $155.3 million of 9.500% First-Out Notes.",
+  "mechanics": [
+    "Under Trust Indenture Act Section 316(b) (15 U.S.C. Section 77ppp(b)) and Section 9.02 sacred rights of Fossil Group, Inc.'s November 8, 2021 Base Indenture with BNY Mellon, a Delaware corporate issuer cannot non-consensually cancel principal, extend the 2026 stated maturity, or force dissenting public noteholders into subordinated 2029 paper outside plenary U.S. Chapter 11.",
+    "To manufacture foreign cramdown jurisdiction out of thin air, Fossil executed a two-step indenture splice: on September 19, 2025, invoking Section 9.01(c) ('without notice or the consent of any Holders to provide for any Guarantees'), Fossil and English subsidiary Fossil (UK) Global Services Ltd. executed the Second Supplemental Indenture (Form S-4/A EX-4.5) making the UK entity a co-obligor Guarantor; then on October 22, 2025, using simple majority (50.1%) consent under Section 9.02, Fossil executed the Third Supplemental Indenture titled 'UK Proceeding Supplemental Indenture' (Form 8-K EX-4.1), restating Section 11.10 in its entirety so that 'This Indenture and the Securities, and any non-contractual obligations arising out of or in connection with them, shall be governed by, and construed in accordance with, the laws of England and Wales' under the 'exclusive jurisdiction' of the courts of England and Wales.",
+    "Flipping governing law to England and Wales cured the English Rule in Gibbs inside London while pairing an English 'Plan Company' co-obligor with U.S. Chapter 15's modified-universalism comity gate at home: on November 6, 2025, Fossil (UK) Global Services Ltd. held a single-class Part 26A Plan Meeting; on November 10, 2025, the High Court of Justice of England and Wales sanctioned the Part 26A Restructuring Plan; on November 12, 2025, the U.S. Bankruptcy Court for the Southern District of Texas entered a Chapter 15 Recognition Order giving full U.S. legal force to the English cancellation of the Delaware issuer's $150,000,000 Notes; and on November 13, 2025, all $150,000,000 of 2026 Notes were cancelled, elevating $32.5 million of backstopped new-money participants into $155.3 million of 9.500% First-Out First Lien Notes due 2029 while cramming $29.8 million of non-participating noteholders into 7.500% Second-Out Second Lien Notes due 2029 (stripped of the Consent Premium if they did not vote yes)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "fossil-uk-coobligor-governing-law-flip-cramdown",
+        "mode": "contract",
+        "class_pin": "LVC-1065@1",
+        "scenario_title": "Delaware issuer splices UK guarantor + 50.1% English-law flip onto $150M TIA-registered 2026 Notes to execute Part 26A + Chapter 15 First-Out/Second-Out cramdown",
+        "premise": "A Texas-headquartered Delaware issuer faces $150M of maturing SEC-registered, New York-law 7.00% Senior Notes due 2026 (protected by TIA § 316(b)) and reaches a new-money uptier TSA with >50% supporting noteholders while ~$29.8M of holders decline to fund new money.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "fossil-2nd-supp-2025",
+          "fossil-3rd-supp-2025",
+          "fossil-ch15-8k-2025",
+          "fossil-closing-8k-2025",
+          "tia-316b"
+        ],
+        "record_outcome": "English High Court sanctioned UK Part 26A Plan on Nov. 10, 2025; S.D. Texas Bankruptcy Court granted Chapter 15 Recognition Order on Nov. 12, 2025; all $150M 2026 Notes cancelled on Nov. 13, 2025.",
+        "steps": [
+          {
+            "id": "no-consent-uk-guarantor-splice",
+            "actor": "Fossil Group, Inc. (Delaware Issuer)",
+            "clause_gate": "Base Indenture § 9.01(c) (Second Supplemental Indenture, Sept. 19, 2025)",
+            "move": "Executes a no-consent Supplemental Indenture adding English subsidiary Fossil (UK) Global Services Ltd. as an unconditional Guarantor of the $150M Notes.",
+            "effect": "Creates a synthetic English 'Plan Company' co-obligor with creditor standing under Part 26A of the UK Companies Act 2006.",
+            "source_refs": [
+              "fossil-2nd-supp-2025"
+            ]
+          },
+          {
+            "id": "majority-english-law-flip",
+            "actor": "Fossil Group & >50% Supporting Noteholders",
+            "clause_gate": "Base Indenture § 9.02 & Restated § 11.10 ('UK Proceeding Supplemental Indenture', Oct. 22, 2025)",
+            "move": "Deliver 50.1%+ majority consents amending § 11.10 (unguarded by § 9.02 sacred rights) to flip governing law from New York to England and Wales with exclusive English-court jurisdiction.",
+            "effect": "Eliminates any Gibbs objection in London while stripping U.S. minority holders of New York-law forum rights.",
+            "source_refs": [
+              "fossil-3rd-supp-2025",
+              "tia-316b"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 elevates New York Governing Law, Exclusive Manhattan Forum, and any use of a foreign-incorporated Guarantor or co-issuer to compromise Notes via a non-U.S. scheme or UK Part 26A plan into 100%-consent unanimous sacred rights under Section 9.02."
+            }
+          },
+          {
+            "id": "part-26a-sanction-and-ch15-cancellation",
+            "actor": "Fossil (UK) Global Services Ltd. (in London & S.D. Texas)",
+            "clause_gate": "UK Companies Act 2006 Part 26A + 11 U.S.C. Chapter 15 (Nov. 10-13, 2025)",
+            "move": "Obtains English High Court Part 26A sanction (Nov. 10, 2025) and S.D. Texas Chapter 15 recognition (Nov. 12, 2025) cancelling all $150M 2026 Notes and forcing non-new-money holders into $29.8M of 7.500% Second-Out 2029 Notes behind $155.3M of 9.500% First-Out Notes.",
+            "effect": "Non-participating public bondholders are involuntarily extended 3 years and subordinated into Second-Out liens without a Chapter 11 filing or 100% TIA § 316(b) consent.",
+            "source_refs": [
+              "fossil-ch15-8k-2025",
+              "fossil-closing-8k-2025",
+              "tia-316b"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Non-participating U.S. noteholder TIA § 316(b) maturity & priority protection on $150M 2026 Senior Notes",
+          "before_label": "TIA § 316(b) / NY-Law Sacred-Right Baseline",
+          "after_label": "After Fossil UK Co-Obligor + Law-Flip Cramdown",
+          "closed_label": "Under L1 Sacred-Right Forum & Scheme-Ban Rider",
+          "rows": [
+            {
+              "label": "Minority noteholder right to 2026 par maturity outside Ch. 11",
+              "before_text": "100% protected under 15 U.S.C. § 77ppp(b) (Marblegate)",
+              "after_text": "0% (cancelled via UK Part 26A + S.D. Tex. Ch. 15; pushed to 2029 2nd-Out)",
+              "closed_text": "100% preserved unless plenary U.S. Chapter 11 confirmed",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 15,
+              "closed_weight": 100
+            },
+            {
+              "label": "Issuer & 50.1%/75% coalition power to bypass Chapter 11 & TIA",
+              "before_text": "Barred without 100% holder consent outside Chapter 11",
+              "after_text": "Complete First-Out/Second-Out cramdown via London + Ch. 15",
+              "closed_text": "Blocked by 100% sacred-right lock on governing law & foreign plans",
+              "polarity": "mover-gain",
+              "before_weight": 5,
+              "after_weight": 95,
+              "closed_weight": 5
+            }
+          ],
+          "footnote": "Fossil Group, Inc. Second Supplemental Indenture (EX-4.5, Sept. 23, 2025), Third Supplemental Indenture (EX-4.1, Oct. 23, 2025), Chapter 15 Form 8-K (Nov. 12, 2025), and Closing Form 8-K / EX-4.3 (Nov. 13, 2025).",
+          "source_refs": [
+            "fossil-2nd-supp-2025",
+            "fossil-3rd-supp-2025",
+            "fossil-ch15-8k-2025",
+            "fossil-closing-8k-2025",
+            "tia-316b"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-09-19"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-10-22"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2025-11-10"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-09-23"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2025-11-10"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2025-11-12"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Unguarded § 9.01 guarantor-addition + § 9.02 majority governing-law flip remains wide open across standard U.S. corporate indentures"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-09-19"
+          },
+          "description": "Fossil Group, Inc. (Delaware) executed the Second Supplemental Indenture (filed Sept. 23, 2025 as Form S-4/A EX-4.5) adding English subsidiary Fossil (UK) Global Services Ltd. as Guarantor under § 9.01(c) without holder consent.",
+          "source_refs": [
+            "fossil-2nd-supp-2025"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-10-22"
+          },
+          "description": "With 50.1%+ majority consent under § 9.02, Fossil executed the Third Supplemental Indenture ('UK Proceeding Supplemental Indenture', Form 8-K EX-4.1, filed Oct. 23, 2025), flipping § 11.10 governing law from New York to England and Wales with exclusive English jurisdiction.",
+          "source_refs": [
+            "fossil-3rd-supp-2025"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-11-12"
+          },
+          "description": "Following English High Court sanction of the UK Part 26A Restructuring Plan on Nov. 10, 2025, the U.S. Bankruptcy Court (S.D. Tex.) entered a Chapter 15 Recognition Order on Nov. 12, 2025 enforcing the plan across the United States; all $150M Old Notes were cancelled on Nov. 13, 2025.",
+          "source_refs": [
+            "fossil-ch15-8k-2025",
+            "fossil-closing-8k-2025",
+            "tia-316b"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Minority / Non-Participating U.S. Public Noteholders of SEC-registered, TIA-qualified 7.00% Senior Notes due 2026 ($150M Nasdaq: FOSLL) relying on TIA § 316(b) against non-consensual maturity extension or subordination outside Chapter 11",
+      "moving_party": "Delaware Corporate Issuer (Fossil Group, Inc.) & Majority TSA Supporting Noteholders manufacturing an English Part 26A + U.S. Chapter 15 cramdown via a no-consent UK guarantor joinder and a 50.1% governing-law flip",
+      "protection_summary": "Statutory Trust Indenture Act § 316(b) and Base Indenture § 9.02 sacred-right protection against non-consensual principal cancellation or maturity extension outside a plenary U.S. Chapter 11 reorganization.",
+      "protection_basis": "15 U.S.C. § 77ppp(b) (TIA § 316(b)) & Nov. 8, 2021 Base Indenture § 9.02 Sacred Rights.",
+      "holder_exposure": "Without their consent and without the issuer ever filing U.S. Chapter 11 (or affording Chapter 11 absolute-priority, disclosure, and U.S. Trustee protections), minority U.S. public bondholders see their New York-law notes flipped into English law by a 50.1% vote, cancelled 100% by a London court at a 75%-voting Part 26A meeting, enforced against them in Texas via Chapter 15, and replaced with 2029 Second-Out Second Lien Notes subordinated behind $155.3M of 9.500% First-Out Notes (and stripped of the Consent Premium).",
+      "mover_optionality": "A U.S. Delaware corporation and a >50% ad hoc bondholder group achieve a binding, non-consensual maturity extension and First-Out / Second-Out uptier cramdown on TIA-registered public notes at a fraction of Chapter 11 cost by exporting the cramdown to London and re-importing the discharge through Chapter 15.",
+      "who": {
+        "value": "coalition",
+        "detail": "Issuer Board (acting unilaterally under § 9.01(c) on Step 1) paired with >50% (for § 9.02 governing-law flip) and 75%-voting (for UK Part 26A plan) Supporting Noteholders.",
+        "source_refs": [
+          "fossil-2nd-supp-2025",
+          "fossil-3rd-supp-2025",
+          "fossil-closing-8k-2025"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Zero default or insolvency trigger required to add an English subsidiary guarantor under § 9.01(c) or amend § 11.10 governing law via 50.1% consent under § 9.02.",
+        "source_refs": [
+          "fossil-2nd-supp-2025",
+          "fossil-3rd-supp-2025"
+        ]
+      },
+      "text_basis": {
+        "value": "silence",
+        "detail": "Base Indenture § 9.02 enumerated payment/maturity sacred rights while omitting § 11.10 (Governing Law & Jurisdiction) and foreign-scheme co-obligor additions from the 100%-consent list.",
+        "source_refs": [
+          "fossil-2nd-supp-2025",
+          "fossil-3rd-supp-2025",
+          "tia-316b"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Step 1 UK guarantor joinder required zero holder notice or consent; Step 2 governing-law flip closed on majority exit consents; Step 3 sanctioned by the English High Court and recognized under Chapter 15 in S.D. Texas.",
+        "source_refs": [
+          "fossil-2nd-supp-2025",
+          "fossil-3rd-supp-2025",
+          "fossil-ch15-8k-2025"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Sanctioned by the High Court of Justice of England and Wales (Nov. 10, 2025), recognized under Chapter 15 in S.D. Texas (Nov. 12, 2025), and consummated with 100% cancellation of the $150M 2026 Notes on Nov. 13, 2025.",
+        "source_refs": [
+          "fossil-ch15-8k-2025",
+          "fossil-closing-8k-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Cancels 2026 senior notes outside Chapter 11 and subordinates non-new-money minority holders into $29.8M of 7.500% Second-Out 2029 Notes behind $155.3M of 9.500% First-Out 2029 Notes.",
+        "source_refs": [
+          "fossil-closing-8k-2025",
+          "tia-316b"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Delaware-incorporated Fossil Group bypassed Trust Indenture Act Section 316(b) and U.S. Chapter 11 on $150 million of Nasdaq-listed 2026 Senior Notes by adding an English subsidiary guarantor without holder consent, flipping the indenture's governing law from New York to England with a 50.1% vote, cramming down holdouts into Second-Out 2029 paper via a London Part 26A Restructuring Plan, and enforcing the wipeout in Texas via Chapter 15."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "fossil-2nd-supp-2025",
+      "locator": "Fossil Group Second Supplemental Indenture (Sept. 19, 2025, Form S-4/A EX-4.5), Recitals & § 1.01",
+      "text": "WHEREAS, Section 9.01(c) of the Base Indenture provides that the Company, when authorized by a Board Resolution of the Company, and the Trustee may amend or supplement the Indenture or the Notes without notice or the consent of any Holders to provide for any Guarantees of Securities of any series ... Subject to this Article I, Fossil (UK) Global Services Ltd. (the \" Guarantor \") hereby irrevocably and unconditionally guarantees, on a senior unsecured basis, to each Holder of a Note authenticated and delivered by the Trustee",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "without notice or the consent of any Holders to provide for any Guarantees of Securities of any series",
+        "Fossil (UK) Global Services Ltd. (the \" Guarantor \") hereby irrevocably and unconditionally guarantees"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Step 1 (Sept. 19, 2025): Delaware issuer Fossil Group invoking the benign 'add a guarantor without holder consent' basket (§ 9.01(c)) to attach an English subsidiary co-obligor."
+    },
+    {
+      "source_ref": "fossil-3rd-supp-2025",
+      "locator": "Fossil Group Third Supplemental Indenture ('UK Proceeding Supplemental Indenture', Oct. 22, 2025, Form 8-K EX-4.1), Recitals & § 1.01(a)",
+      "text": "WHEREAS, the Company has received, and has delivered to the Trustee evidence of, the consent of the Holders of at least a majority in aggregate principal amount of the Notes then outstanding ... Section 11.10 (Governing Law; Waiver of Jury Trial; Submission to Jurisdiction) of the Base Indenture is hereby amended and restated in its entirety: Section 11.10. Governing Law; Submission to Jurisdiction . This Indenture and the Securities, and any non-contractual obligations arising out of or in connection with them, shall be governed by, and construed in accordance with, the laws of England and Wales. The courts of England and Wales shall have exclusive jurisdiction to settle any dispute arising out of or in connection with this Indenture and the Securities",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "consent of the Holders of at least a majority in aggregate principal amount of the Notes then outstanding",
+        "shall be governed by, and construed in accordance with, the laws of England and Wales. The courts of England and Wales shall have exclusive jurisdiction"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Step 2 (Oct. 22, 2025): Using a simple 50.1% majority consent to flip a TIA-registered U.S. Delaware bond indenture from New York law to English law and exclusive English-court jurisdiction."
+    },
+    {
+      "source_ref": "fossil-ch15-8k-2025",
+      "locator": "Fossil Group Form 8-K (filed Nov. 12, 2025), Item 8.01",
+      "text": "On November 12, 2025, Fossil Group, Inc. (the \"Company\") announced that the United States Bankruptcy Court for the Southern District of Texas has granted a Chapter 15 recognition order (the \"Chapter 15 Order\") in connection with the Company's ongoing restructuring of its 7.00% Senior Notes due 2026 (the \"Notes\") issued by the Company.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "United States Bankruptcy Court for the Southern District of Texas has granted a Chapter 15 recognition order",
+        "restructuring of its 7.00% Senior Notes due 2026 (the \"Notes\") issued by the Company."
+      ],
+      "highlight_role": "documentary",
+      "caption": "Step 3 (Nov. 12, 2025): U.S. Bankruptcy Court Chapter 15 order recognizing and enforcing the English Part 26A cramdown of the Delaware parent's $150M 2026 Senior Notes across the United States."
+    }
+  ],
+  "interpretation": {
+    "position": "Fossil Group's 2025 restructuring turns Trust Indenture Act Section 316(b) into an opt-out suggestion on virtually every unpatched U.S. bond indenture: because standard Section 9.01(c) allows adding any guarantor without consent and standard Section 9.02 omits Section 11.10 (Governing Law) from 100%-consent sacred rights, any Delaware issuer backed by 50.1%+ (and 75% voting) bondholders can export its U.S. bonds to London via a UK subsidiary co-obligor and English-law flip, run a Part 26A cramdown, and enforce the cancellation at home through Chapter 15 without ever filing Chapter 11.",
+    "strongest_counterargument": "An English Part 26A plan paired with U.S. Chapter 15 recognition preserves going-concern jobs and trade-creditor value at far lower professional burn than a full domestic Chapter 11 proceeding while still requiring judicial fairness scrutiny in both London and Texas.",
+    "response": "Cost efficiency cannot justify letting a 50.1% majority strip U.S. retail and institutional bondholders of the exact TIA Section 316(b) and Chapter 11 protections advertised on the cover of an SEC-registered New York-law bond prospectus; bondholders who want domestic Chapter 11 rules must lock Governing Law, Jurisdiction, and foreign-scheme co-obligors inside Section 9.02's 100%-consent sacred rights.",
+    "outcome": "upheld",
+    "source_refs": [
+      "fossil-3rd-supp-2025",
+      "fossil-2nd-supp-2025",
+      "fossil-ch15-8k-2025",
+      "fossil-closing-8k-2025",
+      "tia-316b"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Delaware issuer / New York-law TIA-qualified Base Indenture (2021) flipped to English law (Oct. 22, 2025), sanctioned under UK Companies Act 2006 Part 26A (Nov. 10, 2025), and recognized under U.S. Chapter 15 in S.D. Texas (Nov. 12, 2025).",
+    "reviewed_sources": [
+      {
+        "id": "fossil-3rd-supp-2025",
+        "kind": "agreement",
+        "title": "Fossil Group, Inc. Third Supplemental Indenture ('UK Proceeding Supplemental Indenture', dated Oct. 22, 2025)",
+        "publisher": "SEC EDGAR (Fossil Group, Inc. Form 8-K Exhibit 4.1)",
+        "citation": "CIK 0000883569, Acc. No. 0001193125-25-248873, EX-4.1 (filed Oct. 23, 2025)",
+        "pin_cite": "Recitals & § 1.01(a) (Majority § 9.02 Amendment Flipping § 11.10 Governing Law to England and Wales & Exclusive English Court Jurisdiction)",
+        "url": "https://www.sec.gov/Archives/edgar/data/883569/000119312525248873/d49522dex41.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Execution Version dated Oct. 22, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "fossil-2nd-supp-2025",
+        "kind": "agreement",
+        "title": "Fossil Group, Inc. Second Supplemental Indenture (Adding Fossil (UK) Global Services Ltd. as Guarantor, dated Sept. 19, 2025)",
+        "publisher": "SEC EDGAR (Fossil Group, Inc. Form S-4/A Exhibit 4.5)",
+        "citation": "CIK 0000883569, Acc. No. 0001193125-25-213561, EX-4.5 (filed Sept. 23, 2025)",
+        "pin_cite": "Recitals (§ 9.01(c) No-Consent Guarantor Addition) & § 1.01 (Unconditional Guarantee by English Subsidiary)",
+        "url": "https://www.sec.gov/Archives/edgar/data/883569/000119312525213561/d65181dex45.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Sept. 19, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "fossil-ch15-8k-2025",
+        "kind": "filing",
+        "title": "Fossil Group, Inc. Form 8-K Current Report (S.D. Texas Chapter 15 Recognition Order)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000883569, Acc. No. 0001193125-25-277835 (filed Nov. 12, 2025)",
+        "pin_cite": "Item 8.01 (U.S. Bankruptcy Court S.D. Tex. Chapter 15 Order Recognizing UK Part 26A Restructuring Plan on 7.00% Senior Notes due 2026)",
+        "url": "https://www.sec.gov/Archives/edgar/data/883569/000119312525277835/d819791d8k.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Nov. 12, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "fossil-closing-8k-2025",
+        "kind": "agreement",
+        "title": "Fossil Group, Inc. 7.500% Second-Out Second Lien Secured Senior Notes due 2029 Indenture & Closing Form 8-K (dated Nov. 13, 2025)",
+        "publisher": "SEC EDGAR (Fossil Group, Inc. Form 8-K & Exhibit 4.3)",
+        "citation": "CIK 0000883569, Acc. No. 0001193125-25-280531, EX-4.3 (filed Nov. 13, 2025)",
+        "pin_cite": "Cancellation of $150M 2026 Notes & Cramdown Issuance of $29.8M Second-Out 2029 Notes Behind $155.3M 9.500% First-Out Notes",
+        "url": "https://www.sec.gov/Archives/edgar/data/883569/000119312525280531/d895497dex43.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Nov. 13, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "tia-316b",
+        "kind": "statute",
+        "title": "Trust Indenture Act of 1939 § 316(b), 15 U.S.C. § 77ppp(b)",
+        "publisher": "Office of the Law Revision Counsel (via Cornell LII)",
+        "citation": "15 U.S.C. § 77ppp(b)",
+        "pin_cite": "Prohibition on Impairment of Holder's Right to Receive Principal and Interest on or After Stated Due Dates Without Consent",
+        "url": "https://www.law.cornell.edu/uscode/text/15/77ppp",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through Jan. 2027",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates the completed September-to-November 2025 SEC EDGAR documentary sequence culminating in the November 10, 2025 English High Court sanction order and November 12, 2025 S.D. Texas Chapter 15 recognition order."
+    ],
+    "documents_not_reviewed": [
+      "English High Court hearing transcripts from the November 2025 Part 26A convening and sanction hearings."
+    ],
+    "non_claims": [
+      "Where an English court determines that a newly manufactured UK co-obligor or governing-law flip lacks any bona fide commercial connection or that dissenting creditors receive worse than their relevant-alternative recovery, the English High Court retains discretion under Companies Act 2006 Sections 901F and 901G to refuse Part 26A sanction."
+    ]
+  },
+  "detection_prompt": "In every U.S. and cross-border bond indenture (whether 144A or SEC-registered under the Trust Indenture Act), cross-check Section 9.01 ('Without Consent of Holders'), Section 9.02 ('With Consent of Holders' sacred rights), and Section 11.10 ('Governing Law / Jurisdiction'): flag any indenture where (1) Section 9.01 permits adding a foreign subsidiary Guarantor or co-issuer without holder consent AND (2) Section 9.02 omits Governing Law, Exclusive New York Jurisdiction, and non-U.S. scheme / UK Part 26A restructuring-plan usage from the 100%-consent sacred-right list.",
+  "related_advisories": [
+    "LVE-2027-0032",
+    "LVE-2026-0114",
+    "LVE-2026-0007",
+    "LVE-2026-0207"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

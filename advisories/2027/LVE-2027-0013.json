@@ -1,0 +1,393 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0013",
+  "revision": 1,
+  "pin": "LVE-2027-0013@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0013",
+  "json_url": "https://lve.litil.ai/LVE-2027-0013.json",
+  "legacy_aliases": [],
+  "title": "The Rule 10D-1 (EX-97) Financial-Reporting-Measure Clawback Ceiling Exempting Time-Vested RSUs, Discretionary Bonuses & Non-Restatement Misconduct",
+  "historical_tag": "(17 C.F.R. § 240.10D-1 & Varonis / Diebold Nixdorf vs. Perrigo / Brookfield EX-97 Policies, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1062@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Securities & Derivatives"
+  ],
+  "governing_law": "Federal Securities Law (15 U.S.C. § 78j-4; 17 C.F.R. § 240.10D-1; NYSE § 303A.14; Nasdaq Rule 5608)",
+  "affected_instrument": "SEC Exchange Act Rule 10D-1 (17 C.F.R. § 240.10D-1) as implemented in Varonis Systems, Inc. Policy for the Recovery of Erroneously Awarded Compensation §§ B(1), B(3), D & H(7) (FY2025 Form 10-K EX-97, filed Feb. 4, 2026) and Diebold Nixdorf, Incorporated Clawback Policy §§ 3.1, 3.4 & 5 (FY2024 Form 10-K EX-97.1, filed Feb. 25, 2025), contrasted against Perrigo Company plc Compensation Recovery Policy §§ 2 & 7 (FY2025 Form 10-K EX-97, filed Feb. 26, 2026) and Brookfield Asset Management Ltd. Clawback Policy (FY2024 Form 10-K EX-97.1, filed Mar. 17, 2025)",
+  "proposition": "Mandatory Form 10-K Exhibit 97 clawback policies adopted to satisfy Exchange Act Rule 10D-1 (17 C.F.R. § 240.10D-1), NYSE Rule 303A.14, and Nasdaq Rule 5608 create a deceptive governance blind spot when boards treat Exhibit 97 as a complete executive recoupment architecture: baseline Exhibit 97 forms (exemplified verbatim in Varonis Systems' February 4, 2026 EX-97 § B(3) and Diebold Nixdorf's EX-97.1) strictly limit mandatory recovery to 'Incentive-Based Compensation' that is 'granted, earned or vested based wholly or in part upon the attainment of a Financial Reporting Measure' following an 'Accounting Restatement,' explicitly exempting 100% of time-vesting RSUs, time-vesting stock options, discretionary cash bonuses, and strategic/operational milestone awards even when an accounting fraud restatement artificially inflated the stock price at which those time-based RSUs and options were sold, while providing $0 recovery for catastrophic regulatory, safety, cyber, or compliance misconduct that does not trigger a GAAP restatement (and barring corporate indemnification only for EX-97 restatement recoveries).",
+  "mechanics": [
+    "Under 17 C.F.R. § 240.10D-1(d) and baseline Form 10-K Exhibit 97 policies such as Varonis Systems, Inc.'s February 4, 2026 EX-97 (§ H(7)) and Diebold Nixdorf's EX-97.1 (§ 5), 'Incentive-based Compensation' covers solely compensation 'granted, earned or vested based wholly or in part upon the attainment of a Financial Reporting Measure.' Although stock price and TSR are Financial Reporting Measures when used as PSU vesting hurdles, an executive who receives 75% of her annual equity in time-vested RSUs or options and sells shares at restated-earnings peak prices faces $0 mandatory EX-97 clawback because vesting depended on time served rather than attaining a financial metric.",
+    "Varonis Systems' February 4, 2026 EX-97 Section B(3) codifies this immunity outright: 'Notwithstanding anything to the contrary herein, the Company has no obligation pursuant to this Policy to seek recovery of amounts received by a Executive Officer which are awarded, paid, granted, vested or earned based solely upon the occurrence or non-occurrence of nonfinancial events. Such exempt compensation includes, without limitation, base salaries; bonuses paid solely at the discretion of the Committee or Board that are not paid from a \"bonus pool\" that is determined by satisfying a Financial Reporting Measure; bonuses paid solely upon satisfying one or more subjective standards; non-equity incentive plan awards earned solely upon satisfying one or more strategic measures or operational measures; equity awards for which the grant is not contingent upon achieving any Financial Reporting Measure performance goal and vesting is contingent solely upon completion of a specified employment period.'",
+    "Furthermore, baseline EX-97 policies trigger solely upon a 'Big R' or 'little r' GAAP Accounting Restatement (leaving non-restatement FDA, DOJ, data-breach, or workplace-safety disasters completely outside EX-97) and confine Section D / 3.4's 'Prohibition of Indemnification' strictly to 'Erroneously Awarded Compensation ... pursuant to the terms of this Policy.' By contrast, Perrigo Company plc's February 26, 2026 Form 10-K EX-97 expressly expands 'Incentive-Based Compensation' to reach 'or any time-vesting equity award' upon a Recoupment Event, and Brookfield Asset Management Ltd.'s EX-97.1 adds a parallel 'Detrimental Conduct' clawback covering 'any Award' across fraud, code-of-conduct, and workplace-policy violations."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "ex97-time-vested-rsu-and-nonrestatement-gap",
+        "mode": "contract",
+        "class_pin": "LVC-1062@1",
+        "scenario_title": "Big-R revenue restatement recovers small cash bonus delta while leaving $8M in time-vested RSU sales untouched under baseline EX-97",
+        "premise": "Over a three-year period later restated for improper premature revenue recognition, an EVP receives $8.0M in vested time-based RSUs (sold at inflated pre-restatement market prices), $600K in discretionary Board retention/strategic bonuses, and $400K in GAAP-revenue-tied annual cash bonus (of which $150K exceeded restated entitlement).",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "sec-rule-10d1",
+          "vrns-ex97-2026",
+          "dbd-ex97-2025",
+          "prgo-ex97-2026",
+          "bam-ex97-2025"
+        ],
+        "record_outcome": "Baseline exemption codified in 17 C.F.R. § 240.10D-1(d) and Varonis EX-97 § B(3) (Feb. 4, 2026), contrasted against Perrigo EX-97 (Feb. 26, 2026) and Brookfield EX-97.1 (Mar. 17, 2025).",
+        "steps": [
+          {
+            "id": "big-r-accounting-restatement",
+            "actor": "Audit Committee",
+            "clause_gate": "EX-97 Accounting Restatement Trigger",
+            "move": "Determines prior three fiscal years' financial statements require a 'Big R' Accounting Restatement on Form 10-K/A; stock price falls 45%.",
+            "effect": "Triggers mandatory Committee review across the three-year Clawback Period.",
+            "source_refs": [
+              "vrns-ex97-2026",
+              "dbd-ex97-2025"
+            ]
+          },
+          {
+            "id": "frm-only-scope-filter",
+            "actor": "Compensation Committee",
+            "clause_gate": "EX-97 §§ B(3) & H(7) ('Incentive-based Compensation' Filter)",
+            "move": "Applies Section B(3) to exclude the $8.0M of time-vesting RSUs and $600K of discretionary/operational bonuses because neither was granted, earned, or vested based on a Financial Reporting Measure.",
+            "effect": "Confines mandatory EX-97 recovery strictly to the $150,000 GAAP-bonus overpayment (1.7% of the EVP's $9.0M three-year package).",
+            "source_refs": [
+              "vrns-ex97-2026",
+              "sec-rule-10d1"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses Change-in-Control equity substitution, Good Reason, and cross-year sign-on repayments without expanding post-restatement or misconduct clawback scope.",
+                "L2": "L2 regulates Section 280G cutbacks, merger PSU caps, and post-departure after-acquired Cause cutoffs for departing executives without closing Rule 10D-1's time-vested RSU and non-restatement misconduct gap."
+              },
+              "how_stopped": "L3 pairs mandatory Rule 10D-1 Financial-Reporting-Measure recovery with a Perrigo/Brookfield-style supplemental tier reaching time-vesting equity awards and discretionary bonuses upon culpable restatements or material Detrimental Conduct, subject to anti-indemnification parity."
+            }
+          },
+          {
+            "id": "time-vested-windfall-retention",
+            "actor": "Executive Vice President",
+            "clause_gate": "Absence of Supplemental Time-Vested / Misconduct Recoupment Clause",
+            "move": "Remits $150,000 pre-tax cash bonus delta and retains 100% of the $8.0M time-vested RSU sale proceeds and $600K discretionary/operational bonuses (outside SOX § 304 CEO/CFO reach).",
+            "effect": "Issuer recovers <2% of compensation realized during the three-year restatement period.",
+            "source_refs": [
+              "vrns-ex97-2026",
+              "prgo-ex97-2026",
+              "bam-ex97-2025"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Clawback reach across $9.0M 3-year EVP package ($8.0M time-vested RSUs + $600K discretionary/ops bonus + $400K FRM bonus)",
+          "before_label": "Total 3-Year Package ($9.0M)",
+          "after_label": "Under Baseline Rule 10D-1 EX-97",
+          "closed_label": "Under L3 Supplemental Perrigo/BAM Rider",
+          "rows": [
+            {
+              "label": "Compensation pool reachable upon culpable fraud restatement",
+              "before_text": "$9.0M expected by stockholders to stand behind integrity",
+              "after_text": "$400K pool ($150K delta recovered; $8.6M 100% exempt)",
+              "closed_text": "Full $9.0M pool reachable on culpable restatement or misconduct",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 5,
+              "closed_weight": 95
+            },
+            {
+              "label": "Executive immunity on time-vested RSU & operational payouts",
+              "before_text": "Subject to comprehensive recoupment governance",
+              "after_text": "95.6% of package statutorily outside EX-97 § B(3)",
+              "closed_text": "Closed across time-vested equity & Detrimental Conduct",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Grounded in 17 C.F.R. § 240.10D-1, Varonis Systems EX-97 (§ B(3), filed Feb. 4, 2026), Diebold Nixdorf EX-97.1 (filed Feb. 25, 2025), Perrigo EX-97 (filed Feb. 26, 2026), and Brookfield EX-97.1 (filed Mar. 17, 2025).",
+          "source_refs": [
+            "sec-rule-10d1",
+            "vrns-ex97-2026",
+            "dbd-ex97-2025",
+            "prgo-ex97-2026",
+            "bam-ex97-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2023-12-01"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-02-04"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Ongoing Form 10-K Item 402(w) restatement recoupment disclosures across 2024-2026"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-02-25"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated baseline EX-97 exemption boundaries as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Enacted SEC Rule 10D-1 & live 2025-2026 Form 10-K Exhibit 97 filings"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Remains baseline in unexpanded Rule 10D-1 EX-97 policies"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2023-12-01"
+          },
+          "description": "NYSE § 303A.14 and Nasdaq Rule 5608 listing standards implementing SEC Exchange Act Rule 10D-1 (17 C.F.R. § 240.10D-1) took mandatory effect.",
+          "source_refs": [
+            "sec-rule-10d1",
+            "vrns-ex97-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-17"
+          },
+          "description": "Diebold Nixdorf (Feb. 25, 2025 EX-97.1) and Brookfield Asset Management (Mar. 17, 2025 EX-97.1) illustrated the split between Rule 10D-1-only restatement policies and dual-prong Detrimental-Conduct policies.",
+          "source_refs": [
+            "dbd-ex97-2025",
+            "bam-ex97-2025"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-26"
+          },
+          "description": "Varonis Systems (Feb. 4, 2026 EX-97 § B(3) explicit time-vested & discretionary carve-out) and Perrigo Company plc (Feb. 26, 2026 EX-97 expressly adding 'or any time-vesting equity award') highlighted the 2026 Form 10-K EX-97 coverage gap.",
+          "source_refs": [
+            "vrns-ex97-2026",
+            "prgo-ex97-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public-company stockholders and independent Boards seeking compensation recoupment after accounting restatements or major compliance failures",
+      "moving_party": "Section 16 Executive Officers retaining time-vested RSU/option windfalls, discretionary bonuses, and operational-metric payouts outside Rule 10D-1",
+      "protection_summary": "Mandatory three-year lookback recoupment of executive compensation inflated by misstated financials or executive misconduct.",
+      "protection_basis": "Dodd-Frank § 954, Exchange Act Rule 10D-1 (17 C.F.R. § 240.10D-1), and Form 10-K Exhibit 97 Compensation Recovery Policies.",
+      "holder_exposure": "When an issuer restates three years of inflated revenue and its stock drops 50%, a baseline Rule 10D-1 EX-97 policy recovers only the delta on financial-metric annual bonuses and PSUs while leaving untouched tens of millions of dollars realized by Section 16 officers from selling time-vested RSUs, time-vested options, discretionary Committee bonuses, and operational-milestone awards during the misstatement window, and recovers $0 after a non-restatement regulatory penalty.",
+      "mover_optionality": "Compensation structures weighted heavily toward time-vesting RSUs, options, subjective discretionary bonuses, and operational KPIs bypass Rule 10D-1 mandatory clawbacks entirely under Section B(3) even in a 'Big R' fraud restatement.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Executive retains 100% of time-vesting equity and non-FRM bonus proceeds as of right wherever the issuer relies solely on a baseline Rule 10D-1 EX-97 policy.",
+        "source_refs": [
+          "vrns-ex97-2026",
+          "dbd-ex97-2025",
+          "sec-rule-10d1"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Operates structurally across all grants whose vesting or payout is tied to service duration, subjective Board discretion, or operational/strategic metrics rather than Financial Reporting Measures.",
+        "source_refs": [
+          "vrns-ex97-2026",
+          "sec-rule-10d1"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly excluded by 17 C.F.R. § 240.10D-1(d)'s 'attainment of a Financial Reporting Measure' definition and codified verbatim in Varonis EX-97 § B(3).",
+        "source_refs": [
+          "sec-rule-10d1",
+          "vrns-ex97-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Publicly filed annually as Exhibit 97 to Form 10-K, 20-F, or 40-F.",
+        "source_refs": [
+          "vrns-ex97-2026",
+          "prgo-ex97-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once an Accounting Restatement or non-restatement scandal occurs without a supplemental policy already incorporated into prior grant agreements, retroactive unilateral clawback is contractually foreclosed (save narrow SOX § 304 SEC enforcement against the CEO/CFO alone).",
+        "source_refs": [
+          "vrns-ex97-2026",
+          "dbd-ex97-2025"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Corporate treasury inability to claw back inflated time-vested RSU/option sale proceeds, discretionary bonuses, or non-restatement misconduct payouts.",
+        "source_refs": [
+          "vrns-ex97-2026",
+          "prgo-ex97-2026",
+          "bam-ex97-2025"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "A baseline Form 10-K Exhibit 97 policy drafted strictly to Rule 10D-1 minimums leaves 100% of time-vesting RSUs, stock options, discretionary bonuses, and non-restatement regulatory scandals untouched, meaning executives can sell millions in time-vested stock at fraud-inflated prices without owing a dime under EX-97."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "vrns-ex97-2026",
+      "locator": "Varonis Systems, Inc. Form 10-K Exhibit 97 (filed Feb. 4, 2026), § B(3)",
+      "text": "(3) Notwithstanding anything to the contrary herein, the Company has no obligation pursuant to this Policy to seek recovery of amounts received by a Executive Officer which are awarded, paid, granted, vested or earned based solely upon the occurrence or non-occurrence of nonfinancial events. Such exempt compensation includes, without limitation, base salaries; bonuses paid solely at the discretion of the Committee or Board that are not paid from a “bonus pool” that is determined by satisfying a Financial Reporting Measure; bonuses paid solely upon satisfying one or more subjective standards; non-equity incentive plan awards earned solely upon satisfying one or more strategic measures or operational measures; equity awards for which the grant is not contingent upon achieving any Financial Reporting Measure performance goal and vesting is contingent solely upon completion of a specified employment period",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "bonuses paid solely at the discretion of the Committee or Board",
+        "non-equity incentive plan awards earned solely upon satisfying one or more strategic measures or operational measures;",
+        "equity awards for which the grant is not contingent upon achieving any Financial Reporting Measure performance goal and vesting is contingent solely upon completion of a specified employment period"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "February 2026 Form 10-K EX-97 spelling out Rule 10D-1's complete exemption of time-vesting RSUs/options, discretionary bonuses, and operational-metric awards."
+    },
+    {
+      "source_ref": "prgo-ex97-2026",
+      "locator": "Perrigo Company plc Form 10-K Exhibit 97 (filed Feb. 26, 2026), Definitions ('Incentive-Based Compensation')",
+      "text": "“ Incentive-Based Compensation ” is any compensation that is granted, earned, or vested based wholly or in part upon the attainment of a Financial Reporting Measure or any time-vesting equity award.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "based wholly or in part upon the attainment of a Financial Reporting Measure",
+        "or any time-vesting equity award."
+      ],
+      "highlight_role": "patch",
+      "caption": "February 2026 Perrigo EX-97 voluntarily closing the time-vested RSU/option loophole inside Exhibit 97 itself."
+    }
+  ],
+  "interpretation": {
+    "position": "Because time-vested RSUs represent 50% to 100% of annual equity grants at many technology and growth issuers, a minimum-compliance Rule 10D-1 EX-97 policy creates an illusion of strict no-fault recoupment while leaving the dominant share of executive stock windfalls and all non-restatement compliance disasters beyond reach.",
+    "strongest_counterargument": "Rule 10D-1 intentionally excluded time-vested equity because recalculating 'what otherwise would have been received' after a restatement is mathematically indeterminate when the number of time-vested shares neither rose nor fell based on reported earnings.",
+    "response": "While recalculating share counts is inapplicable to time-vesting RSUs unless grant sizing used a dollar value or stock-price delta, boards need discretionary misconduct clawbacks (like Brookfield's Detrimental Conduct tier and Perrigo's time-vesting equity inclusion) to recover windfall gains when culpable officers trigger a fraud restatement or severe regulatory penalty.",
+    "outcome": "untested",
+    "source_refs": [
+      "sec-rule-10d1",
+      "vrns-ex97-2026",
+      "prgo-ex97-2026",
+      "bam-ex97-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "SEC Exchange Act Rule 10D-1 (17 C.F.R. § 240.10D-1) and NYSE/Nasdaq Form 10-K Exhibit 97 policies filed in 2025 and 2026.",
+    "reviewed_sources": [
+      {
+        "id": "sec-rule-10d1",
+        "kind": "regulation",
+        "title": "SEC Rule 10D-1: Listing Standards Relating to Recovery of Erroneously Awarded Compensation (17 C.F.R. § 240.10D-1)",
+        "publisher": "U.S. Securities and Exchange Commission (via Cornell LII)",
+        "citation": "17 C.F.R. § 240.10D-1(b)(1) & (d)",
+        "pin_cite": "Definitions of 'Financial Reporting Measures' and 'Incentive-Based Compensation' & Anti-Indemnification Mandate",
+        "url": "https://www.law.cornell.edu/cfr/text/17/240.10D-1",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through Jan. 1, 2027",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "vrns-ex97-2026",
+        "kind": "filing",
+        "title": "Varonis Systems, Inc. FY2025 Form 10-K Exhibit 97 (Policy for the Recovery of Erroneously Awarded Compensation)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001361113, Acc. No. 0001628280-26-005450, EX-97",
+        "pin_cite": "§ B(3) (Exempt Discretionary, Operational & Time-Vesting Equity Compensation), § D (No Indemnification) & § H(6)-(7)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1361113/000162828026005450/vrnsq4202597.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Feb. 4, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "dbd-ex97-2025",
+        "kind": "filing",
+        "title": "Diebold Nixdorf, Incorporated FY2024 Form 10-K Exhibit 97.1 (Clawback Policy)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000028823, Acc. No. 0000028823-25-000022, EX-97.1",
+        "pin_cite": "§§ 3.1, 3.4 (Indemnification Prohibition), 3.6 & 5 (Definitions)",
+        "url": "https://www.sec.gov/Archives/edgar/data/28823/000002882325000022/dbd12312024ex-971.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Feb. 25, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "prgo-ex97-2026",
+        "kind": "filing",
+        "title": "Perrigo Company plc FY2025 Form 10-K Exhibit 97 (Compensation Recovery Policy)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001585364, Acc. No. 0001585364-26-000009, EX-97",
+        "pin_cite": "§ 2 ('Incentive-Based Compensation' Expanded to Include 'or any time-vesting equity award') & § 7",
+        "url": "https://www.sec.gov/Archives/edgar/data/1585364/000158536426000009/cy25q410kex97.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Feb. 26, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "bam-ex97-2025",
+        "kind": "filing",
+        "title": "Brookfield Asset Management Ltd. FY2024 Form 10-K Exhibit 97.1 (Clawback Policy)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001937926, Acc. No. 0001937926-25-000007, EX-97.1",
+        "pin_cite": "Definitions ('Detrimental Conduct' & Dual-Prong 'Incentive-Based Compensation' Covering 'any Award' on Misconduct)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1937926/000193792625000007/exh971brookfieldassetmanag.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Mar. 17, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates issuers relying solely on a minimum-compliance Rule 10D-1 Exhibit 97 policy without an independent supplemental misconduct and time-vested equity clawback policy incorporated into equity grants."
+    ],
+    "documents_not_reviewed": [
+      "Internal un-exhibited supplemental board recoupment policies referenced generically under 'Other Recovery Rights' reservations."
+    ],
+    "non_claims": [
+      "Sarbanes-Oxley Act § 304 (15 U.S.C. § 7243) independently empowers the SEC (though not private stockholders or the board directly) to seek 12-month bonus and equity-sale profit disgorgement from a CEO and CFO following an accounting restatement due to misconduct."
+    ]
+  },
+  "detection_prompt": "Inspect the issuer's Form 10-K Exhibit 97 alongside its Omnibus Equity Plan and DEF 14A CD&A: check whether Exhibit 97 stops at Rule 10D-1's 'attainment of a Financial Reporting Measure' floor (exempting 100% of time-vested RSUs, options, discretionary bonuses, and non-restatement misconduct) or whether the company has bound Section 16 officers to a supplemental policy (or expanded EX-97 like Perrigo and Brookfield) reaching time-vested equity and non-restatement Detrimental Conduct.",
+  "related_advisories": [
+    "LVE-2026-0062",
+    "LVE-2027-0015",
+    "LVE-2027-0017"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

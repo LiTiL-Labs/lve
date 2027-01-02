@@ -79,21 +79,32 @@ function validateNode(value, nodeSchema, loc) {
 
 validateNode(catalog, schema, "catalog");
 
-// Validate individual advisory & class files
-const advDir = path.join(ROOT, "advisories/2026");
+// Validate individual advisory & class files across all year cohorts (advisories/YYYY/)
+const advRootDir = path.join(ROOT, "advisories");
 const clsDir = path.join(ROOT, "classes");
-const advJsonFiles = fs.readdirSync(advDir).filter((f) => f.endsWith(".json"));
+const advYearDirs = fs
+  .readdirSync(advRootDir, { withFileTypes: true })
+  .filter((d) => d.isDirectory() && /^\d{4}$/.test(d.name))
+  .map((d) => d.name)
+  .sort();
+const advJsonEntries = advYearDirs.flatMap((yr) =>
+  fs
+    .readdirSync(path.join(advRootDir, yr))
+    .filter((f) => f.endsWith(".json"))
+    .map((file) => ({ yr, file, dir: path.join(advRootDir, yr) })),
+);
 const clsJsonFiles = fs.readdirSync(clsDir).filter((f) => f.endsWith(".json"));
 
-assert.equal(advJsonFiles.length, 215, "Expected 215 active advisory JSON files");
-assert.equal(clsJsonFiles.length, 62, "Expected 62 class JSON files");
+assert.equal(advJsonEntries.length, 250, "Expected 250 active advisory JSON files");
+assert.equal(clsJsonFiles.length, 67, "Expected 67 class JSON files");
 
-for (const file of advJsonFiles) {
-  const rec = JSON.parse(fs.readFileSync(path.join(advDir, file), "utf-8"));
+for (const { yr, file, dir } of advJsonEntries) {
+  const rec = JSON.parse(fs.readFileSync(path.join(dir, file), "utf-8"));
   assert.ok(schema.$defs.LveRecord, "Missing schema.$defs.LveRecord");
-  validateNode(rec, schema.$defs.LveRecord, `advisories/2026/${file}`);
+  validateNode(rec, schema.$defs.LveRecord, `advisories/${yr}/${file}`);
+  assert.equal(rec.id.split("-")[1], yr, `Advisory ${rec.id} placed in wrong year folder ${yr}`);
   const mdFile = file.replace(/\.json$/, ".md");
-  const mdPath = path.join(advDir, mdFile);
+  const mdPath = path.join(dir, mdFile);
   assert.ok(fs.existsSync(mdPath), `Missing Markdown file ${mdFile}`);
   const mdRaw = fs.readFileSync(mdPath, "utf-8");
   assert.ok(mdRaw.includes("```mermaid\nflowchart LR"), `Missing Mermaid PoC diagram in ${mdFile}`);
@@ -108,10 +119,16 @@ for (const file of clsJsonFiles) {
 }
 
 // Validate Markdown links, zero LVX prose leaks, and zero em-dashes in top docs
+const advMdFiles = advYearDirs.flatMap((yr) =>
+  fs
+    .readdirSync(path.join(advRootDir, yr))
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => path.join(advRootDir, yr, f)),
+);
 const mdFiles = [
   path.join(ROOT, "README.md"),
   path.join(ROOT, "CONTRIBUTING.md"),
-  ...fs.readdirSync(advDir).filter((f) => f.endsWith(".md")).map((f) => path.join(advDir, f)),
+  ...advMdFiles,
   ...fs.readdirSync(clsDir).filter((f) => f.endsWith(".md")).map((f) => path.join(clsDir, f)),
 ];
 
@@ -134,5 +151,5 @@ for (const mdPath of mdFiles) {
 }
 
 console.log(
-  `LVE catalog validation passed: ${advJsonFiles.length} advisories (215/215 with Mermaid visual PoCs), ${clsJsonFiles.length} classes, ${mdFiles.length} Markdown documents.`,
+  `LVE catalog validation passed: ${advJsonEntries.length} advisories (250/250 with Mermaid visual PoCs across [${advYearDirs.join(", ")}]), ${clsJsonFiles.length} classes, ${mdFiles.length} Markdown documents.`,
 );

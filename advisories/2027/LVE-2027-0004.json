@@ -1,0 +1,362 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0004",
+  "revision": 1,
+  "pin": "LVE-2027-0004@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0004",
+  "json_url": "https://lve.litil.ai/LVE-2027-0004.json",
+  "legacy_aliases": [],
+  "title": "The Project Crossing & Crossgates Mezzanine Foreclosure Gate: $250M-$600M Qualified-Transferee Floors, Mandatory Guaranty Substitution & 4-Consecutive-Cure Caps",
+  "historical_tag": "(Blue Owl Project Crossing, June 2026; Crossgates CLA, June 2026; Ares REIT, 2025)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1061@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "GCDC Purchaser Phase 1 LLC (Blue Owl Digital Infrastructure Trust) Project Crossing Loan Agreement §§ 1.1 ('Eligibility Requirements', 'Guaranty Assumption', 'Net Worth Threshold', 'Qualified Transferee', 'Replacement Guarantor') & 5.2.10(d)(i) (Form 8-K EX-10.2, dated June 23, 2026, filed June 29, 2026) paired with BMO 2026-5C15 Crossgates Mall Co-Lender Agreement §§ 1 ('Qualified Institutional Lender') & 11(a)-(b) (Form 8-K EX-4.18, filed June 16, 2026) and Ares Real Estate Income Trust Inc. Loan Agreement § 1.1 ('Approved Replacement Guarantor Conditions') (Form 10-K EX-10.31, filed Mar. 6, 2025)",
+  "proposition": "Although a CRE mezzanine or junior commercial real-estate lender bargains for a rapid UCC Article 9 equity pledge to take control upon borrower distress, senior mortgage transfer and intercreditor agreements erect three cumulative tollgates before pledged equity can be foreclosed without triggering an immediate Senior Mortgage Event of Default: (1) a $200M-to-$600M Qualified Transferee / Eligibility Requirements balance-sheet floor excluding opportunistic credit funds and auction bidders, (2) mandatory delivery of deep-pocket Replacement Guaranties (or 100% cash deposits across Alterations, Excess Cash Flow, and Debt-Yield Cure guaranties) that under Ares REIT's 'Approved Replacement Guarantor Conditions' import liability for any Losses 'first arising, accruing, suffered or realized on or after the date of the execution of the Guaranty, regardless of when the act, omission or occurrence giving rise to such Losses ... occurred,' and (3) a strict four-consecutive / six-lifetime limit on curing Senior Monetary Defaults.",
+  "mechanics": [
+    "Under Blue Owl Digital Infrastructure Trust's June 23, 2026 Project Crossing Loan Agreement (EX-10.2 § 5.2.10(b)-(d)(i)), any foreclosure on pledged upper-tier or mezzanine equity ('Pledge Foreclosure') is a prohibited Senior Loan 'Transfer' Event of Default unless the foreclosing lender or winning auction buyer satisfies 'Eligible Assignee' and 'Eligibility Requirements' (holding at least $500,000,000 of commercial real estate loans) plus 'Qualified Transferee' and 'Replacement Guarantor' thresholds ($250,000,000 'Net Worth Threshold' or $200,000,000 market capitalization; compare Crossgates Mall Co-Lender Agreement § 1 requiring >= $200,000,000 capital/surplus and >= $600,000,000 total assets) and delivers an Additional Insolvency Opinion upon crossing 49% ownership.",
+    "Simultaneously, Project Crossing § 5.2.10(d)(i) requires a full 'Guaranty Assumption' across the non-recourse carve-out Guaranty plus either replacement guaranties or 100% cash/LC deposits equal to all guaranteed amounts under the Alterations Guaranty, Excess Cash Flow Guaranty, and Debt Yield Trigger Cure Guaranty, while standard institutional senior loan wording filed in Ares Real Estate Income Trust's EX-10.31 ('Approved Replacement Guarantor Conditions' clause (i)(C)) forces the incoming replacement guarantor to cover 'liabilities for Losses or other expenses and/or damages first arising, accruing, suffered or realized on or after the date of the execution of the Guaranty, regardless of when the act, omission or occurrence giving rise to such Losses or other expense and/or damages occurred,' exposing a foreclosing mezzanine lender's fund balance sheet to latent pre-foreclosure borrower environmental, fraud, or waste acts that crystallize into realized losses post-takeover.",
+    "While the junior lender attempts to clear those KYC, rating-agency, insolvency-opinion, and guaranty-assumption gates (or fights borrower TRO motions), Crossgates Mall Co-Lender Agreement Section 11(b) caps junior cure rights at 'a combined total of six (6) cures of Monetary Defaults, no more than four (4) of which may be consecutive,' terminating the junior holder's cure shield in Month 5 and allowing the senior lender to accelerate, charge Default Interest, and wipe out the junior position via senior mortgage foreclosure."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "mezzanine-foreclosure-gate-and-cure-exhaustion",
+        "mode": "contract",
+        "class_pin": "LVC-1061@1",
+        "scenario_title": "Four-month senior cure cap expires while mezzanine lender is boxed in by $250M-$500M eligibility floors and retroactive-act guaranty demands",
+        "premise": "Property cash flow drops below senior debt service; Borrower stops paying both Senior and Mezzanine loans and files state-court injunction motions delaying the Mezzanine Lender's UCC equity auction for five months.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "blueowl-crossing-loan-2026",
+          "crossgates-cla-2026",
+          "ares-reit-loan-2025"
+        ],
+        "record_outcome": "Terms active across Blue Owl Project Crossing EX-10.2 (June 29, 2026), BMO 2026-5C15 Crossgates CLA EX-4.18 (June 16, 2026), and Ares REIT EX-10.31 (Mar. 6, 2025).",
+        "steps": [
+          {
+            "id": "consecutive-monetary-cure-burn",
+            "actor": "Mezzanine / Junior Lender",
+            "clause_gate": "Co-Lender / Intercreditor § 11(a)-(b) (4-Consecutive-Cure Cap)",
+            "move": "Advances four consecutive monthly senior debt-service cure payments to block Senior Loan acceleration while litigating Borrower's pre-auction TRO bid.",
+            "effect": "Exhausts 100% of permitted consecutive Monetary Default cures at Month 4 despite keeping Senior Lender completely current.",
+            "source_refs": [
+              "crossgates-cla-2026"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 pre-qualifies the Mezzanine Lender and its managed funds as Qualified Transferees, confines Replacement Guarantor liability strictly to post-foreclosure acts, and suspends consecutive monetary cure caps while senior debt service is timely paid during active foreclosure."
+            }
+          },
+          {
+            "id": "auction-chilling-and-guaranty-tail-squeeze",
+            "actor": "Senior Lender",
+            "clause_gate": "Project Crossing § 5.2.10(d)(i) & Ares REIT § 1.1 Clause (i)(C)",
+            "move": "Requires any UCC foreclosure buyer to satisfy $250M Net Worth / $500M loan-asset floors, cash-collateralize or replace ancillary guaranties, and deliver a Replacement Guarantor assuming losses realized post-closing regardless of when the underlying act occurred.",
+            "effect": "Deters third-party auction bidders and forces Mezzanine Lender to choose between exposing its main fund to latent pre-foreclosure borrower bad acts or walking away.",
+            "source_refs": [
+              "blueowl-crossing-loan-2026",
+              "ares-reit-loan-2025"
+            ]
+          },
+          {
+            "id": "month-five-senior-acceleration-wipeout",
+            "actor": "Senior Lender / Special Servicer",
+            "clause_gate": "Section 11(b) Cure Termination & Senior Mortgage Foreclosure",
+            "move": "Refuses Mezzanine Lender's Month-5 cure tender, accelerates the Senior Loan at the Default Rate, and commences senior mortgage foreclosure.",
+            "effect": "Wipes out Mezzanine Lender's junior principal position.",
+            "source_refs": [
+              "crossgates-cla-2026",
+              "blueowl-crossing-loan-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Mezzanine / Junior Lender recovery ($75M junior tranche behind $300M senior mortgage)",
+          "before_label": "Unfettered UCC Equity Rescue",
+          "after_label": "Under 4-Cure Cap & Clause (i)(C) Gate",
+          "closed_label": "Under L1 Pre-Approved Foreclosure Rider",
+          "rows": [
+            {
+              "label": "Junior ability to bridge delay & take clean equity title",
+              "before_text": "Keeps senior current; takes title with prospective-only guaranty",
+              "after_text": "Cure dies in Month 5; $250M-$600M wall + retroactive loss tail",
+              "closed_text": "Uncapped cures while current + strictly prospective guaranty",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 15,
+              "closed_weight": 85
+            },
+            {
+              "label": "Senior lender leverage to force fund guaranty or wipe out mezz",
+              "before_text": "Protected solely by current debt service & prospective carve-outs",
+              "after_text": "Extracts retroactive-loss fund guaranty or accelerates at Month 5",
+              "closed_text": "Receives uninterrupted debt service without predatory wipeout",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 95,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Project Crossing Loan Agreement §§ 1.1 & 5.2.10(d) (EX-10.2, June 29, 2026); Crossgates CLA § 11(b) (EX-4.18, June 16, 2026); Ares REIT EX-10.31 § 1.1.",
+          "source_refs": [
+            "blueowl-crossing-loan-2026",
+            "crossgates-cla-2026",
+            "ares-reit-loan-2025"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-06-23"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-06-23"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2025-2026 SEC EDGAR CRE senior/mezzanine loan and intercreditor agreements"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-06-29"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2025-2026 SEC EDGAR CRE senior/mezzanine stacks as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR mezzanine/intercreditor discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Standard senior-lender baseline across 2025-2026 CMBS and data-center/CRE mezzanine stacks"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-06"
+          },
+          "description": "Ares Real Estate Income Trust Inc. filed its JPMorgan/Morgan Stanley Loan Agreement (EX-10.31) containing the Clause (i)(C) retroactive-act / post-execution realized-loss Replacement Guarantor trap.",
+          "source_refs": [
+            "ares-reit-loan-2025"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-16"
+          },
+          "description": "BMO 2026-5C15 Mortgage Trust filed the Crossgates Mall Co-Lender Agreement (EX-4.18) imposing the $200M/$600M Qualified Institutional Lender floor and Section 11(b) 4-consecutive / 6-total monetary cure cap.",
+          "source_refs": [
+            "crossgates-cla-2026"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-06-23"
+          },
+          "description": "GCDC Purchaser Phase 1 LLC (Blue Owl Digital Infrastructure Trust) executed the Project Crossing Loan Agreement (filed June 29, 2026 on Form 8-K EX-10.2) conditioning Pledge Foreclosure on $500M loan-portfolio Eligibility Requirements, $250M Net Worth Replacement Guarantors, and cash/guaranty substitution across four guaranty layers.",
+          "source_refs": [
+            "blueowl-crossing-loan-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Mezzanine Lenders, Note-B Junior Noteholders, and distressed debt buyers seeking to enforce pledged equity remedies or bid at UCC Article 9 auctions",
+      "moving_party": "Senior Mortgage Lender / Lead CMBS Securitization Servicer enforcing Transfer covenants, Guaranty Assumption gates, and Section 11(b) cure-count caps",
+      "protection_summary": "Bargained-for right to cure senior defaults and foreclose on pledged equity interests to salvage junior principal ahead of senior mortgage liquidation.",
+      "protection_basis": "Project Crossing Loan Agreement § 5.2.10(d)(i) ('Pledge Foreclosure') and Crossgates Co-Lender Agreement § 11(a) ('Cure Rights').",
+      "holder_exposure": "If a mezzanine borrower stalls UCC foreclosure past four consecutive monthly payment dates, the junior lender's senior cure right expires automatically in Month 5; even if the auction proceeds on time, third-party bidding is chilled by $250M-$600M Qualified Transferee walls, and the mezzanine lender must put its own $250M+ fund balance sheet behind replacement guaranties that pick up pre-foreclosure borrower misconduct whenever losses materialize post-execution.",
+      "mover_optionality": "Senior lender either extracts a fresh $250M+ creditworthy fund guarantor (or 100% cash collateral across ancillary guaranties) to shore up a distressed asset or runs out the 4-consecutive-month cure clock to accelerate and wipe out the junior tranche.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Senior Lender / Servicer enforces strict compliance with Eligibility Requirements, Guaranty Assumption conditions, and the automatic 4-consecutive-month cure cutoff.",
+        "source_refs": [
+          "blueowl-crossing-loan-2026",
+          "crossgates-cla-2026",
+          "ares-reit-loan-2025"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered whenever a Mezzanine or Junior Lender attempts to cure >4 consecutive senior Monetary Defaults or consummate a Pledge Foreclosure / UCC equity transfer.",
+        "source_refs": [
+          "blueowl-crossing-loan-2026",
+          "crossgates-cla-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly codified in Project Crossing §§ 1.1 & 5.2.10(d)(i), Crossgates CLA §§ 1 & 11(b), and Ares REIT EX-10.31 § 1.1.",
+        "source_refs": [
+          "blueowl-crossing-loan-2026",
+          "crossgates-cla-2026",
+          "ares-reit-loan-2025"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Requires KYC searches, Additional Insolvency Opinion (>49% transfer), enforceability opinions, and Guaranty Assumption or full cash deposits at closing of equity foreclosure.",
+        "source_refs": [
+          "blueowl-crossing-loan-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Non-compliant equity foreclosure triggers an immediate Senior Loan Event of Default, and exhausting the 4-consecutive-cure limit permanently terminates unilateral cure rights absent senior consent.",
+        "source_refs": [
+          "blueowl-crossing-loan-2026",
+          "crossgates-cla-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Paralyzes mezzanine equity rescue and exposes junior principal to total wipeout in a senior mortgage foreclosure.",
+        "source_refs": [
+          "blueowl-crossing-loan-2026",
+          "crossgates-cla-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "A mezzanine lender's pledged-equity remedy is boxed in from three sides: it loses the right to keep the senior mortgage current after just four consecutive monthly cures, cannot sell or take title unless the buyer clears $250M-to-$600M balance-sheet floors, and must post a $250M-net-worth replacement guarantor whose liability under standard Ares-style wording reaches pre-foreclosure borrower bad acts whose losses materialize after takeover."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "blueowl-crossing-loan-2026",
+      "locator": "Project Crossing Loan Agreement (EX-10.2), § 1.1 ('Qualified Transferee')",
+      "text": "\" Qualified Transferee \" shall mean a Person that (a) (1) has a Net Worth equal to or in excess of $250,000,000, or (2) has been approved by Lender, such approval not to be unreasonably withheld, conditioned or delayed, (b) has not been party to any bankruptcy proceedings, voluntary or involuntary, made an assignment for the benefit of creditors or taken advantage of any insolvency act, or any act for the benefit of debtors or the subject of any material governmental or regulatory investigation which resulted in a final, non-appealable conviction for criminal activity involving moral turpitude or a civil proceeding in which such Person has been found liable in a final non-appealable judgment to have attempted to hinder, delay or defraud creditors, in each case for the past seven (7) years",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "has a Net Worth equal to or in excess of $250,000,000"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "June 2026 Project Crossing Loan Agreement imposing a $250,000,000 Net Worth floor (alongside $500,000,000 CRE loan portfolio Eligibility Requirements) on unapproved transferees."
+    },
+    {
+      "source_ref": "ares-reit-loan-2025",
+      "locator": "Ares Real Estate Income Trust Loan Agreement (EX-10.31), § 1.1 ('Approved Replacement Guarantor Conditions')",
+      "text": "\" Approved Replacement Guarantor Conditions \" means that: (i) Approved Replacement Guarantor has duly executed and delivered to Lender a guaranty in substantially the same form and substance as the Guaranty, subject only to changes based on the identity of Approved Replacement Guarantor and to provide that the Approved Replacement Guarantor is only liable under the Guaranty for (A) liabilities as a result of an act, omission or occurrence first arising or accruing on or after the date of the execution of the Guaranty, (B) liabilities as a result of the Event of Default or other act, omission or occurrence for which such Guaranty is being delivered by the Approved Replacement Guarantor to cure, if any, and (C) liabilities for Losses or other expenses and/or damages first arising, accruing, suffered or realized on or after the date of the execution of the Guaranty, regardless of when the act, omission or occurrence giving rise to such Losses or other expense and/or damages occurred",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "liabilities for Losses or other expenses and/or damages first arising, accruing, suffered or realized on or after the date of the execution of the Guaranty, regardless of when the act, omission or occurrence giving rise to such Losses or other expense and/or damages occurred"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Clause (i)(C) forcing an incoming Replacement Guarantor to absorb pre-execution borrower bad acts whose dollar losses crystallize after the replacement guaranty is signed."
+    },
+    {
+      "source_ref": "crossgates-cla-2026",
+      "locator": "Crossgates Mall Co-Lender Agreement (BMO 2026-5C15 EX-4.18), § 11(b)",
+      "text": "(b) Notwithstanding anything to the contrary contained in Section 11(a), the Junior Noteholder shall be limited to a combined total of six (6) cures of Monetary Defaults, no more than four (4) of which may be consecutive, or Non-Monetary Defaults over the term of the Mortgage Loan. Additional Cure Periods shall only be permitted with the consent of the Lead Securitization Noteholder.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "limited to a combined total of six (6) cures of Monetary Defaults, no more than four (4) of which may be consecutive"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Hard four-consecutive / six-lifetime monetary cure ceiling extinguishing junior cure protection in Month 5 of prolonged foreclosure litigation."
+    }
+  ],
+  "interpretation": {
+    "position": "Stacking a four-consecutive-month senior cure cap atop $250M-$600M Qualified Transferee walls and Clause (i)(C) retroactive-act / post-takeover realized-loss replacement guaranties turns a mezzanine equity pledge into a ticking trap whenever a defaulted sponsor litigates past 120 days.",
+    "strongest_counterargument": "Senior mortgage lenders underwrite sponsor net worth and asset-management track record; unlimited junior cures delay inevitable workouts on impaired properties, and post-takeover realized-loss clauses avoid forensic fights over when gradual waste or environmental contamination started.",
+    "response": "Senior collateral is fully protected while regular monthly senior debt service is paid in cash; tolling consecutive cure caps during active UCC foreclosure and limiting replacement guaranties strictly to post-transfer acts preserves mezzanine rescue capital without subsidizing pre-foreclosure borrower fraud.",
+    "outcome": "untested",
+    "source_refs": [
+      "blueowl-crossing-loan-2026",
+      "crossgates-cla-2026",
+      "ares-reit-loan-2025"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York commercial mortgage, data-center real-estate, and CMBS co-lender agreements filed on SEC EDGAR (2025-2026).",
+    "reviewed_sources": [
+      {
+        "id": "blueowl-crossing-loan-2026",
+        "kind": "agreement",
+        "title": "Blue Owl Digital Infrastructure Trust Form 8-K Exhibit 10.2 (GCDC Purchaser Phase 1 LLC Project Crossing Loan Agreement dated June 23, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002069692, Acc. No. 0002069692-26-000042, EX-10.2",
+        "pin_cite": "§§ 1.1 ('Eligibility Requirements' $500M Loans, 'Guaranty Assumption', 'Net Worth Threshold' $250M, 'Qualified Transferee', 'Replacement Guarantor') & 5.2.10(d)(i) ('Pledge Foreclosure', pp. 105-106)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2069692/000206969226000042/exhibit102-projectcrossing.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed June 29, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "crossgates-cla-2026",
+        "kind": "agreement",
+        "title": "BMO 2026-5C15 Mortgage Trust Form 8-K Exhibit 4.18 (Crossgates Mall Co-Lender Agreement)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002128774, Acc. No. 0001539497-26-001765, EX-4.18",
+        "pin_cite": "§ 1 ('Qualified Institutional Lender' $200M Surplus / $600M Assets) & § 11(a)-(b) (p. 47-48, Four-Consecutive / Six-Total Monetary Default Cure Cap)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2128774/000153949726001765/exh4_18-crossgatescla.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed June 16, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "ares-reit-loan-2025",
+        "kind": "agreement",
+        "title": "Ares Real Estate Income Trust Inc. Form 10-K Exhibit 10.31 (JPMorgan / Morgan Stanley Loan Agreement dated Oct. 1, 2024)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001327978, Acc. No. 0001558370-25-002411, EX-10.31",
+        "pin_cite": "§ 1.1 ('Approved Replacement Guarantor Conditions' Clause (i)(C), Post-Execution Realized Losses Regardless of When Underlying Act Occurred)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1327978/000155837025002411/are-20241231xex10d31.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Mar. 6, 2025",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates senior-junior CRE stacks incorporating standard Qualified Transferee size thresholds, replacement-guaranty assumption conditions, and numerical cure-count ceilings without bespoke foreclosure tolling extensions."
+    ],
+    "documents_not_reviewed": [
+      "Separate bilateral Mezzanine Intercreditor Agreements executed outside the public SEC EDGAR exhibits."
+    ],
+    "non_claims": [
+      "Project Crossing § 5.2.10(d)(i) waives transfer assumption fees on a compliant Pledge Foreclosure and limits its own Guaranty Assumption to acts occurring from and after transfer, whereas Ares REIT EX-10.31 Clause (i)(C) adds the broader realized-loss tail regardless of when the underlying act occurred."
+    ]
+  },
+  "detection_prompt": "When reviewing any Mezzanine Loan, Senior Loan Section 5.2.10 Transfer covenant, or Intercreditor/Co-Lender Agreement, check: (1) whether the Mezzanine Lender and its managed funds are pre-approved Qualified Transferees without re-testing $200M-$600M net-worth/asset floors at auction, (2) whether the Replacement Guaranty covers 'Losses realized on or after execution regardless of when the underlying act occurred' (Clause (i)(C)), and (3) whether the 4-consecutive / 6-lifetime Monetary Default cure cap tolls while the Mezzanine Lender is actively prosecuting UCC foreclosure or stayed by bankruptcy/TRO proceedings.",
+  "related_advisories": [
+    "LVE-2027-0008",
+    "LVE-2027-0001",
+    "LVE-2026-0080"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

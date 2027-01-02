@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0029",
+  "revision": 1,
+  "pin": "LVE-2027-0029@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0029",
+  "json_url": "https://lve.litil.ai/LVE-2027-0029.json",
+  "legacy_aliases": [],
+  "title": "The Solaris & Global Medical Response Split-Collateral 180-Day Access Cliff, Unilateral ABL Reserve Drain & Cross-Collateral Credit-Bid Lock",
+  "historical_tag": "(Solaris Energy, Oct. 2024 & Global Medical Response, Sept. 2025 to Apr. 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1064@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "Solaris Energy Infrastructure, LLC ABL / Term Intercreditor Agreement §§ 1.01 ('Access Period'), 3.01, 3.04(b)-(c) & 5.06 (Form 8-K EX-10.2, Oct. 8, 2024) paired with Bank of America Loan, Security and Guaranty Agreement § 1.1 ('Availability Reserve', 'Borrowing Base', 'Permitted Discretion', 'Rent and Charges Reserve') (Form 8-K EX-10.1, Oct. 8, 2024) and GMR Solutions Inc. / Global Medical Response, Inc. Amended and Restated ABL Intercreditor Agreement § 2.08(a)-(c) (dated Sept. 19, 2025; Form S-1/A EX-10.30, filed Apr. 28, 2026)",
+  "proposition": "Modern split-collateral ABL / Term-Loan stacks create a three-way squeeze across the borrower, ABL lenders, and Term-Loan lenders: while both Solaris's Bank of America / Silver Point Intercreditor Agreement (§§ 1.01, 3.04) and Global Medical Response's Bank of America / Morgan Stanley Intercreditor Agreement (§ 2.08(a)-(b)) grant the ABL Agent a rent-free Premises/Equipment Access Period capped strictly at 180 days alongside an irrevocable, royalty-free worldwide Intellectual Property license binding all Term-Priority foreclosure buyers, Solaris's concurrent Bank of America ABL Credit Agreement (§ 1.1) empowers the ABL Agent on three Business Days' email notice to deduct three-month Rent and Charges Reserves plus uncapped 'Permitted Discretion' Availability Reserves directly from the Borrowing Base, and Section 3.01 of the Intercreditor Agreement forbids either silo from credit-bidding across the other's priority collateral unless its bid pays 100% of the rival tranche in cash at closing without providing any mixed-proceeds valuation formula for a unified going-concern Section 363 sale.",
+  "mechanics": [
+    "Under Solaris ICA Sections 1.01 and 3.04(c) and Global Medical Response ICA Section 2.08(a), the ABL Agent's rent-free right to enter and use Term-Priority real estate, processors, computers, and machinery to finish work-in-process and liquidate ABL-Priority inventory terminates hard at 180 days from initial enforcement/access (tolled solely during a judicial stay), whereas Section 3.04(b) (Solaris) and Section 2.08(b) (GMR) encumber Term-Priority Intellectual Property with an irrevocable, non-exclusive, royalty-free license binding any third-party IP buyer until all ABL-Priority inventory is liquidated or ABL debt is paid in full in cash.",
+    "Simultaneously, under Solaris's Bank of America ABL Agreement Section 1.1, 'Borrowing Base' equals Accounts Formula Amount plus Inventory Formula Amount 'minus the Availability Reserve,' which sweeps in '(b) the Rent and Charges Reserve' (past-due amounts plus up to three months' rent and charges to any party possessing Collateral without a Lien Waiver) and '(g) additional reserves in amounts and with respect to matters as Agent may establish from time to time in its Permitted Discretion' ('from the perspective of a secured, asset-based lender') upon three Business Days' email notice, allowing the ABL Agent to choke pre-bankruptcy liquidity and trigger a Reporting/Cash-Dominion cliff as collateral friction mounts.",
+    "In Chapter 11, Solaris ICA Section 3.01 bars Term-Loan lenders from credit-bidding on ABL-Priority receivables/inventory and bars ABL lenders from credit-bidding on Term-Priority equipment/IP unless the bidder pays 100% of the rival facility's debt in cash at closing, while Section 5.06 forces each Junior Representative to release its liens on any Senior-supported Section 363 sale without specifying any appraisal or allocation methodology when a going-concern stalking-horse buyer submits a single lump-sum bid covering both working-capital and fixed/IP assets."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "split-collateral-reserve-access-and-363-squeeze",
+        "mode": "contract",
+        "class_pin": "LVC-1064@1",
+        "scenario_title": "ABL Agent triggers 3-day Borrowing-Base reserve squeeze, encumbers Term-Priority IP sale, and blocks going-concern Term credit bid",
+        "premise": "A split-collateral borrower experiences margin stress; the ABL Agent imposes new Permitted-Discretion and 3-month Rent Reserves on three Business Days' email notice, pushing Availability below 15% and forcing a Chapter 11 filing where Term Lenders seek a going-concern credit-bid takeover.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "solaris-abl-2024",
+          "solaris-ica-2024",
+          "gmr-ica-2026"
+        ],
+        "record_outcome": "Active market baseline documented in Solaris Energy Infrastructure (EX-10.1 & EX-10.2, Oct. 8, 2024) and Global Medical Response (EX-10.30, filed Apr. 28, 2026).",
+        "steps": [
+          {
+            "id": "three-day-reserve-liquidity-pinch",
+            "actor": "ABL Agent (Bank of America, N.A.)",
+            "clause_gate": "Solaris ABL § 1.1 ('Availability Reserve' & 'Borrowing Base')",
+            "move": "Sends a 3-Business-Day email notice establishing three-month Rent and Charges Reserves plus Permitted-Discretion Availability Reserves directly deducted from the Borrowing Base.",
+            "effect": "Shrinks Availability below the 15% / $9M threshold, triggering cash dominion and precipitating an insolvency filing.",
+            "source_refs": [
+              "solaris-abl-2024"
+            ]
+          },
+          {
+            "id": "ip-encumbrance-and-180-day-access",
+            "actor": "ABL Agent",
+            "clause_gate": "Solaris ICA § 3.04(b)-(c) & GMR ICA § 2.08(a)-(b)",
+            "move": "Invokes its 180-day rent-free premises/equipment Access Period and asserts its irrevocable royalty-free IP license surviving any Term-Lender IP sale.",
+            "effect": "Chills standalone third-party bids for Term-Priority brands and fixed assets while ABL liquidators clear inventory royalty-free.",
+            "source_refs": [
+              "solaris-ica-2024",
+              "gmr-ica-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 regulates single-pool 1L/2L automatic releases, UCC § 9-620 strict foreclosure, and standstill caps without fencing split-collateral ABL Borrowing-Base reserves or going-concern mixed-proceeds allocation."
+              },
+              "how_stopped": "L2 bars ABL reserves duplicating enforceable ICA access/IP grants, bounds IP sell-through cleanly, and mandates escrowed relative-fair-market-value appraisal allocation on unified going-concern Section 363 sales."
+            }
+          },
+          {
+            "id": "cross-silo-credit-bid-cash-wall",
+            "actor": "ABL Agent (Against Term-Loan Going-Concern Bid)",
+            "clause_gate": "Solaris ICA §§ 3.01 & 5.06",
+            "move": "Blocks Term-Loan Lenders from including working-capital Accounts and Inventory in a unified going-concern credit bid unless 100% of ABL Obligations are paid in cash at closing.",
+            "effect": "Forces Term Lenders either to raise full par cash for the ABL tranche or watch working capital liquidate separately at fire-sale discounts.",
+            "source_refs": [
+              "solaris-ica-2024"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Enterprise going-concern preservation & Term-Priority IP/equipment recovery in split-collateral distress",
+          "before_label": "Coordinated Going-Concern Enterprise Value",
+          "after_label": "Under Unfenced Solaris / GMR Split-Collateral Stack",
+          "closed_label": "Under L2 Reserve Fence & FMV Allocation Rider",
+          "rows": [
+            {
+              "label": "Term-Priority going-concern & brand realization",
+              "before_text": "Full going-concern enterprise value preserved",
+              "after_text": "Compressed by 100% ABL cash-out gate & royalty-free IP dump",
+              "closed_text": "Protected via escrowed relative-FMV § 363 bundle allocation",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 35,
+              "closed_weight": 85
+            },
+            {
+              "label": "ABL Agent unilateral liquidity & holdout leverage",
+              "before_text": "Bounded by objective eligible-collateral advance rates",
+              "after_text": "3-day discretionary reserves + full-cash veto on unified sale",
+              "closed_text": "Objective reserve triggers + appraised mixed-proceeds split",
+              "polarity": "mover-gain",
+              "before_weight": 30,
+              "after_weight": 90,
+              "closed_weight": 35
+            }
+          ],
+          "footnote": "Solaris Energy Infrastructure EX-10.1 & EX-10.2 (Oct. 8, 2024) and GMR Solutions / Global Medical Response EX-10.30 (Apr. 28, 2026).",
+          "source_refs": [
+            "solaris-abl-2024",
+            "solaris-ica-2024",
+            "gmr-ica-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2024-10-02"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-09-19"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "No public Access Period invocation or split-collateral § 363 allocation dispute across the reviewed Solaris or GMR stacks as of January 1, 2027"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2024-10-08"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated on the reviewed 2024-2026 Solaris and GMR stacks as of January 1, 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated as of January 1, 2027"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active split-collateral baseline across Bank of America syndicated ABL / Term stacks"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-10-02"
+          },
+          "description": "Solaris Energy Infrastructure, LLC executed its Bank of America ABL Agreement (EX-10.1) and Bank of America / Silver Point ABL / Term Intercreditor Agreement (EX-10.2), filed Oct. 8, 2024.",
+          "source_refs": [
+            "solaris-abl-2024",
+            "solaris-ica-2024"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-09-19"
+          },
+          "description": "Global Medical Response, Inc. executed its Amended and Restated ABL Intercreditor Agreement among Bank of America, N.A. (ABL Agent), Morgan Stanley Senior Funding, Inc. (Term Loan Agent), and Wilmington Trust, N.A.",
+          "source_refs": [
+            "gmr-ica-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-28"
+          },
+          "description": "GMR Solutions Inc. publicly filed the September 19, 2025 Amended and Restated ABL Intercreditor Agreement as Exhibit 10.30 to Form S-1/A.",
+          "source_refs": [
+            "gmr-ica-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Split-collateral Borrowers and Term-Loan / CF-Debt Lenders holding first-priority liens on fixed equipment, real estate, and Intellectual Property",
+      "moving_party": "ABL Agent (Bank of America, N.A.) imposing 3-day Permitted-Discretion Borrowing-Base reserves pre-petition while encumbering Term-Priority IP with a royalty-free liquidation license and blocking non-cash cross-silo credit bids",
+      "protection_summary": "Committed ABL revolving liquidity for the borrower and unencumbered first-priority fixed-asset / IP realization value for Term-Loan lenders in a going-concern restructuring.",
+      "protection_basis": "ABL Borrowing Base formula and Term-Loan first-priority security interests in Term-Priority / CF-Debt Priority Collateral.",
+      "holder_exposure": "On three Business Days' email notice, the ABL Agent can contract revolving Availability via 'Permitted Discretion' reserves (pushing the borrower below the 15%/$9M cash-dominion trigger), while in enforcement or Chapter 11 any buyer of Term-Priority IP must accept a royalty-free ABL inventory sell-through encumbrance, physical access expires on a 180-day cliff, cross-silo credit bids require 100% cash payout of the rival debt, and lump-sum going-concern Section 363 proceeds face unallocated inter-silo holdout friction.",
+      "mover_optionality": "ABL Agent protects its working-capital Exposure first through unilateral Borrowing-Base reserve deductions and then through rent-free occupation of Term-Priority facilities, royalty-free brand sell-through rights, and a full-cash veto over any Term-Lender going-concern credit bid that touches receivables or inventory.",
+      "who": {
+        "value": "unilateral",
+        "detail": "ABL Agent unilaterally imposes Availability Reserves in its 'Permitted Discretion' on 3 Business Days' email notice and triggers the 180-day Access Period and royalty-free IP license upon enforcement.",
+        "source_refs": [
+          "solaris-abl-2024",
+          "solaris-ica-2024",
+          "gmr-ica-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Availability Reserves require zero borrower default ('from the perspective of a secured, asset-based lender'); Access Period, IP license encumbrance, and cross-collateral credit-bid cash gates trigger upon enforcement or Chapter 11.",
+        "source_refs": [
+          "solaris-abl-2024",
+          "solaris-ica-2024",
+          "gmr-ica-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Combines unilateral ABL Borrowing-Base reserve language with a 180-day physical access cliff, open-ended royalty-free IP encumbrance on Term-Priority sales, and omission of a going-concern mixed-proceeds allocation rule.",
+        "source_refs": [
+          "solaris-abl-2024",
+          "solaris-ica-2024",
+          "gmr-ica-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Three Business Days' email notice to Borrower Agent for new Availability Reserves; 5-to-10 Business Days' inter-agent notice on Access Period occupancy.",
+        "source_refs": [
+          "solaris-abl-2024",
+          "solaris-ica-2024"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Cash-dominion triggers, forced piecemeal inventory liquidation discounts on Term-Priority brands, and cash-payoff barriers to Term-Lender going-concern credit bids cannot be unwound post-sale.",
+        "source_refs": [
+          "solaris-abl-2024",
+          "solaris-ica-2024",
+          "gmr-ica-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Shrinks pre-petition revolver Availability, depresses standalone Term-Priority IP sale value during ABL liquidation, and stalls unified going-concern Section 363 sales over unallocated lump-sum proceeds.",
+        "source_refs": [
+          "solaris-abl-2024",
+          "solaris-ica-2024",
+          "gmr-ica-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under the Solaris and Global Medical Response split-collateral ABL/Term stacks, the ABL Agent can cut revolving liquidity on three days' email notice via Permitted-Discretion reserves, occupy Term-Priority equipment and facilities rent-free for 180 days, bind any foreclosure buyer of Term-Priority IP to a royalty-free inventory dump, and block a Term-Lender going-concern credit bid unless 100% of ABL debt is paid in cash at closing."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "solaris-abl-2024",
+      "locator": "Solaris Bank of America ABL Agreement, § 1.1 ('Availability Reserve' & 'Borrowing Base', pp. 2, 4)",
+      "text": "Availability Reserve : the sum (without duplication) of (a) the Inventory Reserve; (b) the Rent and Charges Reserve; (c) the Bank Product Reserve; ... and (g) additional reserves in amounts and with respect to matters as Agent may establish from time to time in its Permitted Discretion. Agent shall provide at least three Business Days' prior written notice (which may be by email) to Borrower Agent of such an additional reserves (or of an increase in reserves already established) ... Borrowing Base : on any date of determination and based on the most recent Borrowing Base Report (as it may be adjusted hereunder), an amount equal to the lesser of (a) the aggregate Commitments; or (b) the sum of the Accounts Formula Amount, plus the Inventory Formula Amount, minus the Availability Reserve.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "additional reserves in amounts and with respect to matters as Agent may establish from time to time in its Permitted Discretion.",
+        "at least three Business Days' prior written notice (which may be by email)",
+        "minus the Availability Reserve."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Bank of America ABL Agreement letting the Agent deduct new Permitted-Discretion Availability Reserves directly from the Borrowing Base on three Business Days' email notice."
+    },
+    {
+      "source_ref": "solaris-ica-2024",
+      "locator": "Solaris ABL / Term Intercreditor Agreement, §§ 3.01 & 3.04(b) (pp. 16, 18)",
+      "text": "Notwithstanding any provision in this Agreement to the contrary, (i) the Term Loan Secured Parties shall have the right to make a bid for the purchase of the ABL Priority Collateral in any Insolvency Proceeding, provided that any such bid may not include a \"credit bid\" in respect of Term Loan Obligations unless the cash proceeds of such bid (or otherwise available funds) are otherwise sufficient to result in the payment in cash in full (or cash collateralization or defeasance in accordance with the terms of the ABL Documents) of the ABL Obligations ... The Term Loan Representative hereby irrevocably grants the ABL Representative a non-exclusive worldwide license or right to use, to the maximum extent permitted by applicable law and to the extent of the Term Loan Representative's interest therein, exercisable without payment of royalty or other compensation, to use any of the Intellectual Property now or hereafter owned by, licensed to, or otherwise used by the Loan Parties ... The Term Loan Representative agrees that any sale, transfer or other disposition of any of the Loan Parties' Intellectual Property (whether by foreclosure or otherwise) will be subject to the ABL Representative's rights as set forth in this Section 3.04 .",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "any such bid may not include a \"credit bid\" in respect of Term Loan Obligations unless the cash proceeds of such bid (or otherwise available funds) are otherwise sufficient to result in the payment in cash in full",
+        "irrevocably grants the ABL Representative a non-exclusive worldwide license or right to use, to the maximum extent permitted by applicable law and to the extent of the Term Loan Representative's interest therein, exercisable without payment of royalty or other compensation",
+        "any sale, transfer or other disposition of any of the Loan Parties' Intellectual Property (whether by foreclosure or otherwise) will be subject to the ABL Representative's rights"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Solaris ICA barring a Term-Loan going-concern credit bid unless ABL debt is paid 100% in cash while binding every foreclosure buyer of Term-Priority IP to the ABL Agent's royalty-free inventory-liquidation license."
+    },
+    {
+      "source_ref": "gmr-ica-2026",
+      "locator": "Global Medical Response A&R ABL Intercreditor Agreement, § 2.08(a)-(b) (p. 22)",
+      "text": "shall permit the ABL Agent, its employees, agents, advisers and representatives, at the sole cost and expense of the ABL Secured Parties and upon reasonable advance notice, to enter upon and use the CF Debt Priority Collateral (including equipment, processors, computers and other machinery related to the storage or processing of records, documents or files), for a period not to exceed 180 days after the taking of such enforcement action ... Nothing in this Section shall be deemed to modify, waive, condition, limit or otherwise adversely affect any right ABL Agent may have to sell or otherwise dispose of any inventory (including inventory bearing any trademarks or tradenames forming a part of the CF Debt Priority Collateral), whether by lien enforcement action or otherwise, after any sale or other disposition of any intellectual property by any CF Debt Agent",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "enter upon and use the CF Debt Priority Collateral (including equipment, processors, computers and other machinery related to the storage or processing of records, documents or files), for a period not to exceed 180 days",
+        "after any sale or other disposition of any intellectual property by any CF Debt Agent"
+      ],
+      "highlight_role": "documentary",
+      "caption": "Global Medical Response ICA coupling the 180-day fixed-asset access cliff with perpetual inventory sell-through rights surviving any CF-Debt disposition of trademarks and IP."
+    }
+  ],
+  "interpretation": {
+    "position": "Split-collateral ICAs that pair discretionary 3-day ABL Borrowing-Base reserves, a 180-day physical access cliff, a surviving royalty-free trademark/IP encumbrance, and a 100%-cash barrier against cross-silo credit bids without a going-concern Section 363 proceeds formula structurally bias Chapter 11 restructurings toward working-capital liquidation leverage over unified going-concern sales.",
+    "strongest_counterargument": "Low-margin revolver pricing depends on the ABL lender's ability to adjust Borrowing-Base reserves rapidly and liquidate branded inventory without paying hostage royalties to fixed-asset term lenders.",
+    "response": "Protecting working-capital liquidation justifies a bounded sell-through window, whereas leaving Permitted-Discretion reserves uncapped and omitting a pre-agreed relative-fair-market-value allocation rule for going-concern Section 363 bundle sales invites inter-silo value destruction.",
+    "outcome": "untested",
+    "source_refs": [
+      "solaris-ica-2024",
+      "solaris-abl-2024",
+      "gmr-ica-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York-law syndicated Bank of America split-collateral ABL Credit Agreement and ABL / Term Intercreditor Agreements (2024-2026 SEC EDGAR filings).",
+    "reviewed_sources": [
+      {
+        "id": "solaris-ica-2024",
+        "kind": "agreement",
+        "title": "Solaris Energy Infrastructure, LLC ABL / Term Intercreditor Agreement (dated Oct. 2, 2024)",
+        "publisher": "SEC EDGAR (Solaris Energy Infrastructure, Inc. Form 8-K Exhibit 10.2)",
+        "citation": "CIK 0001697500, Acc. No. 0001193125-24-233911, EX-10.2 (filed Oct. 8, 2024)",
+        "pin_cite": "§§ 1.01 ('Access Period'), 3.01 (Cross-Collateral Credit-Bid Cash Gate), 3.04(b)-(c) (Royalty-Free IP License & 180-Day Rent-Free Access) & 5.06",
+        "url": "https://www.sec.gov/Archives/edgar/data/1697500/000119312524233911/d842961dex102.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Oct. 2, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "solaris-abl-2024",
+        "kind": "agreement",
+        "title": "Solaris Energy Infrastructure, LLC Loan, Security and Guaranty Agreement (dated Oct. 2, 2024)",
+        "publisher": "SEC EDGAR (Solaris Energy Infrastructure, Inc. Form 8-K Exhibit 10.1)",
+        "citation": "CIK 0001697500, Acc. No. 0001193125-24-233911, EX-10.1 (filed Oct. 8, 2024)",
+        "pin_cite": "§ 1.1 ('Availability Reserve', 'Borrowing Base', 'Permitted Discretion', 'Rent and Charges Reserve', 'Reporting Trigger Period')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1697500/000119312524233911/d842961dex101.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Oct. 2, 2024",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "gmr-ica-2026",
+        "kind": "agreement",
+        "title": "Global Medical Response, Inc. Amended and Restated ABL Intercreditor Agreement (dated Sept. 19, 2025)",
+        "publisher": "SEC EDGAR (GMR Solutions Inc. Form S-1/A Exhibit 10.30)",
+        "citation": "CIK 0001898718, Acc. No. 0001104659-26-049674, EX-10.30 (filed Apr. 28, 2026)",
+        "pin_cite": "§ 2.08(a)-(c) (180-Day CF-Debt Priority Premises/Equipment Entry & Surviving Royalty-Free Intellectual Property License)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1898718/000110465926049674/tm2518736d11_ex10-30.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Execution Version dated Sept. 19, 2025 (filed Apr. 28, 2026)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Analyzes the operative Bank of America split-collateral ABL / Term intercreditor architecture across Solaris (Oct. 2024) and Global Medical Response (Sept. 2025 / Apr. 2026)."
+    ],
+    "documents_not_reviewed": [
+      "Field-examination borrowing-base certificates and landlord lien-waiver schedules delivered post-closing."
+    ],
+    "non_claims": [
+      "Permitted Discretion under Solaris ABL Section 1.1 requires good-faith business judgment from the perspective of a secured asset-based lender rather than arbitrary bad-faith confiscation."
+    ]
+  },
+  "detection_prompt": "Cross-read every split-collateral ABL Credit Agreement against its ABL / Term Intercreditor Agreement: check (1) whether the ABL Agent can impose Availability, Rent-and-Charges, or Royalty Reserves on 3 days' notice notwithstanding the ICA's rent-free Access Period and royalty-free IP license, (2) whether Term-Priority IP dispositions remain encumbered by uncurtailed ABL discount inventory dumping beyond the 180-day Access Period, and (3) whether Section 3.01 / 5.06 contains an appraisal or escrow allocation formula for lump-sum going-concern Section 363 sales.",
+  "related_advisories": [
+    "LVE-2027-0028",
+    "LVE-2027-0030",
+    "LVE-2027-0031"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

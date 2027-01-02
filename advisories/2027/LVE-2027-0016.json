@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0016",
+  "revision": 1,
+  "pin": "LVE-2027-0016@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0016",
+  "json_url": "https://lve.litil.ai/LVE-2027-0016.json",
+  "legacy_aliases": [],
+  "title": "The Ingram Micro & Cboe Sign-On / Retention 100% Gross Pre-Tax Clawback Across Tax Years & IRC § 1341 Withholding Liquidity Squeeze",
+  "historical_tag": "(Ingram Micro EX-10.11, Cboe EX-10.75 & Amgen EX-10.1 vs. 26 U.S.C. § 1341, 2025 to 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1062@1"
+  ],
+  "domains": [
+    "Corporate Governance",
+    "Public Law & Preemption"
+  ],
+  "governing_law": "Illinois / Delaware / Federal Tax (26 U.S.C. § 1341; IRS Pub. 525 Wage Repayments)",
+  "affected_instrument": "Ingram Micro Holding Corporation Form of Retention Bonus Letter Agreement (March 3, 2025 to March 3, 2026 Retention Window; FY2024 Form 10-K EX-10.11, filed Mar. 5, 2025), Cboe Global Markets, Inc. Executive Offer Letter & Sign-On Bonus Repayment Agreement ($627,200 Sign-On Bonus; FY2025 Form 10-K EX-10.75, filed Feb. 20, 2026), and Amgen (Europe) GmbH / Amgen Inc. Executive Employment Offer & Sign-On Bonus Agreement § 4.2 & Attachment ¶ 3 (CHF 5,800,000 Sign-On Bonus; Form 8-K EX-10.1, filed May 19, 2026) interacting with 26 U.S.C. § 1341",
+  "proposition": "Executive sign-on and cash retention bonus agreements filed in 2025 and 2026 disburse cash bonuses 'less applicable tax withholdings' (remitting 37% federal income tax, up to 13.3% state income tax, and 2.35%-7.65% payroll taxes directly to taxing authorities so the executive receives only ~50%-to-60% net cash) over 12-to-24-month retention periods that straddle December 31, yet mandate that an executive resigning (even without a Good Reason carve-out) or terminated for Cause prior to the final day repay 100% of the 'gross amount' in cash within 30 to 90 days (plus unilateral payroll setoff): because federal tax law forbids employers from refunding or adjusting prior-calendar-year W-2 income-tax withholdings once December 31 passes, a cross-year departure forces the executive to wire back 40%-to-50% in pre-tax dollars she never received in net cash and shoulder an uncompensated 12-to-16-month bridge loan to the IRS under 26 U.S.C. § 1341.",
+  "mechanics": [
+    "In Ingram Micro Holding Corporation's Retention Bonus Letter Agreement (dated Mar. 3, 2025, filed Mar. 5, 2025 as Form 10-K EX-10.11), the cash Retention Bonus is paid 'subject to required tax withholding' by April 2025 (Tax Year 2025), but is not earned unless the executive remains continuously employed through 'March 3, 2026 (the \"Retention Date\")' (Tax Year 2026); if the executive voluntarily resigns for ANY reason (zero Good Reason exception and zero pro-rata daily amortization, even on Day 360 of 365) or is terminated 'at a time when Cause exists' prior to March 3, 2026, she must 'repay to the Company the gross amount of the Retention Bonus within thirty (30) days following such termination of employment.'",
+    "Cboe Global Markets, Inc.'s January 26, 2026 Offer Letter and Sign-On Bonus Repayment Agreement (filed Feb. 20, 2026 on Form 10-K EX-10.75) advances '$627,200 (the \"Sign-On Bonus\"), less applicable tax withholdings' across a 12-month Retention Period straddling February 2026 to February 2027, requiring 100% 'gross amount' unprorated repayment within 90 days upon any voluntary resignation (again with zero Good Reason carve-out), authorizing Cboe to 'offset against any amounts owed by the Company to me,' and declaring in Paragraph 5: 'I am solely responsible for any tax consequences arising out of or relating to the receipt and/or repayment of the Sign-On Bonus advanced to me.' Amgen's May 19, 2026 EX-10.1 (CHF 5,800,000 gross Sign-On Bonus across two years) at least prorates by days employed, yet still demands 'the gross amount of the Bonus ... immediately in cash (i.e., by check, wire transfer, or similar immediate payment) without further notice or demand.'",
+    "When repayment occurs in Year 2 (e.g., January or February of the following tax year), the employer cannot reduce Year-1 Form W-2 Box 1 wages or refund Year-1 withheld federal/state income taxes. The executive who netted ~$350,000 after ~44.2% withholding on Cboe's $627,200 bonus must come out of pocket $277,200 in personal post-tax savings within 30 to 90 days to wire $627,200 gross to the employer, and wait until filing her Year-2 tax return in April of Year 3 to claim a federal claim-of-right credit/deduction under 26 U.S.C. § 1341 (while non-conforming state income tax rules and unrefunded 0.9% Additional Medicare Tax create permanent deadweight tax leakage)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cross-year-gross-signon-repayment-squeeze",
+        "mode": "contract",
+        "class_pin": "LVC-1062@1",
+        "scenario_title": "Month-11 subsequent-year resignation triggers $627,200 gross demand on $350,000 net cash received",
+        "premise": "An executive starts in February 2026 and receives Cboe's $627,200 Sign-On Bonus less 44.2% combined federal, state, and payroll tax withholdings ($277,200 remitted to tax authorities; $350,000 net cash deposited), then resigns in January 2027 (Month 11 of 12, in a new calendar tax year) after her role is marginalized without a Good Reason carve-out.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "cboe-signon-2026",
+          "ingm-ret-2025",
+          "amgn-signon-2026",
+          "irc-1341"
+        ],
+        "record_outcome": "Gross cross-year repayment terms enacted verbatim in Cboe EX-10.75 (filed Feb. 20, 2026), Ingram Micro EX-10.11 (filed Mar. 5, 2025), and Amgen EX-10.1 (filed May 19, 2026).",
+        "steps": [
+          {
+            "id": "year-one-net-advance-and-tax-remittance",
+            "actor": "Company Payroll",
+            "clause_gate": "Sign-On Agreement Preamble ('less applicable tax withholdings')",
+            "move": "Advances $627,200 gross in March 2026 by wiring $350,000 net cash to the executive and remitting $277,200 in income/FICA withholdings to federal and state tax authorities; closes Tax Year 2026 Form W-2.",
+            "effect": "Executive holds $350,000 net cash; prior-year income tax withholdings become non-adjustable by employer payroll after December 31, 2026.",
+            "source_refs": [
+              "cboe-signon-2026",
+              "ingm-ret-2025"
+            ]
+          },
+          {
+            "id": "year-two-unprorated-gross-demand",
+            "actor": "Company",
+            "clause_gate": "Sign-On Agreement ¶¶ 2-3 (100% Gross Repayment & Offset)",
+            "move": "Upon executive's January 2027 (Month 11) resignation, sweeps final paycheck/PTO via offset and demands the remaining balance of the full unprorated $627,200 gross amount in cash (30 days under Ingram Micro; 90 days under Cboe).",
+            "effect": "Forces executive to pay $627,200 cash despite completing 91.7% of the retention year and having received only $350,000 net.",
+            "source_refs": [
+              "cboe-signon-2026",
+              "ingm-ret-2025"
+            ],
+            "interception": {
+              "stops_at": "L1",
+              "how_stopped": "L1 exempts Good Reason resignations, prorates any repayment by completed days of service (1/12th remaining in Month 11 = $52,267 gross / ~$29,167 net), and caps cross-year cash repayment at net after-withholding cash received plus turnover of any realized IRC § 1341 tax credit."
+            }
+          },
+          {
+            "id": "section-1341-out-of-pocket-bridge",
+            "actor": "Departing Executive",
+            "clause_gate": "Sign-On Agreement ¶ 5 & 26 U.S.C. § 1341(a)(5)",
+            "move": "Liquidates $277,200 of personal post-tax savings above the $350,000 bonus net to satisfy the $627,200 gross demand in early 2027, then waits until filing her 2027 Form 1040 in April 2028 to claim an IRC § 1341 credit.",
+            "effect": "Absorbs a 14-month $277,200 zero-interest liquidity drain plus unrecovered state/Medicare friction and 11 months of uncredited service.",
+            "source_refs": [
+              "cboe-signon-2026",
+              "irc-1341"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Immediate cash repayment required upon Month-11 cross-year resignation ($627,200 gross / $350,000 net received)",
+          "before_label": "Net Cash Received ($350,000)",
+          "after_label": "Under Cboe / Ingram Gross Cliff",
+          "closed_label": "Under L1 Prorated Net + § 1341 Rider",
+          "rows": [
+            {
+              "label": "Immediate executive out-of-pocket cash due in Year 2",
+              "before_text": "$350,000 net cash originally received",
+              "after_text": "$627,200 cash due ($277,200 MORE than net received)",
+              "closed_text": "$29,167 net cash ($0 if Good Reason; 1/12th prorated)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 10,
+              "closed_weight": 92
+            },
+            {
+              "label": "Employer immediate recovery + free-service cliff windfall",
+              "before_text": "Pro-rata restitution of unearned net advance",
+              "after_text": "100% gross cash ($627,200) + 11 months uncredited work",
+              "closed_text": "Prorated unearned net + assigned § 1341 refund share",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 100,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Grounded in Cboe Global Markets EX-10.75 (filed Feb. 20, 2026), Ingram Micro EX-10.11 (filed Mar. 5, 2025), Amgen EX-10.1 (filed May 19, 2026), and 26 U.S.C. § 1341.",
+          "source_refs": [
+            "cboe-signon-2026",
+            "ingm-ret-2025",
+            "amgn-signon-2026",
+            "irc-1341"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-03-03"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-05-19"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Standard cross-year payroll enforcement across 2025-2026 executive sign-on and retention letters"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-03-05"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2025-2026 Ingram Micro, Cboe, and Amgen exhibits as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Governed by enacted 26 U.S.C. § 1341 & IRS prior-year wage-repayment rules"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active across 2025-2027 cross-year executive sign-on and retention cycles"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-05"
+          },
+          "description": "Ingram Micro Holding Corp. filed its Form of Retention Bonus Letter Agreement (EX-10.11) paying net-of-withholding cash in April 2025 against a March 3, 2026 cliff requiring 100% gross repayment within 30 days.",
+          "source_refs": [
+            "ingm-ret-2025"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-02-20"
+          },
+          "description": "Cboe Global Markets, Inc. filed its $627,200 Sign-On Bonus Repayment Agreement (EX-10.75, Feb. 2026 to Feb. 2027 window) requiring 100% unprorated gross repayment, payroll setoff, and executive assumption of all tax consequences.",
+          "source_refs": [
+            "cboe-signon-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-05-19"
+          },
+          "description": "Amgen Inc. filed Executive Employment Offer EX-10.1 (CHF 5,800,000 Sign-On Bonus) requiring immediate cash repayment of prorated gross pre-tax amounts across a two-year service window without notice or demand.",
+          "source_refs": [
+            "amgn-signon-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Newly hired or retained executives receiving upfront cash sign-on or retention bonuses spanning two or three calendar tax years",
+      "moving_party": "Employer demanding 100% gross pre-tax cash wire repayment and sweeping final payroll upon a subsequent-year departure",
+      "protection_summary": "Symmetry between net cash compensation actually received and repayment liability upon early departure, plus Good Reason and pro-rata service credit.",
+      "protection_basis": "Executive Offer Letter / Retention Agreement and 26 U.S.C. § 1341 claim-of-right tax-restoration mechanics.",
+      "holder_exposure": "Resigning in Month 11 of a 12-month cross-year retention period (even after a constructive demotion because Good Reason is omitted in Ingram Micro and Cboe) forces the executive to pay back 100% of the unprorated pre-tax bonus within 30 to 90 days, requiring $250K+ of personal out-of-pocket cash above the net bonus ever received to refund taxes sitting with the IRS and state treasuries.",
+      "mover_optionality": "Employer recovers 100% of its gross pre-tax payroll outlay in immediate cash within 30 to 90 days (plus 11 months of free executive service on unprorated cliffs) while shifting 100% of IRS/state tax-refund illiquidity, CPA fees, and state § 1341 non-conformity leakage onto the departing executive.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Triggered automatically on resignation without Good Reason protection; enforced via unilateral payroll offset (Cboe ¶ 3) or immediate cash wire demand without notice (Amgen ¶ 3).",
+        "source_refs": [
+          "ingm-ret-2025",
+          "cboe-signon-2026",
+          "amgn-signon-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Most punitive whenever separation occurs after December 31 of the payment year and before the Year-2 or Year-3 Retention Date.",
+        "source_refs": [
+          "ingm-ret-2025",
+          "cboe-signon-2026",
+          "irc-1341"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly requires repayment of 'the gross amount' despite paying the advance 'less applicable tax withholdings.'",
+        "source_refs": [
+          "ingm-ret-2025",
+          "cboe-signon-2026",
+          "amgn-signon-2026"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Amgen's Sign-On Agreement makes gross repayment due immediately in cash 'without further notice or demand'; Ingram Micro sets a hard 30-day clock.",
+        "source_refs": [
+          "ingm-ret-2025",
+          "amgn-signon-2026"
+        ]
+      },
+      "undo": {
+        "value": "damages",
+        "detail": "Partial tax relief is deferred 12 to 16 months until the Year-2 federal income tax return is filed under 26 U.S.C. § 1341(a)(5), with incomplete state/Medicare recovery.",
+        "source_refs": [
+          "cboe-signon-2026",
+          "irc-1341"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "40%-to-50% immediate negative-cash-flow tax-withholding squeeze plus 100% forfeiture of earned pro-rata service months on unprorated 12-month cliffs.",
+        "source_refs": [
+          "ingm-ret-2025",
+          "cboe-signon-2026",
+          "irc-1341"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Signing a 12-month sign-on or retention bonus in February or March that demands 100% 'gross amount' repayment within 30 days means that if you resign the following January, you must wire back the 40%+ in taxes the company already sent the IRS out of your own savings and wait over a year to chase an IRC Section 1341 credit."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "ingm-ret-2025",
+      "locator": "Ingram Micro Holding Corp. Retention Bonus Letter Agreement (EX-10.11, dated Mar. 3, 2025), pp. 1-2",
+      "text": "You will be eligible to receive from the Company a one-time cash retention bonus in an aggregate amount of USD$__________ (the “ Retention Bonus ”), subject to required tax withholding, to be paid through the Company’s payroll system as soon as practicable following the return of your signed acknowledgement but in no event later than the first regularly scheduled payroll in April 2025. If you remain employed as a regular full-time employee of the Company through March 3, 2026 (the “ Retention Date ”), the Retention Bonus will be fully earned, and no repayment will be required, subject to the terms and conditions set forth below. If your employment is terminated by the Company for Cause (as defined below) or at a time when Cause exists, or you voluntarily resign prior to the Retention Date, you will not be entitled to the Retention Bonus or any portion thereof and you will be required to repay to the Company the gross amount of the Retention Bonus within thirty (30) days following such termination of employment.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "subject to required tax withholding, to be paid through the Company’s payroll system as soon as practicable following the return of your signed acknowledgement but in no event later than the first regularly scheduled payroll in April 2025.",
+        "through March 3, 2026 (the “ Retention Date ”)",
+        "repay to the Company the gross amount of the Retention Bonus within thirty (30) days following such termination of employment."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Cross-year April 2025 to March 3, 2026 retention bonus paid net of taxes but demanding 100% unprorated gross repayment within 30 days."
+    },
+    {
+      "source_ref": "cboe-signon-2026",
+      "locator": "Cboe Global Markets, Inc. Sign-On Bonus Repayment Agreement (EX-10.75, filed Feb. 20, 2026), ¶¶ 2-3 & 5",
+      "text": "2. If I resign from my employment with the Company, or if the Company terminates my employment due to “cause”, as defined in the Cboe Global Markets, Inc. Amended and Restated Executive Severance Plan, at any time during the Retention Period, I will repay the gross amount of the Sign-On Bonus advanced to me by the Company. 3. I will repay any amount due from me under this Agreement within ninety (90) days following the termination of my employment with the Company. The Company may (without limitation of the Company’s rights to other remedies or methods of recovery permitted by law) offset against any amounts owed by the Company to me to the extent permitted by applicable law. ... 5. I am solely responsible for any tax consequences arising out of or relating to the receipt and/or repayment of the Sign-On Bonus advanced to me.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "I will repay the gross amount of the Sign-On Bonus advanced to me by the Company.",
+        "offset against any amounts owed by the Company to me",
+        "I am solely responsible for any tax consequences arising out of or relating to the receipt and/or repayment of the Sign-On Bonus"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "February 2026 EX-10.75 requiring 100% gross repayment of a $627,200 sign-on bonus while authorizing payroll setoff and shifting cross-year tax friction onto the executive."
+    }
+  ],
+  "interpretation": {
+    "position": "Demanding 100% unprorated 'gross amount' cash repayment within 30 to 90 days on a bonus deliberately structured across two calendar tax years imposes a punitive ~45% personal liquidity penalty beyond restitution of net cash received, doubly harsh where the contract omits both Good Reason constructive-discharge protection and monthly/daily proration.",
+    "strongest_counterargument": "Because the employer already remitted the withheld income taxes to the IRS on the executive's behalf for Year 1 and cannot recover prior-year income taxes from the Treasury in Year 2, accepting net-only repayment would leave the employer out of pocket for the withheld taxes unless the executive turns over her Year-2 IRC § 1341 tax credit.",
+    "response": "That exact accounting reality proves why L1 net-plus-tax-credit-turnover drafting is superior: capping immediate Year-2 cash repayment at net after-withholding cash received (prorated for days worked and exempting Good Reason resignations) plus assigning any realized Year-2 IRC § 1341 tax credit makes the employer whole without forcing an executive to front $277,200 of personal post-tax liquidity for 14 months.",
+    "outcome": "untested",
+    "source_refs": [
+      "ingm-ret-2025",
+      "cboe-signon-2026",
+      "amgn-signon-2026",
+      "irc-1341"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Public-company executive sign-on and retention agreements filed on SEC EDGAR (2025-2026) interacting with 26 U.S.C. § 1341.",
+    "reviewed_sources": [
+      {
+        "id": "ingm-ret-2025",
+        "kind": "agreement",
+        "title": "Ingram Micro Holding Corporation FY2024 Form 10-K Exhibit 10.11 (Form of Retention Bonus Letter Agreement, dated Mar. 3, 2025)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001897762, Acc. No. 0001628280-25-010298, EX-10.11",
+        "pin_cite": "pp. 1-2 (April 2025 Net Payment vs. March 3, 2026 Cliff & 30-Day 100% Gross Repayment Obligation Without Good Reason Exception)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1897762/000162828025010298/exhibit1011-retentionbonus.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Mar. 5, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "cboe-signon-2026",
+        "kind": "agreement",
+        "title": "Cboe Global Markets, Inc. FY2025 Form 10-K Exhibit 10.75 (Offer Letter & Sign-On Bonus Repayment Agreement with Scott Johnston, dated Jan. 26, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001374310, Acc. No. 0001628280-26-010013, EX-10.75",
+        "pin_cite": "Offer Letter p. 1 & Attachment ¶¶ 1-5 ($627,200 Paid Less Withholdings vs. 100% Gross Repayment, Payroll Offset & Tax-Risk Shift)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1374310/000162828026010013/cboe-20251231xex1075.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Feb. 20, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "amgn-signon-2026",
+        "kind": "agreement",
+        "title": "Amgen Inc. Form 8-K Exhibit 10.1 (Employment Offer & Sign-On Bonus Agreement with Thomas Dittrich)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0000318154, Acc. No. 0000318154-26-000097, EX-10.1",
+        "pin_cite": "§ 4.2 & Sign-On Bonus Agreement ¶ 3 (CHF 5,800,000 Gross Sign-On Bonus Immediate Cash Gross Repayment Without Notice or Demand)",
+        "url": "https://www.sec.gov/Archives/edgar/data/318154/000031815426000097/amgn-ex10_1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed May 19, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "irc-1341",
+        "kind": "statute",
+        "title": "Internal Revenue Code § 1341 (Computation of Tax Where Taxpayer Restores Substantial Amount Held Under Claim of Right)",
+        "publisher": "Office of the Law Revision Counsel (via Cornell LII)",
+        "citation": "26 U.S.C. § 1341(a)(1)-(5)",
+        "pin_cite": "Prior-Year Claim-of-Right Income Restoration Credit/Deduction Mechanics (> $3,000 Threshold)",
+        "url": "https://www.law.cornell.edu/uscode/text/26/1341",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through Jan. 1, 2027",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates departures occurring in a calendar tax year subsequent to the year in which the sign-on or retention cash bonus was paid and reported on Form W-2."
+    ],
+    "documents_not_reviewed": [
+      "State-by-state payroll deduction consent statutes (such as California Labor Code § 221/224 or New York Labor Law § 193) restricting unilateral final-paycheck offsets."
+    ],
+    "non_claims": [
+      "If an executive repays a sign-on bonus within the SAME calendar year it was paid, payroll departments can normally accept net-after-withholding repayment and reverse the withheld income and FICA taxes directly before issuing Form W-2."
+    ]
+  },
+  "detection_prompt": "Check every executive offer letter, sign-on bonus, relocation advance, and cash retention agreement for four items: (1) whether the retention window crosses December 31 into a subsequent tax year, (2) whether repayment demands 'the gross amount' rather than 'the net after-tax amount received' in cross-year departures, (3) whether repayment is cliff-based (100% on Day 364, as in Ingram Micro and Cboe) rather than daily/monthly prorated (Amgen), and (4) whether resignation for 'Good Reason' is exempt alongside termination 'without Cause.'",
+  "related_advisories": [
+    "LVE-2027-0015",
+    "LVE-2027-0017",
+    "LVE-2026-0098"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

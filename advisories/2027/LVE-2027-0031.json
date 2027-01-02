@@ -1,0 +1,350 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0031",
+  "revision": 1,
+  "pin": "LVE-2027-0031@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "instrument",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0031",
+  "json_url": "https://lve.litil.ai/LVE-2027-0031.json",
+  "legacy_aliases": [],
+  "title": "The Boston Generating 'Clear Beyond Peradventure' § 363 Sale-Objection Gap & Unsecured-Capacity Silent-Second Bypass",
+  "historical_tag": "(In re Boston Generating, LLC, 440 B.R. 302, Bankr. S.D.N.Y. 2010)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1064@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "New York / Title 11, U.S. Code",
+  "affected_instrument": "Boston Generating, LLC December 2006 Collateral Agency and Intercreditor Agreement §§ 3.1(b)(i), 3.1(c) & 3.1(g)(iv), adjudicated in In re Boston Generating, LLC, 440 B.R. 302 (Bankr. S.D.N.Y. Dec. 3, 2010) (Case No. 10-14419-scc)",
+  "proposition": "Although Boston Generating's 65-page First-Lien / Second-Lien Intercreditor Agreement granted the First-Lien Collateral Agent the 'exclusive right to enforce rights, exercise remedies ... and make determinations regarding the release, sale, disposition or restrictions with respect to the Collateral without any consultation with or the consent of' Second-Lien Lenders (§ 3.1(b)(i)), Section 3.1(g)(iv) preserved 2L's right to file objections asserting 'rights or interests available to unsecured creditors ... not inconsistent with the terms of this Agreement' and omitted an explicit ABA-Model Section 6.2 Section 363 sale-objection bar; in 440 B.R. 302, Judge Shelley C. Chapman held that any waiver of a junior lender's right to object to a pre-confirmation Section 363 all-asset sale must be 'clear beyond peradventure,' granting the $350 million Second-Lien group full standing to litigate bidding procedures and contest the $1.1 billion Constellation sale across every unsecured-creditor ground.",
+  "mechanics": [
+    "Under Section 3.1(b)(i) and Section 3.1(c) of Boston Generating's 2006 Intercreditor Agreement (governing ~$1.45 billion of 1L debt and $350 million of 2L debt), until Discharge of First-Lien Obligations, the First-Lien Agent held the 'exclusive right' to make determinations regarding the 'release, sale, disposition' of Collateral, and 2L's 'sole right ... with respect to the Collateral' was to hold a lien and receive residual proceeds, subject to Section 3.1(g)(iv)'s carve-out allowing 2L to assert 'rights or interests available to unsecured creditors ... not inconsistent with the terms of this Agreement.'",
+    "When the debtors moved to sell substantially all power-generating assets to Constellation Energy for ~$1.1 billion under 11 U.S.C. Section 363(b) and (f) (clearing 1L near the cusp of 2L value while leaving 2L out of the money and bypassing a Chapter 11 plan vote), First-Lien Agent Credit Suisse moved to strike 2L's bidding-procedure and sale objections for lack of standing as 'silent seconds,' and stipulated at oral argument that 1L's mere consent to a debtor-run Section 363(f)(2) sale was not an affirmative 'exercise of remedies.'",
+    "Ruling on December 3, 2010 (440 B.R. 302, slip op. at 24-28), Judge Chapman contrasted Boston Generating's ICA against Section 6.2 of the May 2010 ABA Model First Lien/Second Lien Intercreditor Agreement (65 Bus. Law. 809, 858-59) and held that '[i]f a secured lender seeks to waive its rights to object to a 363 sale, it must be clear beyond peradventure that it has done so,' concluding that even though permitting 2L to try to block a 1L-supported sale 'goes against the spirit of the subordination scheme,' the absence of an explicit Section 363 sale waiver across both secured and unsecured capacities gave 2L full standing to litigate a multi-week evidentiary sale trial (later reaffirmed by Judge Drain in Momentive, 518 B.R. at 750-52)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "boston-generating-unsecured-hat-363-bypass",
+        "mode": "contract",
+        "class_pin": "LVC-1064@1",
+        "scenario_title": "Second-Lien lenders defeat 'silent second' standing bar by asserting § 363(b) sale objections in their reserved capacity as unsecured creditors",
+        "premise": "Chapter 11 power-plant debtors launch a $1.1B pre-confirmation § 363 all-asset sale backed by $1.45B of First-Lien Lenders via § 363(f)(2) consent, leaving $350M of Second-Lien Lenders out of the money.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "boston-gen-2010",
+          "bokf-unsecured-2014",
+          "usc-11-510"
+        ],
+        "record_outcome": "First-Lien standing objection overruled in In re Boston Generating, LLC, 440 B.R. 302 (Bankr. S.D.N.Y. Dec. 3, 2010); 2L granted full trial standing (sale subsequently approved on evidentiary merits).",
+        "steps": [
+          {
+            "id": "debtor-363-sale-with-1l-consent",
+            "actor": "Chapter 11 Debtors & First-Lien Agent",
+            "clause_gate": "11 U.S.C. § 363(b), (f)(2) & ICA § 3.1(b)(i)",
+            "move": "File a pre-confirmation § 363 all-asset sale motion supported by First-Lien § 363(f)(2) consent rather than a direct 1L foreclosure action.",
+            "effect": "Takes the sale outside ICA 'exercise of remedies' standstill clauses while seeking to clear 2L liens.",
+            "source_refs": [
+              "boston-gen-2010"
+            ]
+          },
+          {
+            "id": "second-lien-unsecured-capacity-objection",
+            "actor": "Second-Lien Agent & Objecting 2L Lenders",
+            "clause_gate": "ICA § 3.1(g)(iv) ('rights or interests available to unsecured creditors')",
+            "move": "Object to bidding procedures and § 363(b) sale approval (challenging Lionel justification and sub rosa plan structure), framing all non-363(f) arguments as rights available to any unsecured creditor.",
+            "effect": "Forces contested bidding-procedure and multi-day evidentiary sale hearings despite 1L's 'exclusive right' over collateral sales under § 3.1(b)(i).",
+            "source_refs": [
+              "boston-gen-2010"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 narrows automatic out-of-court 2L releases and preserves 2L's UCC § 9-620 rights without closing senior-protective all-capacity § 363 sale waivers.",
+                "L2": "L2 governs split-collateral ABL/Term Borrowing-Base reserves and mixed-proceeds appraisals without overriding 1L/2L unsecured-creditor reservations."
+              },
+              "how_stopped": "L3 drafts the Section 6.4 § 363 bidding-procedure and sale-objection waiver 'clear beyond peradventure' across all creditor capacities (expressly including as an undersecured deficiency or general unsecured creditor) and subordinates the unsecured-creditor reservation to Section 6."
+            }
+          },
+          {
+            "id": "clear-beyond-peradventure-standing-ruling",
+            "actor": "U.S. Bankruptcy Court (S.D.N.Y.)",
+            "clause_gate": "Strict Waiver Standard (440 B.R. 302, slip op. at 25-27)",
+            "move": "Holds waivers of § 363 sale objections must be 'clear beyond peradventure' and refuses to enforce the unstated 'spirit' of silent-second subordination.",
+            "effect": "2L wins full standing to litigate both bidding procedures and the merits of the $1.1B sale.",
+            "source_refs": [
+              "boston-gen-2010",
+              "bokf-unsecured-2014"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "First-Lien procedural immunity against Second-Lien § 363 bidding-procedure and sale litigation",
+          "before_label": "Expected 'Silent Second' § 3.1(b) Monopoly",
+          "after_label": "Under 440 B.R. 302 Unsecured-Capacity Gap",
+          "closed_label": "Under L3 All-Capacity § 363 Waiver Rider",
+          "rows": [
+            {
+              "label": "1L insulation from 2L § 363 sale & bid-procedure challenges",
+              "before_text": "Assumed barred by 1L 'exclusive right' over sales",
+              "after_text": "Defeated (2L litigates full evidentiary trial via § 3.1(g)(iv))",
+              "closed_text": "Enforced clear beyond peradventure across all capacities",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 15,
+              "closed_weight": 95
+            },
+            {
+              "label": "2L Chapter 11 holdout & trial-delay leverage",
+              "before_text": "Silenced on collateral sale decisions",
+              "after_text": "Live across every § 363(b) unsecured-creditor ground",
+              "closed_text": "Extinguished as to 1L-approved § 363 sales",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 85,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "In re Boston Generating, LLC, 440 B.R. 302 (Bankr. S.D.N.Y. 2010); BOKF, N.A. v. JPMorgan Chase Bank, N.A., 518 B.R. 740 (Bankr. S.D.N.Y. 2014).",
+          "source_refs": [
+            "boston-gen-2010",
+            "bokf-unsecured-2014",
+            "usc-11-510"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "year",
+        "value": "2006"
+      },
+      "effective_date": {
+        "precision": "year",
+        "value": "2006"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2010-10-04"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2010-10-04"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2010-10-04"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2010-12-03"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Foundational SDNY 'clear beyond peradventure' strict-construction rule still governing 1L/2L unsecured-capacity reservations"
+      },
+      "history": [
+        {
+          "kind": "firstLitigatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2010-10-04"
+          },
+          "description": "At the Bidding Procedures Hearing in In re Boston Generating, LLC, Judge Chapman ruled that the 2006 Intercreditor Agreement contained no express bar against 2L bidding-procedure objections.",
+          "source_refs": [
+            "boston-gen-2010"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2010-12-03"
+          },
+          "description": "Judge Chapman issued her published 54-page opinion (440 B.R. 302), holding waivers of § 363 sale objections must be 'clear beyond peradventure' and recognizing 2L standing under § 3.1(g)(iv)'s unsecured-creditor reservation (before approving the $1.1B sale on the merits).",
+          "source_refs": [
+            "boston-gen-2010"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2014-10-14"
+          },
+          "description": "In BOKF v. JPMorgan (Momentive, 518 B.R. 740, slip op. at 12, 23), Judge Drain applied Boston Generating's unsecured-capacity preservation holding to dismiss senior claims challenging 2L cramdown and make-whole objections.",
+          "source_refs": [
+            "bokf-unsecured-2014"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "First-Lien Secured Lenders (represented by Credit Suisse AG, as First Lien Collateral Agent) backing an expedited debtor-run Chapter 11 Section 363 all-asset sale",
+      "moving_party": "Second-Lien Lenders ($350M tranche) pivoting into their reserved capacity 'as unsecured creditors' under Section 3.1(g)(iv) to contest Section 363 bidding procedures and sale approval",
+      "protection_summary": "Bargained-for 'silent second' Section 3.1(b)(i) & 3.1(c) exclusive First-Lien control over collateral sale, release, and disposition determinations.",
+      "protection_basis": "2006 Collateral Agency and Intercreditor Agreement §§ 3.1(b)(i) & 3.1(c), enforceable under 11 U.S.C. § 510(a).",
+      "holder_exposure": "Even where Section 3.1 gives 1L 'the exclusive right' to make determinations regarding collateral sales and restricts 2L's collateral rights solely to holding a lien, omitting an explicit Section 363 sale waiver that overrides the boilerplate 'rights available to unsecured creditors' carve-out lets 2L force a full evidentiary trial challenging Lionel business justification, sub rosa plan treatment, and auction procedures.",
+      "mover_optionality": "Out-of-the-money or cusp Second-Lien funds bypass 'silent second' collateral restrictions by dressing every Section 363(b) valuation and process attack in an unsecured deficiency-creditor hat to gain trial leverage and settlement optionality.",
+      "who": {
+        "value": "coalition",
+        "detail": "Second-Lien Agent and objecting Second-Lien Lenders acting collectively in the Chapter 11 sale contested matter.",
+        "source_refs": [
+          "boston-gen-2010"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered whenever a Chapter 11 debtor proposes a pre-confirmation Section 363(b) asset sale supported via First-Lien Section 363(f)(2) consent rather than direct 1L foreclosure.",
+        "source_refs": [
+          "boston-gen-2010"
+        ]
+      },
+      "text_basis": {
+        "value": "ambiguity",
+        "detail": "Section 3.1(b)(i) granted 1L exclusive sale-determination power without consulting 2L, while Section 3.1(g)(iv) preserved 2L's right to file objections 'available to unsecured creditors ... not inconsistent with the terms of this Agreement.'",
+        "source_refs": [
+          "boston-gen-2010"
+        ]
+      },
+      "notice": {
+        "value": "approval",
+        "detail": "Asserted via formal Chapter 11 bidding-procedure and Section 363 sale objections adjudicated by the Bankruptcy Court.",
+        "source_refs": [
+          "boston-gen-2010"
+        ]
+      },
+      "undo": {
+        "value": "reversible",
+        "detail": "Although 2L won full litigation standing (defeating 1L's silent-second bar), Judge Chapman overruled 2L's objections on the evidentiary merits under Lionel; in tighter liquidity cases, the delay and trial risk alone force senior-lender fee/tip concessions.",
+        "source_refs": [
+          "boston-gen-2010"
+        ]
+      },
+      "what_impaired": {
+        "value": "control",
+        "detail": "Breaks First-Lien lenders' bargained-for 'driver's seat' procedural monopoly over expedited Section 363 collateral dispositions.",
+        "source_refs": [
+          "boston-gen-2010"
+        ]
+      },
+      "extent": "limited",
+      "lawyer_sentence": "Because Boston Generating's Intercreditor Agreement gave first-lien lenders exclusive authority over collateral dispositions without explicitly waiving second-lien Section 363 sale objections across their reserved capacity as unsecured creditors, Judge Chapman held the waiver fell short of being 'clear beyond peradventure' and granted second-lien lenders full standing to litigate the $1.1 billion sale."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "boston-gen-2010",
+      "locator": "In re Boston Generating, LLC, 440 B.R. 302 (Bankr. S.D.N.Y. 2010) (slip op. at 24-25)",
+      "text": "Notwithstanding their agreement to be subordinated, second lien lenders do retain certain rights under a typical intercreditor agreement, including the right to appear and be heard in a bankruptcy case as unsecured creditors. This right includes making arguments that an unsecured creditor would have the standing (and the economic interest) to assert ... The Court should not and will not interpret it in a way that re-drafts or re-negotiates the Secured Parties' bargained-for rights. If a secured lender seeks to waive its rights to object to a 363 sale, it must be clear beyond peradventure that it has done so.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the right to appear and be heard in a bankruptcy case as unsecured creditors.",
+        "If a secured lender seeks to waive its rights to object to a 363 sale, it must be clear beyond peradventure that it has done so."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Judge Chapman's 'clear beyond peradventure' rule preserving Second-Lien standing to attack a 1L-backed Section 363 sale via reserved unsecured-creditor rights."
+    },
+    {
+      "source_ref": "boston-gen-2010",
+      "locator": "In re Boston Generating, LLC, 440 B.R. 302 (Bankr. S.D.N.Y. 2010) (slip op. at 27)",
+      "text": "Section 3.1(g)(iv) of the Intercreditor Agreement allows the Second Lien Agent to \"file any pleadings, objections, motions or agreements which assert rights or interests available to unsecured creditors of the Loan Parties arising under any Insolvency or Liquidation Proceeding or Applicable non-Bankruptcy Law, in each case not inconsistent with the terms of this Agreement . . . .\" ... Although I believe it goes against the spirit of the subordination scheme in the Intercreditor Agreement to allow the Second Lien Lenders to be heard and to attempt to block the disposition of the Collateral supported by the First Lien Agent, I am now (as I was at the Bid Procedures Hearing) constrained by the language of the Intercreditor Agreement.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "assert rights or interests available to unsecured creditors of the Loan Parties",
+        "Although I believe it goes against the spirit of the subordination scheme in the Intercreditor Agreement to allow the Second Lien Lenders to be heard",
+        "constrained by the language of the Intercreditor Agreement."
+      ],
+      "highlight_role": "documentary",
+      "caption": "Bankruptcy Court refusing to rescue senior lenders via the 'spirit' of silent-second subordination where the text left unsecured-creditor objections unwaived."
+    }
+  ],
+  "interpretation": {
+    "position": "Even an explicit Section 6.2 / 6.4 Section 363 sale waiver remains porous if drafted solely 'as a Second-Lien Secured Party' while Section 3.2 / 5.4 preserves 'all rights and objections available to an unsecured creditor,' because every undersecured 2L tranche holds a massive unsecured deficiency claim under 11 U.S.C. Section 506(a).",
+    "strongest_counterargument": "Preserving 2L's unsecured-creditor voice prevents an over-secured or par-focused 1L group from running a rushed, unmarketed Section 363 fire sale that needlessly wipes out enterprise value above the senior debt.",
+    "response": "Whether a deal team sits on the 1L or 2L side, ambiguity helps neither party: 2L lenders desiring valuation review should negotiate explicit open-auction floors (L1), whereas 1L lenders bargaining for true 'silent second' execution certainty must close the unsecured-capacity back door explicitly across all capacities (L3).",
+    "outcome": "upheld",
+    "source_refs": [
+      "boston-gen-2010",
+      "bokf-unsecured-2014",
+      "usc-11-510"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "U.S. Bankruptcy Court for the Southern District of New York precedent construing New York-law 1L/2L Intercreditor Agreements under 11 U.S.C. §§ 363 and 510(a) (440 B.R. 302, Dec. 3, 2010).",
+    "reviewed_sources": [
+      {
+        "id": "boston-gen-2010",
+        "kind": "opinion",
+        "title": "In re Boston Generating, LLC, 440 B.R. 302 (Bankr. S.D.N.Y. Dec. 3, 2010)",
+        "publisher": "U.S. Bankruptcy Court for the Southern District of New York",
+        "citation": "Case No. 10-14419-scc, 440 B.R. 302 (slip op. pp. 1-54)",
+        "pin_cite": "slip op. at 21-28 (Chapman, J., 'Clear Beyond Peradventure' Waiver Standard & Section 3.1(g)(iv) Unsecured-Creditor Standing Ruling)",
+        "url": "https://www.nysb.uscourts.gov/sites/default/files/opinions/201608_536_opinion.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Decided Dec. 3, 2010",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "bokf-unsecured-2014",
+        "kind": "opinion",
+        "title": "BOKF, N.A. v. JPMorgan Chase Bank, N.A. (In re MPM Silicones, LLC), 518 B.R. 740 (Bankr. S.D.N.Y. Oct. 14, 2014)",
+        "publisher": "U.S. Bankruptcy Court for the Southern District of New York",
+        "citation": "Adv. Proc. No. 14-08247-rdd, 518 B.R. 740 (slip op. pp. 12-23)",
+        "pin_cite": "slip op. at 12, 23 (Drain, J., Applying Boston Generating Unsecured-Creditor Reservation Against Senior Intercreditor Claims)",
+        "url": "https://www.nysb.uscourts.gov/sites/default/files/opinions/251423_60_opinion.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Decided Oct. 14, 2014",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-510",
+        "kind": "statute",
+        "title": "11 U.S.C. § 510: Subordination",
+        "publisher": "Office of the Law Revision Counsel (via Cornell LII)",
+        "citation": "11 U.S.C. § 510(a)",
+        "pin_cite": "Enforceability of Subordination Agreements in Title 11 Cases Under Applicable Nonbankruptcy Law",
+        "url": "https://www.law.cornell.edu/uscode/text/11/510",
+        "retrieved_date": "2027-01-01",
+        "version": "Current through Jan. 2027",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies to first-generation and mid-market 1L/2L ICAs that either omit an explicit Section 6.4 Section 363 sale waiver or phrase the Section 363 waiver solely 'as holder of a Lien / as a Secured Party' while retaining an unqualified Section 3.1(g) / 5.4 unsecured-creditor carve-out (note that even the 2010 ABA Model § 6.2 quoted at slip op. p. 25 opened with 'Second Lien Agent, as holder of a Lien on the Collateral,' prompting modern post-Boston Generating overrides 'in any capacity, including as an unsecured creditor')."
+    ],
+    "documents_not_reviewed": [
+      "District Court appellate dismissal filings following consummation of the Constellation Energy sale."
+    ],
+    "non_claims": [
+      "Boston Generating did not invalidate explicit all-capacity Section 363 sale-objection waivers; rather, it established the strict-construction benchmark requiring senior lenders to draft such waivers 'clear beyond peradventure' across both secured and unsecured capacities."
+    ]
+  },
+  "detection_prompt": "Cross-check two clauses in every 1L/2L Intercreditor Agreement: (1) the Section 6.2 / 6.4 Section 363 sale-objection waiver (does it bind 2L 'as holder of a Lien' only, or 'in any capacity, including as an unsecured or deficiency creditor'?) and (2) the Section 3.1(g) / 3.2 / 5.4 'Rights as Unsecured Creditors' reservation (is it expressly subordinated to every Section 6 bankruptcy waiver, or merely qualified by vague 'not inconsistent with this Agreement' language?).",
+  "related_advisories": [
+    "LVE-2027-0028",
+    "LVE-2027-0030",
+    "LVE-2026-0042"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

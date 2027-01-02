@@ -1,0 +1,336 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0003",
+  "revision": 1,
+  "pin": "LVE-2027-0003@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0003",
+  "json_url": "https://lve.litil.ai/LVE-2027-0003.json",
+  "legacy_aliases": [],
+  "title": "The Fermi / Texas Tech & Sky Harbour Ground-Lease 'New Lease' Sovereign-Immunity Override, Back-Rent Assumption & Un-Noticed 30-Day Cutoff",
+  "historical_tag": "(Fermi / Texas Tech Campus Ground Lease, Dec. 2026; Sky Harbour / MWAA Ground Lease, 2024)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1061@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Public Law & Preemption",
+    "Bankruptcy & Civil Procedure"
+  ],
+  "governing_law": "Texas / Virginia & Federal Compact (Public-Authority Commercial Ground Leases)",
+  "affected_instrument": "Fermi SPE, LLC (Fermi Inc.) & The Texas Tech University System Amended and Restated Ground Lease Agreement §§ 15.03, 15.04, 15.05 & 18.17(a)-(b) (Form 8-K EX-10.1, dated Dec. 29, 2026, filed Dec. 30, 2026; 4,523-Acre Nuclear & AI Data-Center Campus) paired with IAD Hangars LLC (Sky Harbour Group Corp.) & Metropolitan Washington Airports Authority Deed of Ground Lease Art. 11 §§ C, D & G (Form 10-Q EX-10.1, dated May 2024, filed Aug. 13, 2024)",
+  "proposition": "Project and leasehold lenders financing billion-dollar infrastructure on public-university or airport ground leases rely on the Leasehold Mortgagee 'New Lease' covenant to resurrect their collateral if the ground tenant defaults or rejects the lease in Chapter 11; yet in Fermi Inc.'s December 29, 2026 4,523-acre nuclear and AI data-center campus Ground Lease with the Texas Tech University System, Article 15's promise of an 'enforceable' New Lease (already conditioned on the Mortgagee paying 100% of Tenant's pre-foreclosure back Rent) is overridden by Section 18.17(b) ('Notwithstanding anything to the contrary in this Lease ... no provision in this Lease ... shall constitute a waiver of Landlord's or the State of Texas' (i) sovereign immunity to suit; [or] (ii) sovereign immunity against the recovery of money damages'), while Sky Harbour's MWAA Airport Deed of Ground Lease forfeits the New Lease right 'within thirty (30) days after such termination, rejection or disaffirmance' without requiring Lessor to deliver any written termination notice to start the 30-day clock and omits priority protection over intervening fee liens.",
+  "mechanics": [
+    "Under Fermi SPE, LLC's December 29, 2026 Amended and Restated Ground Lease Agreement with The Texas Tech University System ('TTUS', an agency of the State of Texas leasing 4,523 acres in Carson County, Texas for nuclear, solar, gas, and hyperscale AI data-center facilities), Section 15.04 promises any Leasehold Mortgagee a replacement 'New Lease' enjoying original priority if requested within 90 days of termination, foreclosure, or bankruptcy rejection, provided the Mortgagee pays 100% of all unpaid Tenant Rent accrued prior to execution ('even if such Rent became due before the period that any such Mortgagee became the owner of the Leasehold Estate' under § 15.03) and cures all susceptible non-monetary defaults within 120 days, and Section 15.05 declares its anti-termination protection 'shall be enforceable by such Mortgagee.'",
+    "Eleven pages later, however, Section 18.17 ('Landlord's Legal Limitations') opens with a global super-override ('Notwithstanding anything to the contrary in this Lease or any Related Agreements') and decrees in Section 18.17(b) that 'Notwithstanding any provision in this Lease or any Related Agreements specifying remedies to which Landlord or Tenant shall be entitled, or stating that Landlord consents to jurisdiction of any court, no provision in this Lease or any Related Agreements shall constitute nor is it intended to constitute a waiver of Landlord's or the State of Texas' (i) sovereign immunity to suit; (ii) sovereign immunity against the recovery of money damages,' barring a Leasehold Mortgagee under Texas sovereign-immunity doctrine (absent legislative permission under Tex. Civ. Prac. & Rem. Code Ch. 107) from suing TTUS for specific performance or damages if the state agency refuses to execute a New Lease after tenant default.",
+    "Compounding leasehold-lender fragility on public ground leases, Sky Harbour's MWAA Deed of Ground Lease (EX-10.1, filed Aug. 13, 2024, Art. 11 § G) requires the Leasehold Mortgagee to request a new lease in writing 'within thirty (30) days after such termination, rejection or disaffirmance,' starting the 30-day forfeiture clock from the underlying bankruptcy rejection or lease termination event itself rather than from Lessor's delivery of written notice to the Leasehold Mortgagee, while Art. 11 §§ C-D subordinate the Leasehold Mortgage unconditionally to Lessor's rights and omit Fermi-style priority language elevating the new lease over intervening fee encumbrances."
+  ],
+  "poc": {
+    "version": 1,
+    "legal_qualification": {
+      "text": "Texas agencies cannot waive sovereign immunity from suit by private contract absent express statutory or legislative authorization under Texas constitution and Supreme Court of Texas precedent, leaving contractual L2 riders effective only where paired with statutory P3/suable-conduit authority, whereas noticed 60-day New Lease windows and intervening-lien subordination close private and compact-authority ground-lease traps directly.",
+      "source_refs": [
+        "fermi-ttus-ground-lease",
+        "sky-harbour-mwaa-ground-lease"
+      ]
+    },
+    "paths": [
+      {
+        "id": "ground-lease-new-lease-sovereign-and-cutoff-trap",
+        "mode": "contract",
+        "class_pin": "LVC-1061@1",
+        "scenario_title": "Tenant Chapter 11 § 365 rejection strands Leasehold Mortgagee behind un-noticed 30-day cutoff and state sovereign immunity to suit",
+        "premise": "A special-purpose campus developer borrows $500M secured by a Leasehold Mortgage to build power and data-center facilities on public ground-leased land, defaults during construction cost overruns, and rejects the Ground Lease under 11 U.S.C. § 365(a).",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "fermi-ttus-ground-lease",
+          "sky-harbour-mwaa-ground-lease"
+        ],
+        "record_outcome": "Clauses active verbatim in Fermi / TTUS A&R Ground Lease §§ 15.04 & 18.17(b) (filed Dec. 30, 2026) and Sky Harbour / MWAA Deed of Ground Lease Art. 11 § G (filed Aug. 13, 2024).",
+        "steps": [
+          {
+            "id": "chapter-11-ground-lease-rejection",
+            "actor": "Debtor Ground Tenant",
+            "clause_gate": "11 U.S.C. § 365(a) & Ground Lease § 15.04 / Art. 11 § G",
+            "move": "Rejects the Ground Lease in Chapter 11 while owing accrued pre-petition Rent and leaving partially completed campus improvements on the land.",
+            "effect": "Terminates Tenant's leasehold interest and immediately starts an un-noticed 30-day (Sky Harbour) or 90-day (Fermi) New Lease request clock.",
+            "source_refs": [
+              "fermi-ttus-ground-lease",
+              "sky-harbour-mwaa-ground-lease"
+            ]
+          },
+          {
+            "id": "cutoff-or-sovereign-immunity-refusal",
+            "actor": "Public Ground Lessor",
+            "clause_gate": "Sky Harbour Art. 11 § G (30-Day Clock) & Fermi § 18.17(b) (Sovereign Immunity)",
+            "move": "Refuses to execute a New Lease on original economic terms after Day 30 (where no separate Lessor notice was sent) or disputes cure compliance and moves to dismiss Leasehold Mortgagee's specific-performance suit on sovereign immunity.",
+            "effect": "Blocks judicial compulsion of the Section 15.04 New Lease despite Section 15.05's 'enforceable by such Mortgagee' text.",
+            "source_refs": [
+              "fermi-ttus-ground-lease",
+              "sky-harbour-mwaa-ground-lease"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses CMBS appraisal flips, CRE lockbox sweeps, and mezzanine intercreditor cures, leaving ground-lease New Lease notice triggers and sovereign-immunity barriers untouched."
+              },
+              "how_stopped": "L2 routes ground title through a suable or statutorily waived lessor entity, starts a 60-day New Lease election window strictly upon Leasehold Mortgagee's receipt of Lessor's written Notice of Termination, and locks original recording-date priority over intervening fee liens."
+            }
+          },
+          {
+            "id": "vertical-collateral-reversion",
+            "actor": "Ground Lessor",
+            "clause_gate": "Ground Lease Reversion & Non-Subordination Clause",
+            "move": "Retains unencumbered fee and reversionary title to the premises and vertical improvements free of the extinguished Leasehold Mortgage.",
+            "effect": "Leasehold project lenders suffer total loss of real-property collateral security.",
+            "source_refs": [
+              "fermi-ttus-ground-lease",
+              "sky-harbour-mwaa-ground-lease"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Leasehold Mortgagee collateral recovery on $500M vertical build following Tenant § 365 rejection",
+          "before_label": "Promised Art. 15 New Lease Security",
+          "after_label": "Under § 18.17(b) Immunity / 30-Day Clock",
+          "closed_label": "Under L2 Suable-Conduit & Notice Rider",
+          "rows": [
+            {
+              "label": "Enforceable replacement leasehold collateral value",
+              "before_text": "100% ($500M improvements preserved under New Lease)",
+              "after_text": "$0 if 30-day un-noticed clock lapses or suit barred",
+              "closed_text": "100% enforceable via 60-day noticed window + immunity waiver",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 0,
+              "closed_weight": 95
+            },
+            {
+              "label": "Fee owner windfall / hold-up leverage over lenders",
+              "before_text": "Bound to issue same-terms New Lease within 30 days",
+              "after_text": "Unreviewable refusal behind sovereign immunity or Day-31 lapse",
+              "closed_text": "Compellable by specific performance with original lien priority",
+              "polarity": "mover-gain",
+              "before_weight": 10,
+              "after_weight": 95,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Fermi / Texas Tech University System A&R Ground Lease §§ 15.03-15.05 & 18.17(b) (EX-10.1, Dec. 30, 2026); Sky Harbour / MWAA Ground Lease Art. 11 § G (EX-10.1, Aug. 13, 2024).",
+          "source_refs": [
+            "fermi-ttus-ground-lease",
+            "sky-harbour-mwaa-ground-lease"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-12-29"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-12-29"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2024-2026 public-authority commercial ground leases on SEC EDGAR"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-12-30"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated December 2026 Fermi / TTUS and 2024 Sky Harbour / MWAA ground-lease filings as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR ground-lease discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Open structural collision in state-university, port, and airport leasehold-financed ground leases"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2024-08-13"
+          },
+          "description": "Sky Harbour Group Corp. filed the MWAA Dulles Deed of Ground Lease (EX-10.1) containing the un-noticed 30-day post-termination/rejection New Lease cutoff without intervening-lien priority.",
+          "source_refs": [
+            "sky-harbour-mwaa-ground-lease"
+          ]
+        },
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-12-29"
+          },
+          "description": "Fermi SPE, LLC and The Texas Tech University System executed the Amended and Restated Ground Lease Agreement pairing Article 15 New Lease protections with Section 18.17(b)'s full reservation of Texas sovereign immunity to suit and damages (filed Dec. 30, 2026 on Form 8-K EX-10.1).",
+          "source_refs": [
+            "fermi-ttus-ground-lease"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Statutorily Closed in Part",
+  "profiles": [
+    {
+      "protected_party": "Leasehold Mortgagees, Private Activity Bondholders, and project-finance lenders funding vertical data-center, power, or aviation improvements on ground-leased public land",
+      "moving_party": "State-agency or airport-authority Ground Lessor (TTUS or MWAA) refusing New Lease execution, invoking sovereign immunity to suit, or enforcing an expired 30-day post-rejection cutoff",
+      "protection_summary": "Surviving independent contractual right to obtain a replacement New Lease of identical term and priority upon Tenant default or Bankruptcy Code § 365 lease rejection.",
+      "protection_basis": "Fermi / TTUS Ground Lease §§ 15.04-15.06 and Sky Harbour / MWAA Deed of Ground Lease Art. 11 §§ G & I.",
+      "holder_exposure": "If the developer SPV files Chapter 11 and rejects the Ground Lease, a 30-day un-noticed election window (Sky Harbour Art. 11 § G) can expire silently before project bondholders organize a credit-bid vehicle, or (even after timely request and tender of millions in pre-foreclosure back rent) a state-agency lessor (Fermi § 18.17(b)) can assert sovereign immunity to dismiss any judicial suit seeking specific performance or damages, wiping out billions in vertical improvements that revert to the fee owner.",
+      "mover_optionality": "Public fee owner captures completed vertical campus infrastructure free of leasehold debt if the 30-day un-noticed window lapses or forces dramatic rent renegotiations behind an unwaived sovereign-immunity shield.",
+      "who": {
+        "value": "unilateral",
+        "detail": "State-agency Lessor invokes Section 18.17(b) sovereign immunity to suit on motion to dismiss, or airport Lessor enforces automatic lapse 30 days after bankruptcy rejection.",
+        "source_refs": [
+          "fermi-ttus-ground-lease",
+          "sky-harbour-mwaa-ground-lease"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered upon Tenant default termination or Chapter 11 § 365 rejection, subject to a strict 30-day (Sky Harbour) or 90-day (Fermi) post-event election window and full back-rent payment.",
+        "source_refs": [
+          "fermi-ttus-ground-lease",
+          "sky-harbour-mwaa-ground-lease"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Direct collision in Fermi EX-10.1 between §§ 15.04-15.05 ('shall be enforceable by such Mortgagee') and § 18.17(b) ('Notwithstanding anything to the contrary ... no provision ... shall constitute a waiver of Landlord's ... sovereign immunity to suit'); express un-noticed 30-day clock in Sky Harbour Art. 11 § G.",
+        "source_refs": [
+          "fermi-ttus-ground-lease",
+          "sky-harbour-mwaa-ground-lease"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Sky Harbour Art. 11 § G runs the 30-day forfeiture clock from 'such termination, rejection or disaffirmance' itself rather than from written notice by Lessor to Leasehold Mortgagee.",
+        "source_refs": [
+          "sky-harbour-mwaa-ground-lease"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once the 30/90-day New Lease window expires or a state court dismisses a specific-performance suit on sovereign immunity, leasehold collateral vanishes and vertical improvements accrete to the fee owner.",
+        "source_refs": [
+          "fermi-ttus-ground-lease",
+          "sky-harbour-mwaa-ground-lease"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Extinguishes the entire leasehold estate securing project debt (or subordinates a New Lease to intervening fee liens where priority survival is omitted).",
+        "source_refs": [
+          "fermi-ttus-ground-lease",
+          "sky-harbour-mwaa-ground-lease"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Article 15 of Fermi's 4,523-acre nuclear and AI ground lease promises project lenders an 'enforceable' New Lease if the developer defaults, yet Section 18.17(b) overrides the entire lease to preserve Texas sovereign immunity against both lawsuits and money damages, while Sky Harbour's airport ground lease starts a fatal 30-day New Lease forfeiture clock on the day of bankruptcy rejection without requiring the landlord to send notice."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "fermi-ttus-ground-lease",
+      "locator": "Fermi / Texas Tech University System A&R Ground Lease (EX-10.1), §§ 15.04(b)(i) & 18.17(b)",
+      "text": "(b) The New Lease shall be executed within thirty (30) days after receipt by Landlord of written notice of the Mortgagee's election to enter into a New Lease, provided such Mortgagee: (i) pays to Landlord all Rent and other monetary charges payable by Tenant under the terms of this Lease up to the date of execution of the New Lease, as if this Lease or applicable interest therein had not been terminated, foreclosed, rejected or disaffirmed ... (b) Privileges and Immunities . Landlord is an agency of the State of Texas and nothing in this Lease will be construed as a waiver or relinquishment by Landlord of its right to claim such exemptions, privileges, and immunities as may be provided by the Constitution of the State of Texas or any other applicable law. Notwithstanding any provision in this Lease or any Related Agreements specifying remedies to which Landlord or Tenant shall be entitled, or stating that Landlord consents to jurisdiction of any court, no provision in this Lease or any Related Agreements shall constitute nor is it intended to constitute a waiver of Landlord's or the State of Texas' (i) sovereign immunity to suit; (ii) sovereign immunity against the recovery of money damages; or (iii) right to a jury trial for any issue arising under this Lease.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "pays to Landlord all Rent and other monetary charges payable by Tenant under the terms of this Lease up to the date of execution of the New Lease",
+        "no provision in this Lease or any Related Agreements shall constitute nor is it intended to constitute a waiver of Landlord's or the State of Texas' (i) sovereign immunity to suit; (ii) sovereign immunity against the recovery of money damages"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "December 29, 2026 hyperscale campus Ground Lease requiring full back-rent cure for a New Lease while overriding all lease remedies to preserve Texas sovereign immunity to suit and money damages."
+    },
+    {
+      "source_ref": "sky-harbour-mwaa-ground-lease",
+      "locator": "Sky Harbour / MWAA Deed of Ground Lease (EX-10.1), Art. 11 § G",
+      "text": "G. Lease to Leasehold Mortgagee . If this Lease is terminated for any reason, or in the event this Lease is rejected or disaffirmed pursuant to any bankruptcy, insolvency or other law affecting creditor's rights, Lessor, upon Leasehold Mortgagee's written request made within thirty (30) days after such termination, rejection or disaffirmance, will promptly deliver a new lease of the Premises to Leasehold Mortgagee for the remainder of the Term upon the same terms as this Lease (except for terms that must be modified to reflect such termination, modification or disaffirmance).",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "upon Leasehold Mortgagee's written request made within thirty (30) days after such termination, rejection or disaffirmance"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Airport Ground Lease starting a 30-day New Lease forfeiture clock directly from termination or bankruptcy rejection without requiring a written Lessor notice trigger or intervening-lien priority."
+    }
+  ],
+  "interpretation": {
+    "position": "A Leasehold Mortgagee 'New Lease' covenant is only as financeable as its judicial remedy and notice clock: an end-of-lease sovereign-immunity reservation (Fermi § 18.17(b)) turns specific performance into an unenforceable promise, while an un-noticed 30-day post-rejection cutoff (Sky Harbour Art. 11 § G) risks total collateral forfeiture during syndicate coordination.",
+    "strongest_counterargument": "State university regents lack unilateral authority under Texas law to waive sovereign immunity by contract without statutory authorization, and public airport authorities require rapid 30-day certainty after tenant bankruptcy to re-let airside hangar infrastructure.",
+    "response": "Where a state agency lacks direct immunity-waiver power, financeable ground-lease structures either route fee or master-lease title through a suable development corporation / legislatively authorized P3 statute or require ultra-vires ministerial-duty mandamus covenants, and starting a 60-day clock from Lessor's written Notice of Termination costs an airport authority zero delay.",
+    "outcome": "untested",
+    "source_refs": [
+      "fermi-ttus-ground-lease",
+      "sky-harbour-mwaa-ground-lease"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Texas state-university agency ground lease (Dec. 29, 2026) and Virginia/MWAA public airport authority ground lease (Aug. 13, 2024) filed on SEC EDGAR.",
+    "reviewed_sources": [
+      {
+        "id": "fermi-ttus-ground-lease",
+        "kind": "agreement",
+        "title": "Fermi Inc. Form 8-K Exhibit 10.1 (Amended and Restated Ground Lease Agreement between The Texas Tech University System and Fermi SPE, LLC dated Dec. 29, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002071778, Acc. No. 0001213900-26-133866, EX-10.1",
+        "pin_cite": "§§ 15.03-15.06 (pp. 48-50, Foreclosure, Back-Rent Liability & New Lease to Mortgagee) & § 18.17(a)-(b) (p. 60, Non-Waiver of Texas Sovereign Immunity to Suit & Damages)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2071778/000121390026133866/ea031676501ex10-1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Dec. 30, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sky-harbour-mwaa-ground-lease",
+        "kind": "agreement",
+        "title": "Sky Harbour Group Corp. Form 10-Q Exhibit 10.1 (Deed of Ground Lease between Metropolitan Washington Airports Authority and IAD Hangars LLC)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001823587, Acc. No. 0001437749-24-026368, EX-10.1",
+        "pin_cite": "Art. 11 §§ B, C, D & G (pp. 11-14, PAB Leasehold Mortgage Subordination & 30-Day Post-Termination/Rejection New Lease Request Cutoff)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1823587/000143774924026368/ex_686491.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Aug. 13, 2024",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates judicial enforceability by a third-party Leasehold Mortgagee absent a special Texas legislative resolution consenting to suit under Tex. Civ. Prac. & Rem. Code Ch. 107."
+    ],
+    "documents_not_reviewed": [
+      "Unrecorded Section 15.07 Non-Disturbance Agreements or Texas Gov't Code Ch. 2260 administrative claim protocols (which do not authorize specific performance of real-property conveyances by a non-contracting mortgagee)."
+    ],
+    "non_claims": [
+      "Unlike Sky Harbour's MWAA Ground Lease, Fermi's Section 15.04(b) & 15.06 expressly grant a 90-day election window and subordinate Fee Mortgages to any New Lease, whereas MWAA carries a statutory sue-and-be-sued compact charter lacking TTUS's Texas constitutional sovereign immunity."
+    ]
+  },
+  "detection_prompt": "In every ground-leased project-finance, data-center, energy, or bond transaction, cross-check the Leasehold Mortgagee article against Miscellaneous / Government Provisions: (1) does the ground lessor reserve state or tribal sovereign immunity to suit and damages notwithstanding Article 15 remedies, (2) does the 30-to-90-day New Lease election period run from written notice delivered by Lessor to Leasehold Mortgagee or silently from the date of bankruptcy rejection itself, (3) must the Mortgagee pay unmitigated pre-foreclosure back rent, and (4) does the New Lease expressly prime intervening Fee Mortgages and liens?",
+  "related_advisories": [
+    "LVE-2026-0083",
+    "LVE-2026-0084",
+    "LVE-2027-0005"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,365 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0026",
+  "revision": 1,
+  "pin": "LVE-2027-0026@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0026",
+  "json_url": "https://lve.litil.ai/LVE-2027-0026.json",
+  "legacy_aliases": [],
+  "title": "The Bankruptcy § 559 Repo Safe-Harbor Stay Exemption vs. § 562 Frozen-Market DCF Deficiency Zero-Out",
+  "historical_tag": "(In re American Home Mortgage Holdings, Inc. / Calyon, 3d Cir. 2011; 11 U.S.C. §§ 559 & 562)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1063@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Securities & Derivatives",
+    "Credit & Indentures"
+  ],
+  "governing_law": "United States Bankruptcy Code (11 U.S.C. §§ 101(47), 559 & 562) / New York",
+  "affected_instrument": "American Home Mortgage $1.144 Billion Mortgage Loan Master Repurchase Agreement with Calyon New York Branch (now Crédit Agricole CIB), adjudicated in In re American Home Mortgage Holdings, Inc., 637 F.3d 246 (3d Cir. Feb. 16, 2011) (affirming 411 B.R. 181, Bankr. D. Del. 2009, following safe-harbor rulings at 379 B.R. 503 & 388 B.R. 69, Bankr. D. Del. 2008) under 11 U.S.C. §§ 559 and 562",
+  "proposition": "Dressing a $1.2 billion mortgage warehouse line as a 'Master Repurchase Agreement' rather than a secured loan triggers a double-edged statutory guillotine under the 2005 BAPCPA safe harbors: against the borrower estate, 11 U.S.C. §§ 101(47) and 559 exempt the repo buyer from the automatic stay and strip away UCC Article 9 'commercial reasonableness' disposition limits immediately upon default; yet against the repo buyer, when Calyon seized and held ~5,700 performing/subprime mortgages ($1,143,840,204.36 Repurchase Price) on the August 1, 2007 Acceleration Date and invoked 11 U.S.C. § 562(b) to delay measuring its deficiency claim until August 2008 (arguing the frozen 2007 market lacked 'commercially reasonable determinants of value' so it could claim a $500M+ distressed-sale deficiency), the Third Circuit in 637 F.3d 246 held that 'commercially reasonable determinants of value' under § 562(a) includes an Acceleration-Date Discounted Cash Flow (DCF) valuation exceeding the $1.144B Repurchase Price, wiping out 100% of Calyon's unsecured deficiency claim ($0 recovery) to prevent the 'moral hazard' of turning the debtor into a free downside insurer.",
+  "mechanics": [
+    "Under a November 2006 Master Repurchase Agreement, Calyon New York Branch financed roughly 5,700 mortgage loans across all 50 states ($1,143,840,204.36 Repurchase Price). On August 1, 2007 (five days before American Home Mortgage's August 6, 2007 Chapter 11 filing), Calyon accelerated the MRA. In early 2008 declaratories (379 B.R. 503; 388 B.R. 69), Judge Sontchi held that an MRA satisfying 11 U.S.C. § 101(47)'s text enjoys absolute § 559 automatic-stay immunity without recharacterization into a secured loan and free of UCC Article 9 commercial-reasonableness policing, allowing repo buyers to seize or fire-sell whole-loan portfolios immediately while destroying a mortgage originator's reorganization.",
+    "Having taken full stay-exempt control of the 5,700 mortgage loans on August 1, 2007 without selling into the August 2007 subprime liquidity freeze, Calyon filed four identical proofs of claim asserting a massive unsecured deficiency measured more than a year later (August 15, 2008, after whole-loan prices plunged to ~$640M-$680M). Calyon argued that 'commercially reasonable determinants of value' in 11 U.S.C. § 562 meant exclusively market/sale prices, and because August 2007 secondary bids were dysfunctional, § 562(b) postponed damage measurement until August 15, 2008.",
+    "Writing for a unanimous Third Circuit panel (637 F.3d 246, 255-58; Rendell, J., concurring), Judge Sloviter rejected Calyon's sale-price-only construction of § 562, holding that § 559 (governing excess liquidation proceeds) and § 562 (governing deficiency damages) do not conflict, that Congress deliberately chose the broad plural phrase 'commercially reasonable determinants of value' rather than 'market prices,' and that the Debtor's expert DCF valuation ($1.16B+ cash-flow present value on August 1, 2007) was a valid commercially reasonable determinant on the Acceleration Date, eliminating Calyon's $500M+ deficiency claim in full and blocking the 'moral hazard' of letting a safe-harbored repo buyer hold seized collateral risk-free at the estate's expense."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "ahm-calyon-559-seizure-and-562-dcf-zero-out",
+        "mode": "contract",
+        "class_pin": "LVC-1063@1",
+        "scenario_title": "Calyon seizes $1.144B mortgage portfolio free of stay under § 559, then loses $500M+ delayed deficiency claim to § 562 DCF valuation",
+        "premise": "Repo Buyer accelerates a $1,143,840,204.36 Master Repurchase Agreement covering ~5,700 mortgages five days before Chapter 11 during the August 2007 subprime market freeze, retains the loans for a year, and files $500M+ deficiency proofs of claim measured as of August 15, 2008.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "ahm-3dcir-2011",
+          "usc-11-559",
+          "usc-11-562"
+        ],
+        "record_outcome": "Stay exemption granted under 11 U.S.C. § 559 (379 B.R. 503); $500M+ deficiency claims disallowed in full ($0 deficiency) under 11 U.S.C. § 562(a) DCF valuation, affirmed at 637 F.3d 246 (3d Cir. Feb. 16, 2011).",
+        "steps": [
+          {
+            "id": "repo-acceleration-and-559-stay-exemption",
+            "actor": "Calyon New York Branch (Repo Buyer)",
+            "clause_gate": "11 U.S.C. §§ 101(47) & 559 MRA Safe Harbor",
+            "move": "Accelerates the $1,143,840,204.36 MRA on Aug. 1, 2007 and obtains declaratory relief exempting the 5,700 mortgage loans from the § 362 automatic stay and UCC Article 9.",
+            "effect": "Strips American Home Mortgage of its core $1.144B loan portfolio immediately without reorganization stay protection.",
+            "source_refs": [
+              "ahm-3dcir-2011",
+              "usc-11-559"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 pre-default margin-call blockers and independent appraisals cease operating once an insolvency or payment Event of Default triggers MRA acceleration.",
+                "L2": "L2 reserve cure windows and segregated custody do not alter statutory 11 U.S.C. § 101(47) / § 559 safe-harbor characterization in Chapter 11."
+              },
+              "how_stopped": "L3 documents illiquid whole-loan lines as true UCC Article 9 secured credit facilities outside § 101(47) where reorganization stay and § 9-610 protections are intended, or locks in an explicit Acceleration-Date DCF/three-dealer valuation floor governing § 562 close-outs."
+            }
+          },
+          {
+            "id": "delayed-562b-deficiency-gambit",
+            "actor": "Calyon New York Branch",
+            "clause_gate": "11 U.S.C. § 562(b) Delayed Measurement Exception",
+            "move": "Holds the portfolio for 12+ months through deeper 2008 housing declines and claims August 2007 market dysfunction postponed valuation to Aug. 15, 2008, asserting $500M+ in unsecured deficiency claims.",
+            "effect": "Attempts to shift 12 months of post-seizure macro housing decline onto general unsecured creditors.",
+            "source_refs": [
+              "ahm-3dcir-2011",
+              "usc-11-562"
+            ]
+          },
+          {
+            "id": "third-circuit-dcf-deficiency-disallowance",
+            "actor": "Chapter 11 Debtor & Third Circuit",
+            "clause_gate": "11 U.S.C. § 562(a) ('Commercially Reasonable Determinants of Value')",
+            "move": "Adopts Acceleration-Date DCF cash-flow valuation exceeding the $1,143,840,204.36 Repurchase Price on Aug. 1, 2007 and affirms total disallowance of Calyon's deficiency proofs of claim.",
+            "effect": "Calyon's unsecured deficiency recovery drops to $0, confining its recovery strictly to the seized loans.",
+            "source_refs": [
+              "ahm-3dcir-2011",
+              "usc-11-562"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Borrower stay protection & Repo Buyer deficiency claim on $1.144B accelerated mortgage portfolio",
+          "before_label": "Article 9 Secured Loan Baseline",
+          "after_label": "Under § 559 Seizure + § 562(b) Bid",
+          "closed_label": "637 F.3d 246 Holding / L3 Structure",
+          "rows": [
+            {
+              "label": "Debtor automatic-stay & UCC § 9-610 disposition shield",
+              "before_text": "Protected by § 362 stay & Article 9 reasonableness",
+              "after_text": "Stripped completely on Day 1 under 11 U.S.C. § 559",
+              "closed_text": "Preserved when structured as L3 Article 9 credit facility",
+              "polarity": "protected-loss",
+              "before_weight": 90,
+              "after_weight": 0,
+              "closed_weight": 90
+            },
+            {
+              "label": "Calyon post-seizure 2008 delayed deficiency claim",
+              "before_text": "Measured at court-supervised foreclosure/plan value",
+              "after_text": "$500M+ claimed via 1-year § 562(b) market-freeze delay",
+              "closed_text": "$0 deficiency (zeroed by Aug. 1, 2007 DCF mark under § 562(a))",
+              "polarity": "mover-gain",
+              "before_weight": 30,
+              "after_weight": 95,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "In re American Home Mortgage Holdings, Inc., 637 F.3d 246 (3d Cir. Feb. 16, 2011); 11 U.S.C. §§ 559 & 562.",
+          "source_refs": [
+            "ahm-3dcir-2011",
+            "usc-11-559",
+            "usc-11-562"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2006-11-21"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2005-10-17"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2007-08-01"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2007-08-06"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2008-01-04"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2011-02-16"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Binding Third Circuit statutory precedent governing 11 U.S.C. §§ 559 and 562 repo safe-harbor close-outs"
+      },
+      "history": [
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2005-10-17"
+          },
+          "description": "BAPCPA (Pub. L. No. 109-8, § 910) took effect, expanding 11 U.S.C. § 101(47) and § 559 to whole mortgage loans and enacting 11 U.S.C. § 562 governing close-out damage measurement dates.",
+          "source_refs": [
+            "usc-11-559",
+            "usc-11-562",
+            "ahm-3dcir-2011"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2007-08-01"
+          },
+          "description": "Calyon accelerated the $1,143,840,204.36 mortgage loan Repurchase Agreement five days before American Home Mortgage filed Chapter 11 (Aug. 6, 2007), obtained § 559 stay exemption, retained the 5,700 loans, and claimed an August 2008 post-crash deficiency.",
+          "source_refs": [
+            "ahm-3dcir-2011"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2011-02-16"
+          },
+          "description": "Third Circuit affirmed in 637 F.3d 246 that DCF valuation constituted a commercially reasonable determinant of value on the August 1, 2007 Acceleration Date under § 562(a), reducing Calyon's unsecured deficiency claim to $0.",
+          "source_refs": [
+            "ahm-3dcir-2011",
+            "usc-11-562"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Chapter 11 Warehouse Borrowers (exposed to stay-exempt § 559 seizure without Article 9 protections) AND Repo Buyers retaining illiquid loans post-acceleration (exposed to § 562 DCF deficiency wipeout)",
+      "moving_party": "Repo Buyers invoking § 559 immediate stay-exempt seizure, followed by Chapter 11 Estates invoking § 562(a) Acceleration-Date DCF valuation to zero out deficiency proofs of claim",
+      "protection_summary": "For Debtors: § 362(a) automatic stay and UCC § 9-610 commercial reasonableness; for Repo Buyers: unsecured deficiency recovery when illiquid collateral ultimately liquidates below Repurchase Price.",
+      "protection_basis": "11 U.S.C. §§ 362(a), 502, 559 & 562 and Master Repurchase Agreement close-out remedies.",
+      "holder_exposure": "Borrowers financing illiquid whole mortgages or CRE loans under MRA form lose all automatic-stay and UCC Article 9 protections on Day 1 of distress under § 559; conversely, a Repo Buyer that accelerates and holds illiquid loans through a frozen market rather than clearing an immediate sale loses 100% of its unsecured deficiency claim under § 562(a) when an estate expert's Acceleration-Date DCF model values performing loan cash flows at par.",
+      "mover_optionality": "Repo Buyer strips collateral out of Chapter 11 immediately under § 559, while the Estate uses § 562(a) DCF modeling to cap the Repo Buyer's recourse strictly at the seized collateral and zero out hundreds of millions in deficiency claims.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Repo Buyer unilaterally accelerates under § 559 free of the stay; Debtor/Trustee unilaterally objects to any post-acceleration deficiency claim under § 562(a) & (c)(2) using DCF valuation.",
+        "source_refs": [
+          "usc-11-559",
+          "usc-11-562",
+          "ahm-3dcir-2011"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered upon MRA acceleration/termination during a secondary-market liquidity freeze where fire-sale bids diverge sharply from intrinsic DCF cash flows.",
+        "source_refs": [
+          "ahm-3dcir-2011",
+          "usc-11-562"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "11 U.S.C. § 559 expressly bars stay/avoidance limits on § 101(47) repo liquidation, while 11 U.S.C. § 562(a)-(b) mandates Acceleration-Date measurement whenever 'any commercially reasonable determinants of value' (including DCF) exist.",
+        "source_refs": [
+          "usc-11-559",
+          "usc-11-562",
+          "ahm-3dcir-2011"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Operates directly by federal statutory mandate upon delivery of an MRA Notice of Default / Acceleration.",
+        "source_refs": [
+          "ahm-3dcir-2011",
+          "usc-11-559",
+          "usc-11-562"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Once accelerated, Borrower cannot recover seized repo loans via stay enforcement, and Repo Buyer's deficiency measurement date is permanently locked to the Acceleration Date under § 562(a).",
+        "source_refs": [
+          "ahm-3dcir-2011",
+          "usc-11-559",
+          "usc-11-562"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Immediate stay-exempt loss of $1.144B loan portfolio for Borrower; complete disallowance ($0 recovery) of $500M+ asserted deficiency claim for Repo Buyer.",
+        "source_refs": [
+          "ahm-3dcir-2011"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Structuring a $1.14 billion mortgage warehouse facility as a safe-harbored repo let Calyon seize 5,700 loans free of the automatic stay and UCC Article 9 under Section 559, and then wiped out 100% of Calyon's $500M+ deficiency claim under Section 562 because the Third Circuit measured the frozen portfolio on the Acceleration Date using a par-exceeding DCF model rather than letting Calyon wait a year for post-crash sale prices."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "usc-11-559",
+      "locator": "11 U.S.C. § 559",
+      "text": "The exercise of a contractual right of a repo participant or financial participant to cause the liquidation, termination, or acceleration of a repurchase agreement because of a condition of the kind specified in section 365(e)(1) of this title shall not be stayed, avoided, or otherwise limited by operation of any provision of this title or by order of a court or administrative agency in any proceeding under this title",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "cause the liquidation, termination, or acceleration of a repurchase agreement",
+        "shall not be stayed, avoided, or otherwise limited by operation of any provision of this title"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Bankruptcy Code § 559 insulating repo buyers from automatic-stay injunctions and reorganization restraints upon borrower insolvency."
+    },
+    {
+      "source_ref": "ahm-3dcir-2011",
+      "locator": "In re American Home Mortgage Holdings, Inc., 637 F.3d 246 (3d Cir. 2011) (slip op. at 14 & 18-19)",
+      "text": "[Section 562] “align[s] the risks and rewards associated with an investment in those assets,” and prevents the “moral hazard” that would result if damages were measured at a date other than the date of termination, acceleration, or liquidation, such that “the repo participant [here Calyon] could hold the asset at little or no risk.” Id. “[T]his would make the debtor an insurer of the repo participant’s investment even though the debtor has no control over the management of the asset-thus, the moral hazard.” ... Sections 559 and 562 address different situations. Section 559 applies only in the event that a repurchase agreement is liquidated, and the liquidation results in excess proceeds (where the proceeds from the market prices exceed the stated repurchase prices). ... On the other hand, § 562 which covers, inter alia, repurchase agreements, applies when the contract is liquidated, terminated, or accelerated, and results in damages rather than excess proceeds.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "prevents the “moral hazard” that would result if damages were measured at a date other than the date of termination, acceleration, or liquidation",
+        "make the debtor an insurer of the repo participant’s investment even though the debtor has no control over the management of the asset",
+        "§ 562 which covers, inter alia, repurchase agreements, applies when the contract is liquidated, terminated, or accelerated, and results in damages rather than excess proceeds."
+      ],
+      "highlight_role": "patch",
+      "caption": "Third Circuit harmonizing §§ 559 and 562 and affirming Acceleration-Date DCF valuation to prevent post-seizure deficiency-inflation moral hazard."
+    }
+  ],
+  "interpretation": {
+    "position": "American Home Mortgage exposes the hidden structural trade-off when banks document illiquid whole-loan credit lines as § 101(47) Master Repurchase Agreements: borrowers forfeit § 362 stay protection and UCC Article 9 commercial-reasonableness safeguards, while repo buyers who accelerate into an illiquid market and hold the loans forfeit unsecured deficiency claims whenever intrinsic Acceleration-Date DCF cash flows exceed the Repurchase Price.",
+    "strongest_counterargument": "Forcing a repo buyer's deficiency claim to be measured by a theoretical DCF model on a day when zero secondary buyers would bid near par leaves the repo buyer absorbing real market-illiquidity losses that the defaulting borrower created.",
+    "response": "Once a repo buyer invokes § 559 to strip the estate of title and management control on Day 1 without a bankruptcy auction, § 562 properly fixes valuation on that exact transfer date rather than giving the buyer a free one-year put option on housing macroeconomics; parties wanting Article 9 foreclosure protections or agreed close-out valuation hierarchies must draft them explicitly at L3.",
+    "outcome": "mixed",
+    "source_refs": [
+      "ahm-3dcir-2011",
+      "usc-11-559",
+      "usc-11-562"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Third Circuit precedential interpretation of 11 U.S.C. §§ 559 and 562 (637 F.3d 246, Feb. 16, 2011).",
+    "reviewed_sources": [
+      {
+        "id": "ahm-3dcir-2011",
+        "kind": "opinion",
+        "title": "In re American Home Mortgage Holdings, Inc. (Crédit Agricole CIB NY Branch, f/k/a Calyon NY Branch v. American Home Mortgage Holdings, Inc.), 637 F.3d 246 (3d Cir. Feb. 16, 2011)",
+        "publisher": "U.S. Court of Appeals for the Third Circuit",
+        "citation": "No. 09-4295, 637 F.3d 246 (slip op. pp. 1-25)",
+        "pin_cite": "637 F.3d at 249-51, 255-58 (slip op. at 4-6, 14, 17-22, Sloviter, J., Harmonizing §§ 559 & 562 and Affirming Acceleration-Date DCF Deficiency Zero-Out)",
+        "url": "https://www2.ca3.uscourts.gov/opinarch/094295p.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Feb. 16, 2011",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-559",
+        "kind": "statute",
+        "title": "11 U.S.C. § 559: Contractual right to liquidate, terminate, or accelerate a repurchase agreement",
+        "publisher": "U.S. Code (via Cornell LII)",
+        "citation": "11 U.S.C. § 559",
+        "pin_cite": "Stay Exemption for Repo Participants & Excess Liquidation Proceeds Rule",
+        "url": "https://www.law.cornell.edu/uscode/text/11/559",
+        "retrieved_date": "2027-01-01",
+        "version": "In force as amended by Pub. L. 109-8 (2005)",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-562",
+        "kind": "statute",
+        "title": "11 U.S.C. § 562: Timing of damage measurement in connection with swap agreements, securities contracts, forward contracts, commodity contracts, repurchase agreements, and master netting agreements",
+        "publisher": "U.S. Code (via Cornell LII)",
+        "citation": "11 U.S.C. § 562(a)-(c)",
+        "pin_cite": "Acceleration-Date Measurement & 'Commercially Reasonable Determinants of Value' Burden Shift",
+        "url": "https://www.law.cornell.edu/uscode/text/11/562",
+        "retrieved_date": "2027-01-01",
+        "version": "Enacted Pub. L. 109-8, § 910 (2005)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Applies to repurchase agreements satisfying the 11 U.S.C. § 101(47) statutory definition (<1-year stated repurchase horizon on mortgage loans, mortgage-related securities, or Treasury/agency obligations)."
+    ],
+    "documents_not_reviewed": [
+      "Underlying November 2006 Calyon / American Home Mortgage Master Repurchase Agreement trial exhibits and Dr. Clayton's expert DCF schedules."
+    ],
+    "non_claims": [
+      "Had Calyon actually consummated a bona fide arm's-length market sale of the portfolio on the August 1, 2007 Acceleration Date (rather than retaining the loans for over a year while collecting cash flows), an actual non-collusive clearing price would have weighed directly as a determinant of value on that date."
+    ]
+  },
+  "detection_prompt": "Evaluate every whole-loan, commercial-mortgage, or private-credit warehouse facility for 11 U.S.C. §§ 101(47), 559, and 562 exposure: (1) from Borrower's side, check whether a nominally 364-day rolling 'Master Repurchase Agreement' strips automatic-stay and UCC § 9-610 commercial-reasonableness protections on core operating assets that should be financed under a true Article 9 secured credit agreement; and (2) from Repo Buyer's and Guarantor's side, check how post-acceleration close-out valuation is defined for § 562 deficiency and Limited Guaranty claims when secondary bid markets freeze.",
+  "related_advisories": [
+    "LVE-2026-0078",
+    "LVE-2026-0103",
+    "LVE-2027-0019"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

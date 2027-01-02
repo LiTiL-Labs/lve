@@ -1,0 +1,332 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0034",
+  "revision": 1,
+  "pin": "LVE-2027-0034@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0034",
+  "json_url": "https://lve.litil.ai/LVE-2027-0034.json",
+  "legacy_aliases": [],
+  "title": "The Wyndham & Hilton Franchise Approved-Supplier Mandate, 100% Vendor-Rebate Retention & Uncapped Mid-Term Brand-Standard Remodel Capex",
+  "historical_tag": "(Wyndham EX-10.1, Mar. 2025 & Hilton EX-10.1, Oct. 2026 Hotel Franchise Agreements)",
+  "historical_event": "firstPublicDate",
+  "class_pins": [
+    "LVC-1065@1"
+  ],
+  "domains": [
+    "Corporate Governance"
+  ],
+  "governing_law": "Hospitality Franchise System Baseline (Wyndham & Hilton International / Commercial Forms)",
+  "affected_instrument": "Wyndham Hotel Asia Pacific Co. Limited Franchise Agreement §§ 3.12, 3.14, 3.16, 4.3.1, 4.4, 4.5 & 4.7 (Antharas Inc. Form F-1/A EX-10.1, filed Mar. 3, 2025) paired with Hilton Hotel Worldwide Manage Limited Franchise Agreement §§ 4.6, 4.7, 5.0, 6.6.1 & 7.0 (TEG Overseas, Inc. Form 8-K/A EX-10.1, filed Oct. 16, 2026)",
+  "proposition": "Full executed hospitality franchise agreements filed on SEC EDGAR in 2025 and 2026 for Wyndham (EX-10.1, Mar. 3, 2025) and Hilton (EX-10.1, Oct. 16, 2026) expose the twin post-signing margin levers that transfer property-level cash flow to the franchisor above stated royalty rates: first, the hotel owner must buy proprietary and brand-standard goods strictly from Franchisor-designated approved suppliers while Wyndham Section 4.4 expressly authorizes the Franchisor to 'solicit and accept rebates, fees, commissions, extraordinary discounts or other similar allowances from any third-party supplier as a result of sales to you' with zero pass-through and zero fiduciary duty over marketing funds (§ 4.3.1); second, both agreements incorporate an externally amended System Standards Manual (§ 4.5/4.7 Wyndham; §§ 4.6 & 7.0 Hilton) under which Hilton Section 6.6.1 empowers the Licensor 'from time to time' to require replacement of furnishings, FF&E, fixtures, and computer hardware/software 'solely at its own expense within the time periods determined by Licensor' uncapped by property EBITDA or remaining term payback.",
+  "mechanics": [
+    "Under Wyndham Sections 3.12 and 4.4 and Hilton Manual/Standards provisions (§§ 4.6, 5.0), the franchisee must purchase designated proprietary, Mark-bearing, and branded items exclusively from approved suppliers unless granted a written waiver, while Wyndham Section 4.4 expressly stipulates: 'We may solicit and accept rebates, fees, commissions, extraordinary discounts or other similar allowances from any third-party supplier as a result of sales to you or business conducted with you,' retaining 100% of vendor kickbacks as unrestricted corporate revenue outside the marketing program (as to which § 4.3.1 disclaims any trust or fiduciary capacity: 'We do not act as trustee or in any other fiduciary capacity with respect to these sales, advertising and marketing activities, and we assume no direct or indirect liability or obligation to you with respect thereto').",
+    "Both forms incorporate a living external manual that the Franchisor rewrites unilaterally post-signing: Wyndham Section 4.5 states 'We will control and establish requirements for all aspects of the System. We may, in our discretion, change, delete from or add to the System, including any of the Marks or System Standards,' with zero liability for resulting franchisee expenses, while Hilton Section 4.6 incorporates the Manual by reference and requires the Licensee to comply at all times with 'the current version of the Manual, containing all amendments.'",
+    "Those unilateral Manual updates feed directly into mandatory mid-term capital-expenditure calls unindexed to hotel NOI or EBITDA: Hilton Section 6.6.1 provides without any dollar cap or cycle moratorium that 'Licensor may from time to time require Licensee to replace the furnishings, equipment, fixtures, furniture, computer hardware and software and related equipment, supplies and other items in the Hotel in order to ensure compliance with the Standards then in effect. Licensee shall carry out such replacement solely at its own expense within the time periods determined by Licensor,' while Wyndham Section 3.16 empowers the Franchisor every six years to mandate a full Renovation 'regardless of the quality assurance inspection scores' (even when the hotel passed its three most recent Condition inspections)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "hotel-franchise-rebate-and-manual-capex-extraction",
+        "mode": "contract",
+        "class_pin": "LVC-1065@1",
+        "scenario_title": "Franchisor captures 100% of mandatory-supplier rebates outside non-fiduciary ad pool and mandates uncapped mid-term Manual FF&E/IT replacement",
+        "premise": "A franchised hotel owner operates in full compliance (passing consecutive quality-assurance Condition inspections) under a long-term Franchise Agreement incorporating a living Brand Standards Manual.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "wyndham-fa-2025",
+          "hilton-fa-2026"
+        ],
+        "record_outcome": "Documented in executed Wyndham (Form F-1/A EX-10.1, Mar. 3, 2025) and Hilton (Form 8-K/A EX-10.1, Oct. 16, 2026) Franchise Agreements.",
+        "steps": [
+          {
+            "id": "mandatory-vendor-rebate-capture",
+            "actor": "Franchisor",
+            "clause_gate": "Wyndham §§ 3.12, 4.3.1 & 4.4 / Hilton § 5.0",
+            "move": "Mandates designated approved suppliers for branded FF&E, amenities, and IT systems while collecting and retaining 100% of third-party supplier rebates, commissions, and allowances outside the non-fiduciary marketing program.",
+            "effect": "Extracts off-royalty procurement margin directly from mandatory franchisee operating and capex purchases.",
+            "source_refs": [
+              "wyndham-fa-2025",
+              "hilton-fa-2026"
+            ]
+          },
+          {
+            "id": "unilateral-manual-standard-upgrade",
+            "actor": "Franchisor",
+            "clause_gate": "Wyndham §§ 4.5 & 4.7 / Hilton §§ 4.6 & 7.0",
+            "move": "Pushes an updated System Standards Manual upgrading chain-wide lobby, guest-room FF&E, and proprietary property-management hardware/software specifications.",
+            "effect": "Automatically binds existing franchised hotels to the new capital specifications post-opening.",
+            "source_refs": [
+              "wyndham-fa-2025",
+              "hilton-fa-2026"
+            ]
+          },
+          {
+            "id": "uncapped-renovation-directive",
+            "actor": "Franchisor",
+            "clause_gate": "Hilton § 6.6.1 ('solely at its own expense') & Wyndham § 3.16 ('regardless of ... inspection scores')",
+            "move": "Issues a mandatory Renovation / replacement directive requiring full owner-funded FF&E and IT replacement within Franchisor-set deadlines, overriding passing inspection scores and unindexed to hotel EBITDA.",
+            "effect": "Sweeps property free cash flow (and generates a second round of vendor rebates for Franchisor on the renovation purchases) under threat of default and liquidated-damages termination.",
+            "source_refs": [
+              "wyndham-fa-2025",
+              "hilton-fa-2026"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 locks New York debt indenture governing-law and foreign-scheme co-obligor sacred rights without addressing franchise procurement or renovation clauses.",
+                "L2": "L2 establishes omnichannel Protected Territory boundaries and Ghost-Kitchen / CPG revenue sharing without capping vendor-rebate retention or Manual-driven renovation capex."
+              },
+              "how_stopped": "L3 routes 100% of net supplier rebates (above a 10% audited admin cap) into reduced franchisee invoice prices or an audited System Marketing Fund, caps non-safety 6-year Renovation mandates at 25% of trailing 24-month property EBITDA, and bars mandatory major renovations in the final 36 months absent a renewal extension."
+            }
+          }
+        ],
+        "comparison": {
+          "unit_label": "Property-level cash-flow protection against off-royalty vendor kickbacks & unbudgeted mid-term renovation calls",
+          "before_label": "Underwritten Royalty + FF&E Reserve Plan",
+          "after_label": "Under Wyndham § 4.4 & Hilton § 6.6.1 Forms",
+          "closed_label": "Under L3 Rebate Pass-Through & EBITDA-Cap Rider",
+          "rows": [
+            {
+              "label": "Franchisee benefit from volume supplier rebates & capex ceiling",
+              "before_text": "Volume savings shared; capex tied to passing QA & NOI",
+              "after_text": "0% rebate share; uncapped Manual capex overrides passing QA",
+              "closed_text": "100% net rebates to price/audited fund; capex <=25% 24-mo EBITDA",
+              "polarity": "protected-loss",
+              "before_weight": 85,
+              "after_weight": 15,
+              "closed_weight": 85
+            },
+            {
+              "label": "Franchisor off-royalty rebate capture & unilateral capex power",
+              "before_text": "Constrained by fixed contract specs & fiduciary ad fund",
+              "after_text": "100% rebate retention + unrestricted Manual renovation calls",
+              "closed_text": "Transparent audited pass-through + EBITDA/36-mo runway gates",
+              "polarity": "mover-gain",
+              "before_weight": 20,
+              "after_weight": 95,
+              "closed_weight": 25
+            }
+          ],
+          "footnote": "Wyndham Hotel Franchise Agreement §§ 3.16, 4.3.1, 4.4 & 4.5 (Form F-1/A EX-10.1, Mar. 3, 2025) and Hilton Hotel Franchise Agreement §§ 4.6 & 6.6.1 (Form 8-K/A EX-10.1, Oct. 16, 2026).",
+          "source_refs": [
+            "wyndham-fa-2025",
+            "hilton-fa-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2025-03-03"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2025-03-03"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2025-03-03"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2025-03-03"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "No litigation reported on the specific Antharas/Wyndham or TEG/Hilton properties as of January 1, 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated on the reviewed 2025-2026 filings as of January 1, 2027"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active hospitality franchise contract baseline through 2026-2027"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2025-03-03"
+          },
+          "description": "Antharas Inc. publicly filed its executed Wyndham Hotel Franchise Agreement (EX-10.1 to Form F-1/A), containing §§ 3.12, 3.16, 4.3.1, 4.4 & 4.5 on vendor rebates, non-fiduciary marketing, and mandatory 6-year renovations regardless of passing QA scores.",
+          "source_refs": [
+            "wyndham-fa-2025"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-16"
+          },
+          "description": "TEG Overseas, Inc. publicly filed its full Hilton Hotel Franchise Agreement (EX-10.1 to Form 8-K/A), containing §§ 4.6, 5.0, 6.6.1 & 7.0 on living-Manual incorporation, approved-supplier mandates, and uncapped 'from time to time' FF&E/technology renovation directives.",
+          "source_refs": [
+            "hilton-fa-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Hotel Owner / Franchisee funding 100% of property real estate, debt service, operating payroll, FF&E reserves, and recurring gross-rooms-revenue royalties",
+      "moving_party": "Hospitality Franchisor (Wyndham / Hilton) mandating designated-supplier purchases while retaining 100% of supplier rebates outside non-fiduciary marketing pools and issuing uncapped mid-term Brand-Standard renovation mandates",
+      "protection_summary": "Predictable royalty/fee burden and stable capital-expenditure budgets over a 15-to-20-year hotel franchise commitment.",
+      "protection_basis": "Stated Franchise Agreement Recurring Fee / Monthly Royalty schedules and initial Property Improvement Plan (PIP) budgets.",
+      "holder_exposure": "Franchisees pay above-market invoiced prices to mandatory designated vendors who kick back rebates and commissions directly to the Franchisor's corporate bottom line (with zero marketing-fund fiduciary accounting), and face default/termination-backed mid-term FF&E, decor, and IT replacement mandates (even after passing every quality-assurance Condition inspection) without any property-EBITDA ceiling.",
+      "mover_optionality": "Asset-light franchisor extracts unstated effective royalty expansion via off-invoice vendor kickbacks and shifts 100% of brand-refresh and proprietary-tech rollout capex onto franchisee balance sheets via unilateral Manual updates.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Franchisor unilaterally updates the System Standards Manual, designates mandatory suppliers, retains 100% of supplier rebates, and issues Renovation / replacement directives.",
+        "source_refs": [
+          "wyndham-fa-2025",
+          "hilton-fa-2026"
+        ]
+      },
+      "gate": {
+        "value": "open",
+        "detail": "Hilton § 6.6.1 permits FF&E/IT replacement mandates 'from time to time' without any dollar cap; Wyndham § 3.16 overrides three consecutive 'pass' Condition inspection scores every 6 years; vendor rebates accrue continuously.",
+        "source_refs": [
+          "wyndham-fa-2025",
+          "hilton-fa-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Wyndham §§ 4.3.1, 4.4 & 4.5 and Hilton §§ 4.6 & 6.6.1 expressly authorize rebate retention, disclaim marketing-fund fiduciary duties, incorporate future Manual amendments, and mandate owner-funded renovations.",
+        "source_refs": [
+          "wyndham-fa-2025",
+          "hilton-fa-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Manual updates post electronically with immediate binding effect (Hilton § 4.6); Wyndham Renovation Notices require commencement on as little as 60 days' notice (§ 3.16).",
+        "source_refs": [
+          "wyndham-fa-2025",
+          "hilton-fa-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Refusing an approved-supplier mandate or mid-term Renovation directive triggers franchise default, termination, and multi-year liquidated damages.",
+        "source_refs": [
+          "wyndham-fa-2025",
+          "hilton-fa-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Inflates unit procurement costs via retained supplier kickbacks and forces unbudgeted capital calls regardless of hotel NOI or remaining term payback.",
+        "source_refs": [
+          "wyndham-fa-2025",
+          "hilton-fa-2026"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Under the publicly filed Wyndham and Hilton Hotel Franchise Agreements, the owner must buy from designated suppliers who pay rebates and commissions straight to the franchisor outside any fiduciary ad fund, and must execute mid-term Manual-driven FF&E and technology replacements at its sole expense even when passing quality inspections and regardless of property EBITDA."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "wyndham-fa-2025",
+      "locator": "Wyndham Hotel Franchise Agreement, §§ 3.16, 4.3.1, 4.4 & 4.5 (pp. 9, 13)",
+      "text": "However, we may require that you perform a Renovation every six (6) years regardless of the quality assurance inspection scores, so that the Facility maintains its competitive position in its market ... We do not act as trustee or in any other fiduciary capacity with respect to these sales, advertising and marketing activities, and we assume no direct or indirect liability or obligation to you with respect thereto. ... We may restrict the vendors authorized to sell proprietary or Mark-bearing items in order to control quality, provide for consistent service or obtain volume discounts. We may maintain and provide to you lists of suppliers approved to furnish Mark-bearing items, or whose products conform to System Standards. We may solicit and accept rebates, fees, commissions, extraordinary discounts or other similar allowances from any third-party supplier as a result of sales to you or business conducted with you. ... We may, in our discretion, change, delete from or add to the System, including any of the Marks or System Standards, in response to changing market conditions.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "require that you perform a Renovation every six (6) years regardless of the quality assurance inspection scores",
+        "We do not act as trustee or in any other fiduciary capacity with respect to these sales, advertising and marketing activities",
+        "We may solicit and accept rebates, fees, commissions, extraordinary discounts or other similar allowances from any third-party supplier as a result of sales to you or business conducted with you."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Wyndham Sections 3.16, 4.3.1, and 4.4 overriding passing QA inspection scores every six years, disclaiming marketing-fund fiduciary status, and retaining 100% of vendor rebates generated by franchisee purchases."
+    },
+    {
+      "source_ref": "hilton-fa-2026",
+      "locator": "Hilton Hotel Franchise Agreement, §§ 4.6 & 6.6.1 (pp. 13, 19-20)",
+      "text": "Licensee acknowledges and agrees that the Manual is expressly incorporated into this Agreement by reference ... Licensee shall ensure that the copy of the Manual held by Licensee is at all times a copy of the current version of the Manual, containing all amendments. ... 6.6.1 Licensor may from time to time require Licensee to replace the furnishings, equipment, fixtures, furniture, computer hardware and software and related equipment, supplies and other items in the Hotel in order to ensure compliance with the Standards then in effect. Licensee shall carry out such replacement solely at its own expense within the time periods determined by Licensor.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "at all times a copy of the current version of the Manual, containing all amendments.",
+        "Licensor may from time to time require Licensee to replace the furnishings, equipment, fixtures, furniture, computer hardware and software",
+        "solely at its own expense within the time periods determined by Licensor."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Hilton Sections 4.6 and 6.6.1 binding the hotel owner to all future Manual amendments and uncapped 'from time to time' FF&E and IT replacement directives at the owner's sole expense."
+    }
+  ],
+  "interpretation": {
+    "position": "Pairing mandatory approved-supplier purchasing with 100% franchisor vendor-rebate capture, non-fiduciary ad-fund disclaimers, and uncapped Manual-driven renovation mandates gives the franchisor an unpriced call option on property-level cash flow throughout a 15-to-20-year franchise term.",
+    "strongest_counterargument": "Centralized hospitality procurement aggregates chain-wide volume that can still yield competitive unit pricing even net of franchisor supplier fees, and periodic FF&E refreshes prevent dated hotels from eroding brand RevPAR.",
+    "response": "If centralized procurement creates net volume savings, rebating those allowances transparently into unit invoice prices or an audited Marketing Fund aligns incentives, and tying non-safety mid-term renovation mandates to a trailing property-EBITDA percentage and minimum 36-month remaining-term runway prevents value-destructive end-of-term capex squeezes.",
+    "outcome": "untested",
+    "source_refs": [
+      "wyndham-fa-2025",
+      "hilton-fa-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Commercial hospitality franchise agreements filed as complete SEC EDGAR Material-Contract Exhibits in 2025 (Form F-1/A EX-10.1) and 2026 (Form 8-K/A EX-10.1).",
+    "reviewed_sources": [
+      {
+        "id": "wyndham-fa-2025",
+        "kind": "agreement",
+        "title": "Wyndham Hotel Asia Pacific Co. Limited Franchise Agreement (filed Mar. 3, 2025)",
+        "publisher": "SEC EDGAR (Antharas Inc. Form F-1/A Exhibit 10.1)",
+        "citation": "CIK 0002010218, Acc. No. 0001493152-25-008922, EX-10.1 (filed Mar. 3, 2025)",
+        "pin_cite": "§§ 3.12 ('Purchasing'), 3.16 ('Renovations'), 4.3.1 ('Sales and Marketing' Non-Fiduciary Disclaimer), 4.4 ('Purchasing' Rebate Retention) & 4.5 ('The System')",
+        "url": "https://www.sec.gov/Archives/edgar/data/2010218/000149315225008922/ex10-1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Mar. 3, 2025",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "hilton-fa-2026",
+        "kind": "agreement",
+        "title": "Hilton Hotel Worldwide Manage Limited Franchise Agreement (filed Oct. 16, 2026)",
+        "publisher": "SEC EDGAR (TEG Overseas, Inc. Form 8-K/A Exhibit 10.1)",
+        "citation": "CIK 0001999261, Acc. No. 0001213900-26-110225, EX-10.1 (filed Oct. 16, 2026)",
+        "pin_cite": "§§ 4.6 ('Manual' Incorporation), 5.0 (Approved-Supplier Mandate), 6.6.1 ('Renovation of the Hotel' Uncapped Expense) & 7.0 ('Changes to Standards')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1999261/000121390026110225/ea030874701ex10-1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Oct. 16, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Note that Wyndham § 3.16 references a schedule-defined 'Renovation Ceiling Amount' (while overriding passing inspection scores every 6 years), whereas Hilton § 6.6.1 contains zero textual dollar or EBITDA ceiling after the Opening Date."
+    ],
+    "documents_not_reviewed": [
+      "Redacted property-specific fee/PIP schedule cells excluded under Regulation S-K Item 601(b)(10)(iv) in TEG Overseas EX-10.1."
+    ],
+    "non_claims": [
+      "Mandatory brand standards play a legitimate role in preventing individual free-riding properties from degrading chain-wide guest reputation; the contractual exposure lies in combining uncapped post-signing capex discretion with 100% Franchisor retention of mandatory-vendor rebates."
+    ]
+  },
+  "detection_prompt": "In every hospitality, fitness, retail, or QSR Franchise Agreement (and FDD Items 8, 11, and 17), check three interlocking clauses: (1) Purchasing / Approved Suppliers (does Franchisor retain 100% of vendor rebates, slotting fees, and allowances outside the Marketing Fund?), (2) Marketing / Ad Fund (does Franchisor disclaim all trust/fiduciary and accounting obligations?), and (3) Renovations / Operations Manual (can Franchisor mandate mid-term FF&E, signage, or IT capex via unilateral Manual updates without a trailing-EBITDA cap, inspection-score safe harbor, or final-3-years sunset?).",
+  "related_advisories": [
+    "LVE-2027-0033",
+    "LVE-2026-0199",
+    "LVE-2026-0091"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

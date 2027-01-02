@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0014",
+  "revision": 1,
+  "pin": "LVE-2027-0014@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0014",
+  "json_url": "https://lve.litil.ai/LVE-2027-0014.json",
+  "legacy_aliases": [],
+  "title": "The Option Care Health & Surgery Partners Merger PSU 100%-Target Cap, Pre-Closing Performance Truncation & Unvested Deferred-Cash Lockup",
+  "historical_tag": "(Option Care Health & Surgery Partners Oct. 2026 EX-2.1 Mergers + Petco 2026 PSU Form)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1062@1"
+  ],
+  "domains": [
+    "Mergers & Acquisitions",
+    "Corporate Governance"
+  ],
+  "governing_law": "Delaware",
+  "affected_instrument": "Option Care Health, Inc. / Onyx BidCo LLC Agreement and Plan of Merger § 2.8(c) (Form 8-K EX-2.1, dated Oct. 5, 2026, filed Oct. 6, 2026), Surgery Partners, Inc. / Spyglass TopCo, LLC Agreement and Plan of Merger § 2.3(c) (Form 8-K EX-2.1, dated Oct. 23, 2026, filed Oct. 26, 2026), and Petco Health and Wellness Company, Inc. 2026 CEO Performance Stock Unit Grant Notice § 2(e)-(f) (FY2025 Form 10-K EX-10.30, filed Mar. 13, 2026)",
+  "proposition": "Multi-year Performance Stock Units (PSUs) typically promise executives 150% to 200%+ of Target shares for top-quartile TSR or EBITDA growth, yet October 2026 public M&A merger agreements and 2026 PSU grant forms deploy a two-way squeeze at Closing: Option Care Health's October 5, 2026 Merger Agreement (§ 2.8(c)) automatically freezes every uncompleted multi-year PSU cycle 'assuming target performance' (100%), wiping out 100% of above-target 150%-to-200% in-flight outperformance even where the merger premium itself proves superior shareholder return, whereas Surgery Partners' October 23, 2026 Merger Agreement (§ 2.3(c)) and Petco's March 13, 2026 CEO PSU Form (§ 2(e)) credit truncated pre-closing performance only to convert the resulting shares into an unvested 'Deferred Cash PSU Award' (earning 0% interest) that remains subject to forfeiture across the remaining multi-year performance period unless the executive remains continuously employed by the post-closing buyer.",
+  "mechanics": [
+    "Under Section 2.8(c)(i)(y) of the Option Care Health, Inc. / Onyx BidCo LLC Merger Agreement (filed Oct. 6, 2026 on Form 8-K EX-2.1), every outstanding Company PSU whose multi-year Performance Period has not concluded prior to the Effective Time is automatically cancelled and converted into cash 'assuming target performance' without any action or consent of the holder, stripping 100% of above-target upside (e.g., cutting a grant tracking at 185% of Target back to 100% on the eve of Year-3 certification; contrast Tri Pointe Homes' Feb. 13, 2026 EX-2.1 § 2.3(b), which cashed out Company PSUs 'based on maximum performance').",
+    "Where an acquiror instead agrees to measure in-flight outperformance at the greater of 100% Target and 'actual performance through the Effective Time, as determined by the Company following reasonable and good faith consultation with Parent,' Surgery Partners, Inc.'s October 23, 2026 Merger Agreement (EX-2.1 § 2.3(c)) withholds closing payment altogether, converting the award into an unvested, zero-interest 'Deferred Cash PSU Award' that vests solely 'subject to the holder's continued service with Parent and its Affiliates ... through the applicable vesting dates' on the original multi-year schedule.",
+    "Petco Health and Wellness Company, Inc.'s 2026 CEO PSU Grant Notice (filed Mar. 13, 2026 on Form 10-K EX-10.30, § 2(e)-(f)) embeds this same truncated-measurement-plus-service-lock directly into the grant form: upon a Change in Control, 'the Performance Goal shall be measured over a truncated Performance Period ending on the date of the Change in Control,' yet the resulting Target PSUs 'shall vest and become Earned PSUs on the third anniversary of the Grant Date, subject to the Participant's continued employment,' accelerating post-closing only upon an 'Involuntary Termination' conditioned on timely executing and not revoking a company-drafted general release."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "merger-psu-target-cap-and-deferred-cash-lock",
+        "mode": "contract",
+        "class_pin": "LVC-1062@1",
+        "scenario_title": "30-month PSU cycle tracking at 190% of Target shaved by 47% to 100% Target at Merger Closing",
+        "premise": "A target COO holds 100,000 Target PSUs (0%-200% payout scale) that are 30 months into a 36-month performance cycle and tracking at 190% (190,000 shares = $7.60M at the $40/share all-cash takeover price) when the Company signs a Merger Agreement closing two months before the 36-month performance period ends.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "opch-merger-2026",
+          "sgry-merger-2026",
+          "woof-psu-2026"
+        ],
+        "record_outcome": "Enacted verbatim in Option Care Health EX-2.1 § 2.8(c) (Oct. 5, 2026 100%-Target freeze) and Surgery Partners EX-2.1 § 2.3(c) (Oct. 23, 2026 zero-interest unvested Deferred Cash PSU conversion).",
+        "steps": [
+          {
+            "id": "pre-cycle-end-merger-closing",
+            "actor": "Target Board & Acquiring Parent",
+            "clause_gate": "Merger Agreement § 2.8(c)(i)(y) ('Performance Period Not Concluded')",
+            "move": "Execute and close the $40/share cash merger in Month 34 of the 36-month PSU cycle under an Article II clause cancelling uncompleted PSUs 'without any action on the part of ... the holder' assuming 100% target performance.",
+            "effect": "Truncates the 190%-tracking award from 190,000 shares ($7.60M) down to 100,000 Target shares ($4.00M), wiping out $3.60M of earned outperformance.",
+            "source_refs": [
+              "opch-merger-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 prevents unlisted private-stock substitution and preserves parent-level Good Reason, but does not prevent a cash merger agreement from capping PSU performance achievement at 100% Target."
+              },
+              "how_stopped": "L2 contractually locks PSU grant agreements at the greater of 100% Target and actual performance through Closing measured using the per-share Merger Consideration, barring unilateral Merger Agreement downsizing without holder consent and guaranteeing full double-trigger protection on any replacement cash."
+            }
+          },
+          {
+            "id": "alternative-deferred-cash-handcuff",
+            "actor": "Acquiring Parent (Surgery Partners Variant)",
+            "clause_gate": "Merger Agreement § 2.3(c) ('Deferred Cash PSU Award')",
+            "move": "Alternatively, on a newer Year-1 PSU grant measured at $7.60M, converts the payout into an unvested, zero-interest 'Deferred Cash PSU Award' locked behind 24 months of continued service with the leveraged buyer.",
+            "effect": "COO receives $0 cash at Closing, loses two years of investment yield, and forfeits $7.60M if she resigns without double-trigger protection.",
+            "source_refs": [
+              "sgry-merger-2026",
+              "woof-psu-2026"
+            ]
+          },
+          {
+            "id": "automatic-cancellation-bar",
+            "actor": "Surviving Corporation",
+            "clause_gate": "Merger Agreement § 2.8(c) Extinction Clause",
+            "move": "Extinguishes all underlying Company PSUs at the Effective Time ('shall cease to have any rights with respect thereto, except the right to receive the PSU Consideration').",
+            "effect": "Locks in the $3.60M above-target haircut (or unvested zero-interest deferral) permanently.",
+            "source_refs": [
+              "opch-merger-2026",
+              "sgry-merger-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Payout on 100,000 Target PSUs tracking at 190% ($7.60M at $40/share Merger Price) in Month 34 of 36",
+          "before_label": "Tracked Deal-Price Value ($7.60M)",
+          "after_label": "Under Option Care § 2.8(c) Target Cap",
+          "closed_label": "Under L2 Greater-of-Target/Actual Rider",
+          "rows": [
+            {
+              "label": "Executive PSU value recognized at Closing",
+              "before_text": "$7.60M (190,000 shares earned at 190% tracking)",
+              "after_text": "$4.00M (capped at 100,000 Target shares; $3.60M lost)",
+              "closed_text": "$7.60M (greater of 100% Target & Deal-Price actual)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 53,
+              "closed_weight": 100
+            },
+            {
+              "label": "Buyer pre-closing equity-budget reduction",
+              "before_text": "Must fund earned 190% performance upside",
+              "after_text": "$3.60M shaved at Close (or held interest-free unvested)",
+              "closed_text": "Must honor above-target Deal-Price performance",
+              "polarity": "mover-gain",
+              "before_weight": 15,
+              "after_weight": 90,
+              "closed_weight": 15
+            }
+          ],
+          "footnote": "Based on Option Care Health EX-2.1 (§ 2.8(c), filed Oct. 6, 2026), Surgery Partners EX-2.1 (§ 2.3(c), filed Oct. 26, 2026), and Petco EX-10.30 (§ 2(e), filed Mar. 13, 2026).",
+          "source_refs": [
+            "opch-merger-2026",
+            "sgry-merger-2026",
+            "woof-psu-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-03-13"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-10-23"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2026-10-05"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-03-13"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2026 merger and PSU filings as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR M&A and PSU discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active across October 2026 M&A deal terms and 2026 PSU award templates"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-03-13"
+          },
+          "description": "Petco Health and Wellness Company, Inc. filed its 2026 CEO PSU Grant Notice (EX-10.30) combining truncated CIC performance measurement with a continued-service lock through the third anniversary of Grant Date.",
+          "source_refs": [
+            "woof-psu-2026"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-06"
+          },
+          "description": "Option Care Health, Inc. filed its October 5, 2026 Merger Agreement with Onyx BidCo LLC (EX-2.1 § 2.8(c)) capping all uncompleted multi-year Company PSUs at 100% 'assuming target performance.'",
+          "source_refs": [
+            "opch-merger-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-10-26"
+          },
+          "description": "Surgery Partners, Inc. filed its October 23, 2026 Merger Agreement with Spyglass TopCo, LLC (EX-2.1 § 2.3(c)) converting in-flight Company PSUs into unvested, zero-interest 'Deferred Cash PSU Awards' subject to multi-year post-closing service forfeiture.",
+          "source_refs": [
+            "sgry-merger-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Exercised in Market",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Public-company executives holding multi-year TSR or EBITDA Performance Stock Units (150%-200%+ upside) entering a Change in Control",
+      "moving_party": "Acquiring Parent & Target Board negotiating pre-closing equity-payout budgets in the Merger Agreement",
+      "protection_summary": "Above-target performance payout earned through deal-price value creation and closing liquidity upon target delisting.",
+      "protection_basis": "Omnibus Equity Plan Change-in-Control PSU provisions and PSU Award Grant Agreements.",
+      "holder_exposure": "Under Option Care Health § 2.8(c), an executive whose 3-year PSU grant is 33 months complete and tracking at 200% of Target based on EBITDA and the takeover premium loses 50% of her earned shares overnight via a mandatory 100%-Target cap; under Surgery Partners § 2.3(c), her earned payout is frozen into zero-interest unvested deferred cash that forfeits to $0 if she resigns during the remaining multi-year cycle (and turns her into an unsecured general creditor of the leveraged post-LBO survivor).",
+      "mover_optionality": "Buyer caps its closing equity purchase price by shaving up to half of in-flight PSU share counts at 100% Target, or converts earned PSU consideration into interest-free unvested working-capital financing tied to multi-year post-LBO retention.",
+      "who": {
+        "value": "coalition",
+        "detail": "Target Board and Acquiring Parent lock PSU treatment directly inside Merger Agreement Article II 'without any action on the part of ... the holder thereof.'",
+        "source_refs": [
+          "opch-merger-2026",
+          "sgry-merger-2026"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Triggered at the Effective Time for every PSU whose Performance Period has not formally concluded prior to Closing.",
+        "source_refs": [
+          "opch-merger-2026",
+          "sgry-merger-2026",
+          "woof-psu-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Expressly mandated by Option Care Health § 2.8(c)(i)(y) ('assuming target performance') and Surgery Partners § 2.3(c) ('Deferred Cash PSU Award ... without interest').",
+        "source_refs": [
+          "opch-merger-2026",
+          "sgry-merger-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Announced upon Form 8-K Merger Agreement filing with zero individual PSU-holder consent gate.",
+        "source_refs": [
+          "opch-merger-2026",
+          "sgry-merger-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "At the Effective Time, all Company PSUs 'automatically be cancelled and shall cease to exist' except for the capped or deferred cash right.",
+        "source_refs": [
+          "opch-merger-2026",
+          "sgry-merger-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Up to 50%-to-67% haircut on 200%-to-300%-max outperforming PSUs, or multi-year zero-interest unsecured deferral and voluntary-exit forfeiture.",
+        "source_refs": [
+          "opch-merger-2026",
+          "sgry-merger-2026",
+          "woof-psu-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Unless the PSU grant agreement contractually locks 'greater of 100% Target and Deal-Price-inclusive actual performance' against unilateral merger-agreement override, the target board and buyer can shave a 200%-tracking PSU grant down to 100% Target at Closing (Option Care Health) or convert it into zero-interest unvested LBO cash (Surgery Partners)."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "opch-merger-2026",
+      "locator": "Option Care Health / Onyx BidCo Merger Agreement (EX-2.1, Oct. 5, 2026), § 2.8(c)",
+      "text": "(c) Company PSUs. At the Effective Time, each Company PSU, other than any Company PSU that is granted during the Interim Period, outstanding as of immediately prior to the Effective Time, whether vested or unvested, will automatically, without any action on the part of Parent, Merger Sub, the Company or the holder thereof, be (i) deemed vested with respect to the number of shares of Company Common Stock issuable pursuant to such Company PSU determined (x) for any Company PSUs with a Performance Period (as defined in the Company Stock Plan and applicable Company PSU agreement) that has concluded prior to the Effective Time, based on actual achievement of applicable performance goals, and (y) for those Company PSUs with a Performance Period that has not concluded prior to the Effective Time, assuming target performance",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "without any action on the part of Parent, Merger Sub, the Company or the holder thereof",
+        "for those Company PSUs with a Performance Period that has not concluded prior to the Effective Time, assuming target performance"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "October 2026 EX-2.1 capping all uncompleted multi-year PSUs at 100% Target regardless of in-flight 150%-to-200% outperformance."
+    },
+    {
+      "source_ref": "sgry-merger-2026",
+      "locator": "Surgery Partners / Spyglass TopCo Merger Agreement (EX-2.1, Oct. 23, 2026), § 2.3(c)",
+      "text": "(c) Company PSUs . Immediately prior to the Effective Time, each Company PSU that is then outstanding shall be canceled and converted as of the Closing into the right of the holder thereof to receive, without interest, an amount in cash determined by multiplying (x) the Per Share Consideration by (y) the number of shares of Common Stock subject to the Company PSUs as of immediately prior to the Effective Time, with the applicable performance-based vesting conditions deemed achieved based on ... (ii) the greater of (x) 100%, as set forth in the relevant award agreement and (y) actual performance through the Effective Time, as determined by the Company following reasonable and good faith consultation with Parent, for any Company PSUs for which the performance period has not been completed prior to the Effective Time (the “ Deferred Cash PSU Award ”). Such Deferred Cash PSU Award shall, subject to the holder’s continued service with Parent and its Affiliates (including the Surviving Corporation and its Subsidiaries) through the applicable vesting dates, vest at the same time as such Company PSU",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "receive, without interest, an amount in cash",
+        "the greater of (x) 100%, as set forth in the relevant award agreement and (y) actual performance through the Effective Time",
+        "Such Deferred Cash PSU Award shall, subject to the holder’s continued service with Parent and its Affiliates (including the Surviving Corporation and its Subsidiaries) through the applicable vesting dates, vest at the same time"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "October 2026 Surgery Partners EX-2.1 preserving greater-of-100%-or-actual measurement but locking the proceeds in zero-interest unvested LBO Deferred Cash PSU Awards."
+    }
+  ],
+  "interpretation": {
+    "position": "Executives treat multi-year 200%-max PSUs as leveraged participation in delivering a premium exit, yet unless the grant agreement requires holder consent before impairing above-target measurement or imposing zero-interest cash deferrals, Article II of the Merger Agreement routinely shaves outperforming PSUs back to 100% Target or turns them into unsecured post-LBO golden handcuffs.",
+    "strongest_counterargument": "Measuring partial-cycle multi-year EBITDA or relative-TSR hurdles mid-stream is noisy, and buyers paying a control premium legitimately require unvested long-term incentives to continue vesting over their original three-year retention horizon.",
+    "response": "Relative-TSR and share-price PSUs have an exact, market-clearing terminal benchmark on the day of Closing (the per-share Merger Consideration), and if a cash buyer replaces market-appreciating shares with fixed unvested cash, the replacement account should bear interest (or money-market return) in a rabbi trust with explicit Without-Cause AND Good-Reason double-trigger acceleration.",
+    "outcome": "untested",
+    "source_refs": [
+      "opch-merger-2026",
+      "sgry-merger-2026",
+      "woof-psu-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Delaware public-company Merger Agreements (October 2026) and PSU Grant Agreements (March 2026) filed on SEC EDGAR.",
+    "reviewed_sources": [
+      {
+        "id": "opch-merger-2026",
+        "kind": "agreement",
+        "title": "Option Care Health, Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with Onyx BidCo LLC & Onyx Merger Sub, Inc., dated Oct. 5, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001014739, Acc. No. 0001104659-26-113904, EX-2.1",
+        "pin_cite": "§ 2.8(c) (Company PSUs Cancelled Without Holder Action Assuming 100% Target Performance on Unconcluded Cycles)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1014739/000110465926113904/tm2627097d1_ex2-1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Oct. 6, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "sgry-merger-2026",
+        "kind": "agreement",
+        "title": "Surgery Partners, Inc. Form 8-K Exhibit 2.1 (Agreement and Plan of Merger with Spyglass TopCo, LLC, dated Oct. 23, 2026)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001638833, Acc. No. 0001104659-26-118643, EX-2.1",
+        "pin_cite": "§ 2.3(c) (Conversion of Uncompleted Company PSUs Into Zero-Interest Unvested 'Deferred Cash PSU Awards')",
+        "url": "https://www.sec.gov/Archives/edgar/data/1638833/000110465926118643/tm2628254d1_ex2-1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Oct. 26, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "woof-psu-2026",
+        "kind": "agreement",
+        "title": "Petco Health and Wellness Company, Inc. FY2025 Form 10-K Exhibit 10.30 (2026 CEO Form of Grant Notice for Performance Stock Unit Award)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001826470, Acc. No. 0001193125-26-106114, EX-10.30",
+        "pin_cite": "§ 2(e)-(f) (Truncated CIC Performance Measurement Paired With 3rd-Anniversary Continued-Service Vesting Lock & Release Gate)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1826470/000119312526106114/woof-ex10_30.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Mar. 13, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates multi-year PSUs capable of earning >100% of Target (e.g., 150%-200% max) that are outperforming 100% Target prior to Closing."
+    ],
+    "documents_not_reviewed": [
+      "Confidential Company Disclosure Schedules (such as Option Care Health's Company Disclosure Letter or individual underlying PSU grant agreements)."
+    ],
+    "non_claims": [
+      "For underperforming PSU cycles tracking below 100% of Target (e.g., at 0% or 40%), Option Care Health § 2.8(c)'s flat 'assuming target performance' rule operates as an upward windfall rather than a haircut."
+    ]
+  },
+  "detection_prompt": "Cross-check every PSU Award Agreement against the Omnibus Plan's Amendment/CIC section and Merger Agreement Article II: (1) verify whether uncompleted PSU cycles are capped at '100% / target performance' (Option Care Health § 2.8(c)) rather than 'greater of Target and actual Deal-Price performance,' (2) check whether converted 'Deferred Cash PSU Awards' earn 0% interest as unsecured LBO claims, and (3) check whether post-closing double-trigger acceleration covers both Without-Cause AND Good-Reason departures.",
+  "related_advisories": [
+    "LVE-2027-0010",
+    "LVE-2027-0011",
+    "LVE-2027-0012"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

@@ -1,0 +1,359 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0021",
+  "revision": 1,
+  "pin": "LVE-2027-0021@1",
+  "state": "published",
+  "discovery_source": "litil-discovery",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0021",
+  "json_url": "https://lve.litil.ai/LVE-2027-0021.json",
+  "legacy_aliases": [],
+  "title": "The Subscription-Line Anchor-LP 'Exclusion Event' & Shrinking-Pool Concentration Cascade",
+  "historical_tag": "(26North BDC / JPMorgan, Stone Point Credit / JPMorgan & TCW Direct Lending / Natixis Subscription Lines, 2026)",
+  "historical_event": "instrumentDate",
+  "class_pins": [
+    "LVC-1063@1"
+  ],
+  "domains": [
+    "Credit & Indentures",
+    "Corporate Governance"
+  ],
+  "governing_law": "New York",
+  "affected_instrument": "26North BDC, Inc. / JPMorgan Chase Bank, N.A. Conformed Loan and Security Agreement § 1.01 ('Borrowing Base Cure Period', 'Eligible Unfunded Capital Commitments', 'Exclusion Event' cls. (a)-(n)) (Amendment No. 3 dated Aug. 14, 2026; Form 8-K EX-10.1, filed Aug. 20, 2026) paired with Stone Point Credit Income Fund / JPMorgan Chase Bank, N.A. Loan Agreement § 1.01 ('Eligible Unfunded Capital Commitments', 'Exclusion Event') & § 4.03 (dated July 17, 2026; Form 8-K EX-10.2, filed July 23, 2026) and TCW Direct Lending LLC / Natixis, New York Branch Conformed Third A&R Revolving Credit Agreement § 1.01 ('Investor Concentration Limit') & § 3.04(a) (Eighth Amendment dated Apr. 2, 2026; FY2025 Form 10-K EX-10.16, filed Apr. 3, 2026)",
+  "proposition": "Private-credit subscription facilities couple hair-trigger 'Exclusion Events' (including an LP's cross-fund capital-call delinquency at any affiliated fund, a public pension LP's funding ratio slipping below 80%, a 25% GAAP net-worth decline, or any Responsible Officer's knowledge of circumstances 'reasonably expected to impair, impede, or jeopardize' funding) with a dynamic shrinking-denominator 'Eligible Unfunded Capital Commitments' formula capping every remaining LP at 'the product of (i) such Investor's Investor Concentration Limit and (ii) the total Unfunded Capital Commitments of all Included Investors': when one anchor LP drops out of the Included Investor pool, the denominator shrinks instantaneously and automatically haircuts every other concentration-capped LP and the 35% Designated-Investor bucket, triggering a compounding Mandatory Prepayment due within two (2) to three (3) Business Days unless an emergency fund-wide Capital Call is launched.",
+  "mechanics": [
+    "Under 26North BDC, Inc.'s August 14, 2026 Conformed Loan and Security Agreement with JPMorgan Chase Bank, N.A. (EX-10.1, § 1.01), an 'Exclusion Event' strips 100% of an Included Investor's commitment from the Borrowing Base not only upon bankruptcy or a 10-Business-Day late capital call to the Borrower, but also whenever: (k) the LP fails to fund a capital contribution in ANY other fund or vehicle managed by the Portfolio Manager or its Affiliates; (m) a Pension Plan Investor or Government Pension Plan Investor 'fails to maintain Funding Ratio of 80%'; (n) the LP's fiscal-year-end GAAP net worth falls below '75% of the net worth of such Investor as of the date such Investor became a stockholder'; or (d) a Responsible Officer learns after due inquiry of 'any circumstance or event which could reasonably be expected to impair, impede, or jeopardize' the LP's funding obligation.",
+    "Crucially, as drafted verbatim in Stone Point Credit Income Fund's July 17, 2026 Loan Agreement with JPMorgan Chase Bank, N.A. (EX-10.2, § 1.01) and TCW Direct Lending LLC's April 2, 2026 Revolving Credit Agreement with Natixis (EX-10.16, § 1.01), each remaining Investor's 'Eligible Unfunded Capital Commitment' is capped at 'the product of (i) such Investor's Investor Concentration Limit (if any) and (ii) the total Unfunded Capital Commitments of all Included Investors' (with TCW capping 'Designated Investors' collectively at 35% of aggregate Included and Designated Unfunded Commitments). Thus, excluding one $100M anchor LP from a $400M Included-Investor pool shrinks the pool denominator by 25% (to $300M), simultaneously cutting by 25% the maximum dollar Borrowing Base contribution of every remaining LP sitting at a 10% or 15% concentration cap.",
+    "That secondary denominator cascade triggers an immediate Borrowing Base failure ('Mandatory Prepayment Event' under TCW § 3.04(a), explicitly noting excess loans arising 'as a result of an Exclusion Event... or the application of any Investor Concentration Limit'): under 26North § 1.01 ('Borrowing Base Cure Period'), the fund has only 'two (2) Business Days' after Agent notice to either wire the full cash prepayment or deliver an irrevocable 'Capital Call Confirmation Package' taxing non-excluded LPs during a liquidity crunch (and under TCW § 3.04(a), 3 Business Days from Collateral Account cash and 15 Business Days from emergency Capital Calls)."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "sub-line-anchor-exclusion-concentration-cascade",
+        "mode": "contract",
+        "class_pin": "LVC-1063@1",
+        "scenario_title": "Single pension LP's 79% funding-ratio Exclusion Event shrinks pool denominator and haircuts three healthy capped LPs",
+        "premise": "A private-credit BDC holds $400M of Included-Investor Unfunded Commitments (one $100M state pension LP, three $60M institutional LPs each subject to a 15% Investor Concentration Limit, and $120M of smaller LPs) supporting $330M of drawn Advances at an 85% advance rate.",
+        "basis": "illustrative",
+        "profile_index": 0,
+        "source_refs": [
+          "26north-jpm-sub-2026",
+          "stonepoint-jpm-sub-2026",
+          "tcw-natixis-sub-2026"
+        ],
+        "record_outcome": "Grounded verbatim in 26North BDC / JPMorgan EX-10.1 (Aug. 2026), Stone Point Credit / JPMorgan EX-10.2 (July 2026), and TCW Direct Lending / Natixis EX-10.16 (Apr. 2026).",
+        "steps": [
+          {
+            "id": "pension-funding-exclusion-trigger",
+            "actor": "Administrative Agent / Fund Reporting",
+            "clause_gate": "§ 1.01 'Exclusion Event' cl. (m) (<80% Funding Ratio)",
+            "move": "Annual actuarial report shows the $100M state pension LP's funding ratio dipped from 81% to 79.4%, reclassifying it immediately as an Excluded Investor.",
+            "effect": "Direct loss of $100M Unfunded Commitment drops total Included-Investor Unfunded Commitments from $400M to $300M.",
+            "source_refs": [
+              "26north-jpm-sub-2026"
+            ]
+          },
+          {
+            "id": "shrinking-denominator-secondary-cut",
+            "actor": "Borrowing Base Formula",
+            "clause_gate": "§ 1.01 'Eligible Unfunded Capital Commitments' cl. (b) & § 3.04(a)",
+            "move": "Recomputes the 15% Investor Concentration Limit for each of the three healthy $60M LPs against the shrunken $300M pool (15% x $300M = $45M each, cutting $15M x 3 = $45M of additional eligible commitments).",
+            "effect": "Total Eligible Unfunded Commitments plunge by $145M (from $400M to $255M), dropping the 85% Borrowing Base from $340M to $216.75M ($113.25M Mandatory Prepayment shortfall).",
+            "source_refs": [
+              "stonepoint-jpm-sub-2026",
+              "tcw-natixis-sub-2026"
+            ],
+            "interception": {
+              "stops_at": "L2",
+              "why_lower_levels_fail": {
+                "L1": "L1 addresses discretionary asset/NAV valuation marks and weekend wire deadlines, whereas subscription-line concentration cascades operate by deterministic arithmetic without any discretionary asset appraisal."
+              },
+              "how_stopped": "L2 freezes the Investor Concentration Limit denominator for non-excluded LPs for 45 calendar days following an unaffiliated LP's Exclusion Event, preventing the $45M secondary cascade haircut."
+            }
+          },
+          {
+            "id": "two-day-flash-capital-call",
+            "actor": "BDC Borrower",
+            "clause_gate": "§ 1.01 'Borrowing Base Cure Period' (2 Business Days) & § 3.04(a)",
+            "move": "Must within 2 Business Days either wire $113.25M in cash or issue an irrevocable Capital Call Confirmation Package demanding $113.25M from remaining LPs within 10-15 Business Days.",
+            "effect": "Forces a Borrowing Base drop 45% larger than the excluded LP's own share ($123.25M vs. $85M), inflating the emergency capital call from $75M to $113.25M (+51%).",
+            "source_refs": [
+              "26north-jpm-sub-2026",
+              "stonepoint-jpm-sub-2026",
+              "tcw-natixis-sub-2026"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Eligible Borrowing Base (85% advance rate on $400M initial Included-Investor pool after one $100M LP Exclusion Event)",
+          "before_label": "Initial $400M Included Pool",
+          "after_label": "With Shrinking-Pool Cascade",
+          "closed_label": "Under L2 45-Day Fixed Denominator",
+          "rows": [
+            {
+              "label": "Borrowing Base capacity ($330M drawn)",
+              "before_text": "$340.0M ($10.0M cushion; $0 prepayment)",
+              "after_text": "$216.75M ($113.25M cash/call cure in 2 Business Days)",
+              "closed_text": "$255.0M ($38.25M secondary cascade eliminated for 45 days)",
+              "polarity": "protected-loss",
+              "before_weight": 100,
+              "after_weight": 48,
+              "closed_weight": 75
+            },
+            {
+              "label": "Haircut imposed on 3 healthy $60M capped LPs",
+              "before_text": "$0 (each 15% of $400M = $60M fully eligible)",
+              "after_text": "$45.0M stripped ($15M cut per healthy LP)",
+              "closed_text": "$0 secondary haircut during 45-day stabilization window",
+              "polarity": "mover-gain",
+              "before_weight": 0,
+              "after_weight": 90,
+              "closed_weight": 10
+            }
+          ],
+          "footnote": "Arithmetic applies Stone Point EX-10.2 'Eligible Unfunded Capital Commitments' cl. (b) and 26North EX-10.1 'Exclusion Event' cl. (m) / 2-Business-Day 'Borrowing Base Cure Period'.",
+          "source_refs": [
+            "26north-jpm-sub-2026",
+            "stonepoint-jpm-sub-2026",
+            "tcw-natixis-sub-2026"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2026-04-02"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "2026-08-14"
+      },
+      "first_exercised_date": {
+        "precision": "unknown",
+        "reason": "Live 2026 SEC EDGAR private-credit BDC subscription credit agreements"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2026-04-03"
+      },
+      "first_litigated_date": {
+        "precision": "unknown",
+        "reason": "Unlitigated 2026 subscription-facility concentration-cascade formulas as of January 2027"
+      },
+      "adjudicated_date": {
+        "precision": "unknown",
+        "reason": "Unadjudicated primary-source SEC EDGAR contract discovery"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Active baseline across 2026 JPMorgan and Natixis private-credit subscription lines"
+      },
+      "history": [
+        {
+          "kind": "instrumentDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-04-02"
+          },
+          "description": "TCW Direct Lending LLC executed its Eighth Amendment to Third A&R Revolving Credit Agreement with Natixis (filed Apr. 3, 2026), explicitly pairing the 35% Designated-Investor Concentration Limit with § 3.04(a) Mandatory Prepayments.",
+          "source_refs": [
+            "tcw-natixis-sub-2026"
+          ]
+        },
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-07-23"
+          },
+          "description": "Stone Point Credit Income Fund filed its July 17, 2026 JPMorgan Chase Loan Agreement (EX-10.2), setting out the multiplicative shrinking-pool 'Investor Concentration Limit x total Unfunded Capital Commitments of all Included Investors' cap.",
+          "source_refs": [
+            "stonepoint-jpm-sub-2026"
+          ]
+        },
+        {
+          "kind": "effectiveDate",
+          "date": {
+            "precision": "day",
+            "value": "2026-08-14"
+          },
+          "description": "26North BDC, Inc. executed Amendment No. 3 to its JPMorgan Chase Loan and Security Agreement (filed Aug. 20, 2026), combining clauses (a)-(n) Exclusion Events (80% pension funding ratio, 75% net-worth floor, cross-fund delinquency) with a 2-Business-Day Borrowing Base Cure Period.",
+          "source_refs": [
+            "26north-jpm-sub-2026"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Enacted / Official Record",
+  "closure_status": "Contractually Closable (L1-L3)",
+  "profiles": [
+    {
+      "protected_party": "Private-credit funds, BDCs, and non-defaulting institutional LPs relying on subscription revolvers to smooth capital-call timing",
+      "moving_party": "Subscription-line Administrative Agents and Lenders (JPMorgan Chase Bank, N.A., Natixis, New York Branch) enforcing Borrowing Base tests",
+      "protection_summary": "Revolving capital-call credit line advancing 65%-to-90% against diversified institutional LP Unfunded Capital Commitments.",
+      "protection_basis": "Subscription Loan Agreement Borrowing Base and Eligible Unfunded Capital Commitments grants.",
+      "holder_exposure": "When one large public pension LP reports an annual funding ratio of 79.5% (below 26North's 80% floor) or misses a call in an unrelated affiliate vehicle, that LP's entire commitment drops to $0 AND shrinks the Included-Investor denominator, lopping millions more off every other concentration-capped LP and forcing an unplanned fund-wide capital call or cash paydown within 2 Business Days.",
+      "mover_optionality": "Subscription bank achieves super-linear borrowing-base contraction on the first sign of institutional LP balance-sheet or pension-funding softness without waiting for any payment default to the Borrower fund.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Exclusion Events trigger automatically upon factual occurrence (or Agent impairment/waiver discretion), shrinking the concentration denominator mathematically.",
+        "source_refs": [
+          "26north-jpm-sub-2026",
+          "stonepoint-jpm-sub-2026",
+          "tcw-natixis-sub-2026"
+        ]
+      },
+      "gate": {
+        "value": "conditioned",
+        "detail": "Triggered by any clause (a)-(n) Exclusion Event on a single Included Investor (including <80% pension funding, <75% initial GAAP net worth, or affiliate-fund late call).",
+        "source_refs": [
+          "26north-jpm-sub-2026",
+          "stonepoint-jpm-sub-2026"
+        ]
+      },
+      "text_basis": {
+        "value": "express",
+        "detail": "Express multiplicative cap ('product of (i) such Investor's Investor Concentration Limit and (ii) the total Unfunded Capital Commitments of all Included Investors') paired with § 3.04(a) / Borrowing Base Cure mandatory prepayment.",
+        "source_refs": [
+          "stonepoint-jpm-sub-2026",
+          "26north-jpm-sub-2026",
+          "tcw-natixis-sub-2026"
+        ]
+      },
+      "notice": {
+        "value": "disclosure",
+        "detail": "Mandatory prepayment clock starts upon the earlier of Borrower's knowledge or Administrative Agent's Borrowing Base failure notice.",
+        "source_refs": [
+          "26north-jpm-sub-2026",
+          "tcw-natixis-sub-2026"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Within 2 Business Days (26North), Borrower must wire cash or issue an irrevocable Capital Call Confirmation Package binding all remaining LPs to fund within 10-15 Business Days.",
+        "source_refs": [
+          "26north-jpm-sub-2026",
+          "tcw-natixis-sub-2026"
+        ]
+      },
+      "what_impaired": {
+        "value": "economics",
+        "detail": "Compounding 1.3x-to-1.6x borrowing-base loss per excluded dollar of anchor LP commitment, forcing pro-cyclical capital calls on performing LPs.",
+        "source_refs": [
+          "26north-jpm-sub-2026",
+          "stonepoint-jpm-sub-2026",
+          "tcw-natixis-sub-2026"
+        ]
+      },
+      "extent": "capped",
+      "lawyer_sentence": "Because subscription lines cap each LP's eligible commitment as a percentage of remaining Included Investors' commitments rather than total fund size, losing one anchor LP to an 80% pension-funding or 75% net-worth Exclusion Event automatically shrinks the denominator and hair-cuts every other capped LP on a two-Business-Day cash or capital-call deadline."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "26north-jpm-sub-2026",
+      "locator": "26North BDC / JPMorgan Loan and Security Agreement (EX-10.1), § 1.01 ('Exclusion Event' cls. (k), (m)-(n) & 'Borrowing Base Cure Period')",
+      "text": "(k) such Investor has, to the knowledge of the Borrower or the Administrative Agent, failed to fund all or any portion of a capital contribution when required pursuant to the terms of any portfolio documents with respect to the fund investment or similar investment managed by the Portfolio Manager or any of its Affiliates ... (m) with respect to any Pension Plan Investor or Government Pension Plan Investor, such Pension Plan Investor or a Government Pension Plan Investor fails to maintain Funding Ratio of 80%; (n) such Investor fails to maintain a net worth (determined in accordance with GAAP) measured at the end of each fiscal year of such Investor, of at least 75% of the net worth of such Investor as of the date such Investor became a stockholder ... “ Borrowing Base Cure Period ” means the period commencing on the Business Day on which the Portfolio Manager receives notice from the Administrative Agent ... of the occurrence of a failure of the Borrowing Base Test and ending at the close of business in New York two (2) Business Days thereafter",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "failed to fund all or any portion of a capital contribution when required pursuant to the terms of any portfolio documents with respect to the fund investment or similar investment managed by the Portfolio Manager or any of its Affiliates",
+        "fails to maintain Funding Ratio of 80%",
+        "at least 75% of the net worth of such Investor as of the date such Investor became a stockholder",
+        "ending at the close of business in New York two (2) Business Days thereafter"
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "August 2026 subscription line ejecting non-defaulting LPs on cross-fund disputes, <80% pension funding, or 25% net-worth dips on a 2-Business-Day cure trigger."
+    },
+    {
+      "source_ref": "stonepoint-jpm-sub-2026",
+      "locator": "Stone Point Credit / JPMorgan Loan Agreement (EX-10.2), § 1.01 ('Eligible Unfunded Capital Commitments')",
+      "text": "“ Eligible Unfunded Capital Commitments ” means the Unfunded Capital Commitments of all Included Investors; provided that the Unfunded Capital Commitment of any Investor shall not exceed, without the Administrative Agent’s consent in its sole discretion, the lesser of: (a) the amount of such Investor’s Unfunded Capital Commitment; and (b) the highest amount which does not cause such Investor’s Unfunded Capital Commitment to exceed the product of (i) such Investor’s Investor Concentration Limit (if any) and (ii) the total Unfunded Capital Commitments of all Included Investors.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "the product of (i) such Investor’s Investor Concentration Limit (if any) and (ii) the total Unfunded Capital Commitments of all Included Investors."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Shrinking-denominator cap multiplying each remaining LP's concentration limit against the reduced Included-Investor pool immediately after another LP's Exclusion Event."
+    }
+  ],
+  "interpretation": {
+    "position": "Tying individual LP concentration caps to the live sum of remaining Included Investors' Unfunded Commitments rather than committed fund size turns an isolated non-payment trigger (such as one state pension plan publishing a 79% actuarial funding ratio) into a cascading secondary haircut across completely healthy institutional LPs.",
+    "strongest_counterargument": "Once an excluded anchor LP is removed from the viable collateral pool, leaving large remaining LPs uncapped relative to the surviving pool would leave subscription lenders over-concentrated in two or three remaining commitments.",
+    "response": "Concentration risk can be managed cleanly via a 45-day denominator stabilization window (as L2 provides), giving the fund manager time to onboard subsequent-close LPs or draw orderly quarterly capital rather than forcing a 2-Business-Day flash capital call.",
+    "outcome": "untested",
+    "source_refs": [
+      "26north-jpm-sub-2026",
+      "stonepoint-jpm-sub-2026",
+      "tcw-natixis-sub-2026"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "New York private-credit BDC subscription revolving credit agreements filed on SEC EDGAR (April to August 2026).",
+    "reviewed_sources": [
+      {
+        "id": "26north-jpm-sub-2026",
+        "kind": "agreement",
+        "title": "26North BDC, Inc. Form 8-K Exhibit 10.1 (Amendment No. 3 to Conformed Loan and Security Agreement with JPMorgan Chase Bank, N.A.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001950976, Acc. No. 0001193125-26-359179, EX-10.1",
+        "pin_cite": "§ 1.01 ('Borrowing Base Cure Period' 2-Business-Day Clock, 'Eligible Unfunded Capital Commitments', 'Exclusion Event' cls. (a)-(n))",
+        "url": "https://www.sec.gov/Archives/edgar/data/1950976/000119312526359179/ck0001950976-ex10_1.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Aug. 14, 2026; filed Aug. 20, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "stonepoint-jpm-sub-2026",
+        "kind": "agreement",
+        "title": "Stone Point Credit Income Fund Form 8-K Exhibit 10.2 (Loan Agreement with JPMorgan Chase Bank, N.A.)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0002031283, Acc. No. 0001104659-26-086133, EX-10.2",
+        "pin_cite": "§ 1.01 ('Eligible Unfunded Capital Commitments' Multiplicative Concentration Formula, 'Exclusion Event', 'Capital Call Confirmation Package') & § 4.03(a)",
+        "url": "https://www.sec.gov/Archives/edgar/data/2031283/000110465926086133/tm2621027d2_ex10-2.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated July 17, 2026; filed July 23, 2026",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "tcw-natixis-sub-2026",
+        "kind": "agreement",
+        "title": "TCW Direct Lending LLC FY2025 Form 10-K Exhibit 10.16 (Eighth Amendment to Conformed Third A&R Revolving Credit Agreement with Natixis, New York Branch)",
+        "publisher": "SEC EDGAR",
+        "citation": "CIK 0001603480, Acc. No. 0001193125-26-140703, EX-10.16",
+        "pin_cite": "§ 1.01 ('Investor Concentration Limit' 35% Designated Cap) & § 3.04(a) (Mandatory Prepayment on Exclusion Event or Concentration Limit Application)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1603480/000119312526140703/ck0001603480-ex10_16.htm",
+        "retrieved_date": "2027-01-01",
+        "version": "Dated Apr. 2, 2026; filed Apr. 3, 2026",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates subscription facilities drawn near Borrowing Base capacity where two or more large institutional LPs or Designated Investors sit at or near their percentage concentration caps."
+    ],
+    "documents_not_reviewed": [
+      "Omitted Annex A (26North) and Effective Date Letter (Stone Point) investor-by-investor percentage concentration schedules."
+    ],
+    "non_claims": [
+      "Under 26North and Stone Point, delivering a compliant Capital Call Confirmation Package within the 2-Business-Day initial window extends the cash payment deadline by 10-to-12 Business Days to allow LP wires to clear, and TCW § 1.01 imposes 'N/A' concentration limits on top-tier Rated Included Investors while capping Designated Investors at 35%."
+    ]
+  },
+  "detection_prompt": "In every Subscription / Capital-Call Credit Agreement, audit the mathematical interaction between 'Exclusion Event,' 'Investor Concentration Limit,' and 'Eligible Unfunded Capital Commitments': (1) verify whether concentration caps multiply against 'total Unfunded Capital Commitments of all Included Investors' (dynamic shrinking denominator) rather than Total Capital Commitments or Facility Limit; (2) check for non-default financial Exclusion Events (<80% pension funding ratio, <75% GAAP net worth, affiliate-fund cross-default, vague 'jeopardize' knowledge prongs); and (3) check whether Borrowing Base Cure requires cash or an irrevocable Capital Call notice within 2-to-3 Business Days.",
+  "related_advisories": [
+    "LVE-2027-0020",
+    "LVE-2027-0023"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}

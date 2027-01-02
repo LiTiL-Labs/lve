@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.1.0",
+  "object": "LVE",
+  "id": "LVE-2027-0027",
+  "revision": 1,
+  "pin": "LVE-2027-0027@1",
+  "state": "published",
+  "discovery_source": "public-precedent",
+  "kind": "stack",
+  "canonical_url": "https://lve.litil.ai/LVE-2027-0027",
+  "json_url": "https://lve.litil.ai/LVE-2027-0027.json",
+  "legacy_aliases": [],
+  "title": "The Section 553 Triangular Cross-Affiliate Setoff Collapse & Section 561 Swap Safe-Harbor Rejection",
+  "historical_tag": "(In re SemCrude, 2009; In re Lehman Bros. / UBS, Bankr. S.D.N.Y. 2011; In re Orexigen / McKesson, 3d Cir. 2021)",
+  "historical_event": "adjudicatedDate",
+  "class_pins": [
+    "LVC-1063@1"
+  ],
+  "domains": [
+    "Bankruptcy & Civil Procedure",
+    "Securities & Derivatives",
+    "Credit & Indentures"
+  ],
+  "governing_law": "United States Bankruptcy Code (11 U.S.C. §§ 553(a) & 561(a)) / New York / Delaware",
+  "affected_instrument": "ISDA Master Agreement Schedule Cross-Affiliate Netting Riders & Multi-Entity Prime-Brokerage / Commercial Setoff Clauses, adjudicated in In re Lehman Brothers Inc. (UBS AG), 458 B.R. 134 (Bankr. S.D.N.Y. Oct. 4, 2011) and In re Orexigen Therapeutics, Inc. (McKesson Corp.), 990 F.3d 748 (3d Cir. Mar. 19, 2021) (adopting In re SemCrude, L.P., 399 B.R. 388, Bankr. D. Del. 2009, aff'd, 428 B.R. 590, D. Del. 2010) under 11 U.S.C. §§ 553(a) and 561(a)",
+  "proposition": "Global dealer banks and institutional trading groups routinely book swaps out of a bank parent (e.g., UBS AG), prime-brokerage and repo trades out of a registered broker-dealer affiliate (e.g., UBS Securities LLC), and commercial/advisory legs out of sibling subsidiaries while relying on express contractual 'cross-affiliate setoff' riders allowing any affiliate's excess collateral or payable to offset a sibling affiliate's receivable; in Chapter 11 and SIPA liquidations, federal courts enforce strict bilateral 'mutuality' under 11 U.S.C. § 553(a) and reject BOTH any 'contract exception' to mutuality AND any claim that the 11 U.S.C. §§ 555-561 derivative/master-netting safe harbors override § 553 mutuality, forcing the multi-entity group to wire 100-cent cash dollars to the estate on its in-the-money affiliate leg while recovering unsecured pennies on its out-of-the-money affiliate leg.",
+  "mechanics": [
+    "In In re Lehman Brothers Inc., 458 B.R. 134 (Bankr. S.D.N.Y. Oct. 4, 2011), UBS AG terminated an ISDA Master Agreement with Lehman Brothers Inc. (LBI) in September 2008 holding approximately $23 million of excess LBI cash collateral after paying UBS AG's own swap close-out in full. Invoking an express ISDA Schedule cross-affiliate setoff clause, UBS AG refused to return the $23 million so it could offset separate claims owed by LBI to non-party affiliates UBS Securities LLC and UBS Financial Services, arguing (1) state-law freedom of contract created enforceable triangular setoff and (2) Bankruptcy Code § 561(a)'s master-netting/swap safe harbor ('the exercise of any contractual right... to offset or net termination values... shall not be stayed, avoided, or otherwise limited by operation of any provision of this title') overrode § 553(a)'s mutuality rule.",
+    "Judge Peck rejected both arguments and held UBS AG in ongoing violation of the automatic stay, ordering immediate turnover of the uncontested excess collateral: first, following Judge Shannon's landmark analysis in In re SemCrude, L.P., 399 B.R. 388, 393-99 (Bankr. D. Del. 2009) (where Chevron could not net payables and receivables across three SemCrude entities despite express cross-affiliate netting language), 'mutuality quite literally is tied to the identity of a particular creditor that owes an offsetting debt... Parties may freely contract for triangular setoff rights, but not in derogation of these mandates of the Bankruptcy Code' (458 B.R. at 141); second, § 561(a) protects only an offset right valid under § 553 in the first place ('Because there is no mutuality, UBS has no right of offset, and nothing in section 561 of the Bankruptcy Code can be read to preserve or protect a right that does not otherwise exist,' slip op. at 14).",
+    "In In re Orexigen Therapeutics, Inc., 990 F.3d 748 (3d Cir. Mar. 19, 2021) (the first federal court of appeals decision squarely adjudicating contractual triangular setoff under § 553), McKesson Corp. owed debtor Orexigen ~$6.9M under a Distribution Agreement containing an explicit cross-affiliate Setoff Provision, while Orexigen owed McKesson's wholly owned subsidiary MPRS ~$9.1M. Affirming disallowance of the setoff and adopting SemCrude and Lehman verbatim, the Third Circuit held that private contracts cannot manufacture § 553 bilateral mutuality across separate corporate entities, and explicitly noted (990 F.3d at 756-57) that a conglomerate wanting bankruptcy-proof cross-affiliate protection must either contract out of a single entity or take and perfect a public UCC Article 9 security interest in the cross-receivable."
+  ],
+  "poc": {
+    "version": 1,
+    "paths": [
+      {
+        "id": "cross-affiliate-triangular-setoff-bankruptcy-collapse",
+        "mode": "contract",
+        "class_pin": "LVC-1063@1",
+        "scenario_title": "Dealer bank forced to turn over $23M excess swap collateral in cash while broker-dealer affiliate's claim is stranded unsecured",
+        "premise": "Bank Parent holds $23M of excess cash collateral after terminating an in-the-money ISDA swap with a financial or hedge-fund counterparty, while Broker-Dealer Subsidiary is owed $23M+ by that same counterparty on prime-brokerage/securities legs; the ISDA Schedule contains an express cross-affiliate setoff clause, and the counterparty enters Chapter 11 / SIPA liquidation.",
+        "basis": "documented",
+        "profile_index": 0,
+        "source_refs": [
+          "lehman-sdny-2011",
+          "orexigen-3dcir-2021",
+          "usc-11-553"
+        ],
+        "record_outcome": "Triangular setoff barred and stay violation found in In re Lehman Bros. Inc. (UBS AG), 458 B.R. 134 (Bankr. S.D.N.Y. Oct. 4, 2011) (~$21.3M undisputed collateral ordered turned over; $1.7M wire-trace reserved) and affirmed across circuits in In re Orexigen Therapeutics, Inc., 990 F.3d 748 (3d Cir. Mar. 19, 2021) ($6.9M McKesson offset denied).",
+        "steps": [
+          {
+            "id": "multi-entity-booking-with-unperfected-setoff-rider",
+            "actor": "Dealer Group (Bank Parent & Broker-Dealer Affiliate)",
+            "clause_gate": "ISDA Schedule Cross-Affiliate Setoff Clause",
+            "move": "Books swaps in Bank Parent (UBS AG) and securities trades in Broker-Dealer Affiliate (UBS Securities LLC), relying on a contractual cross-affiliate setoff rider without perfecting a UCC Article 9 cross-lien.",
+            "effect": "Creates non-mutual three-party debt geometry disguised as $0 net group credit exposure.",
+            "source_refs": [
+              "lehman-sdny-2011",
+              "orexigen-3dcir-2021"
+            ],
+            "interception": {
+              "stops_at": "L3",
+              "why_lower_levels_fail": {
+                "L1": "L1 valuation and margin-timing floors do not create statutory § 553 bilateral mutuality across separate corporate charters.",
+                "L2": "L2 segregated tri-party custody protects posted collateral from rehypothecation without giving a sibling affiliate a perfected cross-lien or single-entity mutuality."
+              },
+              "how_stopped": "L3 either books cross-netted legs under a single bilateral legal entity or grants and perfects (via UCC-1 and Account Control Agreement) a first-priority UCC Article 9 security interest in Bank Parent's excess collateral/termination payable directly in favor of Broker-Dealer Affiliate."
+            }
+          },
+          {
+            "id": "post-petition-collateral-holdback-and-561-bid",
+            "actor": "Bank Parent (UBS AG / McKesson Corp.)",
+            "clause_gate": "11 U.S.C. §§ 553(a) & 561(a) Setoff / Safe-Harbor Defense",
+            "move": "Withholds $23M of excess swap termination collateral ($6.9M distribution payable in Orexigen) to offset sibling affiliate receivables, invoking contractual freedom and § 561(a) swap safe harbors.",
+            "effect": "Triggers an automatic-stay enforcement motion by the Trustee / Debtor-in-Possession.",
+            "source_refs": [
+              "lehman-sdny-2011",
+              "orexigen-3dcir-2021"
+            ]
+          },
+          {
+            "id": "mutuality-collapse-and-100-cent-turnover-order",
+            "actor": "Bankruptcy Court / Third Circuit",
+            "clause_gate": "11 U.S.C. § 553(a) Strict Bilateral Mutuality & Stay Enforcement",
+            "move": "Holds that contracts and § 561 safe harbors cannot bypass § 553 mutuality, orders 100-cent cash turnover to the estate, and relegates the sibling affiliate's receivable to general unsecured recovery.",
+            "effect": "Dealer group pays 100% cash out on Leg A while taking fractional unsecured recovery on Leg B.",
+            "source_refs": [
+              "lehman-sdny-2011",
+              "orexigen-3dcir-2021",
+              "usc-11-553"
+            ]
+          }
+        ],
+        "comparison": {
+          "unit_label": "Dealer group net loss on $23M excess swap collateral vs. $23M sibling affiliate claim (assuming 25% unsecured estate dividend)",
+          "before_label": "Assumed Net-Zero Group Exposure",
+          "after_label": "Under § 553 Mutuality Collapse",
+          "closed_label": "Under L3 Perfected Cross-Collateral Lien",
+          "rows": [
+            {
+              "label": "Cash wired out by Bank Parent to Chapter 11 / SIPA estate",
+              "before_text": "$0 (offset against sibling affiliate's $23.0M claim)",
+              "after_text": "$23.0M (100-cent cash turnover compelled under stay)",
+              "closed_text": "$0 (encumbered by sibling affiliate's perfected UCC-9 lien)",
+              "polarity": "protected-loss",
+              "before_weight": 5,
+              "after_weight": 100,
+              "closed_weight": 5
+            },
+            {
+              "label": "Net group unrecovered credit loss across both legs",
+              "before_text": "$0.0M (100% cross-affiliate offset assumed)",
+              "after_text": "$17.25M loss (pays $23.0M cash; recovers ~$5.75M unsecured)",
+              "closed_text": "$0.0M (secured priority under U.C.C. Art. 9 / 11 U.S.C. § 506)",
+              "polarity": "protected-loss",
+              "before_weight": 0,
+              "after_weight": 75,
+              "closed_weight": 0
+            }
+          ],
+          "footnote": "In re Lehman Brothers Inc., 458 B.R. 134, 141-45 (Bankr. S.D.N.Y. 2011); In re Orexigen Therapeutics, Inc., 990 F.3d 748, 753-57 (3d Cir. 2021).",
+          "source_refs": [
+            "lehman-sdny-2011",
+            "orexigen-3dcir-2021",
+            "usc-11-553"
+          ]
+        }
+      }
+    ]
+  },
+  "timeline": {
+    "effective": {
+      "instrument_date": {
+        "precision": "day",
+        "value": "2004-06-09"
+      },
+      "effective_date": {
+        "precision": "day",
+        "value": "1978-11-06"
+      },
+      "first_exercised_date": {
+        "precision": "day",
+        "value": "2008-09-19"
+      },
+      "first_public_date": {
+        "precision": "day",
+        "value": "2009-01-09"
+      },
+      "first_litigated_date": {
+        "precision": "day",
+        "value": "2008-10-15"
+      },
+      "adjudicated_date": {
+        "precision": "day",
+        "value": "2021-03-19"
+      },
+      "closed_date": {
+        "precision": "unknown",
+        "reason": "Binding Third Circuit and S.D.N.Y. bankruptcy rule invalidating unperfected contractual triangular setoff across affiliates"
+      },
+      "history": [
+        {
+          "kind": "firstPublicDate",
+          "date": {
+            "precision": "day",
+            "value": "2009-01-09"
+          },
+          "description": "Bankruptcy Judge Shannon issued In re SemCrude, L.P., 399 B.R. 388 (Bankr. D. Del. 2009) (aff'd, 428 B.R. 590, D. Del. 2010), dismantling the supposed pre-Code 'contract exception' to 11 U.S.C. § 553(a) bilateral mutuality.",
+          "source_refs": [
+            "lehman-sdny-2011",
+            "orexigen-3dcir-2021"
+          ]
+        },
+        {
+          "kind": "firstExercisedDate",
+          "date": {
+            "precision": "day",
+            "value": "2011-10-04"
+          },
+          "description": "Bankruptcy Judge Peck decided In re Lehman Brothers Inc., 458 B.R. 134 (Bankr. S.D.N.Y. 2011), holding that 11 U.S.C. § 561(a)'s swap safe harbor does not rescue ISDA cross-affiliate triangular setoff and ordering UBS AG to turn over ~$21.3M of undisputed excess swap collateral.",
+          "source_refs": [
+            "lehman-sdny-2011",
+            "usc-11-553"
+          ]
+        },
+        {
+          "kind": "adjudicatedDate",
+          "date": {
+            "precision": "day",
+            "value": "2021-03-19"
+          },
+          "description": "Third Circuit decided In re Orexigen Therapeutics, Inc., 990 F.3d 748 (3d Cir. 2021), cementing at the federal appellate level that contractual cross-affiliate setoff fails § 553(a) mutuality unless structured via single-entity obligation or a perfected UCC Article 9 lien.",
+          "source_refs": [
+            "orexigen-3dcir-2021",
+            "usc-11-553"
+          ]
+        }
+      ]
+    },
+    "registry": {
+      "assigned_date": "2027-01-01",
+      "published_date": "2027-01-01",
+      "last_modified_date": "2027-01-01"
+    }
+  },
+  "evidence_status": "Adjudicated",
+  "closure_status": "Open in Market Baseline",
+  "profiles": [
+    {
+      "protected_party": "Multi-entity dealer banks, prime brokers, and corporate trading groups relying on ISDA Schedule / Master Netting cross-affiliate setoff clauses",
+      "moving_party": "Chapter 11 Debtors-in-Possession and SIPA / Chapter 7 Trustees demanding 100-cent cash turnover on in-the-money contracts while relegating affiliate claims to unsecured dividends",
+      "protection_summary": "Consolidated net-exposure underwriting across swap, repo, prime-brokerage, and commercial contracts booked across sibling corporate subsidiaries.",
+      "protection_basis": "ISDA Master Agreement Schedule Cross-Affiliate Setoff Clauses and commercial Master Netting / Distribution Setoff Provisions.",
+      "holder_exposure": "The moment the counterparty files Chapter 11 (or enters SIPA liquidation), the estate collects 100 cents on the dollar in cash from Subsidiary A (e.g., $23M excess swap collateral at UBS AG or $6.9M payable at McKesson Corp.) while Subsidiary B (UBS Securities LLC or MPRS on its $9.1M receivable) is barred by the automatic stay from offsetting and recovers only pro rata general-unsecured pennies.",
+      "mover_optionality": "Bankruptcy estate unbundles an economically hedged multi-product dealer relationship into gross 100-cent cash inflows and deeply discounted unsecured outflows, capturing an immediate cash windfall for other creditors.",
+      "who": {
+        "value": "unilateral",
+        "detail": "Debtor-in-Possession or SIPA Trustee demands gross cash turnover under §§ 362(a) and 542 while disallowing cross-affiliate offset under § 553(a).",
+        "source_refs": [
+          "lehman-sdny-2011",
+          "orexigen-3dcir-2021",
+          "usc-11-553"
+        ]
+      },
+      "gate": {
+        "value": "event-window",
+        "detail": "Springs immediately upon commencement of a Chapter 11 or SIPA proceeding (and reaches back 90 days prepetition for non-safe-harbored offsets under § 553(a)-(b)).",
+        "source_refs": [
+          "lehman-sdny-2011",
+          "orexigen-3dcir-2021",
+          "usc-11-553"
+        ]
+      },
+      "text_basis": {
+        "value": "conflict",
+        "detail": "Direct collision between express state-law cross-affiliate setoff clauses and federal statutory restriction of setoff to 'a mutual debt owing by such creditor to the debtor' under 11 U.S.C. § 553(a).",
+        "source_refs": [
+          "lehman-sdny-2011",
+          "orexigen-3dcir-2021",
+          "usc-11-553"
+        ]
+      },
+      "notice": {
+        "value": "none",
+        "detail": "Contractual triangular setoff remains fully enforceable prior to bankruptcy under New York/Delaware state law, collapsing automatically the instant a bankruptcy petition is filed.",
+        "source_refs": [
+          "lehman-sdny-2011",
+          "orexigen-3dcir-2021"
+        ]
+      },
+      "undo": {
+        "value": "irreversible",
+        "detail": "Withholding turnover post-petition based on an unperfected cross-affiliate setoff clause violates the automatic stay (even under § 362(b)(17) / § 561) and compels immediate cash disgorgement.",
+        "source_refs": [
+          "lehman-sdny-2011",
+          "orexigen-3dcir-2021"
+        ]
+      },
+      "what_impaired": {
+        "value": "priority",
+        "detail": "Destroys synthetic secured/setoff priority across affiliated entities, converting 100-cent net zero exposure into gross cash outflow plus unsecured claim loss.",
+        "source_refs": [
+          "lehman-sdny-2011",
+          "orexigen-3dcir-2021",
+          "usc-11-553"
+        ]
+      },
+      "extent": "uncapped",
+      "lawyer_sentence": "Boilerplate 'cross-affiliate setoff' clauses in ISDA Schedules, prime-brokerage agreements, and supply contracts evaporate the second a counterparty files Chapter 11: neither state contract law nor Section 561's swap safe harbor satisfies Section 553's strict single-entity mutuality rule, forcing UBS AG and McKesson to wire 100-cent cash to the estate while their sibling subsidiaries stood in the unsecured line."
+    }
+  ],
+  "excerpts": [
+    {
+      "source_ref": "lehman-sdny-2011",
+      "locator": "In re Lehman Brothers Inc., 458 B.R. 134 (Bankr. S.D.N.Y. 2011) (slip op. at 10 & 14)",
+      "text": "The clarity of this language is conclusive – mutuality quite literally is tied to the identity of a particular creditor that owes an offsetting debt. The right is personal, and there simply is no ability to get around this language. Parties may freely contract for triangular setoff rights, but not in derogation of these mandates of the Bankruptcy Code. ... Because there is no mutuality, UBS has no right of offset, and nothing in section 561 of the Bankruptcy Code can be read to preserve or protect a right that does not otherwise exist.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "mutuality quite literally is tied to the identity of a particular creditor that owes an offsetting debt.",
+        "Parties may freely contract for triangular setoff rights, but not in derogation of these mandates of the Bankruptcy Code.",
+        "Because there is no mutuality, UBS has no right of offset, and nothing in section 561 of the Bankruptcy Code can be read to preserve or protect a right that does not otherwise exist."
+      ],
+      "highlight_role": "vulnerability",
+      "caption": "Judge Peck holding that ISDA cross-affiliate netting fails § 553(a) mutuality and gains zero rescue from § 561(a)'s swap/master-netting safe harbor."
+    },
+    {
+      "source_ref": "orexigen-3dcir-2021",
+      "locator": "In re Orexigen Therapeutics, Inc., 990 F.3d 748, 756-57 (3d Cir. 2021) (slip op. at 16-17)",
+      "text": "If McKesson wanted mutuality for the debts in question, it should have taken on the customer loyalty support that it instead had its subsidiary MPRS handle for Orexigen. Alternatively, if McKesson wanted MPRS to have a perfected security interest in Orexigen’s account receivable due from McKesson, it should have taken steps to arrange that. By perfecting a security interest, MPRS may have obtained a priority right to the same amount McKesson now seeks via setoff, which would have had the added benefit of placing Orexigen’s other creditors on advance notice of that priority claim.",
+      "treatment": "verbatim",
+      "highlight_spans": [
+        "taken on the customer loyalty support that it instead had its subsidiary MPRS handle for Orexigen.",
+        "if McKesson wanted MPRS to have a perfected security interest in Orexigen’s account receivable due from McKesson, it should have taken steps to arrange that."
+      ],
+      "highlight_role": "patch",
+      "caption": "Third Circuit laying out the two bankruptcy-proof structural cures for cross-affiliate credit exposure: single-entity contracting or a perfected UCC Article 9 security interest."
+    }
+  ],
+  "interpretation": {
+    "position": "Even sophisticated dealer desks still routinely rely on 'Affiliate Setoff' paragraphs in ISDA Part 5 Schedules and prime-brokerage master agreements to net excess swap margin at Bank Parent against prime-brokerage or repo deficits at Broker-Dealer Affiliate, a paper offset that works only while the client is solvent and collapses into gross 100-cent cash disgorgement the day the client files Chapter 11.",
+    "strongest_counterargument": "Regulatory booking mandates (such as Federal Reserve Act Sections 23A and 23B, SEC Rule 15c3-3 customer-asset segregation, Exchange Act § 15(a) broker-dealer registration, and swap-pushout / capital rules) compel financial groups to book swaps, securities repos, and prime-brokerage loans in distinct legal subsidiaries rather than a single charter.",
+    "response": "Where regulatory rules mandate multi-entity booking, Orexigen expressly supplies the bankruptcy-proof L3 solution: rather than relying on an unrecorded triangular setoff clause, the counterparty grants each dealer entity a perfected first-priority UCC Article 9 security interest (via filed UCC-1 and tri-party Account Control Agreement) in all excess collateral and termination receivables payable under sibling affiliate agreements.",
+    "outcome": "upheld",
+    "source_refs": [
+      "lehman-sdny-2011",
+      "orexigen-3dcir-2021",
+      "usc-11-553"
+    ]
+  },
+  "scope_of_claim": {
+    "as_of_date": "2027-01-01",
+    "jurisdiction_and_vintage": "Third Circuit (990 F.3d 748, Mar. 19, 2021), S.D.N.Y. Bankruptcy (458 B.R. 134, Oct. 4, 2011), and D. Del. Bankruptcy (399 B.R. 388, 2009) construction of 11 U.S.C. §§ 553(a) and 561(a).",
+    "reviewed_sources": [
+      {
+        "id": "lehman-sdny-2011",
+        "kind": "opinion",
+        "title": "In re Lehman Brothers Inc. (Memorandum Decision Enforcing the Automatic Stay and Compelling Payment by UBS AG), 458 B.R. 134 (Bankr. S.D.N.Y. Oct. 4, 2011)",
+        "publisher": "U.S. Bankruptcy Court for the Southern District of New York (via GovInfo)",
+        "citation": "Case No. 08-01420 (JMP) (SIPA), Doc. 4617, 458 B.R. 134 (pp. 1-17)",
+        "pin_cite": "458 B.R. at 139-45 (slip op. at 10-16, Peck, J., Rejecting Contractual Triangular Setoff Under § 553(a) and Holding § 561(a) Safe Harbor Inapplicable Without Underlying Mutuality)",
+        "url": "https://www.govinfo.gov/content/pkg/USCOURTS-nysb-1_08-ap-01420/pdf/USCOURTS-nysb-1_08-ap-01420-3.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Decided Oct. 4, 2011",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "orexigen-3dcir-2021",
+        "kind": "opinion",
+        "title": "In re Orexigen Therapeutics, Inc. (McKesson Corporation & RxC Acquisition Company v. Orexigen Therapeutics, Inc.), 990 F.3d 748 (3d Cir. Mar. 19, 2021)",
+        "publisher": "U.S. Court of Appeals for the Third Circuit",
+        "citation": "No. 20-1136, 990 F.3d 748 (slip op. pp. 1-19)",
+        "pin_cite": "990 F.3d at 753-57 (slip op. at 9-17, Jordan, J., Holding Triangular Setoffs Impermissible Under § 553 and Identifying Single-Entity or Perfected UCC Article 9 Lien Alternatives)",
+        "url": "https://www2.ca3.uscourts.gov/opinarch/201136p.pdf",
+        "retrieved_date": "2027-01-01",
+        "version": "Filed Mar. 19, 2021",
+        "redistribution": "reference-only"
+      },
+      {
+        "id": "usc-11-553",
+        "kind": "statute",
+        "title": "11 U.S.C. § 553: Setoff",
+        "publisher": "U.S. Code (via Cornell LII)",
+        "citation": "11 U.S.C. § 553(a)",
+        "pin_cite": "Preservation Limited Strictly to 'a Mutual Debt Owing by Such Creditor to the Debtor'",
+        "url": "https://www.law.cornell.edu/uscode/text/11/553",
+        "retrieved_date": "2027-01-01",
+        "version": "In force as amended by Pub. L. 109-8 (2005)",
+        "redistribution": "reference-only"
+      }
+    ],
+    "assumptions": [
+      "Evaluates unperfected contractual cross-affiliate setoff clauses where sibling corporate entities do not hold perfected UCC Article 9 cross-collateral liens or enforceable pre-petition joint-and-several direct claims."
+    ],
+    "documents_not_reviewed": [
+      "Underlying 2004 UBS AG / LBI ISDA Schedule and 2016 McKesson / Orexigen Pharmaceutical Distribution Agreement."
+    ],
+    "non_claims": [
+      "As the Third Circuit noted in Orexigen (990 F.3d at 756 n.14 & 756-57), mutuality IS satisfied where a single legal entity contracts directly (or holds an enforceable direct joint-and-several claim in its own right), and priority IS preserved without mutuality where Affiliate B perfects a valid UCC Article 9 security interest in the debtor's receivable owed by Affiliate A more than 90 days prepetition."
+    ]
+  },
+  "detection_prompt": "Across every ISDA Schedule (Part 5 'Set-off'), Master Netting Agreement, Prime-Brokerage Customer Agreement, and multi-contract commercial relationship, verify entity-by-entity corporate identity: flag any clause authorizing Party A to set off payables or excess collateral owed to Counterparty X against amounts Counterparty X owes to 'any Affiliate of Party A' (or vice versa across Counterparty X's affiliates), and verify whether that cross-affiliate exposure is backed by a perfected UCC Article 9 security interest (UCC-1 + Control Agreement) rather than an unsecured contractual setoff clause.",
+  "related_advisories": [
+    "LVE-2026-0076",
+    "LVE-2026-0077",
+    "LVE-2027-0026"
+  ],
+  "reviewed_by": "Litil Labs Primary-Source Audit"
+}
